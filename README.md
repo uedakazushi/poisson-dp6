@@ -1,6 +1,6 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-06 / v0.1（研究中）
+2026-12-06 / v0.2（研究中）
 
 **入口：** [研究方針](00_research_plan.md) → [研究ノート](notes/research_notes.md) → [日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
@@ -9,6 +9,8 @@
 **初期の確実な成果：** \((\mathbb P^1)^3\) 上の固定した滑らかな \((1,1,1)\) 因子に対する全Poisson構造の明示的な一意延長を直接証明。\(\mathbb P^2\times\mathbb P^2\) の双ベクトル空間の84次元分解、incidence超平面への双ベクトル制限の9次元核、旗多様体の非零Poisson族も直接証明。詳細は主原稿。
 
 **既存研究（独立再証明未了）：** [nc-birat-3folds](https://github.com/uedakazushi/nc-birat-3folds) の [classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) は \((\mathbb P^1)^3\) のPoisson概型の被約台の8成分分類と一般点の被約性を記載。ここでは同分類を「既存原稿に証明あり」と扱い、本リポジトリでの全証明の検証済み主張とはしない。新規性・先行性も未確定。
+
+**現在の追加成果：** 四次元積の分離20次元族は一般点で滑らかな既約成分（滑らかな偏極三次曲線の無限小自己同型消滅による）。混合階数1は両純粋項の保存ベクトル場で必要十分判定。旗多様体では h0(∧²T)=28、h0(∧³T)=27、h0(∧²T(-H))=1。固定滑らかな超平面切断への双ベクトル延長は一次元アフィン直線、Poisson延長はpencilを含み高々2個、零の延長は零のみ（接触形式による）。
 
 **最優先の未解決問題：** \(\mathbb P^2\times\mathbb P^2\) と \(\mathrm{Fl}(3)\) の全Poisson概型の既約成分・境界・非被約性の分類。既存分類と同じ固定複素多様体上の概型を先に分類し、自己同型群商は別に扱う。
 
