@@ -15,3 +15,27 @@ J=coeffmat([S.expand(w.dot(curl(g))+g.dot(cw)) for g in G]); print('pencil Jacob
 _,cols=J.rref(); _,rows=J[:,list(cols)].T.rref(); print('minor rows, columns:',rows,cols,'det mod101:',J[list(rows),list(cols)].det()%101)
 # Full quadratic equation space rank, by polarization
 K=coeffmat([S.expand(u.dot(curl(v))+v.dot(curl(u))) for i,u in enumerate(G) for v in G[i:]]); print('Jacobi quadratic rank',K.rank()); assert K.rank()==27
+
+# Rectangular pencil family: x0,x1 and y1,y2.
+h=[c,S.Integer(1),a*c,a]
+w=sum((k*gauss(h[i],h[j]) for k,(i,j) in zip([2,3,5,7,11,13],combinations(range(4),2))),S.zeros(3,1))
+assert S.expand(w.dot(curl(w)))==0
+assert 2*13-3*11+5*7==28
+J=coeffmat([S.expand(w.dot(curl(g))+g.dot(curl(w))) for g in G])
+assert J.rank()==18
+_,cols=J.rref(); _,rows=J[:,list(cols)].T.rref()
+assert tuple(rows)==(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,20)
+assert tuple(cols)==(0,1,2,3,4,5,6,9,11,12,14,16,17,20,23,24,25,27)
+assert J[list(rows),list(cols)].det()%101==88
+print('rectangle Jacobi rank',J.rank(),'minor mod101',88)
+# Plucker linear map; factor 2 accounts for eta wedge eta.
+P=coeffmat([S.expand(2*S.det(S.Matrix([[f[i],*grad(f[i])] for i in I]))) for I in combinations(range(8),4)])
+assert P.rank()==27
+print('Plucker map rank',P.rank())
+# Recheck extension identity with symbolic k, lambda and each basis section.
+k,l=S.symbols('k l'); theta=S.Matrix([c,1,0]); s=b+k*a*c
+D=lambda t:k*a*S.diff(t,a)+b*S.diff(t,b)+(1-k)*c*S.diff(t,c)
+for t in f:
+    w=gauss(s,t)+l*s*theta
+    assert S.expand(w.dot(curl(w))-l*s*(D(t)-t+l*s))==0
+print('extension formula verified on basis')

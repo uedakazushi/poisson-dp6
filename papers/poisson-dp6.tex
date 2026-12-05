@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.3. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.4. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：切断・延長と分類問題}
 \author{}
-\date{2026年12月6日 \quad v0.3（研究草稿）}
+\date{2026年12月6日 \quad v0.4（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -36,7 +36,7 @@ Poisson構造がpencilから明示的に、しかも周囲のPoisson構造とし
 incidence因子への双ベクトル制限の9次元核、両因子から来る20次元のPoisson族、
 旗多様体上の対角Cartanによる非零Poisson構造を記述する。
 三重積上のPoisson概型の8既約成分という既存研究原稿の分類は別途出典を明示して引用し、
-四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元、Gaussian同型、27本の独立な二次式、13次元pencil既約成分、および固定滑らかな切断へのPoisson延長の集合としての一意性と特殊な二重点ファイバーを示す。全分類は未完である。
+四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元、Gaussian同型、27本の独立な二次式、13次元pencil既約成分、および固定滑らかな切断へのPoisson延長の集合としての一意性と特殊な二重点ファイバーを示す。さらにJacobi条件をPl\"ucker二次式の27次元部分空間で表し、二つのpencilからなる10次元の第二成分を決定する。全分類は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -55,7 +55,8 @@ Fujitaによる分類とKuznetsov--Prokhorovの定理
 
 射影Poisson多様体の一般論と既知の分類の概観については
 Pym \cite{Pym2018} を参照する。
-Benedetti--Faenzi--Muniz \cite{BFM2023} は等質多様体上の捩れた一形式のFrobenius二次式と射影埋込みからの制限を研究している。本稿の旗三様体は同論文のTheorem Bの列挙するcominusculeの場合ではない。\n旗多様体に関係する特定のPoisson族とその葉については
+Benedetti--Faenzi--Muniz \cite{BFM2023} は等質多様体上の捩れた一形式のFrobenius二次式と射影埋込みからの制限を研究している。本稿の旗三様体は同論文のTheorem Bの列挙するcominusculeの場合ではない。
+旗多様体に関係する特定のPoisson族とその葉については
 Lu--Mouquin \cite{LuMouquin2017} が研究している。
 それらはここで目標とする\emph{全}Poisson概型の既約成分分類と同義ではない。
 
@@ -473,6 +474,113 @@ $w\cdot\operatorname{curl}g_{ij}
 従ってその錐は既約成分で、一般点で滑らかである。
 \end{proof}
 
+
+\subsection{Pl\"ucker還元と階数四の第二成分}
+\label{sec:flagrectangle}
+$W=H^0(F,H)$を定理\ref{thm:flaggauss}のGaussian座標に用いる。
+\begin{proposition}\label{prop:plucker}
+線型写像
+\[
+ L:\wedge^4W\longrightarrow H^0(F,2H),
+ \quad f_1\wedge f_2\wedge f_3\wedge f_4
+ \longmapsto\sum_{i=1}^4(-1)^{i-1}f_i\,df_1\wedge\cdots
+ \wedge\widehat{df_i}\wedge\cdots\wedge df_4
+\]
+を、$K_F+4H=2H$により定めると、Jacobi方程式は
+\[
+ L(\eta\wedge\eta)=0,\qquad \eta\in\wedge^2W
+\]
+である。$L$は全射で核は43次元である。
+階数四の$\eta$については、その支持四次元空間$E\subset W$
+が定める有理写像$\phi_E:F\dashrightarrow\PP(E^*)$
+の像の次元が高々二であることとPoisson条件が同値である。
+\end{proposition}
+\begin{proof}
+$\gamma(\eta)\wedge d\gamma(\eta)=L(\eta\wedge\eta)$は
+$\eta$の係数の展開から従う。局所自明化を変更しても交代式中で
+遷移関数の微分項が消える。Jacobi二次式は定理\ref{thm:flaggauss}
+により27本線型独立だから$L$は全射で、
+$\binom84-27=43$が核次元である。
+階数四なら$\eta^2$は$\wedge^4 E$の非零生成元である。
+$E$の基底$(g_0,g_1,g_2,g_3)$で$g_0\ne0$の開集合に制限すると
+$L(g_0\wedge\cdots\wedge g_3)=g_0^4
+d(g_1/g_0)\wedge d(g_2/g_0)\wedge d(g_3/g_0)$。
+標数零での微分の階数と超越次数の一致により、
+これが零であることは$\phi_E$の像が三次元でないことに同値である。
+\end{proof}
+
+\begin{theorem}[二つのpencilによる10次元成分]\label{thm:rectangle}
+$U\subset H^0(\PP^2,\OO(1))$と
+$V\subset H^0((\PP^2)^\vee,\OO(1))$を二次元部分空間とする。
+積と制限による$E=U\otimes V\subset W$は四次元である。
+\[
+ \mathcal B=\overline{\bigcup_{U,V}\gamma(\wedge^2(U\otimes V))}
+\]
+は$\Pois(F)$の10次元既約成分であり、一般点で滑らかである。
+一般元のGaussian座標での階数は四であり、
+13次元pencil成分と異なる。
+\end{theorem}
+\begin{proof}
+$W$は九次元の双一次式の空間をincidence式で割ったものである。
+incidence式の行列階数は三である一方、$U\otimes V$の各元の
+行列階数は高々二なので、制限はこの部分空間上単射である。
+$\phi_E$は両因子のpencilを組み合わせた
+$F\dashrightarrow\PP^1\times\PP^1$とSegre写像の合成だから、
+像の次元は高々二である。命題\ref{prop:plucker}により
+$\wedge^2E$の全元がPoissonとなる（階数二の場合はpencil）。
+したがって$\mathcal B$は二つの$\Gr(2,3)$の積上の
+階数六のベクトル束の像の閉包で、既約で次元は高々10である。
+
+次元の下界には次の点での支持空間の微分を用いる。
+$U=\langle x_0,x_1\rangle,\ V=\langle y_1,y_2\rangle$では
+$E=\langle c,1,ac,a\rangle$である。
+$U$の基底を$x_0+p x_2,x_1+q x_2$、
+$V$の基底を$y_1+r y_0,y_2+s y_0$と変形する。
+一次の支持空間変形は基底\eqref{eq:flag-basis}を用いて
+$W/E$への写像として
+\[
+ \begin{array}{c|c}
+ c &p f_8-r f_1\\
+ 1 &(p-s) f_1\\
+ ac&q f_8+r f_5\\
+ a&q f_1+s f_5
+ \end{array}
+\]
+で与えられる（$f_2=ac$は$E$内なので省略）。
+$f_1,f_5,f_8$は$W/E$で線型独立であり、この微分は単射である。
+階数四の$\eta\in\wedge^2E$からはその支持$E$を
+$\eta:W^*\to W$の像として正則に回復できる。
+従って階数四の開集合においてベクトル束から$\wedge^2 W$への
+写像の微分は上記点で単射であり、像の次元は10となる。
+
+最後に$h=(c,1,ac,a)$として
+\[
+ \eta=2h_1\wedge h_2+3h_1\wedge h_3+5h_1\wedge h_4
+ +7h_2\wedge h_3+11h_2\wedge h_4+13h_3\wedge h_4
+\]
+を選ぶ。Pfaffianは$2\cdot13-3\cdot11+5\cdot7=28$である。
+$w=\gamma(\eta)$でのJacobi微分の係数行列を
+定理\ref{thm:flaggauss}と同じ順序で作る。
+行
+$0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,20$、
+列
+$0,1,2,3,4,5,6,9,11,12,14,16,17,20,23,24,25,27$
+の小行列式は101を法として88である。
+付属コードによる整数係数計算と有理数行消去で
+階数18を確認した。従って接空間は10次元であり、
+10次元の既約族を含むことから局所環は正則で、
+$\mathcal B$は唯一の通過成分である。
+$\eta$は階数四だからpencil錐の外にある。
+\end{proof}
+
+\begin{remark}
+命題\ref{prop:plucker}は階数四の全分類を、
+$\Gr(4,W)$上の非優勢な線型射影の分類へ帰着する。
+具体的には$\PP(\ker L)\cap\Gr(4,W)$（Pl\"ucker埋込み）を調べる。
+定理\ref{thm:rectangle}はその一族を使うが、他の支持空間の
+存在や階数六・八のPoisson構造を排除するものではない。
+\end{remark}
+
 \section{残る完全分類の問題}
 \label{sec:open}
 \begin{question}
@@ -481,7 +589,7 @@ $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾�
 まず命題\ref{prop:84}の$(10,64,10)$分解を用いて混合テンソルの階数で層別化する。
 \end{question}
 \begin{question}
-定理\ref{thm:flaggauss}の27本の二次式から、pencil成分以外の全成分を分類せよ。
+定理\ref{thm:flaggauss}の27本の二次式から、13次元pencil成分と10次元成分以外の全成分を分類せよ。まず命題\ref{prop:plucker}の階数四の支持空間を分類し、次に階数六・八の有無を決める。
 Lie代数$r$-matrixの像で尽くされるかどうかは予断しない。
 \end{question}
 \begin{question}
