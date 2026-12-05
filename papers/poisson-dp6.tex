@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.1. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.2. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：切断・延長と分類問題}
 \author{}
-\date{2026年12月6日 \quad v0.1（研究草稿）}
+\date{2026年12月6日 \quad v0.2（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -36,7 +36,7 @@ Poisson構造がpencilから明示的に、しかも周囲のPoisson構造とし
 incidence因子への双ベクトル制限の9次元核、両因子から来る20次元のPoisson族、
 旗多様体上の対角Cartanによる非零Poisson構造を記述する。
 三重積上のPoisson概型の8既約成分という既存研究原稿の分類は別途出典を明示して引用し、
-未解決の旗多様体と四次元積の完全分類を証明済みとは扱わない。
+四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元と固定滑らかな切断へのPoisson延長が高々二つであることを示す。全分類は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -217,6 +217,47 @@ incidence因子をPoisson部分多様体とするためには接性という
 追加条件が必要であり、これとJacobi条件を同時に課す問題は未解決である。
 \end{remark}
 
+
+\subsection{分離成分と混合階数一}
+\begin{theorem}\label{thm:separable}
+命題\ref{prop:84}の20次元線形空間はPoisson概型の既約成分であり、
+両因子の零三次曲線が滑らかな点では概型は滑らかである。
+\end{theorem}
+\begin{proof}
+双ベクトル$A$の零因子が滑らかな三次曲線$E$なら、
+$[A,u]=0$を満たす大域ベクトル場$u$は$E$を保存する。
+偏極楕円曲線$(E,\OO_E(1))$の自己同型群は有限である：
+平行移動のうち次数3の直線束を保つものは3-torsionに限られ、
+原点固定自己同型も有限である。
+さらに$E$を点ごとに固定する射影変換は恒等変換である
+（$E$上の一般の4点は射影枠をなす）。
+従って$\mathfrak{sl}_3\to H^0(\OO(3)),u\mapsto[A,u]$は単射である。
+$A+B$におけるJacobi写像の微分は$2[A+B,-]$であり、
+混合方向$R$の像の二つの成分は
+$2[A,R]$と$2[B,R]$である。
+前者は上の単射と第二因子の恒等写像のテンソル積なので単射。
+純粋方向はすべて核に属する。従って接空間は20次元である。
+既に20次元線形部分空間を含むから局所環は正則であり、
+その線形部分空間は唯一の通過成分となる。
+\end{proof}
+一般元の階数は4で、二つの滑らかな三次曲線の補空間の積が
+開symplectic leafである。
+
+\begin{proposition}\label{prop:rankone}
+混合テンソル$R=u\otimes v$が階数一なら、
+$A+u\wedge v+B$がPoissonである必要十分条件は
+$[A,u]=[B,v]=0$である。
+特にどちらかの純粋項の零三次曲線が滑らかなら、
+混合階数一のPoisson構造は存在しない。
+\end{proposition}
+\begin{proof}
+異なる因子のベクトル場は可換なので$[R,R]=0$。
+Jacobiの残りは$[A,R]$と$[B,R]$であり、
+外冪の異なる直和成分に属する。
+$u,v$は非零なので両条件はそれぞれ$[A,u]=0$と$[B,v]=0$に同値。
+最後の主張は定理\ref{thm:separable}の証明の単射性による。
+\end{proof}
+
 \section{旗多様体上の明示的Poisson構造}
 \label{sec:flag}
 $x_i$と$y_i$を互いに双対な斉次座標とする。
@@ -256,6 +297,66 @@ $f=\sum x_jy_j$を不変にするので$F$に接している。
 旗多様体の全Poisson構造の分類ではない。
 一般の$r$-matrixから得る構造との厳密な比較が必要である。
 \end{remark}
+
+
+\subsection{断面空間と超平面切断}
+\begin{theorem}\label{thm:flagsections}
+$H=M|_F$とおくと
+\[
+ h^0(F,\wedge^2T_F)=28,\qquad
+ h^0(F,\wedge^3T_F)=27,\qquad
+ h^0(F,\wedge^2T_F(-H))=1.
+\]
+任意の滑らかな$S=(s=0)\in|H|$について、$S$に接する
+大域双ベクトルの空間は8次元であり、誘導双ベクトルへの写像は
+全射、核は一次元である。全ての$S$上のPoisson構造はpencilにより
+Poisson延長を持つ。ただし他の延長がPoissonかは別問題である。
+\end{theorem}
+\begin{proof}
+随伴公式で$-K_F=2H$。
+$\Omega_X^1(M)$はEuler列とKünnethにより全コホモロジーが消滅し、
+$\Omega_X^1$は$H^1=\CC^2$のみを持つ。
+制限列から$H^0(F,\Omega_X^1(M)|_F)=\CC^2$。
+捩れた余法線列
+$0\to\OO_F\to\Omega_X^1(M)|_F\to\Omega_F^1(H)\to0$
+と$H^1(\OO_F)=0$から$h^0(\Omega_F^1(H))=1$。
+同様に$\Omega_X^1(2M)$は大域断面36次元で高次消滅
+（各因子で$h^0(\Omega_{\PP^2}^1(2))=3$、$h^0(\OO(2))=6$）。
+$\Omega_X^1(M)$の消滅により制限後も36次元。
+余法線列の左端は$\OO_F(H)$で、その大域断面は8次元、
+$H^1(\OO_F(H))=0$なので$h^0(\Omega_F^1(2H))=28$。
+$h^0(\OO_F(2H))=36-9=27$は因子の制限列から従う。
+縮約同型$\wedge^2T_F=\Omega_F^1(2H)$で次元の主張を得る。
+
+三重積の場合と同じpencil構成は$-K_F=2H$および
+$H^1(\OO_F)=0$だけを用いるので、任意の
+$p\in H^0(S,-K_S)=H^0(F,H)/\CC s$にPoisson延長を与える。
+接性を課した双ベクトル空間から$H^0(S,-K_S)$への線形写像の核は
+$H^0(F,\wedge^2T_F(-H))$に$s$を掛けたもの。
+従ってその次元は1、全射性と$h^0(S,-K_S)=7$から
+接性空間の次元は8である。
+\end{proof}
+
+\begin{proposition}\label{prop:flagfiber}
+固定した滑らかな$S$上のPoisson構造$p$のPoisson延長は高々二つである。
+特に$p=0$のPoisson延長は零だけである。
+\end{proposition}
+\begin{proof}
+旗多様体$F=\PP(T^*\PP^2)$には標準接触形式
+$\theta\in H^0(F,\Omega_F^1(H))$がある。
+実際、余接束のtautological形式を射影化した接触直線束は
+随伴公式$-K_F=2H$と接触体積形式から$H$に等しい
+（Picard群は自由）。
+局所的に余接座標で$\theta=du+w\,dv$と書けるため
+$\theta\wedge d\theta$は至る所非零。
+前定理により$\theta$は一次元の断面空間を生成する。
+全ての双ベクトル延長に対応する一形式は
+$\omega=s\,dt-t\,ds+c s\theta$、$c\in\CC$と書ける。
+Frobenius式$\omega\wedge d\omega$は$c$の二次多項式で、
+定数項は零、二次係数は$s^2\theta\wedge d\theta$で非零。
+従って解は高々二つ。$p=0$なら$t=0$を選べ、
+Frobenius式は$c^2s^2\theta\wedge d\theta$なので$c=0$のみ。
+\end{proof}
 
 \section{残る完全分類の問題}
 \label{sec:open}
