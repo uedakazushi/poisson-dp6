@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-06 / v0.1。再開時は本書、ルートのAGENTS.md、必要な主原稿とノートの順に読む。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
+2026-12-06 / v0.2。再開時は本書、ルートのAGENTS.md、必要な主原稿とノートの順に読む。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
 
 ## 研究固有の目標
 
@@ -16,11 +16,13 @@
 4. **既存原稿に証明があるが今回の完全再点検ではない**：[nc-birat-3folds の三重積分類](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) は、(P1)^3 の被約台に8成分（13次元1、10次元3、9次元4）、各一般点が被約と記す。先行性は未確認。主原稿では入力と新しい直接証明を峻別する。
 5. **既知入力・一次資料確認**：Kuznetsov–Prokhorov, *On higher-dimensional del Pezzo varieties*, Izv. Math. 87 (2023), Theorem 1.2(vi), DOI 10.4213/im9385。Brent Pym の射影Poisson概説（DOI 10.1007/s11005-017-0984-5）および Lu–Mouquin の旗多様体の特定Poisson族に関する論文（DOI 10.1016/j.aim.2016.11.008）を確認。これらは本研究の全分類の既知性・新規性を確定するものではない。
 
+6. **今回の直接証明（主原稿 §3–4）**：四次元積の分離20次元族は一般点で滑らかな既約成分（滑らかな偏極三次曲線の無限小自己同型消滅による）。混合階数1は両純粋項の保存ベクトル場で必要十分判定。旗多様体では h0(∧²T)=28、h0(∧³T)=27、h0(∧²T(-H))=1。固定滑らかな超平面切断への双ベクトル延長は一次元アフィン直線、Poisson延長はpencilを含み高々2個、零の延長は零のみ（接触形式による）。
+
 ## 未解決の核心と優先順
 
 1. **P2×P2 の完全分類**：84次元空間の Jacobi 二次式を (10,64,10) の3ブロックで実装し、混合テンソルの階数と両因子の平面三次曲線の型で層別化。まずCartan, separable(20次元), mixed-rank 1, r-matrix 由来の成分候補を作る。接空間計算と閉包判定を区別し、有限計算で得た最小素因子候補を幾何的に証明する。
-2. **Fl(3) の完全分類**：Borel–Weil–Bott/正確列で H0(∧²T_Fl) と H0(∧³T_Fl) を具体化し、Schouten写像の全方程式を作る。対角 Cartan と古典 r-matrix の像が全体を尽くすかは**未証明**。incidenceをPoisson因子とする周囲のPoisson構造と、旗多様体固有のPoisson構造を比較する。
-3. **切断と相対モジュライ**：(P1)^3 の固定Sに関する一意延長を、Fl(3)の一般超平面切断Sや P2×P2 のincidenceに拡張できる条件を探る。単なる制限核9次元からPoisson延長の非一意性を推論しない。
+2. **Fl(3) の完全分類**：28次元・27次元の断面空間の具体基底を構成し、Schouten写像の全方程式を作る。対角 Cartan と古典 r-matrix の像が全体を尽くすかは**未証明**。incidenceをPoisson因子とする周囲のPoisson構造と、旗多様体固有のPoisson構造を比較する。
+3. **切断と相対モジュライ**：(P1)^3 の固定Sに関する一意延長を、Fl(3)の一般超平面切断Sや P2×P2 のincidenceに比較し、旗多様体の第二延長が存在する条件を決定する。単なる制限核9次元からPoisson延長の非一意性を推論しない。
 4. **境界と量子化**：全成分と包含が明確になった後に非被約構造、葉、Poisson双有理リンク、偏極付き量子化を分類する。nc-birat-3folds の共同研究成果をそのまま複製せず具体定理を参照する。
 
 ## 文書・検証と正本
