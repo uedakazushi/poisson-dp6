@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.4. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.5. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：切断・延長と分類問題}
 \author{}
-\date{2026年12月6日 \quad v0.4（研究草稿）}
+\date{2026年12月6日 \quad v0.5（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -36,7 +36,7 @@ Poisson構造がpencilから明示的に、しかも周囲のPoisson構造とし
 incidence因子への双ベクトル制限の9次元核、両因子から来る20次元のPoisson族、
 旗多様体上の対角Cartanによる非零Poisson構造を記述する。
 三重積上のPoisson概型の8既約成分という既存研究原稿の分類は別途出典を明示して引用し、
-四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元、Gaussian同型、27本の独立な二次式、13次元pencil既約成分、および固定滑らかな切断へのPoisson延長の集合としての一意性と特殊な二重点ファイバーを示す。さらにJacobi条件をPl\"ucker二次式の27次元部分空間で表し、二つのpencilからなる10次元の第二成分を決定する。全分類は未完である。
+四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元、Gaussian同型、27本の独立な二次式、13次元pencil既約成分、および固定滑らかな切断へのPoisson延長の集合としての一意性と特殊な二重点ファイバーを示す。さらにJacobi条件をPl\"ucker二次式の27次元部分空間で表し、二つのpencilからなる10次元の第二成分を決定する。階数6の二つの8次元放物型成分を確定し、対角トーラス固定部分の全概型も求める。全分類は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -581,6 +581,116 @@ $\Gr(4,W)$上の非優勢な線型射影の分類へ帰着する。
 存在や階数六・八のPoisson構造を排除するものではない。
 \end{remark}
 
+
+\subsection{階数六の二つの放物型成分}
+\label{sec:flagparabolic}
+基底\eqref{eq:flag-basis}を添字$0,\ldots,7$に改めて
+$e_i=f_{i+1}$とする。$W$は$yMx$によって
+$\operatorname{Mat}_3/\CC I\simeq\mathfrak{sl}_3$と同一視される。
+この順で$e_i$に対応する行列単位の添字は
+\[
+ (2,2),(1,1),(1,0),(2,0),(0,1),(2,1),(0,2),(1,2)
+\]
+である（行列の添字も0から始める）。
+
+\begin{theorem}\label{thm:parabolic}
+$G=\operatorname{PGL}_3$とし、
+\[
+ T_-=\langle e_2\wedge e_3,\ e_1\wedge e_5,\ e_0\wedge e_7\rangle,
+ \qquad
+ T_+=\langle e_4\wedge e_6,\ e_0\wedge e_5,\ e_1\wedge e_7\rangle
+\]
+を$\wedge^2W$の三次元線型部分空間とする。
+$\mathcal P_\pm=\overline{G\cdot T_\pm}$は相異なる8次元の
+Poisson既約成分であり、一般点で滑らか、一般元のGaussian階数は6である。
+階数6の部分における支持空間はそれぞれ平面、直線を安定化する
+極大放物部分代数であり、双対性は二成分を交換する。
+\end{theorem}
+\begin{proof}
+$T_-$の三つの基底二形式は分解可能であり、互いの外積は
+それぞれ添字集合
+$\{1,2,3,5\},\{0,2,3,7\},\{0,1,5,7\}$
+に対応する。これらに対して$L$が零となることは、
+命題\ref{prop:plucker}の四行行列式を基底の多項式で展開して確認できる。
+実際、最初の集合の四断面は$c,1,ac,a$からなる。
+第二と第三の集合についても計算は付属コードに含めた。
+よって$T_-$全体はPoissonである。転置（旗の双対性）で$T_+$へ移る。
+作用とJacobi写像の同変性により$\mathcal P_\pm$はPoisson概型の
+既約閉部分集合である。
+各三つの係数が非零なら、相異なる六つの基底ベクトルの外積の和なので階数6となる。
+
+成分性は次の有限計算で証明する。
+各$T_\pm$の表示順の三基底の係数を$(1,2,3)$とした点$\eta_\pm$で、
+Jacobi微分行列$J_\pm$および作用族$G\times T_\pm$の微分行列$D_\pm$を作る。
+後者の最初の8列は、行列単位$E_{ij}$（$i\ne j$、辞書式順）、
+次に$\operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1)$
+による随伴作用の微分、最後の3列は$T_\pm$の基底である。
+$D_\pm$の行は$\wedge^2W$の辞書式基底、
+$J_\pm$の行は定理\ref{thm:flaggauss}と同じ単項式順である。
+添字は0から始める。次の非零小行列式（法101）が得られる。
+\[
+\begin{array}{c|rr}
+ &J_\pm\ (20\times20)&D_\pm\ (8\times8)\\ \hline
+ -&52&14\\
+ +&66&84
+\end{array}
+\]
+$J_-$の行は
+$0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,25,26$、
+列は
+$0,1,2,3,4,5,7,8,9,11,12,14,16,17,18,19,20,23,24,25$。
+$J_+$の行は
+$0,2,3,4,5,6,8,9,10,11,12,13,14,15,17,18,20,25,26,28$、
+列は
+$0,1,2,3,5,6,7,8,9,10,11,13,14,15,16,18,20,21,22,27$。
+$D_-$の行は$0,1,2,6,7,8,10,13$、
+$D_+$の行は$0,2,3,4,7,11,12,23$、
+両者の列は$0,1,2,3,4,6,7,9$である。
+付属コードはこれらの行列を整数で構成し、有理数上で
+$\operatorname{rank}J_\pm=20,\operatorname{rank}D_\pm=8$も再現する。
+従って作用族の像は8次元以上であり、Poisson接空間は8次元以下である。
+等号が成立し、その点の局所環は正則、対応する$\mathcal P_\pm$は
+一意の通過成分である。
+
+最後に、階数6の$T_-$の元の支持は
+$\langle e_0,e_1,e_2,e_3,e_5,e_7\rangle$、
+$T_+$の元の支持は
+$\langle e_0,e_1,e_4,e_5,e_6,e_7\rangle$。
+行列表示ではそれぞれ第一座標を除いた平面と第一座標直線を安定化する
+放物部分代数である。二種類の放物部分代数の集合は
+それぞれ射影的な$\PP^2$型の$G$軌道であり、
+$\Gr(6,W)$内の相異なる閉集合である（直線の安定化群と
+平面の安定化群は内自己同型で共役でない）。
+階数6の開集合上の支持写像は正則であるため、
+$\mathcal P_\pm$の階数6の部分の支持はそれぞれの閉軌道内にある。
+従って二成分は異なる。既存二成分とも階数で区別される。
+\end{proof}
+
+\subsection{対角トーラス固定部分の全概型}
+\begin{proposition}\label{prop:torusfixed}
+対角トーラス$T\subset G$について、
+$\Pois(F)^T$は3個の二次元線型空間の被約和である。
+共通部分は一次元直線であり、固定部分にGaussian階数6以上の点はない。
+\end{proposition}
+\begin{proof}
+$W$の重みは零（重複度2）と6根である。
+従って$(\wedge^2W)^T$の元は一意的に
+\[
+ z_0 e_0\wedge e_1+z_1 e_2\wedge e_4+
+ z_2 e_3\wedge e_6+z_3 e_5\wedge e_7
+\]
+と書ける。Gaussian写像で移した一形式のFrobenius係数を展開すると、
+非零係数は$4z_1(z_2-z_3),8z_1z_2,4z_2(z_1+z_3)$
+である（順序を除く）。従って係数イデアルは
+$(z_1z_2,z_1z_3,z_2z_3)$であり、これは
+\[
+ (z_1,z_2)\cap(z_1,z_3)\cap(z_2,z_3)
+\]
+に等しい。各成分では高々二つの基底二形式が非零なので階数は高々4。
+\end{proof}
+この固定部分の計算は全成分の分類ではない。
+特にトーラス極限では階数が下がり得るので、階数8の解を排除しない。
+
 \section{残る完全分類の問題}
 \label{sec:open}
 \begin{question}
@@ -589,7 +699,7 @@ $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾�
 まず命題\ref{prop:84}の$(10,64,10)$分解を用いて混合テンソルの階数で層別化する。
 \end{question}
 \begin{question}
-定理\ref{thm:flaggauss}の27本の二次式から、13次元pencil成分と10次元成分以外の全成分を分類せよ。まず命題\ref{prop:plucker}の階数四の支持空間を分類し、次に階数六・八の有無を決める。
+定理\ref{thm:flaggauss}の27本の二次式から、13次元pencil成分、10次元成分、二つの8次元放物型成分以外の全成分を分類せよ。まず命題\ref{prop:plucker}の階数四の支持空間を分類し、階数六の他成分と階数八の有無を決める。
 Lie代数$r$-matrixの像で尽くされるかどうかは予断しない。
 \end{question}
 \begin{question}
