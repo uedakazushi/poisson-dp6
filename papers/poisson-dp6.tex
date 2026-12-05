@@ -1,0 +1,281 @@
+% 2026-12-06 / v0.1. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{question}[theorem]{問題}
+\renewcommand{\proofname}{証明}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Fl}{Fl}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\pr}{pr}
+\title{次数6のdel Pezzo多様体上のPoisson構造：切断・延長と分類問題}
+\author{}
+\date{2026年12月6日 \quad v0.1（研究草稿）}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+複素数上の滑らかな次数6のdel Pezzo多様体のPoisson構造の分類を目標とする。
+三重積 $(\PP^1)^3$ の滑らかな$(1,1,1)$因子を固定すると、その上の全ての
+Poisson構造がpencilから明示的に、しかも周囲のPoisson構造として一意に延長されることを証明する。
+また$\PP^2\times(\PP^2)^\vee$上の双ベクトル場の84次元分解、
+incidence因子への双ベクトル制限の9次元核、両因子から来る20次元のPoisson族、
+旗多様体上の対角Cartanによる非零Poisson構造を記述する。
+三重積上のPoisson概型の8既約成分という既存研究原稿の分類は別途出典を明示して引用し、
+未解決の旗多様体と四次元積の完全分類を証明済みとは扱わない。
+\end{abstract}
+
+\section{Introduction}
+Fujitaによる分類とKuznetsov--Prokhorovの定理
+\cite[Theorem 1.2(vi)]{KuznetsovProkhorov2023}により、次数6の
+滑らかな非錐型del Pezzo多様体は、次元が2,3,4の場合、
+次数6曲面、$(\PP^1)^3$、incidence三様体$\Fl(3)$、
+および$\PP^2\times\PP^2$という模型で扱える。
+次数6曲面は三重積またはincidence三様体の滑らかな偏極超平面切断である。
+本研究の目標は各固定多様体上のスキーム
+\[
+ \Pois(X)=\{ \pi\in H^0(X,\wedge^2T_X)\mid [\pi,\pi]=0\}
+\]
+の全既約成分と幾何学的な構成、切断に伴う制限と延長、
+自己同型商および量子化との関係を決めることである。
+
+射影Poisson多様体の一般論と既知の分類の概観については
+Pym \cite{Pym2018} を参照する。
+旗多様体に関係する特定のPoisson族とその葉については
+Lu--Mouquin \cite{LuMouquin2017} が研究している。
+それらはここで目標とする\emph{全}Poisson概型の既約成分分類と同義ではない。
+
+既存の研究リポジトリ
+\url{https://github.com/uedakazushi/nc-birat-3folds}
+の\texttt{monograph/classification\_cube.tex}には、
+$(\PP^1)^3$について被約台の8成分（アフィン次元13が1、
+10が3、9が4）と各成分の一般点での被約性の証明が記載されている。
+本稿ではこれを既存原稿に記載された入力として扱う。
+この結果の全証明を本稿で独立再検証したわけではなく、
+文献上の新規性とJacobiイデアル全体の根基性は未確認である。
+
+本稿ではまず、固定した次数6曲面についてpencilによるPoisson延長を直接証明する。
+次に四次元積上の双ベクトル場の表現論的分解を計算し、
+incidence因子への制限に現れる9次元の核を求める。
+最後に旗多様体上の具体的なPoisson族と未解決の完全分類問題を述べる。
+
+\section{三重積と固定した次数6曲面のPoisson延長}
+\label{sec:cube}
+$Q=(\PP^1)^3$、$L=\OO_Q(1,1,1)$とする。$-K_Q=L^{\otimes2}$であり、
+\[
+ \wedge^2T_Q\simeq\Omega_Q^1\otimes(-K_Q)
+ =\Omega_Q^1\otimes L^{\otimes2}.
+\]
+この同型を固定する。$s\in H^0(Q,L)$は零因子$S=(s=0)$が滑らかなものとする。
+
+\begin{theorem}[固定超平面因子の一意Poisson延長]
+\label{thm:extension}
+$p\in H^0(S,-K_S)$の任意の元に対して、$S$をPoisson部分多様体とし、
+$S$に$p$を誘導する$\pi\in H^0(Q,\wedge^2T_Q)$で
+$[\pi,\pi]=0$を満たすものが一意に存在する。
+正規化を一つ固定すると、この延長は$p$について線型である。
+具体的には$p$を$t|_S$と同一視して、
+\[
+ \omega_{s,t}=s\,dt-t\,ds
+ \in H^0(Q,\Omega_Q^1\otimes L^{\otimes2})
+\]
+に対応する双ベクトル$\pi_{s,t}$がその延長である。
+\end{theorem}
+\begin{proof}
+短完全列$0\to\OO_Q\xrightarrow{s}L\to L|_S\to0$、
+$H^1(Q,\OO_Q)=0$および随伴公式$-K_S=L|_S$によって
+\[
+ H^0(Q,L)/\CC s\xrightarrow{\sim}H^0(S,-K_S).
+ \tag{2.1}
+\]
+局所的に$L$を自明化したとき$\omega_{s,t}=s\,dt-t\,ds$と書ける。
+自明化を変えると式は遷移関数の二乗倍で変わるから大域的な
+捩れた一形式である。
+\[
+ d\omega_{s,t}=2\,ds\wedge dt,\qquad
+ \omega_{s,t}\wedge d\omega_{s,t}=0.
+\]
+三次元で体積形式との縮約を用いたJacobi恒等式は
+このFrobenius条件と同値であるため、$\pi_{s,t}$はPoissonである。
+
+$S$上では$\omega_{s,t}=-t\,ds$である。
+したがって$\pi_{s,t}^{\sharp}(ds)=0$が$S$上で成り立ち、
+$S$はPoisson部分多様体である。局所座標$(u,v,z)$で$S=(z=0)$とし、
+$L$と$K_Q$の自明化を選ぶと、誘導される双ベクトルは
+$t|_S$の定数倍の$\partial_u\wedge\partial_v$である。
+遷移関数は随伴同型に一致するので、全体として誘導される断面は
+$t|_S\in H^0(S,-K_S)$である。符号・非零定数は初めの縮約同型で調整する。
+よって存在と線型性は従う。
+
+一意性を示す。二つの大域双ベクトルが$S$をPoisson部分多様体とし、
+同じ双ベクトルを$S$に誘導すれば、$S$上での両者の
+$\wedge^2T_Q|_S$への制限は一致する。実際$S$上のPoisson接性により、
+両者は$\wedge^2T_S$に属する。
+差の核は
+\[
+ H^0(Q,\wedge^2T_Q\otimes L^{-1}).
+\]
+ところが接束の積分解から
+\[
+ \wedge^2T_Q\otimes L^{-1}\simeq
+ \OO_Q(1,1,-1)\oplus
+ \OO_Q(1,-1,1)\oplus
+ \OO_Q(-1,1,1),
+\]
+その大域断面は零である。ゆえに差は零、一意である。
+\end{proof}
+
+\begin{remark}
+$\dim H^0(S,-K_S)=7$である。したがって固定した$S$を
+Poisson部分多様体とする周囲のPoisson構造全体は、
+$\omega_{s,t}$を通じて7次元の線型空間と同一視できる。
+これは\emph{固定した}滑らかな$S$に関する主張であり、
+三重積の全Poisson概型がこの線型空間だけで尽きるという主張ではない。
+\end{remark}
+
+\section{四次元積の双ベクトルとincidence因子}
+\label{sec:product}
+$X=\PP^2\times(\PP^2)^\vee$とし、$M=\OO_X(1,1)$と置く。
+双対平面は抽象的には$\PP^2$と同型である。
+$F=\{x_0y_0+x_1y_1+x_2y_2=0\}\in|M|$は
+滑らかなincidence因子、すなわち$\Fl(3)$である。
+
+\begin{proposition}[双ベクトル場の次元]
+\label{prop:84}
+\[
+ H^0(X,\wedge^2T_X)\simeq
+ H^0(\PP^2,\OO(3))
+ \oplus(\mathfrak{sl}_3\otimes\mathfrak{sl}_3)
+ \oplus H^0((\PP^2)^\vee,\OO(3)).
+\]
+特にその次元は$10+64+10=84$である。
+また第一因子と第二因子の任意のPoisson双ベクトルの和はPoissonで、
+これらは20次元の線型部分空間をなす。
+\end{proposition}
+\begin{proof}
+$T_X=\pr_1^*T_{\PP^2}\oplus\pr_2^*T_{(\PP^2)^\vee}$に外冪の分解を適用する。
+$\wedge^2T_{\PP^2}=-K_{\PP^2}=\OO(3)$、
+$H^0(T_{\PP^2})=\mathfrak{sl}_3$とKünneth公式から主張の分解が従う。
+各二次元因子上では全双ベクトルが自動的にPoissonで、
+異なる因子上の双ベクトルのSchouten括弧は零であるから、
+任意の和もPoissonである。
+\end{proof}
+
+\begin{proposition}[incidence制限の9次元核]
+\label{prop:kernel}
+任意の双ベクトルを接性を課さずに制限する写像
+\[
+ H^0(X,\wedge^2T_X)\longrightarrow
+ H^0(F,(\wedge^2T_X)|_F)
+\]
+の核は9次元である。正確には
+\[
+ \ker(\mathrm{res})\simeq
+ H^0(\PP^2,T_{\PP^2}(-1))\otimes
+ H^0((\PP^2)^\vee,T_{(\PP^2)^\vee}(-1))
+ \simeq\CC^3\otimes\CC^3.
+\]
+\end{proposition}
+\begin{proof}
+$F\in|M|$なので
+\[
+ 0\to\wedge^2T_X\otimes M^{-1}
+ \to\wedge^2T_X\to(\wedge^2T_X)|_F\to0.
+\]
+従って核は左端の大域断面である。前命題の外冪分解を
+$\OO(-1,-1)$で捩ると、両端の純粋な外冪項は
+$\OO(2,-1)$および$\OO(-1,2)$となり、大域断面を持たない。
+混合項は$T_{\PP^2}(-1)\boxtimes T_{(\PP^2)^\vee}(-1)$である。
+Euler完全列
+\[
+ 0\to\OO_{\PP^2}(-1)\to\OO_{\PP^2}^{\oplus3}
+ \to T_{\PP^2}(-1)\to0
+\]
+および$H^1(\PP^2,\OO(-1))=0$から
+$H^0(T_{\PP^2}(-1))\simeq\CC^3$を得る。
+Künneth公式で結論が従う。
+\end{proof}
+
+\begin{remark}
+この9次元核は\emph{一般の双ベクトル場の制限}に関する核である。
+Poisson構造の延長が9次元だけ非一意になるという意味ではない。
+incidence因子をPoisson部分多様体とするためには接性という
+追加条件が必要であり、これとJacobi条件を同時に課す問題は未解決である。
+\end{remark}
+
+\section{旗多様体上の明示的Poisson構造}
+\label{sec:flag}
+$x_i$と$y_i$を互いに双対な斉次座標とする。
+$X$上のベクトル場
+\[
+ \begin{split}
+ h_0&=(x_0\partial_{x_0}-x_2\partial_{x_2})
+      -(y_0\partial_{y_0}-y_2\partial_{y_2}),\\
+ h_1&=(x_1\partial_{x_1}-x_2\partial_{x_2})
+      -(y_1\partial_{y_1}-y_2\partial_{y_2})
+ \end{split}
+\]
+は対角Cartanの作用を表す。
+
+\begin{proposition}
+\label{prop:cartan}
+$h_0\wedge h_1$は$X$上のPoisson構造であり、
+incidence因子$F=\Fl(3)$をPoisson部分多様体として保ち、
+$F$に非零のPoisson構造を誘導する。
+\end{proposition}
+\begin{proof}
+両ベクトル場は同一トーラス作用から来るので$[h_0,h_1]=0$である。
+従って
+\[
+ [h_0\wedge h_1,h_0\wedge h_1]
+ =2h_0\wedge h_1\wedge[h_0,h_1]=0.
+\]
+また各$h_i$はincidence多項式
+$f=\sum x_jy_j$を不変にするので$F$に接している。
+従ってその外積も$\wedge^2T_F$に制限される。
+旗多様体上には対角トーラスの二次元自由軌道が存在するので、
+外積は恒等的に零ではない。
+\end{proof}
+
+\begin{remark}
+これはLie代数作用による既知のPoisson構成の基本例であり、
+旗多様体の全Poisson構造の分類ではない。
+一般の$r$-matrixから得る構造との厳密な比較が必要である。
+\end{remark}
+
+\section{残る完全分類の問題}
+\label{sec:open}
+\begin{question}
+$\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
+各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
+まず命題\ref{prop:84}の$(10,64,10)$分解を用いて混合テンソルの階数で層別化する。
+\end{question}
+\begin{question}
+$H^0(\Fl(3),\wedge^2T_{\Fl(3)})$とそのSchouten括弧を具体的に求め、
+旗多様体の全Poisson概型を分類せよ。
+Lie代数$r$-matrixの像で尽くされるかどうかは予断しない。
+\end{question}
+\begin{question}
+滑らかな超平面切断$S\subset\Fl(3)$へのPoisson制限とその延長を決定し、
+定理\ref{thm:extension}の三重積の場合と比較せよ。
+双ベクトル制限の核とPoisson接性の違いを維持すること。
+\end{question}
+以上の問題について、現在の原稿は未完成であり完全分類を主張しない。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
