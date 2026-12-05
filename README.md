@@ -1,0 +1,19 @@
+# Poisson structures on degree-six del Pezzo varieties
+
+2026-12-06 / v0.1（研究中）
+
+**入口：** [研究方針](00_research_plan.md) → [研究ノート](notes/research_notes.md) → [日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
+
+複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型・既約成分・超平面切断への制限と延長を分類する。対象は次数6曲面、\((\mathbb P^1)^3\)、\(\mathrm{Fl}(3)\)、\(\mathbb P^2\times\mathbb P^2\)。Fujita分類の滑らかな非錐型を対象にし、特異・錐型への拡張は別問題。
+
+**初期の確実な成果：** \((\mathbb P^1)^3\) 上の固定した滑らかな \((1,1,1)\) 因子に対する全Poisson構造の明示的な一意延長を直接証明。\(\mathbb P^2\times\mathbb P^2\) の双ベクトル空間の84次元分解、incidence超平面への双ベクトル制限の9次元核、旗多様体の非零Poisson族も直接証明。詳細は主原稿。
+
+**既存研究（独立再証明未了）：** [nc-birat-3folds](https://github.com/uedakazushi/nc-birat-3folds) の [classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) は \((\mathbb P^1)^3\) のPoisson概型の被約台の8成分分類と一般点の被約性を記載。ここでは同分類を「既存原稿に証明あり」と扱い、本リポジトリでの全証明の検証済み主張とはしない。新規性・先行性も未確定。
+
+**最優先の未解決問題：** \(\mathbb P^2\times\mathbb P^2\) と \(\mathrm{Fl}(3)\) の全Poisson概型の既約成分・境界・非被約性の分類。既存分類と同じ固定複素多様体上の概型を先に分類し、自己同型群商は別に扱う。
+
+## 組版・確認
+
+TeX Live（LuaLaTeX, LuaTeX-ja, latexmk）、BibTeXを用いる。リポジトリ直下で `latexmk papers/poisson-dp6.tex`。PDFとSyncTeXは `build/` に出力し、Git追跡しない。VS CodeではLaTeX Workshop推奨のレシピを用いる。GitHub Actionsは追加・実行しない。
+
+研究正本はこのリポジトリの `main`。進展時には本研究の方針・ノート・本文を先に更新し、次に [research-hub](https://github.com/uedakazushi/research-hub) の研究一覧を更新する。
