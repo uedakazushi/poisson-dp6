@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.2. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.3. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：切断・延長と分類問題}
 \author{}
-\date{2026年12月6日 \quad v0.2（研究草稿）}
+\date{2026年12月6日 \quad v0.3（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -36,7 +36,7 @@ Poisson構造がpencilから明示的に、しかも周囲のPoisson構造とし
 incidence因子への双ベクトル制限の9次元核、両因子から来る20次元のPoisson族、
 旗多様体上の対角Cartanによる非零Poisson構造を記述する。
 三重積上のPoisson概型の8既約成分という既存研究原稿の分類は別途出典を明示して引用し、
-四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元と固定滑らかな切断へのPoisson延長が高々二つであることを示す。全分類は未完である。
+四次元積の分離20次元族が一般点で滑らかな既約成分であること、混合階数一の判定、旗多様体の双ベクトル空間28次元、Gaussian同型、27本の独立な二次式、13次元pencil既約成分、および固定滑らかな切断へのPoisson延長の集合としての一意性と特殊な二重点ファイバーを示す。全分類は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -55,7 +55,7 @@ Fujitaによる分類とKuznetsov--Prokhorovの定理
 
 射影Poisson多様体の一般論と既知の分類の概観については
 Pym \cite{Pym2018} を参照する。
-旗多様体に関係する特定のPoisson族とその葉については
+Benedetti--Faenzi--Muniz \cite{BFM2023} は等質多様体上の捩れた一形式のFrobenius二次式と射影埋込みからの制限を研究している。本稿の旗三様体は同論文のTheorem Bの列挙するcominusculeの場合ではない。\n旗多様体に関係する特定のPoisson族とその葉については
 Lu--Mouquin \cite{LuMouquin2017} が研究している。
 それらはここで目標とする\emph{全}Poisson概型の既約成分分類と同義ではない。
 
@@ -358,6 +358,121 @@ Frobenius式$\omega\wedge d\omega$は$c$の二次多項式で、
 Frobenius式は$c^2s^2\theta\wedge d\theta$なので$c=0$のみ。
 \end{proof}
 
+
+\subsection{滑らかな切断への延長の一意性と非被約ファイバー}
+\label{sec:flag-unique}
+\begin{theorem}\label{thm:flagunique}
+旗多様体の任意の滑らかな偏極超平面切断$S=(s=0)$に対し、
+Poisson構造の延長は集合として一意である。
+固定した$p\in H^0(S,-K_S)$上の延長ファイバーは、通常は被約一点であるが、
+$S$のトーラス不変な反標準双ベクトルの一次元空間上では二重点
+$\operatorname{Spec}\CC[\lambda]/(\lambda^2)$となる（零も含む）。
+\end{theorem}
+\begin{proof}
+$H^0(F,H)$は行列$A$を用いた$s_A=yAx$（scalar行列で割る）で表せる。
+$y x=y A x=0$の交叉が特異となる条件は、ある$\mu$について
+$(A-\mu)x=0,\ y(A-\mu)=0,\ yx=0$となることである。
+これは二つの双一次式の微分の線型従属条件である。
+$A$が相異なる三固有値を持つ場合は起こらない。
+重固有値のJordanブロックが非自明なら、そのブロックの固有ベクトルを
+$\ker(A-\mu)\cap\operatorname{im}(A-\mu)$から選べば左固有ベクトルと直交する。
+半単純で重固有値を持つ場合にも同じ固有空間内で直交する非零の左右固有ベクトルを選べる。
+ゆえに滑らかな場合に限って$A$は相異なる三固有値を持つ。
+対角化と定数の正規化後、密なアフィン座標
+\[
+ x=(1,a,b)^{\mathsf t},\quad y=(-b-ac,c,1)
+\]
+において$s=b+kac$、$k\ne0,1$と書ける。
+接触形式は$\theta=y\,dx=db+c\,da$である。
+$H^0(F,H)$の基底を
+\begin{equation}\label{eq:flag-basis}
+ (f_1,\ldots,f_8)=(b,ac,c,1,-ab-a^2c,a,-b^2-abc,bc)
+\end{equation}
+とする。これは九つの積$x_i y_j$から唯一の線型関係$yx=0$を除いたものである。
+
+命題\ref{prop:flagfiber}の形で延長候補を
+$\omega=s\,dt-t\,ds+\lambda s\theta$と書く。
+体積形式$da\wedge db\wedge dc=\theta\wedge d\theta$に対し、
+直接展開すると
+\[
+ \omega\wedge d\omega
+ =\lambda s\big((D-1)t+\lambda s\big)\,da\wedge db\wedge dc,
+ \qquad D=k a\partial_a+b\partial_b+(1-k)c\partial_c .
+\]
+実際、一次係数を$s$で割ると
+$\theta\wedge ds\wedge dt+(s\,dt-t\,ds)\wedge d\theta$となり、
+その体積係数が$(D-1)t$である。
+基底\eqref{eq:flag-basis}は$D$の固有基底で、その固有値は
+\[
+ 1,\ 1,\ 1-k,\ 0,\ 1+k,\ k,\ 2,\ 2-k
+\]
+である。$k\ne0,1$のため固有値1の空間はちょうど
+$\langle b,ac\rangle$であり、$(D-1)t$は残り六つの基底の張る空間に属する。
+一方$s$は固有値1なので、$\lambda\ne0$で
+$(D-1)t+\lambda s=0$となることはない。
+さらに固定した$t$について、係数イデアルは$\lambda$または$\lambda^2$である。
+具体的に$(D-1)t\ne0$なら独立な$s$と$(D-1)t$の係数から$\lambda=0$、
+$(D-1)t=0$なら$\lambda^2=0$である。
+密なチャートへの制限は大域断面に対して単射なので、これは概型としてのファイバー計算でもある。
+最後に$S$の対角トーラス作用は密な二次元軌道を持ち、
+$H^0(S,-K_S)$の不変部分は境界を零因子とする反標準断面の一次元空間である。
+この不変部分は$H^0(F,H)$の対角成分$\langle b,ac\rangle$を$\CC s$で割ったものに一致する。
+\end{proof}
+
+\begin{remark}
+この非被約ファイバーは固定した$S$への接性を課した制限写像に関するものであり、
+Poisson概型全体またはその成分が一般点で非被約であることを意味しない。
+\end{remark}
+
+\subsection{Gaussian座標とpencil既約成分}
+\label{sec:flaggauss}
+\begin{theorem}\label{thm:flaggauss}
+$W=H^0(F,H)$とおく。Gaussian写像
+\[
+ \gamma:\wedge^2W\longrightarrow H^0(F,\Omega_F^1(2H)),
+ \quad s\wedge t\longmapsto s\,dt-t\,ds
+\]
+は線型同型である。Poisson概型のJacobi二次式はこの座標において
+27本の線型独立な二次式となる。
+pencil族$\gamma(\{s\wedge t\})$は13次元の既約成分であり、
+その一般点でPoisson概型は滑らかである。
+\end{theorem}
+\begin{proof}
+基底\eqref{eq:flag-basis}を固定し、$g_{ij}=f_i\,df_j-f_j\,df_i$
+を$(i,j)$の辞書式順序で並べる。
+係数三成分を$(a,b,c)$の指数の辞書式昇順に展開し、
+現れる単項式を全列で合併して得た係数行列の階数は28である。
+この計算は付属の\texttt{computations/check\_flag.py}の整数係数生成と
+有理数行消去による（以下も同じ）。
+密チャート上の制限が単射で、定理\ref{thm:flagsections}より余域も28次元なので、
+$\gamma$は同型である。
+一形式の係数をベクトル$u$と書くとJacobi式は
+$u\cdot\operatorname{curl}u$である。
+その偏極$u\cdot\operatorname{curl}v+v\cdot\operatorname{curl}u$を
+$g_{ij}$の全ての非順序対（重複を含む）で展開した係数行列の階数は27である。
+大域的な余域$H^0(F,2H)$も27次元である。
+
+非零分解可能二形式の錐は$\Gr(2,8)$上のアフィン錐なので既約で次元13であり、
+その像はFrobenius条件を満たす。成分性を示すため
+\[
+ s=\sum_{i=1}^8 i f_i,\qquad
+ t=2f_1+f_2-f_3+3f_4+2f_6+4f_7-3f_8
+\]
+を取る。$w=\gamma(s\wedge t)$でのJacobi微分の列は
+$w\cdot\operatorname{curl}g_{ij}
++g_{ij}\cdot\operatorname{curl}w$である。
+上記係数順序の行列（添字は0から始める）について、
+行$0,\ldots,14$、列
+\[
+ 0,1,2,3,4,7,8,9,10,13,14,15,18,19,22
+\]
+の15次小行列式は$101$を法として35である。
+従って微分階数は15以上、接空間次元は13以下である。
+13次元の既約錐を含むことから等号であり、
+局所環は正則、錐は一意の通過成分である。
+従ってその錐は既約成分で、一般点で滑らかである。
+\end{proof}
+
 \section{残る完全分類の問題}
 \label{sec:open}
 \begin{question}
@@ -366,13 +481,11 @@ $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾�
 まず命題\ref{prop:84}の$(10,64,10)$分解を用いて混合テンソルの階数で層別化する。
 \end{question}
 \begin{question}
-$H^0(\Fl(3),\wedge^2T_{\Fl(3)})$とそのSchouten括弧を具体的に求め、
-旗多様体の全Poisson概型を分類せよ。
+定理\ref{thm:flaggauss}の27本の二次式から、pencil成分以外の全成分を分類せよ。
 Lie代数$r$-matrixの像で尽くされるかどうかは予断しない。
 \end{question}
 \begin{question}
-滑らかな超平面切断$S\subset\Fl(3)$へのPoisson制限とその延長を決定し、
-定理\ref{thm:extension}の三重積の場合と比較せよ。
+旗多様体の特異な超平面切断へのPoisson制限とその延長を決定し、定理\ref{thm:flagunique}の滑らかな場合と比較せよ。
 双ベクトル制限の核とPoisson接性の違いを維持すること。
 \end{question}
 以上の問題について、現在の原稿は未完成であり完全分類を主張しない。

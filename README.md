@@ -1,6 +1,6 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-06 / v0.2（研究中）
+2026-12-06 / v0.3（研究中）
 
 **入口：** [研究方針](00_research_plan.md) → [研究ノート](notes/research_notes.md) → [日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
@@ -10,12 +10,14 @@
 
 **既存研究（独立再証明未了）：** [nc-birat-3folds](https://github.com/uedakazushi/nc-birat-3folds) の [classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) は \((\mathbb P^1)^3\) のPoisson概型の被約台の8成分分類と一般点の被約性を記載。ここでは同分類を「既存原稿に証明あり」と扱い、本リポジトリでの全証明の検証済み主張とはしない。新規性・先行性も未確定。
 
-**現在の追加成果：** 四次元積の分離20次元族は一般点で滑らかな既約成分（滑らかな偏極三次曲線の無限小自己同型消滅による）。混合階数1は両純粋項の保存ベクトル場で必要十分判定。旗多様体では h0(∧²T)=28、h0(∧³T)=27、h0(∧²T(-H))=1。固定滑らかな超平面切断への双ベクトル延長は一次元アフィン直線、Poisson延長はpencilを含み高々2個、零の延長は零のみ（接触形式による）。
+**現在の追加成果：** 四次元積の分離20次元族は一般点で滑らかな既約成分（滑らかな偏極三次曲線の無限小自己同型消滅による）。混合階数1は両純粋項の保存ベクトル場で必要十分判定。旗多様体では h0(∧²T)=28、h0(∧³T)=27、h0(∧²T(-H))=1。固定滑らかな超平面切断への双ベクトル延長は一次元アフィン直線、Poisson延長は集合として常に一意。旗多様体のGaussian写像 ∧²H0(H)→H0(Ω¹(2H)) が同型、Jacobi二次式27本が線型独立、13次元pencil錐が一般点で滑らかな既約成分であることを証明。整数係数・有理数の階数計算28,27,15を実行し、15次小行列式 mod101=35を確認。固定滑らかなSへのPoisson延長は集合として常に一意、トーラス不変反標準断面の一次元空間上だけファイバーが二重点、他は被約一点（主原稿 §4）。
 
 **最優先の未解決問題：** \(\mathbb P^2\times\mathbb P^2\) と \(\mathrm{Fl}(3)\) の全Poisson概型の既約成分・境界・非被約性の分類。既存分類と同じ固定複素多様体上の概型を先に分類し、自己同型群商は別に扱う。
 
 ## 組版・確認
 
 TeX Live（LuaLaTeX, LuaTeX-ja, latexmk）、BibTeXを用いる。リポジトリ直下で `latexmk papers/poisson-dp6.tex`。PDFとSyncTeXは `build/` に出力し、Git追跡しない。VS CodeではLaTeX Workshop推奨のレシピを用いる。GitHub Actionsは追加・実行しない。
+
+有限検算：Python 3 + SymPyで `python computations/check_flag.py`。Gaussian rank 28、pencil Jacobi rank 15、小行列式 mod 101 = 35、Jacobi quadratic rank 27を確認済み。LuaLaTeX組版・独立査読は未実施。
 
 研究正本はこのリポジトリの `main`。進展時には本研究の方針・ノート・本文を先に更新し、次に [research-hub](https://github.com/uedakazushi/research-hub) の研究一覧を更新する。
