@@ -1,0 +1,232 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.14. 二次元Lie作用の分類と二つの十六次元成分。
+\subsection{二次元Lie作用と円錐曲線・三角形型成分}
+\label{sec:product-conic-triangle}
+
+\[
+ H_x=-a\partial_a-2b\partial_b,\qquad
+ E_x=\partial_a+a\partial_b,\qquad E_y=\partial_c,
+ \qquad A_0=H_x\wedge E_x=(2b-a^2)\partial_a\wedge\partial_b
+\]
+と置く。三つのパラメータ $\alpha,\lambda,\beta$ に対して
+\begin{align}
+ \label{eq:product-conic-triangle-family}
+ \rho_{\alpha,\lambda,\beta}
+ ={}&\alpha a(2b-a^2)\partial_a\wedge\partial_b
+       +\lambda cd\partial_c\wedge\partial_d\notag\\
+    &+H_x\wedge(-\alpha c\partial_c+\lambda d\partial_d)
+       +\beta E_x\wedge E_y
+\end{align}
+と定め、この三次元線型空間を $L_{CT}$ と書く。
+
+\begin{theorem}[円錐曲線・三角形型の二成分]
+\label{thm:product-conic-triangle-components}
+$L_{CT}$ の全ての元は大域Poisson構造である。
+\[
+ \mathcal L_{CT}=\overline{G\cdot L_{CT}},\qquad
+ \mathcal L_{TC}=\operatorname{swap}(\mathcal L_{CT})
+\]
+は、それぞれ $\Pois(X)_{\mathrm{red}}$ の十六次元既約成分であり、互いに異なる。
+全Poisson概型の一般点は滑らかである。
+一般元のPoisson階数は四、混合階数は二である。
+$\mathcal L_{CT}$ の一般元では、第一純粋三次曲線は滑らかな円錐曲線と
+それに異なる二点で交わる直線の和、第二純粋三次曲線は三角形である。
+$\mathcal L_{TC}$ では二つの型を交換する。
+\end{theorem}
+\begin{proof}
+各項は大域二重ベクトルである。
+$H_y=-c\partial_c+\mu d\partial_d$、$B_0=H_y\wedge E_y$ と置き、
+\[
+ C_\mu=aA_0-cB_0+H_x\wedge H_y,
+ \qquad D=E_x\wedge E_y
+\]
+と書くと、$\rho_{\alpha,\alpha\mu,\beta}=\alpha C_\mu+\beta D$ である。
+$[H_x,E_x]=E_x$, $[H_y,E_y]=E_y$、
+\[
+ [H_x,aA_0]=0,\quad [E_x,aA_0]=A_0,
+ \qquad [H_y,-cB_0]=0,\quad [E_y,-cB_0]=-B_0
+\]
+を用いると、$[C_\mu,C_\mu]=[C_\mu,D]=[D,D]=0$ が直接従う。
+従って稠密開集合 $\alpha\ne0$ でJacobi恒等式を満たし、
+多項式恒等式なので全パラメータで成立する。
+Pfaffianは
+\[
+ \operatorname{Pf}(\rho_{\alpha,\lambda,\beta})
+ =\lambda d(2b-a^2)(\alpha ac+\beta)
+\]
+であるから一般階数は四であり、混合階数は $\alpha\beta\ne0$ で二である。
+純粋三次曲線の型も表示から分かる。
+
+$\rho_{1,3,1}$ におけるJacobi微分と、三つの族方向および
+十六個の群方向からなる微分の階数は
+\[
+ \operatorname{rank}J=68,\qquad \operatorname{rank}D=16
+\]
+である。\texttt{check\_product\_conic\_triangle.py} は、全てのJacobi係数と
+$JD=0$ を整数上で検証し、両階数の下界を与える小行列式
+$12,26$ を mod $101$ で再生成する。
+階数の和が $84$ なので両階数は厳密に確定する。
+従って $\rho_{1,3,1}$ はPoissonスキームの十六次元の滑らかな点であり、
+既約な $G\cdot L_{CT}$ の閉包はその既約成分に一致する。
+因子交換により同様の結論を得る。
+三直線の積で表される三次形式の集合は閉じているため、
+両成分の一般純粋三次曲線の型の相違から二成分は一致しない。
+また接空間次元十六の認証点には十七次元以上の既約成分は通らず、
+既存の十六次元成分 $\mathcal E_{-1,x},\mathcal E_{-1,y}$ は
+一方の純粋成分が恒等的に零である。
+従って両成分は、それまでの全ての成分とも異なる。
+\end{proof}
+
+\begin{lemma}[平面上の二次元非可換作用]
+\label{lem:product-affine-plane-types}
+$H,E\in\mathfrak{sl}_3$ が $[H,E]=E$, $H\wedge E\ne0$ を満たすとする。
+射影座標変更後の対は、次のいずれかである。
+\[
+\begin{array}{c|c|c|c}
+ \text{型}&H&E&H\wedge E\text{ の係数}\\\hline
+ P&-a\partial_a-2b\partial_b&\partial_a+a\partial_b&2b-a^2\\
+ D_\mu\ (\mu\ne0)&-a\partial_a+\mu b\partial_b&\partial_a&-\mu b\\
+ J_0&-a\partial_a+\partial_b&\partial_a&-1\\
+ J_{-1}&-a\partial_a-b\partial_b+b\partial_a&\partial_a&b
+\end{array}
+\]
+$P$ では $E$ は主冪零、残る三型では階数一冪零である。
+$J_0,J_{-1}$ は、それぞれ $D_\mu$ の $\mu\to0,-1$ における共役極限である。
+\end{lemma}
+\begin{proof}
+$\exp(t\operatorname{ad}H)E=e^tE$ なので、
+$E$ の行列の固有値は任意の非零スカラー倍で不変であり、全て零である。
+従って $E$ は冪零で、その非零Jordan型は $(3)$ または $(2,1)$ である。
+主冪零型では $E=\partial_a+a\partial_b$ とでき、解 $H$ は
+$H_P+uE+v\partial_b$ の形である。
+$E,\partial_b$ による共役で後二項を除去できるので、$P$ の一型となる。
+
+階数一の場合は $E=\partial_a$ とでき、$[H,E]=E$ を係数比較すると
+\[
+ H=-a\partial_a+\mu b\partial_b+u\partial_a+v\partial_b+w b\partial_a
+\]
+である。$u$ は $E$ による共役で除去できる。
+$\mu\ne0,-1$ では $\partial_b,b\partial_a$ による共役で
+$v,w$ も除去できる。
+$\mu=0$ では $w$ を除去でき、$v=0$ は $H\wedge E=0$ となるので除外される。
+$v\ne0$ は $b$ のスカラー変更で一と規格化でき、$J_0$ を得る。
+$\mu=-1$ では $v$ を除去でき、$w=0$ は $D_{-1}$、
+$w\ne0$ は規格化して $J_{-1}$ となる。
+
+$D_\mu$ に $\exp(\mu^{-1}\operatorname{ad}\partial_b)$ を作用させると
+$H$ は $-a\partial_a+\mu b\partial_b+\partial_b$ となる。
+これが $\mu\to0$ で $J_0$ に近づく。
+同様に $\exp(- (\mu+1)^{-1}\operatorname{ad}(b\partial_a))$ により
+$H$ は $-a\partial_a+\mu b\partial_b+b\partial_a$ となり、
+$\mu\to-1$ で $J_{-1}$ に近づく。
+いずれも $E$ は変わらない。
+\end{proof}
+
+\begin{proposition}[主冪零・階数一対の境界]
+\label{prop:product-principal-minimal-boundary}
+一方の因子が型 $P$、他方が $D_\mu,J_0,J_{-1}$ である二次元非可換Lie作用の
+外積は、順序に応じて $\mathcal L_{CT}$ または $\mathcal L_{TC}$ に属する。
+\end{proposition}
+\begin{proof}
+第一因子を $P$、第二因子を $D_\mu$ とする。
+\[
+ \pi_{\mathrm{aff}}=(H_x+H_y)\wedge(E_x+E_y)
+ =A_0+B_0+H_x\wedge E_y-E_x\wedge H_y
+\]
+と置く。$\varepsilon\ne0$ のとき、
+$\varepsilon C_\mu+\varepsilon^{-1}D\in L_{CT}$ に
+\[
+ \exp(\varepsilon^{-1}\operatorname{ad}E_x)
+ \exp(-\varepsilon^{-1}\operatorname{ad}E_y)
+\]
+を作用させると、正確に
+\[
+ \pi_{\mathrm{aff}}+\varepsilon C_\mu
+\]
+を得る。実際、$aA_0$ と $-cB_0$ からそれぞれ
+$\varepsilon^{-1}A_0,\varepsilon^{-1}B_0$ が生じ、
+$H_x\wedge H_y$ の変換によって現れる
+$-\varepsilon^{-2}D$ が元の $\varepsilon^{-1}D$ と相殺する。
+従って $\varepsilon\to0$ の極限は $\mathcal L_{CT}$ に属する。
+$J_0,J_{-1}$ は補題\ref{lem:product-affine-plane-types}の共役極限を用い、
+同成分の閉性によって処理する。
+因子を交換すれば残る場合も従う。
+\end{proof}
+
+\begin{lemma}[二次元可換作用のCartan極限]
+\label{lem:product-abelian-cartan-limit}
+$Z,Y\in H^0(X,T_X)$ が可換であり、
+$Z_x\wedge Y_x\ne0$, $Z_y\wedge Y_y\ne0$ とする。
+このとき $Z\wedge Y\in\mathcal Z_{TT}$ である。
+\end{lemma}
+\begin{proof}
+各因子の二次元可換部分代数 $\mathfrak a\subset\mathfrak{sl}_3$ を考える。
+$\mathfrak a$ が最小多項式の次数三の行列 $M$ を含むならば、
+その中心化代数は $M,M^2-\operatorname{tr}(M^2)I/3$ で張られ、
+$\mathfrak a$ に等しい。
+$M$ を相異なる三固有値を持つ行列へ変形し、固定した線型結合で
+$Z_i,Y_i$ も同時に変形すれば、順序付き可換対をCartan内の対へ変形できる。
+
+全ての元が非正則の場合を考える。
+もし非冪零元があれば、それは固有空間の次元が $(2,1)$ の半単純元である。
+その二次元固有空間上に制限した独立な可換元が非スカラーならば、
+一般線型結合の最小多項式は次数三となる。
+制限がスカラーならば元の二つの行列は従属する。従ってこの場合は起こらない。
+よって全ての元が冪零であり、可換性により同時に狭義上三角化できる。
+\[
+ M=xE_{12}+yE_{23}+zE_{13}
+\]
+が正則である条件は $xy\ne0$ なので、二次元線型空間 $\mathfrak a$ 上で
+$xy$ が恒等的に零であることから、$x$ または $y$ が恒等的に零である。
+従って $\mathfrak a$ は、共通像を持つ
+$\langle E_{12},E_{13}\rangle$ または共通核を持つ
+$\langle E_{13},E_{23}\rangle$ に共役である。
+共通像の場合は二つの射影ベクトル場が各点で平行であり、
+$Z_i\wedge Y_i\ne0$ に反する。
+共通核の場合は
+\[
+ E_{13}+tE_{11},\qquad E_{23}+tE_{22}
+\]
+が可換であり、$t\ne0$ ではCartanを張る。
+スカラー行列は射影作用に影響しないので、必要なら各行列の跡を引く。
+固定した可逆線型結合で元の順序付き対を近似できる。
+
+両因子の変形を独立に行うと、一般のパラメータで
+$Z\wedge Y$ は二つのCartanの直和上の定数二重ベクトルとなる。
+その閉包が $\mathcal Z_{TT}$ に含まれることから結論を得る。
+\end{proof}
+
+\begin{theorem}[厳密半安定部分の成分への完全な帰属]
+\label{thm:product-bipure-strict-semistable-exhaustive}
+$\pi=A+R+B$ を $\pi^2=0$, $A\ne0$, $B\ne0$ を満たすPoisson構造とし、
+$\mathcal F$ をその飽和接葉層とする。
+$H^0(X,\mathcal F)\ne0$ ならば
+\[
+ \pi\in
+ \mathcal R_\triangle\cup\mathcal Z_{TT}\cup\mathcal C
+ \cup\mathcal L_{CT}\cup\mathcal L_{TC}.
+\]
+ここで $\mathcal C$ は主冪零・主冪零型の非可換外積を含む十七次元成分である。
+従って双純粋階数二の場合に未分類として残るのは、
+全ての豊富な偏極に関して安定な接葉層を持つ場合だけである。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:product-bipure-tangent-dichotomy}により、
+$\mathcal R_\triangle$ に既に入る場合を除き、$\mathcal F\simeq\OO_X^2$ である。
+従って二次元Lie代数の基底の外積として $\pi$ を表せる。
+可換の場合は補題\ref{lem:product-abelian-cartan-limit}を適用する。
+
+非可換の場合は、定数倍を吸収して
+$\pi=(H_x+H_y)\wedge(E_x+E_y)$、$[H_i,E_i]=E_i$ と書ける。
+$A,B\ne0$ なので、各因子への射影は二次元Lie代数として単射であり、
+補題\ref{lem:product-affine-plane-types}が適用できる。
+両方が $P$ ならば単一の $G$ 軌道に属し、これは成分 $\mathcal C$ の構成点である。
+一方だけが $P$ ならば命題\ref{prop:product-principal-minimal-boundary}を適用する。
+両方が階数一型ならば、$E_x+E_y$ は二つの階数一冪零場の和であり、
+\[
+ [E_x+E_y,\pi]=0,\qquad (E_x+E_y)\wedge\pi=0.
+\]
+従って補題\ref{lem:product-nilpotent-pair-slice}から
+$\pi\in\mathcal R_\triangle$ となる。
+これで全ての二次元Lie代数と全ての因子型を尽くした。
+\end{proof}

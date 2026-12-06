@@ -1,0 +1,261 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.14. 独立した数学的読解を経た証明。
+\subsection{還元既約な純粋三次曲線を持つ階数二構造}
+\label{sec:product-irreducible-pure-net}
+
+以下で射影ベクトル場 $v_M$ は行列 $M\in\mathfrak{sl}_3$ の
+点への無限小作用とする。この規約では
+$[v_M,v_N]=-v_{[M,N]}$ である。
+
+\begin{lemma}[残差行列の二つの条件]
+\label{lem:product-residue-matrices}
+$P,Q\in\mathfrak{sl}_3(\CC)$ が
+\[
+ [P,Q]=Q,\qquad v_P\wedge v_Q=0,\qquad Q\ne0
+\]
+を満たすなら、$P$ は半単純で、その固有値は
+$2/3,-1/3,-1/3$ である。
+\end{lemma}
+\begin{proof}
+$[P,Q^j]=jQ^j$ なので $\operatorname{tr}(Q^j)=0$ ($j=1,2,3$)。
+従って $Q$ は冪零である。
+もし $Q=E_{12}+E_{23}$ が正則冪零なら、$[P,Q]=Q$ の一般解は
+\[
+ P=\operatorname{diag}(1,0,-1)+bQ+cQ^2.
+\]
+$y=(y_1,y_2,y_3)^t$ に対して
+\[
+ \det(y,Py,Qy)=2y_1y_3^2-y_2^2y_3+cy_3^3
+\]
+となり、$v_P\wedge v_Q=0$ に反する。
+従って $Q$ は階数一であり、共役によって $Q=E_{12}$ とできる。
+このとき $[P,Q]=Q$ と $\operatorname{tr}P=0$ は
+\[
+ P=\begin{pmatrix}a&b&c\\0&a-1&0\\0&e&1-2a\end{pmatrix}
+\]
+と同値であり、
+\[
+ \det(y,Py,Qy)=e y_2^3+(2-3a)y_2^2y_3.
+\]
+従って $a=2/3$, $e=0$。
+得られる行列は $-\frac13 I+e_1(1,b,c)$ であり、主張が従う。
+\end{proof}
+
+\begin{lemma}[既約三次曲線上の対数的接続]
+\label{lem:product-cubic-log-connection}
+$E\subset\PP^2$ を還元既約三次曲線とする。
+\begin{enumerate}
+\item $\pi_1(\PP^2\setminus E)\simeq\mathbb{Z}/3$ であり、$E$ の滑らかな点の
+正の meridian がこれを生成する。
+\item $\Omega\in H^0(\PP^2,\Omega^1_{\PP^2}(E))\otimes\mathfrak{sl}_3$
+が平坦、すなわち $d\Omega+\Omega\wedge\Omega=0$ を満たし、
+$E$ の滑らかな部分で対数的なら、$\Omega=0$ である。
+\end{enumerate}
+ここで対数的とは、局所座標 $E=\{t=0\}$ において $ds/t$ の係数が
+$t=0$ 上で消えることをいう。特異点における正則な葉層や対数的束は仮定しない。
+\end{lemma}
+\begin{proof}
+還元既約三次曲線は滑らか、節点型、尖点型のいずれかである。
+Nori の Introduction の帰結
+\cite[p.~307; \S6, Proposition 6.5, Example 6.7]{Nori1983}
+を適用する。これは次数 $d$ の既約平面曲線が節点 $n$ 個と尖点 $k$ 個だけを持つとき、
+$d^2>2n+6k$ なら補集合の基本群が可換であるという主張である。
+現在の三種類では左辺は九、右辺はそれぞれ $0,2,6$ なので適用できる。
+既約次数三の曲線の補集合の一次整数ホモロジーは $\mathbb{Z}/3$ であり、
+meridian が生成する。これは交叉数が三であることと、対のホモロジー完全列から従う。
+
+第二の主張を示す。$A$ を $E$ を零因子とする反標準切断とし、
+$\eta=A^{-1}$ を $E$ に単純極を持つ大域有理二形式とする。
+$Z\mapsto\iota_Z\eta$ は
+\[
+ H^0(\PP^2,T_{\PP^2})\xrightarrow{\sim}
+ H^0(\PP^2,\Omega^1_{\PP^2}(E))
+\]
+を与え、$E$ の滑らかな部分で対数的となることは $Z$ が $E$ に接することと同値である。
+滑らかな三次曲線の射影安定化群は有限である。
+実際、連結自己同型は楕円曲線上の平行移動であり、次数三の偏極を保つ
+平行移動は三捩れ点に限られる。従ってこの場合の対数的一形式は零である。
+節点三次曲線では、$A=(b^2-a^2-a^3)\partial_a\wedge\partial_b$ と取り、
+八つの射影ベクトル場について係数を比較すると、$E$ に接する場は零だけである。
+尖点三次曲線では $A=(b^2-a^3)\partial_a\wedge\partial_b$ と取ると、
+接する場は $Z=2a\partial_a+3b\partial_b$ の定数倍に限られる。
+従って対数的一形式の空間は
+\[
+ \alpha=\frac{2a\,db-3b\,da}{b^2-a^3}
+\]
+で生成されるが、
+\[
+ d\alpha=-\frac{da\wedge db}{b^2-a^3}\ne0.
+\]
+よって $\Omega=M\alpha$ と書けるとき、平坦性は
+$M\,d\alpha=0$ であり、$M=0$ となる。
+\end{proof}
+
+\begin{lemma}[単純極と有理的な射影展開写像]
+\label{lem:product-rational-projective-developing}
+$E\subset\PP^2$ を還元曲線とし、
+$\Omega\in H^0(\Omega^1_{\PP^2}(E))\otimes\mathfrak{sl}_3$ を平坦とする。
+$\PP^2\setminus E$ 上の射影モノドロミーが自明なら、
+ある $N\in\mathrm{GL}_3(\CC(\PP^2))$ によって
+\[
+ \Omega=(N^{-1}dN)_0
+\]
+と書ける。添字零はトレース零部分を表す。
+射影行列 $[N]$ は補集合上で正則な $\mathrm{PGL}_3$ 値の写像である。
+\end{lemma}
+\begin{proof}
+平坦性により局所的に $dT=T\Omega$ を解ける。
+射影モノドロミーが自明なので $[T]$ は補集合上の一価な正則写像となる。
+さらに $\det T$ を一に規格化すれば、線型モノドロミーは
+$\mathrm{SL}_3$ の中心に入るため、位数は三を割る。
+
+$E$ の滑らかな点で $E=\{t=0\}$ とし、$t=u^3$ でモノドロミーを殺す。
+横断方向の方程式は
+\[
+ \frac{\partial T}{\partial u}=\frac{1}{u}T\,C(u,s)
+\]
+となり、$C$ は正則である。固定した小円 $|u|=r_0$ 上の初期値と
+$C$ の一様有界性から、半径方向の常微分方程式の評価により、
+$s$ の小さな閉円板上で一様に
+$\|T(u,s)\|\le C_0|u|^{-m}$ が得られる。
+従って各行列成分は $u=0$ に有限位数の極しか持たず、Laurent展開により
+$(u,s)$ の有理型関数へ延長する。
+射影座標の比は被覆変換で不変なので、$(t,s)$ の有理型関数へ降下する。
+これは単純極からの Fuchs 型の評価であり、一般の有限モノドロミーだけから
+代数可積分性を結論する議論ではない。
+
+$E$ の特異点は有限集合なので、射影座標の比に有理型関数の Hartogs 延長を適用し、
+$\PP^2$ 全体の有理型関数を得る。射影空間上の有理型関数は有理関数である。
+従って $[T]$ は有理的な射影行列であり、これを $N$ で表せば主張が従う。
+\end{proof}
+
+\begin{lemma}[Smith 指数と残差の固有値]
+\label{lem:product-smith-residue}
+$N$ は同次数 $m$ の斉次多項式を成分とする $3\times3$ 行列であり、
+その九成分に共通因子がないとする。
+既約三次式 $f$ に対し $\det N=c f^m$ ($c\ne0$) と仮定する。
+さらに $\Omega=(N^{-1}dN)_0$ が $E=\{f=0\}$ に沿って高々単純極を持つとする。
+$E$ の一般点で $t=f$ と置き、$P=\operatorname{Res}_{t=0}(\Omega_tdt)$ とする。
+このとき非負整数 $0=n_1\le n_2\le n_3$ が存在して
+\[
+ n_1+n_2+n_3=m,\qquad
+ \operatorname{Spec}(P)=\{n_1-m/3,n_2-m/3,n_3-m/3\}.
+\]
+\end{lemma}
+\begin{proof}
+$E$ の一般点の離散付値環で
+$N=L D K$, $D=\operatorname{diag}(t^{n_1},t^{n_2},t^{n_3})$
+という Smith 表示を取り、$L,K$ は正則可逆とする。
+原始性から $n_1=0$、行列式から $\sum n_i=m$ である。
+$\operatorname{tr}(N^{-1}dN)=d\log\det N=m\,df/f$ も単純極しか持たないので、
+トレース零部分だけでなく $N^{-1}dN$ 自体も高々単純極を持つ。
+\[
+ N^{-1}\partial_tN
+ =K^{-1}\bigl(D^{-1}L^{-1}(\partial_tL)D+D^{-1}\partial_tD\bigr)K
+  +K^{-1}\partial_tK.
+\]
+第一項のうち $D^{-1}L^{-1}(\partial_tL)D$ の $(i,j)$ 成分は、
+正則関数に $t^{n_j-n_i}$ を掛けた形である。
+高々単純極という仮定の下で、その残差は $n_i>n_j$ の成分にしか現れない。
+従って $K(0)$ による共役を除けば、残差は対角成分 $n_i$ を持つ下三角行列である。
+トレース零化は $m/3$ を引くことに一致し、主張を得る。
+\end{proof}
+
+\begin{theorem}[還元既約な純粋三次曲線を持つ階数二構造のネット表示]
+\label{thm:product-irreducible-pure-net}
+$X=\PP_x^2\times\PP_y^2$ 上の Poisson 構造 $\pi=A+R+B$ が
+\[
+ \pi^2=0,\qquad A\ne0,\qquad B\ne0
+\]
+を満たすとする。$A$ または $B$ の零因子が還元既約なら、
+$\pi$ は定理\ref{thm:product-net-component}のネット成分 $\mathcal P_{\mathrm{net}}$
+に属する。より具体的には、三つの双一次式 $f_0,f_1,f_2$ が存在して
+\[
+ \pi=\Gamma(f_0\wedge f_1\wedge f_2)
+\]
+と書ける。従ってこの範囲にネット以外の成分は存在しない。
+\end{theorem}
+\begin{proof}
+因子を交換して、$E=\{A=0\}\subset\PP_x^2$ が還元既約とする。
+命題\ref{prop:product-bipure-semistable}の平坦な射影接続を
+トレース零行列を使って表すと
+\[
+ \Omega\in H^0(\PP_x^2,\Omega^1_{\PP_x^2}(E))\otimes\mathfrak{sl}_3,
+ \qquad d\Omega+\Omega\wedge\Omega=0
+\]
+を得る。これは自明な階数三束上の $\mathrm{SL}_3$ 接続である。
+
+$E$ の滑らかな一般点で、$A=t u(t,s)\partial_t\wedge\partial_s$、
+$u(0,s)\ne0$ と書き、
+\[
+ \Omega=\frac{P(t,s)\,dt+Q(t,s)\,ds}{t}
+\]
+と置く。接続の水平場は
+$\partial_t-v_{P/t}$ と $\partial_s-v_{Q/t}$ なので、
+$\pi$ の純粋第二成分は $u\,v_P\wedge v_Q/t$ である。
+従ってその正則性から
+\[
+ v_{P(0,s)}\wedge v_{Q(0,s)}=0.
+\]
+また平坦性の二位の極の係数から
+\[
+ [P(0,s),Q(0,s)]=Q(0,s)
+\]
+を得る。
+もし $Q(0,s)$ が恒等的に零なら、$\Omega$ は $E$ の滑らかな部分で対数的であり、
+補題\ref{lem:product-cubic-log-connection}から $\Omega=0$。
+この場合は水平場が第一因子方向だけなので $B=0$ となり、仮定に反する。
+従って一般の $s$ で $Q(0,s)\ne0$ であり、
+補題\ref{lem:product-residue-matrices}より
+\[
+ \operatorname{Spec}P(0,s)=\{2/3,-1/3,-1/3\}.
+\]
+
+次に射影モノドロミーを決める。
+補題\ref{lem:product-cubic-log-connection}により、$\mathrm{SL}_3$ モノドロミーは
+$\mathbb{Z}/3$ の表現であり、meridian の像は位数が三を割る半単純行列である。
+水平列ベクトルの方程式 $dY=-\Omega Y$ の横断 Fuchs モノドロミーの固有値は
+$\exp(-2\pi i\operatorname{Spec}P(0,s))$ である。
+この標準的な事実は、半径 $r$ の円に方程式を制限して $r\to0$ とすると、
+係数が一様に定数残差へ収束し、円上のモノドロミーの特性多項式は
+半径によらないことから直接従う。
+従って三つの固有値は全て同じ三乗根であり、meridian の像は中心元である。
+meridian が基本群を生成するため、射影モノドロミーは自明である。
+
+補題\ref{lem:product-rational-projective-developing}により
+$\Omega=(N^{-1}dN)_0$ と書ける。
+射影行列 $[N]\colon\PP_x^2\dashrightarrow\PP^8$ の原始的な多項式表示を選び、
+各成分の同次次数を $m$ とする。
+$[N]$ は $\PP_x^2\setminus E$ 上で正則かつ可逆であるから、
+$\det N$ の零因子は $E$ に支持される。
+原始表示に補集合上の余次元二の基点がないことも、
+そこでの射影写像の正則性と、共通因子を持たないことから従う。
+次数を比較すると
+\[
+ \det N=c f^m
+\]
+である。補題\ref{lem:product-smith-residue}より、$P(0,s)$ の最小固有値を
+指数の順序に対応させると $-m/3$ である。
+既にその固有値の多重集合は $\{2/3,-1/3,-1/3\}$ と分かっているため
+\[
+ m=1,\qquad (n_1,n_2,n_3)=(0,0,1).
+\]
+ここで比較する固有値は実際に有理数であり、指数を法整数で比較するだけではない。
+
+従って $N(x)$ は一次式行列である。$(f_0,f_1,f_2)^t=N(x)y$ と置くと、
+$f_i\in H^0(X,\OO(1,1))$ は独立であり、
+$[f_0:f_1:f_2]$ は元の葉層の有理第一積分を与える。
+ネットから得られる Poisson 構造と $\pi$ は一般点で同じ階数二分布を定めるので、
+有理関数倍の関係にある。第一純粋成分はそれぞれ
+$\det N=c f$ と $f$ であるから、この比は定数である。
+$f_i$ の一つを定数倍して、所望の等式を得る。
+\end{proof}
+
+\begin{remark}[適用範囲と残る問題]
+この定理は滑らかな場合だけでなく、節点および尖点を持つ還元既約三次曲線にも適用する。
+葉層の正則性、接する大域ベクトル場の存在、または接する場が Poisson 構造を
+不変にすることは一切仮定していない。
+両方の純粋三次式が可約または非被約の場合は別の問題として残る。
+また本定理はネット構成自体の新規性を主張するものではなく、
+上記の範囲における排他性を証明するものである。
+\end{remark}

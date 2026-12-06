@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.13. 四次元積の現在の成分分類と変形論。
+% 2026-12-06 / v0.14. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1041,11 +1041,15 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_triangle_ranktwo}
 \input{sections/product_cubic_ranktwo}
 \input{sections/product_bipure_structure}
+\input{sections/product_bipure_tangent_reduction}
 \input{sections/product_net_component}
+\input{sections/product_irreducible_pure_net}
+\input{sections/product_conic_component}
+\input{sections/product_conic_triangle}
 
-\begin{corollary}[少なくとも十八の成分]
+\begin{corollary}[少なくとも二十一の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の十八の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十一の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1059,11 +1063,13 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の十八の相
 \mathcal K_{\mathrm s},\mathcal K_\vee&2&17&8\\
 \mathcal H_x,\mathcal H_y&2&19&8\\
 \mathcal R_\triangle&1&19&4\\
-\mathcal P_{\mathrm{net}}&1&19&8
+\mathcal P_{\mathrm{net}}&1&19&8\\
+\mathcal C&1&17&8\\
+\mathcal L_{CT},\mathcal L_{TC}&2&16&2
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の十六成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る十成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の十九成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る十三成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1077,14 +1083,18 @@ SNC 五成分の非包含性は定理\ref{thm:product-snc-closure}による。
 $\mathcal R_\triangle$ では両純粋成分が一般に非零なので、これらの十九次元成分とも異なる。
 $\mathcal P_{\mathrm{net}}$ も両純粋成分が一般に非零であり、
 それらの零曲線が滑らかなので三角形型の $\mathcal R_\triangle$ と異なる。
-これで十八成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-conic-component}と定理\ref{thm:product-conic-triangle-components}が
+残る三成分の構成と相異性を与える。これで二十一成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この十八成分が全成分を尽くすことは未証明である。
+この二十一成分が全成分を尽くすことは未証明である。
 双対Casimir点は少なくとも $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ に属するが、
 全通過成分と局所既約分解は未決である。
 一般階数二で一方の純粋成分が零の場合は、
 定理\ref{thm:product-ranktwo-onepure-exhaustive}で既知成分への全帰属を得た。
-両純粋成分が非零の場合には厳密半安定な三角形型と安定なネット型が存在するが、全分類は残る。
+両純粋成分が非零の場合、定理\ref{thm:product-irreducible-pure-net}により
+一方の純粋零曲線が被約既約ならネットに属し、
+定理\ref{thm:product-bipure-strict-semistable-exhaustive}により厳密半安定分岐も既知成分へ帰属する。
+階数二で残るのは、両純粋零曲線が可約または非被約である安定分岐である。
 非SNC退化因子を持つ一般階数四の尽性も未解決である。
 \end{remark}

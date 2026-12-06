@@ -1,0 +1,218 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.14. 接大域場を持つ双純粋階数二構造の簡約。
+\subsection{接大域場を持つ場合の完全な構造的簡約}
+\label{sec:product-bipure-tangent-reduction}
+
+ここでは $\pi^2=0$, $A\ne0$, $B\ne0$ を仮定する。
+大域場 $Z$ が接するという条件 $Z\wedge\pi=0$ と、
+不変性 $[Z,\pi]=0$ は区別する。
+命題\ref{prop:product-bipure-tangent-fields}から得られるのは、一般には
+$[Z,\pi]=c\pi$、$c\in\CC$ である。
+
+\begin{lemma}[平行な射影ベクトル場]
+\label{lem:product-parallel-fields}
+$0\ne z\in\mathfrak{sl}_3$ を $\PP^2$ 上の大域ベクトル場とし、
+$K_z=\{u\in\mathfrak{sl}_3:z\wedge u=0\}$ と置く。
+次の二つの場合だけが起こる。
+\begin{enumerate}
+\item $z$ の零集合が零次元ならば $K_z=\CC z$。
+\item $z$ が零因子を持つならば、Euler列の切断
+$e_v\in H^0(T_{\PP^2}(-1))$ と非零一次形式 $\ell$ を用いて
+$z=\ell e_v$ と書ける。このとき
+\[
+ K_z=H^0(\OO_{\PP^2}(1))e_v,\qquad \dim K_z=3.
+\]
+$\lambda=\ell(v)$ と置くと、$\operatorname{ad}_z$ は
+$K_z/\CC z$ 上でスカラー $-\lambda$ として作用する。
+さらに $z\wedge\mathfrak{sl}_3$ 上の固有値は
+$\lambda\ne0$ のとき $0,\lambda$、$\lambda=0$ のとき $0$ のみである。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+零因子がなければ、$u=h z$ の係数 $h$ は全ての余次元一点で正則である。
+正規性と射影性により $h$ は定数である。
+
+$z$ を行列 $M$ で表すと、その零点は固有直線に一致する。
+零点集合が曲線を含む場合は、$M$ のある固有空間が二次元なので、
+スカラー行列を引くことにより $M=v\otimes\ell$ と書ける。
+従って $z=\ell e_v$ である。
+$e_v$ は一点 $[v]$ のみで消えるから、$e_v$ に平行な大域場は
+$[v]$ の外で $m e_v$ と書ける。
+$m$ は $\OO(1)$ の切断として余次元二の点を越えて延長し、
+これで $K_z$ の表示を得る。
+
+$u=m e_v$、$\mu=m(v)$ に対して、ベクトル場の括弧は
+\[
+ [z,u]=\mu z-\lambda u
+\]
+である。従って商上の作用は $-\lambda$ である。
+$\lambda=0$ のとき $M^2=0$ なので、誘導される全ての有限次元表現で
+$\operatorname{ad}_z$ は冪零である。
+$\lambda\ne0$ のときは、座標とスカラーを選んで
+$z=\lambda a\partial_a$ と書ける。
+$z\wedge\mathfrak{sl}_3$ の係数多項式は
+\[
+ a,\quad ab,\quad ab^2,\quad a^2,\quad a^2b
+\]
+で張られ、その固有値は順に $0,0,0,\lambda,\lambda$ である。
+\end{proof}
+
+\begin{proposition}[固定接場に対する大域分解の障害]
+\label{prop:product-tangent-wedge-obstruction}
+$Z=Z_x+Z_y$、$Z_x,Z_y\ne0$ とし、
+\[
+ \mathcal T_Z=\{\rho\in H^0(X,\wedge^2T_X):Z\wedge\rho=0\},
+ \qquad \mathcal W_Z=Z\wedge H^0(X,T_X)
+\]
+と置く。$K_x=K_{Z_x}$、$K_y=K_{Z_y}$ に対して自然な同型
+\[
+ \mathcal T_Z/\mathcal W_Z
+ \simeq (K_x/\CC Z_x)\otimes(K_y/\CC Z_y)
+\]
+がある。従って、少なくとも一方の $Z_x,Z_y$ が零因子を持たなければ
+$\mathcal T_Z=\mathcal W_Z$ である。
+双方が零因子を持ち $Z_i=\ell_i e_i$ と書ける場合には、
+\[
+ \mathcal T_Z
+ =\mathcal W_Z+H^0(\OO_X(1,1))e_x\wedge e_y,
+ \qquad \dim\mathcal T_Z=19,
+\]
+その四次元商上の $\operatorname{ad}_Z$ はスカラー
+$-(\lambda_x+\lambda_y)$、$\lambda_i=\ell_i(v_i)$ である。
+\end{proposition}
+\begin{proof}
+$\rho=A+R+B$ とする。$Z\wedge\rho=0$ の双次数 $(2,1)$ および $(1,2)$
+の等式を、他方の因子の一点で余接ベクトルにより縮約すると、
+$A=Z_x\wedge U_x$, $B=Z_y\wedge U_y$ となる大域場が得られる。
+これは命題\ref{prop:product-bipure-tangent-fields}の証明と同じであり、
+Poisson条件は使わない。
+$\rho-Z\wedge(U_x+U_y)$ は純粋成分を持たず、その混合成分は
+\[
+ (K_x\otimes\mathfrak g_y)\cap(\mathfrak g_x\otimes K_y)
+ =K_x\otimes K_y
+\]
+に入る。ここで $\mathfrak g_i=H^0(\PP_i^2,T_{\PP_i^2})$ である。
+この混合空間と $\mathcal W_Z$ の共通部分は
+$Z_x\otimes K_y+K_x\otimes Z_y$ に等しい。
+実際、純粋成分が零となる $Z\wedge(U_x+U_y)$ では
+$U_x\in K_x$, $U_y\in K_y$ だからである。
+これで商の同型と括弧作用を得る。
+
+$Z$ の零集合は二つの因子の零集合の積なので、余次元二以上である。
+従って $Z$ に平行な大域場は定数倍に限られ、$\dim\mathcal W_Z=15$。
+両方に零因子がある場合の商の次元は $2\cdot2=4$ なので、
+$\dim\mathcal T_Z=19$ となる。
+\end{proof}
+
+\begin{lemma}[冪零対の不変接線空間]
+\label{lem:product-nilpotent-pair-slice}
+$N=\partial_a+\partial_c$ とする。
+$N\wedge\pi=0$, $[N,\pi]=0$ を満たす全ての大域二重ベクトルは、
+任意の二次以下の多項式
+$Q(b)=q_0+q_1b+q_2b^2$、$T(d)=t_0+t_1d+t_2d^2$、
+定数 $\theta$、および双一次以下の多項式 $L(b,d)$ を用いて
+\begin{align*}
+ \pi={}&Q(b)\partial_a\wedge\partial_b
+       +T(d)\partial_c\wedge\partial_d
+       +T(d)\partial_a\wedge\partial_d
+       -Q(b)\partial_b\wedge\partial_c\\
+ &+\bigl((c-a)(q_2b+t_2d+\theta)+L(b,d)\bigr)
+       \partial_a\wedge\partial_c
+\end{align*}
+と一意的に書ける。これは十一次元線型空間であり、全ての元は
+$\mathcal R_\triangle$ に入る。
+\end{lemma}
+\begin{proof}
+接線条件は $R_{bd}=0$, $R_{bc}=-A$, $R_{ad}=B$ を与え、
+不変性は $A$ が $b$ のみ、$B$ が $d$ のみの多項式であることを与える。
+$R$ が大域混合ベクトル場であることから、次数は二以下であり、
+\[
+ R_{ac}=-q_2ab+t_2cd+S(a,b;c,d)
+\]
+と書ける。ここで $S$ は $(1,a,b)$ と $(1,c,d)$ の双一次形式である。
+$(\partial_a+\partial_c)R_{ac}=0$ を比較すると、表示した式を得る。
+
+全ての元を既知成分へ入れるため、$\varepsilon\in\CC$ に対して
+\[
+ s=1+\varepsilon a,\quad u=1-\varepsilon c,\quad
+ H=q_2b+t_2d+\theta,\quad
+ Z_\varepsilon=s\partial_a+u\partial_c
+\]
+と置き、次の大域二重ベクトルを考える。
+\begin{align*}
+ \pi_\varepsilon={}&sQ\partial_a\wedge\partial_b
+                 +uT\partial_c\wedge\partial_d
+                 +sT\partial_a\wedge\partial_d
+                 -uQ\partial_b\wedge\partial_c\\
+ &+\bigl((c-a+\varepsilon ac)H+L\bigr)
+                    \partial_a\wedge\partial_c.
+\end{align*}
+各係数は $\varepsilon$ に多項式的であり、
+$Z_\varepsilon\wedge\pi_\varepsilon=0$ および
+$[Z_\varepsilon,\pi_\varepsilon]=0$ を直接満たす。
+$\varepsilon\ne0$ では、平行移動後の $Z_\varepsilon$ は
+$\varepsilon(a\partial_a-c\partial_c)$ に共役である。
+従って命題\ref{prop:product-triangle-invariant-slice}により
+$\pi_\varepsilon\in\mathcal R_\triangle$。
+閉性から $\pi_0$ も同成分に属する。
+\end{proof}
+
+\begin{theorem}[厳密半安定な階数二構造の二分]
+\label{thm:product-bipure-tangent-dichotomy}
+$\pi=A+R+B$ を $\pi^2=0$, $A\ne0$, $B\ne0$ を満たすPoisson構造とし、
+$\mathcal F$ を飽和接葉層とする。
+$H^0(X,\mathcal F)\ne0$ ならば、次のいずれかが成立する。
+\begin{enumerate}
+\item $\mathcal F\simeq\OO_X^{\oplus2}$ であり、大域ベクトル場 $Z,Y$ により
+\[
+ \pi=Z\wedge Y,\qquad [Z,Y]=cY+dZ,\qquad c,d\in\CC
+\]
+と書ける。従って接葉層は二次元Lie代数の作用で与えられ、
+$h^0(\mathcal F)=2$ である。
+\item $h^0(\mathcal F)=1$ であり、$\pi\in\mathcal R_\triangle$ である。
+この場合、任意の接大域場 $Z$ に対して $[Z,\pi]=0$ である。
+非零 $Z$ の各因子は零因子を持ち、その型は反対重みの半単純対、
+または二つの階数一冪零場の対に限られる。
+\end{enumerate}
+特に、接大域場を持つ全ての双純粋階数二構造の成分への帰属は、
+$\mathcal R_\triangle$ と大域的に分解可能な二次元Lie代数作用の問題へ帰着する。
+後者の各成分への帰属を、この定理だけで主張するものではない。
+\end{theorem}
+\begin{proof}
+$0\ne Z\in H^0(\mathcal F)$ を選ぶ。
+命題\ref{prop:product-bipure-tangent-fields}より $Z_x,Z_y\ne0$ であり、
+$[Z,\pi]=c\pi$, $[Z_x,A]=cA$, $[Z_y,B]=cB$ である。
+命題\ref{prop:product-tangent-wedge-obstruction}の商における
+$\pi$ の像が零ならば $\pi=Z\wedge Y$ である。
+$[Z,\pi]=c\pi$ は $[Z,Y]-cY$ が $Z$ に平行であることを意味する。
+$Z$ の零集合は余次元二以上なので、その比例係数は定数 $d$ である。
+
+商における像が非零と仮定する。
+このとき双方の $Z_i$ は零因子を持つ。
+補題\ref{lem:product-parallel-fields}と純粋成分の非零性により
+\[
+ c\in\{0,\lambda_x\}\cap\{0,\lambda_y\},
+ \qquad c=-(\lambda_x+\lambda_y).
+\]
+もし $c\ne0$ ならば $\lambda_x=\lambda_y=c$ なので $3c=0$ となり矛盾する。
+従って $c=0$ かつ $\lambda_x+\lambda_y=0$ である。
+$\lambda_x\ne0$ ならば反対重みの半単純対であり、
+命題\ref{prop:product-triangle-invariant-slice}を適用できる。
+$\lambda_x=0$ ならば両因子は階数一冪零であり、
+因子ごとの共役により $Z=\partial_a+\partial_c$ とできるので、
+補題\ref{lem:product-nilpotent-pair-slice}を適用できる。
+どちらも $\pi\in\mathcal R_\triangle$ を得る。
+
+最後に切断の次元と二分の排他性を確認する。
+$\pi=Z\wedge Y$ の場合、$\OO_X^2\to\mathcal F$ は余次元一で同型である。
+実際、命題\ref{prop:product-bipure-semistable}より
+$\det\mathcal F=\OO_X$ であり、$\pi$ に零因子はない。
+両層は反射的なので、余次元二以上の集合を越えて同型が延長し、
+$\mathcal F\simeq\OO_X^2$ となる。
+逆に二つの線型独立な接大域場があれば、それらは一般点でも独立である。
+もし一般点で平行ならば、片方の零集合の余次元が二以上であることから
+比例係数は定数となるからである。
+二つの切断の外積は $H^0(\det\mathcal F)=\CC$ の非零元なので、
+定数倍を調整して $\pi=Z\wedge Y$ を得る。
+従って非分解可能な場合の切断空間は一次元であり、上の議論から不変性も従う。
+\end{proof}

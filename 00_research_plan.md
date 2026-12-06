@@ -1,12 +1,12 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-06 / v0.13。再開時は本書、[AGENTS.md](AGENTS.md)、必要な[主原稿](papers/poisson-dp6.tex)・[研究ノート](notes/research_notes.md)の順に読む。全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
+2026-12-06 / v0.14。再開時は本書、[AGENTS.md](AGENTS.md)、必要な[主原稿](papers/poisson-dp6.tex)・[研究ノート](notes/research_notes.md)の順に読む。全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
 
 ## 研究固有の目標と達成基準
 
 基礎体は C。滑らかな次数6のdel Pezzo多様体（曲面S6、三重積(P1)^3、旗三様体Fl(3)、四次元積P2×P2）上の **Poisson概型の被約既約成分の完全分類を最優先** とする。全成分の構成、次元、尽性、非包含性、一般点の局所構造を証明した後、交叉・冪零構造・自己同型商・相対問題・量子化へ進む。特異・錐型は現段階の対象外。
 
-**最優先はP²×P²の完全分類である。** Fl(3)の五成分と三重積の既存八成分の監査を保持し、四次元積に集中する。現在は十八成分を確定したが、それらの尽性は未証明。双一次ネットのPlücker錐P_netを構成し、安定な接葉層の分岐が実在すると分かった。このため安定分岐の排除ではなく、その全体をネットが尽くすかを優先する。一方の純粋成分が零の階数二構造の全帰属と、行列式成分Hの任意の滑らかな三次形式上の全ファイバーは解決した。残る核心は両純粋成分非零の階数二、非SNCの階数四、特異三次・純粋零への境界である。全次数6模型を通じた元の目標は維持する。
+**最優先はP²×P²の完全分類である。** Fl(3)の五成分と三重積の既存八成分の監査を保持し、四次元積に集中する。現在は二十一成分を確定したが、それらの尽性は未証明。階数二では一方純粋成分零、両純粋成分非零で一方の零曲線が被約既約、厳密半安定な接葉層、の三分岐の全帰属を解決した。被約既約純粋曲線（滑らか・節点・尖点）の分岐はネットで尽くされる。二次元affine作用から階数四へ変形する三成分C17・L_CT16・L_TC16が存在するため、Lie作用の分類と全Poisson成分の認定を区別する。残る核心は両純粋三次が可約または非被約の安定な階数二、非SNCの階数四、特異三次・純粋零への境界である。行列式成分Hの任意の滑らかな三次形式上の全ファイバーも解決済み。全次数6模型を通じた元の目標は維持する。
 
 ## 現在の到達点と確実性
 
@@ -19,9 +19,9 @@
 | Fl(3) | 被約五成分R,B,P−,P+,A、次元13,10,8,8,7。全て一般点で滑らか。Gaussian rank8なし、rank6の核は可換 | thm:flag-complete。支持分類・零因子分類・接ベクトル場・ガロア被覆と三次不変因子による尽性。独立論理点検済み |
 | Fl(3)の概型 | Jacobi ideal Iは非根基。Pfaffian P∈sqrt(I)\I、三次共変式Cはsqrt(I)、15P+tr(bC)∈I | thm:flag-cubic-reduction, cor:flag-nonreduced。QQ行列1397×600の階数579→580と264乗数の恒等式を検証 |
 | 切断への延長 | 三重積・Fl(3)の固定滑らかな次数6曲面への一意延長。Fl(3)の特殊部分は二重点 | thm:extension, thm:flagunique |
-| P²×P²の成分 | **少なくとも十八成分**。S20、Z_CC/Z_CT/Z_TC各17、Z_TT18、N_x/N_y各22、E_2,x/E_2,y各20、E_−1,x/E_−1,y各16、M19、K_s/K_vee各17、H_x/H_y各19、R_△19、P_net19 | cor:product-components。実際のPoisson族、群軌道微分、整数JD=0と非零小行列式から成分性を証明 |
+| P²×P²の成分 | **少なくとも二十一成分**。S20、Z_CC/Z_CT/Z_TC各17、Z_TT18、N_x/N_y各22、E_2,x/E_2,y各20、E_−1,x/E_−1,y各16、M19、K_s/K_vee各17、H_x/H_y各19、R_△19、P_net19、C17、L_CT/L_TC各16 | cor:product-components。実際のPoisson族、群軌道微分、整数JD=0と非零小行列式から成分性を証明 |
 | P²×P²のSNC部分 | SNC log symplectic軌跡の閉包はS,Z_CC,Z_CT,Z_TC,Z_TTの五成分で尽くす | thm:product-snc-closure。Chern指標、平面三次曲線E/C/T、対数接束。五成分は一般点で滑らか |
-| P²×P²の一般二重構造 | N_x,N_yの一般閉点の完備局所環はC[[t1,…,t22,z]]/(z²) | thm:product-double。普遍的横断一次変形＋非零二次障害。二つの独立記号展開・論理監査済み。他の十六成分は一般点で滑らか |
+| P²×P²の一般二重構造 | N_x,N_yの一般閉点の完備局所環はC[[t1,…,t22,z]]/(z²) | thm:product-double。普遍的横断一次変形＋非零二次障害。二つの独立記号展開・論理監査済み。他の十九成分は一般点で滑らか |
 | P²×P²の零因子切片 | s_Qτ_NがPoisson ⇔ adj(N)∈C Q。固定Q≠0の九次元切片のJacobi idealは八二次式で生成 | thm:product-adjugate。全行列変数の恒等式、概型としての同値も独立監査 |
 | 二つの対角作用の成分 | K_s,K_veeは各17次元、一般混合rank8・一般点rank4。退化因子は三つの(1,1)因子で、行列rankは前者が全て2、後者が全て3 | thm:product-same-casimir-component、thm:product-dual-casimir-component。普遍括弧・Pfaffian恒等式とJ/Dの67/17証明書。閉因子条件で相異性を証明 |
 | 滑らかな三次曲線を伴う成分 | H_yはA=0でBの全三次形式空間を支配し、一般fiber9次元。H_xは因子交換。各19次元・一般混合rank8・一般点rank4 | thm:product-elliptic-components。多項式族の普遍Jacobi、65/19証明書、三次形式射影rank10。固定三次式上のPGL3商は一般に一次元 |
@@ -30,6 +30,9 @@
 | 一方純粋成分零のrank2全帰属 | A=0、B≠0ならS∪Z_TC∪Z_TT∪N_y∪E_2,x∪E_−1,x∪R_△、A=B=0ならZ_TT∪N_x∪N_y∪R_△∪K_s。Bの零曲線が被約かつ既約ならR=0 | thm:product-ranktwo-onepure-exhaustive、prop:product-puremixed-ranktwo、prop:product-irreducible-pure-ranktwo。全九曲線型の核と定階数変形、点ごとrank1の構造補題 |
 | 両純粋成分非零の構造 | detF=O、零因子なし、全偏極で半安定。一方の純粋三次形式が既約なら全偏極で安定。接大域場があれば[Z,π]=cπ、両純粋成分はZの各成分で割れる | prop:product-bipure-semistable、prop:product-bipure-tangent-fields。c=0は一般には成立しない。R_△の明示的接葉層分解は保持 |
 | 安定なネット成分 | P_net≅Gr(3,9)のアフィンPlücker錐、19次元有理成分、一般点は全Poisson概型で滑らか、混合rank8、点ごとrank2。両純粋三次は一般に滑らかで同型 | thm:product-net-component。Gaussian 84同型、J/D 65/19、両三次Jacobian idealのrank15。一般葉は次数6 del Pezzo曲面から反標準楕円曲線を除いたもの。π_sもP_netに属する。安定分岐の尽性は未証明 |
+| 被約既約純粋三次のrank2尽性 | A,B≠0かつ一方の零曲線が被約既約なら必ずP_netに属する。滑らか・節点・尖点を全て含む | thm:product-irreducible-pure-net。残差行列、Noriの基本群、Fuchs有理化、Smith指数による一次行列の強制。複数の独立読解と局所行列・安定化群の検算 |
+| 厳密半安定rank2の全帰属 | A,B≠0、h⁰F>0ならR_△∪Z_TT∪C∪L_CT∪L_TC。h⁰F=1ではR_△、h⁰F=2ではF=O²と二次元Lie作用 | thm:product-bipure-tangent-dichotomy、thm:product-bipure-strict-semistable-exhaustive。全接線空間の四次元商、固有値比較、冪零対の変形、可換・affine作用の全型 |
+| affine作用からの三成分 | Cは17次元・一般混合rank8、L_CT/L_TCは各16次元・一般混合rank2。三成分とも一般点はrank4で滑らか | thm:product-conic-component、thm:product-conic-triangle-components。普遍JacobiとJ/D階数67/17・68/16。純粋曲線型と閉条件による相異性 |
 | 一般階数二の高混合階数部分 | π²=0、一方の純粋成分零、混合rank≥4なら、A=B=0で標準×標準Casimir π_sの群軌道・非零スカラー倍に限る。混合rankは8 | thm:product-ranktwo-highmixed。像の飽和・直線束次数・JacobiからQP=tIを導く幾何的証明。独立読解・全行列括弧検算済み |
 | 双対Casimir点 | 混合rank8、接空間29。全二次障害は零、内在的三次障害は非零。K_vee,H_x,H_yの少なくとも三成分を通る | prop:product-casimir-obstruction、thm:product-elliptic-components。全通過成分は未決。接空間の線型切片は修正CYBE概型×A1だが、全局所変形とは同一視しない |
 
@@ -37,8 +40,8 @@
 
 ## 残る核心と次の具体的な着手
 
-1. **両純粋成分非零の階数二を尽くす。** 一方が零の分岐は全帰属を解決した。安定分岐では、Gaussian同型Γの逆で得る三ベクトルが分解可能であることを、Jacobi・π²=0・安定性から導けるかを調べる。ネットの平坦PGL3接続は純粋三次の補集合上で y↦N_x(x)y により自明化される。全安定構造にも同じ性質を強制できるかが具体的な着手である。厳密半安定分岐では [Z,π]=cπ と Z∧π=0 の固有空間を共役型ごとに調べる。反対重み半単純型で解決したのはc=0の不変切片であり、接性だけの尽性と取り違えない。
-2. **一般階数四を幾何的に分類する。** H_x,H_yの滑らかな純粋三次上の全ファイバーは決定したが、同じ純粋成分を持つ全Poisson構造がHに属するわけではない。任意の滑らかなBに対する全解からH以外の分岐を制約する。特異なBの行列式表示とB=0境界は次の相対課題。K_s,K_veeの三つの双一次退化因子とMの非SNC退化因子も比較する。十八という下界を全成分数の予想として固定しない。
+1. **残る安定な階数二を尽くす。** 一方純粋成分零・一方被約既約純粋曲線・接大域場ありの分岐は全帰属を解決した。対象はA,B≠0、両零曲線が可約または非被約、H⁰(F)=0に限られる。被約な二次曲線と直線、三角形から着手し、補集合の平坦接続の対数的一形式とモノドロミーを調べる。既約曲線の場合の残差固有値・Smith指数の論法を、複数の極成分と非零対数接続がある場合へ拡張する。代数側ではΓ逆像のPlücker二次関係1050次元に対しJacobi＋Pfaffianは260次元、差は790次元。十六の二次共変量はネット上で消えるが、それらだけから接場を作る方法は三角型で破綻する。この障害をノートに保持し、高次・有理共変量または飽和へ進む。
+2. **一般階数四を幾何的に分類する。** H_x,H_yの滑らかな純粋三次上の全ファイバーは決定したが、同じ純粋成分を持つ全Poisson構造がHに属するわけではない。任意の滑らかなBに対する全解からH以外の分岐を制約する。特異なBの行列式表示とB=0境界は次の相対課題。K_s,K_veeの三つの双一次退化因子とMの非SNC退化因子も比較する。二十一という下界を全成分数の予想として固定しない。
 3. **Casimir局所構造と境界を詰める。** π_sにはK_sとP_net、双対CasimirにはK_vee,H_x,H_yが通ることは確定した。線型切片の修正CYBE記述を全局所変形と混同せず、三次Kuranishi写像で他の通過成分を制約する。これら以外の通過成分とMとの境界関係も残る。全放射支持h_p⊗h_qがR_△に入ることは解決したので再探索しない。固定双一次零因子切片とSNC部分も解決済み。
 4. **Fl(3)の概型構造・文献整理。** 五成分の尽性は再探索せず、Pfaffianの冪零指数、交叉と埋め込まれた成分を後続課題とする。全モデルの新規性の調査、特異切断、商・量子化は主分類の進展に応じて進める。
 
@@ -46,13 +49,13 @@
 
 Kuznetsov–Prokhorov Theorem 1.2(vi)を模型分類に用いる。Fl(3)の尽性にはLPT2013 Theorem 1.1、Lemma 2.5、Theorems 1.2/3.2/3.3を各仮定を確認して用いる。Picard数1のTheorem 9.1を直接適用しない。Kuster arXiv:2503.14446v3, Theorem 5.7にはprimitive三族R,B,Aの先行する分類主張があり、その三族の新規性は主張しない。本稿の尽性はこの定理に依存しない。適用範囲の注意とExample 5.6の補足記述に対する明示例は本文とノートに保持する。
 
-四次元積のSNC部分で使うのはPym2018 Proposition 5.14の一般公式。Okumura2020 Theorem 1.2とPym Exercise 5.17の因子次元≥3という仮定をP²へ拡張しない。モノポール初期点はFKMM1999 §1.2（訂正版v6、SL2）とPym Example 5.7に由来する既知構成。対称余随伴軌道のKKSとr行列のpencilはDonin–Gurevich1995、Gurevich–Panyushev1994の既知構成で、GSV2012 Proposition3.1・§5.2のr行列分類は全Poisson構造の尽性を意味しない。構成の既知性と、射影積上の成分認定・追加変形を区別する。Beauville2000 Propositions3.1,3.3、Remark3.4の線型行列式表示と非有効な次数零直線束の対応を相対商の記述に用いる。この対応の既知性と、Poisson成分からの二行列再構成・混合階数分岐を区別する。CPV2009 Theorem1.2と§§1.5,4–5は射影空間の有理写像由来の余次元q葉層を扱う既知研究であり、積上のGaussian同型や階数四への変形を含む全Poisson概型での成分性を直接与えない。十八成分・一般二重構造・全ファイバーの同定・切片・還元定理・三次障害の文献上の新規性は未確認。書誌と参照箇所はIntroduction、`papers/references.bib`、研究ノートに集約する。
+四次元積のSNC部分で使うのはPym2018 Proposition 5.14の一般公式。Okumura2020 Theorem 1.2とPym Exercise 5.17の因子次元≥3という仮定をP²へ拡張しない。モノポール初期点はFKMM1999 §1.2（訂正版v6、SL2）とPym Example 5.7に由来する既知構成。対称余随伴軌道のKKSとr行列のpencilはDonin–Gurevich1995、Gurevich–Panyushev1994の既知構成で、GSV2012 Proposition3.1・§5.2のr行列分類は全Poisson構造の尽性を意味しない。構成の既知性と、射影積上の成分認定・追加変形を区別する。Beauville2000 Propositions3.1,3.3、Remark3.4の線型行列式表示と非有効な次数零直線束の対応を相対商の記述に用いる。この対応の既知性と、Poisson成分からの二行列再構成・混合階数分岐を区別する。CPV2009 Theorem1.2と§§1.5,4–5は射影空間の有理写像由来の余次元q葉層を扱う既知研究であり、積上のGaussian同型や階数四への変形を含む全Poisson概型での成分性を直接与えない。Nori1983 p307、§6 Proposition6.5/Example6.7は被約既約三次補集合の基本群Z/3を与える既知入力である。本稿のネット尽性はこれに残差行列とSmith指数を組み合わせる。二十一成分・一般二重構造・全ファイバーの同定・切片・還元定理・三次障害の文献上の新規性は未確認。書誌と参照箇所はIntroduction、`papers/references.bib`、研究ノートに集約する。
 
 ## 再現・組版・正本
 
-Python 3.12.16 / SymPy 1.14.0。check_product.py --full-model は標準Pythonのみで84基底・160 Jacobi二次式・2480項と既存成分の証明書を再生成する。v0.13の追加検算は check_product_net.py、check_product_determinantal_chart.py、check_product_ranktwo_core.py、check_product_cubic_ranktwo.py の四本で全assert成功。ネットの六係数は独立行列式実装でも照合した。新しい幾何的証明を独立読解し、計算を尽性証明の代用にはしない。既存の監査結果と今回の検証を区別する。以前の実行・外部cube監査の固定commitと方法はREADME・ノートを参照。形式証明器は未使用。
+Python 3.12.16 / SymPy 1.14.0。check_product.py --full-model は標準Pythonのみで84基底・160 Jacobi二次式・2480項と既存成分の証明書を再生成する。v0.14の追加検算は conic_component、tangent_reduction、irreducible_pure_net、plucker、net_covariants とL_CT/L_TC・Lie作用帰属のコード。普遍Jacobiは整数係数、Plücker関係は226重量ブロックの有理数掃き出し、共変量消滅は18変数の恒等式で検証する。新しい幾何的証明は独立読解し、Noriの原本と適用仮定を確認した。以前の監査結果と今回の検証を区別する。形式証明器は未使用。実際の実行コード一覧はREADME。
 
-v0.13でLuaLaTeXを実行したが、formatが欠落して本文読み込み前に停止した。LuaTeX-jaの欠落も確認済み。PDF・SyncTeXは未生成で、原稿由来の組版エラーの有無は未確認。通常環境では `latexmk papers/poisson-dp6.tex`、出力先 `build/`。ラベル・参照・引用・環境・inputの静的整合を確認し、VS Code設定とソースを維持する。著者欄は空。
+v0.14でLuaLaTeXを実行したが、formatが欠落して本文読み込み前に停止した。LuaTeX-jaの欠落も確認済み。PDF・SyncTeXは未生成で、原稿由来の組版エラーの有無は未確認。通常環境では `latexmk papers/poisson-dp6.tex`、出力先 `build/`。ラベル・参照・引用・環境・inputの静的整合を確認し、VS Code設定とソースを維持する。著者欄は空。
 
 正本は `uedakazushi/poisson-dp6/main`。2026-12-06のcollaborator照会ではshinnosukeokawaはpublic repoのreadのみで、共同編集権限の証拠とは扱わない。権限・著者情報は変更しない。区切りに本repoを保存した後、最新hubの対応項目だけを更新する。
 

@@ -253,3 +253,23 @@ netから得られること、または十八成分の尽性を主張してい�
 有理写像の等位面から葉層を作る構成の既知性と、ここでのGaussian同型および
 積の全Poisson概型における成分性は区別する。文献上の新規性は未確定である。
 \end{remark}
+
+\begin{remark}[両純粋三次が三重直線である安定例]
+\label{rem:product-stable-triple-lines}
+純粋三次曲線が非被約であることから接大域場の存在を結論することはできない。
+実際、$\OO_X(1,1)$ の三切断をアフィン表示で
+\[
+ f_0=1+ac,\qquad f_1=c+ad+b,\qquad f_2=d-bc
+\]
+と置き、$\pi=\Gamma(f_0\wedge f_1\wedge f_2)$ とすると、
+純粋成分は $A=\partial_a\wedge\partial_b$、
+$B=c^3\partial_c\wedge\partial_d$ であり、双方の零三次曲線は三重直線である。
+一方、線型写像 $H^0(T_X)\to H^0(\wedge^3T_X)$、$Z\mapsto Z\wedge\pi$ は単射である。
+\texttt{check\_product\_tangent\_reduction.py} は、その十六次小行列式 $2$ を
+mod $101$ で再生成する。同じ計算は混合行列式 $98$ と
+Jacobi恒等式および $\pi^2=0$ も検証する。
+従って $H^0(\mathcal F)=0$ であり、命題\ref{prop:product-bipure-semistable}により
+$\mathcal F$ は全ての豊富な偏極に関して安定である。
+この例は $\mathcal P_{\mathrm{net}}$ に属するため新成分を主張するものではないが、
+安定部分の網羅性問題には非被約純粋三次も含める必要がある。
+\end{remark}
