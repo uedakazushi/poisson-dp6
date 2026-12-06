@@ -1,0 +1,132 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.10. 滑らかな三次形式への射影を持つ二つの成分。
+\subsection{滑らかな三次曲線を伴う十九次元成分}
+\label{sec:product-elliptic-components}
+
+$\pi_C,r_\vee,h_\vee$ と $D_i$ は\S\ref{sec:product-casimir-standard}のものとし、
+\[
+ q_\vee=r_\vee-h_\vee+2D_2\wedge D_4
+\]
+と置く。$q_\vee$ はCremmer--Gervais型のskew $r$ 行列の作用像である。
+関連する正規形は \cite[\S5.2]{GekhtmanShapiroVainshtein2012} を参照する。
+以下の構成と検証は、この名称や $r$ 行列の分類定理に依存しない。
+$\Theta_{ij}=V_i\wedge W_j$ および
+$\omega_y=\partial_c\wedge\partial_d$ と略記して、
+\begin{align*}
+ K_1(t)={}&6\Theta_{43}+(t+3)\Theta_{63}
+ +(3-t)\Theta_{72}-6\Theta_{75}+(t+3)\omega_y,\\
+ K_2(t)={}&-6\Theta_{27}-(t+3)\Theta_{34}
+ -6\Theta_{36}+(3-t)\Theta_{57}+(t-3)d^3\omega_y,\\
+ K_3(t)={}&-6\Theta_{01}+6\Theta_{10}
+ -(t+3)\Theta_{52}+(t-3)\Theta_{64}-6cd\omega_y
+\end{align*}
+と定める。これらはいずれも大域双ベクトルである。
+
+\begin{theorem}[滑らかな三次曲線を持つ成分]
+\label{thm:product-elliptic-components}
+次の多項式族の全ての元はPoisson構造である。
+\[
+ P(t,\xi,\eta)=t\pi_C+3q_\vee
+   +\xi K_1(t)+\eta K_2(t)+\xi\eta K_3(t).
+\]
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ として
+\[
+ \mathcal H_y=
+ \overline{\{\lambda\,g\cdot P(t,\xi,\eta):
+      \lambda,t,\xi,\eta\in\CC,\ g\in G\}}
+\]
+と置き、$\mathcal H_x$ を因子交換で得られる閉集合とする。
+これらは相異なる十九次元既約成分であり、全Poisson概型の一般点で滑らかである。
+両成分の一般混合階数は八、点ごとの一般階数は四である。
+また両成分はCasimir点 $\pi_C$ を含む。
+
+$\mathcal H_y$ では純粋第一成分 $A$ が恒等的に零であり、
+純粋第二成分 $B$ への射影
+\[
+ \mathcal H_y\longrightarrow H^0(\PP_y^2,\wedge^2T_{\PP_y^2})
+ \simeq\mathbb A^{10}
+\]
+は支配的である。その一般ファイバーは九次元である。
+特に一般の $B$ の零曲線は滑らかな三次曲線となる。
+$\mathcal H_x$ では第一・第二の役割が逆になる。
+\end{theorem}
+\begin{proof}
+族の係数は $(t,\xi,\eta)$ の各変数について次数高々一である。
+従ってJacobi式の各係数は、各変数について次数高々二である。
+各パラメーターを $\{0,1,2\}$ に取った全二十七点で、
+アフィン座標 $(a,b,c,d)$ に関する全係数を整数で展開するとJacobi式は零である。
+一変数の次数二以下の多項式は相異なる三点の値で決まるので、
+三変数について順に適用すれば普遍的なJacobi恒等式を得る。
+この有限係数恒等式は \texttt{check\_product\_elliptic.py} が
+外部データや記号計算ライブラリなしで再生成する。
+これは有限体や数値近似による標本確認ではなく、
+多項式の次数を用いた整数係数での恒等式証明である。
+
+純粋第一成分は零であり、純粋第二成分は
+\[
+ B=\bigl((t+3)\xi+(t-3)\eta d^3-6c^3-6(1+\xi\eta)cd\bigr)\omega_y
+\]
+である。$P_0=P(2,1,-1)$ では
+\[
+ B_0=(5+d^3-6c^3)\omega_y.
+\]
+対応する同次三次式 $5Y_0^3-6Y_1^3+Y_2^3$ の三つの偏導関数は
+射影空間内で同時に消えないので、零曲線は滑らかである。
+
+$P_0$ でのJacobi微分を $J$ とし、
+$P_0,\partial_tP,\partial_\xi P,\partial_\eta P$ の四方向と
+十六の群作用方向を並べた行列を $D$ とする。
+パラメーター族は実際のPoisson族なので $JD=0$ であり、
+整数行列としてもこの等式を検証する。
+\[
+ \begin{array}{c|c|c}
+ \text{行列}&\text{小行列式の次数}&\text{値 mod }101\\\hline
+ J&65&82\\
+ D&19&55
+ \end{array}
+\]
+従って有理数上で両階数はそれぞれ六十五、十九である。
+既約なパラメーター空間の像の閉包 $\mathcal H_y$ は、
+$P_0$ で全Poisson概型の接空間と同じ十九次元を持つ。
+よって $P_0$ は全概型の滑らかな点で、$\mathcal H_y$ は被約既約成分である。
+$P_0$ の混合行列の行列式は mod $101$ で七となる。
+またPfaffianをアフィン原点に代入した値は $-25$ である。
+従って一般混合階数は八、点ごとの一般階数は四である。
+
+上の四つのパラメーター方向と第二因子の八つの群作用方向を
+純粋第二成分へ射影した $10\times12$ 行列には、
+mod $101$ で三十となる十次小行列式がある。
+したがって三次形式空間への射影の微分は全射であり、射影は支配的である。
+ファイバー次元定理から一般ファイバーの次元は $19-10=9$ となる。
+
+因子交換で同じ主張が $\mathcal H_x$ にも成り立つ。
+$\mathcal H_y$ の一般点では $A=0,B\ne0$、
+$\mathcal H_x$ の一般点では $A\ne0,B=0$ なので両成分は異なる。
+既存の十九次元成分 $\mathcal M$ では $A=B=0$ が恒等的に成り立つから、
+両者は $\mathcal M$ とも異なる。他の既存成分とは次元が異なる。
+
+最後に $\xi=\eta=0$ とすると $P(t,0,0)=t\pi_C+3q_\vee$ である。
+$\epsilon\ne0$ に対して
+$\epsilon P(\epsilon^{-1},0,0)=\pi_C+3\epsilon q_\vee$ は
+$\mathcal H_y$ に属し、$\epsilon=0$ への延長から
+$\pi_C\in\mathcal H_y$ を得る。
+因子交換は $\pi_C$ を $-\pi_C$ に写し、成分はスカラー倍で不変なので、
+$\pi_C\in\mathcal H_x$ も従う。
+\end{proof}
+
+\begin{remark}[固定した滑らかな三次形式上の残る自由度]
+混合階数八の開集合で、第一因子だけに作用する $\mathrm{PGL}_3$ の固定群は自明である。
+実際、可逆な混合テンソルを固定することは
+$\mathfrak{sl}_3$ 上の随伴作用を恒等写像にすることを意味し、
+$\mathrm{PGL}_3$ の中心は自明である。
+従って $\mathcal H_y$ の一般の三次形式上の九次元ファイバーを
+第一因子の座標変更で割ると、一般には一次元の自由度が残る。
+この一次元の商を楕円曲線やそのPicard群と同定することは本定理には含まれない。
+\end{remark}
+
+\begin{remark}
+$\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ は
+Casimir点を通る少なくとも三つの相異なる成分を与える。
+これでCasimir点の通過成分が尽くされるかは未決である。
+また、今回の明示族・成分認定の文献上の新規性は未確認である。
+\end{remark}

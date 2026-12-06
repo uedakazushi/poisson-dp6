@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.9. 四次元積の現在の成分分類と変形論。
+% 2026-12-06 / v0.10. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1033,9 +1033,13 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 スクリプトは二次の全百六十係数の等式と、三次の非零小行列式をともに検算する。
 \end{proof}
 
-\begin{corollary}[少なくとも十二の成分]
-\label{cor:product-twelve}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の十二の相異なる既約成分を持つ。
+\input{sections/product_casimir_components}
+\input{sections/product_elliptic_components}
+\input{sections/product_rank_two_reduction}
+
+\begin{corollary}[少なくとも十六の成分]
+\label{cor:product-components}
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の十六の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1045,11 +1049,13 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の十二の相
 \mathcal N_x,\mathcal N_y&2&22&2\\
 \mathcal E_{2,x},\mathcal E_{2,y}&2&20&3\\
 \mathcal E_{-1,x},\mathcal E_{-1,y}&2&16&3\\
-\mathcal M=\overline{G\cdot L}&1&19&8
+\mathcal M=\overline{G\cdot L}&1&19&8\\
+\mathcal K_{\mathrm s},\mathcal K_\vee&2&17&8\\
+\mathcal H_x,\mathcal H_y&2&19&8
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の十成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E$ で二、残る六成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の十四成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E$ で二、残る十成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1057,10 +1063,16 @@ SNC 五成分の非包含性は定理\ref{thm:product-snc-closure}による。
 異なる次元の成分は一致しない。
 同次元の二十二次元成分と共鳴成分は、非零となる純粋成分の因子で区別できる。
 分離二十次元成分は混合部分が恒等的に零なので、共鳴二十次元成分と異なる。
-これで十二成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+新しい十七次元二成分の相異性は定理\ref{thm:product-same-casimir-component}の
+退化因子の閉条件による。新しい十九次元二成分は純粋成分の零条件によって
+相互に、および $\mathcal M$ と区別される。
+これで十六成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この十二成分が全成分を尽くすことは未証明である。
-特に Casimir 点がどの成分に属するか、その三次障害の全方程式、
-一般階数二で上の放射型支持を持たない構造、非 SNC 退化因子の全分類は残る。
+この十六成分が全成分を尽くすことは未証明である。
+双対Casimir点は少なくとも $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ に属するが、
+全通過成分と局所既約分解は未決である。
+一般階数二で一方の純粋成分が零の場合は定理\ref{thm:product-ranktwo-highmixed}で
+高い混合階数を処理した。両純粋成分が非零の場合、放射支持の全帰属、
+非SNC退化因子を持つ一般階数四の尽性は残る。
 \end{remark}

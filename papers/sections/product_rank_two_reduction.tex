@@ -1,0 +1,146 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06. The proof below is independent of a component classification.
+
+\subsection{一方の純粋成分が零となる一般階数二構造}
+\label{sec:product-ranktwo-reduction}
+
+双ベクトルの分解を $\pi=A+R+B$ と書く。
+本節の $\operatorname{rank}_{\rm mix}R$ は
+$H^0(T_{\PP^2_x})\otimes H^0(T_{\PP^2_y})$ のテンソル階数であり、
+各点での $T_{\PP^2_x}\otimes T_{\PP^2_y}$ の行列階数とは異なる。
+補題\ref{lem:product-collinear-support}の $\mathfrak h_p$ は点 $p$ に向かう放射ベクトル場の三次元空間である。
+
+\begin{lemma}[点ごとに階数一の混合テンソル]
+\label{lem:product-pointwise-rankone}
+$0\ne R\in H^0(T_{\PP^2_x})\otimes H^0(T_{\PP^2_y})$ が
+各点で行列階数高々一を持つとする。次のいずれかが成立する。
+\begin{enumerate}
+ \item $\operatorname{rank}_{\rm mix}R=1$。
+ \item 一方の支持がある $\mathfrak h_p$ に含まれる。
+ \item 階数二以上の線型写像
+ $P:\CC^3_y\to\CC^3_x$, $Q:\CC^3_x\to\CC^3_y$ が存在し、
+ $R$ は
+ \[
+  (Py\bmod x)\otimes(Qx\bmod y)
+ \]
+ によって与えられる。ここでは第一の因子を
+ $\operatorname{Hom}(\CC y,\CC^3_x/\CC x)$、第二を
+ $\operatorname{Hom}(\CC x,\CC^3_y/\CC y)$ に入れ、テンソル積を $T_x\PP^2\otimes T_y\PP^2$ と同一視する。
+ $x,y$ のスカラー変更による二つの重みは相殺する。
+\end{enumerate}
+第二の場合は $\operatorname{rank}_{\rm mix}R\le3$ である。
+\end{lemma}
+
+\begin{proof}
+$E=p_x^*T_{\PP^2_x}$, $F=p_y^*T_{\PP^2_y}$ と置く。
+$R:F^*\to E$ とその転置の像の飽和をそれぞれ $L\subset E$, $M\subset F$
+とする。飽和された階数一部分層は反射的である。
+実際、$L^{**}/L$ は余次元二以上に支持され、
+$L^{**}\to E$ は $E$ の反射性により延長する。
+この商が $E/L$ の部分層になると飽和性に反するので $L=L^{**}$ である。
+$M$ についても同様であり、滑らかな $X$ 上の階数一反射層は直線束なので
+\[
+ L=\OO(a,b),\qquad M=\OO(c,d)
+\]
+と書ける。余次元一の点では両包含は部分束なので、$R$ は
+$L\otimes M$ の正則切断である。余次元二を越えた延長によりこの主張は大域的に成立する。
+
+$L\to E$ の非零性、Euler 列、K\"unneth 分解から
+$a\le1$, $b\le0$ を得る。同様に $c\le0$, $d\le1$ である。
+$R\ne0$ だから $H^0(\OO(a+c,b+d))\ne0$ であり、従って
+\[
+ a,d\in\{0,1\},\qquad -d\le b\le0,\qquad -a\le c\le0.
+\]
+
+$b=0$, $a=0$ なら $c=0$ であり、$L\to E$ は第一平面の一つの
+大域ベクトル場を与える。よって $R$ の混合階数は一である。
+$b=0$, $a=1$ なら $L\to E$ は
+$H^0(T_{\PP^2}(-1))\simeq\CC^3_x$ の非零元 $p$ に対応する。
+従って左支持は $\mathfrak h_p$ に含まれる。
+$c=0$ の場合も因子を交換した同じ議論で尽くされる。
+
+残るのは $a=d=1$, $b=c=-1$ の場合だけである。
+$R$ の $L\otimes M\simeq\OO$ 成分は非零定数であり、これを一方の写像へ吸収する。
+包含 $L\to E$ と $M\to F$ はそれぞれ $P,Q$ によって表示される。
+もし $P$ の階数が一なら、$Py=p\ell(y)$ と書け、
+$L\to E$ は因子 $\ell(y)=0$ で消えるので飽和性に反する。
+従って $\operatorname{rank}P\ge2$ であり、$Q$ も同様である。
+\end{proof}
+
+\begin{theorem}[高い混合階数における一意の階数二構造]
+\label{thm:product-ranktwo-highmixed}
+$\pi=A+R+B$ は $X$ 上の Poisson 双ベクトルで、
+\[
+ \pi\wedge\pi=0,\qquad A=0\ \text{または}\ B=0,
+ \qquad\operatorname{rank}_{\rm mix}R\ge4
+\]
+を満たすとする。このとき $A=B=0$ であり、因子ごとの射影座標変更と
+非零スカラー倍を除いて $\pi$ は定理\ref{thm:product-same-casimir-component}の
+$\pi_{\mathrm s}$ に一致する。その局所表示は
+\[
+ \pi_{\mathrm s}=\bigl((c-a)\partial_a+(d-b)\partial_b\bigr)
+   \wedge\bigl((a-c)\partial_c+(b-d)\partial_d\bigr)
+\]
+である。
+特に混合階数は八であり、この仮定の下で混合階数四、五、六、七の構造は存在しない。
+この構造は二つの標準表現に関する対角 $\mathfrak{sl}_3$ 作用の Casimir テンソルである。
+標準表現と双対表現を用いる一般階数四の Casimir 構造とは区別する。
+\end{theorem}
+
+\begin{proof}
+因子交換により $B=0$ としてよい。
+$\pi^2=0$ は $R$ の各点での行列式が零であることを意味する。
+前補題の第一、第二の場合は混合階数から除外されるので、第三の場合だけを考える。
+
+チャート $x_0=y_0=1$ で $\alpha=(Py)_0$, $\beta=(Qx)_0$ とし、
+\[
+ U=\sum_{i=1}^2((Py)_i-x_i\alpha)\partial_{x_i},\qquad
+ V=\sum_{j=1}^2((Qx)_j-y_j\beta)\partial_{y_j}
+\]
+と置けば $R=U\wedge V$ である。
+行列 $S$ の誘導する射影ベクトル場を $W_{S,x}$ または $W_{S,y}$ と書くと、
+直接微分により
+\[
+ [U,V]=\beta U-\alpha V-W_{PQ,x}+W_{QP,y}
+\]
+となる。$[A,R]$ の双次数は $(2,1)$ なので、Jacobi の $(1,2)$ 成分は
+\[
+ U\otimes(V\wedge W_{QP,y})=0
+\]
+を与える。$U$ は恒等的には零でないから
+$V\wedge W_{QP,y}=0$ である。
+
+$\operatorname{rank}Q\ge2$ なので、一般の $y$ において
+$\operatorname{im}Q\to\CC^3_y/\CC y$ は全射である。階数が二なら $y\notin\PP(\operatorname{im}Q)$ を選べばよい。
+チャート $x_0=1$ のベクトルは $\CC^3_x$ を線型に張るので、従って $x$ を動かした $V(x,y)$ は $T_y\PP^2_y$ を張り、
+$W_{QP,y}(y)=0$ でなければならない。
+よって $W_{QP,y}=0$、すなわち $QP=tI$ となる。
+$t=0$ なら $\operatorname{rank}P+\operatorname{rank}Q\le3$ となり矛盾する。
+従って $P,Q$ は可逆で、$Q=tP^{-1}$ である。
+因子ごとの座標変更によって $P=I$, $Q=tI$ とできるので、
+$R=t\pi_{\mathrm s}$ を得る。
+
+$PQ=QP=tI$ から $[R,R]=0$ であり、残りの Jacobi 条件は $[A,R]=0$ である。
+表示した $\pi_{\mathrm s}$ の混合係数行列の行列式は $-3$ なので、
+左支持は $H^0(T_{\PP^2_x})$ 全体である。
+従って $A$ は全ての射影ベクトル場に不変である。
+アフィン表示 $A=f(a,b)\partial_a\wedge\partial_b$ では、
+$\partial_a,\partial_b$ 不変性から $f$ は定数、
+$a\partial_a$ 不変性からその定数は零となる。
+従って $A=0$ である。
+
+最後に $P=Q=I$ の場合は $[U,V]=U-V$ なので、
+表示した $\pi_{\mathrm s}$ 自身が Poisson であることも従う。
+\end{proof}
+
+\begin{remark}[葉の幾何と還元の範囲]
+$\pi_{\mathrm s}$ は対角集合の外で階数二であり、その葉は
+\[
+ (x,y)\longmapsto\overline{xy}\in(\PP^2)^*
+\]
+という有理写像のファイバー $(\ell\times\ell)\setminus\Delta_\ell$ である。
+対角集合では双ベクトルが零となる。
+この定理により、一般階数二で少なくとも一方の純粋成分が零となる構造は、
+混合階数一、放射支持、$\pi_{\mathrm s}$ の三つの場合へ還元される。
+両方の純粋成分が非零の場合と、放射支持の全成分への帰属は別の問題として残る。
+\end{remark}

@@ -1,0 +1,224 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.10. Casimir点を含む標準r行列成分。
+\subsection{二つの対角作用から生じる十七次元成分}
+\label{sec:product-casimir-standard}
+
+前節のCasimir双ベクトル $\pi_C$ と対角場 $D_0,\ldots,D_7$ を用いて
+\[
+ r_\vee=D_2\wedge D_6+D_3\wedge D_7+D_4\wedge D_5,
+ \qquad h_\vee=D_0\wedge D_1,
+ \qquad L_\vee=\langle\pi_C,r_\vee,h_\vee\rangle
+\]
+と置く。$r_\vee$ は $\mathfrak{sl}_3$ の標準skew $r$ 行列の作用像であり、
+$h_\vee$ はCartan部分代数の外積方向である。
+以下の成分認定には $r$ 行列の分類定理を使わず、全係数恒等式と
+非零小行列式による直接の証明を与える。
+
+\begin{theorem}[双対Casimir成分]
+\label{thm:product-dual-casimir-component}
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とすると、
+\[
+ \mathcal K_\vee=\overline{G\cdot L_\vee}
+\]
+は $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ の十七次元既約成分である。
+一般点は全Poisson概型で滑らかで、一般混合階数は八、点ごとの一般階数は四である。
+この成分は $\pi_C$ を含み、上で構成した十二成分のいずれとも異なる。
+一般元の退化因子は、三つの相異なる滑らかな双次数 $(1,1)$ 因子の和であるが、
+単純正規交叉ではない。
+\end{theorem}
+\begin{proof}
+三つの自己Jacobi式と三つの相互Schouten括弧は全て零である。
+これは以下の全係数表示から直接確認できる。
+第一因子のアフィン座標を $(a,b)$、第二因子のそれを $(c,d)$ とし、
+$\pi=t\pi_C+u r_\vee+v h_\vee$ の係数を $\pi^{ij}$ と書くと、
+\begin{align*}
+ \pi^{ab}&=(u+v)ab,& \pi^{cd}&=(v-u)cd,\\
+ \pi^{ac}&=(ac+1)\bigl((t-u)(ac+bd)+t+u\bigr),\\
+ \pi^{ad}&=ad\bigl((t-u)(ac+bd)+t-v\bigr),\\
+ \pi^{bc}&=bc\bigl((t-u)(ac+bd)+t+v\bigr),\\
+ \pi^{bd}&=(ac+bd+1)\bigl((t-u)bd+t+u\bigr).
+\end{align*}
+従って $L_\vee$ は線型Poisson族であり、その群掃引の閉包は既約である。
+
+$\pi_0=\pi_C+2r_\vee+3h_\vee$ におけるJacobi微分を $J$、
+三つのパラメーター方向と十六の群作用方向を並べた行列を $D$ とする。
+命題\ref{prop:product-certificates}の整数基底で $JD=0$ であり、
+次の非零小行列式を得る。
+\[
+ \begin{array}{c|c|c}
+ \text{行列}&\text{小行列式の次数}&\text{値 mod }101\\\hline
+ J&67&21\\
+ D&17&23
+ \end{array}
+\]
+従って有理数上でも $\operatorname{rank}J=67$、
+$\operatorname{rank}D=17$ である。実際、非零小行列式はそれぞれの階数の下界を与え、
+$JD=0$ と定義域の次元八十四が逆向きの不等式を与える。
+$\pi_0$ で像の次元と接空間次元が一致するので、この点の局所環は正則で、
+$\mathcal K_\vee$ は十七次元の被約既約成分である。
+同じ点の混合 $8\times8$ 行列の行列式は mod $101$ で $80$ であり、
+一般混合階数は八である。
+整数等式と小行列式は \texttt{check\_product\_casimir\_components.py} が再構成し、
+\texttt{--certificates} により行・列添字も出力する。
+
+次に同次座標 $X=(X_0,X_1,X_2)$、$Y=(Y_0,Y_1,Y_2)$ に対して
+\begin{align*}
+ Q_0&=X_0Y_0+X_1Y_1+X_2Y_2,\\
+ Q_1&=(t+u)X_0Y_0+(t-u)(X_1Y_1+X_2Y_2),\\
+ Q_2&=(t+u)(X_0Y_0+X_1Y_1)+(t-u)X_2Y_2
+\end{align*}
+と置く。上の係数表示から
+\[
+ \frac{\pi^2}{2}=-Q_0Q_1Q_2
+\]
+を得る。右辺は $\OO(3,3)$ の切断としての表示である。
+$u\ne0$、$t^2\ne u^2$ なら三因子は相異なり、その行列は全て可逆なので、
+各双一次因子は滑らかである。特に $\pi_0$ の点ごとの一般階数は四である。
+一方、$Q_1-(t-u)Q_0=2uX_0Y_0$ なので、
+$X_0=Y_0=0$、$X_1Y_1+X_2Y_2=0$ 上では
+$Q_0=0$ と $Q_1=0$ の微分が一次従属となる。
+よって退化因子は単純正規交叉ではない。
+
+既存の十七次元成分 $\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC}$ では
+混合階数は高々一であるから、$\mathcal K_\vee$ と一致しない。
+他の九成分とは次元が異なる。
+最後に $\pi_C\in L_\vee$ よりCasimir点への包含も従う。
+\end{proof}
+
+\begin{remark}
+この定理はCasimir点を通る一つの成分を確定する。
+全ての通過成分やCasimir点の局所既約分解を尽くすものではない。
+修正古典Yang--Baxter方程式から得られる線型族の既知構成と、
+本稿の群掃引の成分性・次元・他成分との区別は分けて扱う。
+成分認定の文献上の新規性は未確認である。
+\end{remark}
+
+\paragraph{同じ標準表現を用いる対角作用。}
+次に第二因子にも双対でない標準表現を用いる。
+$E_i=V_i+W_i$ とし、
+\begin{align*}
+ \pi_{\mathrm s}&=2V_0\wedge W_0+V_0\wedge W_1+V_1\wedge W_0
+       +2V_1\wedge W_1\\
+ &-V_2\wedge W_6-V_3\wedge W_7+V_4\wedge W_5+V_5\wedge W_4
+       -V_6\wedge W_2-V_7\wedge W_3,\\
+ r_{\mathrm s}&=E_2\wedge E_6+E_3\wedge E_7+E_4\wedge E_5,
+ \qquad h_{\mathrm s}=E_0\wedge E_1,
+ \qquad L_{\mathrm s}=\langle\pi_{\mathrm s},r_{\mathrm s},h_{\mathrm s}\rangle
+\end{align*}
+と置く。記号 $\pi_{\mathrm s}$ の添字は二因子に同じ表現を用いることを表す。
+
+\begin{theorem}[標準対角Casimir成分]
+\label{thm:product-same-casimir-component}
+$\mathcal K_{\mathrm s}=\overline{G\cdot L_{\mathrm s}}$ は、全Poisson概型の一般点で滑らかな
+十七次元被約既約成分である。一般混合階数は八、点ごとの一般階数は四である。
+一般退化因子は三つの相異なる双次数 $(1,1)$ 因子からなり、
+各因子を表す $3\times3$ 行列の階数は二である。
+この成分は $\mathcal K_\vee$ および上で構成した他の十二成分と相異なる。
+その境界点 $\pi_{\mathrm s}$ は、混合階数八で点ごとの一般階数二のPoisson構造である。
+\end{theorem}
+\begin{proof}
+局所的には
+\begin{align*}
+ U&=(c-a)\partial_a+(d-b)\partial_b,\\
+ W&=(a-c)\partial_c+(b-d)\partial_d
+\end{align*}
+に対して $\pi_{\mathrm s}=U\wedge W$ である。
+$[U,W]=U-W$ より $\pi_{\mathrm s}$ はPoissonであり、
+上の大域ベクトル場による表示が大域性を保証する。
+二点を結ぶ直線への有理写像
+\[
+ \PP^2\times\PP^2\dashrightarrow(\PP^2)^\vee,
+ \qquad (x,y)\longmapsto\overline{xy}
+\]
+の一般ファイバーの稠密開集合が二次元葉となる。
+
+三つの自己Jacobi式と三つの相互括弧が零であることを、
+\texttt{check\_product\_casimir\_components.py} が整数係数で検証する。
+点 $\pi_0=\pi_{\mathrm s}+2r_{\mathrm s}+3h_{\mathrm s}$ での $J,D$ は
+\[
+ \begin{array}{c|c|c}
+ \text{行列}&\text{非零小行列式の次数}&\text{値 mod }101\\\hline
+ J&67&13\\ D&17&88
+ \end{array}
+\]
+を満たし、$JD=0$ も整数で成立する。
+前定理と同じ次元比較により、群掃引の閉包は十七次元既約成分であり、
+この点の局所環は正則である。
+混合行列の行列式は $\pi_0$ で $324\equiv21\pmod {101}$、
+$\pi_{\mathrm s}$ で $-3$ なので、双方の混合階数は八である。
+
+$\pi=t\pi_{\mathrm s}+u r_{\mathrm s}+v h_{\mathrm s}$ と書くと、純粋成分は
+$A=(u+v)ab\partial_a\wedge\partial_b$、
+$B=(u+v)cd\partial_c\wedge\partial_d$ であり、Pfaffianは
+\[
+ \frac{\pi^2}{2}
+ =(u-v)(a-c)(ad-bc)\bigl((t+u)b+(u-t)d\bigr)
+\]
+である。同次化すれば三つの双一次因子は
+\[
+ X_1Y_0-X_0Y_1,\qquad X_1Y_2-X_2Y_1,\qquad
+ (t+u)X_2Y_0+(u-t)X_0Y_2
+\]
+となる。$t^2\ne u^2$、$u\ne v$ では、それぞれの行列は階数二で、
+三因子は相異なる既約多項式である。各因子自身が一点で特異になるためSNCではない。
+この積公式も各パラメーターについて次数二以下の多項式恒等式として厳密に検証する。
+
+相異性を閉条件によって示す。
+階数二以下の双一次形式の射影多様体を $\Delta\subset\PP H^0(\OO(1,1))$ とすると、
+乗法写像 $\Delta^3\to\PP H^0(\OO(3,3))$ の像は閉である。
+そのアフィン錐のPfaffian写像による逆像は閉で、$\mathcal K_{\mathrm s}$ 全体を含む。
+一方、$\mathcal K_\vee$ の一般Pfaffianは階数三の相異なる既約双一次形式三個の積であるから、
+多項式環の一意分解によりこの閉集合には属さない。
+従って $\mathcal K_{\mathrm s}$ と $\mathcal K_\vee$ は異なる。
+既存の十七次元三成分とは混合階数で、残りとは次元で区別できる。
+\end{proof}
+
+\paragraph{修正古典Yang--Baxter方程式との正確な関係。}
+$\mathfrak g=\mathfrak{sl}_3$ とし、跡形式を用いて
+$(x,y,z)\mapsto\operatorname{tr}(x[y,z])$ に対応する非零不変三ベクトルを
+$\Omega\in\wedge^3\mathfrak g$ と書く。
+次の命題の $\rho$ は双対対角作用である。
+
+\begin{proposition}[Casimir接空間の線型切片]
+\label{prop:product-casimir-yang-baxter}
+線型部分空間
+$\CC\pi_C\oplus\rho(\wedge^2\mathfrak g)$ 内のPoisson概型は、
+\[
+ \mathbb A^1\times
+ \{r\in\wedge^2\mathfrak g:[r,r]\bmod\CC\Omega=0\}
+\]
+に同型である。ここで右辺にも表示された二次方程式の概型構造を入れる。
+\end{proposition}
+\begin{proof}
+開集合 $U=\{([x],[y]):yx\ne0\}$ は
+\[
+ (x,y)\longmapsto\frac{xy}{yx}-\frac13I
+\]
+により $\operatorname{diag}(2/3,-1/3,-1/3)$ の余随伴軌道と同型である。
+安定化代数は $\mathfrak h=\mathfrak s(\mathfrak{gl}_1\oplus\mathfrak{gl}_2)$ であり、
+跡形式に関する直交補空間 $\mathfrak m$ はoff-block行列からなる。
+$[\mathfrak m,\mathfrak m]\subset\mathfrak h$ なので
+$\operatorname{tr}(x[y,z])=0$ が $x,y,z\in\mathfrak m$ に対して成立し、
+$\rho(\Omega)=0$ を得る。これは稠密開集合上、従って $X$ 全体で成立する。
+命題\ref{prop:product-casimir-obstruction}の階数五十五の証明により
+\[
+ \ker(\rho:\wedge^3\mathfrak g\to H^0(\wedge^3T_X))=\CC\Omega.
+\]
+また $\pi_C$ は対角作用で不変なので、
+$\operatorname{Jac}(t\pi_C+\rho(r))=\rho([r,r])/2$ である。
+像空間における線型な座標変換でJacobi係数と
+$[r,r]\bmod\CC\Omega$ の係数が相互に線型結合されるから、
+零点集合だけでなく定義イデアルも一致する。
+\end{proof}
+
+\begin{remark}
+対称余随伴軌道上のKKS括弧と $r$ 行列括弧のPoisson pencilは、
+\cite[\S1, (2); \S2, Proposition 2]{DoninGurevich1995} および
+\cite[\S2, (7); \S3, Theorem 1]{GurevichPanyushev1994} の既知の枠組みに属する。
+上の命題は、その枠組みと本稿の有限階数計算を接続したものであり、
+一般のCasimir変形がこの線型部分空間内に収まるとは主張しない。
+実際、全接空間の二次障害を消すための二次補正は通常この部分空間の外にある。
+修正項が非零の $r$ 行列のBelavin--Drinfeld分類
+\cite[Proposition 3.1]{GekhtmanShapiroVainshtein2012}も、
+$X$ 上の全Poisson構造の分類や三角型解の尽性を意味しない。
+\end{remark}
