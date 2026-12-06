@@ -1,10 +1,10 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-06 / v0.16。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-06 / v0.17。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
-曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、固定commitの尽性と一般正則性の独立監査、接空間計算と印刷8小行列式の再現を終えた。P²×P²では二十一成分を確定し、全rank2構造の既成分への帰属と、全Poisson概型の一般rank2八成分の尽性を証明した。全体の尽性は未了で、未知成分は一般rank4・非SNCに限られる。
+曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、固定commitの尽性と一般正則性の独立監査、接空間計算と印刷8小行列式の再現を終えた。P²×P²では二十二成分を確定し、全rank2構造の既成分への帰属と、全Poisson概型の一般rank2八成分の尽性を証明した。さらに一方の純粋零曲線が滑らかな全構造はS・P_net・対応するH・新成分Jで尽くす（thm:product-smooth-pure-exhaustive）。全体の尽性は未了で、未知成分は一般rank4・非SNCで、一般点の両純粋成分が零または特異なものに限られる。
 
 Fl(3)の尽性の外部入力はLPT2013 Theorem 1.1（半安定・Kfol=0の構造）、Lemma 2.5（閉形式の対数変形）、Theorem 1.2/3.2（安定の場合r(f)≤ρ−1）、Theorem 3.3（単連結Kähler上の多重ファイバー高々二つ）。各仮定は本文で検証した。Kuster2026 Theorem 5.7は先行する同じ三成分分類の主張として引用し、尽性の証明の入力にはしない。
 
@@ -67,7 +67,7 @@ Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](
 
 LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
-## 四次元積の全方程式と二十一成分
+## 四次元積の全方程式と二十二成分
 
 H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域は80⊕80。全160二次式は独立で、疎展開は2480項。`check_product.py --full-model` は標準Pythonだけで全式を生成する。基底・Schouten符号・ターゲット座標・証明書の生成法は本文 prop:product-certificates とコードに固定した。`--certificates` は必要な小行列式の行・列添字を再生成する。
 
@@ -86,8 +86,9 @@ H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域�
 | P_net |1|19|8|2|滑らか |
 | C |1|17|8|4|滑らか |
 | L_CT,L_TC |2|16|2|4|滑らか |
+| 三次接続J |1|19|8|4|滑らか |
 
-SNC部分の尽性以外では「少なくとも二十一成分」であり、全成分数とは断定しない。本文 cor:product-components。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。有限体でのrankのみからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用であり、有理数入力は先に分母を払って整数化する。
+全体については「少なくとも二十二成分」であり、全成分数とは断定しない。SNC部分・全rank2・一方純粋曲線が滑らかな部分では尽性を証明した。本文 cor:product-components、cor:product-eight-ranktwo-components、thm:product-smooth-pure-exhaustive。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。有限体でのrankのみからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用であり、有理数入力は先に分母を払って整数化する。
 
 ### SNC部分の完全分類
 
@@ -113,7 +114,7 @@ wU=0の二平面は、一意の点pの三次元放射代数h_pに含まれる。
 
 π²=0かつA=0またはB=0なら、Rは点ごとに行列階数高々一。左右の像の飽和L=O(a,b),M=O(c,d)について、Euler列とR∈H0(L⊗M)からa,d∈{0,1}, −d≤b≤0, −a≤c≤0。b=0またはc=0なら混合階数一または放射支持。残るL=O(1,−1),M=O(−1,1)ではR=(Py mod x)⊗(Qx mod y)、rankP,Q≥2となる。一方のJacobi成分がQP=tIを強制し、rankの不等式からt≠0。これで標準×標準Casimir π_sに帰着し、全sl3支持から純粋成分も零になる。詳細は thm:product-ranktwo-highmixed、検算は `check_product_ranktwo.py`。
 
-従ってこの仮定下の混合rank≥4の構造は一軌道・スカラー倍のみで、実際のrankは8。葉は二点を結ぶ直線ℓを固定した(ℓ×ℓ)\Δである。単に片方の射影分布の像が一次元だから固定h_pに入る、とする還元は誤りで、π_sが反例になる。一方の純粋成分が零の残る全帰属も、下の全三次曲線型の分類により解決した。両純粋成分非零の場合の尽性は残る。
+従ってこの仮定下の混合rank≥4の構造は一軌道・スカラー倍のみで、実際のrankは8。葉は二点を結ぶ直線ℓを固定した(ℓ×ℓ)\Δである。単に片方の射影分布の像が一次元だから固定h_pに入る、とする還元は誤りで、π_sが反例になる。一方の純粋成分が零の残る全帰属も、下の全三次曲線型の分類により解決した。両純粋成分非零のrank2の尽性も、安定・厳密半安定の二分によって解決した。
 
 ### 一方の純粋成分が零の階数二構造の尽性
 
@@ -199,7 +200,7 @@ A=aと規格化した二重直線＋別線の分岐も、C=M6,D=M7の張る次�
 
 最高次が零なら、a0上の残差P=Y+bN,Q=X+bFは[P,Q]=Q,βPQ0を満たす。Q0は大域接場、Q≠0ならP+I/3がrank1idempotent pencilである。固定像は全て大域接場を与えるかB0。動く像の共通核型はY=E00−I/3,N=E10,X=E02,F=E12に規格化できる。28×16線型系の全解はM=N+μF,E=νF、固定14次minor−2。全非線形条件も恒等的に成立し、net(d,a−bd,c−b+νad−μbd)に一致する。check_product_doubleline_zero_highest.pyは全μνのJacobi/Pfaffianと84係数一致を検証する。
 
-これらを被約・三重直線の結果と合わせ、**A,B≠0かつ安定なrank2は全てP_net**（thm:product-stable-ranktwo-net-exhaustive）。一方pure零と厳密半安定の全帰属も既にあるので、全rank≤2点が二十一既成分の有限和に入る。未知の全Poisson既約成分が一般rank2なら、その全体がこの閉有限和に入り、既約性と成分の極大性に反する。従って **一般rank2成分はN二つ、E四つ、R_△、P_netの正確に八つ**（cor:product-eight-ranktwo-components）。rank≤2閉部分概型自身の既約成分数や全scheme構造は、この系とは別の問題である。
+これらを被約・三重直線の結果と合わせ、**A,B≠0かつ安定なrank2は全てP_net**（thm:product-stable-ranktwo-net-exhaustive）。一方pure零と厳密半安定の全帰属も既にあるので、全rank≤2点が既知成分の有限和に入る。未知の全Poisson既約成分が一般rank2なら、その全体がこの閉有限和に入り、既約性と成分の極大性に反する。従って **一般rank2成分はN二つ、E四つ、R_△、P_netの正確に八つ**（cor:product-eight-ranktwo-components）。rank≤2閉部分概型自身の既約成分数や全scheme構造は、この系とは別の問題である。
 
 ### Gaussian逆像のPlücker二次障害
 
@@ -283,7 +284,7 @@ N_xは点pの可換U_p、U_p不変二変数三次形式4次元、U_p⊗sl3の16�
 
 H_yはA=0、H_xはB=0の各19次元成分。分母のない族P(t,ξ,η)は `papers/sections/product_elliptic_components.tex` に全式を置く。Pの各変数別次数は1以下なのでJacobiは各変数別2以下であり、{0,1,2}³の27点における全座標係数の整数恒等式が普遍証明になる。`check_product_elliptic.py` はこれと、P(2,1,−1)でのJ/D階数65/19、mixedrank8、非零Pfaffian、B射影rank10を再現する。
 
-純粋Bは[(t+3)ξ+(t−3)ηd³−6c³−6(1+ξη)cd]∂c∧∂dであり、認証点は滑らかなFermat三次式5+d³−6c³。H_y→A10は支配的。下の行列式座標により、任意の滑らかなB上の全ファイバーは滑らかな既約9次元と証明した。同じBを持つ全Poisson構造の尽性、特異Bのファイバー、B=0境界、一般退化因子の絶対既約性は未解決。εP(ε^−1,0,0)→π_Cと因子交換からH_x,H_yとも双対Casimir点を含む。
+純粋Bは[(t+3)ξ+(t−3)ηd³−6c³−6(1+ξη)cd]∂c∧∂dであり、認証点は滑らかなFermat三次式5+d³−6c³。H_y→A10は支配的。下の行列式座標により、任意の滑らかなB上のH_yの全ファイバーは滑らかな既約9次元と証明した。同じ滑らかなBを持つ全Poisson構造の成分帰属も、S∪P_net∪H_y∪Jとして解決した。特にA=0かつrank4なら必ずH_yに属する。全相対概型の交叉・冪零構造、特異Bのファイバー、B=0境界、一般退化因子の絶対既約性は未解決。εP(ε^−1,0,0)→π_Cと因子交換からH_x,H_yとも双対Casimir点を含む。
 
 ### 固定三次形式上の楕円商
 
@@ -312,13 +313,31 @@ Beauvilleの定理により、正規化線型行列式表示D_Eの幾何商は�
 
 detRはE_invの3-division polynomialであり、その零点は非零三等分点8個、全て単純。主束上で行列式の微分が消えないため、ここでrankRはちょうど7（6以下には落ちない）。従ってrank8部分の商はPic⁰(E)∖Pic⁰(E)[3]、rank7部分は8軌道。高混合階数のrank2還元定理により、F_Eの全点で一般Poisson rankは4である。
 
-**行列式構成の自然性と全ファイバー。** 任意の線型行列D(Y)に対しΩ_D=(dD adjD)_0はEuler水平で重み3を持つ。−ι_R(dc∧dd)=Ω_DによりΦ(D)=B_detD+Rを定める。Φ(UDV)=detU detV·(U,1)_*Φ(D)、(1,g)_*Φ(D)=detg·Φ(D∘g^−1)。右SL3不変性によりD0をA_s=diag(s,1,1)、s=detD0へ一意に正規化する。Φ(A_s(Y0I+Y1G−Y2L))の逆は、b0=s、Q_j=s^−1 A_s^−1 T_j A_s、G=Q3+b1 I/(3s)、L=Q2−b2 I/(3s)。この閉埋込みの像と既存H_yの開部分はともに既約19次元で、稠密包含から一致する。これを先に証明してから任意DのPoisson性を導くので循環しない。B≠0は座標変更でこれらのチャートに覆われ、H_y自身は滑らかである。滑らかなBの全概型ファイバーは正規化線型決定表示の空間となり、族の最小分解によってPGL3主束と同定される。全Poisson概型の交点での滑らかさや、他成分を含む全相対解の尽性は別問題。
+**行列式構成の自然性と全ファイバー。** 任意の線型行列D(Y)に対しΩ_D=(dD adjD)_0はEuler水平で重み3を持つ。−ι_R(dc∧dd)=Ω_DによりΦ(D)=B_detD+Rを定める。Φ(UDV)=detU detV·(U,1)_*Φ(D)、(1,g)_*Φ(D)=detg·Φ(D∘g^−1)。右SL3不変性によりD0をA_s=diag(s,1,1)、s=detD0へ一意に正規化する。Φ(A_s(Y0I+Y1G−Y2L))の逆は、b0=s、Q_j=s^−1 A_s^−1 T_j A_s、G=Q3+b1 I/(3s)、L=Q2−b2 I/(3s)。この閉埋込みの像と既存H_yの開部分はともに既約19次元で、稠密包含から一致する。これを先に証明してから任意DのPoisson性を導くので循環しない。B≠0は座標変更でこれらのチャートに覆われ、H_y自身は滑らかである。滑らかなBのH_y内の全概型ファイバーは正規化線型決定表示の空間となり、族の最小分解によってPGL3主束と同定される。他成分を含む全構造の成分帰属は次の滑らかな純粋成分の定理で解決するが、全相対概型の交叉・冪零構造や全Poisson概型の交点での滑らかさは別問題である。
 
 再計算に必要な入力は既存の大域基底・族Pとtrace pairing Kだけである。I4を(t,q)座標で計算すると
 
 I4(P(t,1,q)) = 8(36q⁴−72q³−156q²t²+2484q²−222qt²+1926q+t⁴−12t²+63).
 
 これをq=m/λ−1、λ²t²=9λ²+k/(m−λ)に代入すると上式になる。det(R)も同じ代入で上記の3-division polynomialになる。これらの二式はSymPyの全変数恒等式として検証し、`check_product_elliptic.py` の整数補間でも全恒等式を確認した。`check_product_relative_quotient.py` は元の族からの八列、同時共役、線型行列式表示、EとE_invの射影Poisson同型を有理函数の恒等式として検証する。形式証明器では検証していない。
+
+### 滑らかな純粋成分の全分類と三次接続成分
+
+**Aの零曲線が滑らかなら、全Poisson構造はS∪P_net∪H_x∪Jに属する。** Bが滑らかな場合はH_xをH_yに置き換える。Jは因子交換で不変であり、19次元、一般混合rank8・一般Poisson rank4・全概型の一般点で滑らかである。特に「両pureが滑らかなら分離族かnet」という二分は成立しない。完全な証明は thm:product-cubic-connection-component、thm:product-smooth-pure-exhaustive。
+
+任意階数でA=f≠0なら、R=∂a∧v_U+∂b∧v_Vから平坦接続Ω=(Vda−Udb)/fを得る。水平場D_a=∂a−v_V/f、D_b=∂b+v_U/fを使ってπ=fD_a∧D_b+Cと書くと、C=B−v_U∧v_V/fは水平な鉛直三次双ベクトルである。rank2条件はC=0であり、一般rank4ではC≠0。この区別を落とすと三次接続分岐を失う。
+
+滑らかな三次Eの補集合の基本群はZ/3。非中心なSL3モノドロミーは固有値(1,ζ,ζ²)を持つので、単純極の局所式Ω=(Pdt+Qds)/tと[P,Q]=QはQ=0を強制する。全体が対数的ならΩ=0となるため、射影モノドロミーは常に自明である。原始同次ゲージN、detN=cf^mを取ると、局所格子Λ=NO³はt∂t安定で、次数付き旗は∂sF_k⊂F_{k+1}を満たす。空いた次数では旗が定数になり、同次次数の比較から非零接続の可能性は正確にm=1/2/3、Smith型001/011/012に限られる。局所graded NakayamaによりEの有限点でもSmith型は跳躍しない（lem:product-simple-pole-graded-lattice、thm:product-smooth-cubic-gauge-degree）。
+
+次数三では像直線と接線平面の旗の次数d,eがd+e=9を満たす。分岐次数と平面曲線のδ不変量から(d,e)=(3,6),(6,3)だけが残る。C=C₀(Ny)/detNの単純極条件はf²∣C₀(Ny)であり、C₀≠0なら像の双対六次曲線を排除する。従って像は滑らかな三次埋込みφである。その偏極L=φ*O(1)、H=O_E(1)、η=LH⁻¹を用いると、η≠Oの場合は線型表示Mを選んでMN=fJ₁、N=adj(M)J₁と分解できる。MとJ₁のBeauvilleパラメーターはη⁻¹とη²なので、非自明な二等分点は排除される。η=Oは下の勾配ゲージである。像と接線旗が局所格子を一意に決めるため、これでrank4 Poisson構造に現れる次数三接続を尽くす（prop:product-cubic-gauge-osculating-flags、prop:product-cubic-gauge-factorization、thm:product-cubic-gauge-exhaustive）。この記述だけで相対概型の全交叉や冪零構造を決定したとはしない。
+
+具体的にはt=(1,u,v)、λ=(1+u³+v³)/(uv)、F=Σx_i³−λx₀x₁x₂、q=−2t=(v³−u³,u(1−v³),v(u³−1))とし、標準Moore行列からN=adj(M_t)M_qを作る。uv(u³−1)(v³−1)(u³−v³)≠0、λ³≠27上で、純粋成分をA=F(x)、B=F(y)、混合接続を(N⁻¹dN)₀とすると普遍Poisson族となる。全係数式は本文に置く。`check_product_moore_family.py`はQ(u,v)上の64個のJacobi係数、Moore行列との普遍恒等式、勾配境界の一次jetを厳密に検証する。(u,v)=(2,3)でJacobi微分/実族微分は65/19、整数積零、小行列式はmod101で34/37、混合行列式は81、Pfaffian原点値361/91である（`check_product_cubic_connection_component.py`）。
+
+**保持する境界例。** tをHesse曲線の原点へ寄せるとNの射影極限はF I−x(∇F)ᵗとなる。これから任意の三次Fに線型なPoisson族π_Fを得る（prop:product-cubic-gradient-boundary）。そのPfaffianはF(x)F(y)−(∇F(x)·y)(yᵗHessF(x)y)/2である。F=x₀³+x₁³+x₂³なら両pureは滑らか、Pfaffianのアフィン原点値は−8、混合rankは6であり、分離でもnetでもない。一般Moore点の混合rank8と、この特殊境界点のrankを区別する。
+
+このPfaffian公式は一般の十係数を機械展開した結果ではなく、Euler式からの直接計算である。x=(1,a,b)、q=∇F(x)·y、h=HessF(x)yと置くと、上のゲージからUy=q e₂−h₂x/2、Vy=−q e₁+h₁x/2を得る。従ってdet(y,Uy,Vy)=q²y₀−q[h₁(ay₀−y₁)+h₂(by₀−y₂)]/2。HessF(x)x=2∇F(x)によるah₁+bh₂=2q−h₀を代入すると、これはq(y·h)/2に等しい。PfaffianがAB−det(y,Uy,Vy)であることから公式が従い、両辺の同次性により全体へ延長する。
+
+固定された非零混合接続に対して他方の純粋成分Bは一意である。差の非零三次式の安定化群は真部分空間を保つが、ゲージの次数・像曲線の接線旗から非零接続の係数行列は線型既約になるためである（prop:product-smooth-pure-unique-extension）。これにより次数一はnet、次数二はH、次数三はJへ帰属する。滑らかなBかつA=0の一般rank4分岐はH_yだけで尽くされ、co-Higgs側で同じ滑らかなB上の別成分を再探索する必要はない。
 
 ### 双一次零因子とモノポール
 
@@ -354,15 +373,19 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 相対商の入力はBeauville, *Determinantal Hypersurfaces*, Michigan Math.J.48(2000),39–64、DOI10.1307/mmj/1030132707、arXiv:math/9910030v2。[著者版PDF](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)の§§1.5–1.6（最小分解の一意性）、Proposition3.1（次数g−1で切断を持たない直線束と線型行列式表示）、Proposition3.3とRemark3.4（商とY0係数をIにする正規化）を確認した。Picard群による行列式表示の分類は既知。本稿のPoisson成分との同定と混合rank7/8の層別は別途の成果として記すが、文献上の新規性は未確認。
 
+三次接続の行列表示にはBuchweitz–Pavlov, *Moore matrices and Ulrich bundles on an elliptic curve*, Enseign.Math.(2)70(2024),1–24、DOI10.4171/LEM/1018、arXiv:1511.05502を用いる。[出版社版PDF](https://ems.press/content/serial-article-files/47567)のTheorem A=1.3、Remark1.4(b)、Theorem2.3、§§2.4–2.7を一次資料で確認した。Moore行列の全determinantal表示の被覆、次数9の三倍写像、kernel/cokernelの群法則と−2tの座標式は既知入力である。Poisson族Jの全パラメーター恒等式・成分認定・滑らかな純粋成分の尽性は本文の追加論証であり、これらの文献上の新規性は未確認である。
+
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
-関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。二十一成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。二十二成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
 
-### 階数四へ進む具体的な還元
+### 特異な純粋成分を持つ階数四への具体的な還元
 
-全rank2の帰属が確定したので、未知成分の探索は一般rank4・非SNCに限る。A=0の場合、R=ΣX_i⊗M_iを自明rank3束上のco-Higgs場Φと見ると、Jacobiの双次数(2,1)は[Φ,Φ]=0である。残る(1,2)成分は[R,B]+[R,R]_(1,2)/2=0。これはJacobi式を型別に分けた必要十分な再記述であり、co-Higgs場を分類できたという主張ではない。Rを固定すると後者はBの十係数に関する線型条件なので、積分可能なRの型ごとに解く入口となる。一般rank4ではRは点ごとにrank2である。
+全rank2と滑らかな純粋曲線上の帰属が確定したので、未知成分の探索は一般rank4・非SNCで、両pureが零または特異である分岐に限る。A=0の場合、R=ΣX_i⊗M_iを自明rank3束上のco-Higgs場Φと見ると、Jacobiの双次数(2,1)は[Φ,Φ]=0である。残る(1,2)成分は[R,B]+[R,R]_(1,2)/2=0。これはJacobi式を型別に分けた必要十分な再記述であり、co-Higgs場を分類できたという主張ではない。Rを固定すると後者はBの十係数に関する線型条件なので、積分可能なRの型ごとに解く入口となる。A=0で一般rank4ならRは点ごとにrank2である。
 
-この方法の先行文献候補はRayan, Constructing co-Higgs bundles on CP², arXiv:1309.7014（原著abstract確認）。同論文の中心はSchwarzenbergerのrank2束であり、本研究の自明rank3束に直接の分類定理を与えるとは確認していない。rank2 co-Higgsから射影束Poissonを作る一般構成と、今回のrank3・追加純粋Bの適合条件を区別する。次はA0かつB滑らかな場合の全解と既存Hの対応を調べ、M,Kなどの非SNC成分との境界条件を比較する。
+この方法の先行文献候補はRayan, Constructing co-Higgs bundles on CP², arXiv:1309.7014（原著abstract確認）。同論文の中心はSchwarzenbergerのrank2束であり、本研究の自明rank3束に直接の分類定理を与えるとは確認していない。rank2 co-Higgsから射影束Poissonを作る一般構成と、今回のrank3・追加純粋Bの適合条件を区別する。次は特異Bの型ごとに全解とHの境界を比較し、A=B=0のM・Kなどとの接続を詰める。
+
+**次の還元候補（現時点で本文の定理へは昇格していない）。** 節点・尖点を持つ被約既約三次EでもNoriのZ/3と既存の「対数的平坦接続は零」が使える。一般点K=C(E)での旗の次数間隔とfの既約次数3だけを使う部分は、中心モノドロミーとゲージ次数1/2/3への還元を与える見込みである。ただし特異点でのSmith型・部分束性には滑らかな局所座標(t,s)の証明を使えない。正規化上の旗と有限点での余核補正を明示し、d+e=9の比較および像曲線の分類を再検証する必要がある。滑らかな場合のGRRやPicardの議論をそのまま移さない。
 
 ## 三重積の八成分分類の独立監査の範囲
 
@@ -379,6 +402,6 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 ## 確認状態・再現上の制約
 
-Python3.12.16 / SymPy1.14.0。v0.16では一般Aへ拡張したtripleline_kernel、doubleline_independent、doubleline_dependent、doubleline_zero_highestを実行し全assert成功。全パラメータの線型系・非零小行列式・下位方程式・Gaussian一致を検証した。被約・三重直線・二重直線の全場合分けと、最後の全安定分岐の合成、一般rank2八成分の系は複数の独立読解を経ている。Druel原本/訂正文とNori一次資料の確認、既存成分の普遍Jacobi・局所証明書・二次共変量の障害・非被約net四代表の計算も保持する。以前の実行を今回の再実行とはしない。形式証明器は未使用。TeXの一意ラベル・参照・引用キー・環境・input、Markdownリンク、Pythonの相対importを静的確認する。
+Python3.12.16 / SymPy1.14.0。v0.17では `check_product_moore_family.py`、`check_product_cubic_connection_component.py`、`check_smooth_pure_degreeone.py` を実行し全assert成功。Moore族の普遍64係数Jacobi、右Maurer–Cartan恒等式、境界jet、整数JD=0と65/19の非零小行列式、次数一でのco-Higgs排除を確認した。中心モノドロミー、局所graded lattice、三次数への還元、接触旗の次数と分岐、Picardによる分解、他方pureの一意性、全滑らかpureの合成定理は複数の独立読解を経た。Buchweitz–Pavlovの出版社原本も確認した。既存の一般Aに対するtripleline_kernel、doubleline_independent、doubleline_dependent、doubleline_zero_highestの厳密計算、全rank2の独立監査、Druel原本/訂正文・Nori一次資料、他成分の証明書も保持する。以前の実行を今回の再実行とはしない。形式証明器は未使用。TeXの一意ラベル・参照・引用キー・環境・input、Markdownリンク、Pythonの相対importは保存前の静的確認の対象である。
 
-先のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.16の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。
+先のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.17の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。

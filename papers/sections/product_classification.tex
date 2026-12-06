@@ -1051,10 +1051,12 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_conic_component}
 \input{sections/product_conic_triangle}
 \input{sections/product_ranktwo_exhaustion}
+\input{sections/product_cubic_connection}
+\input{sections/product_smooth_pure_classification}
 
-\begin{corollary}[少なくとも二十一の成分]
+\begin{corollary}[少なくとも二十二の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十一の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十二の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1070,11 +1072,12 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十一の
 \mathcal R_\triangle&1&19&4\\
 \mathcal P_{\mathrm{net}}&1&19&8\\
 \mathcal C&1&17&8\\
-\mathcal L_{CT},\mathcal L_{TC}&2&16&2
+\mathcal L_{CT},\mathcal L_{TC}&2&16&2\\
+\mathcal J&1&19&8
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の十九成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る十三成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の二十成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る十四成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1089,13 +1092,19 @@ $\mathcal R_\triangle$ では両純粋成分が一般に非零なので、これ
 $\mathcal P_{\mathrm{net}}$ も両純粋成分が一般に非零であり、
 それらの零曲線が滑らかなので三角形型の $\mathcal R_\triangle$ と異なる。
 定理\ref{thm:product-conic-component}と定理\ref{thm:product-conic-triangle-components}が
-残る三成分の構成と相異性を与える。これで二十一成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+三成分の構成と相異性を与える。
+三次接続成分 $\mathcal J$ の成分性と相異性は
+定理\ref{thm:product-cubic-connection-component}による。
+これで二十二成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この二十一成分が全成分を尽くすことは未証明である。
+この二十二成分が全成分を尽くすことは未証明である。
 双対Casimir点は少なくとも $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ に属するが、
 全通過成分と局所既約分解は未決である。
 系\ref{cor:product-all-ranktwo-membership}で全階数二構造の既成分への帰属を得た。
 特に系\ref{cor:product-eight-ranktwo-components}により、全Poisson概型の一般階数二成分は八つで尽くされる。
-完全分類に残るのは、非SNC退化因子を持つ一般階数四の成分の尽性である。
+定理\ref{thm:product-smooth-pure-exhaustive}は、少なくとも一方の純粋零三次曲線が
+滑らかな場合も既成分へ帰属させる。
+従って未知成分が存在するなら、その一般元は階数四、非SNCであり、
+両方の純粋三次式は特異または零である。
 \end{remark}

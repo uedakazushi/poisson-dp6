@@ -1,0 +1,668 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.17. Smooth-cubic simple-pole gauges and the A=0 reduction.
+\subsection{滑らかな純粋三次曲線と有理ゲージの次数}
+\label{sec:product-smooth-pure-gauge-degree}
+
+$E=\{f=0\}\subset\PP^2$ を滑らかな三次曲線とする。
+以下では行列値一形式の平坦性を $d\Omega+\Omega\wedge\Omega=0$ とし、
+第一積分を与えるゲージを $\Omega=(N^{-1}dN)_0$ と書く。
+
+\begin{lemma}[滑らかな三次曲線に沿う単純極の射影モノドロミー]
+\label{lem:product-smooth-cubic-central-monodromy}
+$\Omega\in H^0(\PP^2,\Omega^1(E))\otimes\mathfrak{sl}_3$ が平坦なら、
+その射影モノドロミーは自明である。
+従って原始的な同次多項式行列 $N$ によって
+\[
+ \Omega=(N^{-1}dN)_0,\qquad \det N=c f^m,\qquad c\ne0
+\]
+と書ける。ここで $m$ は $N$ の成分の同次次数である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:product-cubic-log-connection}により
+$\pi_1(\PP^2\setminus E)=\mathbb Z/3$ であり、meridian がこれを生成する。
+従って $\mathrm{SL}_3$ モノドロミーの像は位数が三を割る巡回群である。
+meridian の像が非中心なら、その固有値は $1,\zeta,\zeta^2$ である。
+実際、三乗根の三つの積が一で、全て同じでない場合はこの組合せに限られる。
+
+$E$ に沿う局所座標を $(t,s)$ とし、
+\[
+ \Omega=\frac{P(t,s)\,dt+Q(t,s)\,ds}{t}
+\]
+と置く。横断 Fuchs 方程式のモノドロミー固有値は
+$\exp(-2\pi i\operatorname{Spec}P(0,s))$ である。
+非中心の場合はこれらが相異なるので、$P(0,s)$ の二つの固有値の差は
+整数にならない。一方、平坦性の二位の極の係数は
+\[
+ [P(0,s),Q(0,s)]=Q(0,s)
+\]
+を与える。$\operatorname{ad}P(0,s)$ は固有値一を持たないため $Q(0,s)=0$。
+従って $\Omega$ は $E$ 全体に沿って対数的となる。
+しかし $H^0(\PP^2,\Omega^1(\log E))=0$ である。
+これは留数完全列の接続写像
+$H^0(E,\OO_E)\to H^1(\PP^2,\Omega^1)$ が非零な $c_1(E)$ を与えることからも従う。
+従って $\Omega=0$ となり、非中心という仮定に反する。
+
+射影モノドロミーが自明なので、
+補題\ref{lem:product-rational-projective-developing}の Fuchs 評価と有理型延長を使い、
+$\Omega=(N^{-1}dN)_0$ と書ける。
+$[N]$ は補集合上で正則な $\mathrm{PGL}_3$ 値の写像であり、
+原始表示の $\det N$ は $E$ 以外に零因子を持たない。
+次数の比較から $\det N=c f^m$ を得る。
+\end{proof}
+
+\begin{lemma}[単純極の格子と隣接する旗]
+\label{lem:product-simple-pole-graded-lattice}
+$N$ を前補題の原始行列とし、$E$ の一般点で $t=f$ と置く。
+$K=\CC(E)$、$R=K[[t]]$、$\Lambda=NR^3\subset R^3$ とする。
+$\delta$ は $K$ の非零な $\CC$ 導分とし、$\delta(t)=0$ として延長する。
+このとき、増大する部分空間 $F_k\subset K^3$ が存在して
+\[
+ \Lambda=\left\{\sum_{k\ge0}t^k v_k:v_k\in F_k\right\},
+ \qquad \delta(F_k)\subset F_{k+1}
+\]
+となる。
+$F_k=F_{k+1}$ なら $F_k$ は定数体 $\CC$ 上で定義される。
+さらに $E$ の各点の近傍で、これらの $F_k$ は部分束を定め、
+Smith 指数は $E$ 全体で一定である。
+\end{lemma}
+\begin{proof}
+トレース $d\log\det N=m\,df/f$ も単純極なので、$N^{-1}dN$ 全体が単純極を持つ。
+従って $D=t\partial_t$ に対し
+\[
+ D\Lambda\subset\Lambda,\qquad \delta\Lambda\subset t^{-1}\Lambda
+\]
+である。ある $q$ に対し $t^qR^3\subset\Lambda$ である。
+有限次元商 $R^3/t^qR^3$ 上で $D$ は固有値 $0,1,\ldots,q-1$ を持つ半単純作用素なので、
+多項式による固有射影が $\Lambda/t^qR^3$ を保つ。
+完備性を使えば表示した次数別分解を得る。
+$t\Lambda\subset\Lambda$ は $F_k\subset F_{k+1}$ に相当し、
+$\delta(t^kv)=t^k\delta v\in t^{-1}\Lambda$ は $\delta F_k\subset F_{k+1}$ を与える。
+もし $\delta F_k\subset F_k$ なら、Grassmann の座標でその基底を $(I\ H)$ と規格化すると、
+その微分 $(0\ \delta H)$ が同じ部分空間に入ることから $\delta H=0$ となる。
+$K$ の定数体は $\CC$ なので主張を得る。
+
+有限点における主張も確認する。
+$E$ の任意の点で正則座標 $(t,s)$ を取り、$A=\CC\{s\}[[t]]$ とする。
+局所的な $\Lambda=NA^3$ は自由階数三であり、行列式は単元を除いて $t^m$ である。
+従って $t^mA^3\subset\Lambda$、かつ同じ $D$ による固有分解で $\Lambda$ は次数付きになる。
+$\Lambda/(s,t)\Lambda$ の同次基底を同次元へ持ち上げ、局所 Nakayama の補題を使うと、
+\[
+ t^{n_1}v_1(s),\quad t^{n_2}v_2(s),\quad t^{n_3}v_3(s)
+\]
+という $\Lambda$ の基底を得る。
+行列式の付値より $\sum n_i=m$ であり、$\det(v_1,v_2,v_3)$ は単元である。
+従って $v_i(s)$ は $A/(t)$ 上の枠をなし、旗の各段は部分束である。
+特に特殊点での零次元補正や Smith 型の跳躍はない。
+\end{proof}
+
+\begin{theorem}[滑らかな三次曲線の単純極ゲージの三つの次数]
+\label{thm:product-smooth-cubic-gauge-degree}
+前二補題の設定で $\Omega\ne0$ とする。
+原始行列 $N$ の次数と $E$ に沿う Smith 指数は、次の三つのいずれかである。
+\[
+ \begin{array}{c|c}
+ m&(n_1,n_2,n_3)\\\hline
+ 1&(0,0,1)\\
+ 2&(0,1,1)\\
+ 3&(0,1,2)
+ \end{array}
+\]
+次数二の場合、$D=\operatorname{adj}N/f$ は一次式行列であり、
+定数倍を調整すれば $\det D=f$、$N=\operatorname{adj}D$ とできる。
+\end{theorem}
+\begin{proof}
+原始性と行列式から $n_1=0$、$n_2+n_3=m$ である。
+もし $n_3-n_2\ge2$ なら、前補題より $F_{n_2}=F_{n_2+1}$ は定数平面である。
+この平面を消す非零定数行ベクトル $q$ を取れば、$qN$ の全成分が $f^{n_3}$ で割れる。
+$N$ は可逆な有理行列なので $qN\ne0$ であり、同次次数から
+\[
+ m\ge3n_3
+\]
+となる。しかし $m=n_2+n_3\le2n_3$ なので矛盾する。
+従って $n_3-n_2\le1$ である。
+
+もし $n_2\ge2$ なら、$F_0=F_1$ は定数直線である。
+その零化空間の任意の非零定数行ベクトル $q$ に対し、
+$qN$ は $f^{n_2}$ で割れるので $m\ge3n_2$ である。
+一方 $m=n_2+n_3\le2n_2+1$ であり、$n_2\ge2$ に反する。
+従って $n_2\le1$、$n_3\le n_2+1$ となる。
+$m=0$ は定数ゲージ、すなわち $\Omega=0$ に相当するので除くと、表示した三種類を得る。
+
+$m=2$ では全ての二次小行列式が $f$ で割れる。
+従って $\operatorname{adj}N/f$ の成分は次数一である。
+$\det N=f^2$ となるよう定数倍を選べば
+$\det D=f$、$\operatorname{adj}D=N$ が余因子恒等式から従う。
+\end{proof}
+
+\begin{proposition}[第一純粋成分が零の場合の次数一の排除]
+\label{prop:product-onepure-smooth-degreeone-exclusion}
+$\pi=R+B$ を $\PP_x^2\times\PP_y^2$ 上の Poisson 構造とし、
+$B=f\partial_c\wedge\partial_d$ の零曲線は滑らかとする。
+$R\ne0$ と仮定する。
+混合項の平坦接続の第一積分ゲージ $N$ が次数一であることはない。
+次数二なら $\pi\in\mathcal H_y$ である。
+\end{proposition}
+\begin{proof}
+符号を固定するため
+\[
+ R=v_U\wedge\partial_c+v_V\wedge\partial_d,
+ \qquad \theta=(V\,dc-U\,dd)/f
+\]
+と書く。
+Jacobi 式の双次数 $(1,2)$ 成分は
+\[
+ [U,V]=U f_c+V f_d-f(U_c+V_d)
+\]
+であり、これは $d\theta-\theta\wedge\theta=0$ と同値である。
+水平場は $\partial_c+v_{V/f}$、$\partial_d-v_{U/f}$ なので、
+第一積分行列は $\Omega=(N^{-1}dN)_0=-\theta$ を満たす。
+他方の二つの Jacobi 式は、$\beta(P,Q)=v_P\wedge v_Q$ と書けば
+\begin{align*}
+ \beta(U,U_c)+\beta(V,U_d)&=0,\\
+ \beta(U,V_c)+\beta(V,V_d)&=0.
+\end{align*}
+
+$N$ が一次なら、基点を $E$ の外に取り、定数左行列と全体の定数倍を用いて
+\[
+ N=I+cL+dG,\qquad f=\det N
+\]
+としてよい。
+このとき $U=(\operatorname{adj}N\,G)_0$、
+$V=-(\operatorname{adj}N\,L)_0$ である。
+原点で上の二つの Jacobi 式を取ると
+\[
+ \beta(G,[L,G])=0,\qquad \beta(L,[L,G])=0
+\]
+を得る。
+この簡約には、三本の列への行列の作用から得られる恒等式
+\[
+ (\operatorname{tr}G)\beta(L,G)
+   =\beta(GL,G)+\beta(L,G^2)
+\]
+および $L,G$ を交換した式だけを使う。
+
+まず $\beta(L,G)\ne0$ とする。
+一般の点で $v_L,v_G$ は独立なので、両者と平行な $v_{[L,G]}$ は零である。
+従って $[L,G]=0$ であり、同時三角化から
+$\det(I+cL+dG)$ は三つの一次式の積となって滑らかさに反する。
+
+$\beta(L,G)=0$ の場合も行列式は可約になる。
+実際、$v_L$ が零でないとしてよい。
+$v_L$ が零因子を持たなければ、$v_G=h v_L$ の有理関数 $h$ は極を持たず定数であり、
+$G$ は $I,L$ の張る空間に入る。
+$v_L$ が零因子を持つ場合、その像の方向を $p$ とすると、
+スカラー行列を除いて $L=p\otimes\varphi$ である。
+$p$ を無限遠点に選んだアフィン座標で $v_L$ は一つの座標方向に平行であり、
+$v_G$ も同じ方向に平行であることから、スカラー行列を除いて
+$G=p\otimes\psi$ と書ける。
+前者では $\det N$ は一つの行列の特性多項式の特殊化、
+後者では $N=hI+p\otimes(c\varphi+d\psi)$ であるから
+$\det N=h^2(h+c\varphi(p)+d\psi(p))$ となる。
+いずれも滑らかな三次を与えない。
+
+次数二の場合は前定理より $N=\operatorname{adj}D$、$\det D=f$ とできる。
+従って $\theta=(dD\,D^{-1})_0$ であり、
+混合項と純粋成分は定理\ref{thm:product-determinantal-chart}の $\Phi(D)$ に正確に一致する。
+\end{proof}
+
+\begin{remark}[次数三の分岐は実在する]
+次数三を平坦性と単純極だけで排除してはならない。
+任意の滑らかな三次式 $f(Y)$ に対し
+$N=fI-Y(\nabla f)^t$ は原始的な次数三行列で、
+$\det N=-2f^3$、Smith 型は $(0,1,2)$ であり、
+\[
+ (N^{-1}dN)_0
+   =\frac{-dY(\nabla f)^t+\tfrac12Y\,d(\nabla f)^t}{f}
+\]
+は単純極しか持たない。
+この次数三分岐は、他方の純粋成分も非零とする三次接続成分を与える。
+定理\ref{thm:product-smooth-pure-exhaustive}では、第一純粋成分を零とする場合の
+追加 Jacobi 式も使い、次数三の可能性を排除する。
+\end{remark}
+
+\begin{proposition}[三次ゲージの接触旗と像の次数]
+\label{prop:product-cubic-gauge-osculating-flags}
+$E=\{f=0\}\subset\PP^2$ を滑らかな三次曲線とし、
+$N$ を原始的な三次同次式行列で
+\[
+ \det N=c f^3,\qquad c\ne0,
+ \qquad (N^{-1}dN)_0\in
+ H^0(\PP^2,\Omega^1(E))\otimes\mathfrak{sl}_3
+\]
+を満たすものとする。接続は平坦であり、$E$ に沿う Smith 型は $(0,1,2)$ とする。
+補題\ref{lem:product-simple-pole-graded-lattice}の旗を
+\[
+ F_0\subset F_1\subset\OO_E^3,\qquad
+ \operatorname{rk}F_0=1,\quad\operatorname{rk}F_1=2
+\]
+と書く。このとき、次が成り立つ。
+\begin{enumerate}
+\item $F_0$ と $F_1$ は定数部分空間ではなく、
+ $\phi:E\to\PP^2$, $\phi(s)=\PP(F_0(s))$ の像は直線に含まれない。
+ $\PP(F_1(s))$ は一般の $s$ でこの像曲線の接線である。
+\item
+ \[
+ d=-\deg F_0,\qquad e=\deg(\OO_E^3/F_1)
+ \]
+ と置くと $d+e=9$ であり、$(d,e)=(3,6)$ または $(6,3)$ である。
+\item $d=3$ なら $\phi$ は滑らかな平面三次曲線への同型である。
+ $d=6$ なら、$F_1$ が定める双対平面への写像は滑らかな平面三次曲線への同型であり、
+ $\phi(E)$ はその双対六次曲線である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:product-simple-pole-graded-lattice}により、旗は $E$ 全体で部分束をなし、
+零次元の欠損や Smith 型の跳躍はない。
+
+まず $F_0$ が定数直線であると仮定する。
+定数左行列により $F_0=\CC e_0$ とできる。
+$N$ の下二行は $f$ で割れ、次数三なので $f$ と定数行の積である。
+行列式が零でないことからこの二つの定数行は独立であり、
+定数右行列と定数倍を用いて
+\[
+ N=\begin{pmatrix}f&p&q\\0&f&0\\0&0&f\end{pmatrix}
+\]
+とできる。すると
+\[
+ (N^{-1}dN)_0=E_{01}\,d(p/f)+E_{02}\,d(q/f).
+\]
+この一形式が単純極しか持たないためには、$E$ の一般点での二位の極の係数から
+$f\mid p,q$ が必要である。これは原始性に反する。
+従って $F_0$ は定数でない。
+
+次に $F_1$ が定数平面なら、その零化空間の非零定数行ベクトル $q$ を取る。
+次数別格子の表示から $qN$ の全成分は $f^2$ で割れる。
+しかし成分の次数は三なので $qN=0$ となり、行列式が零でないことに反する。
+従って $F_1$ も定数でない。
+
+微分による写像 $F_0\to(\OO_E^3/F_0)\otimes\Omega_E^1$ は非零であり、
+補題の $\delta F_0\subset F_1$ により $F_1/F_0$ に値を持つ。
+従って一般点で $F_1$ は $F_0$ とその微分の張る平面である。
+特に $\PP(F_1)$ は接線を与える。
+もし $\phi(E)$ が直線に含まれればこの平面は一定となるので、像は非退化である。
+
+\paragraph{二つの旗の次数.}
+$\mathcal Q=\operatorname{coker}(N:\OO(-3)^3\to\OO^3)$ とする。
+Smith 型と旗の部分束性から、$\mathcal Q$ は $2E$ に台を持ち、
+その $\mathcal I_E$ による二段の随伴次数付き層は
+\[
+ \operatorname{gr}_0\mathcal Q=\OO_E^3/F_0,
+ \qquad
+ \operatorname{gr}_1\mathcal Q=(\OO_E^3/F_1)\otimes\OO_E(-E)
+\]
+である。両者の階数は二と一、次数はそれぞれ $d$ と $e-9$ である。
+平面の超平面類を $H$ とすると
+\[
+ \operatorname{ch}(\mathcal Q)=3-3e^{-3H}
+       =9H-\frac{27}{2}H^2.
+\]
+一方、$E$ 上の階数 $r$、次数 $h$ の束を平面へ押し出した層の Chern 指標は
+$3rH+(h-9r/2)H^2$ である。
+二つの随伴次数付き層との比較から
+\[
+ d+e=9
+\]
+を得る。
+
+$\Omega_E^1\simeq\OO_E$ を用いると、非零の一階微分
+\[
+ F_0\longrightarrow F_1/F_0
+\]
+の零因子の次数は
+\[
+ r=2d-e=3d-9.
+\]
+これは $\phi$ の分岐次数である。
+また $F_1$ の微分は $F_0$ 上で零となるため
+\[
+ F_1/F_0\longrightarrow\OO_E^3/F_1
+\]
+を誘導する。この写像が零なら $F_1$ は定数平面となるので非零であり、
+その零因子の次数は
+\[
+ r^\vee=2e-d=18-3d
+\]
+である。従って $3\le d\le6$ となる。
+
+\paragraph{像への次数一性.}
+$\Gamma=\phi(E)$ の正規化を $\widetilde\Gamma$ とし、
+$E\to\widetilde\Gamma$ の次数を $k$ とする。
+Riemann--Hurwitz により $g(\widetilde\Gamma)\le1$ である。
+$k\ge2$ と仮定する。
+
+$g(\widetilde\Gamma)=1$ ならこの被覆は不分岐である。
+非退化な平面曲線で正規化が楕円曲線となるものの次数は三以上なので、
+$d\le6$ から $k=2$、$\Gamma$ は滑らかな三次曲線、$d=6$ しかない。
+しかしこのとき $r=0$ となり、$r=3d-9=9$ に反する。
+
+$g(\widetilde\Gamma)=0$ なら、被覆自身の分岐次数は $2k$ である。
+$k\deg\Gamma=d\le6$ と非退化性から、像は円錐曲線または有理三次曲線に限られる。
+円錐曲線の場合はその正規化写像が埋込みなので $r=2k=d$ であり、
+$r=3d-9$ は整数 $d$ について不可能である。
+有理三次曲線の場合は $k=2,d=6$ である。
+結節三次の正規化は不分岐であり、尖点三次の正規化の分岐次数は一なので、
+合成写像の分岐次数はそれぞれ四または六となる。
+いずれも必要な値九に一致しない。
+従って $k=1$、すなわち $\phi$ は像の正規化写像である。
+
+\paragraph{三次像と双対六次像.}
+平面曲線の種数公式より
+\[
+ \sum_{p\in\Gamma}\delta_p
+ =\frac{(d-1)(d-2)}2-1=\frac{d(d-3)}2.
+\]
+正規化写像の各局所枝の分岐次数は、その枝の重複度を $m$ として $m-1$ である。
+局所 $\delta$ 不変量は $m(m-1)/2\ge m-1$ 以上であり、
+異なる枝の交点数は非負なので $\sum\delta_p\ge r$ である。
+従って
+\[
+ \frac{d(d-3)}2\ge3d-9,
+ \qquad (d-3)(d-6)\ge0.
+\]
+$3\le d\le6$ と合わせて $d=3$ または $d=6$ を得る。
+$d=3$ なら $\sum\delta_p=0$ なので $\Gamma$ は滑らかである。
+
+$d=6$ なら $e=3$ である。
+$F_1$ が定める双対平面への写像 $\phi^\vee$ の次数は三であり、
+その像は直線に含まれない。
+実際、双対像が直線に含まれるなら、全接線がある固定点を通ることになる。
+その点からの射影の微分は曲線上で零となり、標数零では射影が定数となるため、
+$\Gamma$ 自身が直線に含まれてしまう。
+よって $\phi^\vee$ の像は三次曲線で、写像の次数は一である。
+種数公式からこの三次曲線は滑らかであり、射影双対性により
+$\Gamma$ はその双対六次曲線である。
+\end{proof}
+
+\begin{corollary}[階数四の場合の双対六次像の排除]
+\label{cor:product-rankfour-cubic-gauge-image}
+上の三次ゲージ $N$ が、滑らかな第一純粋成分 $A=f$ を持つ
+階数四 Poisson 構造の混合接続から得られるとする。
+このとき $d=3$ であり、$N|_E$ の像は滑らかな平面三次曲線への埋込みを定める。
+\end{corollary}
+\begin{proof}
+混合成分を $R=\partial_a\wedge v_U+\partial_b\wedge v_V$ と書く。
+平坦な水平場
+\[
+ D_a=\partial_a-v_V/f,\qquad D_b=\partial_b+v_U/f
+\]
+を用いると、Poisson 構造は
+\[
+ \pi=fD_a\wedge D_b+S,
+ \qquad S=B-\frac{v_U\wedge v_V}{f}
+\]
+と書ける。
+Jacobi 恒等式により $S$ はこの平坦接続に関して平行である。
+従って第一積分座標 $z=N(x)y$ では定数係数の平面三次双ベクトルに対応し、
+ある三次式 $C_0$ に対して
+\[
+ S(x,y)=\frac{C_0(N(x)y)}{\det N(x)}
+        =\frac{C_0(N(x)y)}{c f(x)^3}
+\]
+と表される。
+階数四という仮定から $S\ne0$、従って $C_0\ne0$ である。
+一方、元の式から $S$ は $E$ に沿って高々単純極を持つので
+\[
+ f^2\mid C_0(Ny)
+\]
+が必要である。
+これを $f=0$ 上へ制限すると、$N|_E$ の像曲線 $\phi(E)$ は $\{C_0=0\}$ に含まれる。
+非零三次式の零曲線は既約六次曲線を含まないため、前命題の $d=6$ は排除される。
+さらに $d=3$ の場合、$C_0$ はこの滑らかな像三次曲線の定義式の非零定数倍である。
+\end{proof}
+
+\begin{lemma}[滑らかな純粋成分を持つ接続の線型既約性]
+\label{lem:product-smooth-pure-linear-irreducibility}
+定理\ref{thm:product-smooth-cubic-gauge-degree}の非零接続 $\Omega$ の
+係数行列全てに不変な、非零真部分空間 $W\subset\CC^3$ は存在しない。
+\end{lemma}
+\begin{proof}
+$r=\dim W\in\{1,2\}$ とする。
+$dN=N\Omega+\alpha N$ で $\alpha$ はスカラー一形式だから、
+補集合の基点で定数左行列を選べば $N(x)W=W$ としてよい。
+従って $N$ は $r+(3-r)$ のブロック上三角行列である。
+各対角ブロックの行列式は同次式で、積が $cf^m$ である。
+$f$ の既約性からその次数 $mr$ は三の倍数となる。
+これは $m=1,2$ では不可能である。
+
+$m=3$ とする。$r=2$ なら一次元商のブロックは $cf$ であり、
+$N|_E$ の像は固定二平面に入る。
+これは命題\ref{prop:product-cubic-gauge-osculating-flags}で得る
+像曲線の非退化性に反する。
+$r=1$ なら非零定数ベクトル $w,w_0$ により $Nw=cfw_0$ と書ける。
+格子の次数分解より $w_0\in F_1(s)$ が全ての $s\in E$ で成立する。
+しかし $\PP(F_1(s))$ は像曲線 $\phi(E)$ の接線である。
+全接線が固定点 $[w_0]$ を通るなら、この点からの射影は曲線上で微分零となり、
+標数零だから定数である。従って像曲線は直線に含まれ、再び矛盾する。
+\end{proof}
+
+\begin{proposition}[他方の純粋成分の一意性]
+\label{prop:product-smooth-pure-unique-extension}
+$\pi=A+R+B$ と $\pi'=A+R+B'$ をPoisson構造とし、
+$A$ の零曲線は滑らか、$R\ne0$ とする。このとき $B=B'$ である。
+第一・第二因子を交換した主張も成立する。
+\end{proposition}
+\begin{proof}
+Jacobi式の差から $[R,B-B']=0$ である。
+従って $\Delta=B-B'$ が非零なら、混合項の全係数行列は
+平面三次双ベクトル $\Delta$ の安定化群のLie代数に入る。
+この安定化群の単位成分は $\CC^3$ の真部分空間を保つ。
+実際、零因子が可約または非被約なら、単位成分はその直線成分を保つ。
+零因子が特異既約なら、その唯一の特異点を保つ。
+滑らかなら、次数三の偏極を保つ楕円曲線の自己同型群は有限であり、単位成分は自明である。
+最後の有限性は、平行移動が偏極を保つためには三等分点である必要があり、
+原点を保つ楕円曲線の自己同型群も有限であることから従う。
+いずれの場合も前補題に反するので $\Delta=0$ である。
+\end{proof}
+
+\subsection{三次ゲージの分解と滑らかな純粋成分上の尽性}
+\label{sec:product-smooth-pure-exhaustion}
+
+\begin{lemma}[接触旗による三次ゲージの一意性]
+\label{lem:product-cubic-gauge-lattice-uniqueness}
+命題\ref{prop:product-cubic-gauge-osculating-flags}の三次ゲージ $N$ について、
+像写像 $\phi:E\to\PP^2$ が滑らかな平面三次曲線への埋込みであるとする。
+このとき像層
+\[
+ \Lambda=N\OO_{\PP^2}(-3)^3\subset\OO_{\PP^2}^3
+\]
+は $\phi$ だけから一意に定まる。
+従って二つのゲージが同じ $\phi$ を持てば、定数右可逆行列を除いて一致する。
+接続の定数共役を除いた同値類は、偏極
+$L=\phi^*\OO_{\PP^2}(1)\in\operatorname{Pic}^3(E)$ によって一意に定まる。
+\end{lemma}
+\begin{proof}
+$F_0$ を $\phi$ の像直線束、$F_1$ をその接線の定める階数二部分束とする。
+$E$ の局所座標を $s$、横断座標を $t$ とすると、
+補題\ref{lem:product-simple-pole-graded-lattice}により
+\[
+ \Lambda=F_0(s)+tF_1(s)+t^2\OO^3
+\]
+である。右辺では $F_i$ を局所レトラクション $(s,t)\mapsto s$ によって延長している。
+この表示はレトラクションの選択に依存しない。
+実際、$s'=s+\alpha(s)t+O(t^2)$ と変えると、
+$F_0(s')$ と $F_0(s)$ の差は $t\,\partial_sF_0\subset tF_1$ に入り、
+$tF_1(s')$ と $tF_1(s)$ の差は $t^2\OO^3$ に入る。
+$t$ を単元倍しても同じ層になる。
+従って $F_0$ とその接線旗が局所格子を一意に定める。
+補集合では $\Lambda=\OO^3$ であるから、像層全体も一意である。
+
+同じ像層を持つ二つの $N$ は、$\OO(-3)^3$ の自己同型だけ異なる。
+この自己同型は定数可逆行列である。
+同じ $L$ による二つの埋込みは $H^0(E,L)$ の基底変更で移るので、
+定数左行列で像を一致させられる。
+左定数倍は $(N^{-1}dN)_0$ を変えず、右定数倍はその定数共役を与える。
+\end{proof}
+
+\begin{proposition}[三次ゲージの二つの行列式表示への分解]
+\label{prop:product-cubic-gauge-factorization}
+前補題の設定で $H=\OO_E(1)$、$L=\phi^*\OO(1)$、$\eta=L\otimes H^{-1}$ と置く。
+$\eta\ne\OO_E$ なら、線型行列式表示 $M,J$ が存在して
+\[
+ \det M=f,\qquad \det J\in\CC^*f,
+ \qquad N=\operatorname{adj}(M)J
+\]
+と書ける。必要な定数倍を含めてこの表示を理解する。
+$M$ と $J$ の次数零の余核直線束は、それぞれ
+\[
+ \eta^{-1},\qquad \eta^2
+\]
+である。特に $\eta$ が非自明な二等分点であることはない。
+\end{proposition}
+\begin{proof}
+Beauville の対応\cite[Proposition~3.1]{Beauville2000}により、
+非自明な次数零直線束 $\eta^{-1}$ を余核とする線型行列式表示 $M$ が存在する。
+すなわち
+\[
+ 0\longrightarrow\OO(-2)^3\xrightarrow{M}\OO(-1)^3
+ \longrightarrow i_*\eta^{-1}\longrightarrow0
+\]
+が完全である。
+$M$ を $\OO(-1)^3\to\OO^3$ と見たときの余核を $C_M=H\eta^{-1}$ と書く。
+制限時の Tor 項を用いると、行列としての核
+$K=\ker(M|_E:\OO_E^3\to\OO_E(1)^3)$ は
+\[
+ K=C_M\otimes H^{-2}=L^{-1}
+\]
+である。
+その核写像は $L$ による平面三次埋込みなので、定数右基底変更により
+$K=F_0$、すなわち $\ker M|_E=\operatorname{im}N|_E$ とできる。
+従って $MN$ の全成分が $f$ で割れ、
+\[
+ J=MN/f
+\]
+は一次式行列となる。
+行列式から $\det J\in\CC^*f$ であり、$\det M=f$ と規格化すれば
+$N=\operatorname{adj}(M)J$ を得る。
+
+次に $J$ の余核直線束を決定する。
+$E$ 上で $k_M$ を $M$ の核の局所生成元、$r_M,r_J$ を
+$M,J$ の左核の局所生成元とする。
+\[
+ N=fM^{-1}J
+\]
+から $N^{-1}dN$ の二位の極に寄与し得る部分は
+\[
+ -\frac{\operatorname{adj}(J)\,(dM)\,\operatorname{adj}(M)\,J}{f^2}
+\]
+である。$E$ 上ではこの分子は非零のスカラーを除いて
+\[
+ k_J\bigl(r_J(dM)k_M\bigr)(r_MJ)
+\]
+となる。
+$r_MJ$ は零でない。もし零なら $\operatorname{adj}(M)J=N$ がその点で零となり、
+Smith 型が $E$ 全体で $(0,1,2)$ であることに反する。
+従って単純極という仮定から
+\[
+ r_J(dM)k_M=0
+\]
+が全ての接方向に対して成立する。
+
+この条件を束として解釈する。
+Euler 完全列の階数二商束 $Q=T_{\PP^2}(-1)$ は $\det Q=\OO(1)$ を満たす。
+$M$ が線型であり $M(x)k_M(x)=0$ なので、$dM$ による写像は
+\[
+ Q|_E\otimes K\longrightarrow\OO_E^3
+\]
+へ降下する。
+この写像は $E$ の全ての点で階数二である。
+実際、$E$ の接線方向では
+$(dM)k_M=-M\,dk_M$ であり、$\phi$ が埋込みなのでこれは非零である。
+法線方向では、$\det M=f$ の滑らかさにより
+$r_M(dM)k_M\ne0$ となる方向がある。
+接線方向の像は $\operatorname{im}M$ に入り、法線方向の像は入らないので独立である。
+
+従って $r_J$ が消す平面はこの階数二像束そのものである。
+$J:\OO(-1)^3\to\OO^3$ の余核直線束を $C_J$ と書けば
+\[
+ C_J=\det(Q|_E\otimes K)^{-1}
+     =H^{-1}L^2.
+\]
+次数零の余核は
+\[
+ C_J\otimes H^{-1}=(L H^{-1})^2=\eta^2
+\]
+である。
+滑らかな三次式の線型行列式表示の次数零余核は非自明なので、
+$\eta^2\ne\OO_E$ を得る。
+\end{proof}
+
+\begin{theorem}[三次ゲージの Poisson 構造は三次接続成分に属する]
+\label{thm:product-cubic-gauge-exhaustive}
+$\pi=A+R+B$ を、滑らかな第一純粋三次曲線 $E=\{A=0\}$ を持つ
+階数四 Poisson 構造とする。
+混合接続の原始ゲージの次数が三なら、$\pi\in\mathcal J$ である。
+特にこの場合、第二純粋成分も非零であり、その零曲線は $E$ と同型な滑らかな三次曲線である。
+\end{theorem}
+\begin{proof}
+系\ref{cor:product-rankfour-cubic-gauge-image}により、
+像写像 $\phi:E\to\PP^2$ は滑らかな三次曲線への埋込みである。
+$L=\phi^*\OO(1)$、$\eta=L H^{-1}$ と置く。
+
+$\eta=\OO_E$ の場合、定数左行列によって $\phi$ を元の平面埋込みと一致させる。
+命題\ref{prop:product-cubic-gradient-boundary}の勾配行列
+\[
+ N_0=fI-x(\nabla f)^t
+\]
+は同じ像埋込みと接線旗を持つ。
+補題\ref{lem:product-cubic-gauge-lattice-uniqueness}より、元の接続は
+この勾配接続の定数共役に等しい。
+同命題により、同じ $A$ と混合成分を持つ Poisson 構造が $\mathcal J$ に存在する。
+命題\ref{prop:product-smooth-pure-unique-extension}による他方の純粋成分の一意性から、
+これが元の $\pi$ に等しい。
+
+$\eta\ne\OO_E$ の場合は前命題より $\eta^2\ne\OO_E$ である。
+底面の座標を変えて $E$ を Hesse 形にする。
+\cite[Theorem~A (1.3), Remark~1.4(b)]{BuchweitzPavlov2024}によれば、
+滑らかな Hesse 三次曲線上の全ての線型行列式表示は Moore 行列で表され、
+その次数零余核のパラメーター写像は三倍写像による次数九の同種写像である。
+従って $\eta^{-1}$ に対応する $M_t$ を取れ、
+$\eta^2\ne\OO_E$ は $t\notin E[6]$ に対応する。
+定理\ref{thm:product-cubic-connection-component}の
+\[
+ N_t=\operatorname{adj}(M_t)M_{-2t}
+\]
+は同じ $L$ による像埋込みを持つ。
+ここでは $t\notin E[6]$ により二つの Moore 行列の行列式はともに非零三次式であり、
+同定したパラメーターは同定理の開集合全体に含まれる。
+再び格子の一意性により、元の接続はこの Moore 接続と定数共役を除いて一致する。
+純粋成分の一意性を適用して、元の構造は同定理の Poisson 構造に一致する。
+座標変更と非零定数倍を戻しても $\mathcal J$ への帰属は保たれる。
+\end{proof}
+
+\begin{theorem}[滑らかな純粋三次曲線を持つ全 Poisson 構造の帰属]
+\label{thm:product-smooth-pure-exhaustive}
+$\PP_x^2\times\PP_y^2$ 上の Poisson 構造 $\pi=A+R+B$ において、
+$A$ の零曲線が滑らかなら
+\[
+ \pi\in\mathcal S\ \cup\ \mathcal P_{\rm net}\ \cup\ \mathcal H_x\ \cup\ \mathcal J.
+\]
+特に $B=0$ かつ一般 Poisson 階数が四なら $\pi\in\mathcal H_x$ である。
+因子を交換すれば、$B$ が滑らかな場合の帰属先は
+$\mathcal S\cup\mathcal P_{\rm net}\cup\mathcal H_y\cup\mathcal J$ となる。
+\end{theorem}
+\begin{proof}
+$R=0$ なら分離成分 $\mathcal S$ に属する。
+以下 $R\ne0$ とする。
+階数二の場合は既証の階数二尽性、より具体的には
+定理\ref{thm:product-irreducible-pure-net}と一方純粋成分零の分類により
+ネット成分に属する。
+従って一般階数四の場合を考えればよい。
+
+定理\ref{thm:product-smooth-cubic-gauge-degree}によって、ゲージの次数は一、二、三に限られる。
+次数一なら $N$ の三つの双一次式から得る Gaussian ネットは、
+定数倍を調整すると同じ $A$ と混合接続を持つ。
+純粋成分の一意性から元の構造もこのネットに等しく、階数四に反する。
+次数二なら $N=\operatorname{adj}D$、$D$ は一次式行列である。
+行列式構成が与える $\mathcal H_x$ の構造は同じ $A$ と混合項を持つので、
+同じ一意性により元の構造も $\mathcal H_x$ に属する。
+次数三なら前定理を適用する。
+
+$B=0$、階数四の場合、分離構造は階数二以下であり、ネットも階数二以下である。
+次数三の分岐では前定理の記述により他方も非零である。
+従って残るのは $\mathcal H_x$ だけである。
+
+因子交換についても同じ議論を適用できる。
+三次接続成分の一般点は両純粋成分が滑らか、混合項が非零、階数四である。
+交換後の一般点に第一の帰属を適用すると、分離・ネット・$\mathcal H_x$ のいずれにも属さないので
+$\mathcal J$ に属する。従って $\mathcal J$ は因子交換で不変であり、最後の主張を得る。
+\end{proof}

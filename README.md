@@ -1,12 +1,12 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-06 / v0.16（P²×P²の階数二全帰属・一般階数二八成分の尽性、全体は少なくとも二十一成分）
+2026-12-06 / v0.17（P²×P²の二十二成分、全階数二と滑らかな純粋三次曲線を持つ全構造の帰属）
 
 **再開：** [研究方針](00_research_plan.md) → [AGENTS.md](AGENTS.md) → [研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
-複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。**最優先目標はP²×P²の完全分類。階数二側の尽性を証明し、全Poisson概型の一般階数二成分は正確に八つである。** 両純粋成分が非零で接葉層が安定なら、純粋三次曲線の全型を通じて双一次ネットに属する。一方pure零、厳密半安定の全分岐も既知成分へ帰属する。現在は全体で少なくとも二十一成分を確定したが、その尽性は未証明であり、未知成分が存在するなら必ず一般階数四かつ非SNCである。Hの全滑らか三次ファイバー、SNC部分の五成分、Nの一般二重構造、Fl(3)の五成分・非被約性、三重積(P¹)³の指定版八成分分類の独立監査を保持する。
+複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。**最優先目標はP²×P²の完全分類。階数二側の尽性を証明し、全Poisson概型の一般階数二成分は正確に八つである。さらに、少なくとも一方の純粋零曲線が滑らかな全Poisson構造の帰属を決定した。** 両純粋成分が非零で接葉層が安定な階数二構造は、純粋三次曲線の全型を通じて双一次ネットに属する。一方pure零、厳密半安定の全分岐も既知成分へ帰属する。三次接続からの十九次元成分Jを加え、全体で少なくとも二十二成分を確定した。全体の尽性は未証明であり、未知成分が存在するなら一般階数四・非SNCで、両純粋成分の零曲線が特異または純粋成分自体が零となる範囲に限られる。Hの全滑らか三次ファイバー、SNC部分の五成分、Nの一般二重構造、Fl(3)の五成分・非被約性、三重積(P¹)³の指定版八成分分類の独立監査を保持する。
 
-## P²×P²：少なくとも二十一の既約成分
+## P²×P²：少なくとも二十二の既約成分
 
 | 族 | 個数 | アフィン次元 | 一般混合階数 | 一般点の概型構造 |
 |---|---:|---:|---:|---|
@@ -23,12 +23,15 @@
 | 双一次ネットP_net≅Gr(3,9)のPlücker錐 |1|19|8|滑らか |
 | 二次曲線対C |1|17|8|滑らか |
 | 二次曲線・三角形型L_CT,L_TC |2|16|2|滑らか |
+| 滑らかな純粋三次曲線を二つ持つ三次接続J |1|19|8|滑らか |
 
-Cは滑らかな二次曲線と割線、Tは三角形。Sと最初の四つの混合成分が**SNC log symplectic軌跡の閉包を尽くす**。二十一成分全体の尽性は未証明。混合階数はsl3⊗sl3の8×8係数行列の階数で、多様体上の点ごとの階数と異なる。**全Poisson概型の一般階数二成分は、N_x,N_y、四つの共鳴型E、R_△、P_netの八つで尽くされる。** 残る既知十三成分の一般階数は四であり、この階数四側の尽性が主課題である。これはrank≤2閉部分概型自体の成分数を八とする主張ではない。
+Cは滑らかな二次曲線と割線、Tは三角形。Sと最初の四つの混合成分が**SNC log symplectic軌跡の閉包を尽くす**。二十二成分全体の尽性は未証明。混合階数はsl3⊗sl3の8×8係数行列の階数で、多様体上の点ごとの階数と異なる。**全Poisson概型の一般階数二成分は、N_x,N_y、四つの共鳴型E、R_△、P_netの八つで尽くされる。** 残る既知十四成分の一般階数は四であり、両純粋成分が特異または零となる非SNC部分の尽性が主課題である。これはrank≤2閉部分概型自体の成分数を八とする主張ではない。N_x,N_yの二成分を除く二十成分は、全Poisson概型の一般点で滑らかである。
 
 N_x,N_yの一般点では、全Poisson概型の完備局所環が `C[[t1,…,t22,z]]/(z²)` となる。普遍的な横断一次変形と非零二次障害の両方を用いて証明した。Casimir点では接空間29、全二次障害は消えるが、内在的三次障害は非零。固定双一次因子上で零となる全構造は `adj(N)∈C Q` という八二次式で概型として記述する。
 
-K_sとK_veeの一般退化因子は三つの(1,1)因子で、各因子の行列階数は前者で2、後者で3。H_yはA=0で全三次形式空間A10を支配する19次元成分、H_xは因子交換。**被約成分H_yのB≠0の部分は滑らかで、BのY0³係数が非零の座標はG_m×Mat3²となる。任意の滑らかな零曲線Eを持つB上の全概型ファイバーは、Pic⁰(E)∖{O_E}上のPGL3_x主束であり、滑らかな既約9次元である。** 余因子一形式 (dD adjD)_0 の変換則で第二因子の座標変更との自然性も証明した。一般の固定Bでは混合rank8の商はPic⁰(E)∖Pic⁰(E)[3]、非零三等分点8個の上はrank7となる。これはH_yの内部の記述であり、同じBを持つ全Poisson構造の尽性やB=0境界、全Poisson概型の交点での滑らかさは主張しない。線型行列式表示とPicard群の対応にはBeauvilleの既知定理を用いる。双対Casimir点にはK_vee,H_x,H_yの少なくとも三成分が通る。
+K_sとK_veeの一般退化因子は三つの(1,1)因子で、各因子の行列階数は前者で2、後者で3。H_yはA=0で全三次形式空間A10を支配する19次元成分、H_xは因子交換。**被約成分H_yのB≠0の部分は滑らかで、BのY0³係数が非零の座標はG_m×Mat3²となる。任意の滑らかな零曲線Eを持つB上の全概型ファイバーは、Pic⁰(E)∖{O_E}上のPGL3_x主束であり、滑らかな既約9次元である。** 余因子一形式 (dD adjD)_0 の変換則で第二因子の座標変更との自然性も証明した。一般の固定Bでは混合rank8の商はPic⁰(E)∖Pic⁰(E)[3]、非零三等分点8個の上はrank7となる。**A=0、Bが滑らか、一般Poisson階数四という条件の下では、全解がH_yに属することも証明した。** Aを自由にすると同じ滑らかなB上にS、P_net、Jの構造も存在する。B=0境界の全記述、特異三次ファイバー、全Poisson概型の交点での滑らかさは未決である。線型行列式表示とPicard群の対応にはBeauvilleの既知定理を用いる。双対Casimir点にはK_vee,H_x,H_yの少なくとも三成分が通る。
+
+**三次接続成分と滑らかな純粋成分上の全帰属：** JはMoore行列からの三次ゲージ `N=adj(M_t)M_{−2t}` による19次元成分で、一般混合rank8・点ごとrank4、両純粋零曲線は滑らかで同型である。普遍Jacobi恒等式と、全Jacobi微分／族の微分の階数65/19によって成分性を証明した。三次式の勾配による互換な10次元線型族もJの境界に含まれる。**Aの零曲線が滑らかな全構造はS∪P_net∪H_x∪J、Bの零曲線が滑らかな全構造はS∪P_net∪H_y∪Jに属する。** 証明は、単純極接続の射影モノドロミー自明性、原始ゲージの次数1・2・3への制限、次数3の接触旗とMoore表示、他方の純粋成分の一意性を用いる。全Poisson概型の被約既約成分の完全分類は、残る特異純粋成分の範囲で未完成である。
 
 **一方の純粋成分が零の階数二構造の全帰属：** π=A+R+B、π²=0、A=0なら、B≠0の場合は S∪Z_TC∪Z_TT∪N_y∪E_2,x∪E_−1,x∪R_△ に属し、B=0の場合は Z_TT∪N_x∪N_y∪R_△∪K_s に属する。因子交換でも成立する。Bの零曲線が被約かつ既約（滑らか・節点・尖点）ならR=0である。可約・重複曲線は全共鳴核と定階数変形で処理した。混合rank≥4の場合はA=B=0かつ標準×標準Casimir π_sに限られ、実際の混合rankは8。その葉は(ℓ×ℓ)∖Δ。π_sはK_sとP_netの交点に属する。全放射支持の13次元族h_p⊗h_qはR_△に含まれる。
 
@@ -70,7 +73,7 @@ Kuster, [arXiv:2503.14446v3](https://arxiv.org/abs/2503.14446v3), Theorem 5.7に
 | 次数6曲面S6 | Poisson概型はA7 | 商・相対問題は後続課題 |
 | (P¹)³ | 八成分、次元13,10,10,10,9,9,9,9。[指定commit](https://github.com/uedakazushi/nc-birat-3folds/blob/6887c8af698515785ae5da06bbb70f0abe75879b/monograph/classification_cube.tex)の尽性・一般正則性を独立監査し8小行列式を再現。固定滑らかな曲面への一意延長 | Jacobi ideal全体の根基性、GIT・量子化は別課題 |
 | Fl(3) | 五成分の尽性・非被約性、滑らかな偏極切断への一意延長と特殊二重点 | 成分交叉と冪零構造の詳細、特異切断 |
-| P²×P² | 二十一成分、SNC尽性、全rank2の帰属・一般rank2八成分の尽性、Hの全滑らか三次ファイバー | 非SNC rank4、特異三次・B=0境界と全相対解の尽性 |
+| P²×P² | 二十二成分、SNC尽性、全rank2の帰属・一般rank2八成分の尽性、滑らかな純粋成分を持つ全構造の帰属、Hの全滑らか三次ファイバー | 一般rank4・非SNCで両純粋成分が特異または零となる部分、特異三次・B=0境界と相対概型構造 |
 
 ## 再現と確認状態
 
@@ -112,16 +115,21 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_semisimple_covariant_slice.py` | 反対半単純切片の共変量零理想、Gr(3,5)の五式、h⁰F=1の非net反例。SymPyを使用 |
 | `python computations/check_product_net.py` | Gaussian同型84、Plücker錐成分の65/19証明書、両純粋三次の滑らかさ、接場なし、既約三次の安定性、π_sのネット表示。標準Pythonのみ |
 | `python computations/check_product_determinantal_chart.py` | 一般18行列変数で全八列・逆写像・左右変換則を厳密検証。SymPyを使用 |
+| `python computations/check_smooth_pure_degreeone.py` | 滑らかな純粋成分を持つ接続の次数一をA=0で排除する、18行列変数の普遍外積恒等式。SymPyを使用 |
+| `python computations/check_product_moore_family.py` | Jの普遍Jacobi、Moore接続の分子恒等式、三次式の勾配ゲージへの境界を有理関数体上で検証。SymPyを使用 |
+| `python computations/check_product_cubic_connection_component.py --certificates` | JのMoore行列を厳密微分し、整数JD=0、65/19証明書、mixedrank8、非零Pfaffianを検証。SymPyを使用 |
 | `python computations/check_product_ranktwo_core.py` | 既約純粋三次の無限小Poisson自己同型が零、全放射支持の剪断恒等式。SymPyを使用 |
 | `python computations/check_product_cubic_ranktwo.py` | 三次曲線の各型の全共鳴核、重複直線を含む変形と定階数持上げ。SymPyを使用 |
 | `python computations/check_product_relative_quotient.py` | 次数3の作用と八列の同時共役、線型行列式表示、零三次曲線との射影Poisson同型。SymPyを使用 |
 | `python computations/check_cube_certificates.py /path/to/nc-birat-3folds` | HEAD=6887c8af698515785ae5da06bbb70f0abe75879bを確認し、印刷8小行列式を再現 |
 
 
-v0.16では一般アフィン純粋成分へ拡張した tripleline_kernel と、新規 doubleline_independent、doubleline_dependent、doubleline_zero_highest の四本を実行し、全assert成功。57×24系の一様minor4κ⁸、二つの19×16系のrank10、28×16系のminor−2と全解、残る非線形条件とGaussian像の一致を検証した。被約・三重直線・二重直線の全分岐、座標変更での定数項、零パラメータと相対方向を複数の担当が独立読解し、全安定分岐の尽性と一般階数二八成分の系を確認した。Druel原本と訂正文、Noriの一次資料、既存成分の証明書も保持する。形式証明器は未使用。既存の以前の実行を今回の再実行とは混同しない。
+v0.17では smooth_pure_degreeone、product_moore_family、product_cubic_connection_component の三本を実行し、全assert成功。Moore族の全Jacobi係数、行列接続恒等式、勾配境界を有理関数体上で検証し、独立にMoore行列を微分してJ/D階数65/19、整数JD=0、mod101の小行列式34/37、混合rank8とPfaffianの非零値361/91を再現した。単純極格子とSmith型の恒定性、次数制限、接触旗のChern計算・像の次数、一次因子分解、他方の純粋成分の一意性と滑らかな純粋成分上の尽性を独立読解した。原稿のラベル・参照・引用・環境とinputの静的整合も確認した。形式証明器は未使用であり、文献上の新規性の全確認は未了である。
+
+階数二分類を支える既存の厳密検証も保持する。一般アフィン純粋成分の57×24系の一様minor4κ⁸、二つの19×16系のrank10、28×16系のminor−2と全解、残る非線形条件とGaussian像の一致を検証済みである。被約・三重直線・二重直線の全分岐、座標変更での定数項、零パラメータと相対方向を複数の担当が独立読解し、全安定分岐の尽性と一般階数二八成分の系を確認した。Druel原本と訂正文、Noriの一次資料、既存成分の証明書も保持する。以前の実行を今回の再実行とは混同しない。
 
 `check_product.py --certificates`, `check_product_casimir_components.py --certificates`, `check_product_elliptic.py --certificates`, `check_product_triangle_ranktwo.py --certificates`, `check_product_bipure.py --certificates`, `check_product_net.py --certificates`, `check_product_conic_component.py --certificates`, `check_product_conic_triangle.py --certificates`, `check_ranktwo_net_boundary.py --certificates`, `check_product_tripleline_kernel.py --certificates`, `check_product_double_line_net.py --certificates`, `check_product_doubleline_dependent.py --certificates`, `check_product_doubleline_zero_highest.py --certificates` は小行列式の行・列を出力する。cube入力の元コードも同じ固定commitで `python /path/to/nc-birat-3folds/computations/check_jacobi.py` を実行する。入力原稿の証明と独立監査範囲は研究ノートを参照。低階数支持、接ベクトル場への還元、有限étale被覆によるflagの尽性、四次元積のSNC・一般二重・支持・切片・成分認定を独立に論理点検した。証明と計算を形式証明器で検証したわけではない。文献上の新規性の全確認は未了。
 
-組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。この環境での先のLuaLaTeX実行は、formatが欠落し、本文の読み込み前に失敗した。LuaTeX-jaの欠落も確認済み。v0.16の本文組版は未確認で、PDF・SyncTeXは未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
+組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。この環境での先のLuaLaTeX実行は、formatが欠落し、本文の読み込み前に失敗した。LuaTeX-jaの欠落も確認済み。v0.17の本文組版は未確認で、PDF・SyncTeXは未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
 
 正本はこのrepoのmain。通常コミットで保存後、[research-hub](https://github.com/uedakazushi/research-hub)の当該項目を更新する。GitHub Actionsは追加・実行しない。

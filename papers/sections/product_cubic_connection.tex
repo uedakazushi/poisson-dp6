@@ -1,0 +1,203 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.17. 三次接続から得られる十九次元成分。
+\subsection{滑らかな純粋三次曲線を二つ持つ三次接続成分}
+\label{sec:product-cubic-connection}
+
+以下の Moore 行列の規約は
+\cite[Theorem~2.3, \S\S2.4--2.7]{BuchweitzPavlov2024}に合わせる。
+\[
+ M_t(x)=\begin{pmatrix}
+ t_0x_0&t_1x_2&t_2x_1\\
+ t_1x_1&t_2x_0&t_0x_2\\
+ t_2x_2&t_0x_1&t_1x_0
+ \end{pmatrix}.
+\]
+$t=(1,u,v)$ として
+\[
+ \lambda=\frac{1+u^3+v^3}{uv},\qquad
+ F(x)=x_0^3+x_1^3+x_2^3-\lambda x_0x_1x_2,
+\]
+\[
+ q=(v^3-u^3,\ u(1-v^3),\ v(u^3-1)),\qquad
+ N(x)=\operatorname{adj}(M_t(x))M_q(x)
+\]
+と置く。次の開条件を課す：
+\begin{equation}
+ \label{eq:product-moore-parameter-open}
+ uv(u^3-1)(v^3-1)(u^3-v^3)\ne0,\qquad \lambda^3\ne27.
+\end{equation}
+$E=\{F=0\}$ は滑らかであり、$t,q\in E$、群構造の原点
+$o=[0:1:-1]$ に関して $q=-2t$ である。
+直接の行列式計算により
+\[
+ \det M_t=uvF,\qquad \det M_q=q_0q_1q_2F,
+ \qquad \det N=(uv)^2q_0q_1q_2F^3.
+\]
+
+\begin{theorem}[三次接続成分]
+\label{thm:product-cubic-connection-component}
+上のパラメーターに対し、トレース零の有理行列値一形式
+\[
+ \Omega=(N^{-1}dN)_0
+\]
+は $E$ に高々単純極を持つ。
+アフィン座標 $x=(1,a,b)$ で
+\[
+ \Omega=\frac{V\,da-U\,db}{f},\qquad
+ f=1+a^3+b^3-\lambda ab
+\]
+と書き、$v_U,v_V$ を第二因子の射影ベクトル場とする。このとき
+\begin{equation}
+ \label{eq:product-moore-poisson}
+ \pi_{u,v}=f(a,b)\partial_a\wedge\partial_b
+  +\partial_a\wedge v_U+\partial_b\wedge v_V
+  +f(c,d)\partial_c\wedge\partial_d
+\end{equation}
+は $\PP^2\times\PP^2$ 上の大域 Poisson 構造である。
+\[
+ \mathcal J=
+ \overline{\{s\,g_*\pi_{u,v}:s\in\CC^*,\ g\in G,
+                 \ (u,v)\text{ は \eqref{eq:product-moore-parameter-open} を満たす}\}}
+\]
+は十九次元の被約既約成分であり、全 Poisson 概型の一般点で滑らかである。
+一般元の点ごとの Poisson 階数は四、混合階数は八であり、
+両純粋零曲線は滑らかな同型な三次曲線である。
+$\mathcal J$ は既出の二十一成分のいずれとも異なる。
+\end{theorem}
+
+\begin{proof}
+まず全パラメーターに有効な係数表示を与える。
+\[
+ P=\frac{u^3-2v^3+1}{v(u^3-1)},\quad
+ Q=\frac{2u^3-v^3-1}{u(v^3-1)},\quad
+ T=\frac{u^3+v^3-2}{u^3-v^3},
+\]
+\[
+ h=\frac{u^6v^3+u^6+u^3v^6-6u^3v^3+u^3+v^6+v^3}{uv},
+\]
+\[
+ d_0=\frac{h}{(u^3-1)(u^3-v^3)},\qquad
+ d_1=\frac{h}{(u^3-1)(v^3-1)},\qquad
+ d_2=-\frac{h}{(u^3-v^3)(v^3-1)}.
+\]
+$d_0+d_1+d_2=0$ である。次の八つのトレース零行列を使う：
+\begin{align*}
+ S_0&=\operatorname{diag}(-d_2,-d_0,-d_1),&
+ S_1&=\operatorname{diag}(d_0,d_1,d_2),\\
+ S_2&=\begin{pmatrix}0&-uT&0\\0&0&P\\vQ&0&0\end{pmatrix},&
+ S_3&=\begin{pmatrix}0&0&-vT\\uP&0&0\\0&Q&0\end{pmatrix},\\
+ S_4&=\begin{pmatrix}0&0&uP\\Q&0&0\\0&-vT&0\end{pmatrix},&
+ S_5&=\begin{pmatrix}0&vQ&0\\0&0&-uT\\P&0&0\end{pmatrix},\\
+ S_6&=\begin{pmatrix}0&0&-Q\\vT&0&0\\0&-uP&0\end{pmatrix},&
+ S_7&=\begin{pmatrix}0&-P&0\\0&0&-vQ\\uT&0&0\end{pmatrix}.
+\end{align*}
+これらによって
+\[
+ U=S_2+aS_0+bS_4+a^2S_6+abS_7,
+ \qquad
+ V=S_3+bS_1+aS_5+abS_6+b^2S_7
+\]
+と書ける。この形は $R=\sum_{i=0}^7V_i\wedge v_{S_i}$ を意味するから、
+混合成分の大域性も分かる。
+
+この表示と Moore 行列との同一性は、斉次化した $U,V$ を用い、
+$M=M_t,J=M_q$ として
+\[
+ uv(q_0q_1q_2)F\,\Theta_z
+ =uvF\,(\operatorname{adj}J)\,\partial_zJ
+       -(\operatorname{adj}J)(\partial_zM)(\operatorname{adj}M)J,
+ \quad (z,\Theta_z)=(x_1,V),(x_2,-U)
+\]
+という多項式恒等式を展開すれば従う。
+ここでは $N=uvF M^{-1}J$ と
+$d\log\det M=d\log\det J=d\log F$ を使っている。
+従って $F\Omega$ は正則であり、$\Omega$ は平坦である。
+
+残る Jacobi 条件も全パラメーターに関する有理恒等式である。
+上の八行列と二つの純粋成分を八十四基底へ代入すると、
+Jacobi 式の非自明な係数は簡約前に六十四個であり、その全てが
+$\mathbb Q(u,v)$ で零になる。
+\texttt{check\_product\_moore\_family.py} はこの六十四恒等式と、
+直前の Moore 行列の恒等式を、分子の係数比較によって再生成する。
+数値標本や有限体上の消滅ではなく、有理関数体上の恒等式の確認である。
+これで普遍的な Poisson 性を得る。
+
+成分性には $(u,v)=(2,3)$ を取る。このとき $\lambda=6$ であり、
+両純粋三次曲線は滑らかである。
+全 Jacobi 微分を $J_{\rm Jac}$、十六群作用方向、スカラー方向と
+二つのパラメーター微分を並べた行列を $D$ とする。
+分母を払った整数行列について
+\[
+ J_{\rm Jac}D=0,\qquad
+ \begin{array}{c|c|c}
+ &\text{小行列式の次数}&\text{値 mod }101\\\hline
+ J_{\rm Jac}&65&34\\
+ D&19&37
+ \end{array}
+\]
+が成立する。
+\texttt{check\_product\_cubic\_connection\_component.py} は
+Moore 行列を直接微分して二つの接方向を作り、これらを検証する。
+従って全接空間の次元と実際の族の次元はともに十九である。
+パラメーター空間は既約で十九次元なので、像の閉包は既約成分であり、
+この点で全 Poisson 概型は滑らかである。
+混合行列の八次小行列式は同じ整数化で mod $101$ において $81$ であり、
+Pfaffian のアフィン原点での値は $361/91$ である。
+よって一般混合階数八、一般 Poisson 階数四を得る。
+
+純粋成分が零である条件と、非零純粋三次式が特異である条件は閉条件である。
+既出成分の一般元の記述から、両純粋零曲線が滑らかとなり得るのは
+分離成分 $\mathcal S$ とネット成分 $\mathcal P_{\rm net}$ だけである。
+前者では混合成分が零であり、後者では Poisson 階数が二以下である。
+上の認証点はいずれにも属さないので、相異性が従う。
+\end{proof}
+
+\begin{proposition}[三次式の勾配からの境界族]
+\label{prop:product-cubic-gradient-boundary}
+任意の斉次三次式 $F$ に対して、$x=(1,a,b)^t$ とし
+\[
+ V=-e_1(\nabla F)^t+\frac12x\,\partial_a(\nabla F)^t,
+ \qquad
+ U=e_2(\nabla F)^t-\frac12x\,\partial_b(\nabla F)^t
+\]
+をアフィン平面上で評価する。この $U,V$ と純粋成分 $F(x),F(y)$ から
+\eqref{eq:product-moore-poisson}と同様に作った $\pi_F$ は Poisson であり、
+$\pi_F\in\mathcal J$ である。
+この構成は $F$ に線型であり、互換な Poisson 構造の十次元線型空間を与える。
+\end{proposition}
+\begin{proof}
+まず滑らかな Hesse 三次式を取り、その楕円曲線上で
+\[
+ t(\varepsilon)=
+ (\varepsilon,1,-1-\lambda\varepsilon/3+O(\varepsilon^2))
+\]
+と原点 $o$ へ近づける。この一次展開は $F(t(\varepsilon))=0$ から従う。
+Moore 行列を展開すると
+\[
+ \lim_{\varepsilon\to0}
+ \varepsilon^{-1}\operatorname{adj}(M_{t(\varepsilon)}(x))
+       M_{-2t(\varepsilon)}(x)
+ =x(\nabla F(x))^t-F(x)I.
+\]
+この全九成分の一次 jet 恒等式も上の普遍 checker が検証する。
+右辺の射影逆行列は $F I-\tfrac12x(\nabla F)^t$ であり、
+Euler 等式 $(\nabla F)^tx=3F$ によって
+\[
+ \left((F I-x(\nabla F)^t)^{-1}
+       d(F I-x(\nabla F)^t)\right)_0
+ =\frac{-dx(\nabla F)^t+\tfrac12x\,d(\nabla F)^t}{F}.
+\]
+従って Moore 族は表示した $\pi_F$ へ収束する。
+一般の滑らかな三次式は射影変換とスカラー倍で Hesse 形にでき、
+勾配の表示はその変換と整合する。
+滑らかな三次式の稠密性と、Jacobi 式および $\mathcal J$ の閉性から、
+任意の三次式にも主張が従う。線型性は表示から直ちに分かる。
+\end{proof}
+
+\begin{remark}
+三次接続の存在は、両純粋三次曲線が滑らかであることから
+分離族または階数二ネットだけを結論することができないことを示す。
+Moore 行列とその楕円曲線上の群法則は既知である。
+それらから得られる上の Poisson 族、全概型での成分認定および
+完全分類への寄与について、文献上の新規性はまだ確認していない。
+\end{remark}
