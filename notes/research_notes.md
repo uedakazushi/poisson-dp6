@@ -1,10 +1,10 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-06 / v0.8。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-06 / v0.9。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
-曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、全証明の独立監査は残る。P²×P²は分離20次元成分以外の尽性が未了で、今後の主課題である。
+曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、固定commitの尽性と一般正則性の独立監査、接空間計算と印刷8小行列式の再現を終えた。P²×P²では十二成分を確定し、SNC部分は尽くしたが、全成分の尽性は未了である。
 
 Fl(3)の尽性の外部入力はLPT2013 Theorem 1.1（半安定・Kfol=0の構造）、Lemma 2.5（閉形式の対数変形）、Theorem 1.2/3.2（安定の場合r(f)≤ρ−1）、Theorem 3.3（単連結Kähler上の多重ファイバー高々二つ）。各仮定は本文で検証した。Kuster2026 Theorem 5.7は先行する同じ三成分分類の主張として引用し、尽性の証明の入力にはしない。
 
@@ -67,16 +67,77 @@ Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](
 
 LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
-## 四次元積を再開するための具体的入力
+## 四次元積の全方程式と十二成分
 
-H0(∧²T_(P²×P²))=10⊕64⊕10。π=A+R+Bとし、Rをsl3⊗sl3の8×8行列とする。H0(∧³T)=80⊕80で、二つのSchouten条件は本文prop:product-jacobiの通り。これは値域の次元であり、160本の係数二次式が独立だという主張ではない。
+H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域は80⊕80。全160二次式は独立で、疎展開は2480項。`check_product.py --full-model` は標準Pythonだけで全式を生成する。基底・Schouten符号・ターゲット座標・証明書の生成法は本文 prop:product-certificates とコードに固定した。`--certificates` は必要な小行列式の行・列添字を再生成する。
 
-最初に両因子のsl3基底と局所座標からこの二写像を厳密に生成する。混合階数一は[A,u]=[B,v]=0で分類の入口が既にある。次にrank2の左右支持二平面とその括弧を分類し、純粋三次形式に対する線型条件と二次混合条件を解く。滑らかな三次曲線は無限小射影自己同型を持たないのでrank1の混合項を排除するが、高rankでも同じと推測しない。
+| 族 | 個数 | 次元 | 一般混合階数 | 点ごとの一般階数 | 全Poisson概型の一般点 |
+|---|---:|---:|---:|---:|---|
+| 分離S |1|20|0|4|滑らか |
+| Z_CC, Z_CT, Z_TC |3|17|1|4|滑らか |
+| Z_TT |1|18|2|4|滑らか |
+| N_x, N_y |2|22|2|2|横断二重点 |
+| E_2,x, E_2,y |2|20|3|2|滑らか |
+| E_−1,x, E_−1,y |2|16|3|2|滑らか |
+| モノポールを含むM |1|19|8|4|滑らか |
 
-各候補では、正規形族の像の次元・Jacobi微分・一般点の滑らかさを確認し、成分性と尽性を別々に証明する。一般点のJacobi rankだけでは全体の既約性や全成分数は決まらない。
+SNC部分の尽性以外では「少なくとも十二成分」であり、全成分数とは断定しない。本文 cor:product-twelve。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。有限体でのrankのみからQQでの上界を推測しない。
+
+### SNC部分の完全分類
+
+平面SNC三次曲線はE（滑らかな三次）、C（滑らかな二次と割線）、T（三角形）の三型。対数場の次元は0,1,2。Pym Proposition 5.14のChern指標式で混合交差項の和Σa_i²b_i、Σa_ib_i²が零となり、各退化成分が一方の因子から来る。固定曲線対に対する全式はaΠ_x+bΠ_y+R、R∈g_Dx⊗g_Dy。非退化条件はTTでab−detR≠0、他でab≠0。SNC軌跡の閉包は表のSとZの五成分で尽くす。詳細証明はthm:product-snc-closure。
+
+Okumura2020 Theorem 1.2、Proposition 4.1とPym Exercise 5.17は各因子次元≥3を仮定するため、P²×P²へその分類結論を直接適用しない。一般的なChern指標の公式と、その積に対する正値性の議論を用いる。
+
+### 混合階数二の必要十分条件と例外
+
+R=u1⊗v1+u2⊗v2、wU=u1∧u2、wV=v1∧v2とすると、Jacobiは本文 eq:rank2-left/right の二式。両wが非零なら左右支持はともに二次元Lie部分代数。可換四型とaffine全型に対する純粋三次成分の線形解表は sec:product-rank2-supports。`check_product_supports.py` がQQまたはQQ(t)で各表の全解を検算する。これは支持ごとの全表示であり、それらの閉包の全成分への帰属は残る。
+
+wU=0の二平面は、一意の点pの三次元放射代数h_pに含まれる。パラメーターはP²×P²で、対角が可換二平面U_p、補集合がaffine型。相手VをLieに限定すると解を失う。例えばU=〈E01,E02〉、V=〈E01,E12〉、A=B=0はPoissonだがVはLieでない。
+
+共鳴族はB=a(2b−a²)∂a∧∂b、h=−a∂a−2b∂b、Z_λ=ker(V↦L_VB+λh∧V)から得る。一般λの核はCh、λ=2でdim5、λ=−1でdim3。π=sB+∂u∧(−usλh+vV1+V2)を群で動かすとE_2,x、E_−1,xが得られる。因子交換でもう二成分。接線型conic+lineにも同じ共鳴値が現れるが、閉包の全関係は未決。
+
+さらにp,qを動かしてR∈h_p⊗h_q、A=B=0とする13次元族がある。両hの場が点ごとに従属なので任意のRがPoisson。一般混合階数は三、点ごとの階数は二。これは成分とは認定していない。下の余因子切片ではrankN=1の分岐として現れ、境界の制約に使える。
+
+### 一般二重構造と障害計算
+
+N_xは点pの可換U_p、U_p不変二変数三次形式4次元、U_p⊗sl3の16次元を動かす22次元族。混合rank2の開集合ではpが回収される。普遍的εの完全式と大域性は eq:product-extra-tangent、thm:product-double。
+
+その純粋y項A∧Bが22次元族に横断する一次変形を与える。整数点でrankJ=61、rankD=22、法線方向の付加rank23、二次障害の付加rank62。61式の消去後の残余idealは、普遍εによって(z²)に含まれ、非零二次障害によって(z²)に等しい。従ってC[[t1,…,t22,z]]/(z²)。単一点の二次障害だけでは一般非被約性は証明できない（z(z+t²)は被約）。普遍式の独立検算は `check_product_double.py`。
+
+Casimir点ではkerJ=Cπ_C⊕ρ(∧²sl3)の29次元、imJ=ρ(∧³sl3)の55次元。全56三重作用のQQ前像を再構成でき、全二次障害は零。一方、最初の28素数を係数とする明示方向に非零の三次障害がある。二次持上げκの変更は[kerJ,kerJ]⊂imJのため三次障害類を変えない。`check_casimir_obstruction.py` と prop:product-casimir-obstruction。今後はこの三次写像の全体と通過成分を求める。接空間29から29次元成分を推測しない。
+
+### 双一次零因子とモノポール
+
+π=s_Qτ_N、s_Q=yQx≠0に対し、r=y adj(N)x、Jacobiの縮約はs_Q(s_Q dr−r ds_Q)、Pfaffianは−s_Q²r。従って固定Qの九次元切片のidealはadj(N) mod C Qの八二次式。rankN≤1は任意Q、rankN=2はQ∝adj(N)かつrankQ1、rankN3はN∝Q^-1。Qrank2ではrankN≤1のみ。thm:product-adjugate と `check_product_divisor.py`。
+
+Q可逆で点ごとに一般階数四なら一つのスカラー線だけとなり、その退化因子は滑らかなincidenceの三重。対応するCasimir構造の混合rankは八。固定因子上で零となる構造の全記述と、因子へ任意の非零構造を延長する全問題は区別する。
+
+モノポール初期点はFKMM1999 §1.2のSL2根座標から、monic p=z³+sz²+uz+vとq=az²+bz+cを使い、s=0かつqのスカラー作用でHamiltonian簡約して得る。四変数の行列と三つの可換方向はsec:product-monopole-component。初期点のPfaffianはRes(p,q)、射影化ではX0F_(2,3)で被約・非SNC。四次元線型Poisson族の群掃引Mは19次元で、一般混合rank8。初期点の既知構成と、この成分判定を区別する。
+
+### 文献と新規性
+
+直接使う一次資料はPym2018 Proposition 5.14 / Example 5.7、Okumura2020 Theorem 1.2の仮定、FKMM1999 §1.2と2015訂正。Pymのmonopole例の次元表記は使わず、上の簡約で四次元の式を直接導出する。Gotoの原論文の書誌はDOI 10.1090/conm/309/05342（2002、Contemporary Mathematics 309、69–84）で確認したが本文は未取得。
+
+関連するcompatible rational brackets：Faybusovich–Gekhtman, Physics Letters A272(4) (2000),236–244, DOI 10.1016/S0375-9601(00)00445-X、arXiv:nlin/0006045, Proposition3.1。k=0はAtiyah–Hitchin括弧。weighted k>0が固定s=0の簡約へ降りることや、今回の追加三方向との同一性は未確認。
+
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。今回の十二成分・二重構造・切片・三次障害の新規性は未確認。
+
+## 三重積の八成分分類の独立監査の範囲
+
+外部入力の固定版は [nc-birat-3folds commit 6887c8af698515785ae5da06bbb70f0abe75879b](https://github.com/uedakazushi/nc-birat-3folds/tree/6887c8af698515785ae5da06bbb70f0abe75879b)。`monograph/classification_cube.tex` の cube:th:classification と cube:prop:res、冒頭から「成分の極大性と一般点での被約性」までを独立に点検した。Gaussian像のpencil判定、symplectic selfadjoint operator、判別式不一致からrank≤2への還元、rank2排除、rank1の非共鳴/共鳴と零辺の場合分けを追跡し、具体的gapは見つからなかった。GIT商・del Pezzo制限・量子化の後続部分は監査対象外。形式証明・新規性確定とは異なる。
+
+| 型 | QQ Jacobi rank | 接空間次元 | 軌道次元 | 印刷Jacobi minor mod101 | 印刷orbit minor mod101 |
+|---|---:|---:|---:|---:|---:|
+| pencil R |14|13|9|96|52|
+| single edge S23 |18|9|6|57|82|
+| toric T |18|9|6|74|92|
+| logarithmic L2 |17|10|7|52|75|
+
+元の `computations/check_jacobi.py` をQQで再実行し、上の八小行列式を独立な実装で照合した。他の四成分は因子置換で得られる。再現は外部repoを上記commitに読取専用checkoutし、`python /path/to/nc-birat-3folds/computations/check_jacobi.py`、続いて `python computations/check_cube_certificates.py /path/to/nc-birat-3folds`。後者は入力HEADの一致を確認し、入力を変更しない。外部原稿の全文を本repoへ重複移管していない。
 
 ## 確認状態・再現上の制約
 
-八つの現行検算スクリプトはPython 3.12.16 / SymPy 1.14.0で実行済み。新しい作用比較と四次恒等式は独立に再実行し、葉層の明示例も検算した。階数4支持、半安定性・Koszul還元、第一積分のガロア被覆・全重複度の場合分けを複数の独立な数学的点検で確認した。形式証明器は未使用。
+八つの既存flag系検算はPython3.12.16 / SymPy1.14.0で実行済みで変更していない。新しい四次元積の証明と有限計算、およびcubeの指定範囲を独立に点検した。形式証明器は未使用。新しい六スクリプトを全て実行し、全assert成功。79ラベル・80参照・9引用キー、49証明環境とinputの静的整合も確認した。
 
-LuaLaTeXはv0.8について実行したが、formatとLuaTeX-ja欠落のため本文読込前に失敗。PDF・SyncTeX未生成、原稿由来の組版エラーの有無は未確認。参照・引用・環境の静的整合確認は成功。通常環境のビルド手順はREADME。旧会話、旧bundle、探索pickle、全試行のログは再開の前提ではない。
+v0.9のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。PDF・SyncTeXは未生成で、原稿由来の組版エラーの有無は未確認。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。
