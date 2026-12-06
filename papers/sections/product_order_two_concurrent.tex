@@ -1,0 +1,224 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.26. 位数二の共点三線・二重線と完全微分による割線型の排除。
+
+\subsection{位数二の共点三線と二重線に現れる完全微分}
+\label{sec:product-order-two-concurrent}
+
+射影モノドロミーが $\operatorname{diag}(1,1,-1)$ のとき、
+水平残余の共点三直線型では二本の直線が交換される。
+その二本を原始的な有理一次因子へ分解する議論は使えない。
+以下では二次元固有ブロックの一般点の格子を用いる。
+同じ論証は、水平残余が二重直線と別の直線の場合も同時に処理する。
+
+\begin{lemma}[階数一の水平二次式から得られる完全微分]
+\label{lem:product-order-two-rankone-exact-residue}
+第一純粋曲線を滑らかな二次曲線 $C$ と割線または接線 $L$ の和とし、
+一般階数四とする。
+射影モノドロミーを $\operatorname{diag}(1,1,-1)$ とし、水平三次式を
+適切な定数水平座標で
+\[
+ C_0(z)=z_2(z_0^2+c z_2^2),\qquad c\in\CC
+\]
+と書けると仮定する。
+$c\ne0$ は相異なる共点三直線、$c=0$ は二重直線と別線に対応する。
+接続が $C$ に非対数的なら、ある非定数有理関数
+$w\in\CC(C)$ と $r\in\tfrac12+\mathbb Z$ が存在し、
+第一純粋双ベクトルの逆の留数 $\omega_A$ に対して
+\begin{equation}\label{eq:product-order-two-exact-residue}
+ dw=\frac1r\omega_A
+\end{equation}
+を満たす。$c\ne0$ の場合にはさらに $r\ge1/2$ である。
+ここで $r$ は三次元の共通スカラー指数を除いた、一次元ブロックの相対指数である。
+\end{lemma}
+\begin{proof}
+$C$ の一般点での単純固有値への水平射影は、
+補題\ref{lem:product-fuchs-spectral-projector-holomorphic}により正則である。
+正則な基底変更で接続を二次元と一次元に分ける。
+この基底変更は、全双ベクトルの正則性と $C$ に沿う非対数性を保つ。
+一次元ブロックは閉じたスカラー一形式なので対数的であり、
+非対数項は二次元ブロックにある。
+
+横断変数を $t$、$C$ 上の変数を $s$ とし、
+第一純粋双ベクトルを
+\[
+ A=a(s,t)t\,\partial_s\wedge\partial_t,
+ \qquad a_0(s)=a(s,0)\ne0
+\]
+と書く。二次元ブロックのモノドロミーはスカラーなので、
+命題\ref{prop:product-order-two-sharp-degrees}の証明と同じ
+$\CC(C)[[t]]$ 上の次数付き格子の議論により、
+共通スカラー冪と正則可逆な右因子を除けば、水平枠への変換は
+\[
+ N=\begin{pmatrix}G(s)&0\\0&h(s)\end{pmatrix}
+       \operatorname{diag}(1,t^p,t^r),\qquad
+ p\in\mathbb Z_{\ge0},\quad r\in\tfrac12+\mathbb Z,
+ \quad G=(u,v)\in\mathrm{GL}_2(\CC(C))
+\]
+となる。$h\in\CC(C)^*$ である。
+ここで係数を $\CC(C)$ 上に選べることを確認しておく。
+命題\ref{prop:product-tangent-conic-laurent-gauge}と
+命題\ref{prop:product-secant-conic-monodromy-comparison}の有理ゲージ表示において、
+モノドロミーの共通スカラーを除き、定数指数を
+$R=\operatorname{diag}(0,0,1/2)$ と選ぶ。
+すると展開行列は、有理行を二本と $\sqrt f$ 倍の有理行を一本持つ形に取れる。
+実際、補集合の基本群は $f$ の周回で生成され、二つの固有値の比だけが $-1$ である。
+Fuchs 増大評価と一価性が、残る行列の有理性を与える。
+従って単純固有値への射影も有理的であり、上記の正則延長と併せると
+$K[[t]]$, $K=\CC(C)$, $t=f$ 上の正則射影となる。
+その像と核の自由直和分解、および二次元側の次数付き格子を
+この離散付値環上で選べるため、$G,h$ の係数は $K$ に属する。
+特に以下の $w$ は局所解析関数だけでなく曲線 $C$ 上の有理関数である。
+この議論は有理ゲージの大域次数の上界を用いない。
+
+$G^{-1}G_s$ の下左成分を $k$ とする。
+$p\ge2$ なら単純極条件により $k=0$ であり、$p=0$ にも非対数項はない。
+従って非対数性は $p=1$, $k\ne0$ を要求する。
+留数と接線方向の極係数は、スカラー部分を無視して
+\[
+ P=\operatorname{diag}(0,1,r),\qquad Q_0=kE_{10}
+\]
+であり、
+\begin{equation}\label{eq:product-order-two-rankone-local-beta}
+ \beta(P,Q_0)=\det(y,Py,Q_0y)=-rk\,y_0^2y_2.
+\end{equation}
+
+$u=(u_0,u_1)^t$、$v=(v_0,v_1)^t$、$D=\det G$ と書く。
+三次双ベクトルの変換則 $S=C_0(Ny)/\det N$ により
+\[
+ S=\frac{y_2}{D}
+ \left(t^{-1}(u_0y_0+t v_0y_1)^2
+                 +c h^2 t^{2r-1}y_2^2\right).
+\]
+ここでは一次元ブロックの $h$ は第一項の分子と行列式で相殺する。
+$2r-1$ は偶数である。
+$c\ne0$ なら、$S$ は高々単純極であることから $2r-1\ge0$、すなわち $r\ge1/2$ となる。
+$c=0$ ではこの追加不等式を要求しない。
+どちらの場合も $t^{-1}y_2^3$ 項はない。
+
+正則な第二純粋成分が要求する極係数の一致は、
+式\eqref{eq:product-integral-residual-pole-match}と同じ符号規約により
+\[
+ \frac{u_0^2}{D}=-a_0 r k
+\]
+である。$r\ne0$、$k\ne0$ なので $u_0\ne0$ である。
+また $u'=k_{00}u+kv$ から
+\[
+ \det(u,u')=kD.
+\]
+従って $w=u_1/u_0\in\CC(C)$ に対して
+\[
+ dw=\frac{\det(u,u')}{u_0^2}ds
+    =-\frac{ds}{a_0r}
+    =\frac1r\omega_A.
+\]
+最後の等号は $\omega_A=-ds/a_0$ による。
+右辺が非零なので $w$ は非定数である。
+これで主張を得る。
+\end{proof}
+
+\begin{theorem}[位数二の共点三線・二重線を持つ割線型の全帰属]
+\label{thm:product-order-two-secant-concurrent-double-log}
+第一純粋曲線が滑らかな二次曲線とその割線からなり、一般階数四、
+射影モノドロミーが $\operatorname{diag}(1,1,-1)$ であるとする。
+水平残余が相異なる共点三直線、または二重直線と別の直線なら、
+接続は二次曲線に沿って対数的であり、本稿の既知成分へ帰属する。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:product-order-two-residual-types}により、水平三次式は
+前補題の $C_0=z_2(z_0^2+cz_2^2)$ に規格化できる。
+割線型を $f=ab-1$ とし、$C$ 上で $s=a$ と置くと
+\[
+ A=s t\partial_s\wedge\partial_t,\qquad
+ \omega_A=-\frac{ds}{s}.
+\]
+$\PP^1\simeq C$ 上の有理関数の微分は全ての点で留数が零である。
+一方 $-ds/s$ は $0,\infty$ で非零留数を持つ。
+従って式\eqref{eq:product-order-two-exact-residue}は不可能であり、
+接続は $C$ に対数的である。
+定理\ref{thm:product-secant-conic-log-normalforms}と
+命題\ref{prop:product-secant-conic-log-known-membership}の全分類を適用すれば帰属が従う。
+\end{proof}
+
+\begin{corollary}[接線型で残る旗写像の次数]
+\label{cor:product-order-two-tangent-rankone-flag}
+補題\ref{lem:product-order-two-rankone-exact-residue}で第一純粋曲線が接線型であり、
+接続が $C$ に非対数的であるとする。
+$f=b-a^2$、$s=a$ の座標では、その有理関数は
+\[
+ w=-s/r+w_0,\qquad w_0\in\CC
+\]
+となる。従って二次元固有ブロックの指数零の旗が定める
+$C\dashrightarrow\PP^1$ は次数一である。
+これは接線型の全接続を分類する主張ではない。
+\end{corollary}
+\begin{proof}
+接線型では $A=t\partial_s\wedge\partial_t$、$\omega_A=-ds$ である。
+前補題の等式を積分すると表示を得る。
+$r\ne0$ なのでこの関数は一次である。
+\end{proof}
+
+\begin{proposition}[非定数射影を持つ接線型共点三線の一つの全軌道]
+\label{prop:product-order-two-tangent-concurrent-example}
+$f=b-a^2$ とし、混合接続を $\Omega=(V\,da-U\,db)/f$、
+第二純粋係数を $B=-2c^3+c^2d+2c^2-c$ とする。ただし
+\[
+ U=\begin{pmatrix}
+ -a/2&(-a^2+a)/2&0\\
+ 1/2&(a-1)/2&0\\
+ 2a+b/2+2&a^2+ab/2-2&1/2
+ \end{pmatrix},\qquad
+ V=\begin{pmatrix}
+ a&-ab/2-a+b&a/2\\
+ -1&-a+b/2+1&-1/2\\
+ b-2&ab-2a+b^2/2+2&-b/2-1
+ \end{pmatrix}.
+\]
+非定数な水平射影は $P=(1-a,1,b)^t(1,a,0)$ である。
+接続は第一二次曲線に非対数的であり、射影モノドロミーは位数二である。
+この構造 $\pi_*$ とその $G\times\CC^*$ 軌道は、既知成分 $\mathcal C$ に属する。
+具体的に定理\ref{thm:product-conic-component}の族を $\Pi(u,v)$ と書けば、
+\begin{equation}\label{eq:product-order-two-tangent-example-C}
+ \pi_*=\frac12(X,Y)_*\Pi(0,1),\qquad
+ X=\begin{pmatrix}1&0&0\\0&1&1\\0&0&2\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&1&0\\-1&0&0\\-2&-2&-2\end{pmatrix}.
+\end{equation}
+そのPfaffianは、$\ell=1+ac$,
+$R=d+2(a+1)+(2a^2-b-2)c$ と置くと
+\[
+ \Phi=-\ell\left(f\ell^2+\frac14R^2\right)
+\]
+であり、一般source点で相異なる共点三直線を定める。
+これは同型の水平残余を持つ全接続の尽くし上げを主張しない。
+\end{proposition}
+\begin{proof}
+$P^2=P$ と $dP+[\Omega,P]=0$ は表示した行列から直接確かめられる。
+さらに $v=(1-a,1,b)^t$、$\ell=(1,a,0)$ は
+$dv+\Omega v=0$、$d\ell=\ell\Omega$、$\ell v=1$ を満たす。
+従って正則な局所枠で、接続は自明な一次元ブロックと跡零の二次元ブロックに分かれる。
+$(2aU-V)_{00}=-a^2-a$ は $f$ で割れないので、後者は $C$ に非対数的である。
+補題\ref{lem:product-ranktwo-connection-nonlog}の証明における留数の二固有値は、
+跡零条件から $1/2,-1/2$ であり、モノドロミーは $-I_2$ となる。
+一次元ブロックと合わせて射影モノドロミーは $[\operatorname{diag}(1,-1,-1)]$ である。
+$X,Y$ はそれぞれアフィン座標で
+\[
+ (a,b)\longmapsto(a+b,2b),\qquad
+ (c,d)\longmapsto\left(-\frac1c,-\frac{2(d+c+1)}c\right)
+\]
+を与える。
+この変数変換のJacobi行列を用いて、$\Pi(0,1)$ の六個の双ベクトル係数を
+変換すると式\eqref{eq:product-order-two-tangent-example-C}を得る。
+この六係数の有理恒等式と表示したPfaffianは
+\texttt{check\_product\_order\_two\_concurrent.py}で厳密に検証する。
+従って $\mathcal C$ への帰属とPoisson性が従う。
+一般点では $f\ne0$ で $\ell,R$ は独立な一次式なので、
+三つの直線 $\ell=0$, $R\pm2\sqrt{-f}\,\ell=0$ は相異なり共点である。
+\end{proof}
+
+\begin{remark}[検証と未完の範囲]
+\texttt{check\_product\_order\_two\_concurrent.py} は、一般の $2\times2$ 行列とその
+接線微分、半整数指数の記号 $r$ を保持し、残余三次式、極係数、
+$dw=\omega_A/r$ の代数恒等式を厳密に検証する。
+有理完全微分の留数消滅と、大域有理枠への延長は本文の証明による。
+式\eqref{eq:product-order-two-tangent-example-C}は接線型の一つの軌道を解決するが、
+接線型の非対数接続の全帰属と、旗以外の格子データの分類はここでは未完である。
+\end{remark}

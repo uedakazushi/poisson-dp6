@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.25. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.26. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.25（研究草稿）}
+\date{2026年12月7日 \quad v0.26（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -108,9 +108,13 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 位数二の一次移動射影子から、片側の混合支持がLie部分代数でない十六次元二成分を構成する。
 自明モノドロミーの被約三直線残余を共点・非共点とも全て既知成分へ帰属させ、
 位数二の水平三角形も一次射影の定数像・定数核により尽くす。
-滑らかな二次曲線と割線の水平残余を持つ位数二の非対数型では、
-定数水平線と独立な三係数を持つ一次線を尽くし、未分類部分を
-一次の行と列の積で表される水平射影で、行の係数階数が二のものへ還元する。
+滑らかな二次曲線と割線の水平残余を持つ位数二型は、
+定数水平線・三係数が独立な一次線・階数二の直線束の全係数を解いて尽くす。
+共点三線と二重線の非対数極からは有理完全微分の留数条件を導き、
+三重線は極係数の単項式の不一致で対数的と示す。
+これらを合わせ、割線sourceの位数二モノドロミーを水平残余の全型で尽くす。
+従って割線sourceの未分類モノドロミーは自明に限られる。
+接線sourceの位数二で残るのは、共点三線または二重線と非定数水平射影を持つ場合だけである。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
@@ -2098,14 +2102,16 @@ $J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
 二次曲線と直線の型で残る射影モノドロミーは
 $I$ と $\operatorname{diag}(1,1,-1)$ だけである。
 有限領域では非Lie支持の $\mathcal Y_x,\mathcal Y_y$ を認定した。
-位数二の滑らかな水平二次曲線と定数直線の非対数型に加え、
-定理\ref{thm:product-order-two-fullrank-line}で独立な三係数を持つ移動一次線も尽くした。
-残る移動一次線は $\mathsf P=v\ell$, $\ell v=1$ の一次行・列表示で、
-$\ell$ の係数行列の階数が二の場合に限る。
-自明型の全被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
-位数二の水平三角形は定理\ref{thm:product-order-two-triangle-exhaustive}で尽くした。
-位数二の共点三線、両有限型の重複水平線、自明型の二次曲線と直線、
-割線sourceと節点残余、接線sourceと尖点残余など、有限領域全体の帰属は未完である。
+位数二の滑らかな水平二次曲線と割線は、階数二の移動直線束まで含めて全て尽くした。
+さらに完全微分の留数条件と三重線の極の矛盾により、
+定理\ref{thm:product-order-two-secant-exhaustive}で割線sourceの位数二全体を処理した。
+従って系\ref{cor:product-conic-line-refined-remainder}により、
+割線sourceの未知点は射影モノドロミー自明に限られる。
+接線sourceでは自明型に加え、位数二の交換共点三線または二重線と
+非定数水平射影を持つ場合が残る。
+自明型の全被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}で尽くしたが、
+滑らかな二次曲線と直線、重複線、割線sourceと節点残余、接線sourceと尖点残余の
+全帰属は未完である。
 これらの有限モノドロミーと、他の共鳴対称性切片が次の核心である。
 水平残余三次が滑らかな場合は分離型なので、特異な残余三次式について、
 交点の格子条件と大域次数を比較して全帰属を詰める。

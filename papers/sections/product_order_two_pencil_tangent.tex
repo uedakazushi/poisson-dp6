@@ -1,0 +1,159 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.26. 接線sourceにおける位数二の移動直線束の全排除。
+
+\subsection{接線型の移動直線束と滑らかな水平二次曲線の排除}
+\label{sec:product-order-two-pencil-tangent}
+
+ここでは $f=b-a^2$、$C=\{x_0x_2-x_1^2=0\}$、$L=\{x_0=0\}$ とする。
+位数二の半単純射影モノドロミーと滑らかな水平二次曲線・割線を持ち、
+$C$ に非対数的な場合に、なお残っていた階数二の一次水平直線を調べる。
+以下の有限化は全ての係数の零・非零の場合を含む。
+
+\begin{lemma}[接線型の十一の行列対]
+\label{lem:product-order-two-tangent-pencil-representatives}
+系\ref{cor:product-order-two-linear-pair}の一次行 $\ell$ の係数行列が階数二なら、
+$(C,L)$ を保つ第一因子の射影変換、第二因子の定数射影変換、全体のスカラー倍の後に
+\[
+ \ell=(1,h,0),\qquad
+ v=(1-\rho h,\rho,\sigma_0+\sigma_1a+\sigma_2b)^t,
+ \qquad h=a\ \text{または}\ b
+\]
+と書ける。さらに、$(h,\rho,v_2)$ は次の十一の代表で尽くされる。
+\[
+\begin{array}{c|c|c}
+ h&\rho&v_2\\\hline
+ a&1&0,\ b\\
+ a&0&0,\ a,\ b\\
+ b&1&0,\ a\\
+ b&0&0,\ a,\ b,\ a+b
+\end{array}
+\]
+ここで $v_2$ は列の第三成分である。異なる代表の軌道が相異なるという主張は必要としない。
+\end{lemma}
+\begin{proof}
+前節の還元により、直線束の基点は $L$ 上で、$C\cap L$ と $L\setminus C$ の二つの型がある。
+対応する行は $h=a,b$ である。
+$\ell v=1$ と次数一以下の条件を係数比較すれば、表示した列の形を得る。
+
+第二因子の変換
+\[
+ G=\begin{pmatrix}1&0&0\\0&1&0\\u&w&z\end{pmatrix},\qquad z\ne0
+\]
+は $\ell$ を保ち、列の第三成分を
+\[
+ u(1-\rho h)+w\rho+z(\sigma_0+\sigma_1a+\sigma_2b)
+\]
+へ変える。
+$\rho\ne0$ なら $u,w$ により定数項と $h$ の係数を消せる。
+第一因子の重み付き拡大 $(a,b)\mapsto(\lambda a,\lambda^2b)$ と、
+行を元の表示へ戻す第二因子の対角変換は、
+$h=a$ では $\rho\mapsto\rho/\lambda$、$h=b$ では $\rho\mapsto\rho/\lambda^2$ と作用する。
+従って $\rho=1$ にでき、残る横方向の係数は $z$ によって零または一に規格化できる。
+重み付き拡大による第一純粋係数の定数倍は、全体のスカラー倍で戻す。
+
+$\rho=0$ なら $u$ により $\sigma_0=0$ とできる。
+$h=a$ の場合は、第一因子の変換
+\[
+ (a,b)\mapsto(a+q,b+2qa+q^2)
+\]
+と、行を元へ戻す第二因子の変換により
+\[
+ (\sigma_1,\sigma_2)\mapsto(\sigma_1-2q\sigma_2,\sigma_2)
+\]
+となる。再び定数項を消すことを許せば、$\sigma_2\ne0$ の場合は $v_2=b$ にできる。
+$\sigma_2=0$ の場合は $v_2=0$ または $a$ となる。
+$h=b$ の場合は、重み付き拡大と $z$ による拡大が
+\[
+ (\sigma_1,\sigma_2)\mapsto
+ (z\sigma_1/\lambda,z\sigma_2/\lambda^2)
+\]
+と作用する。二係数の零・非零を分けると $0,a,b,a+b$ の四つになる。
+全ての除算は対応する非零の場合に限って行ったので、特殊値を落としていない。
+\end{proof}
+
+\begin{proposition}[接線型の階数二直線束に滑らかな水平二次曲線はない]
+\label{prop:product-order-two-tangent-pencil-exclusion}
+$f=b-a^2$ とし、位数二半単純モノドロミーの非対数的な構造が
+系\ref{cor:product-order-two-linear-pair}の表示を持つとする。
+$\ell$ の係数行列の階数が二なら、水平残余は滑らかな二次曲線と割線の和にはならない。
+\end{proposition}
+\begin{proof}
+前補題の十一代表について、混合項を全六十四変数の大域基底で表す。
+すなわち、第一因子の基底 $V_i$ は命題\ref{prop:product-certificates}の八つの場とし、
+それらの $\partial_a,\partial_b$ 係数を $u_i,v_i$ と書く。
+第二因子の跡零行列基底における任意の定数行列を $M_i$ として
+\[
+ U=\sum_{i=0}^7u_iM_i,\qquad V=\sum_{i=0}^7v_iM_i,\qquad
+ \Omega=(V\,da-U\,db)/f
+\]
+と置く。行と列の水平条件は
+\begin{equation}\label{eq:product-tangent-pencil-horizontal-system}
+ \ell V=f\ell_a,\quad \ell U=-f\ell_b,\quad
+ Vv=-fv_a,\quad Uv=fv_b.
+\end{equation}
+これは各代表で有理数係数の線型方程式である。
+全解へ平坦性
+\[
+ f(U_a+V_b)-f_aU-f_bV+[V,U]=0
+\]
+と、一般の第二純粋三次式 $B(c,d)$ に対する全Jacobi条件を加える。
+全係数を比較した結果は次表の通りである。
+\[
+\begin{array}{c|c|c|c|l}
+ h&\rho&v_2&\text{線型解の次元}&\text{結論}\\\hline
+ a&1&0&6&\text{平坦性が不可能}\\
+ a&1&b&4&\Phi_1\\
+ a&0&0&14&\Phi_2\\
+ a&0&a&11&\Phi_0=0\\
+ a&0&b&11&\text{平坦性が不可能}\\
+ b&1&0&\text{空}&\text{水平線型系が不可能}\\
+ b&1&a&4&\text{平坦性が不可能}\\
+ b&0&0&14&\text{全Jacobi条件が不可能}\\
+ b&0&a&11&\text{平坦性が不可能}\\
+ b&0&b&11&\text{全Jacobi条件が不可能}\\
+ b&0&a+b&11&\text{平坦性が不可能}
+\end{array}
+\]
+非空の三つの行を明示する。
+$\ell_y=y_0+ay_1$ とし、
+\[
+ R_y=y_2+2(a+1)y_0+(2a^2-b-2)y_1
+\]
+と置くと、それぞれの全Poisson解の第二純粋係数と第二因子の変数について同次化したPfaffianは
+\begin{align*}
+ (a,1,b):\quad&B=-2c^3+c^2d+2c^2-c,&
+ \Phi_1&=-\ell_y\left(f\ell_y^2+\tfrac14R_y^2\right),\\
+ (a,0,0):\quad&B=c^2d+\tfrac p2c^3,&
+ \Phi_2&=\tfrac q8\ell_y(py_1+2y_2)^2,\\
+ (a,0,a):\quad&B=\tfrac c2+c^2d+\tfrac p2c^3,&
+ \Phi_0&=0.
+\end{align*}
+第一の行は唯一の解、第二は二定数 $p,q$、第三は一定数 $p$ を持つ全解である。
+第二の式は $q=0$ も含み、$q$ による除算は用いていない。
+いずれも $\Phi/\ell_y$ の二次行列の行列式が零である。
+従って滑らかな水平二次曲線という仮定と両立しない。
+
+上の有限計算は \texttt{check\_product\_order\_two\_pencil\_tangent.py} で再現する。
+十一の全線型系は有理数上で解き、平坦性イデアルが単位イデアルとなる行を除く。
+残る行では平坦性の一次の帰結だけを定数pivotで消去し、全十個の $B$ の係数を加えた
+JacobiイデアルのGroebner基底を計算する。
+単位イデアル、または表示した全パラメータの生成系とのイデアルの等号を検証する。
+最後に表示したPfaffianを恒等式として照合する。
+従って、一般的な係数での順位から特殊点の不存在を推測したものではない。
+\end{proof}
+
+\begin{corollary}[接線型の滑らかな水平二次曲線は全て対数的]
+\label{cor:product-order-two-tangent-smooth-logarithmic}
+第一純粋曲線が滑らかな二次曲線と接線の和であり、
+射影モノドロミーが $\operatorname{diag}(1,1,-1)$、水平残余が
+滑らかな二次曲線と割線である階数四Poisson構造は、第一二次曲線に沿って対数的である。
+従って定理\ref{thm:product-tangent-conic-log-exhaustive}の既知成分に属する。
+\end{corollary}
+\begin{proof}
+非対数的と仮定する。
+命題\ref{prop:product-order-two-sharp-degrees}により原始水平直線のsource次数は零または一である。
+次数零は定理\ref{thm:product-order-two-constant-line-exhaustive}により割線sourceを要求する。
+次数一の場合、原始性により係数行列の階数は二または三である。
+階数三は定理\ref{thm:product-order-two-fullrank-line}により割線sourceを要求し、
+階数二は前命題で排除された。従って非対数的な場合は存在しない。
+\end{proof}

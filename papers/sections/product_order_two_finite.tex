@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.25. 位数二・滑らかな水平二次曲線の次数還元と定数直線の尽性。
+% 2026-12-07 / v0.26. 位数二・滑らかな水平二次曲線の次数還元と定数直線の尽性。
 
 \subsection{位数二型の非対数分岐と水平直線の次数}
 \label{sec:product-order-two-finite}
@@ -310,12 +310,13 @@ $(r,s)\mapsto(r/\lambda,s/\lambda^2)$ と作用する。
 関数体上の一般解だけで特殊点の尽性を推測してはいない。
 \end{proof}
 
-\begin{remark}[還元と尽性の区別]
-上の結果は $(d,e)=(1,2)$ の全帰属を含まない。
-この場合は $\det Q=cC^3$, $\delta=c'C^2L^2$ であり、
-$\ell$ の係数行列の階数が二である場合に、
-式\eqref{eq:product-order-two-linear-pair}と平坦性・全Jacobi条件の全解の分類が残る。
-ただし、その係数が共通に消える唯一の点 $p\in\PP^2_x$ は $L$ 上にある。
+\begin{remark}[階数二の一次行を解く有限入力]
+$(d,e)=(1,2)$ では $\det Q=cC^3$, $\delta=c'C^2L^2$ である。
+係数行列の階数が三の場合は前定理で尽くした。
+階数二の場合は定理\ref{thm:product-order-two-pencil-secant-exclusion}と
+命題\ref{prop:product-order-two-tangent-pencil-exclusion}で全ての係数を解く。
+そこで用いる有限入力を示す。
+係数が共通に消える唯一の点 $p\in\PP^2_x$ は $L$ 上にある。
 実際、斉次化した恒等式 $\ell_hv_h=L^2$ を $p$ で評価すればよい。
 $(C,L)$ の自己同型により $p$ は $C\cap L$ と $L\setminus C$ の二つの型に分かれ、
 第二因子の定数変換の後、残る行は
@@ -331,7 +332,7 @@ $(C,L)$ の自己同型により $p$ は $C\cap L$ と $L\setminus C$ の二つ�
 \[
  v=(1-\rho h,\rho,\sigma_0+\sigma_1a+\sigma_2b)^t
 \]
-である。従って次の課題には、この四つの行と四係数の列を具体的な入力として使える。
+である。従って、この四つの行と四係数の列を全係数比較の入力にできる。
 水平立方 $(\ell/L)^3$ は $L$ に三次極を持ち得るため、
 これを大域正則な垂直双ベクトルとして自由に加える議論は使えない。
 定数水平直線の分類を、移動する一次直線へ適用してはならない。

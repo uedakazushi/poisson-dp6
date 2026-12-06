@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.25. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.26. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1076,6 +1076,10 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_integral_residual}
 \input{sections/product_order_two_finite}
 \input{sections/product_order_two_degenerate}
+\input{sections/product_order_two_pencil_secant}
+\input{sections/product_order_two_pencil_tangent}
+\input{sections/product_order_two_concurrent}
+\input{sections/product_order_two_nonreduced}
 
 \begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
@@ -1099,6 +1103,51 @@ $J_2(1)\oplus1$、$J_3(1)$、$J_2(1)\oplus(-1)$ の五つである。
 定理\ref{thm:product-regular-unipotent-exhaustive}、
 定理\ref{thm:product-signed-jordan-exhaustive}で全帰属を得た。
 残る二型は半単純で、射影位数は一または二である。
+\end{proof}
+
+\begin{theorem}[割線型の位数二モノドロミーの全帰属]
+\label{thm:product-order-two-secant-exhaustive}
+第一純粋曲線が滑らかな二次曲線とその割線の和であり、
+一般階数四、射影モノドロミーが
+$[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
+本稿で認定した既約成分のいずれかに属する。
+水平残余三次式の重複度や、初期有理ゲージの次数に追加仮定は不要である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:product-order-two-residual-types}の五つの型を全て処理する。
+滑らかな二次曲線と割線の水平残余は
+系\ref{cor:product-order-two-smooth-secant-exhaustive}、
+非共点三直線は定理\ref{thm:product-order-two-triangle-exhaustive}による。
+相異なる共点三直線と二重直線・別線は
+定理\ref{thm:product-order-two-secant-concurrent-double-log}によってC-logである。
+三重直線は命題\ref{prop:product-order-two-triple-line-logarithmic}によってC-logである。
+対数型には既証の全分類を適用する。これで全ての場合を尽くした。
+\end{proof}
+
+\begin{corollary}[未分類の二次曲線型に対する改良された制約]
+\label{cor:product-conic-line-refined-remainder}
+第一純粋曲線が滑らかな二次曲線と直線の和である階数四Poisson構造で、
+認定済み成分の和に属さないものが存在すれば、次を満たす。
+\begin{enumerate}
+\item 直線が割線なら、射影モノドロミーは自明である。
+\item 直線が接線なら、射影モノドロミーは自明、または位数二である。
+ 位数二の場合の水平残余は相異なる共点三直線、または二重直線と別の直線であり、
+ 単純固有値への水平階数一射影は非定数である。
+\end{enumerate}
+第一・第二因子を交換した場合にも同じ結論が成り立つ。
+\end{corollary}
+\begin{proof}
+系\ref{cor:product-conic-line-finite-monodromy-reduction}から、
+未分類なら射影位数は一または二に限る。
+割線型の位数二は前定理で尽くされた。
+接線型の位数二では、滑らかな二次曲線と割線は
+系\ref{cor:product-order-two-tangent-smooth-logarithmic}、
+三角形は定理\ref{thm:product-order-two-triangle-exhaustive}、
+三重直線は命題\ref{prop:product-order-two-triple-line-logarithmic}によって尽くされる。
+残る二型で水平射影が定数なら、
+命題\ref{prop:product-order-two-double-line-constant-projector}と
+命題\ref{prop:product-order-two-concurrent-constant-projector}により帰属する。
+因子交換は全ての構成と分類条件を交換する。
 \end{proof}
 
 \begin{corollary}[少なくとも四十五の成分]

@@ -1,0 +1,135 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.26. 割線sourceにおける位数二の移動直線束の全排除。
+
+\subsection{割線型の移動直線束と非対数分岐の排除}
+\label{sec:product-order-two-pencil-secant}
+
+第一純粋成分を $f\partial_{ab}$、$f=ab-1$ とする。
+位数二の射影モノドロミー、滑らかな水平二次曲線とその割線、
+および $C=\{f=0\}$ における非対数性を仮定する。
+前節の還元で最後に残った、一次水平行の係数行列が階数二の場合を解く。
+系\ref{cor:product-order-two-linear-pair}とその後の基点の議論により
+\begin{equation}\label{eq:product-order-two-secant-pencil-input}
+ \ell=(1,h,0),\qquad
+ v=(1-\rho h,\rho,\sigma_0+\sigma_1a+\sigma_2b)^t,
+ \qquad h=a\ \text{または}\ a-b
+\end{equation}
+とできる。$\rho,\sigma_i$ は任意の定数である。
+以下の線型方程式に、平坦性と全Jacobi方程式を合わせる：
+\[
+ \ell V=f\ell_a,\qquad \ell U=-f\ell_b,
+ \qquad Vv=-fv_a,\qquad Uv=fv_b.
+\]
+ここで $\Omega=(V\,da-U\,db)/f$ であり、$U,V$ には混合項の全六十四係数を用いる。
+
+\begin{theorem}[割線型の直線束には非対数的な解がない]
+\label{thm:product-order-two-pencil-secant-exclusion}
+式\eqref{eq:product-order-two-secant-pencil-input}の水平行と水平列を持つ
+大域Poisson構造は、$C$ に沿って対数的である。
+特に、滑らかな水平二次曲線と割線を持つ位数二型に、
+階数二の一次水平行を持つ未分類の非対数的構造は存在しない。
+\end{theorem}
+\begin{proof}
+まず全パラメーターを有限個の型へ分ける。
+行 $\ell$ を保つ定数target変換
+\[
+ T=\begin{pmatrix}1&0&0\\0&1&0\\u&w&z\end{pmatrix},\qquad z\ne0,
+\]
+は $v_2$ を $u(1-\rho h)+w\rho+zv_2$ に写す。
+$\rho\ne0$ なら定数項と $h$ の成分を消し、残る独立な一次形式の係数を零または一にできる。
+$\rho=0$ なら定数項を消し、残る一次形式を非零定数倍できる。
+
+$h=a$ では、source変換 $(a,b)\mapsto(\lambda a,\lambda^{-1}b)$ と
+それに対応するtargetの対角変換により、$\rho\ne0$ を $\rho=1$ にできる。
+同じ作用は $\rho=0$ の非零一次形式の二係数も規格化する。
+従って、次の六型で全ての点を覆う：
+\[
+\begin{array}{c|c}
+ \rho&v_2\\\hline
+ 1&0,\ b\\
+ 0&0,\ a,\ b,\ a+b
+\end{array}
+\]
+$h=a-b$ では $\rho\ne0$ を変数 $R\in\CC^*$ として保ち、
+\[
+\begin{array}{c|c}
+ \rho&v_2\\\hline
+ R\ne0&0,\ a+b\\
+ 0&0,\ b,\ a+zb\quad(z\in\CC)
+\end{array}
+\]
+で尽くす。ここでの $z$ は自由パラメーターであり、値を除外していない。
+
+全線型条件と残余条件の結果をまとめる。
+表の「平坦性なし」「Jacobiなし」は、該当する残余イデアルが単位イデアルであることを表す。
+\[
+\begin{array}{c|c|c|l}
+ h&\rho&v_2&\text{全方程式の結果}\\\hline
+ a&1&0,\ b&\text{平坦性なし}\\
+ a&0&b,\ a+b&\text{平坦性なし}\\
+ a&0&0,\ a&\text{下記の対数的正常形}\\\hline
+ a-b&R\ne0&0&\text{水平線型条件が }R/2=0\text{ を要求}\\
+ a-b&R\ne0&a+b&\text{平坦性の一係数が }R/2\\
+ a-b&0&b&\text{平坦性なし}\\
+ a-b&0&a+zb&\text{平坦性が }z=-1\text{ を強制し、Jacobiなし}\\
+ a-b&0&0&\text{Jacobiなし}
+\end{array}
+\]
+
+この計算で特殊パラメーターを失わない理由を明示する。
+$h=a-b$, $\rho=R\ne0$ の二型では、線型消去のpivotは
+非零有理数と $R$ の冪の積だけである。
+$v_2=0$ では消去後に $0=R/2$ という行が残り、
+$v_2=a+b$ では全解を代入した平坦性の係数が $R/2$ となる。
+従って両方とも全ての $R\ne0$ を除外する。
+$\rho=0,v_2=a+zb$ の線型消去は非零有理数だけをpivotに用いる。
+したがって全ての $z$ を同時に扱い、$z=-1$ で階数が落ちる可能性も残さない。
+その他の型の線型系の係数は有理数のみである。
+その後の各残余イデアルは、有理数上のGr\"obner基底の等号として検証する。
+\texttt{check\_product\_order\_two\_pencil\_secant.py} が
+全六十四混合係数と一般三次式 $B$ を最初から用いてこの表を再生成する。
+
+最後に、存在する二型を明示して対数性を確認する。
+$h=a$, $\rho=0$, $v_2=\varepsilon a$、$\varepsilon\in\{0,1\}$ の全解は
+ある $\mu\in\CC$ により
+\begin{align*}
+ U_\varepsilon&=
+ \begin{pmatrix}
+ 0&a^2/2&0\\0&-a/2&0\\-\varepsilon a^2/2&a\mu&a/2
+ \end{pmatrix},\\
+ V_\varepsilon&=
+ \begin{pmatrix}
+ 0&ab/2-1&0\\0&b/2&0\\\varepsilon(1-ab/2)&-b\mu&-b/2
+ \end{pmatrix},\qquad
+ B_\varepsilon=-\mu c^2-cd-\varepsilon/2
+\end{align*}
+となる。実際、これらの式は任意の $\varepsilon\in\CC$ に対してPoissonである。
+Pfaffianと非対数部分は
+\[
+ \Phi_\varepsilon
+ =-\frac12f(1+ac)(2\mu c^2+2cd+\varepsilon),\qquad
+ bU_\varepsilon+aV_\varepsilon
+ =af\begin{pmatrix}0&1&0\\0&0&0\\-\varepsilon&0&0\end{pmatrix}
+\]
+である。従って $df\wedge\Omega$ は $C$ に極を持たず、接続は $C$ に対数的である。
+これは最初の非対数性の仮定に反する。
+\end{proof}
+
+\begin{corollary}[割線source・滑らかな水平二次曲線の位数二型の全帰属]
+\label{cor:product-order-two-smooth-secant-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と割線であり、射影モノドロミーが
+$[\operatorname{diag}(1,1,-1)]$、水平残余が滑らかな二次曲線と割線である
+rank四Poisson構造は、全て本稿の既知成分に属する。
+特にC非対数型は
+\[
+ \mathcal D_x^{\rm res}\ \cup\ \mathcal B_y\ \cup\ \mathcal C
+\]
+に含まれる。
+\end{corollary}
+\begin{proof}
+C-log部分には命題\ref{prop:product-secant-conic-log-known-membership}を使う。
+非対数部分の定数水平行は定理\ref{thm:product-order-two-constant-line-exhaustive}、
+係数行列の階数三の一次行は定理\ref{thm:product-order-two-fullrank-line}で帰属済みである。
+階数二の一次行は前定理によって残らない。
+これらは命題\ref{prop:product-order-two-sharp-degrees}が与えた全場合を尽くす。
+\end{proof}

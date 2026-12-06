@@ -1,6 +1,6 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-07 / v0.25。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-07 / v0.26。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
@@ -489,7 +489,7 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 この方法の先行文献候補はRayan, Constructing co-Higgs bundles on CP², arXiv:1309.7014（原著abstract確認）。同論文の中心はSchwarzenbergerのrank2束であり、本研究の自明rank3束に直接の分類定理を与えるとは確認していない。rank2 co-Higgsから射影束Poissonを作る一般構成と、今回のrank3・追加純粋Bの適合条件を区別する。次は特異Bの型ごとに全解とHの境界を比較し、A=B=0のM・Kなどとの接続を詰める。
 
-二次曲線＋直線でCに沿って対数的な全rank4分岐は、割線型・接線型の両方で尽くした。割線型は五つの行列標準形と成分への帰属を用いる。帰属先は第一因子の向きでS/Z_CC/Z_CT/L_CT/C/A_PM/B_y/Q_sr（thm:product-secant-conic-log-normalforms、prop:product-secant-conic-log-known-membership）。このpure型で残る未解決は、射影TがIまたはdiag(1,1,−1)となる非対数的な枝である。二次曲線に沿う対数性を課すとΩは三つの大域形式と定数行列M,N,Pで書け、平坦性は `[M,N]=−N/2,[M,P]=−P/2,[N,P]=0` となる。接線型で残る純粋Bの条件は `D_M B=β(M,N), D_N B=−2β(M,P), D_P B=β(N,P)`。独立なN,Pが共通核型なら唯一BからQの接線点が得られ、共通像型ではB=0となる。これはrank2に限定しない有限行列系である。接線型ではP=0ならB=2β(M,N)+K、D_MK=D_NK=0であり、minimal Nの半単純共鳴はr=0,1/4,1/3に限る。f_t=(1+tb)(b−a²)、R_t=−(E+tF)⊗M−H⊗N+F⊗Pを使い、t=−s²、P=sN、B_s=2β(M,N)+K+2sB_secとすれば全て割線へ持ち上がる。upper Jordanのr=1/3,M=M_r+vE02は、p=(3r−1)q/v,t=−p²とした明示族でL_CTへ入る。行列が非半単純な例外を単に半単純化して落とさないことが重要である。完全な証明はthm:product-tangent-conic-log-exhaustive。
+二次曲線＋直線でCに沿って対数的な全rank4分岐は、割線型・接線型の両方で尽くした。割線型は五つの行列標準形と成分への帰属を用いる。帰属先は第一因子の向きでS/Z_CC/Z_CT/L_CT/C/A_PM/B_y/Q_sr（thm:product-secant-conic-log-normalforms、prop:product-secant-conic-log-known-membership）。未分類の非対数型は、割線sourceでは射影TがI、接線sourceではTがI、または位数二で共点三線/二重線かつ水平射影が非定数の場合に限る（cor:product-conic-line-refined-remainder）。二次曲線に沿う対数性を課すとΩは三つの大域形式と定数行列M,N,Pで書け、平坦性は `[M,N]=−N/2,[M,P]=−P/2,[N,P]=0` となる。接線型で残る純粋Bの条件は `D_M B=β(M,N), D_N B=−2β(M,P), D_P B=β(N,P)`。独立なN,Pが共通核型なら唯一BからQの接線点が得られ、共通像型ではB=0となる。これはrank2に限定しない有限行列系である。接線型ではP=0ならB=2β(M,N)+K、D_MK=D_NK=0であり、minimal Nの半単純共鳴はr=0,1/4,1/3に限る。f_t=(1+tb)(b−a²)、R_t=−(E+tF)⊗M−H⊗N+F⊗Pを使い、t=−s²、P=sN、B_s=2β(M,N)+K+2sB_secとすれば全て割線へ持ち上がる。upper Jordanのr=1/3,M=M_r+vE02は、p=(3r−1)q/v,t=−p²とした明示族でL_CTへ入る。行列が非半単純な例外を単に半単純化して落とさないことが重要である。完全な証明はthm:product-tangent-conic-log-exhaustive。
 
 接線型では `z=b−a²` により補集合がA¹×G_mとなる。一般の単純極flat Ωは `Ω=G⁻¹dG+G⁻¹RG dz/z`、`G∈GL3(C[a,z,z⁻¹])`、`detG=c z^(−trR)` と書ける。Rの跡は整数だが零とは限らない。Fuchs型横断方程式の有限増大と有理型Hartogsでゲージを有理化する。T=exp(−2πiR)に対し、二次曲線のmeridianはT、直線はT⁻²。異なるモノドロミー固有値群への射影はFuchs接続の元の正則格子へ延長するので、T²の各固有値群は大域定数ブロックとなる。T²が単純スペクトルならΩ=P dlogzでmixedrank≤1、残る条件はL_vP B=0。定数2+1分解がなければ射影Tは I、diag(1,1,−1)、J2(1)⊕1、J3(1)、J2(1)⊕(−1)の五型である。この還元の証明は product_tangent_conic_monodromy.tex。後三型の全帰属は下の中心化環・Fuchs解析により完了した。
 
@@ -497,7 +497,7 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 非自明Jordan型の水平三次式は、J2⊕1でF3(y1,y2)、J3でy2[c(2y0y2−y1²)+d y2²]、J2⊕(−1)でy2(c y1²+d y2²)。射影order2型はy2(Q(y0,y1)+c y2²)。SL3持上げのscalar三乗を含めた不変式であり、曲線の射影不変性だけではない。J2⊕1では三つの線型因子が個別に保存され、Pfaffianの大域因子はsourceのL^αC^βと(d_i,1)三つで、Σd_i+α+2β=3。J3では(d,1),(e,2)とsource因子でd+e+α+2β=3。二次因子は線型因子に接する。この有限次数表と被約三直線のpencil排除は有効な補助知識として保持する。非半単純三型の全帰属は、因子別の全行列表示を経ずに以下の一定中心化環とFuchs共鳴から証明した。有限射影モノドロミーでは因子次数と境界格子を引き続き用いる。
 
-未知分岐の射影TはIとdiag(1,1,−1)の二型だけに限るが、この二型はPoisson成分数ではない。有理ゲージの全域的な次数上界はまだない。留数の整数シフトは同じ接続のゲージ次数を任意に変えられるので、先にその自由を規格化する必要がある。割線型にも基本群ZとT²の定数ブロック還元は成立する。両source型の全非半単純型、非対数接線点τの帰属と全局所環、α1対称性の零辺を含む全切片は解決済みである。次は有限射影モノドロミーの特異水平残余について、交点での格子条件と大域多項式次数を合わせる。原始次数4のB_xを含む制約が必要である。既約三次の場合の基本群Z/3・単一因子det N=cf^m・線型既約性を無条件に移さない。三角形、共点三直線、二重直線＋別線、三重直線も型を分けて扱う。既知成分のpure型と混合rank、退化因子の因子次数を使い、同じ族の再発見と未知分岐を区別する。節点・尖点の次数三は既に解決したので再探索しない。
+二次曲線＋直線の未知分岐では、割線sourceの射影TはIだけ、接線sourceではIまたはdiag(1,1,−1)に限る。後者の位数二は、交換共点三線または二重線の残余と非定数射影を持つ場合だけである。この制約は成分数ではなく、四十五を総数の予想にしない。有理ゲージの全域的次数上界は未確定で、整数シフトの自由を先に規格化する必要がある。原始次数4のB_xを含むため、既約純粋三次の基本群Z/3・単一因子detN・次数≤3を無条件に移さない。自明型の被約三直線と、滑らかな水平二次曲線を持つ位数二型は再探索不要。次は自明型の滑らかな二次曲線＋直線・節点/尖点・重複線と、接線位数二の接点格子を扱う。既知成分のpure型・混合rank・退化因子次数で帰属を区別する。被約既約pureの節点・尖点の次数三分類は既証であり、水平残余の問題と混同しない。
 
 ### 有限モノドロミーと水平曲線型の還元
 
@@ -509,7 +509,11 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 位数二で滑らかな二次曲線＋割線の水平残余について、一般の次数六以下の射影（prop:product-order-two-bounded-projector）をC非対数の条件で強めた。局所指数は(0,1,r)、r∈1/2+Z。極照合とdetQの次数からr=1/2だけとなり、ord_Cδ=2、ord_CdetQ=3を得る。Φ=L^αC^βℓqの可能次数は(d,e,α,β)=(0,2,1,0),(0,3,0,0),(1,2,0,0)。Pは二次以下、(ℓ/L^d)^3が水平である（prop:product-order-two-sharp-degrees）。d=0では発散零のアフィン接続へ還元し、最高二次部のD/W1/W2と全十六平行移動変数を解いてD_x^res∪B_y∪Cへ全帰属する。接線sourceはこのd=0非対数型を持たない。
 
-残る(d,e)=(1,2)ではP=vℓ、ℓ,vは一次以下、ℓv=1。Ω=(Vda−Udb)/fに対してℓV=fℓ_a、ℓU=−fℓ_b、Vv=−fv_a、Uv=fv_bである（cor:product-order-two-linear-pair）。ℓの三係数が独立ならℓ=(1,a,b)、v=(1+ra+sb,−r+tb,−s−ta)^t。64混合係数の線型系を非零tの冪のみで消去すると一自由係数となる。割線では平坦性がr=s=0と4m²+4mt−1=0を強制し、全JacobiからB=−cd−t(m+t)を得る。明示座標変換でα1開切片のC型に一致する。接線ではt≠0が矛盾する。t=0のsource安定化群の全軌道も消去し、残るPoisson解は水平二次因子が退化するので除く（thm:product-order-two-fullrank-line）。厳密消去は `check_product_order_two_linear_pair.py`。この滑らかな水平残余型の未分類部分はℓの係数行列がrank2の直線束だけである。ℓ_h v_h=L²から基点はL上なので、ℓ=(1,h,0)のhを、割線sourceではa,a−b、接線sourceではa,bに規格化できる。列はv=(1−ρh,ρ,σ0+σ1a+σ2b)^tの四係数となり、この四型が次の具体的な入力である。移動するℓの水平立方は大域正則な垂直双ベクトルではなく、自由なPoisson変形項として加えてはならない。
+(d,e)=(1,2)ではP=vℓ、ℓ,vは一次以下、ℓv=1。Ω=(Vda−Udb)/fに対してℓV=fℓ_a、ℓU=−fℓ_b、Vv=−fv_a、Uv=fv_bである（cor:product-order-two-linear-pair）。ℓの三係数が独立ならℓ=(1,a,b)、v=(1+ra+sb,−r+tb,−s−ta)^tと書け、全係数消去により割線型はC、接線型は存在しない（thm:product-order-two-fullrank-line）。係数rank2ではℓ_hv_h=L²により基点がL上にあり、ℓ=(1,h,0)、v=(1−ρh,ρ,σ0+σ1a+σ2b)^tとなる。割線ではh=a,a−b、接線ではh=a,bの四入力。割線h=aは六代表へ還元し、唯一の残余族はC-log、h=a−bは非零ρと全zを保持して全解を排除した。接線は十一代表へ還元し、残る三つのPoisson族のPfaffianはline×rank2二次式、line×平方、零のいずれかで、滑らかな二次因子はない。全64混合係数・全10純粋係数のイデアル等号で特殊値も含めて尽くした。従ってこの滑らかな水平残余型は全帰属済みで、割線非対数型はD_x^res/B_y/C、接線は全てC-log。再現は二つの `check_product_order_two_pencil_*.py`。水平立方のL三次極を無視して自由な大域変形項として加える議論は使わない。
+
+位数二の共点三線と二重線はC0=z2(z0²+c z2²)として同時に扱う。C非対数の一般点では正則2+1分解と二次元の次数付き格子から指数(0,1,r)、r∈1/2+Z、非零極kE10を得る。二次元ゲージの第一列u=(u0,u1)に対してu0²/detG=−a0rk、det(u,u')=k detG。従って有理関数w=u1/u0がdw=ω_A/rを満たす。展開行列を二つの有理行とsqrt(f)倍の有理行に取れるため、wは局所解析関数だけでなくCの関数体上にある。割線ではω_A=−ds/sの非零留数と矛盾し、共点三線・二重線ともC-log。三重線では非対数極−rk y0²y2とS=g y2³の極係数が一致しないので両sourceでC-log。これらと滑らかな残余・三角形の分類を合わせ、割線sourceの位数二を全て尽くした（thm:product-order-two-secant-exhaustive）。
+
+接線sourceの共点三線・二重線ではw=−a/r+w0なので旗写像は次数一。定数射影の二重線は従来の平方ブロック証明を非零半整数rへ適用でき、Z_CT/D_x/W1xへ入る。定数射影の共点三線ではS=S2+κ、κ≠0から線型接続の跡が零となり、r=−1/2を強制する。κを加えた行列式変形はD_x^res、三角変形はB_yへ入る。残る未知候補は非定数射影。具体例P=(1−a,1,b)^t(1,a,0)はπ*=(X,Y)_*Π_C(0,1)/2であり、X:(a,b)↦(a+b,2b)、Y:(c,d)↦(−1/c,−2(d+c+1)/c)。この一軌道はCに入るが、他の非定数射影を尽くしたとはしない。次は次数一の旗を固定し、C∩Lでの格子と射影のL極次数を制約する。証明は product_order_two_concurrent.tex と product_order_two_nonreduced.tex。
 
 ### 特異既約な水平残余の留数型
 
@@ -604,8 +608,8 @@ q=1,s=0の全閉点は十本、q=s=0は十二族と八鏡像、計二十族の�
 
 ## 確認状態・再現上の制約
 
-Python3.12.16 / SymPy1.14.0。今回order_two_degenerate、order_two_finite、order_two_linear_pair、trivial_monodromy、integral_residualの五checkerを実行した。Y_x/Y_yの整数84基底代表を独立に組み直し、Jacobi零・JD=0・68/16の相補小行列式を照合した。位数二の局所付値、D/Wの全十六変数アフィン拡張、三角形の全一次中心と定数像、rank3一次線の全64混合係数、B_y/C同定、自明三直線のH_x/W同定、特異既約残余の極係数と安定化核を厳密計算した。局所格子、原始行次数、留数写像、三角形の全還元を独立読解した。係数消去の分母は明示した非零変数の冪に限定し、特殊パラメーターも別途尽くした。unipotent_linesの全十六代表も再実行したが、tacnodeの`--certificate`は今回実行していない。
+Python3.12.16 / SymPy1.14.0。今回order_two_pencil_secant、order_two_pencil_tangent、order_two_concurrent、order_two_nonreducedの四checkerを実行した。全直線束入力の軌道還元、非零ρと全zを保持する消去、接線十一代表、全64混合係数と10純粋係数のイデアル等号、一般の極係数と完全微分、三重線の局所矛盾を確認した。定数射影の接線共点三線の二つの普遍Poisson変形とD_x^res/B_yへの六係数同定、非定数接線例のCへの六係数同定も厳密に検証した。両直線束は証明の独立読解とcheckerの相互再実行を行い、非被約水平型の論証と座標同定も独立照合した。過去の45成分の認定証明書を今回全て再実行したわけではない。
 
 全非半単純型、A_MM、τの全局所環、α1全切片、被約既約pure、全rank2、相対ファイバー等の従来の証明と再現資産を保持し、それらの全計算を今回再実行したとはしない。形式証明器は未使用で、成分・尽性・局所環の文献上の新規性は未確定である。TeXとMarkdownの参照・ラベル・inputの静的検査と本文組版は別の確認状態である。
 
-今回のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.25の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。
+今回のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.26の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。

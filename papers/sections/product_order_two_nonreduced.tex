@@ -1,0 +1,158 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.26. 位数二の重複水平直線と極係数。
+
+\subsection{位数二の三重水平直線と定数射影の二重直線}
+\label{sec:product-order-two-nonreduced}
+
+\begin{proposition}[位数二の三重水平直線は対数的]
+\label{prop:product-order-two-triple-line-logarithmic}
+第一純粋曲線が滑らかな二次曲線 $C$ と割線または接線 $L$ の和であり、
+射影モノドロミーが $[\operatorname{diag}(1,1,-1)]$ である
+階数四Poisson構造を考える。
+水平残余が三重直線なら、混合接続は $C$ に沿って対数的である。
+従って既証のC-log分類により、認定済み成分へ帰属する。
+\end{proposition}
+\begin{proof}
+水平三次式の不変式の分類
+（命題\ref{prop:product-conic-line-residual-monodromy}）により、
+水平枠で三次式を $y_2^3$ とできる。
+その零直線は重複固有値側の二次元空間である。
+$C$ の一般点で $t=0$ を局所方程式とし、$s$ を曲線方向の座標とする。
+補題\ref{lem:product-fuchs-spectral-projector-holomorphic}により、
+二つのモノドロミー固有値群への射影は元の正則束へ延長する。
+正則基底を選んで接続を $2+1$ に分ける。
+基底変更は垂直成分の正則性を保つので、変更後の水平残余も
+\[
+ S=g(t,s)y_2^3
+\]
+という形を持つ。$g$ は有理型関数である。
+
+接続を $\Omega=(P(t,s)dt+Q(t,s)ds)/t$ と書く。
+一次元ブロックの閉じた一形式には非対数的な単純極がない。
+従って非対数的なら、二次元ブロックの $Q_0=Q(0,s)$ が非零である。
+平坦性の最低次数は $[P_0,Q_0]=Q_0$ を与える。
+補題\ref{lem:product-ranktwo-connection-nonlog}の冒頭と同じ線型代数により、
+さらに $s$ に正則に依存する二次元基底を選び、
+$P_0$ のスカラー部分を除いて
+\[
+ P_0=\operatorname{diag}(0,1,r),\qquad Q_0=kE_{10},\qquad k\ne0
+\]
+とできる。
+横断Fuchs方程式のモノドロミー固有値は留数固有値の指数であり、
+二つの固有値群の比が $-1$ であるから $r\in\frac12+\mathbb Z$。
+特に $r\ne0$ である。
+
+一方、元の全双ベクトルの垂直成分の正則性は、
+式\eqref{eq:product-smooth-residual-pole-match}と同じ極係数の一致を要求する。
+その右辺は、零でない底の係数と
+\[
+ \beta(P_0,Q_0)=\det(y,P_0y,Q_0y)=-rk\,y_0^2y_2
+\]
+の積である。
+左辺は $S$ の $t^{-1}$ 係数であり、$y_2^3$ の倍数である。
+二つの単項式は一次独立で、$rk\ne0$ なので矛盾する。
+従って $C$ の一般点で非対数部分は零である。
+大域一形式の非対数係数の可除性から、$C$ 全体に沿って対数的となる。
+この証明は射影の大域次数やゲージの次数を仮定しない。
+\end{proof}
+
+\begin{proposition}[定数射影と二重水平直線]
+\label{prop:product-order-two-double-line-constant-projector}
+同じ純粋曲線型と位数二モノドロミーを仮定し、水平残余を二重直線と別の直線とする。
+単純固有値への水平射影が大域的に定数なら、
+割線型は $\mathcal Z_{CT}$、接線型は
+\[
+ \mathcal Z_{CT}\cup\mathcal D_x\cup\mathcal W_{1,x}
+\]
+へ帰属する。
+\end{proposition}
+\begin{proof}
+定数射影により定数の $1+2$ 分解を取り、単純固有値に対応する共変直線を
+第二因子の無限遠直線とする。
+アフィン接続は線型であり、二次元ブロックのモノドロミーは $-I_2$ である。
+水平残余のアフィン表示は二次同次式の平方なので、
+補題\ref{lem:product-squarefree-block-gauge}の有理ゲージの証明から
+\[
+ \Omega_{\rm aff}=M^{-1}dM+rI_2d\log f,\qquad
+ S=\frac{Q(Mz)}{\det M},\qquad
+ r\in\tfrac12+\mathbb Z,
+\]
+を得る。ここで $Q$ は非零一次式の平方であり、$r\ne0$ である。
+この証明で $\lambda^2\ne1$ を用いるのは定数ブロックと残余の二次同次性を導く箇所で、
+現在はどちらも仮定から得られる。
+
+平方の付値の補題\ref{lem:product-square-block-valuation}は $r$ の除外を用いない。
+割線型の命題\ref{prop:product-square-block-logarithmic}の証明では、
+一次行列式の残余
+$-r(ac+d)(c+bd)/f$ が平方でないこと、および
+二次三角ゲージの定数係数の矛盾を使う。
+いずれも $r\ne0$ で成立し、例外的な $r=-1/2$ に許される定数水平項は
+二次同次の平方という現在の条件から零である。
+従って放射型のC-log接続だけが残り、$\mathcal Z_{CT}$ に属する。
+
+接線型は定理\ref{thm:product-tangent-scalar-block-exhaustive}の平方部分の証明を使う。
+その全係数比較と式\eqref{eq:product-tangent-determinant-square}、
+\eqref{eq:product-tangent-triangular-square}は $r\ne0$ の全域で成立する。
+一次行列式型は $\mathcal D_x$、二次三角型は $\mathcal W_{1,x}$ に入り、
+残る定数型は $\mathcal Z_{CT}$ である。
+成分への明示変形は、まず一般の $r$ で成り立つ有理恒等式であり、
+現在の非零半整数値でも分母は消えない。
+同じ族の $r$ に関する閉包からも帰属が従う。
+この命題では、非定数の水平射影を持つ接線型の二重直線を分類したとはしない。
+\end{proof}
+
+\begin{proposition}[定数射影と交換される共点三直線]
+\label{prop:product-order-two-concurrent-constant-projector}
+第一純粋曲線が滑らかな二次曲線と接線の和であり、
+射影モノドロミーが $[\operatorname{diag}(1,1,-1)]$、
+水平残余が相異なる共点三直線であるとする。
+単純固有値への水平射影が大域的に定数なら、C非対数的な構造は
+\[
+ \mathcal D_x^{\mathrm{res}}\cup\mathcal B_y
+\]
+に属する。対数的な場合も既証のC-log分類へ帰属する。
+\end{proposition}
+\begin{proof}
+定数射影により、無限遠直線とアフィン原点を保つ線型接続 $\Gamma$ を取る。
+水平三次式は $y_0(Q(z)+cy_0^2)$、$Q$ は非零一次式の平方、$c\ne0$ である。
+従ってアフィン表示で $S=S_2(x,z)+g(x)$ となる。
+混合場の外積は二次同次式なので、第二純粋成分の底独立性から
+$g(x)=\kappa\in\CC^*$ である。
+その水平性は $d\kappa+\operatorname{tr}(\Gamma)\kappa=0$ を与え、
+\[
+ \operatorname{tr}\Gamma=0
+\]
+となる。
+従って $\kappa\partial_c\wedge\partial_d$ を引いた構造もPoissonであり、
+同じ線型接続と平方の水平二次式 $S_2$ を持つ。
+
+前命題で使った平方ブロックの付値と次数の証明を適用する。
+非対数的なら $C$ での行列式付値は一であり、
+$\operatorname{tr}\Gamma=d\log\det M+2r\,d\log f=0$ から $r=-1/2$ である。
+従って接線型の非対数正常形は、
+式\eqref{eq:product-tangent-determinant-square}の一次行列式型、または
+式\eqref{eq:product-tangent-triangular-square}の二次三角型の $r=-1/2$ に
+$\kappa\partial_c\wedge\partial_d$ を加えたものに限る。
+
+一次行列式型には、同式の証明の
+$f_\varepsilon=b+\varepsilon b^2-a^2$ を用いた変形を使う。
+$r=-1/2$ では全 $\varepsilon$ について線型接続の跡が零なので、
+同じ定数垂直双ベクトルを加えてもPoissonである。
+$\varepsilon=t^2\ne0$ とし、
+\[
+ a'=1+2t(a+tb),\quad b'=1+2t(-a+tb),\quad
+ c'=c+td,\quad d'=-c+td
+\]
+で押し出して全体を $1/(2t)$ 倍すれば、正確に $\pi_{-1/2,\kappa}$ となる。
+従って全族と接線極限は $\mathcal D_x^{\mathrm{res}}$ に属する。
+
+二次三角型には式\eqref{eq:product-tangent-W-boundary}を使う。
+やはり $r=-1/2$ では全 $t$ で跡が零なので、同じ定数垂直項を加えられる。
+$t\ne0$ の明示座標変換はアフィン線型であり、
+定数垂直項を非零定数倍の定数垂直項へ移す。
+従って変換後は $h=-\kappa/(8qt^2)$ とした
+$\eta_{1,-1/2}+h\partial_c\wedge\partial_d$ となり、
+式\eqref{eq:product-order-two-affine-family}の $k=0$ の場合として
+$\mathcal B_y$ に属する。閉包から接線型も同じ成分へ帰属する。
+両変形の全Jacobi恒等式は、付属checkerでも任意の変形係数と $\kappa$ について検証する。
+\end{proof}

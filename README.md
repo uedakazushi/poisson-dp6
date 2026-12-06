@@ -1,10 +1,10 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-07 / v0.25（P²×P²の四十五成分、移動射影子からの新二成分と有限モノドロミーの分類前進）
+2026-12-07 / v0.26（P²×P²の四十五成分、割線型の位数二モノドロミーを全帰属）
 
 **再開：** [研究方針](00_research_plan.md) → [AGENTS.md](AGENTS.md) → [研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
-複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。**最優先目標はP²×P²の完全分類。階数二側の尽性を証明し、全Poisson概型の一般階数二成分は正確に八つである。さらに、少なくとも一方の純粋零曲線が被約既約である全Poisson構造の帰属を決定した。滑らか・節点・尖点を全て含む。** 両純粋成分が非零で接葉層が安定な階数二構造は、純粋三次曲線の全型を通じて双一次ネットに属する。一方pure零、厳密半安定の全分岐も既知成分へ帰属する。位数二モノドロミーの移動射影子からY_x/Y_yを構成し、全体で少なくとも四十五成分を確定した。Yは各16次元・一般混合rank3・一般Poisson rank4で、片側の混合支持がLie部分代数ではない。二次曲線と直線を持つ割線型・接線型の双方で、T²に複数の異なる固有値がある全分岐に加え、全ての非半単純モノドロミーを処理した。このpure型で未知成分が残るなら、その一般点の射影モノドロミーはIまたはdiag(1,1,−1)に限る。指定した半単純対称性の切片も、零辺を含む全閉点の帰属を尽くした。非対数接線点τはW_1,x∩W_2,xに属し、全完備局所環は二枝が二次で接する `C[[z1,…,z15,u,v]]/(v(v−u²))` である。D_xとD_x^resの共鳴交点では、全完備局所環を通常交叉 `C[[z1,…,z15,u,v]]/(uv)` と決定した。二次曲線に沿って対数的な階数四分岐は、割線型・接線型の両方で全帰属を証明した。全体の尽性は未証明であり、未知成分が存在するなら一般階数四・非SNCで、両純粋成分がそれぞれ可約・非被約・零となる範囲に限られる。Hの全滑らか三次ファイバー、SNC部分の五成分、Nの一般二重構造、Fl(3)の五成分・非被約性、三重積(P¹)³の指定版八成分分類の独立監査を保持する。
+複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。**最優先目標はP²×P²の完全分類。階数二側の尽性を証明し、全Poisson概型の一般階数二成分は正確に八つである。さらに、少なくとも一方の純粋零曲線が被約既約である全Poisson構造の帰属を決定した。滑らか・節点・尖点を全て含む。** 両純粋成分が非零で接葉層が安定な階数二構造は、純粋三次曲線の全型を通じて双一次ネットに属する。一方pure零、厳密半安定の全分岐も既知成分へ帰属する。位数二モノドロミーの移動射影子からY_x/Y_yを構成し、全体で少なくとも四十五成分を確定した。Yは各16次元・一般混合rank3・一般Poisson rank4で、片側の混合支持がLie部分代数ではない。二次曲線と直線を持つ割線型・接線型の双方で、T²に複数の異なる固有値がある全分岐に加え、全ての非半単純モノドロミーを処理した。さらに割線sourceの位数二モノドロミーは、水平残余の全型を通じて全帰属した。このpure型の未知点は、割線sourceなら射影T=I、接線sourceならT=I、または位数二・非定数水平射影・共点三線/二重線の残余に限る。指定した半単純対称性の切片も、零辺を含む全閉点の帰属を尽くした。非対数接線点τはW_1,x∩W_2,xに属し、全完備局所環は二枝が二次で接する `C[[z1,…,z15,u,v]]/(v(v−u²))` である。D_xとD_x^resの共鳴交点では、全完備局所環を通常交叉 `C[[z1,…,z15,u,v]]/(uv)` と決定した。二次曲線に沿って対数的な階数四分岐は、割線型・接線型の両方で全帰属を証明した。全体の尽性は未証明であり、未知成分が存在するなら一般階数四・非SNCで、両純粋成分がそれぞれ可約・非被約・零となる範囲に限られる。Hの全滑らか三次ファイバー、SNC部分の五成分、Nの一般二重構造、Fl(3)の五成分・非被約性、三重積(P¹)³の指定版八成分分類の独立監査を保持する。
 
 ## P²×P²：少なくとも四十五の既約成分
 
@@ -60,7 +60,11 @@ Cは滑らかな二次曲線と割線、Tは三角形。Sと最初の四つの�
 
 **二次曲線と直線の全非半単純モノドロミー：** 横断Fuchs接続の冪単モノドロミーの対数は元の正則格子へ延長する。CとLのmeridianがTとT⁻²であることから、水平log(T_u)はP²上の一定冪零行列Nとなり、接続はNの中心化環に入る（prop:product-conic-line-constant-nilpotent）。局所格子の入力はCompoint–Corel2013の既知結果の帰結で、本文では有限商上のJordan分解から直接証明した。J3では中心化環が可換なのでΩ=M dlog fとなり、全てZ_CCへ帰属する（thm:product-regular-unipotent-exhaustive）。J2⊕1では中心化環の捩れ閉一形式の全解から整数共鳴r=±1だけが非対数候補となる。正負双方の全三次式を解き、C-log型またはW_1,x∪W_2,xへ帰属した（cor:product-unipotent-J2-exhaustive）。接線型の非対数部分は全てW_1,x∩W_2,xに入り、二重・三重水平線とB=0を含む。J2⊕(−1)は階数二Fuchs接続の唯一の共鳴を平坦性が消すためC-logとなり、Z_CT∪L_CTへ帰属する（thm:product-signed-jordan-exhaustive）。
 
-**有限射影モノドロミーの現行還元：** このpure型の未分類領域は射影T=Iまたはdiag(1,1,−1)に限るが、二型は成分数ではない。位数二で水平残余が滑らかな二次曲線＋割線、かつCに非対数的なら、原始因子のsource次数は(0,2),(0,3),(1,2)の三つだけで、detQ=cC³L^(3e−6)、ℓ adj(Q)ℓᵗ=c′C²L^(2d+2e−4)。定数水平線の前二型はD_x^res∪B_y∪Cへ全帰属し、接線sourceには存在しない（thm:product-order-two-constant-line-exhaustive）。残る(1,2)ではP=vℓ、ℓ,vは一次以下、ℓv=1。ℓの三係数が独立なら、割線sourceの全解はCへ入り、接線sourceには解がない（thm:product-order-two-fullrank-line）。この滑らかな残余型の未分類部分は、ℓの係数行列がrank2の移動直線束だけである。さらに位数二の水平三角形は、一次射影の一定像／一定核の全式を解いて、Yを含む認定済み45成分へ全帰属した（thm:product-order-two-triangle-exhaustive）。接線sourceの三角形は全てC-log。全有限モノドロミーの尽性は未完。
+**割線sourceの位数二モノドロミーを全帰属：** 第一純粋曲線が滑らかな二次曲線と割線、一般rank4、射影T=diag(1,1,−1)なら、水平残余の重複度・初期ゲージ次数の追加仮定なしで全て認定済み成分に入る（thm:product-order-two-secant-exhaustive）。滑らかな水平二次曲線＋割線は、原始因子のsource次数(0,2),(0,3),(1,2)と水平射影P=vℓへ還元した後、最後のrank2直線束を全64混合係数・全10第二pure係数で解いた。割線sourceの非対数型はD_x^res∪B_y∪Cに入り、接線sourceは全てC-log。三角形は既証の全分類、共点三線と二重線は下の完全微分の障害、三重線は極係数の単項式の不一致で処理した。従って割線sourceの未知点は射影モノドロミー自明に限る。
+
+**位数二の重複・共点水平線：** C0=z2(z0²+c z2²)の非対数型では、二次元固有ブロックの旗から有理関数wと半整数r≠0を得てdw=ω_A/rが成立する。割線sourceのω_A=−ds/sは非零留数を持つため不可能で、共点三線と二重線をともにC-logへ還元する。三重線は非対数極−rk y0²y2と残余のy2³が一致しないため、両sourceでC-log。接線sourceの残る旗はw=−a/r+w0で次数一。定数射影の二重線はZ_CT∪D_x∪W1x、定数射影の交換共点三線の非対数型はD_x^res∪B_yへ帰属する。非定数射影P=(1−a,1,b)^t(1,a,0)を持つ一軌道は、明示射影変換でCのΠ(0,1)へ同定した。この一例を全非定数射影の分類とはしない。
+
+**二次曲線型で残る範囲：** 割線sourceはT自明のみ。接線sourceはT自明、または位数二で水平残余が交換共点三線/二重線、かつ水平射影が非定数の場合だけである（cor:product-conic-line-refined-remainder）。次は自明型の二次曲線＋直線・節点残余・重複線と、接線位数二の接点格子・射影の極次数を扱う。全体の尽性と45が総数であることは未証明。
 
 **自明型と水平三次曲線：** 相異なる三直線の水平残余は、共点・非共点を合わせてS∪H_x∪Z_CT∪D_x∪W_1,x∪W_2,xへ全帰属した（cor:product-trivial-reduced-lines-exhaustive）。共点型の最後の次数012点は線型行列Dの余因子ゲージとなる。三角形では原始三行RのdetがCLを割り、境界の行関係と留数を用いて次数111を除外し、detR=CLの自明型をH_xへ同定した。接線sourceの三角形はZ_CTに入る。残余が特異既約なら、割線source×尖点残余、および接線source×節点残余は分離型となる（thm:product-integral-residual-type-compatibility）。非対数の局所旗から得る有理写像が双対化一形式または接錐の一形式を引き戻すことを示し、対数微分と完全微分の極の違いで排除する。残る接線×尖点の写像は次数一、割線×節点は冪写像であり、全帰属は未完。
 
@@ -154,6 +158,10 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product_order_two_degenerate.py` | Y_x/Y_yの全パラメーターJacobi・ゲージ・射影、68/16の整数相補証明書と支持括弧、水平三角形の全一次中心・定数像。`--certificate`で行・列添字も再生成。SymPy使用 |
 | `python computations/check_product_order_two_finite.py` | 位数二の鋭い因子次数、三線型ブロックの全16変数アフィン拡張、B_y/Cへの座標同値。SymPy使用 |
 | `python computations/check_product_order_two_linear_pair.py` | 移動一次線のrank3係数型。全64混合係数の消去、非零変数だけをpivotとする全特殊点、割線型Cへの同定と接線型の排除。SymPy使用 |
+| `python computations/check_product_order_two_pencil_secant.py` | 割線sourceのrank2直線束の全係数。全非零ρ・全zを保持した消去、全Jacobiイデアル、唯一の対数的族。SymPy使用 |
+| `python computations/check_product_order_two_pencil_tangent.py` | 接線sourceの十一代表への全軌道還元、64混合係数と10純粋係数、全イデアル等号、全残余二次式の退化。SymPy使用 |
+| `python computations/check_product_order_two_concurrent.py` | 共点三線/二重線の一般極係数とdw=ω_A/r、非定数接線例の水平射影・モノドロミーの局所入力・Cへの全六係数同定。SymPy使用 |
+| `python computations/check_product_order_two_nonreduced.py` | 三重線の極係数矛盾、全rの平方ブロック、定数射影の接線共点三線の普遍変形とD_x^res/B_yへの全六係数同定。SymPy使用 |
 | `python computations/check_product_trivial_monodromy.py` | 自明共点三線のH_x同定・W交叉族・有理水平座標、三角形原始行の留数線型性、CL行列式の余因子表示と第二pureの一意性。SymPy使用 |
 | `python computations/check_product_integral_residual.py` | 節点・尖点残余の全局所重み型と記号的Smith指数p、C-log残余因子、安定化核、双対化・接錐の一形式。SymPy使用 |
 | `python computations/check_product_semisimple_open.py` | α=1・二辺非零開切片の八変数消去、QQ分岐イデアル、七型全帰属、Cの最小冪零境界。SymPy使用 |
@@ -186,12 +194,12 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product_relative_quotient.py` | 次数3の作用と八列の同時共役、線型行列式表示、零三次曲線との射影Poisson同型。SymPyを使用 |
 | `python computations/check_cube_certificates.py /path/to/nc-birat-3folds` | HEAD=6887c8af698515785ae5da06bbb70f0abe75879bを確認し、印刷8小行列式を再現 |
 
-今回、order_two_degenerate、order_two_finite、order_two_linear_pair、trivial_monodromy、integral_residualの五checkerを実行した。Yの普遍Poisson性・有理ゲージ・水平射影、全Jacobi68／実軌道16の相補証明書を確認し、代表を独立に組み直した照合でも同じ小行列式を得た。位数二の全アフィン拡張・三角形の全一次中心と定数像・rank3一次水平線の全64混合係数、自明三直線の行列式同定、特異既約残余の極係数と安定化核を厳密計算し、幾何学的還元を独立読解した。消去の分母を明示した非零変数に限定し、一般パラメーターの計算だけから特殊点の尽性を推測していない。先のunipotent_lines checkerも全十六代表を再実行したが、tacnodeの`--certificate`は今回再実行していない。全非半単純型、A_MM、被約既約pure、全rank2、相対ファイバー等の従来の証明・再現資産は保持する。形式証明器は未使用で、四十五成分・尽性・局所環の文献上の新規性は未確定である。
+今回、order_two_pencil_secant、order_two_pencil_tangent、order_two_concurrent、order_two_nonreducedの四checkerを実行した。割線直線束の全パラメーター、接線十一代表、64混合係数と10純粋係数を含む全イデアル、一般局所極係数、定数射影の二つの普遍Poisson変形、D_x^res/B_y/Cへの座標同定を厳密検算した。両直線束の軌道還元とcheckerを独立に相互点検し、非被約水平型の証明と全六係数の座標同定も独立照合した。以前の45成分・Yの68/16証明書・全rank2・被約既約pure・tacnode等の証明と再現資産を保持するが、それら全てを今回再実行したわけではない。形式証明器は未使用で、成分・尽性・局所環の文献上の新規性は未確定である。
 
 階数二分類を支える既存の厳密検証も保持する。一般アフィン純粋成分の57×24系の一様minor4κ⁸、二つの19×16系のrank10、28×16系のminor−2と全解、残る非線形条件とGaussian像の一致を検証済みである。被約・三重直線・二重直線の全分岐、座標変更での定数項、零パラメータと相対方向を複数の担当が独立読解し、全安定分岐の尽性と一般階数二八成分の系を確認した。Druel原本と訂正文、Noriの一次資料、既存成分の証明書も保持する。以前の実行を今回の再実行とは混同しない。
 
 `check_product_semisimple_zero.py --certificates`, `check_product_semisimple_open.py --certificates`, `check_product_quadratic_block_components.py --certificates`, `check_product_triangle_four_components.py --certificates`, `check_product_block_connections.py --certificates`, `check_product_translation_components.py --certificates`, `check_product_weighted_solvable_components.py --certificates`, `check_product_borel_secant_components.py --certificates`, `check_product_affine_secant_components.py --certificates`, `check_product_conic_log_components.py --certificates`, `check_product.py --certificates`, `check_product_casimir_components.py --certificates`, `check_product_elliptic.py --certificates`, `check_product_triangle_ranktwo.py --certificates`, `check_product_bipure.py --certificates`, `check_product_net.py --certificates`, `check_product_conic_component.py --certificates`, `check_product_conic_triangle.py --certificates`, `check_ranktwo_net_boundary.py --certificates`, `check_product_tripleline_kernel.py --certificates`, `check_product_double_line_net.py --certificates`, `check_product_doubleline_dependent.py --certificates`, `check_product_doubleline_zero_highest.py --certificates` は小行列式の行・列を出力する。cube入力の元コードも同じ固定commitで `python /path/to/nc-birat-3folds/computations/check_jacobi.py` を実行する。入力原稿の証明と独立監査範囲は研究ノートを参照。低階数支持、接ベクトル場への還元、有限étale被覆によるflagの尽性、四次元積のSNC・一般二重・支持・切片・成分認定を独立に論理点検した。証明と計算を形式証明器で検証したわけではない。文献上の新規性の全確認は未了。
 
-組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。この環境での今回のLuaLaTeX実行は、formatが欠落し、本文の読み込み前に失敗した。LuaTeX-jaの欠落も確認済み。v0.25の本文組版は未確認で、PDF・SyncTeXは未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
+組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。この環境での今回のLuaLaTeX実行は、formatが欠落し、本文の読み込み前に失敗した。LuaTeX-jaの欠落も確認済み。v0.26の本文組版は未確認で、PDF・SyncTeXは未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
 
 正本はこのrepoのmain。通常コミットで保存後、[research-hub](https://github.com/uedakazushi/research-hub)の当該項目を更新する。GitHub Actionsは追加・実行しない。
