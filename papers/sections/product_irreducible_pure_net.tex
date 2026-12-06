@@ -1,6 +1,6 @@
 % !TeX root = ../poisson-dp6.tex
 % 2026-12-06 / v0.14. 独立した数学的読解を経た証明。
-\subsection{還元既約な純粋三次曲線を持つ階数二構造}
+\subsection{被約既約な純粋三次曲線を持つ階数二構造}
 \label{sec:product-irreducible-pure-net}
 
 以下で射影ベクトル場 $v_M$ は行列 $M\in\mathfrak{sl}_3$ の
@@ -13,8 +13,8 @@ $P,Q\in\mathfrak{sl}_3(\CC)$ が
 \[
  [P,Q]=Q,\qquad v_P\wedge v_Q=0,\qquad Q\ne0
 \]
-を満たすなら、$P$ は半単純で、その固有値は
-$2/3,-1/3,-1/3$ である。
+を満たすなら、$Q$ は階数一冪零であり、$P$ は半単純で、その固有値は
+$2/3,-1/3,-1/3$ である。さらに $P+I/3$ は階数一の冪等行列で、その像は $Q$ の像に一致する。
 \end{lemma}
 \begin{proof}
 $[P,Q^j]=jQ^j$ なので $\operatorname{tr}(Q^j)=0$ ($j=1,2,3$)。
@@ -43,7 +43,7 @@ $y=(y_1,y_2,y_3)^t$ に対して
 
 \begin{lemma}[既約三次曲線上の対数的接続]
 \label{lem:product-cubic-log-connection}
-$E\subset\PP^2$ を還元既約三次曲線とする。
+$E\subset\PP^2$ を被約既約三次曲線とする。
 \begin{enumerate}
 \item $\pi_1(\PP^2\setminus E)\simeq\mathbb{Z}/3$ であり、$E$ の滑らかな点の
 正の meridian がこれを生成する。
@@ -55,7 +55,7 @@ $E$ の滑らかな部分で対数的なら、$\Omega=0$ である。
 $t=0$ 上で消えることをいう。特異点における正則な葉層や対数的束は仮定しない。
 \end{lemma}
 \begin{proof}
-還元既約三次曲線は滑らか、節点型、尖点型のいずれかである。
+被約既約三次曲線は滑らか、節点型、尖点型のいずれかである。
 Nori の Introduction の帰結
 \cite[p.~307; \S6, Proposition 6.5, Example 6.7]{Nori1983}
 を適用する。これは次数 $d$ の既約平面曲線が節点 $n$ 個と尖点 $k$ 個だけを持つとき、
@@ -161,13 +161,13 @@ $\operatorname{tr}(N^{-1}dN)=d\log\det N=m\,df/f$ も単純極しか持たない
 トレース零化は $m/3$ を引くことに一致し、主張を得る。
 \end{proof}
 
-\begin{theorem}[還元既約な純粋三次曲線を持つ階数二構造のネット表示]
+\begin{theorem}[被約既約な純粋三次曲線を持つ階数二構造のネット表示]
 \label{thm:product-irreducible-pure-net}
 $X=\PP_x^2\times\PP_y^2$ 上の Poisson 構造 $\pi=A+R+B$ が
 \[
  \pi^2=0,\qquad A\ne0,\qquad B\ne0
 \]
-を満たすとする。$A$ または $B$ の零因子が還元既約なら、
+を満たすとする。$A$ または $B$ の零因子が被約既約なら、
 $\pi$ は定理\ref{thm:product-net-component}のネット成分 $\mathcal P_{\mathrm{net}}$
 に属する。より具体的には、三つの双一次式 $f_0,f_1,f_2$ が存在して
 \[
@@ -176,7 +176,7 @@ $\pi$ は定理\ref{thm:product-net-component}のネット成分 $\mathcal P_{\m
 と書ける。従ってこの範囲にネット以外の成分は存在しない。
 \end{theorem}
 \begin{proof}
-因子を交換して、$E=\{A=0\}\subset\PP_x^2$ が還元既約とする。
+因子を交換して、$E=\{A=0\}\subset\PP_x^2$ が被約既約とする。
 命題\ref{prop:product-bipure-semistable}の平坦な射影接続を
 トレース零行列を使って表すと
 \[
@@ -252,7 +252,7 @@ $f_i$ の一つを定数倍して、所望の等式を得る。
 \end{proof}
 
 \begin{remark}[適用範囲と残る問題]
-この定理は滑らかな場合だけでなく、節点および尖点を持つ還元既約三次曲線にも適用する。
+この定理は滑らかな場合だけでなく、節点および尖点を持つ被約既約三次曲線にも適用する。
 葉層の正則性、接する大域ベクトル場の存在、または接する場が Poisson 構造を
 不変にすることは一切仮定していない。
 両方の純粋三次式が可約または非被約の場合は別の問題として残る。

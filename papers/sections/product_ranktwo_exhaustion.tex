@@ -1,0 +1,95 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.16. 階数二の全帰属と一般階数二成分の尽性。
+\subsection{安定な階数二構造のネット尽性}
+\label{sec:product-ranktwo-exhaustion}
+
+\begin{theorem}[両純粋成分が非零の安定な階数二構造]
+\label{thm:product-stable-ranktwo-net-exhaustive}
+$X=\PP^2\times\PP^2$ 上の Poisson 構造 $\pi=A+R+B$ が
+\[
+ \pi\wedge\pi=0,\qquad A\ne0,\qquad B\ne0
+\]
+を満たすとし、その飽和接葉層 $\mathcal F$ が安定であるとする。
+このとき $\pi\in\mathcal P_{\mathrm{net}}$ である。
+すなわち、独立な三つの双一次形式 $f_0,f_1,f_2\in H^0(X,\OO_X(1,1))$ が存在して
+\[
+ \pi=\Gamma(f_0\wedge f_1\wedge f_2)
+\]
+と書ける。ここで $\Gamma:\wedge^3H^0(\OO_X(1,1))\to H^0(\wedge^2T_X)$ は
+定理\ref{thm:product-net-component}の線型同型である。
+\end{theorem}
+\begin{proof}
+第一純粋零因子が被約なら、定理\ref{thm:product-stable-reduced-net}を適用する。
+非被約な平面三次因子は三重直線、または二重直線と別の直線の和に限られる。
+三重直線の場合は定理\ref{thm:product-stable-triple-line-exhaustive}による。
+
+残る場合は、射影座標と非零定数倍を選び $A=a\partial_a\wedge\partial_b$ とできる。
+$R=\sum V_i\wedge v_{M_i}$、$C=M_6,D=M_7$ と書く。
+$C,D$ が独立なら、命題\ref{prop:product-doubleline-highest-rankone}と
+命題\ref{prop:product-doubleline-commonimage-exclusion}によって共通核型に限られ、
+命題\ref{prop:product-affine-pure-common-kernel}からネット表示を得る。
+$\dim\langle C,D\rangle=1$ なら命題\ref{prop:product-doubleline-dependent-highest}、
+$C=D=0$ なら命題\ref{prop:product-doubleline-zero-highest-net}を適用する。
+最後の命題の非零大域接場の分岐は安定性に反する。
+これで全ての純粋因子と最高次係数の型を尽くした。
+\end{proof}
+
+\begin{corollary}[全階数二構造の既成分への帰属]
+\label{cor:product-all-ranktwo-membership}
+$X$ 上の全ての階数二以下の Poisson 構造は、
+系\ref{cor:product-components}に挙げる二十一の既約成分のいずれかに属する。
+両純粋成分が非零の場合の帰属は次のように尽くされる。
+\[
+\begin{array}{c|l}
+\text{接葉層}&\text{帰属先}\\\hline
+\mathcal F\text{ が安定}&\mathcal P_{\mathrm{net}}\\
+h^0(\mathcal F)=1&\mathcal R_\triangle\\
+h^0(\mathcal F)=2&\mathcal Z_{TT}\cup\mathcal C\cup\mathcal L_{CT}
+                                  \cup\mathcal L_{TC}\cup\mathcal R_\triangle
+\end{array}
+\]
+第二・第三行の全型の表示と閉包への帰属は
+定理\ref{thm:product-bipure-tangent-dichotomy}と
+定理\ref{thm:product-bipure-strict-semistable-exhaustive}による。
+\end{corollary}
+\begin{proof}
+$A=0$ または $B=0$ の場合は定理\ref{thm:product-ranktwo-onepure-exhaustive}による。
+両者非零の場合、命題\ref{prop:product-bipure-semistable}により、
+接葉層は安定であるか非零大域接場を持つ。
+前者は直前の定理、後者は表示した接場とLie作用の分類による。
+零構造も $\mathcal S$ に含まれる。
+\end{proof}
+
+\begin{corollary}[一般階数二の八成分の尽性]
+\label{cor:product-eight-ranktwo-components}
+全Poisson概型 $\operatorname{Pois}(X)$ の既約成分のうち、
+一般元の点ごとの階数が二であるものは、正確に
+\[
+ \mathcal N_x,\ \mathcal N_y,\
+ \mathcal E_{2,x},\ \mathcal E_{2,y},\
+ \mathcal E_{-1,x},\ \mathcal E_{-1,y},\
+ \mathcal R_\triangle,\ \mathcal P_{\mathrm{net}}
+\]
+の八つである。そのアフィン次元は順に
+$22,22,20,20,16,16,19,19$ である。
+従って、二十一の既成分以外に成分が存在するなら、その一般元は階数四であり、
+退化因子は単純正規交叉ではない。
+\end{corollary}
+\begin{proof}
+一般階数二の既約成分を $Z$ とする。
+階数二以下の条件は閉条件なので $Z$ 全体で成立する。
+前の系により $Z$ は既成分の有限和に含まれ、既約性からそのうち一つに含まれる。
+既約成分の極大性によって、その既成分と一致する。
+二十一の既成分のうち一般階数二なのは表示した八つであり、
+それぞれの成分性・次元・一般階数は既に証明した。
+一般階数零の新たな成分は零点だけとなるため存在しない。
+残りの成分の一般階数は四であり、
+単純正規交叉部分は定理\ref{thm:product-snc-closure}の五成分で尽くされる。
+\end{proof}
+
+\begin{remark}[階数条件と概型構造]
+最後の系は、全Poisson概型の一般階数二の既約成分を分類している。
+階数二以下の閉部分概型 $V([\pi,\pi],\pi\wedge\pi)$ 自身には、
+一般階数四の成分との交叉から生じる部分があり、その全既約分解や冪零構造は別問題である。
+全Poisson概型についても、二十一成分全体の尽性と成分交叉の全概型構造は未確定である。
+\end{remark}

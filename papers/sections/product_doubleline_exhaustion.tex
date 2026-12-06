@@ -1,0 +1,564 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.16. 二重直線型の全最高次分岐。
+
+\subsection{二重直線を持つ純粋成分の独立な最高次係数}
+\label{sec:product-doubleline-independent-highest}
+
+二重直線と相異なる直線の和を零因子とする純粋成分を
+$A=(a+\delta)\partial_a\wedge\partial_b$ と書く。
+定数 $\delta$ は第一因子の平行移動を行う際に保持する。
+\[
+ R=\sum_{i=0}^7V_i\wedge v_{M_i},\qquad C=M_6,\quad D=M_7,
+\]
+\begin{align*}
+ U&=M_2+aM_0+bM_4+a^2C+abD,\\
+ V&=M_3+bM_1+aM_5+abC+b^2D
+\end{align*}
+とすると、平坦接続と階数二条件は
+\[
+ \Omega=\frac{V\,da-U\,db}{a+\delta},\qquad
+ v_U\wedge v_V=(a+\delta)B
+\]
+である。平坦性は
+\begin{equation}
+ \label{eq:product-doubleline-flat-matrix}
+ [U,V]+U-(a+\delta)(M_0+M_1+3aC+3bD)=0
+\end{equation}
+と同値である。
+
+\begin{lemma}[比例する三次係数から生じる標準形の排除]
+\label{lem:product-doubleline-normalized-leading-exclusion}
+上の設定で $C\ne0$, $M_4=M_5=0$, $M_0=M_1=M$ とする。
+このとき $B=0$ である。
+\end{lemma}
+\begin{proof}
+$X=M_2$, $Y=M_3$ と置けば
+\[
+ U=X+aM+a^2C+abD,\qquad V=Y+bM+abC+b^2D.
+\]
+平坦性の $a^2$ 係数と純粋第二成分の $a^2$ 係数から
+\[
+ [C,Y]=2C,\qquad v_C\wedge v_Y=0
+\]
+を得る。$P=-Y/2$, $Q=C$ として補題\ref{lem:product-residue-matrices}を適用すると、
+$Y$ は半単純で固有値は $-4/3,2/3,2/3$ である。
+一方、平坦性の $a$ 係数は
+\[
+ [M,Y]=M+3\delta C
+\]
+を与える。従って $M'=M-3\delta C$ は $[M',Y]=M'$ を満たす。
+しかし $\operatorname{ad}Y$ の固有値は $0,2,-2$ に限られるので $M'=0$。
+$v_U\wedge v_V=(a+\delta)B$ の $a$ 係数を取れば
+\[
+ B=v_M\wedge v_Y=3\delta\,v_C\wedge v_Y=0
+\]
+となる。
+\end{proof}
+
+\begin{proposition}[二重直線の場合の独立な最高次係数]
+\label{prop:product-doubleline-highest-rankone}
+$\pi^2=0$, $A=(a+\delta)\partial_a\wedge\partial_b$, $B\ne0$ とする。
+$C,D$ が独立なら、$\langle C,D\rangle$ の全非零元は階数一冪零であり、
+共通像または共通核を持つ。
+\end{proposition}
+\begin{proof}
+$H=M_0-M_1$, $Q=aC+bD$, $S=a^2M_5-abH-b^2M_4$ と置く。
+\eqref{eq:product-doubleline-flat-matrix}の三次部分と $B$ の恒定性の三次部分は
+\[
+ [Q,S]=0,\qquad v_Q\wedge v_S=0
+\]
+を与える。
+一般の $Q$ が階数一冪零でないなら、
+補題\ref{lem:product-commuting-parallel-matrices}から $S=\lambda(a,b)Q$。
+$C,D$ の独立性により $Q$ の成分の最大公約因子は一なので、
+$\lambda=\alpha a+\beta b$ は一次形式である。
+第一因子の平行移動 $a=a'+\beta$, $b=b'-\alpha$ によって
+$M_4=M_5=H=0$ とできる。
+純粋成分は $a'+\delta+\beta$ となるので、$\delta$ を置き換えて同じ形を保つ。
+補題\ref{lem:product-doubleline-normalized-leading-exclusion}から $B=0$ となり、仮定に反する。
+従って一般の $Q$ は階数一冪零であり、閉性により全非零元もそうである。
+階数一行列の二平面は、命題\ref{prop:product-tripleline-highest-rankone}の末尾の議論により
+共通像型または共通核型に限られる。
+\end{proof}
+
+\begin{proposition}[二重直線の場合の共通像型の排除]
+\label{prop:product-doubleline-commonimage-exclusion}
+前命題の仮定の下で、独立な $C,D$ は共通像を持たない。
+従って独立な最高次係数の分岐は共通核型だけに限られる。
+\end{proposition}
+\begin{proof}
+共通像型と仮定し、第二因子の座標を選んで
+$C=E_{10}$, $D=E_{12}$、$v_C=\partial_c$, $v_D=d\partial_c$ とする。
+三次部分から
+\[
+ M_5=pC+qD,\quad M_4=rC+sD,\quad H=tC+uD
+\]
+と書ける。$M=M_1$, $X=M_2$, $Y=M_3$ と置き、
+$v_Z$ の $\partial_d$ 成分を $g_Z$ と書く。
+$v_U\wedge v_V=(a+\delta)B$ の二次係数は三重直線の場合と同じなので、
+\[
+ g_Y=(p+qd)g_M,\qquad
+ d g_X=(r+sd)g_M,\qquad
+ g_X=(t+ud)g_M+d g_Y
+\]
+を得る。
+$g_M=0$ なら $g_X=g_Y=0$ であり、全ての $v_{M_i}$ が
+同じ $\partial_c$ 方向にある。従って $v_U\wedge v_V=0$、すなわち $B=0$ に反する。
+$g_M\ne0$ なら
+\[
+ r=q=0,\qquad t=s,\qquad u=-p.
+\]
+平行移動 $a=a'-s$, $b=b'-p$ によって $M_4=M_5=H=0$ とできる。
+$\delta$ を $\delta-s$ に置き換えて純粋成分の形を保てば、
+補題\ref{lem:product-doubleline-normalized-leading-exclusion}により再び $B=0$ の矛盾を得る。
+従って共通像型は存在しない。
+\end{proof}
+
+\begin{proposition}[アフィン一次純粋成分の共通核型]
+\label{prop:product-affine-pure-common-kernel}
+第一純粋成分の係数を
+$A(a,b)=s_0+s_1a+s_2b\not\equiv0$ とし、$\pi^2=0$, $B\ne0$ と仮定する。
+$R=\sum V_i\wedge v_{M_i}$ の最高次係数 $C=M_6,D=M_7$ が
+独立な共通核型の階数一冪零行列なら、$\pi$ はネットに属する。
+第二因子の射影座標変更と第一因子の平行移動の後、ある $\kappa\ne0$ に対して
+\[
+ N_\kappa=
+ \begin{pmatrix}
+ 1&-a/\kappa&0\\
+ b\kappa^2&A(a,b)&a\kappa^2\\
+ 0&b/\kappa&1
+ \end{pmatrix}
+\]
+が第一積分 $[N_\kappa y]$ を与える。
+また
+\[
+ \det N_\kappa=A,
+ \qquad
+ B=c^2\left(\frac{s_1}{\kappa}-\frac{s_2d}{\kappa}
+                       +\frac{s_0c}{\kappa^2}\right)
+                     \partial_c\wedge\partial_d.
+\]
+$s_1=s_2=0$ なら両純粋三次は三重直線であり、
+それ以外なら両者は二重直線と異なる直線の和である。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:product-tripleline-common-kernel}と同じ $U,V,Q,S$ を用いる。
+接続は $\Omega=(V\,da-U\,db)/A$ なので、平坦性は
+\[
+ [U,V]=A(U_a+V_b)-s_1U-s_2V
+\]
+であり、階数二条件は $v_U\wedge v_V=AB$ である。
+三次部分の条件は命題\ref{prop:product-tripleline-common-kernel}と変わらず、共通核型の正規化と平行移動により
+\[
+ C=E_{01},\quad D=-E_{21},\quad
+ M_4=\kappa E_{20},\quad M_5=\kappa E_{02},\quad
+ M_0=M-\kappa K/2,\quad M_1=M+\kappa K/2
+\]
+とできる。$K=\operatorname{diag}(1,0,-1)$、$X=M_2,Y=M_3$ とする。
+平行移動によって $s_0$ が変わるので、三定数を自由なまま扱う。
+
+まず $\kappa=0$ を排除する。
+$s_1=s_2=0$ の場合は、$s_0\ne0$ と命題\ref{prop:product-tripleline-common-kernel}の中心化代数の議論から矛盾する。
+それ以外の場合は第一因子の線型座標変更と全体の定数倍により
+$A=a+\delta$ とできる。$S=0$ はこの線型座標変更で保たれ、
+共通核型も再び同じ形に規格化できる。
+二次係数は
+\[
+ [C,Y]=2C,\qquad v_C\wedge v_Y=0
+\]
+を与える。
+補題\ref{lem:product-residue-matrices}を $P=-Y/2$, $Q=C$ に適用すると、
+$Y$ は半単純で、固有値は $-4/3,2/3,2/3$ である。
+従って $\operatorname{ad}_Y$ の固有値は $0,2,-2$ に限られる。
+一方、一次係数は
+\[
+ [M,Y]=M+3\delta C
+\]
+を与えるので、$[M-3\delta C,Y]=M-3\delta C$。
+これは $\operatorname{ad}_Y$ の固有値 $-1$ に対応するため
+$M=3\delta C$ でなければならない。
+しかし $v_U\wedge v_V=AB$ の $a$ 係数は
+$B=v_M\wedge v_Y=0$ となり、仮定に反する。
+
+$\kappa\ne0$ とする。
+二次部分の三つの行列方程式は
+\begin{align*}
+ [M_0,M_5]+[C,Y]&=2s_1C,\\
+ [M_0,M_1]+[M_4,M_5]+[X,C]+[D,Y]&=2(s_1D+s_2C),\\
+ [M_4,M_1]+[X,D]&=2s_2D.
+\end{align*}
+対応する三つの外積方程式の右辺は引き続き零である。
+従って、命題\ref{prop:product-tripleline-common-kernel}の五十七行二十四列の係数行列は変わらず、
+二十一次小行列式 $4\kappa^8$ も同じである。
+命題\ref{prop:product-tripleline-common-kernel}の三変数 $u,v,w$ による行列を $M^{(0)},X^{(0)},Y^{(0)}$ と書くと、
+今回の全解は
+\begin{align*}
+ M&=M^{(0)}-\frac{s_2}{\kappa}E_{01}-\frac{s_1}{\kappa}E_{21},\\
+ X&=X^{(0)}+\frac{s_2}{3}\operatorname{diag}(1,-2,1),\\
+ Y&=Y^{(0)}+\frac{s_1}{3}\operatorname{diag}(-1,2,-1)
+\end{align*}
+である。
+\texttt{check\_product\_tripleline\_kernel.py} は、この表示の代入と
+同じ小行列式を、$s_0,s_1,s_2,\kappa$ を記号のまま厳密に確認する。
+
+零次・一次の平坦性は
+\begin{align*}
+ [X,Y]&=2s_0M-s_1X-s_2Y,\\
+ [M_0,Y]+[X,M_5]&=s_1M_1-s_2M_5+3s_0C,\\
+ [M_4,Y]+[X,M_1]&=s_2M_0-s_1M_4+3s_0D.
+\end{align*}
+命題\ref{prop:product-tripleline-common-kernel}と同じ三つの行列成分から
+\[
+ 2\kappa(\kappa v-s_0)=0,\qquad \kappa u=0,\qquad -\kappa w=0
+\]
+を得る。従って $u=w=0$, $v=s_0/\kappa$ である。
+この値では、冒頭の一次行列 $N_\kappa$ に対して
+\[
+ \det N_\kappa=A,\qquad
+ \operatorname{adj}(N_\kappa)\partial_aN_\kappa-\frac{s_1}{3}I=V,
+ \qquad
+ \operatorname{adj}(N_\kappa)\partial_bN_\kappa-\frac{s_2}{3}I=-U
+\]
+が成立する。
+これは $\Omega=(N_\kappa^{-1}dN_\kappa)_0$ を意味し、
+$[N_\kappa y]$ が第一積分となる。
+$v_U\wedge v_V=AB$ を代入計算すると表示した $B$ を得る。
+ネットと元の構造は同じ分布を定め、第一純粋成分も一致するので、両者は等しい。
+\end{proof}
+
+\begin{proposition}[一次元の最高次係数の完全なネット表示]
+\label{prop:product-doubleline-dependent-highest}
+$A=f\partial_a\wedge\partial_b$、$f=s_0+s_1a+s_2b$、$(s_1,s_2)\ne(0,0)$ とし、
+$\pi=A+R+B$ は $B\ne0$ の階数二Poisson構造とする。
+\[
+ R=\sum_{i=0}^7V_i\wedge v_{M_i},\qquad C=M_6,\quad D=M_7
+\]
+と書き、$\dim\langle C,D\rangle=1$ と仮定する。
+このとき $\pi\in\mathcal P_{\mathrm{net}}$ である。
+より具体的には、最高次係数の方向と $f$ の一次部分が平行な場合は
+\[
+ (a,\ c+ad,\ b+d)
+\]
+のnetへ帰着し、独立な場合は、ある $p,z\in\CC$ に対して
+\[
+ (b,\ c-ad+pa+z,\ a+d)
+\]
+のnetへ帰着する。後者の第二純粋三次曲線は被約である。
+従って両純粋三次が非被約な場合には、前者、すなわち
+命題\ref{prop:product-net-stable-double-lines}の $\pi_{4a}$ 型だけが残る。
+\end{proposition}
+\begin{proof}
+第一因子の線型座標変更と必要な非零定数倍により $C\ne0,D=0$ とできる。
+その後も $f$ は非定数の一次式である。行列を
+\[
+ U=X+aM_0+bM_4+a^2C,\qquad
+ V=Y+bM_1+aM_5+abC
+\]
+と書く。接続と階数二条件は
+\[
+ \Omega=(V\,da-U\,db)/f,\qquad
+ [U,V]=f(U_a+V_b)-s_1U-s_2V,
+ \qquad \mathcal B(U,V)=fB
+\]
+である。ここで $\mathcal B(P,Q)=v_P\wedge v_Q$ とする。
+三次係数から $H=M_0-M_1,M_4,M_5$ は、$C$ と可換かつ射影場として点ごとに平行である。
+
+まず $C$ が階数一冪零でないと仮定する。
+補題\ref{lem:product-commuting-parallel-matrices}より $H,M_4,M_5$ は $C$ の定数倍であり、
+平行移動後に $H=M_5=0$ とできる。
+二次係数は
+\[
+ [C,Y]=2s_1C,\quad [X,C]=2s_2C,
+ \qquad \mathcal B(C,Y)=\mathcal B(X,C)=0
+\]
+を与える。$v_C$ が零因子を持たなければ、平行な大域場は定数倍だけなので両括弧は零である。
+零因子を持つ場合、$C$ は階数一冪零でないという仮定から、二固有値を持つ半単純型である。
+この場合も $\operatorname{ad}_C$ は半単純であり、その像と核の交わりは零なので、
+括弧が $\CC C$ に入ることから両括弧は零となる。
+従って $s_1=s_2=0$ となり矛盾する。
+
+よって $C=E_{10}$ と規格化できる。行列単位の添字は $0,1,2$ とし、
+$T=E_{12}$ と置くと $v_C=\partial_c$, $v_T=d\partial_c$ である。
+三次係数と平行移動により
+\[
+ M_0=M+\eta T,\quad M_1=M,\quad
+ M_4=rC+sT,\quad M_5=\varepsilon T
+\]
+とできる。平行移動に伴う $f$ の定数項は $s_0$ に含める。
+$v_Z$ の $\partial_d$ 成分を $g_Z$ と書くと、外積の二次係数は
+\[
+ g_Y=\varepsilon d\,g_M,\qquad g_X=\eta d\,g_M,
+ \qquad (r+sd)g_M=0
+\]
+である。$g_M=0$ なら全ての $U,V$ は $\partial_c$ に平行となり $B=0$ なので、
+$g_M\ne0$、従って $M_4=0$ である。
+
+一次係数から
+\[
+ \mathcal B(M,Y)=s_1B,\qquad \mathcal B(X,M)=s_2B
+\]
+を得る。また上の $\partial_d$ 成分の等式を用いると
+\[
+ \mathcal B(X,Y)
+ =d\bigl(\varepsilon\mathcal B(X,M)+\eta\mathcal B(M,Y)\bigr)
+ =d(\varepsilon s_2+\eta s_1)B.
+\]
+これは $s_0B$ に等しいので、$B\ne0$ より
+\[
+ s_0=0,\qquad \varepsilon s_2+\eta s_1=0.
+\]
+さらに $Z=s_1X+s_2Y$ の $\partial_d$ 成分は零で、
+$\mathcal B(Z,M)=0$ である。$g_M\ne0$ なので $Z=0$。
+これで $f$ の方向に応じた二つの場合に分かれる。
+
+\emph{平行な場合。}
+$f=a$ と規格化すると $\eta=X=0$ であり、
+\[
+ U=aM+a^2C,\qquad V=Y+bM+a\varepsilon T+abC.
+\]
+残る方程式は
+\[
+ [M,Y]=M,\qquad [C,Y]+\varepsilon[M,T]=2C,
+ \qquad \mathcal B(C,Y)+\varepsilon\mathcal B(M,T)=0.
+\]
+$\varepsilon=0$ なら、$Y$ は $C$ と平行で $[C,Y]=2C$ なので、
+$Y$ は固有値の差が二である半単純な階数一型となる。
+$\operatorname{ad}_Y$ の固有値は $0,\pm2$ しかなく、$[M,Y]=M$ は $M=0$ を強制する。
+これは $B\ne0$ に反する。従って $d$ のスカラー変更により $\varepsilon=1$ とできる。
+
+二つの線型方程式を一般の射影場に代入すると、全解は六定数 $p,q,r,h,z,t$ を用いて
+\begin{align*}
+ v_M&=(2hc+p+qd)\partial_c+(r+hd)\partial_d,\\
+ v_Y&=\bigl((-r-2)c+z+td+hcd\bigr)\partial_c+(rd+hd^2)\partial_d
+\end{align*}
+である。これは十九行十六列の係数行列の階数十という線型計算であり、
+\texttt{check\_product\_doubleline\_dependent.py} が表示解、六自由座標の独立性、
+および十次の非零小行列式を検証する。
+残る $[M,Y]=M$ は
+\[
+ h=0,\qquad r(r+1)=0,\qquad q(2r+1)=0,
+ \qquad p(r+1)-rt=0
+\]
+と同値である。$r=0$ の枝では $M=0$ なので除外される。
+$r=-1$ の枝では $q=t=0$ となり、
+\[
+ v_M=p\partial_c-\partial_d,
+ \qquad v_Y=(z-c)\partial_c-d\partial_d.
+\]
+$c$ を $c+pd-z$ に変えれば $p=z=0$ とできる。
+このとき元の構造は、直接計算により net $(a,c+ad,b+d)$ のGaussian像に等しい。
+
+\emph{独立な場合。}
+$b$ に $a$ の定数倍を加えることで $f=b$ と規格化でき、$C\ne0,D=0$ は保たれる。
+具体的に $k=s_1/s_2$ として旧座標を $b=b'-ka$ と書くと、
+$V'=V+kU$、$Y'=Y+kX=0$、$M_5'=(\varepsilon+k\eta)T=0$ である。
+この場合は $\varepsilon=Y=0$ であり、
+\[
+ U=X+a(M+\eta T)+a^2C,\qquad V=bM+abC.
+\]
+残る方程式は
+\[
+ [X,M]=M+\eta T,\qquad [X,C]+\eta[T,M]=2C,
+ \qquad \mathcal B(X,C)+\eta\mathcal B(T,M)=0.
+\]
+$\eta=0$ は先と同じ半単純固有値の議論で $B=0$ を与える。
+従って $\eta=1$ とできる。
+二つの線型方程式の全解は
+\begin{align*}
+ v_M&=(2hc+p+qd)\partial_c+(r+hd)\partial_d,\\
+ v_X&=\bigl((2-r)c+z+td+hcd\bigr)\partial_c+(rd+hd^2)\partial_d
+\end{align*}
+であり、残る方程式は
+\[
+ h=0,\qquad r(r-1)=0,\qquad q(1-2r)-1=0,
+ \qquad p(1-r)+rt=0
+\]
+である。$r=0$ の枝では $\mathcal B(X,M)=0$ となるので除外される。
+$r=1$ では $q=-1,t=0$ であり、
+\[
+ v_M=(p-d)\partial_c+\partial_d,
+ \qquad v_X=(c+z)\partial_c+d\partial_d,
+ \qquad B=(c+d^2-pd+z)\partial_c\wedge\partial_d.
+\]
+このとき直接計算により、構造は net $(b,c-ad+pa+z,a+d)$ のGaussian像に等しい。
+あるいは水平場
+\[
+ H_a=\partial_a-(M+aC),\qquad H_b=\partial_b+U/b
+\]
+について、$a+d$ と $c-ad+pa+z$ は $H_a$ により殺され、
+$H_b$ によりそれぞれ自身の $1/b$ 倍に移るので、表示した第一積分を得る。
+第二純粋三次の同次化は
+\[
+ Y_0(Y_0Y_1+Y_2^2-pY_0Y_2+zY_0^2)
+\]
+であり、括弧内は滑らかな二次曲線である。従ってこの場合の $B$ は被約である。
+以上で全ての場合を尽くした。
+\end{proof}
+
+\begin{proposition}[二重直線型で最高次係数が零の場合]
+\label{prop:product-doubleline-zero-highest-net}
+第一純粋成分を $A=a\,\partial_a\wedge\partial_b$ とし、
+階数二の Poisson 構造の第二純粋成分 $B$ は非零とする。
+混合成分 $R=\sum_{i=0}^7V_i\wedge v_{M_i}$ の最高次係数が
+$M_6=M_7=0$ なら、次のいずれかが成立する。
+\begin{enumerate}
+\item 接葉層 $\mathcal F$ に非零大域切断が存在する。
+\item 射影座標変更の後、ある $\mu,\nu\in\CC$ に対し、構造は
+\[
+ f_0=d,\qquad f_1=a-bd,\qquad
+ f_2=c-b+\nu ad-\mu bd
+\]
+の生成するネットの Gaussian 像である。
+\end{enumerate}
+特に $\mathcal F$ が安定なら、この構造はネットに属する。
+\end{proposition}
+\begin{proof}
+\[
+ U=X+aM+bF,\qquad V=Y+aE+bN
+\]
+と置く。ここで $X=M_2,Y=M_3,M=M_0,N=M_1,F=M_4,E=M_5$ である。
+$\beta(P,Q)=v_P\wedge v_Q$ と書くと、接続
+$\Omega=(V\,da-U\,db)/a$ の平坦性と階数二条件は
+\begin{equation}\label{eq:product-doubleline-zero-equations}
+ [U,V]=-X+aN-bF,\qquad \beta(U,V)=aB
+\end{equation}
+である。$a=0$ で
+\[
+ P(b)=Y+bN,\qquad Q(b)=X+bF
+\]
+と置くと、$[P,Q]=Q$、$\beta(P,Q)=0$ を得る。
+$Q\equiv0$ なら $X=F=0$ であり、
+$\partial_b+v_M$ は非零大域水平場である。
+以下 $Q\not\equiv0$ とし、$b$ を一般の定数だけ平行移動して $X\ne0$ とする。
+これは同じ行列ペンシルの基点を選び直す操作である。
+
+補題\ref{lem:product-residue-matrices}により、一般の $b$ に対して
+$P(b)+I/3$ は階数一射影であり、その像は $Q(b)$ の像に等しい。
+従って $P+I/3$ は階数一行列のアフィンペンシルである。
+階数一行列のペンシルは共通像または共通核を持つので、二つの場合に分ける。
+定数ペンシルは共通像の場合に含める。
+
+\paragraph{射影の像が一定の場合.}
+ある $p\ne0$ と $\varphi(p)=1$ なる共変ベクトル $\varphi$ により
+\[
+ Y=p\otimes\varphi-I/3,
+ \qquad X,F,N\in K_p,
+ \qquad K_p=\{p\otimes\psi:\psi(p)=0\}
+\]
+と書ける。
+$u_1=aM+bF$, $v_1=aE+bN$ と置く。
+式\eqref{eq:product-doubleline-zero-equations}の二次部分は
+\[
+ [u_1,v_1]=0,\qquad \beta(u_1,v_1)=0
+\]
+を与える。
+
+まず $u_1,v_1$ が一般の $(a,b)$ で行列として独立な場合を考える。
+補題\ref{lem:product-commuting-parallel-matrices}から、一般の $u_1$ は階数一冪零である。
+従って $\langle M,F\rangle$ は、次元一、共通像型、共通核型のいずれかである。
+次元一または共通像型なら、同じ補題と係数比較から、ある $q$ に対して
+\[
+ M,F,E,N\in K_q
+\]
+を得る。
+共通核型で像が動く場合は $u_1=(ar+bs)\otimes\chi$ と書ける。
+このとき $r,s$ は独立であり、$v_1$ の像も $ar+bs$ なので、
+行列成分の多項式性と一次性から $v_1=(ar+bs)\otimes\eta$、$\eta$ は定数である。
+トレース零より $\chi,\eta$ はともに $\langle r,s\rangle$ を消すため比例し、
+$u_1,v_1$ の独立性に反する。従って上記の共通像 $q$ が必ず存在する。
+
+$q=p$ なら $M,E\in K_p$ なので、
+$B=\beta(M,Y)+\beta(X,E)=0$ となり矛盾する。
+$p,q$ が独立なら $K_p\cap K_q=0$ なので $F=N=0$ である。
+従って
+\[
+ M=q\otimes\alpha,\quad E=q\otimes\varepsilon,\quad
+ X=p\otimes\psi\ne0
+\]
+と書け、$\alpha,\varepsilon$ は $q$ の零化空間の基底となる。
+$a$ の係数の平坦性は $[M,Y]+[X,E]=0$ である。
+この式を像の方向 $p,q$ に分解すると、$q$ 方向の係数から
+\[
+ \alpha(p)\varphi-\varepsilon(p)\psi=0
+\]
+を得る。
+$\varphi(p)=1$, $\psi(p)=0$, $\psi\ne0$ なので $\varphi,\psi$ は独立であり、
+$\alpha(p)=\varepsilon(p)=0$ となる。
+これは $p\in\CC q$ を意味し、矛盾する。
+
+よって $u_1,v_1$ は一般点で比例する。
+$u_1=0$ なら $a\partial_b+v_X$ が非零大域水平場である。
+$\dim\langle M,F\rangle=2$ なら、成分の最大公約因子が一であることから
+$v_1=\lambda u_1$、$\lambda\in\CC$ と書ける。
+次元一の場合は $u_1=l(a,b)T$, $v_1=m(a,b)T$ と書く。
+$l,m$ が独立なら、$b$ の係数 $F,N$ の少なくとも一方は非零なので
+$T\in K_p$ となり、再び $B=0$ を得る。
+残りの場合も $v_1=\lambda u_1$ と書ける。
+このとき
+\[
+ a(\partial_a+\lambda\partial_b)-v_{Y-\lambda X}
+\]
+が非零大域水平場である。
+以上の水平場は稠密開集合で $\mathcal F$ に接し、大域ベクトル場なので、
+接葉層の飽和性により $H^0(\mathcal F)$ の非零元を与える。
+
+\paragraph{射影の核が一定で像が動く場合.}
+\[
+ P+I/3=(p+bq)\otimes\varphi,
+ \qquad \varphi(p)=1,\quad\varphi(q)=0
+\]
+と書く。$p,q$ は独立である。
+$Q$ は同じ像を持つ一次行列なので、多項式性から
+$Q=(p+bq)\otimes\psi$、$\psi$ は定数となる。
+トレース零条件より $\psi(p)=\psi(q)=0$、また $Q\not\equiv0$ より $\psi\ne0$ である。
+$p,q$ と $\psi$ に適合する第二因子の座標を取れば、
+\[
+ Y=E_{00}-I/3,\qquad N=E_{10},\qquad
+ X=E_{02},\qquad F=E_{12}
+\]
+と規格化できる。
+
+残る $M,E$ に関する条件のうち
+\begin{align*}
+ [M,N]+[F,E]&=0,\\
+ [M,Y]+[X,E]&=N,\\
+ \beta(M,N)+\beta(F,E)&=0
+\end{align*}
+は二十八本の線形方程式である。
+最初の二つの行列方程式を成分で解くと
+\begin{align*}
+ M&=\operatorname{diag}(m,m,-2m)+E_{10}+\mu E_{12}-3\ell E_{02},\\
+ E&=\operatorname{diag}(\ell,\ell,-2\ell)+vE_{02}+\nu E_{12}
+\end{align*}
+となる。
+第三式の係数は $3md-6\ell d^2-vd^3$ なので $m=\ell=v=0$、すなわち
+\[
+ M=N+\mu F,\qquad E=\nu F
+\]
+が全解である。
+残る二次条件も恒等的に成立し、
+\[
+ B=d(\nu d^2-\mu d-1)\,\partial_c\wedge\partial_d
+\]
+を得る。
+
+ここで
+\[
+ G(a,b)=
+ \begin{pmatrix}
+ 0&0&1\\a&0&-b\\-b&1&\nu a-\mu b
+ \end{pmatrix}
+\]
+と置くと、$\det G=a$ であり、
+\[
+ \operatorname{adj}(G)\partial_aG-I/3=V,
+ \qquad \operatorname{adj}(G)\partial_bG=-U
+\]
+が直接確認できる。
+従って $[G(1,c,d)^t]$ は第一積分であり、冒頭の三つの双一次式に等しい。
+その Gaussian 像は元の構造と同じ分布および第一純粋成分を持つため、元の構造に一致する。
+\texttt{check\_product\_doubleline\_zero\_highest.py} は、
+線形系の十四次小行列式 $-2$、二変数の全解、全平坦性・階数二・Jacobi 条件、
+および Gaussian 像との八十四係数の一致を記号計算で厳密に確認する。
+安定な $\mathcal F$ は非零大域切断を持たないので、結論が従う。
+\end{proof}
