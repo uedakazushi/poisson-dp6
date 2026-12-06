@@ -1,0 +1,672 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.19. Singular integral cubics: conductor correction and residues.
+\subsection{特異既約三次曲線の導手補正と双対化一形式}
+\label{sec:product-singular-pure-classification}
+
+本節では $E=\{f=0\}\subset\PP^2$ を節点または尖点を持つ既約三次曲線とし、
+$\nu:\widetilde E\simeq\PP^1\to E$ を正規化とする。
+原始的な三次式行列 $N$ は
+\[
+ \det N=cf^3,\qquad (N^{-1}dN)_0\in H^0(\PP^2,\Omega^1(E))\otimes\mathfrak{sl}_3,
+ \qquad c\ne0
+\]
+を満たし、一般 Smith 型は $(0,1,2)$ と仮定する。
+前節の還元により、これは次数三の混合接続を持つ Poisson 構造に適用できる。
+特異点における Smith 型の一定性は仮定しない。
+
+\begin{lemma}[二次曲線を保つ射影行列の次数の偶性]
+\label{lem:product-conic-projective-matrix-even-degree}
+$N$ を同じ次数 $m$ の同次式を成分とする原始的な $3\times3$ 行列とし、
+$\det N\not\equiv0$ とする。
+二つの非退化な定数二次形式 $Q,S$ と非零有理関数 $h$ に対して
+\[
+ N^tQN=hS
+\]
+が成立するなら、$m$ は偶数である。
+\end{lemma}
+\begin{proof}
+定数左・右行列を掛けて $Q,S$ を同じ標準二次形式に変えてよい。
+関数体 $K=\CC(\PP^2)$ 上で $[N]$ は標準的な滑らかな二次曲線の射影自己同型である。
+この二次曲線を二次 Veronese 写像によって $\PP^1_K$ と同一視すると、
+その自己同型は $T\in\mathrm{GL}_2(K)$ の二次対称冪によって与えられる。
+実際、$\PP^1$ の自己同型は一次分数変換であり、その二次 Veronese 表示への延長は一意である。
+
+四つの有理成分の分母を払い、共通因子を除いて、
+\[
+ T=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\]
+の四成分を共通次数 $k$ の同次式とし、最大公約因子を一にできる。
+その二次対称冪は
+\[
+ \operatorname{Sym}^2T=
+ \begin{pmatrix}
+ a^2&2ab&b^2\\
+ ac&ad+bc&bd\\
+ c^2&2cd&d^2
+ \end{pmatrix}.
+\]
+この行列も原始的である。
+実際、全成分の共通素因子は $a^2,b^2,c^2,d^2$ を割るので、
+$a,b,c,d$ の全てを割ることになり矛盾する。
+同じ射影行列を与える二つの原始的な多項式行列は、非零定数倍だけ異なる。
+これは各既約多項式に沿う付値を比較すれば従う。
+従って $N$ の次数は $2k$ であり、偶数である。
+\end{proof}
+
+\begin{proposition}[特異既約三次曲線に対する二次像の排除]
+\label{prop:product-singular-cubic-gauge-image-cubic}
+$E=\{f=0\}\subset\PP^2$ を被約既約三次曲線とし、節点・尖点を許す。
+第一純粋成分 $A=f$ を持つ一般階数四の Poisson 構造について、
+混合接続の原始ゲージ $N$ の次数が三であるとする。
+このとき、一般点の像直線が定める
+\[
+ \phi:E\dashrightarrow\PP^2,\qquad \phi=\PP(\operatorname{im}N|_E)
+\]
+の像の閉包 $\Gamma$ は既約三次曲線である。
+特に $E$ が節点型または尖点型なら、$\Gamma$ も特異既約三次曲線である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:product-singular-cubic-generic-flags}より、$\Gamma$ は既約で直線に含まれない。
+平坦な水平場に関する垂直成分を $S$ と書く。
+系\ref{cor:product-rankfour-cubic-gauge-image}の冒頭の議論は $E$ の一般点だけを使うため、
+ここでも非零三次式 $C_0$ によって
+\[
+ S(x,y)=\frac{C_0(N(x)y)}{\det N(x)}
+       =\frac{C_0(N(x)y)}{c f(x)^3},
+ \qquad c\ne0
+\]
+と書ける。
+元の Poisson 構造から $S$ は一般点で高々単純極なので、
+\[
+ f^2\mid C_0(Ny)
+\]
+である。従って $\Gamma\subset\{C_0=0\}$ となり、$\deg\Gamma$ は二または三である。
+
+二の場合を排除する。
+この場合、$\Gamma$ は滑らかな二次曲線であり、
+$C_0(y)=Q(y)\ell(y)$ と分解する。
+ここで $Q$ は非退化な二次形式、$\ell$ は非零一次形式である。
+$\Gamma$ は直線に含まれないため、$f$ は $\ell(Ny)$ を割らない。
+$f$ は $\CC[x,y]$ でも素元なので、上の可除性から
+\[
+ f^2\mid Q(Ny)
+\]
+が従う。
+$Q(y)=y^tQy$ と行列表示すると、$N$ の次数は三なので
+\[
+ N^tQN=f^2S_0
+\]
+となる定数対称行列 $S_0$ が存在する。
+行列式を取ると
+\[
+ \det S_0=c^2\det Q\ne0
+\]
+である。
+従って前補題により $N$ の次数は偶数となり、次数三に矛盾する。
+よって $\deg\Gamma=3$ である。
+
+最後に $E$ が特異なら、その正規化は $\PP^1$ である。
+$\phi$ を正規化からの射へ延長すると、$\PP^1$ から $\Gamma$ の正規化への非定数射を得る。
+Riemann--Hurwitz によりその種数は零なので、$\Gamma$ は滑らかな三次曲線ではない。
+\end{proof}
+
+\begin{proposition}[正規化上の旗の次数と導手補正]
+\label{prop:product-singular-cubic-flag-conductor}
+一般点の旗を正規化上の部分束
+\[
+ F_0\subset F_1\subset\OO_{\widetilde E}^3,
+ \qquad F_0\simeq\OO_{\PP^1}(-d),\quad
+ \OO_{\widetilde E}^3/F_1\simeq\OO_{\PP^1}(e)
+\]
+へ延長する。このとき非負整数 $\ell$ と
+$a\in\{0,1\}$、$b\in\{1,2\}$ が存在し、
+\[
+ \boxed{\ d+e=9+a-b-\ell\le9\ }
+\]
+が成立する。
+\end{proposition}
+\begin{proof}
+$Q=\operatorname{coker}[\OO(-3)^3\xrightarrow{N}\OO^3]$ と置く。
+一般点の Smith 型から $f$ は $\operatorname{adj}N$ の全成分を割り、
+\[
+ N\frac{\operatorname{adj}N}{f}=cf^2I
+\]
+なので $f^2Q=0$ である。
+$Q$ は長さ一の局所自由分解を持つ純次元一の Cohen--Macaulay 層であり、
+零次元部分層を持たない。
+従って $F=fQ\subset Q$ は $E$ 上の階数一の捩れのない層である。
+$G=Q/fQ$ と置けば
+\[
+ 0\longrightarrow F\longrightarrow Q\longrightarrow G\longrightarrow0
+\]
+が完全である。
+
+$I=\operatorname{im}[N|_E:\OO_E(-3)^3\to\OO_E^3]$ とし、
+その飽和を
+\[
+ M=\nu_*F_0\cap\OO_E^3
+\]
+と書く。$M/I$ は有限長であり、$G$ の零次元捩れ部分に等しい。
+次に
+\[
+ C_1=\operatorname{im}\bigl[\OO_E^3\longrightarrow
+           \nu_*(\OO_{\widetilde E}^3/F_1)\bigr]
+\]
+と置く。$F$ が捩れを持たないことから、
+$\OO_E(-3)^3\to F$ の核は一般点の平面 $F_1$ の飽和であり、
+\[
+ F=C_1(-3)
+\]
+である。従って
+\[
+ \ell=\operatorname{length}(M/I),\quad
+ b=\operatorname{length}(\nu_*F_0/M),\quad
+ a=\operatorname{length}\bigl(\nu_*\OO_{\PP^1}(e)/C_1\bigr)
+\]
+と置けば、$\chi(\OO_E)=0$、$\deg\nu^*\OO_E(1)=3$ より
+\[
+ \chi(G)=d-1+b+\ell,\qquad \chi(F)=e-8-a.
+\]
+一方、$Q$ の分解から $\chi(Q)=3\chi(\OO)-3\chi(\OO(-3))=0$ である。
+これらを加えると表示した等式を得る。
+
+$a,b$ の範囲を局所的に確認する。
+特異点の完備局所環とその正規化を $R\subset S$ と書き、導手を $\mathfrak c$ とする。
+節点では
+\[
+ R=\{(u,v)\in\CC[[z]]\oplus\CC[[w]]:u(0)=v(0)\},
+ \qquad S=\CC[[z]]\oplus\CC[[w]],
+\]
+尖点では $R=\CC[[z^2,z^3]]\subset S=\CC[[z]]$ である。
+いずれも $\operatorname{length}(S/R)=1$、
+$\operatorname{length}(S/\mathfrak c)=2$ である。
+
+商直線 $\OO^3/F_1$ の枠と定数基底を選び、その商写像の一成分を一にできる。
+すると $C_1$ の局所像は $R$ を含み $S$ に含まれるから $a=0$ または一である。
+同様に $F_0$ の生成ベクトルの一成分を一とすれば、
+$M$ は $\mathfrak c\subset M\subset R$ を満たすため $b=1$ または二である。
+節点では $b=1$ は二つの逆像の像直線が一致すること、
+尖点では $b=1$ は像写像の微分が正規化の特別点で零となることに相当する。
+双対写像について同じ条件が成り立つとき $a=1$、それ以外では $a=0$ である。
+\end{proof}
+
+
+\begin{corollary}[像三次曲線の正規化間の同型]
+\label{cor:product-singular-cubic-normalization-isomorphism}
+$N$ が一般階数四の Poisson 構造から得られるなら、像曲線 $\Gamma$ は
+特異既約三次曲線であり、$\phi$ は正規化間の同型を誘導する。
+特に像が節点型なら $(d,e)=(3,4)$、尖点型なら $(d,e)=(3,3)$ である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:product-singular-cubic-gauge-image-cubic}により、像は特異既約三次曲線である。
+正規化間の射の次数を $k$ とすると $d=3k$ である。
+節点三次の接線写像の次数は四、尖点三次では三なので、
+それぞれ $e=4k$、$e=3k$ となる。
+この二つの値は標準形で直接確認できる。
+節点型 $x_0x_2^2-x_1^3-x_0x_1^2=0$ の正規化
+\[
+ [s:t]\longmapsto[t^3:t(s^2-t^2):s(s^2-t^2)]
+\]
+で勾配三成分の共通因子は $s^2-t^2$、残りは共通因子のない四次式である。
+尖点型 $x_0x_2^2-x_1^3=0$ の正規化 $[s:t]\mapsto[t^3:s^2t:s^3]$ では
+勾配三成分の共通因子は $s^3$、残りは共通因子のない三次式である。
+従って前命題の $d+e\le9$ は、節点像では $7k\le9$、尖点像では $6k\le9$ を与える。
+いずれも $k=1$ である。
+\end{proof}
+
+\begin{proposition}[残余三次式の極消去と双対化一形式]
+\label{prop:product-singular-cubic-residue-differential}
+$N$ が一般階数四の Poisson 構造 $\pi=A+R+B$ の混合接続を与えるとする。
+第一積分座標での残余三次式を $C_0$ とし、
+\[
+ S(x,y)=\frac{C_0(N(x)y)}{\det N(x)}
+\]
+と書く。像三次曲線 $\Gamma=\{C_0=0\}$ の双対化一形式を $\omega_{C_0}$、
+$A$ の逆二形式の Poincar\'e 留数を $\omega_A$ とすると、正規化上で
+\[
+ \boxed{\ \phi^*\omega_{C_0}=-\frac12\omega_A\ }
+\]
+が成立する。特に $E$ と $\Gamma$ は同じ特異型を持ち、
+$\phi$ は曲線の同型 $E\simeq\Gamma$ へ降下する。
+\end{proposition}
+\begin{proof}
+最初に $E_{\rm reg}$ の一般点で等式を証明する。
+局所座標を $(s,t)$ とし、
+\[
+ A=a(s,t)t\partial_s\wedge\partial_t,\qquad a(s,0)\ne0
+\]
+と書く。格子の次数分解により、正則可逆行列 $V(s,t)$ と
+$s$ のみの正則枠 $G(s)=(u(s),v(s),w(s))$ を選び、
+\[
+ N=G(s)\operatorname{diag}(1,t,t^2)V(s,t)
+\]
+とできる。ここで $u$ は像直線、$u,v$ は接線平面を張る。
+これは $G$ の高次 $t$ 項を無視する近似ではなく、次数分解に適合する枠を選んだ正確な分解である。
+$K=G^{-1}G'$ と置くと接線条件から $K_{20}=0$ であり、
+\[
+ k=K_{10},\quad l=K_{21},\quad
+ P=\operatorname{diag}(-1,0,1),\quad Q=kE_{10}+lE_{21}
+\]
+を用いて
+\[
+ \Omega=(N^{-1}dN)_0
+ =V^{-1}\left(P\frac{dt}{t}+Q\frac{ds}{t}+\text{正則項}\right)V
+   +(V^{-1}dV)_0
+\]
+と書ける。一般点では $k\ne0$ である。
+以下 $V_0=V(s,0)$、$a_0=a(s,0)$ と略記する。
+
+$\gamma=dC_0(u)(w)$ と置く。
+$C_0(u)=0$、$dC_0(u)(v)=0$ と
+$u'=K_{00}u+kv$、$v'=K_{01}u+K_{11}v+lw$ から、
+\[
+ \operatorname{Hess}C_0(u)(v,v)=-\frac{l\gamma}{k}
+\]
+を得る。従って $z=Vy$ と置いたとき
+\[
+ C_0\bigl(G\operatorname{diag}(1,t,t^2)z\bigr)
+ =t^2\gamma\left(z_0^2z_2-\frac{l}{2k}z_0z_1^2\right)+O(t^3).
+\]
+$V(s,t)$ の正則な高次項は、この $t^2$ の係数に影響しない。
+また $\det N=t^3\det G\det V$ なので、$S$ の $t^{-1}$ 係数は
+\[
+ \frac{\gamma}{\det G\det V_0}
+ \left(z_0^2z_2-\frac{l}{2k}z_0z_1^2\right),\qquad z=V_0y.
+\]
+
+混合成分を $R=\partial_s\wedge v_U+\partial_t\wedge v_W$ と書けば
+$\Omega=(W\,ds-U\,dt)/(a t)$ である。
+従って $U|_E=-a_0V_0^{-1}PV_0$、$W|_E=a_0V_0^{-1}QV_0$ である。
+射影ベクトル場の外積を $\beta$ と書くと、同次三次式として
+\[
+ \beta(P,Q)(z)=\det(z,Pz,Qz)
+ =-2k\left(z_0^2z_2-\frac{l}{2k}z_0z_1^2\right).
+\]
+また共役による変換は $\beta(V_0^{-1}PV_0,V_0^{-1}QV_0)(y)
+=\beta(P,Q)(V_0y)/\det V_0$ である。
+水平・垂直分解 $S=B-\beta(U,W)/(a t)$ において $B$ は正則なので、
+$t^{-1}$ の係数を比較すると
+\[
+ \frac{\gamma}{\det G}=-2a_0k
+\]
+を得る。正則項 $V^{-1}dV$ は $U|_E,W|_E$ に寄与しないため、
+この比較にも影響しない。
+
+Poincar\'e 留数を $dt/t\wedge\omega$ の順で定義すると、
+$\omega_A=-ds/a_0$ である。
+像曲線の留数は同次座標で
+\[
+ \phi^*\omega_{C_0}
+ =-\frac{\det(u,u',w)}{dC_0(u)(w)}\,ds
+ =-\frac{k\det G}{\gamma}\,ds
+\]
+で与えられるから、先の等式が主張する係数 $-1/2$ を与える。
+この等式は正規化上の有理一形式の等式なので、一般点での証明で全体に成立する。
+$C_0$ のスカラーは残余成分 $S$ の式によって固定されており、
+$A$ を変えずに任意に選んだ定義三次式ではない。
+残余三次式を定数倍すればその留数は逆数倍されるため、
+曲線の同型だけを論じる際に必要なのは非零定数比例である。
+
+最後に降下を確認する。
+既約平面三次曲線の双対化層は自明であり、
+その非零切断を正規化へ引き戻すと、節点では二つの逆像に単純極を持ち、
+尖点では唯一の逆像に二位の極を持つ。
+これは局所的に節点 $xy=0$ で $dx/x=-dy/y$、
+尖点 $y^2=x^3$ の正規化 $x=z^2,y=z^3$ で
+$dx/(2y)=dz/z^2$ と書けば直接従う。
+前系により正規化間の射は同型なので、留数一形式の等式は極因子を一致させる。
+従って特異型が一致し、節点では二つの特別点の組、尖点では一つの特別点が保たれる。
+節点の局所環は二点で値が等しい関数、尖点の局所環は特別点で一次係数が零の関数からなる。
+正規化の同型はこの条件を保つので、$\phi$ は $E\simeq\Gamma$ へ降下する。
+\end{proof}
+
+\begin{corollary}[像層の零次元欠陥の長さ]
+\label{cor:product-singular-cubic-exact-defect}
+前命題の Poisson 構造について、
+命題\ref{prop:product-singular-cubic-flag-conductor}の補正は
+\[
+ \begin{array}{c|ccc|cc}
+ E&a&b&\ell&d&e\\\hline
+ \text{節点型}&0&1&1&3&4\\
+ \text{尖点型}&0&1&2&3&3
+ \end{array}
+\]
+である。
+\end{corollary}
+\begin{proof}
+像写像が曲線の同型に降下するので $b=1$ である。
+節点三次の二つの接線は相異なるから、その双対写像は二つの特別点で値を異にする。
+尖点三次の双対写像は、標準正規化の Gauss 写像
+$[s:t]\mapsto[s^3:-3st^2:2t^3]$ から、特別点 $s=0$ で微分非零と分かる。
+従ってどちらの場合も $a=0$ である。
+既に求めた $(d,e)$ を導手補正式に代入して $\ell$ を得る。
+\end{proof}
+
+
+\subsection{Weierstrass 表示と特異三次曲線上の三次接続}
+
+節点・尖点で必要となる次数三の接続を、三次曲線が退化しても
+分母に判別式を持たない形で記述する。以下で $x=[x_0:a:b]$、
+第二因子のアフィン座標を $(c,d)$ とする。
+線型行列 $M$ の $u=0$ の表示は既知であり、
+Ishitsuka \cite[Remark~4, pp.~70--71]{Ishitsuka2016}に掲載された Galinat の表示に一致する。
+本節では行列式表示自体を新しい構成とはせず、$K$ と組み合わせた単純極接続、
+普遍 Jacobi 恒等式、特異曲線の全パラメーターの被覆を証明する。
+
+
+\begin{proposition}[印付き Weierstrass 三次接続]
+\label{prop:product-weierstrass-cubic-family}
+$u,v,\ell,m\in\CC$、$m\ne0$ とし、
+\[
+ k=\ell^2+u\ell+v,\qquad
+ w=m^2-\ell^3-u\ell^2-v\ell,\qquad
+ F=x_0b^2-a^3-ua^2x_0-vax_0^2-wx_0^3
+\]
+と置く。線型行列
+\[
+ M=\begin{pmatrix}
+ a-\ell x_0&0&-b-mx_0\\
+ mx_0-b&a+(u+\ell)x_0&kx_0\\
+ 0&x_0&-a
+ \end{pmatrix},\qquad
+ K=\begin{pmatrix}
+ a-\ell x_0&-2mx_0&-(u+2\ell)a-kx_0\\
+ b+mx_0&(u+2\ell)a+kx_0&2ma\\
+ 0&a-\ell x_0&b-mx_0
+ \end{pmatrix}
+\]
+に対し $N=\operatorname{adj}(M)K$ とする。このとき
+\[
+ \det M=F,\qquad \det K=2mF,\qquad \det N=2mF^3.
+\]
+$f=F(1,a,b)$ とし、
+\[
+ (N^{-1}dN)_0=\frac{V\,da-U\,db}{f}
+\]
+によって $U,V$ を定義する。次の双ベクトルは大域的な Poisson 構造で、
+三次接続成分 $\mathcal J$ に属する：
+\[
+ \pi=f\,\partial_a\wedge\partial_b+
+       \partial_a\wedge v_U+\partial_b\wedge v_V+
+       B\,\partial_c\wedge\partial_d,
+\]
+\[
+ B=c^2-d+(\ell+u)d^2-(2\ell+u)c^2d
+                 -2mcd^2-(\ell^2+u\ell+v)d^3.
+\]
+ここで $v_T$ は行列 $T$ が第二射影平面に誘導するベクトル場である。
+\end{proposition}
+
+\begin{proof}
+行列式の三式は直接展開で成立する。
+$z\in\{x_0,a,b\}$ に対して
+\begin{equation}
+\label{eq:product-weierstrass-connection-numerator}
+ \Theta_z=
+ \frac{\operatorname{adj}(K)
+  \bigl(F\,\partial_zK-(\partial_zM)\operatorname{adj}(M)K\bigr)}{2mF}
+\end{equation}
+と置くと、分子は各成分ごとに $F$ で割り切れ、
+$\Theta_z$ は $\CC[u,v,\ell,m,m^{-1}]$ 係数の二次斉次行列である。
+また $\operatorname{tr}\Theta_z=0$、
+$x_0\Theta_{x_0}+a\Theta_a+b\Theta_b=0$ である。
+前者は $\det K/\det M=2m$、後者は $M,K$ の一次斉次性からも従う。
+従って $\sum\Theta_z\,dz$ は大域的な
+$\mathfrak{sl}_3$ 値 $\Omega^1_{\PP^2}(3)$ の切断であり、
+$V=\Theta_a|_{x_0=1}$、$U=-\Theta_b|_{x_0=1}$ は大域混合項を与える。
+$N=F M^{-1}K$ を微分すると、この一形式が $F(N^{-1}dN)_0$ に等しい。
+
+表示した $B$ を代入した全 Jacobi 係数は
+$\mathbb Q(u,v,\ell,m)$ 上の恒等式として零となる。
+\texttt{check\_product\_singular\_cubic\_connection.py} は
+式\eqref{eq:product-weierstrass-connection-numerator}の全成分、Euler 水平性、
+大域八十四基底への所属と全 Jacobi 恒等式を厳密な係数演算で検証する。
+これは有限個のパラメーター値での検査ではない。
+
+このパラメーター空間は既約である。一般点では $F$ は滑らか、$N$ は原始で
+次数三、$\pi$ は階数四である。原始性と階数四が非空な開条件であることは、
+下に示す特異点で $N|_{\{F=0\}}\ne0$ および Pfaffian 非零であることからも分かる。
+滑らかな場合の次数三分類により、この稠密開部分は $\mathcal J$ に属する。
+族が $m\ne0$ 全体で正則であることと $\mathcal J$ の閉性から、全点で同じ帰属を得る。
+\end{proof}
+
+\begin{proposition}[特異三次曲線上の全 Picard パラメーター]
+\label{prop:product-singular-cubic-picard-coverage}
+$\varepsilon=1$ を節点型、$\varepsilon=0$ を尖点型とし、
+\[
+ E_\varepsilon:\ x_0b^2-a^3-\varepsilon x_0a^2=0,\qquad
+ \nu_\varepsilon([s:t])=
+ [t^3:t(s^2-\varepsilon t^2):s(s^2-\varepsilon t^2)]
+\]
+と置く。$o=\nu_\varepsilon([1:0])$、$H=\OO_{E_\varepsilon}(1)$ とする。
+命題\ref{prop:product-weierstrass-cubic-family}に
+\[
+ u=\varepsilon,\quad v=0,\quad
+ \ell=\rho^2-\varepsilon,\quad
+ m=\rho(\rho^2-\varepsilon),\qquad
+ \rho(\rho^2-\varepsilon)\ne0
+\]
+を代入した族は、勾配ゲージを加えると、
+\[
+ \eta\in\operatorname{Pic}^0(E_\varepsilon),\qquad
+ \eta=\OO_{E_\varepsilon}\ \text{または}\ \eta^2\ne\OO_{E_\varepsilon}
+\]
+の全てを実現する。
+より正確には、$E_\varepsilon$ の一般点での $N$ の像曲線の正規化表示は
+\begin{equation}
+\label{eq:product-singular-cubic-normalization-image}
+ \Phi_{\varepsilon,\rho}([s:t])=
+ \left[
+ t\{s^2-\rho st+(\rho^2-\varepsilon)t^2\}:
+ (s-\rho t)(s^2-\varepsilon t^2):
+ t^2(s-\rho t)
+ \right].
+\end{equation}
+これは $E_\varepsilon$ の三次埋込みを与え、その偏極 $L$ に対して
+\[
+ L=\OO_{E_\varepsilon}(2o+P),\qquad
+ \eta=LH^{-1}=\OO_{E_\varepsilon}(P-o),\qquad
+ P=\nu_\varepsilon([\rho:1])=[1:\ell:m].
+\]
+また、この族の他方の純粋三次曲線も被約既約であり、
+$E_\varepsilon$ と同じ節点型または尖点型である。
+\end{proposition}
+
+\begin{proof}
+$\Phi$ の三成分は線型独立である。
+$t=0$ では第二成分が $s^3$、$t\ne0$ で第三成分が零なら $s=\rho t$ で、
+第一成分は $(\rho^2-\varepsilon)t^3\ne0$ となる。従って基点はない。
+直接乗算で $M(\nu_\varepsilon)\Phi=0$ であり、さらに $N(\nu_\varepsilon)$ の第一列は
+\[
+ -2st^2(s+\rho t)(s^2-\varepsilon t^2)\,\Phi
+\]
+に等しい。他の列も $\Phi$ と平行であるから、
+式\eqref{eq:product-singular-cubic-normalization-image}は一般点で $N$ の像を表す。
+
+節点の場合、正規化上の二点 $s/t=\pm1$ を同一視する。
+$H$ の切断の貼合せ条件は $q(1)=q(-1)$ であるのに対し、
+$\Phi$ の三成分は
+\[
+ q(1)=\lambda q(-1),\qquad
+ \lambda=\frac{\rho-1}{\rho+1}
+\]
+を満たす。この条件を満たす三次式の空間は三次元なので、
+三成分はその全切断空間を与える。
+従って $\Phi$ は対応する可逆層の完全線型系であり、節点を保つ三次埋込みとなる。
+$\lambda$ は $\operatorname{Pic}^0(E_1)\simeq\mathbb G_m$ の座標で、
+$\rho\notin\{0,1,-1\}$ の範囲は
+$\lambda\in\mathbb G_m\setminus\{1,-1\}$ に一致する。
+$\rho=\infty$ に対応する自明な偏極差 $\lambda=1$ は勾配ゲージで実現する。
+残る $\lambda=-1$ は唯一の非自明な二等分点であり、本命題の条件から除かれている。
+
+尖点の場合は $s/t=0$ の一次近傍を用いる。
+$H$ の条件は $q'(0)=0$ であり、$\Phi$ の条件は
+\[
+ q'(0)=\beta q(0),\qquad \beta=-\rho^{-1}.
+\]
+これも三次元の全切断空間を与える。
+$\operatorname{Pic}^0(E_0)\simeq\mathbb G_a$ の全非零点が
+$\rho\ne0$ で得られ、$\beta=0$ は勾配ゲージで得られる。
+これらの貼合せは正規化と導手の局所記述から従い、
+特異点で非可逆な rank-one torsion-free 層を含む主張ではない。
+貼合せ条件により写像は $E_\varepsilon$ に降下する。
+三切断が独立で引き戻した次数が三なので、像は三次曲線で写像の次数は一である。
+有限双有理写像の源と像はともに算術種数一であり、その構造層の差の長さは零となる。
+従ってこの写像は像への同型、すなわち閉埋込みである。
+
+偏極の符号は第三座標の零因子から直接決まる。
+$t^2(s-\rho t)$ は $2o+P$ を与え、$H=\OO(3o)$ なので表示した $\eta$ を得る。
+ここで $M:\OO(-1)^3\to\OO^3$ を列ベクトルに作用させる規約では、
+余核は $H\eta^{-1}$、従って正規化した余核パラメーターは $\eta^{-1}$ である。
+行ベクトルを使う行列式表示の対応から符号を転用していない。
+なお、任意の $\eta\in\operatorname{Pic}^0(E_\varepsilon)$ に対し
+$\eta(o)$ の唯一の切断は長さ一の有効 Cartier 因子を持つため、
+その零点は必ず滑らかな点 $P$ である。従って $P\mapsto\OO(P-o)$ の全域性は
+Riemann--Roch からも確認できる。
+
+最後に、第二因子の斉次座標を $[z:c:d]$ とし、
+\[
+ C=c+\rho d,\qquad W=z+\rho c,\qquad D=d
+\]
+と変換すると、命題\ref{prop:product-weierstrass-cubic-family}の $B$ の斉次化は
+\begin{equation}
+\label{eq:product-singular-cubic-otherpure}
+ B=C^2(W-\rho C)+D(\varepsilon C^2-W^2)
+\end{equation}
+となる。この座標変換は常に可逆である。
+$\varepsilon=1$ では二次接錐 $C^2-W^2$ は異なる二直線である。
+$\rho\ne\pm1$ なので、$D$ の係数と定数項は互いに素であり、
+$D$ に関する一次式として $B$ は既約である。
+$\varepsilon=0$ でも同じ互いに素の議論が使え、
+二次項 $-W^2$ と三次項 $-\rho C^3$ により尖点となる。
+従って各々、元の $E_\varepsilon$ と同型な既約三次曲線である。
+勾配の場合には $B=F(y)$ なので結論は明らかである。
+検証コードは像の列の恒等式、切断の基底、貼合せと
+式\eqref{eq:product-singular-cubic-otherpure}を全パラメーターについて再現する。
+\end{proof}
+
+\begin{proposition}[節点・尖点を持つ局所的に唯一の三次接続成分]
+\label{prop:product-singular-cubic-smooth-points}
+命題\ref{prop:product-weierstrass-cubic-family}の
+$(u,v,\ell,m)=(1,0,3,6)$ と $(0,0,1,1)$、および
+$F=x_0b^2-a^3-x_0a^2$ と $F=x_0b^2-a^3$ の二つの勾配点では、
+全 Poisson 概型は滑らかな十九次元であり、$\mathcal J$ が唯一の通過成分である。
+純粋成分 $A$ への射影はこれらの点で滑らかであり、
+固定した $A$ 上のファイバーは滑らかな九次元である。
+\end{proposition}
+
+\begin{proof}
+全 Jacobi 微分を $J_{\rm Jac}$、その最初の十列を除いたものを
+$J_{A\text{-fix}}$ とする。四パラメーター族の方向・スカラー方向・
+十六群作用方向からなる微分を $D$ とすると、整数化後に
+$J_{\rm Jac}D=0$ であり、次の階数と非零小行列式を得る。
+小行列式の値は $\mathbb F_{101}$ で表示する。
+\[
+\begin{array}{c|ccc|c}
+ &\operatorname{rk}J_{\rm Jac}&\operatorname{rk}J_{A\text{-fix}}&
+   \operatorname{rk}D&(\det J_{\rm Jac}',\det J_{A\text{-fix}}',\det D')\\\hline
+ (1,0,3,6)&65&65&19&(14,54,80)\\
+ (0,0,1,1)&65&65&19&(29,17,34)
+\end{array}
+\]
+二点の混合階数はそれぞれ八、六である。
+さらに $D$ の純粋 $A$ 成分の階数は十である。
+従って全接空間は十九次元、固定 $A$ の接空間は九次元となる。
+これらの点は既知の十九次元既約成分 $\mathcal J$ に属するので、
+接空間の上界と局所次元の下界が一致し、全 Poisson 概型での滑らかさと唯一性が従う。
+$A$ への微分の全射性から、射影と固定ファイバーについての結論も得る。
+
+二つの勾配点では、$(J_{\rm Jac},J_{A\text{-fix}})$ の階数は同じく $(65,65)$ で、
+小行列式は節点が $(18,45)$、尖点が $(72,12)$ である。
+勾配の全十係数変形により $A$ 射影は全射となる。
+接空間階数は有理数上でも直接確認している。
+混合階数はそれぞれ八、六である。
+同じ局所次元論を適用すればよい。
+
+これらは特異純粋成分上の有限個の点とその開近傍に関する局所証明書である。
+特異な全次数三ゲージの尽性は、像曲線・Picard パラメーターの幾何的分類と
+命題\ref{prop:product-singular-cubic-picard-coverage}を用いて別に証明する。
+\end{proof}
+
+\subsection{被約既約な純粋曲線を持つ全構造の尽性}
+\begin{theorem}[特異既約三次曲線の次数三分岐の尽性]
+\label{thm:product-singular-cubic-gauge-exhaustive}
+$\pi=A+R+B$ を $\PP^2\times\PP^2$ 上の一般階数四の Poisson 構造とし、
+$A$ の零曲線が節点または尖点を持つ被約既約三次曲線 $E$ であるとする。
+混合接続の原始ゲージの次数が三なら、$\pi\in\mathcal J$ である。
+この場合 $B\ne0$ であり、その零曲線も $E$ と同じ特異型の既約三次曲線である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:product-singular-cubic-residue-differential}により、像写像は閉埋込み $\phi:E\to\PP^2$ に延長する。
+$H=\OO_E(1)$、$L=\phi^*\OO(1)$、$\eta=L H^{-1}$ と置く。
+
+$\eta=\OO_E$ の場合、$H^0(E,H)$ の基底を変えることで、
+定数左行列により $\phi$ を元の平面埋込みと一致させられる。
+命題\ref{prop:product-cubic-gradient-boundary}の
+\[
+ N_0=fI-x(\nabla f)^t
+\]
+は、同じ一般点の像直線と接線旗を持つ。
+補題\ref{lem:product-cubic-gauge-lattice-uniqueness}により、
+元の接続はこの勾配接続の定数共役である。
+命題\ref{prop:product-cubic-gradient-boundary}は特異式も含む任意の三次式について Poisson 構造を与え、
+その構造は $\mathcal J$ に属する。
+命題\ref{prop:product-smooth-pure-unique-extension}の一意性から元の $\pi$ と一致する。
+この場合、他方の純粋三次も座標変換と非零定数倍を除いて $f$ である。
+
+$\eta\ne\OO_E$ の場合、被約既約曲線に対する
+命題\ref{prop:product-cubic-gauge-factorization}により
+\[
+ N=\operatorname{adj}(M)J_1,
+ \qquad \operatorname{coker}_0(M)=\eta^{-1},\quad
+ \operatorname{coker}_0(J_1)=\eta^2\ne\OO_E
+\]
+と書ける。ここで $\operatorname{coker}_0$ は $\OO(-2)^3\to\OO(-1)^3$ の余核を表す。
+命題\ref{prop:product-singular-cubic-picard-coverage}により、
+このような全ての $\eta$ は、印付き Weierstrass 族の許されたパラメーターから得られる。
+対応する三次ゲージの一般点の像写像が誘導する偏極も $L$ である。
+$L$ の完全線型系による二つの閉埋込みは定数左行列で移るから、
+格子の一意性により二つの接続は定数共役で一致する。
+命題\ref{prop:product-weierstrass-cubic-family}の族は $\mathcal J$ に属し、
+同じ $A,R$ を持つ構造を与えるので、他方の純粋成分の一意性から元の $\pi$ に等しい。
+同族の明示的な第二純粋式は非零で、節点の場合は既約節点三次、
+尖点の場合は既約尖点三次である。
+座標変換と非零スカラー倍を戻せば、結論を得る。
+\end{proof}
+
+\begin{theorem}[被約既約な純粋三次曲線を持つ全構造の帰属]
+\label{thm:product-integral-pure-exhaustive}
+$\PP_x^2\times\PP_y^2$ 上の Poisson 構造 $\pi=A+R+B$ において、
+$A$ の零曲線が被約既約なら
+\[
+ \pi\in\mathcal S\ \cup\ \mathcal P_{\rm net}\ \cup\ \mathcal H_x\ \cup\ \mathcal J.
+\]
+特に $B=0$ かつ一般 Poisson 階数が四なら、$\pi\in\mathcal H_x$ である。
+因子を交換した場合の帰属先は
+$\mathcal S\cup\mathcal P_{\rm net}\cup\mathcal H_y\cup\mathcal J$ である。
+\end{theorem}
+\begin{proof}
+滑らかな場合は定理\ref{thm:product-smooth-pure-exhaustive}で証明済みである。
+節点・尖点の場合も、$R=0$ は $\mathcal S$ に属し、
+一般階数二以下は既証の階数二尽性、特に
+定理\ref{thm:product-irreducible-pure-net}と一方純粋成分零の場合の還元により尽くされる。
+以下 $R\ne0$、一般階数四とする。
+定理\ref{thm:product-singular-irreducible-rankfour-reduction}により、
+次数二では $\mathcal H_x$ に属し、残るのは次数三だけである。
+次数三には前定理を適用する。
+
+$B=0$、一般階数四の場合、分離構造もネットも該当しない。
+次数三では前定理により $B\ne0$ なので、$\mathcal H_x$ だけが残る。
+最後に $\mathcal J$ は既証の因子交換不変性を持つため、
+因子交換した結論も成立する。
+\end{proof}
+
+\begin{remark}[特異点の役割と適用範囲]
+特異点で $N$ の全成分が消えることは許される。
+この証明は Smith 型の全点での一定性を用いず、
+導手による有限長補正と双対化一形式の極因子を用いる。
+一般点の旗を固定した後の格子は反射的延長で一意であり、
+Poisson 条件はその旗の像写像が特異曲線自身へ降下することを強制する。
+本定理で新しく尽くしたのは被約既約な特異純粋三次曲線の分岐であり、
+両純粋三次式がそれぞれ可約・非被約または零の場合は含まない。
+\end{remark}
