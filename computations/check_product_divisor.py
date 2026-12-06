@@ -65,3 +65,31 @@ singular={U:-1,V:0,A:-1,B:0}
 assert res.subs(singular)==0
 assert all(s.diff(res,w).subs(singular)==0 for w in (U,V,A,B))
 print('monopole Pfaffian=resultant; non-SNC singular point verified')
+
+# A pure factor of the special monopole divisor does not persist in the
+# general four-dimensional family. Coefficients prove this over C, without
+# inferring absolute irreducibility from rational polynomial factorization.
+from check_product import monopole_family
+ct,cr,ck,cl=s.symbols('ct cr ck cl')
+variables=(U,V,A,B)
+def expression(polynomial):
+    return sum(c*s.prod(w**e for w,e in zip(variables,exponents))
+               for exponents,c in polynomial.items())
+matrices=[s.Matrix([[expression(p.get((0,2),{})),expression(p.get((0,3),{}))],
+                    [expression(p.get((1,2),{})),expression(p.get((1,3),{}))]])
+          for p in monopole_family()]
+general=sum((c*m for c,m in zip((ct,cr,ck,cl),matrices)),s.zeros(2))
+determinant=s.Poly(s.expand(general.det()),*variables)
+x0,x1,x2,y0,y1,y2=s.symbols('x0 x1 x2 y0 y1 y2')
+assert all(i+j<=3 and m+n<=3 for (i,j,m,n),c in determinant.terms())
+H=s.expand(sum(c*x0**(3-i-j)*x1**i*x2**j*y0**(3-m-n)*y1**m*y2**n
+               for (i,j,m,n),c in determinant.terms()))
+py=s.Poly(H,y0,y1,y2);px=s.Poly(H,x0,x1,x2)
+assert s.expand(py.coeff_monomial(y0**3)+x0*(ct*x0-cl*x2)**2)==0
+assert s.expand(py.coeff_monomial(y1**3)+ct*x2**2*(ct*x0-cl*x2))==0
+assert s.expand(py.coeff_monomial(y2**3)
+                -ct*x2*(ck*x1**2+cr*x0*x1+ct*x0**2))==0
+assert s.expand(px.coeff_monomial(x0**3)+ct**2*y0**3)==0
+assert s.expand(px.coeff_monomial(x2**3)
+                -(ck*y2+cl*y1)*(ck*y0**2+cr*y0*y1+ct*y1**2))==0
+print('general monopole family: five coefficient identities exclude pure factors when ct*ck!=0')

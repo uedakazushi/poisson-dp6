@@ -71,7 +71,7 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product.py --full-model` | 84基底、独立160 Jacobi二次式、2480項、十一の追加成分の証明書、一般二重の二次障害。標準Pythonのみ |
 | `python computations/check_product_supports.py` | 混合rank2支持の線形全解表、affine一変数例外、共鳴λ=2,−1の核 |
 | `python computations/check_product_double.py` | 任意関数としての普遍横断一次変形の全四恒等式を独立検証 |
-| `python computations/check_product_divisor.py` | 全行列変数による余因子・Jacobi・Pfaffian恒等式、Gaussian rank36、monopole resultant |
+| `python computations/check_product_divisor.py` | 全行列変数による余因子・Jacobi・Pfaffian恒等式、Gaussian rank36、monopole resultantと一般族の純粋因子排除 |
 | `python computations/check_casimir_obstruction.py` | imJ=対角∧³sl3のQQ前像、全二次障害消失、非零三次障害 |
 | `python computations/check_cube_certificates.py /path/to/nc-birat-3folds` | HEAD=6887c8af698515785ae5da06bbb70f0abe75879bを確認し、印刷8小行列式を再現 |
 
