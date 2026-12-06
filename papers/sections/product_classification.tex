@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.23. 四次元積の現在の成分分類と変形論。
+% 2026-12-06 / v0.24. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1066,9 +1066,36 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_singular_pure_classification}
 \input{sections/product_tangent_conic_monodromy}
 \input{sections/product_residual_monodromy}
+\input{sections/product_regular_unipotent}
+\input{sections/product_signed_monodromy}
 \input{sections/product_unipotent_lines}
+\input{sections/product_nilpotent_centralizer}
 \input{sections/product_semisimple_open}
 \input{sections/product_semisimple_zero}
+
+\begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
+\label{cor:product-conic-line-finite-monodromy-reduction}
+第一純粋成分の零因子が滑らかな二次曲線とその割線または接線である
+一般階数四のPoisson構造を考える。
+二次曲線meridianの射影モノドロミー $[T]$ の位数が一または二でなければ、
+その構造は本稿で認定した既約成分のいずれかに属する。
+従って、この純粋曲線型で未分類の構造が存在するなら
+\[
+ [T]=[I]\quad\text{または}\quad
+ [T]=[\operatorname{diag}(1,1,-1)]
+\]
+に限られる。水平残余三次式の重複度とゲージ次数の追加仮定は不要である。
+\end{corollary}
+\begin{proof}
+$T^2$ に複数の異なる固有値があれば、
+系\ref{cor:product-conic-line-multiple-square-eigenvalues}を適用する。
+そうでなければ、射影Jordan型は $I$、$\operatorname{diag}(1,1,-1)$、
+$J_2(1)\oplus1$、$J_3(1)$、$J_2(1)\oplus(-1)$ の五つである。
+最後の三型は、それぞれ系\ref{cor:product-unipotent-J2-exhaustive}、
+定理\ref{thm:product-regular-unipotent-exhaustive}、
+定理\ref{thm:product-signed-jordan-exhaustive}で全帰属を得た。
+残る二型は半単純で、射影位数は一または二である。
+\end{proof}
 
 \begin{corollary}[少なくとも四十三の成分]
 \label{cor:product-components}

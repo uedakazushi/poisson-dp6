@@ -1,0 +1,279 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.24. 冪零水平自己準同型と階数一中心化環の分類。
+
+\subsection{階数一冪零行列の中心化環に入る接続}
+\label{sec:product-nilpotent-centralizer}
+
+$D=C+L$ は滑らかな二次曲線と割線または接線の和で、
+$f=ab-1$ または $f=b-a^2$ とする。
+$\omega=d\log f$ と置く。
+この節では接続 $\Omega$ が、ある非零定数階数一冪零行列と可換である場合を扱う。
+この仮定がモノドロミーから従うための入力は、
+命題\ref{prop:product-conic-line-constant-nilpotent}である。
+
+\begin{lemma}[大域的な捩れ閉一形式]
+\label{lem:product-global-twisted-oneforms}
+大域射影ベクトル場の係数
+\[
+ U=x_2+ax_0+bx_4+a^2x_6+abx_7,\qquad
+ V=x_3+bx_1+ax_5+abx_6+b^2x_7
+\]
+から $\theta=(V\,da-U\,db)/f$ を作る。
+方程式
+\[
+ d\theta+\lambda\omega\wedge\theta=0
+\]
+の解空間は、$\lambda\notin\{1,-1/2\}$ なら $\CC\omega$ である。
+$\lambda=1$ では、解はちょうど $\theta=dg/f$、$\deg g\le2$ であり、
+定数を除いた五次元空間となる。
+$\lambda=-1/2$ の三次元解空間は、$\omega$ と次の二形式で張られる：
+\[
+\begin{array}{c|cc}
+ f & f\theta_1&f\theta_2\\\hline
+ ab-1 &(ab-2)\,da-a^2\,db&b^2\,da-(ab-2)\,db\\
+ b-a^2&b\,da-\frac a2\,db&ab\,da-(a^2-\frac b2)\,db.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+方程式は多項式恒等式
+\[
+ f(U_a+V_b)+(\lambda-1)(f_aU+f_bV)=0
+\]
+と同値である。
+割線型での係数比較は
+\[
+\begin{gathered}
+ (2\lambda+1)x_6=(2\lambda+1)x_7=0,\qquad
+ (\lambda-1)x_4=(\lambda-1)x_5=0,\\
+ x_0+x_1=0,\qquad
+ (\lambda-1)x_3-3x_6=0,\qquad
+ (\lambda-1)x_2-3x_7=0
+\end{gathered}
+\]
+を与える。接線型では
+\[
+\begin{gathered}
+ (2\lambda+1)x_6=(2\lambda+1)x_7=(\lambda+2)x_7=0,\\
+ (1-2\lambda)x_0-x_1=0,\qquad x_0+\lambda x_1=0,\\
+ 2(1-\lambda)x_4+(\lambda+2)x_6=0,\qquad
+ (\lambda-1)(2x_2-x_5)=(\lambda-1)x_3=0
+\end{gathered}
+\]
+となる。これらを解けば表示した空間を得る。
+$\lambda=1$ の場合は $U_a+V_b=0$ であり、射影場の二次項が消えるので、
+$U=-g_b,V=g_a$、$\deg g\le2$ となる。
+\end{proof}
+
+\begin{proposition}[中心化環と整数共鳴の二つの形]
+\label{prop:product-rankone-centralizer-reduction}
+接続 $\Omega$ が非零定数階数一冪零行列と可換で、射影モノドロミーが
+$J_2(1)\oplus1$ であるとする。
+\[
+ H=\operatorname{diag}(1/3,1/3,-2/3),\quad
+ N=E_{01},\quad P=E_{02},\quad Q=E_{21}
+\]
+と置く。定数共役後、次のいずれかが成り立つ。
+\begin{enumerate}
+\item $\Omega=M\omega$、$M$ は定数である。
+\item $\Omega=(H+uN)\omega+P\,dg/f$、$\deg g\le2$、$u\ne0$。
+\item $\Omega=(-H+uN)\omega+Q\,dg/f$、$\deg g\le2$、$u\ne0$。
+\end{enumerate}
+第一の場合は二次曲線に対数的であり、既証の C-log 分類に属する。
+\end{proposition}
+\begin{proof}
+冪零行列を $N$ とすれば、その跡零中心化環は
+$\CC H+\CC N+\CC P+\CC Q$ である。
+従って
+\[
+ \Omega=\rho H+\eta N+\theta P+\kappa Q
+\]
+と書ける。平坦性と $[H,P]=P,[H,Q]=-Q,[P,Q]=N$ から
+\[
+ d\rho=0,\qquad d\theta+\rho\wedge\theta=0,\qquad
+ d\kappa-\rho\wedge\kappa=0,\qquad d\eta+\theta\wedge\kappa=0
+\]
+を得る。前補題の $\lambda=0$ により $\rho=r\omega$ である。
+定数基底を $(y_1,y_2,y_0)$ の順に並べると中心化環は三角行列となる。
+対角接続の指数から、射影モノドロミーが単一固有値を持つためには $r\in\mathbb Z$ が必要である。
+
+$r\ne\pm1$ なら前補題より $\theta,\kappa$ は共に $\omega$ の定数倍である。
+従って $d\eta=0$ であり、再び前補題から $\eta$ も $\omega$ の定数倍となる。
+これは第一の場合である。
+
+$r=1$ なら $\theta=dg/f$、$\kappa=k\omega$ である。
+$d\theta=-\omega\wedge\theta$ を用いると
+$\eta=u\omega-k\theta$ となる。
+この接続は
+\[
+ \operatorname{Ad}(\exp(kQ))\bigl((H+uN)\omega+P\,dg/f\bigr)
+\]
+に等しいので、定数共役により第二の場合となる。
+$r=-1$ なら同様に $\theta=k\omega$、$\kappa=dg/f$、
+$\eta=u\omega+k\kappa$ であり、$\exp(kP)$ による定数共役で第三の場合となる。
+
+第二・第三の場合、それぞれ $K=P,Q$ とし $M=H+uN,-H+uN$ と置けば、
+$[M,K]=K$、$K^2=0$、$[N,K]=0$ である。
+\[
+ G=I+(g/f)K,\qquad
+ \Omega=G^{-1}dG+G^{-1}MG\,\omega
+\]
+が成り立つ。$\exp(-2\pi iM)$ はスカラー行列と
+$I-2\pi iuN$ の積なので、非自明な射影 $J_2$ 条件はちょうど $u\ne0$ である。
+\end{proof}
+
+\begin{proposition}[正の整数共鳴の全帰属]
+\label{prop:product-rankone-positive-resonance}
+前命題の第二の場合で Poisson 階数が四なら、割線型では C-log 型に属する。
+接線型では C-log 型、または
+\[
+ \Omega=(H+uN)\omega-\kappa P\,da/f,\qquad
+ B=A_0y_1^2y_2,\qquad u\kappa\ne0
+\]
+に限られる。$A_0$ は零でもよい。
+この接線型の全点は $\mathcal W_{1,x}\cap\mathcal W_{2,x}$ に属する。
+$A_0\ne0$ では水平残余は相異なる三直線、$A_0=0$ では二重直線と別の直線である。
+\end{proposition}
+\begin{proof}
+水平残余 $S$ は $N$ に不変である。接続も $N$ と可換なので
+$\beta(U,V)$ も不変であり、$B$ は二変数三次式 $F_3(y_1,y_2)$ となる。
+$\beta(H,P)=-y_1y_2^2$、$\beta(N,P)=0$ より
+\[
+ S=B+\frac{\{f,g\}}f y_1y_2^2,\qquad
+ \{f,g\}=f_ag_b-f_bg_a.
+\]
+$H$ の二変数三次式上の重みは順に $1,0,-1,-2$ である。
+水平性の係数比較から
+\[
+ B=A_0y_1^2y_2+B_0y_1y_2^2,\qquad
+ B_0f+\{f,g\}=\kappa\in\CC
+\]
+を得る。
+割線型では $\{f,g\}=bg_b-ag_a$ の定数項と $ab$ 項が零であるから、
+$B_0=\kappa=0$、$g=\lambda f+\mu$ となり、定数対数型である。
+接線型の二次以下の係数比較は
+$B_0=0$、$g=-\kappa a+\lambda f+\mu$ を与える。
+$\lambda f$ は定数共役で除き、$\mu$ は接続に寄与しない。
+$\kappa=0$ は再び C-log 型なので、残りが表示した族である。
+
+$A_0\ne0$ での帰属は命題\ref{prop:product-unipotent-w-membership}による。
+接続を固定して $A_0$ を零へ動かすと全ての Jacobi 方程式が保たれる。
+二つの既約成分は閉集合なので、$A_0=0$ の全点もその交わりに含まれる。
+このとき $S=(\kappa/f)y_1y_2^2\ne0$ なので階数四である。
+\end{proof}
+
+\begin{proposition}[負の整数共鳴の全帰属]
+\label{prop:product-rankone-negative-resonance}
+命題\ref{prop:product-rankone-centralizer-reduction}の第三の場合で
+Poisson 階数が四なら、次のいずれかに属する。
+\begin{enumerate}
+\item C-log 型。
+\item 割線型で、定数座標変更と全体の定数倍の後
+\[
+ \Omega=(-H+uN)\omega+Q\,d(a^j)/f,\qquad
+ B=-uj\,y_1^2y_2,\qquad j=1,2,\quad u\ne0.
+\]
+この族は $\mathcal W_{j,x}$ に属する。
+\item 接線型で
+\[
+ \Omega=(-H+uN)\omega+\sigma Q\,da/f,\qquad
+ B=0,\qquad u\sigma\ne0.
+\]
+この族は $\mathcal W_{1,x}\cap\mathcal W_{2,x}$ に属し、水平残余は三重直線である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+正の共鳴と同様に、$B$ は $N$ に不変である。
+$J=\{f,g\}$ と書けば
+\[
+ \beta(-H,Q)=0,\qquad\beta(N,Q)=-y_1^3,\qquad
+ S=B+\frac{uJ}{f}y_1^3.
+\]
+二変数三次式に対する $-H$ の重みと、$Q=y_1\partial_{y_2}$ の作用を比較すると、
+水平性は正確に
+\begin{equation}\label{eq:product-negative-resonance-polynomial}
+ B=\nu y_1^2y_2+h y_1^3,\qquad uJ-\nu g+hf=\kappa\in\CC
+\end{equation}
+となる。
+
+割線型では $J=bg_b-ag_a$ であり、次数二以下の多項式空間上で半単純である。
+重み零空間は $\langle1,f\rangle$、非零重みは $\pm1,\pm2$ で、
+その各固有空間は $a,b,a^2,b^2$ のいずれかで張られる。
+$\nu=0$ なら $h=\kappa=0$、$g\in\langle1,f\rangle$ であり、$S=0$ となるので階数四ではない。
+$\nu\ne0$ では $g$ の $\langle1,f\rangle$ 成分を定数と定数共役で除く。
+残りが零なら C-log 型であり、非零なら $g=ka^j$ または $kb^j$、$j=1,2$ である。
+source の二座標交換と全体の定数倍、$(a,b)\mapsto(sa,s^{-1}b)$ により
+$g=a^j$、$\nu=-uj$、$h=0$ とできる。
+
+この割線型の帰属を実際の Poisson 変形で示す。
+$h_x=a\partial_a-b\partial_b$ と置き、
+\[
+ K_t=(tc-uc^2)\partial_c+((t+1)d-ucd)\partial_d
+\]
+を用いて
+\begin{equation}\label{eq:product-negative-secant-W-deformation}
+ \pi_t=(ab-1)\partial_a\wedge\partial_b
+       +jcd(t-uc)\partial_c\wedge\partial_d
+       -h_x\wedge K_t
+       +ja^{j-1}\partial_b\wedge(c\partial_d)
+\end{equation}
+とする。これは全ての $t$ に対する Poisson 族で、$t=0$ が求める構造である。
+$t\ne0$ なら第二因子の射影変換
+\[
+ c'=\frac{c}{t-uc},\qquad d'=\frac{d}{t-uc}
+\]
+により、$K_t$ は $tc'\partial_{c'}+(t+1)d'\partial_{d'}$ に、
+$c\partial_d$ は $c'\partial_{d'}$ に、第二純粋成分は
+$jt c'd'\partial_{c'}\wedge\partial_{d'}$ に移る。
+従って式\eqref{eq:product-negative-secant-W-deformation}は既存の代表
+$\eta_{j,t}$ と同値であり、$\mathcal W_{j,x}$ に属する。
+閉包により $t=0$ でも同じ帰属を得る。
+
+接線型では $J=-\partial_a g-2a\partial_b g$ で、次数二以下の空間上で冪零である。
+$\nu\ne0$ なら $uJ-\nu$ は可逆で、$f$ と $1$ は $J$ の核に属するので、
+式\eqref{eq:product-negative-resonance-polynomial}は $g\in\langle1,f\rangle$ を強制する。
+これは C-log 型である。
+$\nu=0$ の係数比較から $h=0$、$g=\sigma a+\lambda f+\mu$、$\kappa=-u\sigma$ となる。
+定数共役後に $g=\sigma a$ とすれば第3項を得る。
+$S=-u\sigma y_1^3/f$ なので階数四の条件は $u\sigma\ne0$ である。
+
+最後の族を二つの W 成分へ同時に帰属させる。
+$j=1,2$ に対して
+\[
+ f_t=b+t^2b^2-a^2,\quad p_t=1+2t(a+tb),\quad
+ g_{j,t}=\sigma\frac{p_t^j-1}{2jt},\quad\nu_t=-2jut
+\]
+と置く。$g_{j,t}$ は $t=0$ でも定義される多項式で、$g_{j,0}=\sigma a$ である。
+$H_{f_t}=(1+2t^2b)\partial_a+2a\partial_b$ に対し
+\[
+ H_{f_t}(g_{j,t})=\sigma+2jtg_{j,t},\qquad
+ u\{f_t,g_{j,t}\}-\nu_tg_{j,t}=-u\sigma
+\]
+が成り立つ。
+従って $\Omega_t=(-H+uN)d\log f_t+Q\,dg_{j,t}/f_t$、
+$B_t=\nu_t y_1^2y_2$ は全ての $t$ に対する大域 Poisson 族を定める。
+$t\ne0$ では $f_t$ は割線型である。実際に
+\[
+ a'=1+2t(a+tb),\qquad b'=1+2t(-a+tb)
+\]
+とし、Poisson 双ベクトル全体を $1/(2t)$ 倍すると、第一純粋成分は
+$(a'b'-1)\partial_{a'}\wedge\partial_{b'}$ となる。
+接続と第二純粋成分は、上の割線型で
+$g'=(2\sigma t/j)(a')^j$、$B'=-ju y_1^2y_2$ とした表示に移る。
+従って $j=1$ は $\mathcal W_{1,x}$、$j=2$ は $\mathcal W_{2,x}$ に帰属する。
+$t=0$ への閉包により、両成分への帰属が従う。
+\end{proof}
+
+\begin{corollary}[射影 $J_2$ モノドロミーの全帰属]
+\label{cor:product-unipotent-J2-exhaustive}
+第一純粋曲線が滑らかな二次曲線と割線または接線の和である階数四 Poisson 構造を考える。
+射影モノドロミーが $J_2(1)\oplus1$ なら、その構造は本稿で認定した成分に属する。
+水平残余の三次式が被約であるという仮定も、初期ゲージ次数の仮定も必要ない。
+より具体的には、C-log 型または $\mathcal W_{1,x}\cup\mathcal W_{2,x}$ に属し、
+接線型の非対数部分は全て $\mathcal W_{1,x}\cap\mathcal W_{2,x}$ に含まれる。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:product-conic-line-constant-nilpotent}により、モノドロミーの冪単部分の対数は
+非零定数階数一冪零行列となり、接続はその中心化環に入る。
+命題\ref{prop:product-rankone-centralizer-reduction}と正負二つの共鳴の分類を適用する。
+\end{proof}

@@ -1,0 +1,268 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.24. 符号付きJordanモノドロミーの対数性と全帰属。
+
+\subsection{符号付きJordan型の対数性と全帰属}
+\label{sec:product-signed-monodromy}
+
+非自明な二次元Jordanブロックと、それとは異なる固有値の一次元ブロックを
+持つ場合には、二乗の固有値による大域分解を仮定せずに対数性を証明できる。
+特に、ここで射影型 $J_2(1)\oplus(-1)$ を処理する。
+
+\begin{lemma}[階数二の非対数接続とスカラーモノドロミー]
+\label{lem:product-ranktwo-connection-nonlog}
+二変数円板の座標を $(t,s)$ とし、平坦な階数二接続を
+\[
+ \Omega=\frac{P(t,s)\,dt+Q(t,s)\,ds}{t}
+\]
+と書く。ただし $P,Q$ は正則である。
+$Q(0,s)$ が恒等的に零でなければ、$t=0$ の一般点における
+横断モノドロミーはスカラーである。
+\end{lemma}
+\begin{proof}
+$P=\sum_{j\ge0}P_j(s)t^j$, $Q=\sum_{j\ge0}Q_j(s)t^j$ と展開する。
+平坦性は
+\[
+ -tP_s+tQ_t-Q+[P,Q]=0
+\]
+であり、定数項は $[P_0,Q_0]=Q_0$ である。
+$Q_0\ne0$ の点の近傍に制限する。
+二次元ではこの関係により $P_0$ の固有値は $\rho+1,\rho$ であり、
+$Q_0$ は対応する二固有直線の間の非零写像である。
+従って $s$ に正則に依存する基底変更で
+\[
+ P_0=\begin{pmatrix}\rho+1&0\\0&\rho\end{pmatrix},
+ \qquad Q_0=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\]
+とできる。この基底変更は $Q_1$ を変えるが、単純極条件を保つ。
+次数一の式は
+\[
+ -\rho'(s)I_2+[P_0,Q_1]+[P_1,Q_0]=0.
+\]
+その跡から $\rho'=0$、対角成分から $(P_1)_{21}=0$ を得る。
+
+$s$ を固定し、横断接続を正則ゲージで $P_0\,dt/t$ に移す方程式を考える。
+基本解を $H(t)t^{-P_0}$、$H(t)=I+\sum_{n\ge1}H_nt^n$ と置くと
+\[
+ (nI+\operatorname{ad}P_0)H_n
+ =-P_n-\sum_{j=1}^{n-1}P_jH_{n-j}.
+\]
+$n=1$ での唯一の障害は右辺の $(2,1)$ 成分であり、上で零と示した。
+このとき $(H_1)_{21}=0$ と選べる。
+$n\ge2$ では作用素は可逆であり、その逆の大きさは $O(n^{-1})$ なので、
+通常のFuchs優級数法により得られる $H$ は収束する。
+従って横断モノドロミーは
+\[
+ \exp(-2\pi iP_0)=e^{-2\pi i\rho}I_2
+\]
+と共役であり、スカラーである。
+\end{proof}
+
+\begin{proposition}[二固有値の非自明Jordan型は二次曲線に対数的]
+\label{prop:product-jordan-distinct-eigenvalue-logarithmic}
+$D=C+L$ は滑らかな二次曲線とその割線または接線とし、
+$\Omega\in H^0(\PP^2,\Omega^1(D))\otimes\mathfrak{sl}_3$ は平坦とする。
+$C$ のmeridianのモノドロミーが、非自明な二次元Jordanブロックと、
+それとは異なる固有値の一次元ブロックを持てば、$\Omega$ は $C$ に沿って対数的である。
+\end{proposition}
+\begin{proof}
+$C\setminus L$ の一般点の近傍を考える。
+補題\ref{lem:product-fuchs-spectral-projector-holomorphic}により、
+モノドロミーの二つの固有値群への水平射影は元の正則束へ正則に延長する。
+正則基底を選んでこの射影を定数にすれば、水平性により接続全体が
+二次元と一次元のブロックに分かれる。
+基底変更の微分は正則なので、各ブロックは依然として高々単純極を持つ。
+
+一次元ブロックは閉じたスカラー一形式なので対数的である。
+二次元ブロックが非対数的なら、前補題によりそのモノドロミーはスカラーとなり、
+非自明Jordanという仮定に反する。
+従って元の接続も一般点で対数的である。
+$C$ に沿う非対数部分の消滅は正則な係数の可除性として表せるので、
+一般点での消滅から $C$ 全体に沿う対数性が従う。
+ここで正則延長を使うのは $C$ の一般点だけであり、
+$T^2$ の固有値群による大域的な定数分解は必要としない。
+\end{proof}
+
+\begin{lemma}[C-log正常形のモノドロミー]
+\label{lem:product-conic-log-monodromy-exponential}
+割線型および接線型のC-log正常形に用いる定数行列を $M,N,P$ とする。
+$C$ のmeridianのモノドロミーは $\exp(-2\pi iM)$ と共役である。
+\end{lemma}
+\begin{proof}
+両正常形で
+\[
+ [M,N]=-N/2,\qquad [M,P]=-P/2,\qquad[N,P]=0
+\]
+である。割線型では $a\ne0$ を固定して $t=ab-1$ とすると横断接続は
+\[
+ \left(M+\frac Na-aP\right)\frac{dt}{t}-\frac Na\,dt.
+\]
+$K=2N/a-2aP$ とすると $e^KMe^{-K}=M+N/a-aP$ であり、
+$N$ は $e^K$ と可換である。
+従って定数共役で $M\,dt/t-N\,dt/a$ へ移る。
+これは正則可逆ゲージ $G=\exp(-2tN/a)$ により
+\[
+ G^{-1}dG+G^{-1}MG\,dt/t
+\]
+と書ける。
+
+接線型では $a$ を固定し $t=b-a^2$ とすると横断接続は
+\[
+ (M+aN-a^2P)\frac{dt}{t}+P\,dt.
+\]
+$K=2aN-2a^2P$ による定数共役と、$G=\exp(2tP)$ によって
+同じく $M\,dt/t$ に移る。
+いずれもゲージが $t=0$ で正則可逆なので、主張するモノドロミーを得る。
+\end{proof}
+
+\begin{theorem}[符号付きJordan型の全帰属]
+\label{thm:product-signed-jordan-exhaustive}
+第一純粋成分の零曲線が滑らかな二次曲線とその割線または接線である
+階数四Poisson構造を考える。
+二次曲線meridianの射影モノドロミーが $J_2(1)\oplus(-1)$ なら、
+その構造は
+\[
+ \mathcal Z_{CT}\cup\mathcal L_{CT}
+\]
+に属する。第一・第二因子を交換した場合の帰属先は
+$\mathcal Z_{TC}\cup\mathcal L_{TC}$ である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:product-jordan-distinct-eigenvalue-logarithmic}によりC-logである。
+従って割線型では定理\ref{thm:product-secant-conic-log-normalforms}、
+接線型では定理\ref{thm:product-tangent-conic-log-exhaustive}を適用できる。
+前補題により、各正常形で $\exp(-2\pi iM)$ のJordan型を調べればよい。
+
+まず $N=P=0$ の場合、$M$ が対角化可能ならその指数も対角化可能なので、
+現在の仮定では、定数共役で
+\[
+ M=\begin{pmatrix}\lambda&1&0\\0&\lambda&0\\0&0&-2\lambda\end{pmatrix},
+ \qquad 6\lambda\in2\mathbb Z+1
+\]
+となる。$D_MB=0$ と $B\ne0$ は $B=qy_1^2y_2$, $q\ne0$ を与える。
+\[
+ M_\varepsilon=\begin{pmatrix}\lambda&1&0\\\varepsilon&\lambda&0\\0&0&-2\lambda\end{pmatrix},
+ \qquad B_\varepsilon=qy_2(y_1^2-\varepsilon y_0^2)
+\]
+は不変対の変形であり、一般の $\varepsilon$ では第二純粋曲線が三角形になる。
+割線型ではSNC分類から $\mathcal Z_{CT}$ に属する。
+接線型も、同じ不変対を保って割線型へ変形する既証の族によって
+$\mathcal Z_{CT}$ に属する。
+
+割線型の残る正常形で非半単純な $M$ を持つのは、第4項
+\[
+ M=\operatorname{diag}(-1/3,1/6,1/6)+wE_{21},\qquad w\ne0
+\]
+だけである。その指数は指定した射影Jordan型を持ち、
+命題\ref{prop:product-secant-conic-log-known-membership}により
+$\mathcal L_{CT}$ に属する。
+接線型の残る正常形で非半単純な $M$ を持つのは、第4項
+\[
+ M=\operatorname{diag}(-1/6,1/3,-1/6)+vE_{02},\qquad v\ne0
+\]
+だけであり、同じ射影Jordan型を持つ。
+その $\mathcal L_{CT}$ への帰属は
+定理\ref{thm:product-tangent-conic-log-exhaustive}に含まれる。
+従って全ての場合を尽くした。
+\end{proof}
+
+\begin{remark}[検証と残る範囲]
+\texttt{check\_product\_signed\_monodromy.py} は、局所平坦性の最初の二係数、
+唯一のFuchs共鳴、C-log横断接続の二つのゲージ恒等式、
+上の不変対の全パラメーター恒等式を有理数上で検証する。
+正則射影の延長とFuchs級数の収束は本文の解析的論証に依存する。
+位数二の半単純型 $\operatorname{diag}(1,1,-1)$ は、
+非自明Jordanブロックという仮定を満たさず、この定理では尽くしていない。
+\end{remark}
+
+\subsection{位数二の半単純型における有限次数の射影}
+
+次の結果は、残る位数二の半単純型のうち、水平残余が滑らかな二次曲線とその割線である
+範囲を有限次数の行列問題へ帰着する。位数二型の全帰属や、退化した水平二次因子を
+同時に処理する主張ではない。
+
+\begin{proposition}[水平二次曲線の極による次数六以下の射影]
+\label{prop:product-order-two-bounded-projector}
+第一純粋成分の零曲線を $D=C+L$ とし、一般階数四のPoisson構造の
+二次曲線meridianの射影モノドロミーが
+$\operatorname{diag}(1,1,-1)$ であるとする。
+水平残余三次式が滑らかな二次曲線とその割線からなると仮定する。
+原始的な水平因子を用いて
+\[
+ \Phi=cL^\alpha C^\beta\ell(x,y)q(x,y),\qquad
+ \ell(x,y)=\ell(x)y,\qquad q(x,y)=y^tQ(x)y
+\]
+と書く。ここで $Q$ は対称行列、$\deg_x\ell=d$, $\deg_xQ=e$ であり、
+\[
+ d+e+\alpha+2\beta=3.
+\]
+このとき $\delta=\ell\operatorname{adj}(Q)\ell^t\ne0$ であり、
+\begin{equation}\label{eq:product-order-two-projector}
+ \mathsf P=
+ \frac{\operatorname{adj}(Q)\ell^t\ell}{\delta}
+\end{equation}
+は階数一の水平射影である。
+$L=\{x_0=0\}$ の座標を選ぶと、$x_0=1$ 上で $\mathsf P$ は
+全次数六以下の多項式行列となる。
+より正確には、ある $0\le n\le2(d+e)\le6$ と次数 $n$ の同次行列 $P_h$ により
+$\mathsf P=P_h/L^n$ と書ける。
+さらに、ある非零定数 $c_1,c_2$ と非負整数 $k,l,k',l'$ に対し
+\begin{equation}\label{eq:product-order-two-discriminants}
+ \delta=c_1C^{2k}L^{2l},\qquad 2k+l=d+e,
+ \qquad
+ \det Q=c_2C^{k'}L^{l'},\qquad 2k'+l'=3e
+\end{equation}
+である。
+\end{proposition}
+\begin{proof}
+既証の水平因子の有理延長により、表示した原始因子を取れる。
+補集合 $U=\PP^2\setminus(C\cup L)$ 上では、水平残余の曲線型は平行輸送で保たれる。
+従って $Q$ は非退化で、$\ell=0$ はその二次曲線と相異なる二点で交わる。
+これにより $\det Q$ と $\delta$ は零でなく、両者の零因子は $C\cup L$ に支えられる。
+
+水平座標で残余は
+\[
+ y_2\bigl(Q_0(y_0,y_1)+c_0y_2^2\bigr),\qquad
+ \operatorname{rank}Q_0=2,\quad c_0\ne0
+\]
+である。直線 $y_2=0$ の二次曲線に関する極は $[0:0:1]$ であり、
+式\eqref{eq:product-order-two-projector}はこの点を像、直線を核とする射影である。
+したがってこれは、モノドロミーの単純固有値に対応する水平spectral projectorである。
+特に $\mathsf P^2=\mathsf P$、$\operatorname{tr}\mathsf P=1$ であり、
+\[
+ d\mathsf P+[\Omega,\mathsf P]=0.
+\]
+補題\ref{lem:product-fuchs-spectral-projector-holomorphic}により、
+$\mathsf P$ は $C$ の一般点に正則に延長する。
+
+式\eqref{eq:product-order-two-projector}の分子と分母は、ともに次数 $2(d+e)$ である。
+分子の全成分と分母の最大公約因子を消去する。
+補集合上に極はなく、$C$ の一般点にも極がないので、残る分母は $L^n$ の定数倍だけである。
+従って $n\le2(d+e)\le6$ となり、多項式行列に関する主張を得る。
+
+最後に、水平な直線と二次曲線の二交点を考える。
+$\operatorname{diag}(1,1,-1)$ は $y_2=0$ 上で射影的に恒等的であるから、
+二交点をそれぞれ保存する。
+補集合の基本群はこのモノドロミーで生成されるので、交点の二重被覆は
+二つの次数一成分へ分かれる。従って二交点は $\CC(\PP^2)$ 上で有理的であり、
+直線に制限した二次式の判別式はこの関数体の平方である。
+$\ell_2\ne0$ のチャートで $y_2$ を消去すると、その判別式は
+非零定数と平方因子を除いて $\delta$ に一致する。
+従って $\delta$ の $C$ に沿う付値は偶数である。
+斉次次数 $2(d+e)$ から $L$ の付値も偶数となり、
+式\eqref{eq:product-order-two-discriminants}の最初の式を得る。
+$\det Q$ の式は、その支持と次数 $3e$ から従う。
+\end{proof}
+
+\begin{remark}[有限計算への具体的入力]
+$\Omega=(V\,da-U\,db)/f$ と書くと、前命題の行列は
+\[
+ \mathsf P^2=\mathsf P,\qquad\operatorname{tr}\mathsf P=1,\qquad
+ f\partial_a\mathsf P+[V,\mathsf P]=0,\qquad
+ f\partial_b\mathsf P-[U,\mathsf P]=0
+\]
+を満たす。ここで $\deg\mathsf P\le6$、$U,V$ は大域射影場から来る既存の八係数形である。
+式\eqref{eq:product-order-two-discriminants}と、有限個の
+$d+e+\alpha+2\beta=3$ を合わせると、次数無制限の有理ゲージを探索せずに
+この水平曲線型の必要条件を有限個の多項式方程式へ書き下せる。
+これらの解の分類と既知成分への帰属は、なお未完である。
+\end{remark}

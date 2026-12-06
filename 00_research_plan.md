@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-06 / v0.23。入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は本書 → [AGENTS.md](AGENTS.md) → 必要な[研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)の順に読む。**正本は `uedakazushi/poisson-dp6/main`** であり、旧会話・旧bundleは再開の前提にしない。
+2026-12-06 / v0.24。入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は本書 → [AGENTS.md](AGENTS.md) → 必要な[研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)の順に読む。**正本は `uedakazushi/poisson-dp6/main`** であり、旧会話・旧bundleは再開の前提にしない。
 
 ## 研究固有の目標と達成基準
 
@@ -18,8 +18,8 @@
 | 最小・最小支持A_MM | 交換不変な16次元成分。代表は (ab−1)∂ab+(cd+1)∂cd+h_x∧h_y+∂a∧∂d。mixed2、一般rank4、全概型の一般点で滑らか | thm:product-minimal-minimal-component |
 | 全階数二 | 安定な双pure分岐は全曲線型でネット。一方pure零・厳密半安定も全帰属。一般rank2はN二つ、E四つ、R_△、P_netの正確に八成分 | cor:product-all-ranktwo-membership、cor:product-eight-ranktwo-components |
 | 一方pureが被約既約 | 滑らか・節点・尖点の全構造がS/P_net/対応するH/Jへ入る。次数三分岐では両pureは同型な被約既約三次 | thm:product-integral-pure-exhaustive |
-| 二次曲線＋直線 | C-logの全rank4、滑らかな水平残余、T²に複数の異なる固有値がある全rank4を処理。最後の主張は割線・接線両方、半単純・二次元Jordanの両方、初期ゲージ次数の仮定なし | prop:product-secant-conic-log-known-membership、thm:product-tangent-conic-log-exhaustive、cor:product-conic-line-multiple-square-eigenvalues |
-| 被約J2水平残余 | 相異なる三直線の残余と非自明J2で非対数なら、接線型の一つのG×C*軌道だけ。W_1,x∩W_2,xへ帰属し、割線型では空 | cor:product-unipotent-squarefree-nonlog-normalform |
+| 二次曲線＋直線 | 割線・接線双方で、未分類のrank4は射影モノドロミーが自明または位数二の場合に限る。T²に複数の異なる固有値がある全域と全非半単純型は既知成分へ帰属。水平因子の重複度・初期ゲージ次数の追加仮定なし | cor:product-conic-line-finite-monodromy-reduction |
+| 冪単対数と全J2/J3 | 水平log(T_u)は大域的な定数冪零行列。J3全体はZ_CC。J2⊕1はC-logまたはW1/W2で尽くし、接線非対数型は二重・三重水平線も含めW1∩W2。符号付きJ2⊕(−1)はZ_CT∪L_CT | prop:product-conic-line-constant-nilpotent、thm:product-regular-unipotent-exhaustive、cor:product-unipotent-J2-exhaustive、thm:product-signed-jordan-exhaustive |
 | α1半単純切片 | A=ab−1、[h_x+h_y,π]=0の全閉点を、七開型・十片辺零族・二十両辺零族で覆い、二十の既知成分へ全帰属 | cor:product-semisimple-slice-exhaustive |
 | 全局所環 | N一般点は C[[t1,…,t22,z]]/(z²)。DとD^resの共鳴点は C[[z1,…,z15,u,v]]/(uv)。非対数J2接線点τは C[[z1,…,z15,u,v]]/(v(v−u²))、局所枝は正確にW1/W2 | thm:product-double、prop:product-block-node、thm:product-unipotent-tacnode |
 | H/JとCasimir | Hの全滑らか三次ファイバーはPic⁰(E)∖{O_E}上のPGL3主束。Jは19次元でMoore/Weierstrass表示と節点・尖点の局所証明書を持つ。双対Casimirの二次障害は零、三次障害は非零 | thm:product-determinantal-chart、thm:product-cubic-connection-component、prop:product-singular-cubic-smooth-points、prop:product-casimir-obstruction |
@@ -29,9 +29,9 @@
 
 ## 残る核心と優先順位
 
-未知成分があれば、その一般点は **rank4・非SNC、両pureがそれぞれ可約・非被約・零** である。解決済みの全rank2・被約既約pure・C-log・α1全切片を再探索せず、次を優先する。
+未知成分があれば、その一般点は **rank4・非SNC、両pureがそれぞれ可約・非被約・零** である。解決済みの全rank2・被約既約pure・C-log・α1全切片・二次曲線型の全非半単純モノドロミーを再探索せず、次を優先する。冪単対数の定数化が全J2/J3を一括して処理するため、重複水平因子の個別列挙より、残る有限射影モノドロミーの大域条件を主線とする。完全分類という目標と四十三成分の下界は維持する。
 
-1. **二次曲線＋直線の単一固有値側を尽くす。** T²が単一固有値となる残りの射影型は I、diag(1,1,−1)、J2(1)⊕1、J3(1)、J2(1)⊕(−1)。被約J2残余の全帰属は解決したので、次は重複水平線、J3のline＋tangent conic、符号付きJordanを扱う。J2の二重線では次数条件2d+e+α+2β=3、三重線では3d+α+2β=3から有限化する。J3ではΦ=L^α C^β ℓq、deg ℓ=(d,1)、deg q=(e,2)、d+e+α+2β=3、ℓ adj(Q)ℓᵗ=0、det Qの支持がC∪Lという条件を出発点にする。全次数・基点軌道と大域線型条件を合わせ、実在した標準形を既知成分への実際の変形で帰属させる。B_xに原始ゲージ次数4の例があるので、既約三次の次数≤3や単一行列式因子を流用しない。
+1. **二次曲線＋直線の有限射影モノドロミーを尽くす。** 残る型は I と diag(1,1,−1)。自明型では有理展開行列のC,Lに沿う格子と整数シフトを規格化し、水平残余の型・正則Pfaffian・大域混合項を同時に課す。B_xに原始ゲージ次数4の例があるので、既約三次の次数≤3や単一行列式因子を流用しない。位数二型の水平残余が滑らかな二次曲線と割線なら、原始因子ℓ,qの次数d,eに対しd+e≤3で、水平rank1射影P=adj(Q)ℓᵗℓ/(ℓ adj(Q)ℓᵗ)はCで正則、Lだけに極を持つ。x0=1上でdegree≤6の多項式PにP²=P、trP=1、dP+[Ω,P]=0を課す有限表示を起点にする。この次数制約は当該水平型だけの還元で、位数二全体の尽性ではない。可約二次因子の二直線が交換される場合と、三角形・重複線は別途扱う。
 2. **残る純粋曲線型と共鳴切片。** α=±2,±1/2、α=0の対称性切片、対称性を持たない一般点、三角形・共点三直線・二重直線＋別線・三重直線・pure零を区別する。α1全切片の三十零辺族は再探索不要。有限体の順位下界だけを成分認定に使わず、実族の微分と全Jacobi微分の相補性を確認する。
 3. **分類を支える境界と相対概型。** H/Jの特異三次ファイバー、可約三次への退化、Casimir全通過成分を調べる。双対CasimirにはK_vee/H_x/H_yが通るが全分解は未決。Mの一般Pfaffianには純粋因子が残らないため、初期点の因子だけで非包含性を主張しない。Dの通常交叉とτのtacnodeは全局所環まで確定済みである。
 4. **公表に向けた一次文献比較。** 全モデルの新規性、Fl(3)の冪零指数・成分交叉、量子化と商は主分類の進展に応じて扱う。既存構成の再発見と本稿の成分性・尽性・局所概型の結果を分ける。
@@ -40,11 +40,11 @@
 
 模型分類はKuznetsov–Prokhorov Theorem1.2(vi)。Fl(3)ではLPT2013の一般的な葉層定理を使うがPicard数1のTheorem9.1は直接適用しない。Kusterのprimitive三族は先行する主張として引用し、本稿の尽性はそれに依存しない。三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。この指定版の尽性・一般正則性・八つの小行列式まで監査し、GIT・量子化は監査範囲外である。
 
-四次元積ではPym2018の一般公式とモノポール例、FKMMのSL2構成、既存r行列構成を引用する。Okumura2020 Theorem1.2とPymの積に関する因子次元≥3の仮定をP²へ拡張しない。Nori1983 Proposition6.5/Example6.7の基本群、Druel2018 Theorem6.1/Proposition8.4と訂正文、BeauvilleのACM層・行列式表示、Buchweitz–PavlovのMoore行列、Ishitsuka Remark4のWeierstrass表示を、明記した仮定のもとで使う。書誌・定理番号・確認箇所・既知結果との比較の正本はIntroduction、[references.bib](papers/references.bib)、ノートの文献節とする。四十三成分・尽性・局所概型の文献上の新規性は未確認である。Hua–Polishchukの固定線束二矢印鎖の標準括弧は本研究のJとは異なることをノートに保持し、別モジュライ同定は未確定とする。
+四次元積ではPym2018の一般公式とモノポール例、FKMMのSL2構成、既存r行列構成を引用する。Okumura2020 Theorem1.2とPymの積に関する因子次元≥3の仮定をP²へ拡張しない。Nori1983 Proposition6.5/Example6.7の基本群、Druel2018 Theorem6.1/Proposition8.4と訂正文、BeauvilleのACM層・行列式表示、Buchweitz–PavlovのMoore行列、Ishitsuka Remark4のWeierstrass表示を、明記した仮定のもとで使う。Compoint–Corel2013 §4.2 Proposition52/Lemma54（pp.332–333）の対数格子と留数安定旗は既知の局所入力であり、冪単対数の延長には独立の有限次元Jordan分解の証明も付す。大域定数性とPoisson分岐の尽性をこの入力と区別する。書誌・定理番号・確認箇所・既知結果との比較の正本はIntroduction、[references.bib](papers/references.bib)、ノートの文献節とする。四十三成分・尽性・局所概型の文献上の新規性は未確認である。Hua–Polishchukの固定線束二矢印鎖の標準括弧は本研究のJとは異なることをノートに保持し、別モジュライ同定は未確定とする。
 
 ## 確認状態・再現・保存先
 
-Python3.12.16 / SymPy1.14.0。実際の検算はA_MMの全族Jacobi・68/16証明書、τの二つの全変形・全座標同値・jetと非零障害、ブロックの全次数制約と有限線型系、α1零辺の全QQ理想等号・三十族の全帰属を対象とする。原稿の論理点検、別実装による恒等式、コード再実行を区別し、以前の成果を今回全て再計算したとはしない。形式証明器は使用していない。コマンドと依存はREADMEに集約する。
+Python3.12.16 / SymPy1.14.0。今回の検算は三つの新checkerによる全λの捩れ一形式のSmith形、中心化代数と三次不変式、正負共鳴の全水平条件、全Poisson変形・射影座標同値、符号付きJordanのFuchs共鳴と正則ゲージを対象とする。冪単対数の格子延長、全中心化代数分岐と成分帰属は複数の担当が独立読解した。局所補題は数学的証明であり、有限計算のみから推定したものではない。Compoint–Corel刊行版の該当箇所を確認した。以前のA_MM、tacnode、ブロック、α1切片の検証は保持し、今回全て再実行したとはしない。形式証明器は使用していない。コマンドと依存はREADMEに集約する。
 
 通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。実行環境ではLuaLaTeX formatとLuaTeX-jaの欠落を確認済みで、本文組版は未確認、PDF・SyncTeXは未生成。ソースの静的整合確認と組版成功を混同しない。著者欄は空。2026-12-06のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
 

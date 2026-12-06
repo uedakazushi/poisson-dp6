@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.23. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.24. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月6日 \quad v0.23（研究草稿）}
+\date{2026年12月6日 \quad v0.24（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -99,7 +99,12 @@ $\CC[[z_1,\ldots,z_{15},u,v]]/(v(v-u^2))$ となる。
 二次曲線と直線の補集合では単純極接続をLaurentゲージで定数留数へ還元し、
 モノドロミーの平方から定数ブロック分解を得る。
 水平残余三次曲線が滑らかな場合は分離構造に限られることを証明し、
-非自明Jordan型の残余三次式を因子次数の有限分岐へ還元する。
+さらに冪単モノドロミーの水平対数を大域的な定数冪零行列へ延長する。
+その中心化代数と大域捩れ閉一形式の分類により、
+$J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含めて既知成分へ帰属させる。
+符号付き型 $J_2(1)\oplus(-1)$ も全て二次曲線に対数的である。
+従って二次曲線と割線または接線を持つ未分類領域は、
+射影モノドロミーが自明または位数二の場合に限られる。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
@@ -299,7 +304,21 @@ Galinat の既知の表示が含まれる。この行列式表示自体と、
 命題\ref{prop:product-minimal-minimal-conic-boundary}はその境界の帰属を与える。
 冪単型では、補題\ref{lem:product-three-poisson-pencil}のCasimirによる排除を使い、
 定理\ref{thm:product-unipotent-squarefree-finite-reduction}において
-被約な共点三直線残余の非対数分岐を有限次数へ還元する。\nさらに命題\ref{prop:product-unipotent-012-exclusion}で全十六代表を検査し、\n非自明な冪単型では明示接線族だけが残ることを証明する。
+被約な共点三直線残余の非対数分岐を有限次数へ還元する。
+さらに命題\ref{prop:product-unipotent-012-exclusion}で全十六代表を検査し、
+この被約残余では明示接線族だけが残ることを証明する。
+一般の重複残余には、対数格子と留数安定旗の既知の対応
+\cite[Proposition~52, Lemma~54]{CompointCorel2013}を用いる構造的な還元を与える。
+局所的な冪単対数の延長を補題\ref{lem:product-horizontal-nilpotent-extension}で直接証明し、
+命題\ref{prop:product-conic-line-constant-nilpotent}で大域定数性へ進む。
+主冪零中心化代数は可換なので $J_3$ 型は対数型となり、
+階数一中心化代数は捩れ一形式の二つの整数共鳴へ還元される。
+その全水平条件を解き、二重・三重直線も含む全 $J_2$ 型を既知の $\mathcal W$ 成分またはC-log型へ帰属させる。
+符号付きJordan型は別の局所階数二補題により対数性を証明する。
+局所の対数格子理論は既知の入力であり、
+大域自明束での中心化代数還元、Poisson条件の全解と成分帰属を本稿の具体的な結論として区別する。
+系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
+この純粋曲線型に残る未分類領域の射影モノドロミーは位数二以下となる。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2055,8 +2074,14 @@ $T^2$ に二つ以上の異なる固有値がある全域を既知成分へ帰�
 被約共点三直線の非自明 $J_2$ 型は、非対数的なら
 $\mathcal W_{1,x}\cap\mathcal W_{2,x}$ の一軌道となり、
 定理\ref{thm:product-unipotent-tacnode}でその全局所概型まで決定した。
-従って次の核心は、平方が単一固有値となる残る射影モノドロミー型、
-重複水平線と $J_3$ 水平残余、および他の共鳴対称性切片である。
+さらに、水平冪単対数の大域定数性により、
+二重・三重水平因子を含む全 $J_2(1)\oplus1$ 型を処理した。
+$J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
+符号付き $J_2(1)\oplus(-1)$ 型は $\mathcal Z_{CT}\cup\mathcal L_{CT}$ へ帰属する。
+従って系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
+二次曲線と直線の型で残る射影モノドロミーは
+$I$ と $\operatorname{diag}(1,1,-1)$ だけである。
+これらの有限モノドロミーと、他の共鳴対称性切片が次の核心である。
 水平残余三次が滑らかな場合は分離型なので、特異な残余三次式について、
 交点の格子条件と大域次数を比較して全帰属を詰める。
 既約純粋三次の次数三以下というゲージ上界は、
