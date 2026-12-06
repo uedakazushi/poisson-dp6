@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.22. 被約な共点三直線の水平残余を持つ冪単型。
+% 2026-12-06 / v0.23. 被約共点三直線の冪単型、W帰属と二枝の接触。
 
 \subsection{共点三直線の水平残余を持つ冪単型の有限還元}
 \label{sec:product-unipotent-lines}
@@ -137,7 +137,8 @@ $h_{23}\sim C$ は式\eqref{eq:product-unipotent-row-relation}を $L$ で還元�
  \qquad\deg(\ell_1,\ell_2,\ell_3)=(0,0,2),\quad \alpha=1,\ \beta=0.
 \]
 射影モノドロミーは $u\ne0$ で $J_2(1)\oplus1$、$u=0$ で自明である。
-この非対数的な分岐の既知成分への帰属は本命題では確定しない。
+この非対数的な分岐は、命題\ref{prop:product-unipotent-w-membership}により
+$\mathcal W_{1,x}\cap\mathcal W_{2,x}$ に属する。
 \end{enumerate}
 特に割線型には、二本が定数で残る一本が動く階数四分岐は存在しない。
 \end{proposition}
@@ -373,7 +374,9 @@ C\setminus L,2&(a-1)c+(b-1)d&\varnothing&ac+bd&\varnothing\\
 一般階数四かつ二次曲線に非対数的な構造は、接線型の
 式\eqref{eq:product-unipotent-tangent-family}、$uA_0\kappa\ne0$ で尽くされる。
 特に割線型では、この仮定の下の非対数分岐は存在しない。
-この接線標準形の全成分帰属、および二重・三重直線や $J_3$ 残余の尽性は別の課題である。
+この接線標準形は $\mathcal W_{1,x}\cap\mathcal W_{2,x}$ に属する。
+従って被約な $J_2$ 水平残余の全帰属が得られる。
+二重・三重直線や $J_3$ 残余の尽性は別の課題である。
 \end{corollary}
 
 \begin{corollary}[非対数冪単族の一軌道への規格化]
@@ -391,7 +394,8 @@ $s=A_0/u$ と置き、射影座標変更
 全ての係数でのこの恒等式を同じ再現コードが確認する。
 \end{proof}
 
-\begin{remark}[厳密計算と未確定の帰属]
+\subsection{非対数冪単点を通る二つの成分と二次の接触}
+
 式\eqref{eq:product-unipotent-tangent-family}の
 $u=\kappa=A_0=1$ は、アフィン座標で
 \[
@@ -402,13 +406,171 @@ $u=\kappa=A_0=1$ は、アフィン座標で
  +\partial_b\wedge(cd\partial_c+d^2\partial_d)
  \end{split}
 \]
-である。全Jacobi微分、$G$ 軌道微分、$G\times\CC^*$ 軌道微分の階数は
-それぞれ $67,14,15$ である。
-これらは相補的な小行列式だけからの推測ではなく、
-有理数体上の行列階数として別途確認した。
-接空間は十七次元だが、既存成分への帰属や新成分性は未確定である。
-\texttt{check\_product\_unipotent\_lines.py --certificate} は、
-普遍Jacobi、Pfaffian、モノドロミーを与える有理ゲージ、
-式\eqref{eq:product-unipotent-quadratic-g}の全二次式解と三次項の排除、
-この三つの有理数階数を再現する。
-\end{remark}
+である。
+
+\begin{proposition}[二つの $\mathcal W$ 成分への明示変形]
+\label{prop:product-unipotent-w-membership}
+$\tau\in\mathcal W_{1,x}\cap\mathcal W_{2,x}$ である。
+従って式\eqref{eq:product-unipotent-tangent-family}の $uA_0\kappa\ne0$ の全点も
+この交叉に属する。
+\end{proposition}
+\begin{proof}
+$m\in\{2,-1\}$、$t=m\varepsilon$ とし、
+\[
+ E_{m,\varepsilon}=(1+\varepsilon a)\partial_a+(2a+m\varepsilon b)\partial_b,
+ \quad F=\partial_b,
+\]
+\[
+ W_t=(c^2+tc)\partial_c+(cd+d)\partial_d,
+ \quad K=cd\partial_c+d^2\partial_d
+\]
+と置く。多項式族
+\begin{equation}\label{eq:product-unipotent-two-w-families}
+ \Pi_{m,\varepsilon}
+ =A_{m,\varepsilon}\partial_a\wedge\partial_b
+  +(1-t)cd(c+t)\partial_c\wedge\partial_d
+  +E_{m,\varepsilon}\wedge W_t+F\wedge K
+\end{equation}
+を考える。ただし
+\[
+ A_{2,\varepsilon}=(1+\varepsilon a)(b-a^2),\qquad
+ A_{-1,\varepsilon}=(1+\varepsilon a)b-a^2.
+\]
+両族とも $\varepsilon=0$ で正確に $\tau$ に一致する。
+全 $\varepsilon$ で Poisson であることは、
+$[E_{m,\varepsilon},F]=-m\varepsilon F$、$[W_t,K]=K$ と、
+命題\ref{prop:product-rank2-exact}の四つの線型方程式から従う。
+具体的に
+\[
+ L_E(A\partial_a\wedge\partial_b)=0,\quad
+ L_F(A\partial_a\wedge\partial_b)=E\wedge F,
+\]
+\[
+ L_{W_t}((1-t)cd(c+t)\partial_c\wedge\partial_d)=0,\quad
+ L_K((1-t)cd(c+t)\partial_c\wedge\partial_d)=m\varepsilon W_t\wedge K
+\]
+である。再現コードは四変数の全Jacobi式も独立に展開して検証する。
+
+$\varepsilon\ne0$ で既知族\eqref{eq:product-quadratic-block-family}との同値を明示する。
+$g_{2,\varepsilon}$ を次の二因子の射影座標変更とする：
+\[
+ (a',b')=\left(\frac1{1+\varepsilon a},
+ \frac{1+2\varepsilon a+\varepsilon^2b}{1+\varepsilon a}\right),\qquad
+ (c',d')=\left(\frac dc,\frac2{\varepsilon c}+\frac1{\varepsilon^2}\right).
+\]
+すると
+\begin{equation}\label{eq:product-unipotent-w2-equivalence}
+ -\varepsilon^{-1}(g_{2,\varepsilon})_*\Pi_{2,\varepsilon}
+ =\eta_{2,\,2\varepsilon-1}.
+\end{equation}
+一方、$g_{-1,\varepsilon}$ を
+\[
+ (a',b')=\left(a+\varepsilon^{-1},
+ \varepsilon^3b-\varepsilon^2a+\varepsilon\right),\qquad
+ (c',d')=\left(\frac dc,\frac1{\varepsilon^3}-\frac1{\varepsilon^2c}\right)
+\]
+とすれば
+\begin{equation}\label{eq:product-unipotent-w1-equivalence}
+ \varepsilon^{-1}(g_{-1,\varepsilon})_*\Pi_{-1,\varepsilon}
+ =\eta_{1,\,-\varepsilon-1}.
+\end{equation}
+これらは $\varepsilon\ne0$ で可逆な斉次一次変換に由来する。
+表示した恒等式は純粋二成分と混合四成分の全てで成立し、
+再現コードは座標変換のJacobianによる押出しとして直接検証する。
+従って両既約成分の閉性から $\tau$ の帰属を得る。
+全非零パラメーターに対する主張は系\ref{cor:product-unipotent-single-orbit}による。
+\end{proof}
+
+\begin{theorem}[冪単点の全完備局所環]
+\label{thm:product-unipotent-tacnode}
+全Poisson概型の $\tau$ における完備局所環は
+\begin{equation}\label{eq:product-unipotent-tacnode}
+ \widehat{\OO}_{\Pois(X),\tau}
+ \simeq\CC[[z_1,\ldots,z_{15},u,v]]/\bigl(v(v-u^2)\bigr)
+\end{equation}
+である。従って局所既約成分は正確に $\mathcal W_{1,x}$ と $\mathcal W_{2,x}$ の二つであり、
+各枝は滑らかな十六次元である。十五の軌道方向に横断する平面内で、二枝は二次の接触を持つ。
+全局所環は被約であり、その二枝の概型的交叉の完備局所環は
+\[
+ \CC[[z_1,\ldots,z_{15},u]]/(u^2)
+\]
+である。因子交換点でも同じ結論が成り立つ。
+\end{theorem}
+\begin{proof}
+$\Pi_+=\Pi_{2,\varepsilon}$、$\Pi_-=\Pi_{-1,\varepsilon}$ と書き、
+\[
+ \Pi_\pm=\tau+\varepsilon P_\pm+\varepsilon^2Q_\pm
+\]
+と展開する。大域場
+\[
+ Z=-(a^2+b/2)\partial_a-ab\partial_b
+      +(cd\partial_c+d^2\partial_d)/2
+\]
+に対して、直接計算は
+\begin{equation}\label{eq:product-unipotent-first-jet}
+ P_+=-2P_-+L_Z\tau
+\end{equation}
+を与える。さらに
+\begin{equation}\label{eq:product-unipotent-second-jet}
+ \nu=4\left(Q_+-4Q_-+2L_ZP_--\frac12L_Z^2\tau\right)
+\end{equation}
+と置く。$\nu$ は整数係数の大域双ベクトルであり、$J_\tau\nu=0$ である。
+これは $\Pi_+(\varepsilon)$ と
+$\exp(\varepsilon L_Z)\Pi_-(-2\varepsilon)$ が同じ一次jetを持ち、
+二次jetの差が $\nu/4$ であることを意味する。
+ここで指数は群作用による形式的座標変更を表す。
+
+$D(q_1,\ldots,q_k)$ を、まず $q_1,\ldots,q_k$ の列、次に十六の $G$ 作用微分の列を並べた行列とする。
+整数上の消滅 $J_\tau D(\tau,P_+,\nu)=0$ と、次の非零小行列式を得る。
+\[
+\begin{array}{c|c|c}
+ \text{行列}&\text{階数の下界}&\det\text{小行列}\bmod101\\\hline
+ J_\tau&67&75\\
+ D(\tau)&15&8\\
+ D(\tau,P_+)&16&8\\
+ D(\tau,P_-)&16&4\\
+ D(\tau,P_+,\nu)&17&8\\
+ (J_\tau,\operatorname{Jac}(\nu))&68&36
+\end{array}
+\]
+最初と第五の階数は相補的なので正確である。
+$G$ 軌道と $G\times\CC^*$ 軌道の階数は、有理数上でそれぞれ $14,15$ と確認する。
+従って二つの実族の微分の階数は正確に十六であり、
+$\nu$ はその共通接空間 $\langle T_\tau((G\times\CC^*)\tau),P_+\rangle$ に入らない。
+最後の行は $\operatorname{Jac}(\nu)\notin\operatorname{im}J_\tau$ を意味し、
+二次の内在的障害が非零であることを示す。
+これらの恒等式と証明書は
+\texttt{check\_product\_unipotent\_lines.py --certificate} で再生成できる。
+
+群方向を形式的な直積因子として分離する理由を明示する。
+八十四次元の全双ベクトル空間内で、十五の独立な $G\times\CC^*$ 軌道方向に横断する
+六十九次元の affine 切片を選ぶ。
+対応する十五の局所群パラメーターとこの切片の積から全双ベクトル空間への作用写像は、
+$\tau$ で微分が可逆なので完備局所環の同型を与える。
+Jacobi ideal は群作用で保たれるため、この同型は全Poisson概型を
+十五次元の形式的に滑らかな因子と切片内のPoisson概型の直積にする。
+切片では六十七の独立な一次方程式を形式的陰関数定理で消去でき、
+残る全方程式のイデアルを $I\subset\CC[[u,v]]$ と書ける。
+
+二つの実際の族の切片への射影は、非零の一次微分を持つ滑らかな形式曲線を与える。
+それぞれの素イデアルを $(f_+),(f_-)$ とする。
+式\eqref{eq:product-unipotent-first-jet}により接線は一致し、
+式\eqref{eq:product-unipotent-second-jet}と第五の階数証明書により、接触次数は正確に二である。
+特に二曲線は相異なる。
+全Poisson方程式は両実族上で零なので
+\[
+ I\subset(f_+)\cap(f_-)=(f_+f_-).
+\]
+非零二次障害により $I$ には位数が正確に二の元が存在する。
+$f_+,f_-$ はいずれも位数一なので、この元は $f_+f_-$ と単元の積である。
+従って逆の包含も成立し、$I=(f_+f_-)$ となる。
+これは追加の枝、埋め込まれた成分、付加的な冪零構造を同時に排除する。
+
+二つの滑らかな曲線が二次で接するため、形式座標を選んで
+$f_+=v$、$f_-\sim v-g(u)$、$\operatorname{ord}_u g=2$ とできる。
+$\CC$ 上では単元の平方根を形式的に取れるので $u$ を変換して $g(u)=u^2$ とでき、
+式\eqref{eq:product-unipotent-tacnode}を得る。
+両実族はそれぞれ $\mathcal W_{2,x},\mathcal W_{1,x}$ に含まれ、
+これらは十六次元成分であるから、二つの局所枝は正確にこの二成分である。
+交叉は $(v,v-u^2)=(v,u^2)$ から表示通りである。
+\end{proof}

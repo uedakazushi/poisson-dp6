@@ -1,6 +1,6 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.20. 最小・主冪零支持を持つ二つの十六次元成分。
-\subsection{最小・主冪零支持を持つ割線型の二成分}
+% 2026-12-06 / v0.23. 最小冪零支持を含む三つの十六次元成分。
+\subsection{最小冪零支持を含む割線型の三成分}
 \label{sec:product-affine-secant-components}
 
 第一因子と第二因子の大域ベクトル場を、それぞれ
@@ -115,4 +115,107 @@ $\mathcal A_{MP}$ で $(1,0),(0,2),(2,1)$、
 $\mathcal A_{PM}$ では $(0,1),(2,0),(1,2)$ である。
 上記のコードはPfaffian、対称場、混合階数、支持行列の括弧と冪零型も確認する。
 \texttt{--certificates} を付けると、使用した小行列式の行・列番号を出力する。
+\end{remark}
+
+\begin{theorem}[最小・最小支持の交換不変成分]
+\label{thm:product-minimal-minimal-component}
+$h_x=a\partial_a-b\partial_b$、$h_y=c\partial_c-d\partial_d$ とし、
+\begin{equation}\label{eq:product-minimal-minimal-family}
+ \mu_{p,z}=(ab-1)\partial_a\wedge\partial_b
+       +(cd+z)\partial_c\wedge\partial_d
+       +h_x\wedge h_y+p\,\partial_a\wedge\partial_d
+       \qquad(p,z\in\CC)
+\end{equation}
+と置く。これは全パラメーターで大域Poisson構造であり、
+\[
+ \mathcal A_{MM}=\overline{(G\times\CC^*)\cdot\mu_{1,1}}
+\]
+は十六次元被約既約成分である。
+全Poisson概型はその一般点で滑らかである。
+一般Poisson階数は四、一般混合階数は二、一般 $G$ 軌道次元は十五であり、
+両純粋曲線は二次曲線と割線である。
+この成分は因子交換で不変であり、他の既知成分と異なる。
+族 \eqref{eq:product-minimal-minimal-family} の全点は $\mathcal A_{MM}$ に属する。
+\end{theorem}
+\begin{proof}
+$P=\partial_a$、$Q=\partial_d$ とすると
+\[
+ [h_x,P]=-P,\qquad [h_y,Q]=Q,\qquad
+ [h_x,(ab-1)\partial_a\wedge\partial_b]
+ =[h_y,(cd+z)\partial_c\wedge\partial_d]=0.
+\]
+また $[P,(ab-1)\partial_a\wedge\partial_b]=b\partial_a\wedge\partial_b$
+および $[Q,(cd+z)\partial_c\wedge\partial_d]=c\partial_c\wedge\partial_d$ である。
+これらをSchouten括弧に代入すると全Jacobi式は零になる。
+前述のcheckerは、$\mu_{0,0}$、$\partial_p\mu$、$\partial_z\mu$ の
+各自己括弧と三つの相互括弧を整数上で確認するので、
+これは有限個の標本だけによる検算ではなく全族の恒等式である。
+Pfaffianは
+\begin{equation}\label{eq:product-minimal-minimal-pfaffian}
+ \operatorname{Pf}(\mu_{p,z})=(ab-1)(cd+z)-pbc
+\end{equation}
+である。従ってPoisson階数は四であり、$p\ne0$ なら混合階数は二である。
+
+$pz\ne0$ のとき、各因子の座標変更
+\[
+ (a',b',c',d')=(a/p,pb,c/z,d)
+\]
+は $\mu_{p,z}$ を $\mu_{1,1}$ に移す。
+従ってこれらの点は全て一つの $G$ 軌道に属し、
+多項式族の全点がその閉包に含まれる。
+$\mu_{1,1}$ における全Jacobi微分 $J$ と
+$G\times\CC^*$ の軌道微分 $D$ は、整数上で $JD=0$ を満たす。
+同じcheckerによって
+\[
+ \operatorname{rank}J\ge68,\quad
+ \det J_{\rm minor}\equiv54\pmod{101},\qquad
+ \operatorname{rank}D\ge16,\quad
+ \det D_{\rm minor}\equiv97\pmod{101}
+\]
+を得る。相補性から両階数は正確であり、実際の軌道次元と全接空間次元が十六で一致する。
+従って表示点は全概型の正則点で、その軌道閉包は既約成分である。
+$G$ 方向には十五次の非零小行列式がある一方、
+$[h_x+h_y,\mu_{1,1}]=0$ であるから、$G$ 軌道次元は十五である。
+
+左右の支持は
+\[
+ \langle H,E_{10}\rangle,\qquad \langle H,E_{20}\rangle,
+ \qquad H=\operatorname{diag}(0,1,-1)
+\]
+であり、導来直線は両方とも階数一・平方零である。
+一方の導来直線が主冪零である $\mathcal A_{MP},\mathcal A_{PM}$ とは異なる。
+この区別は、混合階数二の開集合上で回収される支持のGrassmann多様体において、
+全交換子が階数一以下となる閉条件によっても確認できる。
+他の十六次元成分のうち
+$\mathcal E_{-1,x/y},\mathcal Q_{\rm sr/rs},\mathcal D_{x/y},
+\mathcal D_{x/y}^{\rm res},\mathcal T_{x/y},\mathcal U_{x/y}$ は
+一般混合階数が三以上であり、全体で混合階数二以下の $\mathcal A_{MM}$ と一致しない。
+$\mathcal L_{CT},\mathcal L_{TC}$ と四つの $\mathcal W$ は、
+一方の純粋三次式が三直線の積となる閉条件を満たす。
+$\mu_{1,1}$ は両側に既約二次因子を持つのでこれらとも異なる。
+十七次元以上の成分は接空間次元十六の表示点を通らない。
+
+因子を交換する射影変換
+\[
+ F(a,b,c,d)=(d,-c,-b,a)
+\]
+について、全係数で $-F_*\mu_{1,1}=\mu_{1,1}$ となる。
+従って $\iota(\mathcal A_{MM})=\mathcal A_{MM}$ である。
+\end{proof}
+
+\begin{remark}[最小・最小型の退化因子]
+\label{rem:product-minimal-minimal-divisor}
+式 \eqref{eq:product-minimal-minimal-pfaffian} の同次化は
+\[
+ x_0y_0\left[
+ (x_1x_2-x_0^2)(y_1y_2+z y_0^2)-p x_0x_2y_0y_1
+ \right]
+\]
+である。$pz\ne0$ なら括弧内は既約である。
+実際、$x_1$ に関する一次式と見た二つの係数は
+$x_2(y_1y_2+z y_0^2)$ と
+$-x_0^2(y_1y_2+z y_0^2)-p x_0x_2y_0y_1$ であり、
+既約な二次式 $y_1y_2+z y_0^2$ も $x_2$ もその共通因子ではない。
+Gaussの補題により主張が従う。
+従って一般退化因子の既約因子の双次数は $(1,0),(0,1),(2,2)$ である。
 \end{remark}

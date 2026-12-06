@@ -1,8 +1,8 @@
 """Exact checks for the squarefree concurrent-lines unipotent reduction.
 
-Standalone SymPy checks; optional repository certificate imports only for the
-single explicit boundary point. Requires SymPy.
-2026-12-06 / v0.22.
+Standalone SymPy checks and optional full Jacobi/jet certificates. Requires SymPy.
+Includes the two W branches and their tacnode at the unipotent tangent point.
+2026-12-06 / v0.23.
 """
 import itertools
 import sys
@@ -156,6 +156,55 @@ def check_remaining_012():
 
 check_remaining_012()
 
+
+eps=s.symbols('eps')
+
+def tau_w_family(beta):
+    """Polynomial families, beta=2 for W_2,x and beta=-1 for W_1,x."""
+    t=beta*eps
+    pure=(1+eps*a)*(b-a*a) if beta==2 else (1+eps*a)*b-a*a
+    source=s.Matrix([1+eps*a,2*a+beta*eps*b])
+    target=s.Matrix([c*c+t*c,c*d+d])
+    mix=source*target.T+s.Matrix([0,1])*s.Matrix([c*d,d*d]).T
+    result=s.zeros(4);result[0,1]=pure;result[2,3]=(1-t)*c*d*(c+t)
+    for i in range(2):
+        for j in range(2):result[i,2+j]=s.expand(mix[i,j])
+    for i,j in itertools.combinations(range(4),2):result[j,i]=-result[i,j]
+    return result
+
+def w_standard(j,r,aa,bb,cc,dd):
+    result=s.zeros(4);result[0,1]=aa*bb-1;result[2,3]=j*r*cc*dd
+    result[0,2]=-aa*r*cc;result[0,3]=-aa*(r+1)*dd
+    result[1,2]=bb*r*cc;result[1,3]=bb*(r+1)*dd+j*aa**(j-1)*cc
+    for i,k in itertools.combinations(range(4),2):result[k,i]=-result[i,k]
+    return result
+
+def check_tau_w_equivalence(beta,matrix):
+    if beta==2:
+        j=2;rr=2*eps-1;scale=-1/eps
+        coords=s.Matrix([1/(1+eps*a),(1+2*eps*a+eps**2*b)/(1+eps*a),
+                         d/c,2/(eps*c)+1/eps**2])
+    else:
+        j=1;rr=-eps-1;scale=1/eps
+        coords=s.Matrix([a+1/eps,eps**3*b-eps**2*a+eps,
+                         d/c,1/eps**3-1/(eps**2*c)])
+    jac=coords.jacobian(vars)
+    difference=scale*jac*matrix*jac.T-w_standard(j,rr,*coords)
+    for i,k in itertools.combinations(range(4),2):
+        assert s.factor(difference[i,k])==0,(beta,(i,k))
+    print('Exact projective equivalence: beta',beta,'-> W',j,'parameter',rr)
+
+tau_families={beta:tau_w_family(beta)for beta in (2,-1)}
+for beta,matrix in tau_families.items():
+    for i,j,k in itertools.combinations(range(4),3):
+        jac=s.expand(sum(matrix[i,l]*s.diff(matrix[j,k],vars[l])+
+                         matrix[j,l]*s.diff(matrix[k,i],vars[l])+
+                         matrix[k,l]*s.diff(matrix[i,j],vars[l])for l in range(4)))
+        assert jac==0,(beta,(i,j,k))
+    assert matrix.subs(eps,0)==J.subs({u:1,kappa:1,Acoef:1},simultaneous=True)
+    check_tau_w_equivalence(beta,matrix)
+print('Both polynomial W families are universally Poisson and specialize exactly to tau.')
+
 if '--certificate' in sys.argv:
     import check_product as p
     aa,bb,cc,dd=[p.variable(i)for i in range(4)]
@@ -170,4 +219,59 @@ if '--certificate' in sys.argv:
     from sympy.polys.matrices import DomainMatrix
     for mat,rank in [(p.derivative_matrix(pi),67),(p.parameter_matrix(pi,[]),14),(p.parameter_matrix(pi,[pi]),15)]:
         assert DomainMatrix.from_Matrix(s.Matrix(mat)).convert_to(s.QQ).rank()==rank
-    print('Exact QQ ranks J67 / orbit14 / orbit+scale15; no component claim.')
+    print('Exact QQ ranks at tau: J67 / orbit14 / orbit+scale15.')
+
+    def matrix_object(matrix,parameter):
+        result={}
+        for i,j in itertools.combinations(range(4),2):
+            poly=s.Poly(s.expand(matrix[i,j].subs(eps,parameter)),*vars)
+            if poly.is_zero:continue
+            assert all(co.q==1 for ex,co in poly.terms())
+            result[(i,j)]={ex:int(co)for ex,co in poly.terms()}
+        return result
+
+    # General points of the two actual families, with complementary J/D ranks.
+    for beta,matrix in tau_families.items():
+        general=matrix_object(matrix,2)
+        direction=matrix_object(matrix.diff(eps),2)
+        cert=p.analyze('unipotent W deformation beta='+str(beta),
+                       general,[general,direction],expected=16)
+        assert cert==({2:(68,16,95,1),-1:(68,16,76,76)}[beta])
+
+    Pplus=matrix_object(tau_families[2].diff(eps),0)
+    Pminus=matrix_object(tau_families[-1].diff(eps),0)
+    Qplus=matrix_object(tau_families[2].diff(eps,2)/2,0)
+    Qminus=matrix_object(tau_families[-1].diff(eps,2)/2,0)
+    from fractions import Fraction
+    Z=p.vector_sum([(-1,p.VX[6]),(-Fraction(1,2),p.VX[4]),
+                    (Fraction(1,2),p.VY[7])])
+    L=lambda value:p.lie_derivative(Z,value)
+    assert not p.sum_objects([(1,Pplus),(2,Pminus),(-1,L(pi))])
+    difference2=p.sum_objects([(1,Qplus),(-4,Qminus),(2,L(Pminus)),
+                               (-Fraction(1,2),L(L(pi)))])
+    nu=p.sum_objects([(4,difference2)])
+    assert all(co.denominator==1 for poly in nu.values()for co in poly.values())
+    nu={key:{ex:int(co)for ex,co in poly.items()}for key,poly in nu.items()}
+    assert not p.jacobi_derivative(pi,nu)
+    jac=p.derivative_matrix(pi)
+    tangent=p.parameter_matrix(pi,[pi,Pplus,nu])
+    plus=p.parameter_matrix(pi,[pi,Pplus]);minus=p.parameter_matrix(pi,[pi,Pminus])
+    assert p.annihilates(jac,tangent)
+    obstruction=p.coordinates(p.jacobi(nu),p.TARGET,p.TKEYS)
+    augmented=[row+[value]for row,value in zip(jac,obstruction)]
+    certificates={
+        'full tangent':(tangent,(17,8)),
+        'plus branch':(plus,(16,8)),
+        'minus branch':(minus,(16,4)),
+        'quadratic obstruction':(augmented,(68,36)),
+    }
+    for name,(matrix,want)in certificates.items():
+        rank,rows,cols,det=p.rank_certificate(matrix)
+        assert (rank,det)==want,(name,rank,det)
+        print('tau contact certificate:',name,'rank >=',rank,'minor mod101 =',det)
+    # The 16-column lower bounds alone do not upper-bound each branch derivative.
+    for matrix in (plus,minus):
+        assert DomainMatrix.from_Matrix(s.Matrix(matrix)).convert_to(s.QQ).rank()==16
+    print('Exact first-jet alignment Pplus=-2*Pminus+L_Z(tau).')
+    print('The aligned second-jet difference is nu/4, transverse to the common branch tangent.')
+    print('Nonzero quadratic obstruction plus the two actual branches certifies the full tacnode germ.')

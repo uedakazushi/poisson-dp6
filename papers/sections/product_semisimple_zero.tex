@@ -1,0 +1,297 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.23. 半単純対称性の零辺切片の全帰属。
+\subsection{半単純対称性の零辺切片と全切片の帰属}
+\label{sec:product-semisimple-zero}
+
+前節の記法を保ち、$A=(ab-1)\partial_a\wedge\partial_b$、
+$[h_x+h_y,\pi]=0$ を仮定する。
+本節では $qs=0$ の全閉点を扱う。
+$q\ne0,s=0$ の場合、第二因子の $(c,d)\mapsto(qc,d)$ により $q=1,s=0$ とできる。
+また
+\[
+ \tau(\pi)=-F_*\pi,\qquad F(a,b,c,d)=(b,a,d,c)
+\]
+は第一純粋成分と本対称性切片を保ち、$(q,s)\mapsto(-s,-q)$ と作用する。
+従って一辺だけが非零の場合は $q=1,s=0$ だけを調べればよい。
+$\tau$ は $G\times\CC^*$ の作用であり、因子交換 $\iota$ とは異なる。
+特に既約成分への帰属を変えない。
+
+\begin{theorem}[零辺の半単純切片の全閉点]
+\label{thm:product-semisimple-zero-exhaustive}
+$q=1,s=0$ の全Poisson閉点は、下記の十本の多項式族で尽くされる。
+$q=s=0$ の全Poisson閉点は、下記の十二族とそのうち八族の $\tau$ 像、計二十族で尽くされる。
+全てのパラメーターは表中の制約以外には任意であり、各族は表示した成分に含まれる。
+これらは閉点の全被覆と帰属の主張であり、切片の非被約構造や既約成分数の主張ではない。
+\end{theorem}
+
+\paragraph{一辺だけが非零の十族。}
+$q=1,s=0$ とする。元のJacobi係数のうち九つを順に解くと
+\begin{align}
+ u&=-2r-x,&v&=-r-y,&f_1&=0,&h&=0,\notag\\
+ k&=y-x,&j&=\frac{2r+x-1}{3},&g&=-\frac{r(x+1)}3,
+ \label{eq:product-semisimple-one-zero-elimination}\\
+ i&=-\frac{er+p(r+y+1)}3,&
+ z&=\frac{er+p(y-2x)}3.\notag
+\end{align}
+従って $r,x,y,p,e$ の五変数だけが残る。
+表で用いる $p,e,y$ は、その行の自由パラメーターを意味する。
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|r|r|r|r|r|c}
+ \text{型}&r&x&y&p&e&\text{帰属先}\\\hline
+ (a)&1&-1&0&e&e&\mathcal P_{\mathrm{net}}\\
+ (b)&1&-1&-1&-e&e&\mathcal H_x\\
+ (c)&1&-1&y&0&0&\mathcal D_x\\
+ (d)&1&-1&-2&p&0&\mathcal V_x\\
+ (e)&0&1&y&0&0&\mathcal W_{1,x}\\
+ (f)&0&1&-1&p&0&\mathcal B_x\\
+ (g)&0&-1/2&y&0&0&\mathcal L_{CT}\\
+ (h)&0&-1/2&-3/2&0&e&\mathcal U_x\\
+ (i)&0&-1/2&-1&p&-p&\mathcal B_y\\
+ (j)&0&-1/2&1/2&p&0&\mathcal C
+\end{array}
+\]
+
+\paragraph{両辺が零の二十族。}
+$q=s=0$ では六つのJacobi係数を解いて
+\begin{equation}\label{eq:product-semisimple-two-zero-elimination}
+ u=-x,\quad v=-y,\quad h=j=0,\qquad
+ g=\frac{f_1p-r(x+1)}3,\qquad
+ i=-\frac{er+p(y+1)}3
+\end{equation}
+を得る。以下の表では全行で $f_1=0$ とし、残る係数にはこの式を用いる。
+{\small
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|r|r|r|r|r|r|r|c}
+ \text{型}&x&y&p&r&e&k&z&\text{帰属先}\\\hline
+ (k)&y+1&y&0&0&e&2y+2&0&\mathcal W_{2,x}\\
+ (l)&0&-1&p&0&e&0&0&\mathcal E_{2,y}\\
+ (m)&-1&-2&er&r&e&-2&0&\mathcal B_x\\
+ (n)&1/2&-1/2&0&0&e&1&z&\mathcal C\\
+ (o)&x&y&0&0&0&k&0&\mathcal Z_{CT}\\
+ (p)&x&-x&0&0&0&k&z&\mathcal Z_{CC}\\
+ (q)&-1&-1&p&r&0&-1&0&\mathcal T_x\\
+ (r)&1/2&1/2&p&r&0&1/2&pr/2&\mathcal Q_{\mathrm{sr}}\\
+ (s_1)&x&-1&p&0&0&x&0&\mathcal W_{1,x}\\
+ (s_2)&x&1/2&p&0&0&x&0&\mathcal L_{CT}\\
+ (s_3)&1&-1&p&0&0&1&z&\mathcal A_{MM}\\
+ (s_4)&-1/2&1/2&p&0&0&-1/2&z&\mathcal B_y
+\end{array}
+\]
+}
+この十二族に $(k),(l),(m),(n),(s_1),(s_2),(s_3),(s_4)$ の $\tau$ 像を加える。
+零辺切片での $\tau$ は
+\[
+ (x,y,p,r,e,f_1,g,i,k,z)
+ \longmapsto(y,x,-r,-p,-f_1,-e,-i,-g,k,z)
+\]
+であり、追加八族の帰属先は元の族と同じである。
+
+\begin{proof}[原方程式から全被覆まで]
+全二十八Jacobi係数は \texttt{check\_product\_semisimple\_slice.py} が生成する。
+式\eqref{eq:product-semisimple-one-zero-elimination}では
+$u,v,f_1,h,k,j,g,i,z$ の順に、
+式\eqref{eq:product-semisimple-two-zero-elimination}では
+$u,v,h,j,g,i$ の順に消去する。
+各段階で、それまでの代入を施した元係数の一つは
+「消去変数から表示式を引いたもの」の $-1$ 倍または $-3$ 倍に正確に等しい。
+従ってパラメーターの非零性を追加する消去は一切ない。
+以下のイデアル等号は \texttt{check\_product\_semisimple\_zero.py} が
+元係数から有理数上で再生成し、Gr\"obner基底の等号として検証する。
+
+まず $q=1,s=0$ で、消去後のイデアルを $I_1$ とする。
+$r(r-1)\in I_1$ なので $r=0,1$ を尽くせばよい。
+$r=1$ の残余イデアルは
+\[
+ (x+1,\ p(y+2)-e(3y+2),\ ey(y+1))
+\]
+に等しい。$e\ne0$ なら $y=0,-1$ で、それぞれ $(a),(b)$ となる。
+$e=0$ なら $p(y+2)=0$ であり、$(c),(d)$ となる。
+$r=0$ の残余イデアルには $(x-1)(2x+1)$ が属する。
+$x=1$ の残余イデアルは $(e,p(y+1))$ であり、$(e),(f)$ を与える。
+$x=-1/2$ では
+\[
+ (p(2y-1)-3e(2y+3),\ p(y+1)(2y-1))
+\]
+に等しい。$p=0$ から $(g),(h)$、$p\ne0$ から $y=-1,1/2$、従って $(i),(j)$ を得る。
+これで全十族を得た。
+
+次に $q=s=0$ とする。消去後の元イデアルは、
+\eqref{eq:product-semisimple-two-zero-elimination}の $g,i$ を用いた次の生成系と等しい。
+\begin{gather*}
+ ef_1,\quad f_1(y-x-1),\quad e(x-y-1),\quad e(k-2x),\quad f_1(k-2y),\\
+ er+p(k-x),\quad f_1p-r(k-y),\\
+ f_1i+g(1-2x),\quad f_1i+g(k-y),\quad
+ -eg+i(1-2y),\quad-eg+i(k-x),\\
+ gp-ir,\quad gp+z(x+y).
+\end{gather*}
+$e\ne0$ なら $f_1=0,x=y+1,k=2y+2$ であり、代入後のイデアルは
+\[
+ (r(y+2),\ er+p(y+1),\ z(2y+1))
+\]
+に等しい。$r\ne0$ は $(m)$、$r=0,p\ne0$ は $(l)$ を与える。
+$r=p=0$ は $(k),(n)$ を与える。
+$f_1\ne0$ は $\tau$ によってこれら四族に帰着する。
+
+残る $e=f_1=0$ のイデアルは
+\begin{gather*}
+ p(k-x),\quad r(k-y),\quad r(x+1)(2x-1),\quad p(y+1)(2y-1),\\
+ pr(x-y),\quad 3z(x+y)-pr(x+1)
+\end{gather*}
+に等しい。$pr\ne0$ なら $k=x=y=-1,1/2$ であり、それぞれ $(q),(r)$ となる。
+$p\ne0,r=0$ では $k=x$、$y=-1,1/2$、$z(x+y)=0$ である。
+$z=0$ は $(s_1),(s_2)$、$z\ne0$ は $(s_3),(s_4)$ を与える。
+$p=0,r\ne0$ はその $\tau$ 像である。
+$p=r=0$ では $z(x+y)=0$ だけが残り、$(o),(p)$ となる。
+逆に、三十族の各多項式表示へ代入すると、元の全Jacobi係数は恒等的に零である。
+従って特殊パラメーターや分岐の交点も欠かさず覆っている。
+\end{proof}
+
+\begin{proof}[各族の成分帰属]
+表の全族のパラメーター空間はアフィン空間であり、その像の閉包は既約である。
+以下では、ある族が既知成分の全Poisson概型における滑らかな点を一つ通れば、
+族全体がその唯一の通過成分に含まれることも用いる。
+これは既約像が少なくとも一つの既約成分に含まれることと、当該点での成分の一意性による。
+非零パラメーター上で帰属を証明した場合、零値も閉包に含まれる。
+
+$(a)$ は全 $e$ について
+\[
+ -\gamma(1-bc,\ c-a,\ d+eb)
+\]
+に正確に等しいので、$\mathcal P_{\mathrm{net}}$ に属する。
+$(b)$ は
+\[
+ D_e=\begin{pmatrix}-Y_0&Y_2&0\\-Y_1&Y_0&0\\-eY_2&0&Y_0\end{pmatrix},
+ \qquad \det D_e=Y_0(Y_1Y_2-Y_0^2)
+\]
+の行列式構成を因子交換したものであり、$\mathcal H_x$ に属する。
+checker は余因子一形式の全八列も照合する。
+
+以下、射影行列は斉次座標の列に左から作用するものとする。
+\[
+ P_{12}=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},\quad
+ P_{01}=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad
+ P_{02}=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},
+\]
+\[
+ Q=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},\qquad
+ G_0=\begin{pmatrix}0&1&0\\0&0&2\\1&0&0\end{pmatrix},\qquad
+ G_D=\begin{pmatrix}0&-1&0\\0&0&1\\1&0&0\end{pmatrix}
+\]
+と置く。$(c)$ はブロック族 $\pi_{y,0}$ を $(I,G_D)$ で押したものなので $\mathcal D_x$ に属する。
+$(e)$ を $(P_{12},P_{02})$ で押して $-1$ 倍すると、正確に $\eta_{1,y-1}$ を得る。
+従って $\mathcal W_{1,x}$ に属する。
+式\eqref{eq:product-conic-triangle-family}の基底を $C_0,C_1,D$ とすると、$(g)$ は
+\[
+ (G_0,P_{01})_*\bigl(\tfrac12 C_0-(y+\tfrac12)C_1-\tfrac12 D\bigr)
+\]
+に等しく、$\mathcal L_{CT}$ に属する。
+$(h)$ の $e=1$ は $\mathcal U_x$ の標準表示の半分であり、
+$e\ne0$ は第二因子の $d$ のスケールでこの点へ移る。
+
+$(k)$ で $e=-2$ として $(P_{12},I)$ で押し、$-1$ 倍すると $\eta_{2,-y-1}$ を得る。
+$(s_1)$ で $p=-1$ として $(P_{12},P_{01})$ で押し、$-1$ 倍すると $\eta_{1,x}$ を得る。
+$(s_2)$ の $p=-1,x=y+1/2$ は、$(g)$ を $(I,Q)$ で押したものである。
+これらの非零振幅 $e,p$ は第二因子の対角変換で規格化できるので、
+全族の帰属はそれぞれ $\mathcal W_{2,x},\mathcal W_{1,x},\mathcal L_{CT}$ となる。
+$(q)$ の $p=r=1$ は $\mathcal T_x$ の標準点であり、
+$pr\ne0$ は $c,d$ の独立なスケールでこの点へ移る。
+$(s_3)$ は式\eqref{eq:product-minimal-minimal-family}の $\mu_{p,z}$ そのもので、
+$\mathcal A_{MM}$ に含まれる。
+$(o),(p)$ の一般点はそれぞれ二次曲線と割線／三角形、二次曲線と割線／二次曲線と割線の
+SNC構造であり、全族が $\mathcal Z_{CT},\mathcal Z_{CC}$ に属する。
+
+$(l)$ について、第二因子の場
+$H=-W_0-2W_1$ と $B_0=c(2d-c^2)\partial_c\wedge\partial_d$ を使い
+\[
+ \rho=B_0-2V_0\wedge H-eV_4\wedge W_3-pV_2\wedge W_5
+\]
+と置く。これは $\lambda=2$ の既知共鳴線型族の元である。
+$\tfrac12(G_0,P_{12})_*\iota(\rho)$ は正確に $(l)$ に等しいので、
+帰属先は $\mathcal E_{2,y}$ である。
+
+$(j),(r),(s_4)$ は既証の二次曲線に対数的な正常形へ直接対応する。
+\[
+ H=\operatorname{diag}(0,1,-1),\quad
+ E_a=V_2-\tfrac12V_7,\quad E_b=V_3-\tfrac12V_6
+\]
+と書くと、三場 $h_x,E_a,E_b$ は $ab=1$ に接し、対数的混合項は
+$-h_x\wedge v_M-2E_a\wedge v_N-2E_b\wedge v_P$ と書ける。
+$(j)$ は
+\[
+ M=H/2,\quad N=(E_{01}-pE_{20})/2,\quad P=0,\qquad B=cd+p/2
+\]
+である。$p\ne0$ なら $N$ は主冪零なので、
+定理\ref{thm:product-secant-conic-log-normalforms}第2項と
+命題\ref{prop:product-secant-conic-log-known-membership}により $\mathcal C$ に属する。
+$(r)$ は
+\[
+ M=\operatorname{tf}\operatorname{diag}(0,-1/2,-1/2),\quad
+ N=-pE_{20}/2,\quad P=-rE_{10}/2,\qquad B=cd/2+pr/2
+\]
+であり、$pr\ne0$ では独立な共通核型なので同定理第5項、従って $\mathcal Q_{\mathrm{sr}}$ に属する。
+$(s_4)$ は $M=H/2,N=-pE_{20}/2,P=0,B=-cd/2+z$ である。
+第二因子を $Q^t$ で変えると
+\[
+ M=\operatorname{diag}(-1/2,0,1/2),\quad N=-pE_{01}/2,\qquad
+ B=-y_0y_1y_2/2+z y_1^3
+\]
+となる。これは同定理第3項の $r=0$ の例外に当たり、$pz\ne0$ で $\mathcal B_y$ に属する。
+閉包によって全 $(p,z)$ へ延びる。
+$(f)$ は $p\ne0$ のとき、因子交換を含む射影変換
+\[
+ (a',b',c',d')=(-2d/p,c,b,a)
+\]
+と全体の $1/2$ 倍で $(s_4)$ の $p=1,z=1/2$ に一致するので、$\mathcal B_x$ に属する。
+
+$(m)$ では $e=-1,r=1$ の点を $m_0$ とし、
+\[
+ \delta=\partial_b\wedge c\partial_d+c^3\partial_c\wedge\partial_d
+\]
+と置く。$m_t=m_0+t\delta$ は全 $t$ でPoissonである。
+$t=1$ の点を
+\[
+ (a',b')=(-a,-b),\qquad(c',d')=(1/c,-d/c)
+\]
+で押すと、正確に $\mathcal B_x$ の滑らかな開軌道の点 $\beta_1$ を得る。
+従って $m_0\in\mathcal B_x$ である。
+一般の $er\ne0$ は $(c,d)\mapsto(c/r,-d/(er))$ によって $m_0$ へ移り、
+閉包から $(m)$ の全体が $\mathcal B_x$ に含まれる。
+
+残る $(d),(i),(n)$ は、既に証明した滑らかな点を通ることで処理できる。
+$(d)$ の $p=2$ は定理\ref{thm:product-triangle-four-components}の $\nu_0$、
+$(i)$ の $p=2$ は命題\ref{prop:product-borel-semisimple-boundaries}の最初の境界点、
+$(n)$ の $e=z=1$ は命題\ref{prop:product-minimal-minimal-conic-boundary}の $\eta$ と一致する。
+いずれも既知の十七次元成分に属し、全Jacobi微分の非零な六十七次小行列式を持つ。
+既知成分の次元が反対の不等式を与えるので、全Poisson概型で滑らかで通過成分が唯一である。
+冒頭の既約性により、それぞれ全族が $\mathcal V_x,\mathcal B_y,\mathcal C$ に含まれる。
+以上の座標同値、普遍Jacobi恒等式および三つの小行列式は同checkerが厳密に検証する。
+\end{proof}
+
+\begin{corollary}[固定した半単純対称性切片の全帰属]
+\label{cor:product-semisimple-slice-exhaustive}
+$A=(ab-1)\partial_a\wedge\partial_b$、$[h_x+h_y,\pi]=0$ を満たす全Poisson閉点は、
+\[
+\begin{gathered}
+ \mathcal P_{\mathrm{net}},\ \mathcal H_x,\ \mathcal J,\ \mathcal C,
+ \ \mathcal E_{2,y},\ \mathcal E_{-1,y},
+ \mathcal Q_{\mathrm{sr}},\ \mathcal Q_{\mathrm{rs}},\\
+ \mathcal Z_{CC},\ \mathcal Z_{CT},\ \mathcal L_{CT},\ \mathcal D_x,
+ \ \mathcal T_x,\ \mathcal U_x,\ \mathcal W_{1,x},\ \mathcal W_{2,x},\\
+ \mathcal B_x,\ \mathcal B_y,\ \mathcal V_x,\ \mathcal A_{MM}
+\end{gathered}
+\]
+という二十個の既知成分の和集合に含まれる。
+\end{corollary}
+\begin{proof}
+$qs\ne0$ は定理\ref{thm:product-semisimple-open-exhaustive}、
+$qs=0$ は上の定理で尽くした。両者の帰属先を合わせればよい。
+\end{proof}
+
+\begin{remark}[尽性の範囲]
+本節は固定した第一純粋成分と半単純対称性を持つ切片の閉点分類である。
+この対称性を持たないPoisson構造の尽性、全Poisson概型の成分数、
+切片自体の概型論的既約分解は主張しない。
+本切片の全帰属、最小冪零・最小冪零成分および境界同値の文献上の新規性は未確認である。
+\end{remark}

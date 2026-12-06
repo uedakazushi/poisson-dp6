@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.22. 二次三角ゲージの四成分と半単純重複固有値ブロックの尽性。
+% 2026-12-06 / v0.23. 二次三角ゲージの四成分と二次元重複固有値ブロックの尽性。
 \subsection{二次三角ゲージから得られる四つの成分}
 \label{sec:product-quadratic-block-components}
 
@@ -440,7 +440,7 @@ $T^2$ の固有値群が $1+2$ の場合、二次元ブロックでの $T$ の�
 上の尽性では、二次元ブロック内のモノドロミーが半単純かつ同じ固有値を持つことを仮定している。
 水平二次式の相異なる二因子の場合と平方の場合はともに尽くした。
 二つの固有値が互いに符号だけ異なる場合も、上の系により既証の対数的分類へ帰属する。
-二次元ブロック内に非自明な冪単部分がある場合の尽性は、ここでは主張しない。
+二次元ブロック内に非自明な冪単部分がある場合は、次節の定理\ref{thm:product-jordan-block-exhaustive}で扱う。
 原始ゲージが最初から一次であるという仮定は用いていない。
 次数制約は水平因子の重複度、正則なPfaffian、接続の単純極から証明した。
 
@@ -448,4 +448,524 @@ $T^2$ の固有値群が $1+2$ の場合、二次元ブロックでの $T$ の�
 四成分の $68/16$ 証明書、十四次元軌道の上界を与える安定化子、
 最小冪零型と二つのトレース不変量を厳密に検証する。
 構成、成分認定および条件付き尽性の文献上の新規性は未確認である。
+\end{remark}
+
+\subsection{二次元Jordanブロックを持つ割線型の全帰属}
+\label{sec:product-jordan-block-exhaustive}
+
+$A=(ab-1)\partial_a\wedge\partial_b$、$f=ab-1$ とする。
+同次式を $C=x_1x_2-x_0^2$、$L=x_0$ と書く。
+二次曲線meridianのモノドロミー $T$ の平方が一と二の次元の二固有値群を持ち、
+二次元側で $T$ が非自明なJordanブロックを持つ場合を扱う。
+この場合、命題\ref{prop:product-tangent-conic-monodromy-blocks}と
+命題\ref{prop:product-secant-conic-monodromy-comparison}の定数ブロック還元によって
+第二因子の座標を $(y_0,z)$、
+$z=(y_1,y_2)^t$ とでき、射影モノドロミーは
+\[
+ [T]=[1\oplus\lambda J_2(1)],\qquad \lambda^2\ne1
+\]
+となる。$y_0=1$ の二座標を $c,d$ とし、
+二次元ブロックのアフィン線型作用を表す接続を $\Omega_{\rm aff}$ と書く。
+本節ではPoisson階数が四であると仮定する。
+
+\begin{lemma}[水平一次因子の次数と三つの場合]
+\label{lem:product-jordan-block-degrees}
+水平残余三次式は、水平座標の定数変更後に $q y_0y_1^2$、$q\ne0$ となる。
+元の座標における唯一の重複水平一次因子の原始同次表示を $\ell(x,z)$ とし、
+その $x$ 次数を $d$ とする。Pfaffianは
+\[
+ \Phi=q L^\alpha C^\beta y_0\ell^2,
+ \qquad 2d+\alpha+2\beta=3
+\]
+と書ける。可能な三組は正確に
+\[
+ (d,\alpha,\beta)=(0,1,1),(0,3,0),(1,1,0)
+\]
+である。$d=1$ の場合、二つの係数一次形式の共通零点は $C\cup L$ に属する。
+\end{lemma}
+\begin{proof}
+三次双ベクトルのうち二次元ブロックの次数が $j$ の部分では、
+モノドロミーの半単純部分の固有値は $\lambda^{j-2}$ である。
+$\lambda^2\ne1$ なので不変部分は $j=2$ に限られる。
+非自明な二次元冪単行列に不変な二変数二次式は、唯一の不変共変直線の平方だけである。
+例えば生成場が $y_1\partial_{y_2}$ なら、その二次式上の核は $\CC y_1^2$ である。
+
+従って元のアフィン座標でも水平残余係数
+$S=B-\det(u,v)/f$ は非零の階数一二変数二次式である。
+その係数は $x$ の有理関数だから、一意分解整域で共通因子を除くことにより
+$\Phi=F(x)y_0\ell(x,z)^2$ と書ける。
+水平な非零 $S$ は補集合の各点で非零なので、残る $x$ 因子 $F$ の支持は
+$C\cup L$ に限られる。双次数 $(3,3)$ を比較すれば表示した式と三つの組を得る。
+
+$d=1$ なら原始性から $\ell$ の二つの係数一次形式は独立である。
+その共通零点が補集合にあれば、そのファイバーで $S$ が恒等的に零となるので矛盾する。
+\end{proof}
+
+\begin{lemma}[一次の水平行を持つ大域接続]
+\label{lem:product-jordan-block-linear-row}
+$\ell$ を前補題の $d=1$ の原始行とする。
+\[
+ \operatorname{tr}\Omega_{\rm aff}=(2r+1)d\log f,
+ \qquad \ell\Omega_{\rm aff}=d\ell+r\ell\,d\log f
+\]
+を満たす大域接続は、存在すれば
+$M^{-1}dM+rI_2d\log f$ という一次行列式接続であり、
+二次元ブロックのモノドロミーはスカラーである。
+\end{lemma}
+\begin{proof}
+$C+L$ を保つ変換
+$(a,b)\mapsto(ta,t^{-1}b)$ と二座標の交換を用いると、
+$\ell$ の係数の共通零点は $C\setminus L$、$L\setminus C$、$C\cap L$ の
+三つの場合に分かれ、それぞれ一つの軌道である。
+第二因子の定数線型変換も用いて、行を
+\[
+ (a-1,b-1),\qquad (1,a-b),\qquad (1,b)
+\]
+とできる。二座標を交換した場合の $A$ の符号は全体の定数倍で補正する。
+
+大域性は、定数 $2\times2$ 行列 $M_i$ による次の表示と同値である：
+\begin{align*}
+ \Omega_{\rm aff}&=(V\,da-U\,db)/f,\\
+ U&=M_2+aM_0+bM_4+a^2M_6+abM_7,\\
+ V&=M_3+bM_1+aM_5+abM_6+b^2M_7.
+\end{align*}
+特に $U$ に $b^2$ 項、$V$ に $a^2$ 項はなく、
+$U$ の $a^2$ 係数は $V$ の $ab$ 係数に、
+$U$ の $ab$ 係数は $V$ の $b^2$ 係数に等しい。
+
+$\ell=(a-1,b-1)$ では
+$M=\left(\begin{smallmatrix}a&-1\\-1&b\end{smallmatrix}\right)$ が一つの解を与える。
+二解の差は跡零で $\ell$ を左から零にするため、
+\[
+ \Delta U=\rho\,\ell^\perp\ell,\qquad
+ \Delta V=\sigma\,\ell^\perp\ell,
+ \qquad \ell^\perp=(1-b,a-1)^t
+\]
+と書ける。$\ell^\perp\ell$ の全成分は共通因子を持たないので、
+多項式行列 $\Delta U,\Delta V$ に対する $\rho,\sigma$ は多項式である。
+次数二以下という条件から両者は定数となる。
+$\Delta U_{12}=-\rho(b-1)^2$ の $b^2$ 項と
+$\Delta V_{21}=\sigma(a-1)^2$ の $a^2$ 項が許されないので、$\rho=\sigma=0$ である。
+
+$\ell=(1,b)$ では
+$M=\left(\begin{smallmatrix}a&1\\1&b\end{smallmatrix}\right)$ が解であり、
+同様に差は $\rho(-b,1)^t(1,b)$、$\sigma(-b,1)^t(1,b)$ となる。
+$U$ の $b^2$ 項から $\rho=0$、その後 $V$ の $b^2$ 項と
+$U$ の $ab$ 項の一致から $\sigma=0$ を得る。
+
+最後に $\ell=(1,a-b)$ とし、$\delta=U_{21}$、$\gamma=V_{21}$ と置く。
+行の条件と跡の条件から
+\[
+ U=\begin{pmatrix}
+ -ra-(a-b)\delta&a^2-1-(a-b)^2\delta\\
+ \delta&-(r+1)a+(a-b)\delta
+ \end{pmatrix},
+\]
+\[
+ V=\begin{pmatrix}
+ rb-(a-b)\gamma&b^2-1-(a-b)^2\gamma\\
+ \gamma&(r+1)b+(a-b)\gamma
+ \end{pmatrix}
+\]
+を得る。次数条件から $\delta,\gamma$ は定数である。
+$U_{12}$ の $b^2$ 項と $V_{12}$ の $a^2$ 項から両方零となるが、
+そのとき $U_{12}$ の $a^2$ 係数一と $V_{12}$ の $ab$ 係数零が一致せず、矛盾する。
+従ってこの場合は全ての $r$ について解が存在しない。
+
+残る二つの解は $\det M=f$ であり、二次元基本解は $M^{-1}f^{-r}$ である。
+従ってそのモノドロミーは $e^{-2\pi ir}I_2$ となる。
+\end{proof}
+
+\begin{theorem}[非自明な二次元Jordanブロックの全標準形]
+\label{thm:product-jordan-block-exhaustive}
+本節の仮定を満たす階数四Poisson構造は、定数射影座標変更と全体の定数倍の後
+\begin{equation}\label{eq:product-jordan-block-normalform}
+ \pi=(ab-1)\partial_a\wedge\partial_b
+       +q c^2\partial_c\wedge\partial_d
+       -h_x\wedge\bigl(r(c\partial_c+d\partial_d)+\kappa c\partial_d\bigr)
+\end{equation}
+となる。ただし $q\kappa\ne0$、$e^{-4\pi ir}\ne1$ である。
+逆に、これらの条件を満たす表示は全て仮定を満たすPoisson構造である。
+全て $\mathcal Z_{CT}$ に属し、二次曲線に非対数的な分岐は空である。
+\end{theorem}
+\begin{proof}
+前二補題の三つの場合を調べる。
+ブロック接続の跡は $C+L$ に単純極を持つ閉一形式なので、
+系\ref{cor:product-tangent-conic-simple-square-monodromy}の証明における
+スカラー一形式の議論により $d\log f$ の定数倍である。
+二変数二次式 $S$ の水平性は
+\[
+ dS=(\Omega_{\rm aff}z)\cdot\partial_z S
+                  -(\operatorname{tr}\Omega_{\rm aff})S
+\]
+である。
+
+$d=1$ では $S=q\ell^2/f$ と書ける。跡を $(2r+1)d\log f$ と置くと、
+水平性は正確に前補題の行の条件になる。
+従って二次元モノドロミーはスカラーとなり、非自明Jordanという仮定に反する。
+
+$d=0,\beta=1$ では定数座標で $S=q c^2$ とできる。
+跡を $2r\,d\log f$ と書けば、水平性から
+\[
+ \Omega_{\rm aff}=\begin{pmatrix}r\omega&0\\\gamma&r\omega\end{pmatrix},
+ \qquad\omega=d\log f
+\]
+となる。平坦性は $d\gamma=0$ を与える。
+$\gamma$ は大域的な単純極の一形式なので $\gamma=\kappa\omega$ であり、
+混合項の二つの係数は比例する。従って $\det(u,v)=0$、$B=S=q c^2$ となり、
+表示した標準形を得る。
+
+$d=0,\beta=0$ では $S=q c^2/f$ であり、跡を $(2r+1)d\log f$ と書くと
+\[
+ \Omega_{\rm aff}=\begin{pmatrix}r\omega&0\\\gamma&(r+1)\omega\end{pmatrix}.
+\]
+平坦性は $d(f\gamma)=0$ である。
+大域表示における $\gamma=(V_{21}\,da-U_{21}\,db)/f$ の係数を
+上の八項表示で書くと、閉性は
+$\partial_aU_{21}+\partial_bV_{21}=0$ であり、
+二次項の二係数が零、二つの対角係数の和が零となる。
+従って $f\gamma=dp$、$p$ は二次以下の多項式である。
+このとき
+\[
+ \det(u,v)=r(bp_b-ap_a)c^2,\qquad
+ B=\frac{q+r(bp_b-ap_a)}f c^2.
+\]
+第二純粋成分が底に依存しないためには
+$q+r(bp_b-ap_a)=hf$ がある定数 $h$ について成り立つ必要がある。
+左辺の $ab$ 係数は零なので $h=0$、定数係数は $q$ なので $q=0$ となり矛盾する。
+
+標準形の平坦接続は
+$(rI_2+\kappa E_{21})d\log f$ であり、その二次元モノドロミーは
+\[
+ e^{-2\pi ir}(I_2-2\pi i\kappa E_{21}).
+\]
+従って非自明Jordanの条件は $\kappa\ne0$、平方の二固有値群の条件は
+$e^{-4\pi ir}\ne1$ である。
+また $h_x$ は第一純粋成分を、
+$r(c\partial_c+d\partial_d)+\kappa c\partial_d$ は $q c^2\partial_c\wedge\partial_d$ を保存する。
+一つの外積による混合項なのでJacobi条件が成立し、
+Pfaffian $qf c^2$ は $q\ne0$ のもとで非零である。
+
+帰属には、全パラメーター $\varepsilon$ に対して
+\[
+ B_\varepsilon=q(c^2-\varepsilon d^2)\partial_c\wedge\partial_d,
+ \qquad
+ K_\varepsilon=r(c\partial_c+d\partial_d)
+             +\kappa(c\partial_d+\varepsilon d\partial_c)
+\]
+と置く。$K_\varepsilon$ は $B_\varepsilon$ を保存するので
+$A+B_\varepsilon-h_x\wedge K_\varepsilon$ は実際のPoisson族である。
+$\varepsilon\ne0$ では第二純粋曲線は三角形で、Pfaffianは $A B_\varepsilon$、
+従ってSNC表示から $\mathcal Z_{CT}$ に属する。
+$\varepsilon=0$ における閉包により、全標準形もこの成分に属する。
+\end{proof}
+
+\begin{corollary}[平方に複数の固有値がある割線型の尽性]
+\label{cor:product-secant-multiple-square-eigenvalues}
+第一純粋三次曲線が滑らかな二次曲線と割線の和である階数四Poisson構造について、
+二次曲線meridianのモノドロミー $T^2$ に二つ以上の異なる固有値があれば、
+その構造は本稿の成分に属する。
+従って、この純粋曲線型を持つ未知成分の一般点では、射影モノドロミーは
+\[
+ I,\quad\operatorname{diag}(1,1,-1),\quad
+ J_2(1)\oplus1,\quad J_3(1),\quad J_2(1)\oplus(-1)
+\]
+の五型に限られる。
+\end{corollary}
+\begin{proof}
+$T^2$ の三つの固有値が異なれば、既証の定数ブロック還元で接続は対角定数留数となる。
+$1+2$ の二固有値群の場合、$T$ が半単純なら
+系\ref{cor:product-semisimple-nonscalar-square}、そうでなければ本定理を適用する。
+残る $T^2$ が単一固有値だけを持つ場合のJordan標準形を射影化すると、表示した五型を得る。
+\end{proof}
+
+\begin{remark}[検証と適用範囲]
+\texttt{check\_product\_quadratic\_block\_components.py} は、
+三つの一次行に関する全大域線型系、定数行の閉一形式、
+二次多項式の重み比較、標準形とSNCへの全変形を厳密に検証する。
+線型系の存在・一意性には有理数上の階数を用い、
+$L\setminus C$ の場合は $r$ も未知数に含めて不整合を確認するため例外値を落としていない。
+また本文の証明はその階数計算を必要としない係数比較も含む。
+接線型の対応するJordan分岐は、次の定理で別に検証する。
+形式証明器は用いておらず、文献上の新規性は未確認である。
+\end{remark}
+
+\begin{theorem}[接線型の二次元Jordanブロック]
+\label{thm:product-tangent-jordan-block-exhaustive}
+第一純粋成分を $A=(b-a^2)\partial_a\wedge\partial_b$ とし、
+二次曲線meridianの射影モノドロミーを
+$[1\oplus\lambda J_2(1)]$、$\lambda^2\ne1$ とする。
+この仮定を満たす階数四Poisson構造は、定数座標変更後に
+\[
+ \pi=(b-a^2)\partial_a\wedge\partial_b
+     +q c^2\partial_c\wedge\partial_d
+     -(\partial_a+2a\partial_b)\wedge
+       \bigl(r(c\partial_c+d\partial_d)+\kappa c\partial_d\bigr)
+\]
+となる。ただし $q\kappa\ne0$、$e^{-4\pi ir}\ne1$ である。
+全て $\mathcal Z_{CT}$ に属し、この仮定下の非対数的な二次曲線分岐は空である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:product-tangent-conic-monodromy-blocks}により、
+今回も元の大域自明束に定数 $1+2$ 分解が存在する。
+補題\ref{lem:product-jordan-block-degrees}の証明は
+$C=x_0x_2-x_1^2$、$L=x_0$ にも同じ次数で適用できる。
+従って $S$ は、$d=0$ で $q c^2$ または $q c^2/f$、
+あるいは $d=1$ で $q\ell^2/f$ となる。ただし $f=b-a^2$ である。
+
+まず $d=1$ を検証する。対 $(C,L)$ を保つ変換
+$(a,b)\mapsto(a+t,b+2ta+t^2)$ と斉次重み付きスカラー変換により、
+基点は $C\setminus L$、$L\setminus C$、$C\cap L$ の三軌道に分かれる。
+第二因子の定数変換後の行は、それぞれ
+\[
+ (a,b),\qquad(1,b),\qquad(1,a)
+\]
+である。跡を $(2r+1)d\log f$ と書けば、水平性は
+\[
+ \ell V=f\partial_a\ell+r(\partial_a f)\ell,\qquad
+ \ell U=-f\partial_b\ell-r(\partial_b f)\ell
+\]
+を与える。
+$\ell=(a,b),(1,a)$ の両場合には
+\[
+ M=\begin{pmatrix}1&a\\a&b\end{pmatrix},\qquad
+ U=\begin{pmatrix}-r&a\\0&-r-1\end{pmatrix},\qquad
+ V=\begin{pmatrix}-(2r+1)a&b\\1&-(2r+1)a\end{pmatrix}
+\]
+が解であり、接続は $M^{-1}dM+rI_2d\log f$ である。
+その一意性を確認する。
+$\ell=(a,b)$ では、二解の差は $\rho(-b,a)^t\ell$ と
+$\sigma(-b,a)^t\ell$ であり、次数条件から $\rho,\sigma$ は定数である。
+$U$ の $b^2$ 項と $V$ の $a^2$ 項の禁止から両方零となる。
+$\ell=(1,a)$ では差は $\rho(-a,1)^t\ell$ と $\sigma(-a,1)^t\ell$ であり、
+$V$ の $a^2$ 項の禁止と $U$ の $a^2$ 係数・$V$ の $ab$ 係数の一致が両方を零にする。
+
+残る $\ell=(1,b)$ では、$\delta=U_{21}$、$\gamma=V_{21}$ と置くと、
+行と跡の条件から $U_{12}=a^2-b^2\delta$、$V_{12}=2ab-b^2\gamma$ となる。
+次数条件により $\delta,\gamma$ は定数で、$U$ の $b^2$ 項から $\delta=0$ である。
+しかし $U_{12}$ の $a^2$ 係数一と $V_{12}$ の $ab$ 係数二が一致せず、矛盾する。
+従って $d=1$ の全解の二次元モノドロミーはスカラーであり、Jordan仮定に反する。
+
+$d=0$ で $S=q c^2$ の場合は、割線型と同じ閉一形式の議論から
+$\Omega_{\rm aff}=(rI_2+\kappa E_{21})d\log f$ を得る。
+$f_b\partial_a-f_a\partial_b=\partial_a+2a\partial_b$ なので表示した標準形となる。
+$S=q c^2/f$ の場合は平坦性から
+\[
+ \Omega_{\rm aff}=\frac1f\begin{pmatrix}r\,df&0\\dp&(r+1)df\end{pmatrix}
+\]
+となり、$p$ は二次以下である。
+この形は
+\[
+ \begin{pmatrix}1&0\\p&f\end{pmatrix}^{-1}
+ d\begin{pmatrix}1&0\\p&f\end{pmatrix}+rI_2d\log f
+\]
+に等しいので、その二次元モノドロミーはスカラーである。
+従ってこの場合もJordan仮定に反する。
+
+最後に帰属を明示する。
+\[
+ f_\varepsilon=b+\varepsilon b^2-a^2,\qquad
+ H_\varepsilon=(1+2\varepsilon b)\partial_a+2a\partial_b
+\]
+と置き、前定理の $B_\varepsilon,K_\varepsilon$ と合わせる。
+$H_\varepsilon$ は $f_\varepsilon\partial_a\wedge\partial_b$ を、
+$K_\varepsilon$ は $B_\varepsilon$ を保存するから、
+\[
+ f_\varepsilon\partial_a\wedge\partial_b
+   +B_\varepsilon-H_\varepsilon\wedge K_\varepsilon
+\]
+は全 $\varepsilon$ に対するPoisson族である。
+$\varepsilon\ne0$ では両純粋曲線は二次曲線と割線／三角形で、
+退化因子はそれらの引き戻しの和である。従って $\mathcal Z_{CT}$ に属し、
+$\varepsilon=0$ への閉包から主張が従う。
+三つの行の全線型系とこの全変形も、同じcheckerで厳密に確認する。
+\end{proof}
+
+\subsection{接線型の半単純重複ブロックと二次曲線型の尽性}
+
+\begin{theorem}[接線型の半単純重複ブロックの全帰属]
+\label{thm:product-tangent-scalar-block-exhaustive}
+$A=(b-a^2)\partial_a\wedge\partial_b$ を持つ階数四Poisson構造を考える。
+二次曲線meridianの射影モノドロミーが
+$[\operatorname{diag}(1,\lambda,\lambda)]$、$\lambda^2\ne1$ なら、その構造は
+\[
+ \mathcal Z_{CT}\ \cup\ \mathcal D_x\ \cup\ \mathcal W_{1,x}
+\]
+に属する。水平二次式の平方・非平方の双方を含み、ゲージ次数の追加仮定はない。
+\end{theorem}
+\begin{proof}
+$f=b-a^2$、$C=x_0x_2-x_1^2$、$L=x_0$、
+$E=\partial_a+2a\partial_b$ と置く。
+補題\ref{lem:product-squarefree-block-gauge}の有理ゲージの証明は、
+補集合の基本群とスカラー閉一形式の議論を通じて、この対 $(C,L)$ にも適用できる。
+従って
+\[
+ \Omega_{\rm aff}=M^{-1}dM+rI_2d\log f,\qquad
+ S=\frac{Q(Mz)}{\det M},\qquad r\notin\tfrac12\mathbb Z
+\]
+と書ける。特に $r\ne0$ である。
+補題\ref{lem:product-squarefree-block-degree}の証明は各成分の一般点と次数だけを用い、
+二次曲線と直線の交点が横断的であることを使わない。
+同様に補題\ref{lem:product-square-block-valuation}の付値の証明も
+各成分の一般点での格子を用いるため接線型に適用できる。
+以下では両補題で得られた場合を全て解く。
+
+まず、一次行列式ゲージを両方の水平二次式に対して解いておく。
+$\det M_h=C$ なら定数左右変換により
+\[
+ M=\begin{pmatrix}b&a\\a&1\end{pmatrix}
+\]
+とできる。実際、$x_0,x_2$ の係数行列は階数一で像と核が相異なり、
+対角の二行列に規格化できる。残る $x_1$ 係数は対角成分が零で、
+二つの非対角成分の積が一となるため、この標準形を得る。
+このとき
+\[
+ U=\begin{pmatrix}-r-1&0\\a&-r\end{pmatrix},\qquad
+ V=\begin{pmatrix}-(2r+1)a&1\\b&-(2r+1)a\end{pmatrix}.
+\]
+$Q=A_0z_1^2+A_1z_1z_2+A_2z_2^2$ と置き、
+$Q(Mz)+\det(Uz,Vz)=fB(z)$ の $a,b,c,d$ 係数を比較すると、唯一の解は
+\begin{equation}\label{eq:product-tangent-determinant-square}
+ Q=-r z_2^2,\qquad B=-(r+1)c^2
+\end{equation}
+である。ここで $S$ と $\det(Uz,Vz)$ が二次同次式なので、$B$ も二次同次式である。
+$b^2c^2,abc^2,acd$ の係数が順に $A_0=0,A_1=0,A_2=-r$ を与え、
+残りが表示した $B$ を与える。この比較に $r$ の一般性を使っていない。
+
+$Q$ が相異なる二因子を持つ場合、$\Delta=1$ では
+接続は定数対角行列と $d\log f$ の積で、$B=qcd$ となる。
+$f_\varepsilon=b+\varepsilon b^2-a^2$ と
+$E_\varepsilon=(1+2\varepsilon b)\partial_a+2a\partial_b$ に取り替えると
+同じ第二因子の対角場を用いたPoisson変形を得る。
+$\varepsilon\ne0$ ではSNCの二次曲線・三角形型なので、$\mathcal Z_{CT}$ に属する。
+$\Delta=C$、$(d_1,d_2)=(1,1)$ は
+式\eqref{eq:product-tangent-determinant-square}が平方しか与えないため不可能である。
+$\Delta=C$、$(d_1,d_2)=(0,2)$ では
+\[
+ M=\begin{pmatrix}1&0\\p&f\end{pmatrix},\qquad
+ S=q\left(cd+\frac p f c^2\right),\qquad
+ \det(u,v)=-rE(p)c^2.
+\]
+従って固定純粋成分の条件は $qp-rE(p)=hf$ である。
+$p$ は二次以下であり、$E$ はこの六次元空間上で冪零である。
+実際、重みを $\operatorname{wt}(a)=1$, $\operatorname{wt}(b)=2$ とすると、
+$E$ は重みを一つ下げる。従って $q\ne0$ のもとで $q-rE$ は可逆であり、
+$E(f)=0$ から $p=(h/q)f$ だけを得る。
+これは第二行の共通因子を除けば $\Delta=1$ の場合であり、既に処理した。
+
+次に $Q$ が平方である場合を扱う。
+補題\ref{lem:product-jordan-block-degrees}の次数比較と同じく、
+$(d,\alpha,\beta)=(1,1,0),(0,1,1),(0,3,0)$ だけである。
+$d=1$ では付値補題から $\det M_h=C$、$\deg M_h=1$ となり、
+式\eqref{eq:product-tangent-determinant-square}を得る。
+その $\mathcal D_x$ への帰属を次の実際の変形で示す：
+\[
+ M_\varepsilon=\begin{pmatrix}b&a\\a&1+\varepsilon b\end{pmatrix},\qquad
+ f_\varepsilon=\det M_\varepsilon=b+\varepsilon b^2-a^2,
+\]
+\[
+ Q_\varepsilon=r(\varepsilon z_1^2-z_2^2),\qquad
+ B_\varepsilon=-(r+1)(c^2-\varepsilon d^2).
+\]
+接続 $M_\varepsilon^{-1}dM_\varepsilon+rI_2d\log f_\varepsilon$ の混合係数は
+\[
+ U_\varepsilon=
+ \begin{pmatrix}-r-1-(2r+1)\varepsilon b&\varepsilon a\\a&-r-(2r+1)\varepsilon b\end{pmatrix},
+ \quad
+ V_\varepsilon=
+ \begin{pmatrix}-(2r+1)a&1+\varepsilon b\\b&-(2r+1)a\end{pmatrix}.
+\]
+これらは大域的な混合項を与え、全 $\varepsilon$ について
+$Q_\varepsilon(M_\varepsilon z)+\det(U_\varepsilon z,V_\varepsilon z)
+=f_\varepsilon B_\varepsilon$ が成り立つ。
+従って全族はPoissonである。
+$\varepsilon\ne0$ では割線型の一次行列式接続であり、
+$r\notin\tfrac12\mathbb Z$ から $\mathcal D_x$ に属する。
+閉包によって接線型の極限も $\mathcal D_x$ に入る。
+
+$d=0,\beta=1$ なら両付値が零なので $M_h$ は定数であり、
+$\Omega_{\rm aff}=rI_2d\log f$、$B=qc^2$ となる。
+第一因子を上の $f_\varepsilon,E_\varepsilon$ に、第二純粋成分を
+$q c(c+\varepsilon d)$ に変形し、同じ放射場を用いることで、
+この場合も $\mathcal Z_{CT}$ への帰属を得る。
+
+最後に $d=0,\beta=0$ では、付値補題から
+$\det M_h=CL^2$、$\deg M_h=2$ であり、平方を与える行は $L^2$ で割れる。
+従って定数座標変更後に
+\[
+ M=\begin{pmatrix}1&0\\p&f\end{pmatrix},\qquad
+ S=\frac{q c^2}f,\qquad
+ B=\frac{q-rE(p)}f c^2
+\]
+となる。固定純粋成分の条件 $q-rE(p)=hf$ に一般の二次以下の $p$ を代入すると、
+$b,a^2$ の係数から $h=0$、$ab$ の係数から $p$ の $b^2$ 係数が零となり、残りから
+\[
+ p=\frac q r a+\nu f+\mu
+\]
+を得る。$\nu f$ は第二因子の定数剪断で除け、$\mu$ は接続に影響しない。
+$K_r=r c\partial_c+(r+1)d\partial_d$ と書けば、残る標準形は
+\begin{equation}\label{eq:product-tangent-triangular-square}
+ \pi_0=f\partial_a\wedge\partial_b-E\wedge K_r
+             +\frac q r\partial_b\wedge c\partial_d.
+\end{equation}
+これは階数四であり、第二純粋成分は零である。
+\[
+ f_t=b+t^2b^2-a^2,\quad H_t=(1+2t^2b)\partial_a+2a\partial_b,\quad
+ p_t=\frac q r(a+tb)
+\]
+として、次の族を考える：
+\begin{equation}\label{eq:product-tangent-W-boundary}
+ \pi_t=f_t\partial_a\wedge\partial_b+2rtcd\partial_c\wedge\partial_d
+       -H_t\wedge K_r
+       +\frac q r(\partial_b-t\partial_a)\wedge c\partial_d.
+\end{equation}
+これは三角ゲージと $Q_t=qz_1^2+2rtz_1z_2$ に対応し、
+$q+2rtp_t-rH_t(p_t)=0$ によって全 $t$ に対しPoissonである。
+$t\ne0$ では
+\[
+ a'=1+2t(a+tb),\quad b'=1+2t(-a+tb),\quad
+ c'=c,\quad d'=\frac{r}{2qt}d
+\]
+と全体の $1/(2t)$ 倍により、正確に既存の $\eta_{1,r}$ となる。
+実際、$a'b'-1=4t^2f_t$、
+$H_t=2t(a'\partial_{a'}-b'\partial_{b'})$、
+$\partial_b-t\partial_a=4t^2\partial_{b'}$ である。
+従って $\pi_0\in\mathcal W_{1,x}$ となり、全場合が尽くされた。
+\end{proof}
+
+\begin{corollary}[平方に複数の固有値がある二次曲線・直線型の全帰属]
+\label{cor:product-conic-line-multiple-square-eigenvalues}
+第一純粋三次曲線が滑らかな二次曲線と直線の和である階数四Poisson構造を考える。
+直線は割線・接線のいずれでもよい。
+二次曲線meridianのモノドロミー $T$ について、
+$T^2$ に二つ以上の異なる固有値があれば、その構造は本稿の既知成分に属する。
+従って未知成分の一般点でこの純粋曲線型が現れるなら、射影モノドロミーは
+\[
+ I,\quad\operatorname{diag}(1,1,-1),\quad
+ J_2(1)\oplus1,\quad J_3(1),\quad J_2(1)\oplus(-1)
+\]
+の五型に限られる。
+\end{corollary}
+\begin{proof}
+$T^2$ の固有値が三つなら定数一次元ブロックへ分解し、既証の対数的分類へ入る。
+二つなら定数 $1+2$ 分解を用いる。
+二次元側の $T$ が同じ固有値を持つ半単純行列なら
+定理\ref{thm:product-scalar-block-exhaustive}と
+定理\ref{thm:product-tangent-scalar-block-exhaustive}、
+非自明Jordanなら定理\ref{thm:product-jordan-block-exhaustive}と
+定理\ref{thm:product-tangent-jordan-block-exhaustive}を適用する。
+二次元側の固有値が符号だけ異なる場合は、$T$ 自体が三つの異なる固有値を持つ。
+補題\ref{lem:product-secant-monodromy-log-test}の局所的な固有値比較は接線型にも有効であり、
+接続は二次曲線に沿って対数的となる。
+割線型の既証尽性と定理\ref{thm:product-tangent-conic-log-exhaustive}から帰属が従う。
+残る五型は、$T^2$ が単一固有値を持つこととJordan標準形から得られる。
+\end{proof}
+
+\begin{remark}[検算と未解決範囲]
+同じcheckerで、接線型の固定純粋成分の全係数条件、
+二次以下の多項式上の冪零作用素、$\mathcal D_x$ と $\mathcal W_{1,x}$ への
+全Poisson変形と座標同値を厳密に検証する。
+この系の条件は「$T^2$ に複数の異なる固有値がある」であり、
+非半単純な場合に「$T^2$ が非スカラー」と置き換えることはできない。
+表示した五型の全帰属と、他の可約・非被約・零の純粋成分を持つ階数四の尽性は別問題である。
 \end{remark}
