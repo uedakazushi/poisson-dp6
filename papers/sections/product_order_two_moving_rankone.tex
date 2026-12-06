@@ -1,0 +1,282 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.27. 接線sourceの共点三線の尽性と二重線の有限次数入力。
+
+\subsection{移動する固有射影と階数一水平因子}
+\label{sec:product-order-two-moving-rankone}
+
+以下では $f=b-a^2$、$C=\{x_0x_2-x_1^2=0\}$、$L=\{x_0=0\}$ とする。
+第一純粋成分を $f\partial_{ab}$ に規格化し、一般階数四、
+位数二の半単純射影モノドロミー、$C$ に沿う非対数性を仮定する。
+水平残余は交換される共点三直線、または二重直線と別線とする。
+滑らかな水平二次曲線に対して証明した射影の次数評価は、ここでは使用しない。
+
+\begin{lemma}[二つの原始水平行]
+\label{lem:product-order-two-rankone-polynomial-rows}
+単純固有値に対応する原始多項式行を $\ell$ とする。
+補題\ref{lem:product-order-two-rankone-exact-residue}の相対指数を
+$r\in\frac12+\mathbb Z$ と書けば、
+\begin{equation}\label{eq:product-rankone-scalar-rows}
+ \ell\Omega-d\ell=\frac{2r-1}{3}\ell\,d\log f,
+ \qquad m\Omega-dm=-\frac{1+r}{3}m\,d\log f
+\end{equation}
+を満たす原始多項式行 $m$ がある。
+$\ell,m$ は $U=\mathbb A^2\setminus C$ の各点で独立である。
+
+共点三線の場合、$\lambda,\kappa\in\CC^*$ により
+\begin{equation}\label{eq:product-concurrent-polynomial-square}
+ \Phi=\lambda\ell\bigl(m^2+\kappa f^{2r}\ell^2\bigr),
+ \qquad r\ge\tfrac12
+\end{equation}
+と書ける。$q=m^2+\kappa f^{2r}\ell^2$ のsource次数を $e$、
+$\ell$ のsource次数を $d$ とすれば、$d+e\le3$、$e\ge2r$ である。
+従って $r=1/2$ または $3/2$ である。
+二重線の場合は
+\begin{equation}\label{eq:product-double-polynomial-square}
+ \Phi=\lambda\ell m^2,\qquad \lambda\ne0,
+ \qquad \deg\ell+2\deg m\le3
+\end{equation}
+となる。ただしこの場合の $r$ には、まだ上下界を主張しない。
+\end{lemma}
+\begin{proof}
+水平三次式を $z_2(z_0^2+c z_2^2)$ と取る。
+モノドロミーが各々の共変直線 $z_2,z_0$ を保つので、その有理直線を
+原始多項式行で表せる。$C$ の一般点の格子は、既証の局所補題により
+指数 $(0,1,r)$、非対数係数 $kE_{10}$、$k\ne0$ を持つ。
+極係数の一致から $z_0$ 行の最低係数は非零であり、
+$z_0,z_2$ の原始行はこの点で独立である。
+また $\Phi$ は $C$ で消えず、垂直因子としての $C$ を持たない。
+
+原始行 $s$ の誘導スカラー形式を $s\Omega-ds=\theta_s s$ と書く。
+これは平坦性から閉形式である。行の原始性により、境界以外に極を持たず、
+$C,L$ の一般点では元の接続の単純極性から高々単純極である。
+斉次行を用いた表示とアフィン表示との差は定数倍の $d\log L$ だけなので、
+$L$ でのこの主張も保持される。
+閉じた単純極形式の留数は定数であり、$\PP^2$ 上に正則一形式はない。
+従って $L=1$ では $\theta_s$ はその $C$ 留数と $d\log f$ の積である。
+指数 $(0,1,r)$ から跡を除くと、$z_2,z_0$ の留数はそれぞれ
+$(2r-1)/3,-(1+r)/3$ となり、式\eqref{eq:product-rankone-scalar-rows}を得る。
+これは三角形の原始枠の補題\ref{lem:product-triangle-primitive-frame}で使った
+閉スカラー形式の議論と同じである。
+
+共点三線では $\Phi=\lambda\ell q$ と原始因子へ分解する。
+水平の $2+1$ 固有分解によって
+$q=R+\gamma\ell^2$ と書け、$R$ は階数一、$\gamma\ne0$ は有理関数である。
+この分解は有理水平射影から得るため、射影の次数上界を必要としない。
+$S=\Phi/f$ と $\ell$ の水平式を合わせると
+$d\gamma=2r\gamma\,d\log f$、従って $\gamma=\kappa f^{2r}$ である。
+局所補題から $2r$ は正の奇数なので $R$ は多項式行列である。
+
+多項式環 $\CC[a,b]$ は一意分解整域なので、対称階数一行列は
+$R=h m^tm$、$h\in\CC[a,b]$、$m$ 原始多項式行と書ける。
+これは関数体上の階数一表示の分母を取り除き、各素因子で原始性を用いれば従う。
+水平分解の対応する成分は $U$ のどの点でも零ではない。
+従って $h$ の因子は $f$ に限られる。
+$R\bmod f=q\bmod f\ne0$ なので $f$ の指数も零であり、$h$ は非零定数である。
+その平方根を $m$ に吸収する。
+二重線の場合も、原始因子分解と $C$ での同じ付値比較が
+式\eqref{eq:product-double-polynomial-square}を与える。
+いずれも水平枠で二つの行が独立なので、$U$ 上でも独立である。
+
+$Q$ を $q$ の対称行列とすると
+\[
+ \operatorname{adj}Q=\kappa f^{2r}(m\mathbin\times\ell)
+                              (m\mathbin\times\ell)^t.
+\]
+$C$ の一般点で二行は独立だから、その付値は正確に $2r$ である。
+左辺のsource次数は高々 $2e$ で、右辺は少なくとも $4r$ である。
+従って $e\ge2r$。$\Phi$ のsource次数は三以下なので $d+e\le3$ であり、
+表示した二つの $r$ だけが残る。
+\end{proof}
+
+\begin{lemma}[共点三線の多項式行の次数]
+\label{lem:product-order-two-rankone-low-degree}
+共点三線の非対数型では必ず $r=1/2$、$d=0$ または $1$ である。
+$d=0$ なら $\deg m\le1$ である。
+$d=1$ なら、定数target変換と定数倍によって
+\begin{equation}\label{eq:product-concurrent-standard-row-pair}
+ \ell=(1,a,0),\qquad m=(a,a^2-b/2,1)
+\end{equation}
+とできる。
+\end{lemma}
+\begin{proof}
+式\eqref{eq:product-concurrent-polynomial-square}で $q$ を $q/\kappa$、
+$m$ を $m/\sqrt\kappa$ に取り替え、全体の係数へ $\kappa$ を吸収すれば
+$q=m^2+f^{2r}\ell^2$ とできる。
+以下の次数比較は、$y$ についての一次式を係数とする整域上で行う。
+$r=3/2$ なら $d=0,e=3$ である。
+$m$ の最高次は $a^3\ell$ とでき、次数五の比較は
+$m_2=-3ab\ell/2$ を要求する。次数四の比較は
+$2a m_1=3b^2\ell/4$ となり、非零定数行 $\ell$ に対して不可能である。
+
+$r=1/2$ では $d\le2$ である。$d=2$ と仮定する。
+次数六の比較から $m=a\ell+n$、$\deg n\le2$ とできる。
+$q=b\ell^2+2a\ell n+n^2$ の次数五と四を順に比較すると、定数行 $T,U,E,N$ により
+\[
+ \ell=a^2T+aU-\frac b4T+E,\qquad
+ n=-\frac{ab}{2}T-\frac b2U+N
+\]
+を得る。具体的には次数五から $\ell_2=a t_1,n_2=-bt_1/2$、
+次数四を $a=0$ で評価して $t_1=aT$ を得て、残る係数を比較する。
+ここで $q$ は一次以下だが、$a=0$ での $b^3$ 係数は $T^2/16$ である。
+従って $T=0$ となり、$d=2$ に反する。
+
+$d=1$ なら $\deg m\le2$ であり、同じく $m=a\ell+n$、$\deg n\le1$ とする。
+$q$ の次数三が零という条件は
+$\ell_1(b\ell_1+2a n_1)=0$ である。
+従って $\ell=\ell_0+a\ell_1'$, $n=n_0-b\ell_1'/2$ となる。
+原始性から定数行 $\ell_0,\ell_1'$ は独立である。
+もし $n_0=u\ell_0+v\ell_1'$ なら
+\[
+ \ell\mathbin\times m=(-b/2+v-au)(\ell_0\mathbin\times\ell_1')
+\]
+となり、$C$ でない直線上で二行が従属する。これは $U$ 上の独立性に反する。
+従って三つの定数行は独立で、これらを定数座標の基底にすれば
+式\eqref{eq:product-concurrent-standard-row-pair}を得る。
+$d=0$ では $f\ell^2$ の次数が二以下であるため、$\deg q\le3$ から
+$\deg m\le1$ が直ちに従う。
+\end{proof}
+
+\begin{theorem}[接線sourceの位数二・共点三線の全帰属]
+\label{thm:product-order-two-tangent-concurrent-exhaustive}
+第一純粋曲線が滑らかな二次曲線と接線の和、射影モノドロミーが
+位数二半単純型、水平残余が相異なる共点三直線である階数四Poisson構造は、
+全て認定済み成分に属する。特に $C$ 非対数型は
+\[
+ \mathcal D_x^{\mathrm{res}}\ \cup\ \mathcal B_y\ \cup\ \mathcal C
+\]
+に含まれる。非対数型の単純固有値射影は、$L=1$ 上で次数二以下の多項式行列である。
+水平射影の定数性や次数に関する追加仮定はない。
+\end{theorem}
+\begin{proof}
+$C$ に対数的な場合は既証の分類を用いる。非対数的なら前二補題を適用する。
+まず $d=1$ の標準行対に式\eqref{eq:product-rankone-scalar-rows}を課し、
+混合項の全六十四係数を解く。その全解は一つの定数 $\tau$ により
+\[
+ U=\begin{pmatrix}
+ -2a\tau&-2a^2\tau+a/2&0\\
+ 2\tau&2a\tau-1/2&0\\
+ a/2+b\tau&ab\tau&1/2
+ \end{pmatrix},\quad
+ V=\begin{pmatrix}
+ 0&-2ab\tau+b&4a\tau\\
+ 0&-a+2b\tau&-4\tau\\
+ b&b^2\tau&a-2b\tau
+ \end{pmatrix}
+\]
+である。全て平坦で、一般三次式を用いた全Jacobi条件は
+$B=c^2d-c/2$ だけを与える。
+Pfaffianは $\Phi=-2\tau\ell(m^2+f\ell^2)$ であり、階数四は $\tau\ne0$ と同値である。
+単純固有値への水平射影は
+\[
+ P=(1-4\tau a,4\tau,-a+2\tau b)^t(1,a,0)
+\]
+であり、次数は二以下である。
+変換
+\[
+ (a,b,c,d)\mapsto(\lambda a,\lambda^2b,c/\lambda,\lambda d)
+\]
+による押し出しを $1/\lambda$ 倍すると、パラメーターは $\tau/\lambda$ となる。
+従って $\tau\ne0$ の全体は $\tau=1/4$ の一軌道である。
+その点は命題\ref{prop:product-order-two-tangent-concurrent-example}の $\pi_*$ を
+$(c,d)\mapsto(c,1-c+d/2)$ で押したものなので、$\mathcal C$ に属する。
+
+次に $d=0$ とし、$\ell=y_0$ とする。
+式\eqref{eq:product-rankone-scalar-rows}と $r=1/2$ から混合項は
+発散零のアフィン場であり、第二純粋成分は二次以下である。
+第二因子の最高次部分を取れば、同じ跡零線型接続と平方の水平二次式を持つ
+階数四Poisson構造を得る。
+元の水平射影は $C$ で正則で、$\ell$ が定数なのでそのアフィン中心も $C$ で正則である。
+従って元の接続の非対数性は、この線型部分の非対数性と同値である。
+命題\ref{prop:product-order-two-double-line-constant-projector}の証明で用いた
+平方ブロックの全分類から、線型部分は接線 $D$ 型または $W$ 型の $r=-1/2$ となる。
+その規格化はアフィンtarget変換と $(C,L)$ を保つsource変換で行える。
+
+二方向の平行移動それぞれに大域射影場の全八係数を加え、
+$B=B_2+h_0+h_1c+h_2d$ として全Jacobi条件を解く。
+定数target平行移動の後の全解は次の二族である：
+\[
+\begin{array}{c|c|c|c|c}
+ &u&v&B&\Phi\\\hline
+ D&(-c/2,ac+d/2)&(d,bc)&-c^2/2+h&(ac+d)^2/2+hf\\
+ W&((c+ak)/2,-d/2)&(ac+bk,-ad-2c-2ak)&h+kd/2&(c+ak)^2+hf
+\end{array}
+\]
+共点三線という条件は $h\ne0$ である。
+この二族の水平射影は、それぞれ定数射影と
+$P=(1,-ak,0)^t(1,0,0)$ である。
+これまでのsource変換は $L$ を保つため、$L=1$ 上でアフィン線型であり、
+次数二以下という射影の結論も元の表示へ戻して保持される。
+$D$ 族は既証の定数射影の命題により $\mathcal D_x^{\rm res}$ に属する。
+
+$W$ 族の帰属は次の実際の変形で示す。
+$f_t=b+t^2b^2-a^2$, $H=1+2t^2b$, $w=a+tb$ とし、
+\[
+ A_t=\begin{pmatrix}H/2&0\\2t&-H/2\end{pmatrix},\quad
+ B_t=\begin{pmatrix}a&0\\-2&-a\end{pmatrix},\quad
+ z=\binom cd,\quad v_0=\binom{-kw}0.
+\]
+混合場と第二純粋成分を
+\[
+ u_t=A_tz+f_t(v_0)_b-A_tv_0,\quad
+ v_t=B_tz-f_t(v_0)_a-B_tv_0,\quad
+ B_t^{\rm pure}=-tcd+kd/2+h
+\]
+とする。これらは全て大域場の係数条件を満たす多項式族であり、全Jacobi恒等式が成り立つ。
+$t\ne0$ で
+\[
+ a'=1+2t(a+tb),\quad b'=1+2t(-a+tb),\quad
+ c'=c-\frac{k}{2t},\quad d'=-\frac d{4t}
+\]
+により押し出して $1/(2t)$ 倍すると、正確に
+式\eqref{eq:product-order-two-affine-family}の
+$\chi_{k/(2t),-h/(8t^2)}$ となる。
+これは $\mathcal B_y$ に属するため、閉包から $t=0$ の全族も同じ成分に属する。
+
+全六十四係数の行対消去、二つの全十六係数アフィン拡張、
+二つの座標同定と変形の六係数は
+\texttt{check\_product\_order\_two\_moving\_rankone.py}で厳密に再現する。
+\end{proof}
+
+\begin{proposition}[二重水平直線の明示有限入力]
+\label{prop:product-order-two-double-line-finite-input}
+同じ接線sourceで水平残余が二重線と別線なら、非対数型の全ては
+式\eqref{eq:product-double-polynomial-square}と
+\eqref{eq:product-rankone-scalar-rows}を満たす。
+$(\deg\ell,\deg m)$ は
+\[
+ (0,0),(1,0),(2,0),(3,0),(0,1),(1,1)
+\]
+の六つだけである。$\deg m=0$ では $m=(1,0,0)$ にできる。
+$\deg m=1$ では定数target変換と $(C,L)$ の自己同型により
+\[
+ m=(1,a,b),\quad(1,a,0),\quad(1,b,0),\quad(a,b,0)
+\]
+の四つで覆われ、この場合 $\ell$ は一次以下である。
+従って、これらの原始行の係数、$r$、全六十四混合係数、全十純粋係数を未知数とする
+有限個の明示的な多項式係数比較問題へ還元できる。
+ここでは $r\in\frac12+\mathbb Z$ の有限集合への制限、または全帰属をまだ主張しない。
+\end{proposition}
+\begin{proof}
+次数の六通りは最初の補題による。
+一次行が階数二なら、その係数が共通に零となる点は $C\cup L$ 上にある。
+実際、$U$ 上の水平直線の正則な平行移動はどの点でも非零である。
+$(C,L)$ の自己同型群は $C\setminus L$, $L\setminus C$, $C\cap L$ の各々に推移的であり、
+これらが表示した三つの階数二行に対応する。階数三行は $(1,a,b)$ にできる。
+
+具体的な有限入力は、$\alpha=-(1+r)/3$, $\beta=(2r-1)/3$ として
+\[
+ \ell V=f\ell_a+\beta f_a\ell,\quad
+ \ell U=-f\ell_b-\beta f_b\ell,
+\]
+\[
+ mV=fm_a+\alpha f_am,\quad
+ mU=-fm_b-\alpha f_bm
+\]
+を全大域混合基底に課し、平坦性、全Jacobi条件、
+$\Phi=\lambda\ell m^2$、$\lambda\ne0$ を加えればよい。
+行と $r$ を固定した後の最初の条件は線型である。
+この入力は非定数射影を一切の次数仮定なしに含む。
+これを任意の複素 $r$ で解くと、指定した半整数モノドロミー以外の構造も含み得る。
+また繰返し固有値の非半単純な場合は既証の分類との照合が必要であり、
+この入力の提示自体を残余分岐の尽性の完成とは扱わない。
+\end{proof}

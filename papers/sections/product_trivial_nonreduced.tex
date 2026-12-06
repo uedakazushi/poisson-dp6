@@ -1,0 +1,125 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.27. 自明モノドロミーの対数型と三重水平直線の尽性。
+
+\subsection{自明モノドロミーと三重水平直線}
+\label{sec:product-trivial-nonreduced}
+
+\begin{lemma}[自明モノドロミーのC-log型]
+\label{lem:product-trivial-log-semisimple}
+第一純粋曲線が滑らかな二次曲線と割線または接線であり、
+混合接続が二次曲線に沿って対数的であるとする。
+射影モノドロミーが自明なら、C-log正常形の定数行列は
+\[
+ N=P=0,\qquad \Omega=M\,d\log f,
+\]
+を満たす。$M$ は半単純であり、その任意の二固有値の差は整数である。
+水平残余は第二純粋成分 $B$ と等しく、$D_MB=0$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:product-conic-log-monodromy-exponential}により、
+$\exp(-2\pi iM)$ はスカラーである。
+Jordan分解を取れば、冪零部分の指数が恒等行列になるのは冪零部分が零のときだけである。
+従って $M$ は半単純であり、固有値の差は整数になる。
+一方、C-log正常形の平坦性は
+$[M,N]=-N/2$、$[M,P]=-P/2$ を与える。
+$\operatorname{ad}M$ の固有値は整数なので、$N=P=0$ である。
+両正常形の表示と鉛直Jacobi条件から残りの主張が従う。
+\end{proof}
+
+\begin{lemma}[水平三乗と非対数極の不適合]
+\label{lem:product-trivial-triple-line-local}
+第一純粋双ベクトルが境界の一般点で単純に消え、混合接続が高々単純極を持つとする。
+射影接続は有理展開行列で自明化され、非零の水平残余三次式は一次式の三乗と仮定する。
+このとき混合接続はその境界に沿って対数的である。
+\end{lemma}
+\begin{proof}
+境界の関数体を $K$、横断変数を $t$、曲線方向を $s$ とする。
+補題\ref{lem:product-simple-pole-graded-lattice}の一般点での証明により、
+共通スカラー冪と正則可逆な右因子を除いて展開行列を
+\[
+ N=G(s)\operatorname{diag}(1,t^p,t^q),\qquad
+ G\in\mathrm{GL}_3(K),\quad 0\le p\le q
+\]
+と書ける。この右因子を除く正則な座標変更は、全Poisson双ベクトルの正則性と
+接続が対数的である性質を保つ。以後はこの座標で計算する。
+$K_0=G^{-1}G_s=(k_{ij})$、$P=\operatorname{diag}(0,p,q)$ と置く。
+接線方向の極係数 $Q_0$ の非零成分として許されるのは
+\[
+ k_{10}\ (p=1),\qquad k_{20}\ (q=1),\qquad k_{21}\ (q-p=1)
+\]
+だけであり、他の指数差では対応する極係数は零である。
+元の鉛直成分の正則性は、式\eqref{eq:product-integral-residual-pole-match}と同じく、
+$S$ が高々単純極であり、その極係数が非零スカラー倍を除いて
+\begin{equation}\label{eq:product-trivial-triple-line-beta}
+ \beta(P,Q_0)=p k_{20}y_0^2y_1+p k_{21}y_0y_1^2-q k_{10}y_0^2y_2
+\end{equation}
+に等しいことを要求する。
+
+水平三次式を $C_0=\lambda^3$ と書き、$L=\lambda G\ne0$ と置く。
+変換則から
+\[
+ S=\frac{(L\operatorname{diag}(1,t^p,t^q)y)^3}{\det G\,t^{p+q}}.
+\]
+括弧内の最小の $t$ 次数を $v$ とすると、$S$ の付値は $3v-p-q$ である。
+これが $-1$ なら、極係数は非零一次式の三乗の非零定数倍である。
+その三乗には少なくとも一つの $y_i^3$ の係数が非零となるが、
+式\eqref{eq:product-trivial-triple-line-beta}には純三乗の単項式がない。
+従って極係数の一致は不可能であり、$S$ は正則、$\beta(P,Q_0)=0$ である。
+
+$p\ge1$ なら、式\eqref{eq:product-trivial-triple-line-beta}の三つの相異なる単項式と
+$p,q\ne0$ により $Q_0=0$ となる。
+$p=0$ のときに非対数項があり得るのは $q=1$ だけである。
+この場合、$S$ の正則性は $\lambda G e_0=\lambda G e_1=0$ を要求する。
+従って $G e_0,G e_1$ が張る平面は固定平面 $\ker\lambda$ に等しく、
+その微分も同じ平面に入る。ゆえに $k_{20}=k_{21}=0$ であり、再び $Q_0=0$ である。
+残る $p=q=0$ と $p=0,q\ge2$ には初めから非対数極がない。
+以上により全ての整数指数を尽くした。
+\end{proof}
+
+\begin{theorem}[自明モノドロミーの三重水平直線の全正常形]
+\label{thm:product-trivial-triple-line-exhaustive}
+第一純粋曲線が滑らかな二次曲線と割線または接線である一般階数四のPoisson構造を考える。
+射影モノドロミーが自明で、水平残余が三重直線なら、
+定数射影座標変更と全体の非零スカラー倍により
+\begin{equation}\label{eq:product-trivial-triple-line-normalform}
+ \pi_{n,\kappa}
+ =f\,\partial_a\wedge\partial_b
+ -n(f_b\partial_a-f_a\partial_b)\wedge(c\partial_c-d\partial_d)
+ +\kappa\,\partial_c\wedge\partial_d,
+ \qquad n\in\mathbb Z,\quad \kappa\ne0
+\end{equation}
+と書ける。ここで $f=ab-1$ または $f=b-a^2$ である。
+全ての表示は実際に仮定を満たし、全て $\mathcal Z_{CC}$ に属する。
+これは表示の尽性であり、パラメーター表示が軌道を重複なく数えるという主張ではない。
+\end{theorem}
+\begin{proof}
+自明射影モノドロミーから有理展開行列を取り、前補題を第一二次曲線に適用するとC-logである。
+補題\ref{lem:product-trivial-log-semisimple}により $\Omega=M\,d\log f$、$S=B$ となる。
+第二因子の定数座標を選んで $B=\kappa y_0^3$ とする。
+$M$ は跡零であり、$D_MB=0$ は $M$ の第一行が零であることと同値である。
+半単純性により、さらに定数共役して
+\[
+ M=\operatorname{diag}(0,n,-n)
+\]
+とできる。零固有値が存在し、射影モノドロミーが自明なので $n\in\mathbb Z$ である。
+$U=-f_bM$、$V=f_aM$ を用いれば表示した双ベクトルを得る。
+逆にその接続は表示した $M\,d\log f$、水平残余は $\kappa y_0^3$、
+Pfaffianはアフィン表示で $\kappa f\ne0$ であるため、全ての仮定を満たす。
+
+帰属を明示する。第二純粋成分を
+$B_\varepsilon=(\kappa+\varepsilon cd)\partial_c\wedge\partial_d$ とし、
+接線sourceの場合は第一純粋係数を
+$f_t=b-a^2+t b^2$ に変え、混合項のHamiltonian場も $f_t$ のものに変える。
+二つのHamiltonian場はそれぞれ対応する純粋双ベクトルを保存するので、
+この全パラメーター族はPoissonである。
+一般の $t,\varepsilon$ では両純粋曲線が滑らかな二次曲線と割線となり、
+混合階数一のSNC族 $\mathcal Z_{CC}$ に属する。
+$n=0$ も混合係数をさらに変形して同じ閉包に入る。
+閉性により元の構造も $\mathcal Z_{CC}$ に属する。
+\end{proof}
+
+\begin{remark}[検証範囲]
+\texttt{check\_product\_trivial\_nonreduced.py} は記号 $p,q$ を保持した極係数、
+純三乗係数、三重線を保つ跡零行列、正常形と二つの変形の全Jacobi恒等式を厳密検証する。
+任意整数指数の尽性は上の局所証明による。二重直線と別線の自明型はこの定理に含まない。
+\end{remark}

@@ -1,0 +1,225 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.27. 特異既約水平残余の随伴点と原始展開次数。
+
+\subsection{特異既約水平残余に対する次数四の還元}
+\label{sec:product-integral-residual-degrees}
+
+水平残余が節点または尖点を持つ既約三次曲線なら、その唯一の特異点は
+接続に付随する有理的な水平点を定める。
+この点を展開行列の随伴行列で引き戻すと、二つの境界成分の付値を同時に比較できる。
+以下で得る次数上界は、この既約な水平残余の仮定に依存する。
+
+\begin{lemma}[特異点の随伴ベクトルの境界付値]
+\label{lem:product-integral-residual-adjugate-valuations}
+射影モノドロミーが自明であり、水平三次曲線
+$\Gamma=\{C_0=0\}$ が節点または尖点を持つ被約既約曲線であるとする。
+その特異点の代表を $u_*\in\CC^3\setminus\{0\}$ とする。
+第一純粋曲線の被約な境界成分 $D$ に沿い、原始展開行列 $N$ の行列式が
+正の位数で消えるとする。このとき次が成り立つ。
+\begin{enumerate}
+\item $N|_D$ の一般階数は一であり、その像は $\Gamma$ に入る。
+\item 像が $\Gamma$ の滑らかな部分を動くなら、Smith指数は
+ $(0,1,1)$ または $(0,1,2)$ である。像写像は非定数であり、
+ $\operatorname{adj}(N)u_*$ の三成分の共通付値はちょうど一である。
+\item 像が特異点 $[u_*]$ なら、Smith指数は
+ $(0,p,q)$, $1\le p\le q\le2p$ である。
+ $\operatorname{adj}(N)u_*$ の共通付値はちょうど $p+q$、
+ すなわち $\det N$ の付値に等しい。
+\end{enumerate}
+これらは $D$ に沿う対数性を仮定しない。
+\end{lemma}
+\begin{proof}
+$K=\CC(D)$ とし、次数付き格子の表示を
+\[
+ N=G(s)\operatorname{diag}(1,t^p,t^q)H(s,t),\qquad
+ H\in\mathrm{GL}_3(K[[t]]),\quad 0\le p\le q
+\]
+と取る。共通スカラー冪を除いた最小指数は原始性により零である。
+式\eqref{eq:product-integral-residual-pole-match}を用いる。
+$p=0<q$ なら、既約性により $C_0\circ G$ の $y_2=0$ への制限は非零である。
+高々単純極であるためには $q=1$ が必要だが、その場合の
+$\beta(\operatorname{diag}(0,0,1),Q_0)$ は零であり、極係数の一致に反する。
+従って $p\ge1$ である。定数項に同じ単純極条件を適用すれば、
+$G$ の第一列 $u$ は $C_0(u)=0$ を満たす。
+
+$[u]$ が滑らかなら、補題\ref{lem:product-integral-residual-residue-maps}の
+重み比較は、対数性をまだ決めない段階でも同じである。
+すなわち $(p,q)=(1,1),(1,2),(1,3)$ のみが候補であり、
+$(1,3)$ は極係数の $y_1^3$ 項を比較すると接線が三次曲線の成分となるため排除される。
+残る二型では非零の勾配係数と極係数の一致が、像写像の非定数性を与える。
+$(1,2)$ では $G=(u,v,w)$ の最初の二列が $\Gamma$ の接線を張る。
+
+ここで $z=G^{-1}u_*$ と置く。随伴行列の公式から
+\begin{equation}\label{eq:product-integral-adjugate-local}
+ \operatorname{adj}(N)u_*
+ =\det G\det H\,H^{-1}
+       \operatorname{diag}(t^{p+q},t^q,t^p)z
+\end{equation}
+である。$(1,1)$ では $[u]\ne[u_*]$ だから $(z_1,z_2)\ne(0,0)$ であり、
+共通付値は一である。
+$(1,2)$ では一般の接線は $[u_*]$ を通らないので $z_2\ne0$、従って再び付値は一である。
+最後の主張は、特異点からの射影
+$\widetilde\Gamma\to\PP^1$ が双有理であり、標数零では一般点で不分岐であることによる。
+この射影の次数が一であることは、特異点を通る一般の直線と三次曲線の交点数を
+特異点での重複度二を除いて数えれば分かる。
+
+像が $[u_*]$ なら $G$ の第一列を $u_*$ 自身に取れる。
+このとき $G^{-1}G_s$ の $(1,0),(2,0)$ 成分は零であり、
+式\eqref{eq:product-integral-adjugate-local}に $z=e_0$ を代入すれば共通付値は $p+q$ となる。
+残る不等式を確認する。$q>2p$ と仮定すると $q-p\ge2$ なので接線方向の極係数は零である。
+従って $S$ はこの境界で正則でなければならない。
+しかし特異点に関する表示
+\[
+ C_0(uy_0+vy_1+wy_2)
+ =y_0Q(vy_1+wy_2)+C_0(vy_1+wy_2)
+\]
+において、$Q(v)y_0y_1^2$ と $C_0(v)y_1^3$ の重みは
+それぞれ $2p,3p<p+q$ である。
+正則性から両係数は零となり、直線 $\PP\langle u,v\rangle$ が $\Gamma$ に含まれてしまう。
+既約性に反するので $q\le2p$ である。
+\end{proof}
+
+\begin{theorem}[特異既約水平残余の原始展開行列の有限次数]
+\label{thm:product-integral-residual-degree-four}
+第一純粋曲線が滑らかな二次曲線 $C$ と割線または接線 $L$ の和である
+一般階数四のPoisson構造を考える。
+射影モノドロミーは自明、水平残余は節点または尖点を持つ被約既約三次曲線とする。
+混合接続が非零なら、その原始同次展開行列 $N$ の次数 $d$ は
+\[
+ 2\le d\le4
+\]
+である。定数を規格化して $\det N=C^{a}L^{b}$ と書くと、
+可能な次数、境界のSmith指数、像の型は次の表に限られる。
+表は必要条件を列挙するもので、各行の存在を主張するものではない。
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|c|c|c|c|c}
+ d&(a,b)&C\text{のSmith指数}&L\text{のSmith指数}&N(L)\text{の型}&e\\\hline
+ 2&(2,2)&(0,1,1)&(0,1,1)&\Gamma\text{の特異点}&0\\
+ 2&(3,0)&(0,1,2)&(0,0,0)&\text{可逆}&2\\
+ 3&(3,3)&(0,1,2)&(0,1,2)&\Gamma\text{の滑らかな部分}&3\\
+ 3&(3,3)&(0,1,2)&(0,1,2)&\Gamma\text{の特異点}&1\\
+ 4&(3,6)&(0,1,2)&(0,2,4)\text{ または }(0,3,3)&\Gamma\text{の特異点}&0
+\end{array}
+\]
+全ての行で $C$ の像は $\Gamma$ の滑らかな部分を非定数に動く。
+最後の列 $e$ は、水平特異点の原始多項式表示 $K(x)$ の次数である：
+\begin{equation}\label{eq:product-integral-singular-point-vector}
+ [K(x)]=[N(x)^{-1}u_*],\qquad
+ \operatorname{adj}(N)u_*=C L^{\varepsilon}K(x),
+\end{equation}
+ここで $\varepsilon=0$ は $b=0$ の場合、$\varepsilon=1$ は $L$ の像が滑らかな場合、
+$\varepsilon=b$ は $L$ の像が特異点の場合である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:product-conic-log-integral-residual}により、$\Omega\ne0$ なら
+接続は $C$ に非対数的である。
+有理展開行列の原始同次表示を選べば、その行列式の零因子は $C\cup L$ に支持され、
+\begin{equation}\label{eq:product-integral-determinant-degree}
+ \det N=C^{a}L^{b},\qquad a>0,\ b\ge0,\qquad 3d=2a+b
+\end{equation}
+である。定数倍は $N$ の定数規格化へ吸収した。
+$\operatorname{adj}(N)u_*$ は非零の同次多項式ベクトルで、その次数は $2d$ である。
+
+まず $C$ の像が特異点である可能性を除く。この場合 $a\ge2$ であり、
+前補題から随伴ベクトルは $C^{a}$ で割れる。
+$b=0$ なら $2d\ge2a$ は式\eqref{eq:product-integral-determinant-degree}と両立しない。
+$L$ の像も特異点なら $C^aL^b$ で割れるから $2d\ge2a+b=3d$ となり、再び矛盾する。
+$L$ の像が滑らかなら $b\in\{2,3\}$ であり、随伴ベクトルは $C^aL$ で割れる。
+従って
+\[
+ 2d\ge2a+1,\qquad 3d=2a+b
+ \quad\Longrightarrow\quad a\le b-2\le1,
+\]
+これも矛盾である。よって $C$ の像は滑らかで、$a=2$ または $3$ である。
+
+$b=0$ なら次数の等式から $(a,d)=(3,2)$ を得る。
+$L$ の像が滑らかなら $b=2$ または $3$ である。
+しかも $N|_L$ の非零な一列から得られる非定数写像 $L\to\Gamma$ は、
+原始化した後でも次数 $d$ 以下の三つの式で表示される。
+正規化への写像の次数を $k_L\ge1$ とすれば $3k_L\le d$ だから $d\ge3$ である。
+式\eqref{eq:product-integral-determinant-degree}から唯一
+$(a,b,d)=(3,3,3)$ が残る。
+
+残る $L$ の像が特異点の場合、随伴ベクトルは $C L^b$ で割れる。
+従って
+\[
+ 2d\ge2+b,\qquad 3d=2a+b
+ \quad\Longrightarrow\quad b\le4a-6.
+\]
+$a=2$ なら $b\ge2$ と合わせて $(a,b,d)=(2,2,2)$ である。
+$a=3$ なら $2\le b\le6$ と整数条件により
+$(b,d)=(3,3),(6,4)$ だけとなる。
+$L$ のSmith指数を $(0,p,q)$ と書けば $p+q=b$、$1\le p\le q\le2p$ なので、
+表の指数が得られる。これで次数の上界が証明された。
+
+随伴ベクトルの付値は前補題により正確に分かっている。
+$C\cup L$ の外では $N$ が可逆なので、その三成分に他の共通因子はない。
+従って式\eqref{eq:product-integral-singular-point-vector}の $K$ は原始的であり、
+\[
+ e=2d-2-\varepsilon
+\]
+から最後の列を得る。
+\end{proof}
+
+\begin{corollary}[節点型の冪写像の指数と接線型の次数]
+\label{cor:product-integral-residual-power-two}
+前定理の非零混合接続について、割線sourceと節点水平残余の場合、
+系\ref{cor:product-integral-residual-map-degrees}の写像は
+\[
+ z=\gamma s^m,\qquad \gamma\ne0,\qquad m\in\{-2,-1,1,2\}
+\]
+に限られる。$d=2$ の二行では $m=\pm1$ である。
+$L$ の像が滑らかな場合、$L$ から水平三次曲線の正規化への写像は次数一である。
+接線sourceと尖点水平残余の場合、$C$ からの像写像は従来通り次数一である。
+\end{corollary}
+\begin{proof}
+$C\simeq\PP^1$ へ制限した $N$ の各成分の次数は $2d$ である。
+その非零な一列から、共通零因子を除いて像写像を表示する。
+正規化への写像の次数を $k$ とすると、平面三次曲線への写像の次数は $3k$ なので
+\[
+ 3k\le2d\le8.
+\]
+従って $k\le2$、$d=2$ なら $k=1$ である。
+節点型では $k=|m|$ であり、主張が従う。
+これは共通零因子を持たないとの仮定ではなく、その除去によって次数が下がることを用いた不等式である。
+$L$ が滑らかな像を持つ行では $d=3$ なので $3k_L\le3$ から $k_L=1$ を得る。
+尖点型の次数一は系\ref{cor:product-integral-residual-map-degrees}による。
+\end{proof}
+
+\begin{corollary}[有限次数の水平点と一次随伴行列型]
+\label{cor:product-integral-residual-horizontal-point}
+前定理の表の全行で、$L=\{x_0=0\}$、$f=C/x_0^2$ としたアフィン表示は
+\begin{equation}\label{eq:product-integral-horizontal-point-connection}
+ dK+\Omega K=\left(\frac{2a}{3}-1\right)K\,d\log f
+\end{equation}
+を満たす。従って表の第一行と最後の行では、接続はある定数射影点を保つ。
+第一行ではさらに、定数を規格化した一次式行列 $D$ により
+\[
+ \det D=CL,\qquad N=\operatorname{adj}D,\qquad
+ \Omega=-(dD\,D^{-1})_0
+\]
+と書ける。
+\end{corollary}
+\begin{proof}
+アフィン表示では随伴恒等式から $NK=f^{a-1}u_*$ である。
+$\Omega=(N^{-1}dN)_0$、$d\log\det N=a\,d\log f$ を用いて微分すれば
+式\eqref{eq:product-integral-horizontal-point-connection}を得る。
+第一行では $C,L$ の両方で全ての二次小行列式が少なくとも一位で消えるので、
+\[
+ D=\frac{\operatorname{adj}N}{CL}
+\]
+は一次式行列である。$\det N=(CL)^2$ と余因子恒等式から
+$\det D=CL$、$\operatorname{adj}D=N$ となり、接続の式も従う。
+\end{proof}
+
+\begin{remark}[有限還元の範囲と検証]
+以上は原始展開行列を仮定なしに次数四まで制限するが、表の各有限多項式系の全解や
+既知成分への全帰属をまだ決定しない。
+一次随伴行列型の接続を得ることと、第二純粋成分まで含めた構造の同定も区別する。
+\texttt{check\_product\_integral\_residual\_degrees.py} は一般の局所随伴恒等式、
+節点・尖点の射影の非分岐性を表す非零式、次数不等式からの全整数入力、
+水平点の重みを厳密に検証する。
+付値と大域次数の議論、および共通零因子を除いた写像次数の不等式は本文の証明による。
+形式証明器は使用していない。
+\end{remark}

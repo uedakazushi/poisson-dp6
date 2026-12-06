@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.26. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.27. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1074,12 +1074,16 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_semisimple_zero}
 \input{sections/product_trivial_monodromy}
 \input{sections/product_integral_residual}
+\input{sections/product_trivial_nonreduced}
+\input{sections/product_trivial_conic_residual}
+\input{sections/product_integral_residual_degrees}
 \input{sections/product_order_two_finite}
 \input{sections/product_order_two_degenerate}
 \input{sections/product_order_two_pencil_secant}
 \input{sections/product_order_two_pencil_tangent}
 \input{sections/product_order_two_concurrent}
 \input{sections/product_order_two_nonreduced}
+\input{sections/product_order_two_moving_rankone}
 
 \begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
@@ -1130,9 +1134,13 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 認定済み成分の和に属さないものが存在すれば、次を満たす。
 \begin{enumerate}
 \item 直線が割線なら、射影モノドロミーは自明である。
+ 水平残余は、滑らかな二次曲線と割線、節点を持つ被約既約三次曲線、
+ または二重直線と別の直線に限られる。
 \item 直線が接線なら、射影モノドロミーは自明、または位数二である。
- 位数二の場合の水平残余は相異なる共点三直線、または二重直線と別の直線であり、
+ 位数二の場合の水平残余は二重直線と別の直線であり、
  単純固有値への水平階数一射影は非定数である。
+ 自明な場合の水平残余は、滑らかな二次曲線と直線、尖点を持つ被約既約三次曲線、
+ または二重直線と別の直線に限られる。
 \end{enumerate}
 第一・第二因子を交換した場合にも同じ結論が成り立つ。
 \end{corollary}
@@ -1144,9 +1152,18 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 系\ref{cor:product-order-two-tangent-smooth-logarithmic}、
 三角形は定理\ref{thm:product-order-two-triangle-exhaustive}、
 三重直線は命題\ref{prop:product-order-two-triple-line-logarithmic}によって尽くされる。
-残る二型で水平射影が定数なら、
-命題\ref{prop:product-order-two-double-line-constant-projector}と
-命題\ref{prop:product-order-two-concurrent-constant-projector}により帰属する。
+共点三線は定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされた。
+二重線で水平射影が定数なら、
+命題\ref{prop:product-order-two-double-line-constant-projector}により帰属する。
+自明モノドロミーでは、滑らかな三次残余は
+命題\ref{prop:product-conic-line-smooth-residual-exclusion}、
+被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
+三重直線は定理\ref{thm:product-trivial-triple-line-exhaustive}で帰属済みである。
+割線sourceの接線付き二次残余には
+定理\ref{thm:product-trivial-tangent-conic-residual-split}を適用する。
+特異既約残余の不適合な二組は
+定理\ref{thm:product-integral-residual-type-compatibility}で排除した。
+これで列挙した水平曲線型だけが残る。
 因子交換は全ての構成と分類条件を交換する。
 \end{proof}
 

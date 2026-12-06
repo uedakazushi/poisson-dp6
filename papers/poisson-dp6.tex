@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.26. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.27. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.26（研究草稿）}
+\date{2026年12月7日 \quad v0.27（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -114,8 +114,16 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 三重線は極係数の単項式の不一致で対数的と示す。
 これらを合わせ、割線sourceの位数二モノドロミーを水平残余の全型で尽くす。
 従って割線sourceの未分類モノドロミーは自明に限られる。
-接線sourceの位数二で残るのは、共点三線または二重線と非定数水平射影を持つ場合だけである。
+接線sourceの位数二の共点三線も、原始水平行の次数と全アフィン拡張を解いて尽くす。
+この位数二型で残るのは、二重線と別線の残余および非定数水平射影を持つ場合だけである。
+自明モノドロミーの三重水平線は全て既知の対数成分へ帰属させ、
+割線sourceで水平残余が滑らかな二次曲線と接線なら分離型であることを示す。
+滑らかな二次曲線と割線の自明残余には、両source型で次数和九以下の原始接線枠を与え、
+非対数部分の留数パラメーターが計算可能な有限集合に属することを示す。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
+残る節点・尖点残余の非零接続は原始展開次数二から四の六つのSmith入力へ還元し、
+割線sourceと節点残余の冪写像指数を絶対値二以下に制限する。
+これら有界入力の全解と成分帰属は未完である。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
@@ -344,6 +352,20 @@ Galinat の既知の表示が含まれる。この行列式表示自体と、
 定理\ref{thm:product-order-two-secant-exhaustive}で割線sourceの位数二全体を尽くす。
 定理\ref{thm:product-integral-residual-type-compatibility}は、任意のゲージ次数を許して
 特異既約残余と底面の二次曲線・直線の型の適合条件を証明する。
+定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}は、接線sourceの位数二の
+共点三線を非定数射影も含めて尽くす。非対数部分の帰属先は
+$\mathcal D_x^{\mathrm{res}}\cup\mathcal B_y\cup\mathcal C$ である。
+自明モノドロミーの三重線は定理\ref{thm:product-trivial-triple-line-exhaustive}、
+割線sourceの接線付き二次残余は定理\ref{thm:product-trivial-tangent-conic-residual-split}で処理する。
+命題\ref{prop:product-trivial-secant-conic-frame}と
+命題\ref{prop:product-trivial-conic-frame-finite-residues}は、両source型の
+割線付き二次残余に対する原始接線枠の次数上界と留数の有限性を与える。
+この上界は選んだ接線枠の次数和に関するもので、任意の展開行列の次数上界ではない。
+一方、定理\ref{thm:product-integral-residual-degree-four}は、節点・尖点残余の
+原始展開行列自体を次数四以下に制限する。
+その随伴行列で残余の特異点を引き戻し、二つの境界の付値を比較することが要点である。
+系\ref{cor:product-integral-residual-power-two}により節点残余の冪指数も $\pm1,\pm2$ に限られる。
+これらは未解決分岐への必要な有限入力を与えるが、その各入力の存在や全帰属はまだ主張しない。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2112,14 +2134,22 @@ $I$ と $\operatorname{diag}(1,1,-1)$ だけである。
 定理\ref{thm:product-order-two-secant-exhaustive}で割線sourceの位数二全体を処理した。
 従って系\ref{cor:product-conic-line-refined-remainder}により、
 割線sourceの未知点は射影モノドロミー自明に限られる。
-接線sourceでは自明型に加え、位数二の交換共点三線または二重線と
-非定数水平射影を持つ場合が残る。
-自明型の全被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}で尽くしたが、
-滑らかな二次曲線と直線、重複線、割線sourceと節点残余、接線sourceと尖点残余の
-全帰属は未完である。
-これらの有限モノドロミーと、他の共鳴対称性切片が次の核心である。
-水平残余三次が滑らかな場合は分離型なので、特異な残余三次式について、
-交点の格子条件と大域次数を比較して全帰属を詰める。
+接線sourceの位数二の共点三線も
+定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされたので、
+この位数二型には二重線と別線および非定数水平射影の場合だけが残る。
+命題\ref{prop:product-order-two-double-line-finite-input}の六つの行次数型と
+四つの一次行の標準入力から、半整数指数の制限と全Jacobi条件を解く必要がある。
+自明型では全被約三直線と三重線が解決済みであり、
+割線sourceで滑らかな二次残余に接線が付く場合も分離型である。
+従って未知の水平残余は、割線sourceでは滑らかな二次曲線と割線、節点三次、二重線と別線、
+接線sourceでは滑らかな二次曲線と直線、尖点三次、二重線と別線に限られる。
+割線付き二次残余は次数和九以下の接線枠と五つの境界付値型へ還元され、
+非対数な整数留数の集合は有限であるが、その具体的なリストと全解は未計算である。
+節点・尖点残余は原始次数二から四の六つのSmith入力へ還元された。
+水平特異点の原始表示が定数となる次数二・四の入力と、
+次数二の入力に現れる線型随伴行列から着手する。
+接続の行列表示だけから第二純粋成分の適合や既知成分への帰属を結論しない。
+接線sourceの接線付き二次残余、自明型の二重線、他の共鳴対称性切片も残る核心である。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
 三角形、共点三直線、二重直線と別の直線、三重直線、

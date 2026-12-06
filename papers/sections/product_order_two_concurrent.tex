@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.26. 位数二の共点三線・二重線と完全微分による割線型の排除。
+% 2026-12-07 / v0.27. 位数二の共点三線・二重線と完全微分による割線型の排除。
 
 \subsection{位数二の共点三線と二重線に現れる完全微分}
 \label{sec:product-order-two-concurrent}
@@ -214,11 +214,13 @@ $X,Y$ はそれぞれアフィン座標で
 三つの直線 $\ell=0$, $R\pm2\sqrt{-f}\,\ell=0$ は相異なり共点である。
 \end{proof}
 
-\begin{remark}[検証と未完の範囲]
+\begin{remark}[検証と後続の尽性への接続]
 \texttt{check\_product\_order\_two\_concurrent.py} は、一般の $2\times2$ 行列とその
 接線微分、半整数指数の記号 $r$ を保持し、残余三次式、極係数、
 $dw=\omega_A/r$ の代数恒等式を厳密に検証する。
 有理完全微分の留数消滅と、大域有理枠への延長は本文の証明による。
-式\eqref{eq:product-order-two-tangent-example-C}は接線型の一つの軌道を解決するが、
-接線型の非対数接続の全帰属と、旗以外の格子データの分類はここでは未完である。
+式\eqref{eq:product-order-two-tangent-example-C}は接線型の一つの軌道を同定する。
+接線型の共点三線の全帰属は定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で証明する。
+二重線と別線の場合には、命題\ref{prop:product-order-two-double-line-finite-input}の
+行次数による還元を得るが、非定数射影を持つ全解の帰属は未完である。
 \end{remark}
