@@ -1,0 +1,310 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.15. 被約純粋曲線の安定分岐。
+\subsection{被約純粋三次曲線を持つ安定分岐の分類}
+\label{sec:product-stable-reduced-reduction}
+
+\begin{proposition}[安定分岐の代数可積分性]
+\label{prop:product-stable-algebraic}
+$X=\PP_x^2\times\PP_y^2$ 上の Poisson 構造 $\pi=A+R+B$ が
+$\pi^2=0$, $A\ne0$, $B\ne0$ を満たすとし、
+飽和接葉層 $\mathcal F$ が安定であるとする。
+このとき $\mathcal F$ は代数可積分である。
+さらに $U_A=\PP_x^2\setminus\{A=0\}$ 上の平坦射影接続のモノドロミー群は有限である。
+この命題では $A$ の零因子が被約であることを仮定しない。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:product-bipure-semistable}により
+$\mathcal F$ は階数二の反射的層で、$\det\mathcal F\simeq\OO_X$ である。
+豊富な整数偏極 $H$ を固定する。
+十分高次数の一般完全交叉曲面 $S\subset X$ は $\mathcal F$ の非局所自由な集合を避け、
+Mehta--Ramanathan の制限定理により $\mathcal F|_S$ は安定である。
+Lefschetz の定理により $S$ は単連結である。
+Bogomolov の不等式とその等号の場合の平坦性
+（\cite[Remark 6.4]{Druel2018Decomposition} に挙げられる Uhlenbeck--Yau の結果）から、
+$c_2(\mathcal F)H^2\ge0$ であり、等号なら $\mathcal F|_S$ は平坦である。
+単連結性からそれは自明な階数二束となり、安定性に反する。
+従って $c_2(\mathcal F)H^2>0$。
+
+$X$ は滑らかかつ単連結なので、余次元一でエタールな連結有限被覆は
+分岐の純性によってエタールであり、従って同型である。
+よって Druel の定理6.1の強安定性仮定は満たされる。
+同定理を $\mathcal F^*$ に適用する。階数は二であり、上で二次 Chern 数の消滅を排除したので、
+同定理の第一の選択肢、すなわちある $c>0$ に対する
+\[
+ H^0\bigl(X,S^{[i]}\mathcal F^*\otimes\OO_X(jH)\bigr)=0
+ \qquad (j>0,\ i>cj)
+\]
+を得る。Druel の命題8.4から $\mathcal F$ は代数可積分である
+\cite[Theorem 6.1, Proposition 8.4]{Druel2018Decomposition}。
+これらの定理は正則な葉層を仮定しない。
+著者の訂正文\cite{Druel2018DecompositionErratum}は命題5.4と系8.3を修正するが、
+命題8.4の証明は変更不要と明記しており、定理6.1は修正の対象ではない。
+従って、訂正後の系8.3を用いる命題8.4を含め、上の適用は有効である。
+
+$U_A$ 上では分布は正則な水平分布である。
+一般葉の代数的閉包を $T\subset X$ とすると、
+$T\cap(U_A\times\PP_y^2)\to U_A$ は固有であり、局所的な平坦自明化において
+底面と有限集合の積になる。従って有限被覆である。
+固定した一般の基点 $x\in U_A$ における一般の $y\in\PP_y^2$ の
+モノドロミー軌道は有限となる。
+モノドロミー群の Zariski 閉包の単位連結成分は、そのような全ての $y$ を固定する。
+従って $\PP_y^2$ 上恒等的に作用し、閉包は零次元である。
+このためモノドロミー群は有限である。
+\end{proof}
+
+\begin{lemma}[直線上で消える場の水平持上げ]
+\label{lem:product-log-line-lift}
+$\pi=A+R+B$ は $\pi^2=0$, $A\ne0$ を満たす Poisson 構造とし、
+$E=\{A=0\}$ は被約とする。$\Omega$ を対応する単純極の射影接続とする。
+$Z\ne0$ が $\PP_x^2$ 上の大域射影ベクトル場で、全ての $E$ の成分に接し、
+$\Omega$ が対数的でない各成分上で恒等的に消えるとする。
+このとき $Z$ の水平持上げは $X$ 上の非零大域ベクトル場となり、$\mathcal F$ に接する。
+\end{lemma}
+\begin{proof}
+対数的な成分では $Z$ の接性により $\Omega(Z)$ に極は生じない。
+それ以外では $Z$ 自身が成分上で消えるので、単純極は相殺される。
+従って $\Omega(Z)$ は余次元一で正則な行列値有理関数であり、
+全体へ延長して定数行列 $M$ となる。
+$Z-v_M$ は所望の場であり、その第一射影が $Z\ne0$ なので非零である。
+\end{proof}
+
+\begin{lemma}[二次曲線に沿って対数的な場合]
+\label{lem:product-conic-log}
+$\pi=A+R+B$ は $\pi^2=0$, $A\ne0$ を満たす Poisson 構造とする。
+$E=\{A=0\}=C\cup L$ は滑らかな二次曲線と直線の和であり、
+対応する接続 $\Omega$ は $C$ に沿って対数的であると仮定する。
+\begin{enumerate}
+\item $L$ が割線なら $B=0$ である。
+\item $L$ が接線なら、$B\ne0$ の場合には $\pi$ は二つの大域ベクトル場の外積である。
+特に $\mathcal F$ は厳密半安定である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$A^{-1}$ による収縮は極因子が高々 $E$ の大域有理一形式と大域射影ベクトル場を同一視する。
+$C$ に沿う対数性は、その場が $C$ に接することに相当する。
+従ってその空間は $C$ の射影安定化代数 $\mathfrak{sl}_2$ と同じ三次元である。
+以下では座標変更と $\pi$ 全体の非零定数倍により
+$A=f\partial_a\wedge\partial_b$ と規格化して計算する。
+得られた外積表示には、最後にその定数倍を戻せばよい。
+
+割線の場合、$L$ を無限遠直線、$f=ab-1$ として
+\[
+ \alpha_H=\frac{b\,da+a\,db}{f},\quad
+ \alpha_E=\frac{b^2\,da+(2-ab)\,db}{f},\quad
+ \alpha_F=\frac{-(2-ab)\,da-a^2\,db}{f}
+\]
+と置く。$\Omega=M\alpha_H+N\alpha_E+P\alpha_F$ と書くと、直接微分から
+\[
+ [M,N]=-N/2,\qquad [M,P]=-P/2,\qquad[N,P]=0
+\]
+を得る。また
+\[
+ B=-2b\,v_M\wedge v_N-2a\,v_M\wedge v_P-4v_N\wedge v_P.
+\]
+$B$ は $a,b$ に依存しないので、$v_M\wedge v_N=v_M\wedge v_P=0$。
+$M\ne0$ なら関数体上で $v_N,v_P$ はともに $v_M$ に比例し、最後の外積も零になる。
+$M=0$ なら平坦性から $N=P=0$ である。どちらも $B=0$ を与える。
+
+接線の場合は $f=b-a^2$ として
+\[
+ \alpha_E=\frac{db-2a\,da}{f},\quad
+ \alpha_H=\frac{a\,db-2b\,da}{f},\quad
+ \alpha_F=\frac{2ab\,da+(b-2a^2)\,db}{f}.
+\]
+$\Omega=M\alpha_E+N\alpha_H+P\alpha_F$ の平坦性は同じ三つの行列関係を与え、
+\[
+ B=2v_M\wedge v_N-4a\,v_M\wedge v_P-2b\,v_N\wedge v_P.
+\]
+よって $v_M\wedge v_P=v_N\wedge v_P=0$。
+$P\ne0$ なら前と同じ議論で $B=0$ となるため、$B\ne0$ なら $P=0$。
+\[
+ E_0=\partial_a+2a\partial_b,\qquad H_0=a\partial_a+2b\partial_b
+\]
+と置けば $\Omega(E_0)=-2N$, $\Omega(H_0)=2M$ であり、
+\[
+ \pi=\frac12(E_0+2v_N)\wedge(H_0-2v_M).
+\]
+これは大域ベクトル場の外積であり、結論を得る。
+\end{proof}
+
+\begin{lemma}[自明接続に対数的に安定な格子]
+\label{lem:product-logarithmic-lattice}
+$K=\CC(s)$、$R=K[[t]]$ とし、$\Lambda\subset R^r$ を階数 $r$ の格子とする。
+導分 $D=t\partial_t$ と $\partial_s$ に対して
+\[
+ D\Lambda\subset\Lambda,\qquad \partial_s\Lambda\subset\Lambda
+\]
+を仮定する。このとき、$\CC^r$ の基底 $e_1,\ldots,e_r$ と
+非負整数 $n_1,\ldots,n_r$ を選んで
+\[
+ \Lambda=\bigoplus_{i=1}^r R\,t^{n_i}e_i
+\]
+と書ける。
+\end{lemma}
+\begin{proof}
+$t^qR^r\subset\Lambda$ となる整数 $q$ を選ぶ。
+$v=\sum_{j\ge0}t^jv_j\in\Lambda$、$v_j\in K^r$ に対し、
+$D$ は $t^jv_j$ に固有値 $j$ で作用する。
+$0\le k<q$ に対して
+\[
+ P_k(z)=\prod_{\substack{0\le j<q\\j\ne k}}\frac{z-j}{k-j}
+\]
+と置くと、$D$ による安定性から $P_k(D)v\in\Lambda$ であり、
+\[
+ P_k(D)v-t^kv_k\in t^qR^r\subset\Lambda.
+\]
+従って各単項 $t^kv_k$ 自身が $\Lambda$ に属する。
+ここでは無限個の固有値への射影や無限和の極限を使っていない。
+
+$F_k=\{w\in K^r:t^kw\in\Lambda\}$ と置くと、
+$F_k\subset F_{k+1}$、$F_k=K^r$ $(k\ge q)$ であり、上の議論から
+\[
+ \Lambda=\left\{\sum_{k\ge0}t^kw_k:w_k\in F_k\right\}.
+\]
+$\partial_s$ による安定性は $\partial_sF_k\subset F_k$ を与える。
+任意の $F_k$ について、適当な座標への射影 $F_k\to K^{\dim F_k}$ が同型となるようにし、
+その座標成分が単位行列となる基底を選ぶ。
+基底ベクトルの微分は再び $F_k$ に属し、選んだ座標成分は全て零である。
+従ってその微分は零であり、基底の全成分は $\partial_s$ の定数体 $\CC$ に属する。
+よって各 $F_k$ は $\CC$ 上で定義される。
+この増大旗に適合する $\CC^r$ の基底を選ぶと、所望の表示を得る。
+\end{proof}
+
+\begin{proposition}[一つの対数的直線に沿う高次数の排除]
+\label{prop:product-log-line-degree-exclusion}
+$N$ を次数 $m$ の原始同次多項式 $3\times3$ 行列とし、$\det N\ne0$ とする。
+$A$ は被約三次形式、$\ell$ はその直線成分で、
+\[
+ \det N=cA\ell^{3(m-1)},\qquad c\ne0
+\]
+と仮定する。
+さらに $(N^{-1}dN)_0$ が $\ell=0$ の一般点で対数的であり、
+有理写像 $[N(x)y]$ が $A,B\ne0$ の階数二Poisson構造の第一積分を与えるとする。
+このとき $m=1$ である。
+\end{proposition}
+\begin{proof}
+対角成分の和は $d\log\det N$ であり、これも $\ell=0$ に沿って対数的である。
+従って全行列 $N^{-1}dN$ が対数的である。
+直線の一般点の完備局所環を
+$R=\CC(s)[[t]]$、$t=\ell/h$ と書く。
+ここで $h$ は $\ell$ と独立な一次形式であり、$h=1$ のチャートで $N$ を表示する。
+対数性は
+\[
+ N^{-1}(t\partial_tN)\in\operatorname{Mat}_3(R),\qquad
+ N^{-1}(\partial_sN)\in\operatorname{Mat}_3(R)
+\]
+を意味する。従って $\Lambda=NR^3\subset R^3$ は
+$t\partial_t$ と $\partial_s$ に安定である。
+補題\ref{lem:product-logarithmic-lattice}により、定数行変換後に
+第 $i$ 行の全成分は $t^{n_i}$ で割れ、
+$0\le n_1\le n_2\le n_3$ とできる。
+
+一般点でのこの割り切れ方は、同次多項式の第 $i$ 行が $\ell^{n_i}$ で割れることを意味する。
+行列の各行は非零かつ次数 $m$ なので、$n_i\le m$ である。
+原始性により $n_1=0$。
+一方、$A$ は被約で $\ell$ を一回だけ含むので
+\[
+ n_1+n_2+n_3=3m-2.
+\]
+従って $3m-2\le2m$、すなわち $m\le2$ となる。
+
+$m=2$ と仮定すると、指数は $(0,2,2)$ である。
+下二行は $\ell^2$ と定数行ベクトルの積なので、
+行列式が非零であることを用い、さらに定数列変換を施して
+\[
+ N=\begin{pmatrix}
+ q&f&g\\0&\ell^2&0\\0&0&\ell^2
+ \end{pmatrix}
+\]
+とできる。これらの定数行・列変換は、それぞれ第一積分の射影座標変更と
+第二因子の射影座標変更に対応する。
+第一積分の下二成分の比は $y_1/y_2$ であり、第一因子に依存しない。
+従って $\pi^\sharp d(y_1/y_2)=0$ である。
+その第二因子方向の成分を取ると $B^\sharp d(y_1/y_2)=0$ となるが、
+二次元の第二因子上で $d(y_1/y_2)$ は一般に非零なので $B=0$ を得る。
+これは仮定に反する。よって $m=1$ である。
+\end{proof}
+
+\begin{remark}[対数性の仮定]
+上の格子補題には、法線方向だけでなく接線方向の安定性も必要である。
+例えば $N=\left(\begin{smallmatrix}t&s\\0&1\end{smallmatrix}\right)$ では
+$N^{-1}(t\partial_tN)$ は正則だが、$N^{-1}(\partial_sN)$ は $1/t$ を含み、
+格子の最小次数部分は $s$ に依存する。
+本研究の対数性は $ds/t$ の係数が消えるという条件を含むため、この障害は起こらない。
+\end{remark}
+
+\begin{theorem}[被約純粋三次曲線を持つ安定分岐のネット分類]
+\label{thm:product-stable-reduced-net}
+$X=\PP_x^2\times\PP_y^2$ 上の Poisson 構造 $\pi=A+R+B$ が
+\[
+ \pi^2=0,\qquad A\ne0,\qquad B\ne0
+\]
+を満たし、その飽和接葉層 $\mathcal F$ は安定であるとする。
+$A$ または $B$ の零因子が被約なら、$\pi\in\mathcal P_{\mathrm{net}}$ である。
+すなわち、独立な三つの双一次式 $f_0,f_1,f_2\in H^0(X,\OO(1,1))$ が存在して
+\[
+ \pi=\Gamma(f_0\wedge f_1\wedge f_2)
+\]
+と書ける。被約な純粋成分の零因子を除いた側の平坦射影接続は、射影モノドロミーが自明である。
+\end{theorem}
+\begin{proof}
+因子を交換して $E=\{A=0\}$ が被約であると仮定する。
+命題\ref{prop:product-stable-algebraic}により射影モノドロミーは有限である。
+従ってその $\mathrm{SL}_3$ への持上げも有限である。
+接続が非対数的な各成分では、補題\ref{lem:product-residue-matrices}により
+残差固有値は $2/3,-1/3,-1/3$ となる。
+有限性で共鳴による冪単部分が排除されるため、当該成分の meridian の射影モノドロミーは自明である。
+
+$E$ が既約なら、補題\ref{lem:product-cubic-log-connection}により
+対数的な接続は零となり $B\ne0$ に反するので、非対数的である。
+$E=C\cup L$ なら、補題\ref{lem:product-conic-log}により安定な場合の $C$ は非対数的である。
+$E$ が三つの異なる直線の和で、非対数的成分が高々一つなら、
+その成分（存在しなければ任意の一成分）の定義式を $\ell$、他二直線の交点を $p$ と置く。
+階数一行列 $p\otimes\ell$ が与える射影ベクトル場は $\ell=0$ 上で消え、
+三直線全てに接する。補題\ref{lem:product-log-line-lift}が非零接場を与えて安定性に反する。
+この議論は三直線が一点で交わる場合にも有効である。
+従って三直線の場合は少なくとも二成分が非対数的である。
+
+以上より、射影モノドロミーが自明と分かっていない成分は、高々一本の直線である。
+van Kampen の定理により、他の成分の meridian の正規閉包を殺すと、
+表現はその直線だけを除いた
+$\PP^2\setminus\PP^1\simeq\CC^2$ の基本群を通じて分解する。
+その基本群は自明なので、全体の射影モノドロミーも自明である。
+全成分が非対数的の場合も、同様に $\PP^2$ の単連結性を使う。
+
+補題\ref{lem:product-rational-projective-developing}によって有理展開行列を得て、
+その原始同次多項式表示を $N$、同次次数を $m$ とする。
+$\det N$ は $E$ に支持される。
+非対数的成分における $\det N$ の重複度を $k$ とすると、
+補題\ref{lem:product-smith-residue}の局所的な計算により、
+原始的な Smith 指数 $0=n_1\le n_2\le n_3$ と残差固有値の関係は
+$\operatorname{Spec}P=\{n_1-k/3,n_2-k/3,n_3-k/3\}$ である。
+これを $\{2/3,-1/3,-1/3\}$ と比較して $k=1$ を得る。
+従って、全成分が非対数的なら $\deg\det N=3$、すなわち $m=1$。
+残る対数的成分が直線 $\ell$ だけなら、次数比較から
+$\det N=cA\ell^{3(m-1)}$ となり、
+命題\ref{prop:product-log-line-degree-exclusion}によって、やはり $m=1$ である。
+
+従って $(f_0,f_1,f_2)^t=N(x)y$ の三成分は独立な双一次式である。
+$[f_0:f_1:f_2]$ のファイバーと $\mathcal F$ は一般点で一致する。
+ネット構成による Poisson 構造 $\Gamma(f_0\wedge f_1\wedge f_2)$ と $\pi$ は
+同じ階数二分布を与えるため有理関数倍であり、第一純粋成分がそれぞれ $cA$ と $A$ なので
+その比は定数 $c$ である。$f_0$ を $c^{-1}f_0$ に置き換えて所望の等式を得る。
+\end{proof}
+
+\begin{proposition}[滑らかな二次曲線と割線を持つ階数二分岐]
+\label{prop:product-conic-secant-stable-net}
+$\pi=A+R+B$ は $\pi^2=0$, $A\ne0$, $B\ne0$ を満たす Poisson 構造とする。
+一方の純粋成分の零因子が、滑らかな二次曲線とそれに相異なる二点で交わる直線の和なら、
+$\mathcal F$ は安定であり、$\pi\in\mathcal P_{\mathrm{net}}$ である。
+\end{proposition}
+\begin{proof}
+因子を交換し、座標と定数倍を調整して
+$A=(ab-1)\partial_a\wedge\partial_b$ とできる。
+その零因子の射影安定化代数は $Z=a\partial_a-b\partial_b$ で生成される。
+$\mathcal F$ に非零大域接場があれば、命題\ref{prop:product-bipure-tangent-fields}により
+その第一射影は $Z$ の非零倍で、$A=Z\wedge U$ と書けなければならない。
+しかし原点では $Z=0$ であり、$A\ne0$ である。従ってこれは不可能で、
+命題\ref{prop:product-bipure-semistable}から $\mathcal F$ は安定である。
+定理\ref{thm:product-stable-reduced-net}を適用してネットへの所属を得る。
+\end{proof}

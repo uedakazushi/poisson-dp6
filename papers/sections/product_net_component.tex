@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.13. 双一次形式のnetによる階数二成分。
+% 2026-12-06 / v0.15. 双一次形式のnetによる階数二成分。
 \subsection{既約な純粋三次曲線と安定な接葉層}
 \label{sec:product-bipure-stable}
 
@@ -249,7 +249,7 @@ $\mathcal P_{\mathrm{net}}$ と $\mathcal R_\triangle$ は共に十九次元で�
 それらでは少なくとも一方の純粋成分が恒等的に零であることから従う。
 他の既成分との相異性は次元から従う。
 以上は既約成分を一つ追加するものであり、安定な接葉層を持つ全ての構造が
-netから得られること、または十八成分の尽性を主張していない。
+netから得られること、または二十一成分の尽性を主張していない。
 有理写像の等位面から葉層を作る構成の既知性と、ここでのGaussian同型および
 積の全Poisson概型における成分性は区別する。文献上の新規性は未確定である。
 \end{remark}
@@ -273,3 +273,108 @@ $\mathcal F$ は全ての豊富な偏極に関して安定である。
 この例は $\mathcal P_{\mathrm{net}}$ に属するため新成分を主張するものではないが、
 安定部分の網羅性問題には非被約純粋三次も含める必要がある。
 \end{remark}
+
+\begin{proposition}[net成分内の三重直線型安定点]
+\label{prop:product-net-stable-triple-line}
+$\pi\in\mathcal P_{\mathrm{net}}$、$A,B\ne0$ とし、
+第一純粋三次曲線が三重直線であるとする。
+飽和接葉層 $\mathcal F$ が安定ならば、$\pi$ は $G$ 作用と非零定数倍を除いて
+注意\ref{rem:product-stable-triple-lines}の明示例に一致する。
+特に第二純粋三次曲線も三重直線である。
+これはnet成分内の主張であり、全Poissonスキームでの同じ層の網羅性は主張しない。
+\end{proposition}
+\begin{proof}
+netの三切断を $f=M(X)Y$ と書く。
+第一純粋成分は、非零定数倍を除いて $\det M(X)$ である。
+第一因子の射影座標とnetの基底を選び直すと
+\[
+ M(X)=X_0I+X_1N_1+X_2N_2,\qquad \det M(X)=X_0^3
+\]
+とできる。従って二次元行列空間
+$\mathfrak n=\langle N_1,N_2\rangle$ の全ての元は冪零である。
+第二純粋成分は $\det(Y,N_1Y,N_2Y)$ の非零定数倍なので、
+$B\ne0$ から $N_1,N_2$ は独立である。
+
+まずこの二次元冪零行列空間を分類する。
+全ての元の階数が一以下ならば、二つの独立な階数一行列は共通像または共通核を持つ。
+実際、像と行空間が共に独立ならば一般線型結合の階数が二となる。
+冪零性を加えると、いずれの場合も同時に狭義上三角化できる。
+
+残る場合は、基底と共役を選び
+\[
+ N_1=J=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+ N_2=\begin{pmatrix}u&v&w\\r&s&t\\q&\ell&-u-s\end{pmatrix}
+\]
+とできる。
+$J+zN_2$ が全ての $z$ で冪零であることから
+\[
+ q=0,\quad \ell=-r,\quad r(2u+s)=0,
+ \quad u^2+us+s^2+r(v-t)=0,\quad\det N_2=0
+\]
+を得る。$r=0$ ならば上三角であり、冪零性から対角成分も零となる。
+$r\ne0$ ならば
+\[
+ s=-2u,\qquad t=v+\frac{3u^2}{r},\qquad w=\frac{u^3}{r^2}.
+\]
+$\exp(zJ)$ による共役は $u$ を $u+zr$ に変えるので、$u=0$ とできる。
+その後、$N_2$ から $vJ$ を引き $r$ で割ると
+\[
+ N_2=N=\begin{pmatrix}0&0&0\\1&0&0\\0&-1&0\end{pmatrix}
+\]
+となる。従って、同時に狭義上三角化できる場合と、この一つの例外型だけを考えればよい。
+
+上三角の場合、$X_0=Y_2=1$ のチャートで
+\[
+ M=\begin{pmatrix}1&r(a,b)&s(a,b)\\0&1&t(a,b)\\0&0&1\end{pmatrix}
+\]
+と書ける。ここで $r,s,t$ は一次形式である。
+第二因子の座標を $(u,v)=(Y_0/Y_2,Y_1/Y_2)$ とすると、netの二つの有理第一積分は
+\[
+ u+rv+s,\qquad v+t
+\]
+である。$z(t)=0$ となる第一因子の非零定数ベクトル場 $z$ を選ぶと
+\[
+ Z=z-\bigl(z(r)v+z(s)\bigr)\partial_u
+\]
+は二つの第一積分を共に殺す。
+両因子の成分は大域射影ベクトル場なので、$Z$ は非零の大域接場である。
+従ってこの場合 $\mathcal F$ は安定でない。
+
+例外型では $M=I+aJ+bN$ であり、$Y_0=1$ と書き直すと
+\[
+ f=(1+ac,\ c+ad+b,\ d-bc).
+\]
+これは注意\ref{rem:product-stable-triple-lines}の例そのものであり、
+そこで $H^0(\mathcal F)=0$ と第二純粋成分 $B=c^3\partial_c\wedge\partial_d$ を確認した。
+以上の行列操作は、二つの因子の射影座標変更およびnetの基底変更で実現される。
+netの基底変更は $\Gamma(f_0\wedge f_1\wedge f_2)$ を非零定数倍するだけなので、
+結論を得る。
+\end{proof}
+
+\begin{proposition}[安定な三重直線ネットにおける階数二の局所尽性]
+\label{prop:product-net-triple-line-local}
+命題\ref{prop:product-net-stable-triple-line}の軌道の各点は、
+階数二以下のPoisson概型
+\[
+ \operatorname{Pois}_{\le2}(X)
+ =V\bigl([\pi,\pi],\pi\wedge\pi\bigr)
+\]
+の十九次元の滑らかな点である。
+その点のあるZariski開近傍で、この概型は $\mathcal P_{\mathrm{net}}$ に一致する。
+一方、全Poisson概型の同じ点での接空間次元は二十六である。
+\end{proposition}
+\begin{proof}
+群作用と非零定数倍により、注意\ref{rem:product-stable-triple-lines}の点 $\pi_0$ で示せばよい。
+全Jacobi微分 $J$ の有理数上の核は二十六次元で、従って $\operatorname{rank}J=58$ である。
+これに $\pi\wedge\pi$ の百係数の微分を加えた行列を $J_2$、
+三つの双一次形式の二十七係数によるnetの微分行列を $D$ と書く。
+\texttt{check\_ranktwo\_net\_boundary.py} は整数上で $J_2D=0$ を確認し、
+$J_2$ の六十五次小行列式 $80$、$D$ の十九次小行列式 $85$ を mod $101$ で再生成する。
+従って $\operatorname{rank}J_2=65$、$\operatorname{rank}D=19$ であり、
+階数二以下Poisson概型の接空間次元は十九である。
+非零点で滑らかな十九次元のnet錐が閉部分概型として含まれるため、
+局所次元も十九で、局所環は正則である。
+この正則局所環から同じ次元のnetの局所環への全射は同型となり、
+主張する近傍での一致を得る。
+全Jacobi微分の階数も同じコードで有理数上で確認する。
+\end{proof}

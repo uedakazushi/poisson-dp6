@@ -60,6 +60,28 @@ def main():
     dalpha = s.factor(s.diff(alpha_b, x)-s.diff(alpha_a, z))
     assert s.cancel(dalpha + 1/f) == 0
 
+    def wedge(u, v):
+        return s.cancel(u[0]*v[1]-u[1]*v[0])
+
+    def exterior(u):
+        return s.cancel(s.diff(u[1], x)-s.diff(u[0], z))
+
+    secant_f = x*z-1
+    secant = [(z/secant_f, x/secant_f),
+               (z*z/secant_f, (2-x*z)/secant_f),
+               (-(2-x*z)/secant_f, -x*x/secant_f)]
+    assert [s.cancel(secant_f*exterior(u)) for u in secant] == [0, -z, -x]
+    assert [s.cancel(secant_f*wedge(secant[i], secant[j]))
+            for i, j in [(0, 1), (0, 2), (1, 2)]] == [-2*z, -2*x, -4]
+
+    tangent_f = z-x*x
+    tangent = [(-2*x/tangent_f, 1/tangent_f),
+               (-2*z/tangent_f, x/tangent_f),
+               (2*x*z/tangent_f, (z-2*x*x)/tangent_f)]
+    assert [s.cancel(tangent_f*exterior(u)) for u in tangent] == [0, 1, -2*x]
+    assert [s.cancel(tangent_f*wedge(tangent[i], tangent[j]))
+            for i, j in [(0, 1), (0, 2), (1, 2)]] == [2, -4*x, -2*z]
+
     result = {
         "rank_one_residue_determinant": str(det_rank_one),
         "regular_nilpotent_residue_determinant": str(det_regular),
@@ -69,6 +91,10 @@ def main():
         "cusp_projective_stabilizer_generator": [2, 3, 0, 0, 0, 0, 0, 0],
         "cusp_bivector_eigenvalue": 1,
         "cusp_log_form_derivative": str(dalpha),
+        "secant_conic_log_forms_differentials": [0, "-b", "-a"],
+        "secant_conic_log_forms_wedges": ["-2b", "-2a", -4],
+        "tangent_conic_log_forms_differentials": [0, 1, "-2a"],
+        "tangent_conic_log_forms_wedges": [2, "-4a", "-2b"],
         "result": "all exact checks passed",
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

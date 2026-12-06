@@ -1,10 +1,10 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-06 / v0.14（P²×P²の二十一成分・被約既約純粋曲線のネット尽性・厳密半安定rank2全帰属、全分類は研究中）
+2026-12-06 / v0.15（P²×P²の二十一成分・被約・三重直線の安定rank2尽性・厳密半安定rank2全帰属、全分類は研究中）
 
 **再開：** [研究方針](00_research_plan.md) → [AGENTS.md](AGENTS.md) → [研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
-複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。**最優先目標はP²×P²の完全分類。現在は少なくとも二十一成分を確定している。** 階数二では、一方の純粋成分が零の場合、両純粋成分非零で一方の零曲線が被約既約の場合、接葉層が厳密半安定な場合の全帰属を証明した。被約既約純粋曲線の分岐はGr(3,9)のPlücker錐となるネット成分で尽くされる。二次元affine作用から新たな階数四成分C17・L_CT16・L_TC16を構成した。行列式成分の全滑らか三次ファイバーも決定した。SNC部分の五成分尽性、二つの一般二重構造、Fl(3)の被約五成分尽性・非被約性、三重積(P¹)³の指定版八成分分類の独立監査を保持する。四次元積の全成分の尽性は未証明である。
+複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。**最優先目標はP²×P²の完全分類。現在は少なくとも二十一成分を確定している。** 階数二では、一方の純粋成分が零の場合、両純粋成分非零で安定かつ一方の零曲線が被約の場合、接葉層が厳密半安定な場合の全帰属を証明した。安定で片側に被約純粋曲線を持つ分岐は、可約曲線も含めてGr(3,9)のPlücker錐となるネット成分で尽くされる。片側三重直線の安定な階数二構造も全て一つのネットの軌道と定数倍に分類した。二次元affine作用から階数四成分C17・L_CT16・L_TC16を構成した。行列式成分の全滑らか三次ファイバーも決定した。SNC部分の五成分尽性、二つの一般二重構造、Fl(3)の被約五成分尽性・非被約性、三重積(P¹)³の指定版八成分分類の独立監査を保持する。四次元積の全成分の尽性は未証明である。
 
 ## P²×P²：少なくとも二十一の既約成分
 
@@ -32,7 +32,9 @@ K_sとK_veeの一般退化因子は三つの(1,1)因子で、各因子の行列�
 
 **一方の純粋成分が零の階数二構造の全帰属：** π=A+R+B、π²=0、A=0なら、B≠0の場合は S∪Z_TC∪Z_TT∪N_y∪E_2,x∪E_−1,x∪R_△ に属し、B=0の場合は Z_TT∪N_x∪N_y∪R_△∪K_s に属する。因子交換でも成立する。Bの零曲線が被約かつ既約（滑らか・節点・尖点）ならR=0である。可約・重複曲線は全共鳴核と定階数変形で処理した。混合rank≥4の場合はA=B=0かつ標準×標準Casimir π_sに限られ、実際の混合rankは8。その葉は(ℓ×ℓ)∖Δ。π_sはK_sとP_netの交点に属する。全放射支持の13次元族h_p⊗h_qはR_△に含まれる。
 
-**両純粋成分を持つ二つの階数二成分：** R_△は反対重みの半単純場に接する11次元の不変切片から得られる19次元有理成分で、一般接葉層は厳密半安定。その長さ1の分解と非局所自由曲線を本文に保持する。一方、P_netは三本の双一次形式から得られる19次元のPlücker錐で、一般の両純粋零曲線は滑らかで互いに同型。接葉層は全偏極で安定、一般葉は次数6 del Pezzo曲面から反標準楕円曲線を除いたものになる。一般G軌道は16次元、有理商次元は3。**少なくとも一方の純粋零曲線が被約既約なら、全てネットに属する。滑らか・節点・尖点を含む。** 残る安定分岐は両純粋零曲線が可約または非被約の場合である。
+**両純粋成分を持つ二つの階数二成分：** R_△は反対重みの半単純場に接する11次元の不変切片から得られる19次元有理成分で、一般接葉層は厳密半安定。その長さ1の分解と非局所自由曲線を本文に保持する。一方、P_netは三本の双一次形式から得られる19次元のPlücker錐で、一般の両純粋零曲線は滑らかで互いに同型。接葉層は全偏極で安定、一般葉は次数6 del Pezzo曲面から反標準楕円曲線を除いたものになる。一般G軌道は16次元、有理商次元は3。**少なくとも一方の純粋零曲線が被約既約なら、全てネットに属する。滑らか・節点・尖点を含む。** **さらに安定なら、一方の純粋零曲線が被約である全範囲がネットで尽くされる。** 安定分岐の代数可積分性と有限モノドロミーは被約性なしで成立する。三重直線を持つ安定分岐も全てネットに分類した。残る安定分岐は、両純粋零因子がともに2L+M（L≠M）となる場合だけである。
+
+**三重直線の完全分類と非被約ネットの局所結果：** 一方の純粋零因子が三重直線で、両純粋成分非零・階数二・接葉層安定なら、全て f=(1+ac,c+ad+b,d−bc) のG作用と非零定数倍に属する。これはネット内だけの分類ではない。最高次行列の従属・共通像・共通核の全分岐を処理した。さらに、両純粋零因子が非被約な安定ネットはG×C*で四代表（三重直線一つ、二重直線＋別の直線が三つ）で尽くされ、全ての点で階数二以下Poisson概型は滑らかな19次元で局所的にネットに一致する。二重直線の三代表の混合階数は8,4,4で、後二つは因子交換される。全Poisson概型の接空間とは区別し、ネットから離れた両側二重直線型の安定成分の不在は未証明である。
 
 **厳密半安定な双純粋rank2の全帰属：** 接大域場が存在する全域は R_△∪Z_TT∪C∪L_CT∪L_TC に含まれる。接葉層の大域切断が一次元ならR_△、二次元なら接葉層はO²で二次元Lie代数作用から来る。可換作用はZ_TT、affine作用のprincipal–principal型はC、principal–minimal型はL_CTまたはL_TC、minimal–minimal型はR_△へ帰属する。
 
@@ -68,7 +70,7 @@ Kuster, [arXiv:2503.14446v3](https://arxiv.org/abs/2503.14446v3), Theorem 5.7に
 | 次数6曲面S6 | Poisson概型はA7 | 商・相対問題は後続課題 |
 | (P¹)³ | 八成分、次元13,10,10,10,9,9,9,9。[指定commit](https://github.com/uedakazushi/nc-birat-3folds/blob/6887c8af698515785ae5da06bbb70f0abe75879b/monograph/classification_cube.tex)の尽性・一般正則性を独立監査し8小行列式を再現。固定滑らかな曲面への一意延長 | Jacobi ideal全体の根基性、GIT・量子化は別課題 |
 | Fl(3) | 五成分の尽性・非被約性、滑らかな偏極切断への一意延長と特殊二重点 | 成分交叉と冪零構造の詳細、特異切断 |
-| P²×P² | 二十一成分、SNC尽性、onepurezero・被約既約pure・厳密半安定rank2の全帰属、Hの全滑らか三次ファイバー | 両純粋曲線が可約または非被約の安定rank2、非SNC rank4、特異三次・B=0境界と全相対解の尽性 |
+| P²×P² | 二十一成分、SNC尽性、onepurezero・安定かつ片側被約／三重直線・厳密半安定rank2の全帰属、Hの全滑らか三次ファイバー | 両側二重直線＋別の直線の安定rank2、非SNC rank4、特異三次・B=0境界と全相対解の尽性 |
 
 ## 再現と確認状態
 
@@ -97,9 +99,14 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product_conic_component.py` | C17の四次多項式族、普遍Jacobi・無限小対称性、67/17証明書、mixedrank8。標準Pythonのみ |
 | `python computations/check_product_conic_triangle.py` | L_CT/L_TC16の線型Poisson族、68/16証明書、PM境界のLie指数恒等式。標準Pythonのみ |
 | `python computations/check_product_tangent_reduction.py` | 全NN切片11次元、反対半単純への変形、共役型別の接性・固有値条件。標準Pythonのみ |
-| `python computations/check_irreducible_pure_net.py` | 残差行列の全型、node/cusp/Fermatの射影安定化群、尖点対数形式の非閉性。SymPyを使用 |
+| `python computations/check_irreducible_pure_net.py` | 残差行列の全型、node/cusp/Fermatの射影安定化群、尖点対数形式の非閉性、二次曲線＋割線／接線の対数接続。SymPyを使用 |
 | `python computations/check_product_plucker.py` | 全Plücker二次関係1050次元、226重量ブロックのQQ階数と既約表現分解。標準Pythonのみ |
 | `python computations/check_product_net_covariants.py` | 18変数chart上の二次共変量消滅、affine非net点、三角型での接場抽出の障害。SymPyを使用 |
+| `python computations/check_product_tripleline_reduction.py` | 三重直線の最高次共通像・従属・零の還元と射影場括弧。SymPyを使用 |
+| `python computations/check_product_tripleline_kernel.py` | 共通核の全線型解、21次minor4κ⁸、下位式、一次展開行列。SymPyを使用 |
+| `python computations/check_product_double_line_net.py` | 三つの二重直線安定ネット、混合rank8/4/4、階数二局所尽性の65/19証明書。標準Pythonのみ |
+| `python computations/check_ranktwo_net_boundary.py` | 安定な三重直線ネットでのJacobi＋Pfaffianの階数65、net微分19、局所尽性。SymPyを使用 |
+| `python computations/check_semisimple_covariant_slice.py` | 反対半単純切片の共変量零理想、Gr(3,5)の五式、h⁰F=1の非net反例。SymPyを使用 |
 | `python computations/check_product_net.py` | Gaussian同型84、Plücker錐成分の65/19証明書、両純粋三次の滑らかさ、接場なし、既約三次の安定性、π_sのネット表示。標準Pythonのみ |
 | `python computations/check_product_determinantal_chart.py` | 一般18行列変数で全八列・逆写像・左右変換則を厳密検証。SymPyを使用 |
 | `python computations/check_product_ranktwo_core.py` | 既約純粋三次の無限小Poisson自己同型が零、全放射支持の剪断恒等式。SymPyを使用 |
@@ -108,10 +115,10 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_cube_certificates.py /path/to/nc-birat-3folds` | HEAD=6887c8af698515785ae5da06bbb70f0abe75879bを確認し、印刷8小行列式を再現 |
 
 
-v0.14では上の新規六本（conic_component、conic_triangle、tangent_reduction、irreducible_pure_net、plucker、net_covariants）を実行し、全assert成功。Cの普遍Jacobiを独立なSymPy微分実装で照合し、L_CTの三基底とPM境界のLie指数恒等式も独立に再構成して確認した。被約既約純粋曲線のネット尽性、接大域場の還元、全二次元Lie型と成分への帰属は複数の独立した数学的読解を経ている。Nori1983の原本p307/336を閲覧し、基本群の入力と適用仮定を確認した。これらは形式証明ではない。既存net・行列式成分・flag・cube等の検算は以前の実行結果として保持し、今回の再実行とは区別する。
+v0.15では irreducible_pure_net の拡張計算、ranktwo_net_boundary、semisimple_covariant_slice、tripleline_reduction、tripleline_kernel、double_line_net を実行し、全assert成功。被約純粋曲線の安定分岐の尽性は、二次曲線・三直線の対数接続、格子補題、次数排除を含めて独立読解した。三重直線の最高次全分岐と共通核の唯一解、二重直線ネットの三代表の全分類も独立読解した。Druel2018のTheorem6.1・Proposition8.4と著者訂正文を確認し、適用仮定を点検した。Noriの一次資料、二十一成分の普遍Jacobi・相補的小行列式、接大域場とLie作用の全帰属についての検算・独立読解も保持する。形式証明器は未使用。以前の監査結果を今回の再実行とは混同しない。
 
-`check_product.py --certificates`, `check_product_casimir_components.py --certificates`, `check_product_elliptic.py --certificates`, `check_product_triangle_ranktwo.py --certificates`, `check_product_bipure.py --certificates`, `check_product_net.py --certificates`, `check_product_conic_component.py --certificates`, `check_product_conic_triangle.py --certificates` は小行列式の行・列を出力する。cube入力の元コードも同じ固定commitで `python /path/to/nc-birat-3folds/computations/check_jacobi.py` を実行する。入力原稿の証明と独立監査範囲は研究ノートを参照。低階数支持、接ベクトル場への還元、有限étale被覆によるflagの尽性、四次元積のSNC・一般二重・支持・切片・成分認定を独立に論理点検した。証明と計算を形式証明器で検証したわけではない。文献上の新規性の全確認は未了。
+`check_product.py --certificates`, `check_product_casimir_components.py --certificates`, `check_product_elliptic.py --certificates`, `check_product_triangle_ranktwo.py --certificates`, `check_product_bipure.py --certificates`, `check_product_net.py --certificates`, `check_product_conic_component.py --certificates`, `check_product_conic_triangle.py --certificates`, `check_ranktwo_net_boundary.py --certificates`, `check_product_tripleline_kernel.py --certificates`, `check_product_double_line_net.py --certificates` は小行列式の行・列を出力する。cube入力の元コードも同じ固定commitで `python /path/to/nc-birat-3folds/computations/check_jacobi.py` を実行する。入力原稿の証明と独立監査範囲は研究ノートを参照。低階数支持、接ベクトル場への還元、有限étale被覆によるflagの尽性、四次元積のSNC・一般二重・支持・切片・成分認定を独立に論理点検した。証明と計算を形式証明器で検証したわけではない。文献上の新規性の全確認は未了。
 
-組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。v0.14の組版を実行したが、この環境ではformatと日本語パッケージが欠落し、本文の読み込み前に失敗。PDF・SyncTeX未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
+組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。この環境でのLuaLaTeX実行は、formatと日本語パッケージが欠落し、本文の読み込み前に失敗。PDF・SyncTeX未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
 
 正本はこのrepoのmain。通常コミットで保存後、[research-hub](https://github.com/uedakazushi/research-hub)の当該項目を更新する。GitHub Actionsは追加・実行しない。

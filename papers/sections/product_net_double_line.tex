@@ -1,0 +1,166 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.15. 両純粋三次が二重直線と直線である安定net。
+\subsection{非被約な純粋三次を二つ持つ安定net}
+\label{sec:product-net-double-line}
+
+\begin{proposition}[二重直線型の三つの安定net]
+\label{prop:product-net-stable-double-lines}
+$\pi\in\mathcal P_{\mathrm{net}}$、$A,B\ne0$ とし、
+両純粋三次曲線が非被約、第一純粋三次曲線は二重直線とそれと異なる直線の和であるとする。
+飽和接葉層 $\mathcal F$ が安定ならば、$G$ 作用と非零定数倍を除き、
+$\pi$ は以下の三つの相異なる代表のいずれかである。
+\[
+ S=\begin{pmatrix}1&0&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+ M_i=I+(a-1)S+bT_i,
+ \qquad \pi_i=\Gamma\bigl((M_iY)_0\wedge(M_iY)_1\wedge(M_iY)_2\bigr),
+\]
+ただし $Y=(1,c,d)^{\mathsf t}$ とし、
+\[
+ T_8=\begin{pmatrix}0&1&0\\-1&1&1\\1&0&-1\end{pmatrix},\qquad
+ T_{4a}=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix},\qquad
+ T_{4b}=\begin{pmatrix}0&0&1\\-1&0&2\\0&0&0\end{pmatrix}.
+\]
+三代表の第一純粋成分は $A=a\partial_a\wedge\partial_b$ であり、
+第二純粋成分と混合階数は次のとおりである。
+\[
+\begin{array}{c|c|c|c}
+ \text{代表}&B\text{ の係数}&\operatorname{rank}R&\operatorname{rank}M_i([0:0:1])\\\hline
+ \pi_8&-c(1-d)^2&8&2\\
+ \pi_{4a}&d-c&4&1\\
+ \pi_{4b}&-d(d-1)^2&4&2
+\end{array}
+\]
+三代表は全て安定であり、第二純粋三次も二重直線と異なる直線の和である。
+\end{proposition}
+\begin{proof}
+第一純粋三次を $X_0^2X_1$ とし、netを線型行列 $M(X)$ で表示する。
+$\det M(X)$ は第一純粋三次の非零定数倍である。
+$X_0=1$ のチャートで、netの基底変更と底面のアフィン座標変更により
+\[
+ M=I+(a-1)S+bT,\qquad \det M=a
+\]
+とできる。従って $T$ は冪零であり、$S+zT$ の固有値は全ての $z$ について $1,0,0$ である。
+もし全ての $S+zT$ の階数が一なら、$\langle S,T\rangle$ は階数一行列の二次元空間であり、
+共通像または共通核を持つ。
+共通像の場合は $\det(Y,SY,TY)=0$ となって $B=0$ に反する。
+共通核の場合は $S=E_{11},T=E_{21}$ とでき、
+netは $(a,c+b,d)$、非零接大域場は $\partial_b-\partial_c$ となる。
+これは安定性に反する。
+
+従って、$b$ を $b+z(a-1)$ で置き換えることにより $S$ の階数を二とできる。
+そのJordan型から、共役によって上に表示した $S$ に正規化できる。
+$\det(I+\xi S+bT)=1+\xi$ の係数比較は
+\[
+ T=\begin{pmatrix}0&r&s\\u&v&w\\z&0&-v\end{pmatrix},
+ \qquad rz=v^2,\quad ru+sz+v^2=0,
+ \quad v(ru-sz)+rwz=0
+\]
+を与える。
+
+$v\ne0$ なら $r,z\ne0$ であり、
+\[
+ z=v^2/r,\qquad u=-v^2(s+r)/r^2,\qquad w=v(2s+r)/r.
+\]
+$S$ と可換な $I+\eta E_{23}$ による共役で $s=0$ とし、
+定数対角共役と $b$ のスカラー変更により $r=v=z=1$ とすれば、$T=T_8$ を得る。
+
+$v=0$ のときは $rz=0$ である。
+$r\ne0$ なら $z=u=0$ で、同じ中心化群を使って
+$T=E_{12}+\tau E_{23}$ に正規化できる。
+$Y_2=1$、$(p,q)=(Y_0/Y_2,Y_1/Y_2)$ とするとnetは
+\[
+ (ap+bq,\ q+a-1+\tau b,\ 1)
+\]
+であり、
+\[
+ a(\tau\partial_a-\partial_b)+(q-\tau p)\partial_p
+\]
+が非零大域接場となる。従ってこの場合は安定でない。
+
+$z\ne0$ なら $r=s=0$ であり、中心化群による共役後に
+$T=E_{31}+\tau E_{23}$ とできる。
+この場合の第二純粋三次は
+\[
+ Y_0(\tau Y_2^2-Y_0Y_1+Y_0Y_2)
+\]
+である。$\tau\ne0$ では括弧内が滑らかな二次曲線なので、純粋三次は被約である。
+非被約性の仮定から $\tau=0$、すなわち $T=T_{4a}$ を得る。
+
+残る場合は $r=z=v=0$ であり、
+$T=sE_{13}+uE_{21}+wE_{23}$ である。
+上と同じ $(p,q)$ のチャートではnetは
+\[
+ (ap+sb,\ q+ubp+a-1+wb,\ 1)
+\]
+となる。$s=0$ なら $\partial_b-(up+w)\partial_q$、
+$u=0$ なら $a(w\partial_a-\partial_b)+(s-wp)\partial_p$ が非零大域接場である。
+よって安定な場合は $su\ne0$ に限られる。
+第二純粋三次は
+\[
+ Y_2(-sY_2^2+uY_0^2+wY_0Y_2)
+\]
+なので、非被約である条件は $w^2+4su=0$ である。
+このとき $w\ne0$ であり、定数対角共役と $b$ のスカラー変更により
+$(s,u,w)=(1,-1,2)$ と規格化できる。従って $T=T_{4b}$ である。
+
+三代表のJacobi恒等式、$\pi_i^2=0$、純粋成分および混合階数は
+\texttt{check\_product\_double\_line\_net.py} で厳密に検証する。
+同じスクリプトは $Z\mapsto Z\wedge\pi_i$ の十六次小行列式として
+$100,1,1$ を mod $101$ で与える。
+従って三代表とも $H^0(\mathcal F)=0$ であり、接葉層は安定である。
+
+混合階数から $\pi_8$ は他の二つと異なる。
+第一純粋三次の二つの直線の交点 $[0:0:1]$ は内在的に定まり、
+そこでのnetの評価写像の階数は $\operatorname{rank}T$ である。
+この階数はnetの基底変更、両因子の射影変換、非零定数倍で変わらず、
+$T_{4a},T_{4b}$ ではそれぞれ一と二である。
+よって三代表は互いに同値でない。
+\end{proof}
+
+\begin{remark}[因子交換とスカラー倍]
+第二純粋三次の二つの直線の交点でもnetの評価階数を取ると、
+第一因子側との順序付き階数対は
+\[
+ \pi_8:(2,2),\qquad \pi_{4a}:(1,2),\qquad \pi_{4b}:(2,1)
+\]
+となる。従って因子交換は $\pi_{4a},\pi_{4b}$ の型を交換し、$\pi_8$ の型を保つ。
+ここでいう型は $G$ 作用と非零スカラー倍による同値類である。
+特に、上の命題を $G$ 単独による三つの軌道の主張と読み替えてはならない。
+\end{remark}
+
+\begin{proposition}[二重直線型安定netでの局所的尽性]
+\label{prop:product-net-double-line-local-exhaustive}
+前命題の三代表、およびそれらの $G$ 軌道と非零定数倍の全てにおいて、
+階数二以下のPoissonスキームは十九次元で滑らかであり、
+その局所唯一の既約成分は $\mathcal P_{\mathrm{net}}$ である。
+\end{proposition}
+\begin{proof}
+Jacobi式と $\pi^2=0$ の係数を合わせた微分を $J_2$、netの微分を $D$ とする。
+\texttt{check\_product\_double\_line\_net.py} は三代表それぞれについて
+\[
+ J_2D=0\quad\text{を整数上で検証し},\qquad
+ \operatorname{rank}J_2=65,\quad\operatorname{rank}D=19
+\]
+を証明する。対応する小行列式の mod $101$ の値は
+\[
+ (48,4),\qquad(40,98),\qquad(12,93)
+\]
+である。階数の和が $84$ なので、両階数は厳密に確定する。
+net成分の次元も十九であるから、階数二以下のPoissonスキームの局所次元と
+接空間次元が一致し、主張が従う。
+群作用と非零スカラー倍はこのスキームの自己同型なので、同じ結論が軌道全体に成立する。
+\end{proof}
+
+\begin{remark}[網羅性の範囲]
+命題\ref{prop:product-net-stable-triple-line}と合わせると、
+両純粋三次が非被約な安定netは、三重直線型の一代表と上の三代表で尽くされる。
+これはnet成分内の分類およびその点における局所的尽性であり、
+net成分から離れた非被約純粋三次型のPoisson構造の存在は、これだけでは排除されない。
+\end{remark}
+
+\begin{remark}[因子交換]
+二つの純粋零因子の支持直線の交点でのnet評価階数の組は、
+$\pi_8,\pi_{4a},\pi_{4b}$ についてそれぞれ $(2,2),(1,2),(2,1)$ である。
+従って因子交換は $\pi_{4a}$ と $\pi_{4b}$ の $G\times\CC^*$ 軌道を交換し、
+$\pi_8$ の軌道を保つ。三代表の分類では非零定数倍も同値関係に含めている。
+\end{remark}
