@@ -1,109 +1,82 @@
-# 現行研究ノート：次数6のPoisson分類
+# 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-06 / v0.7。必読の研究目標は [研究方針](../00_research_plan.md) を参照。本文に証明のある命題は [主原稿](../papers/poisson-dp6.tex) の節番号で参照し、ここに全文を重複しない。
+2026-12-06 / v0.8。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
-## 基本的な変数の配置
+## 全模型の現在地と依存
 
-- \(Q=(\mathbb P^1)^3\)、\(L=\mathcal O_Q(1,1,1)\)。\(H^0(L)=8\)、\(H^0(\wedge^2T_Q)=27\)。
-- \(X=\mathbb P^2\times(\mathbb P^2)^\vee\)、\(M=\mathcal O_X(1,1)\)。\(H^0(\wedge^2T_X)=10\oplus64\oplus10\)（第一因子の三次形式、\(\mathfrak{sl}_3\otimes\mathfrak{sl}_3\)、第二因子の三次形式）。\(H^0(\wedge^2T_X(-M))=\mathbb C^3\otimes\mathbb C^3\) は9次元。
-- \(F=\operatorname{Fl}(3)=\{\sum x_i y_i=0\}\subset X\)、\(\dim F=3\)、\(H=M|_F\)、\(H^3=6\)。\(S=F\cap H'\) は滑らかな場合次数6のdel Pezzo曲面。\(Q\) の滑らかな \(L\)-因子も同じ同型類のS。
+曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、全証明の独立監査は残る。P²×P²は分離20次元成分以外の尽性が未了で、今後の主課題である。
 
-## 既存の三重積8成分（本研究で再証明未了）
+Fl(3)の尽性の外部入力はLPT2013 Theorem 1.1（半安定・Kfol=0の構造）、Lemma 2.5（閉形式の対数変形）、Theorem 1.2/3.2（安定の場合r(f)≤ρ−1）、Theorem 3.3（単連結Kähler上の多重ファイバー高々二つ）。各仮定は本文で検証した。Kuster2026 Theorem 5.7は先行する同じ三成分分類の主張として引用し、尽性の証明の入力にはしない。
 
-[nc-birat-3folds/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の \(\mathcal R\)（13次元）、\(\mathcal L_i\)（各10次元）、\(\mathcal T\)（9次元）、\(\mathcal S_{ij}\)（各9次元）。pencil族 \(\mathcal R\) の射影化はGr(2,8)。一般成分の接空間による一般点の被約性の検査は既存原稿にあり、全スキームが被約とは書いていない。新規性未確認。
+## 制限写像の区別
 
-## 二つの「制限」を混同しない
+四次元積からincidence因子への一般双ベクトル制限は9次元核を持つ（prop:kernel）。これはFをPoisson部分多様体にする接性条件もJacobi条件も課していない。従ってPoisson延長の9次元の曖昧さという意味ではない。
 
-1. 任意の周囲の双ベクトル \(\wedge^2T_X\) を \(\wedge^2T_X|_D\) の断面に制限する写像。
-2. \(D\) をPoisson部分多様体とする \(\pi\) が接方向に誘導する \(\wedge^2T_D\) の断面。
+一方、固定滑らかな曲面SへのPoisson延長は、三重積では一意で7次元線型族をなす。Fl(3)では全双ベクトル延長が接触形式による一次元の余地を持つが、Poisson延長は集合として一意である。特殊なトーラス不変反標準切断の一次元部分上だけ延長ファイバーが二重点となる。証明と全式はthm:extension、thm:flagunique。固定Sに関する一意性を周囲の全Poisson分類と混同しない。
 
-(1) の核が9次元あることから、(2) のPoisson延長が複数あるとは言えない。Poisson接性は \(\pi^\sharp(N_D^*)=0\) という追加の線型条件である。
+## Gaussian座標と支持分類の参照
 
-三重積の滑らかなL因子については(1)が単射であり、pencil族を用いて(2)の全Poisson構造を実現する。主原稿 §2。
+F={yx=0}、H=O(1,1)、W=H0(H)≅sl3、dim W=8。
+γ:∧²W→H0(Ω¹_F(2H))は同型、Jacobiは27独立二次式L(η²)=0。
+L:∧⁴W→H0(2H)は全射でker Lは43次元。
+チャートx=(1,a,b), y=(−b−ac,c,1)の基底は
+`[b, ac, c, 1, -ab-a²c, a, -b²-abc, bc]`。
+Gaussian階数はη:W*→Wの行列階数である。
 
-## 明示的な旗多様体Poisson族
+階数4支持概型Y=Gr(4,W)∩P(ker L)はP²×P²に同型（thm:flag-support-four）。9個のトーラス固定点の接空間次元4と矩形族の微分階数4を厳密計算し、射影固定点存在・正則性・有限étale次数1で概型同型を証明する。固定点検査を高階数の非射影開集合に直接適用してはならない。
 
-\(x=[x_0:x_1:x_2]\)、\(y=[y_0:y_1:y_2]\) を双対座標とする。\(h_0\) は \(x_0\partial_{x_0}-x_2\partial_{x_2}-y_0\partial_{y_0}+y_2\partial_{y_2}\)、\(h_1\) は \(x_1\partial_{x_1}-x_2\partial_{x_2}-y_1\partial_{y_1}+y_2\partial_{y_2}\)。これらは可換でincidence式を保つので \(h_0\wedge h_1\) が \(F\) にPoisson構造を与える。これはr-matrix型の基本的な例であり、全分類でも新規性の主張でもない。
+可換核K=(im η)^⊥の五型とrank6の結果はprop:flag-abelian-kernel。Cartan型と混合半単純Jordan型ではPf6∈Jacobi idealでrank6なし。二つの冪零根基は二次形式族P±、正則冪零中心化代数はaffine軌道Aを与える。完全分類により全rank6でKは可換と分かったので、この有限型検査を一般のKの可換性の根拠として逆用する必要はない。
 
-## 確立した成分と旗多様体の切断
+## 五成分の幾何と尽性の核心
 
-四次元積の分離20次元族は一般点で滑らかな既約成分（滑らかな偏極三次曲線の無限小自己同型消滅による）。混合階数1は両純粋項の保存ベクトル場で必要十分判定。旗多様体では h0(∧²T)=28、h0(∧³T)=27、h0(∧²T(-H))=1。固定滑らかな超平面切断への双ベクトル延長は一次元アフィン直線、Poisson延長は集合として一意。旗多様体のGaussian写像 ∧²H0(H)→H0(Ω¹(2H)) が同型、Jacobi二次式27本が線型独立、13次元pencil錐が一般点で滑らかな既約成分であることを証明。整数係数・有理数の階数計算28,27,15を実行し、15次小行列式 mod101=35を確認。固定滑らかなSへのPoisson延長は集合として常に一意、トーラス不変反標準断面の一次元空間上だけファイバーが二重点、他は被約一点（主原稿 §4）。 次は新たな五成分の無条件尽性と、四次元積の混合階数1の保存三次形式の全型。
+P±はq×pencilで、各被約成分がSegre P²×P⁵のアフィン錐、Gaussian階数は2 rank(q)、P+∩P−={0}。零因子を持つ全非零解はここに属する（thm:flag-divisorial）。
 
-## Plücker還元と新しい成分
+A=diag(1,0,−1), N=E01+E12、[A,N]=Nから得られるaffine型の整数Gaussian表示は
+η_A=3e0∧e4+3e0∧e7+3e1∧e7+e2∧e6−e5∧e6。
+これは2X_A∧X_Nに対応し、rank6、K=〈N,N²〉。Jacobi微分21・軌道微分7により7次元成分を確定する。N²≠0のため放物型の核と異なる（thm:flag-affine）。このaffine族自体はKuster2026にも記載される。
 
-旗多様体ではJacobi条件を L(η∧η)=0、L:∧⁴W→H0(2H)（全射、核43次元）と記述した。階数4は支持四次元空間Eの線型射影の像が高々2次元であることと同値。二つのP²のpencilの積から E=U⊗V を構成し、10次元の第二既約成分が一般点で滑らかであることを証明（階数4、接空間次元10）。13次元pencil成分と異なる。 証明は主原稿 §4（prop:plucker, thm:rectangle）。計算コード `computations/check_flag.py` に全入力を含めた。行列階数と小行列式を実際に再計算済み。全階数4支持の分類は thm:flag-support-four で解決。階数6には二つの放物型と七次元affine型が存在する。階数8の存在は未決定。
+primitive葉層の半安定性は接触列のkernel O(2,−1)⊕O(−1,2)から従う。厳密半安定なら大域ベクトル場に接する。非正則場は二型の有限計算、正則場は有限零点とKoszul列から二次元Lie作用へ帰着する。閉有理形式は極因子総類(2,2)を保って対数形式へ変形し、R∪Bに属する（本文sec:flag-foliation-reduction）。
 
-## 放物型成分と固定部分
+残る安定な有理第一積分ではr(f)≤1。完全な証明はsec:flag-rational-pencilsに置く。再開に必要な核心は次の二点。
 
-Fl(3)で階数6の二つの8次元放物型成分を確定。3次元線型Poisson族をPGL3で動かし、Jacobi微分階数20と作用族微分階数8（有理数計算）で一般点の滑らかさ・成分性を証明。支持が平面型・直線型の極大放物部分代数なので相異なり、双対性が交換する。トーラス固定概型は三つの2次元線型空間の被約和、共通直線を持ち、Gaussian階数は高々4。全体の階数8の有無は未決定。 証明は主原稿 thm:parabolic, prop:torusfixed。計算入力は `computations/check_flag.py`。階数6の支持写像の閉軌道により2成分の区別ができる。トーラス固定部分だけでは全成分数は決定できない（極限でGaussian階数が落ちる）。
+- 各射影の垂直接束への制限は基底の非零三次式。零曲線と第一積分の基点像を除くと、(π,f)はB×(P¹\S)上の有限étale被覆になる。二つの基本群因子の像は可換で、rulingの連結性と一般葉の既約性から両方推移的、従って正則。一般ruling上の第一積分はガロア被覆で、各値の分岐指数は一様。
+- 唯一の可約ファイバーmU+nVに重複度の差があれば、両射影を使ってU=(a,0), V=(0,b)を強制する。不変性から各因子が対応する三次式を割るのでa,b≤3。二つの他の純粋多重ファイバーがある場合、normal式2H=U+V−cD（c=1−1/p−1/q>0）はa,b>2を与え、a=b=3からm=nとなり矛盾する。
 
-## 階数4支持の尽性
+多重ファイバーの最大公約数条件と、部分的に重複するファイバーは区別する。r=0、r=1で他の多重ファイバー数k=0,1,2を全て扱うとD=Hだけが残る。有限群の分類・Hurwitz空間・平面三次曲線補集合の基本群の分類には依存しない。単にp,q,m,nの数値条件を調べる方法では例えば(p,q,m,n)=(2,3,2,3), U=(3,0), V=(0,4)が残るが、これは四次の不変垂直因子を要求するため排除される。数値候補はPoisson解の存在例ではない。
 
-Fl(3)の階数4支持概型 Y=Gr(4,W)∩P(ker L) は滑らかであり、矩形族 Gr(2,3)×Gr(2,3)→Y は同型。トーラス固定9点（零重み交叉次元0,1,2で0,6,3個）を完全列挙、全接空間次元4、矩形射微分階数4を有理数で確認し、射影固定点存在・正則性・有限étale次数1で尽性と概型同型を証明。Gaussian階数4以下はpencilと二重pencil成分で集合として完全分類。 証明と九点の表は本文 thm:flag-support-four、再現は `python computations/check_support.py`。可換核の階数6は別節の三型で分類済み。次は無条件の階数6・8を扱う。固定点存在を適用する際、階数6以上の開集合は射影的でないことに注意し、支持の射影的コンパクト化を利用する。
+## 全概型の非被約性と次の代数計算
 
-## 計算計画・障害
+Jacobi idealをIとする。固定した基底・体積・跡双対でP=Pf8、b=交換子写像、C=η³/3!の体積双対の交換子を定義する（thm:flag-cubic-reduction）。
 
-**P2×P2 のJacobi：** 次元84のうち最初と最後の10変数は各因子の三次形式。混合64変数を \(8\times8\) 行列と考え、rank strataで初めに方程式を絞る。三つの種類のSchouten成分を別々に抽出し、GL3×GL3作用で正規化する。既約性は一般点のJacobi rankだけでは証明できない。正規形族の閉包、同次座標での包含、最小素イデアルを別途示す。
+- 15P+tr(bC)∈I。有理数係数行列1397×600の階数579、264個の非零二次乗数を再構成して全係数を照合する。
+- Pを追加すると階数580。Pは重み零の四次式なので、これはP∉Iの厳密証明。
+- 幾何的完全分類からC∈sqrt(I)、P∈sqrt(I)。従ってPの剰余類は非零冪零元で、Poisson概型全体は非被約。一般点の滑らかさと矛盾しない。
 
-**Fl(3) のJacobi：** \(0\to T_F\to T_X|_F\to M|_F\to0\) から得た断面次元とGaussian同型を使用する。単に \(\wedge^2\mathfrak{sl}_3\) の像が全てと仮定しない。既存の旗多様体Poissonの文献は特別な構成族を扱う場合があるため、全Poisson分類との区別が必要。
+Pの冪零指数、冪零部分の台、全埋め込まれた成分、sqrt(I)の生成系は未計算。Cの定義とPfaffian恒等式は `check_cubic_obstruction.py` から再生成できる。巨大な展開出力やキャッシュは不要。幾何的根基所属と、明示的なC_i^n∈Iの計算証明書とは区別する。
 
-**先行性の未確認点：** Pymの総説、Lu–Mouquin、Kuznetsov–Prokhorovの指定箇所を調査の入口とした。全成分分類の一次文献の網羅調査はまだ行っていない。他研究の未公表定理を利用するときは原稿名・具体箇所・仮定を都度指定する。
+零因子分類の補助計算にも概型上の注意がある。Ω¹(2,1)のFrobenius式はx^t adj(B)x。sym(adj B)=0とrank B≤1は閉点では同値だが、六式のidealはrank≤1の被約idealとは同じでない。B=diag(1,0,0)における接空間は前者が6、後者が5。零点集合の分類をideal等式へ強めない。
 
-## 高階数の確定内容と無条件尽性の障害
+## 先行研究の精査と保持する明示例
 
-**正則冪零affine成分。** A=diag(1,0,−1), N=E01+E12 として [A,N]=N。
-η_A=3e0∧e4+3e0∧e7+3e1∧e7+e2∧e6−e5∧e6 は2X_A∧X_Nに対応する。
-Gaussian rank6、K=(imη)^⊥=〈N,N²〉、Jacobi微分21・軌道微分7。
-軌道閉包が7次元既約成分である証明は本文 thm:flag-affine。
-N²≠0なので全元が二乗零の放物型核と異なる。
+Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](https://arxiv.org/abs/2503.14446v3), 2026-07-28, §5.2.1、Theorem 5.7（PDF p.26）はprimitive葉層のR,B,A三成分を記載する。Proposition 5.3はn≥3を仮定する一方、§5.2.1ではn=2へ引用される。続くLemma 5.8とPropositions 5.9–5.11は接する一次元葉層・群作用を仮定しており、安定な有理葉層の分岐を別に処理する必要がある。本稿はこの点を独立に解決した。先行する分類主張と今回の証明を区別し、分類自体の新規性は主張しない。
 
-**可換核の分類。** sl3の可換2planeは、正則元の中心化代数三型（Cartan、重固有値2-Jordan、正則冪零）と二つの冪零根基の計五型。
-最初の二型ではPf6がJacobi idealに属するためrank6無し。
-冪零根基は非退化二次形式の6dim開集合、正則冪零核はA²×Gmの3dim開集合で、後者を正規化群が推移的に動かす。
-全ての入力・局所化ideal等式は `check_rank6_supports.py`、証明は prop:flag-abelian-kernel。
-一般のKの可換性をこの有限型検査から推測してはならない。
+**代数的可積分な二重対数型がpencilとは限らない。** 本文rem:flag-log-counterexampleの
+ω=4c da−2a dc=γ(3e2∧e5−e1∧e3)、f=a²/cはprimitive、Gaussian rank4、一般ファイバー類(2,1)、r(f)=2。従ってB\Rに属する。Kuster Example 5.6の交叉についての補足記述に対する反例であり、Theorem 5.7そのものの反例ではない。高次元版Proposition 5.4の論証でも、一般葉Zの射影ファイバーとの交叉が葉の一つだけとは限らない点に注意する。
 
-**接ベクトル場による分類。** 非正則Aはスカラー倍・共役を除いてdiag(1,1,−2)又はE01。
-i_Xω=0の線型空間は各12dim。両方でPf8∈I。
-半単純型では26個のPf6がI、最小冪零型では24個がI、さらに2個の二乗がI。
-残る支持座標からK可換が従い、全解は五成分に属する。
-二乗包含を使う箇所は閉点の主張で、概型の根基性ではない。
-本文 prop:flag-nonregular-tangent と `check_tangent_symmetries.py`。
+**affine型のnon-Kupka点。** p=([1:0:0],[0:0:1])ではX_A=X_N=0。そのためω_aff=ι_(X_A∧X_N)volは二次以上で消え、ω_aff(p)=dω_aff(p)=0。Example 5.6のnon-Kupka点が無いという文は文字通りには成り立たないが、これだけで成分性・剛性の結論を否定しない。本稿の成分性はJacobi微分21・軌道微分7で直接証明している。両明示例の検算は `check_foliation_examples.py`。
 
-**零因子の全分類。** 零因子を持つ非零ωはq(y)ξ_x又はq(x)ξ_yで尽くされる。
-P±は各Segre P²×P⁵の錐、Gaussian rank=2rank(q)、P+∩P−={0}。
-証明は thm:flag-divisorial。Ω1_F(2,1)のFrobeniusがx^t adj(B)xであること、
-sym adjB=0⇒rank B≤1が核心。ただし6式のidealはrank≤1の被約idealと同一ではない。
+LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
-## 葉層の構造定理による次の還元
+## 四次元積を再開するための具体的入力
 
-零因子を持たない非零Poisson構造の飽和葉層TcalFはrank2、detTcalF=O。
-接触列のkernelは二つの射影の垂直接束 O(2,−1)⊕O(−1,2)。
-H=O(1,1)に関する正傾斜のlineがTFに入る場合はこの二つだけ。
-それを葉層が含むと平面の葉層のpullbackになり、normal O(2,2)に反する。
-よって半安定である。傾斜零line O(a,−a)のa≠0も飽和すると垂直接束となるため、
-strictly semistableの場合は大域ベクトル場が接する。
-正則行列のベクトル場は有限零点を持ち、Koszul列とH1O=0からπ=X_A∧X_B。
-primitive性と反射性でTcalF≅O²、括弧が定数係数線型結合なので二次元Lie代数作用型となる。
-非正則行列は本文の有限計算で処理済み。これらの構造証明の本文への統合と独立点検を次に行う。
+H0(∧²T_(P²×P²))=10⊕64⊕10。π=A+R+Bとし、Rをsl3⊗sl3の8×8行列とする。H0(∧³T)=80⊕80で、二つのSchouten条件は本文prop:product-jacobiの通り。これは値域の次元であり、160本の係数二次式が独立だという主張ではない。
 
-LPT2013 Theorem1.1はPicard数を仮定せず、半安定KcalF=0を
-stable rationally connected、strictly semistable、零因子のない閉有理1形式の三分岐に分ける。
-Lemma2.5（H0Ω1=0）で最後の分岐は同じnormal bundleを保ったlogarithmic形式の極限となる。
-極因子の総類(2,2)と非零residueの関係から、型は(1,1)+(1,1)、(1,0)+(0,1)+(1,1)、
-又は2(1,0)+2(0,1)。前二つはpencil、最後は二重pencilである。
+最初に両因子のsl3基底と局所座標からこの二写像を厳密に生成する。混合階数一は[A,u]=[B,v]=0で分類の入口が既にある。次にrank2の左右支持二平面とその括弧を分類し、純粋三次形式に対する線型条件と二次混合条件を解く。滑らかな三次曲線は無限小射影自己同型を持たないのでrank1の混合項を排除するが、高rankでも同じと推測しない。
 
-**残る注意はstable rational first integralの可約特殊ファイバー。**
-LPT Theorem1.2では可約ファイバーの余剰成分数がρ−1=1以下だが、二成分のファイバー一つは残る。
-Theorem3.3のwhole multiple fibreが高々二つという主張だけでは、その部分的重複によるdfの零因子を除けない。
-Picard数1を仮定したProp3.5をFl(3)へ無条件に適用しない。
-普通のpencilHの場合はRに入るが、全rational first integralのpencil次数をまだ制御していない。
-二つの射影の一般P1ファイバーではfoliation tangencyが無く、接触との係数はそれぞれ平面三次式になる。
-第一積分の各P1への制限の全ramificationは特殊ファイバー由来なので、固定分岐値のcover/Riccatiとして調べる余地がある。
+各候補では、正規形族の像の次元・Jacobi微分・一般点の滑らかさを確認し、成分性と尽性を別々に証明する。一般点のJacobi rankだけでは全体の既約性や全成分数は決まらない。
 
-## 実行・文献上の制約
+## 確認状態・再現上の制約
 
-今回、階数4の既存証明を独立に論理点検しコードを再実行した。新しいaffine、可換核、非正則接性、零因子の記号・有理数検算を実行した。
-LuaLaTeXはformatとLuaTeX-jaの欠落で本文読込前に失敗。PDF・SyncTeX未生成、原稿由来の組版エラー有無は未確認。
-LPT2013（arXiv:1112.3871v3）Theorem1.1/Lemma2.5/§9、BFM2023（arXiv:2209.06487v2）TheoremA/B/§6を一次確認。
-全分類の既知性・新規性は未確定。古い会話や探索pickle群は再開に必要ない。
+八つの現行検算スクリプトはPython 3.12.16 / SymPy 1.14.0で実行済み。新しい作用比較と四次恒等式は独立に再実行し、葉層の明示例も検算した。階数4支持、半安定性・Koszul還元、第一積分のガロア被覆・全重複度の場合分けを複数の独立な数学的点検で確認した。形式証明器は未使用。
+
+LuaLaTeXはv0.8について実行したが、formatとLuaTeX-ja欠落のため本文読込前に失敗。PDF・SyncTeX未生成、原稿由来の組版エラーの有無は未確認。参照・引用・環境の静的整合確認は成功。通常環境のビルド手順はREADME。旧会話、旧bundle、探索pickle、全試行のログは再開の前提ではない。

@@ -80,3 +80,27 @@ assert D[rowsD,colsD].det()%101 == 85
 assert D.nullspace() == [S.Matrix([1,0,0,1,0,0,0,0])]
 print('affine: Gaussian rank 6; Jacobi rank 21; orbit rank 7')
 print('minor residues modulo 101: 41, 85; kernel = <N,N^2>')
+
+
+# Compare the action and Gaussian coordinates on all 28 basis elements.
+V = [fundamental(m) for m in F]
+action_forms = [V[i].cross(V[j]).applyfunc(S.expand) for i,j in pairs]
+both = S.Matrix.vstack(*(coeffmat([g[k] for g in G]+[u[k] for u in action_forms])
+                         for k in range(3)))
+T = both[:,:28].gauss_jordan_solve(both[:,28:])[0]
+bracket = S.Matrix.hstack(*(coords(F[i]*F[j]-F[j]*F[i]) for i,j in pairs))
+assert T.rank() == 28 and bracket.rank() == 8
+assert (T+S.eye(28))*(2*T-S.eye(28)) == S.zeros(28)
+assert (T+S.eye(28)).rank() == 8 and (2*T-S.eye(28)).rank() == 20
+assert (T+S.eye(28))*S.Matrix.hstack(*bracket.nullspace()) == S.zeros(28,20)
+print('action comparison: isomorphism; commuting tensors map to their negatives')
+
+# All noncommutative two-dimensional Lie algebras with rank-one nilpotent N.
+t,v,z = S.symbols('t v z')
+H = S.Matrix([[t+1,0,v],[0,t,0],[0,z,-2*t-1]])
+N1 = unit(0,1)
+assert H*N1-N1*H == N1
+coeffs = {(0,4):3*(2*t+1)/2, (4,5):z, (4,6):v, (5,6):-S.Rational(1,2)}
+gaussian = sum((q*G[pairs.index(p)] for p,q in coeffs.items()),S.zeros(3,1))
+assert (gaussian-fundamental(H).cross(fundamental(N1))).applyfunc(S.expand) == S.zeros(3,1)
+print('rank-one affine pairs: Gaussian support dimension at most four')
