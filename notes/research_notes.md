@@ -1,6 +1,6 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-06 / v0.10。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-06 / v0.11。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
@@ -127,7 +127,36 @@ N_xは点pの可換U_p、U_p不変二変数三次形式4次元、U_p⊗sl3の16�
 
 H_yはA=0、H_xはB=0の各19次元成分。分母のない族P(t,ξ,η)は `papers/sections/product_elliptic_components.tex` に全式を置く。Pの各変数別次数は1以下なのでJacobiは各変数別2以下であり、{0,1,2}³の27点における全座標係数の整数恒等式が普遍証明になる。`check_product_elliptic.py` はこれと、P(2,1,−1)でのJ/D階数65/19、mixedrank8、非零Pfaffian、B射影rank10を再現する。
 
-純粋Bは[(t+3)ξ+(t−3)ηd³−6c³−6(1+ξη)cd]∂c∧∂dであり、認証点は滑らかなFermat三次式5+d³−6c³。H_y→A10は支配的、一般fiberは9次元。mixedrank8上でPGL3_xの固定群は自明なので、有理商は一般に一次元である。この商を楕円曲線やPicard群と同定すること、全ての構造の尽性、一般退化因子の絶対既約性は未証明。εP(ε^−1,0,0)→π_Cと因子交換からH_x,H_yともCasimir点を含む。
+純粋Bは[(t+3)ξ+(t−3)ηd³−6c³−6(1+ξη)cd]∂c∧∂dであり、認証点は滑らかなFermat三次式5+d³−6c³。H_y→A10は支配的、一般fiberは9次元。mixedrank8上でPGL3_xの固定群は自明なので、有理商は一般に一次元である。以下の構成により、明示族が支配する商成分の楕円性は証明した。全ファイバーの幾何的既約性、自然なPicard群による記述、全ての構造の尽性、一般退化因子の絶対既約性は未証明。εP(ε^−1,0,0)→π_Cと因子交換からH_x,H_yともCasimir点を含む。
+
+### 固定三次形式上の楕円商
+
+本文 `prop:product-elliptic-parameter-curve` を参照。H_yの一般の固定滑らかな三次形式上で、明示族のPGL3_x掃引F_E（9次元のファイバー成分）の有理商の滑らかな射影モデルZは楕円曲線である。全ファイバーの幾何的既約性、全商が一成分か、どの楕円曲線と自然に同定するかは未決。
+
+定数m,kはk(3k+4m³)≠0を満たすものとする。
+
+- Hesse三次はE: Y0³+βY1³+γY2³−6mY0Y1Y2=0、βγ=−6k。
+- 族のパラメーターはq=ξη、m=λ(1+q)、k=λ³(t²−9)q。
+- C: w²=(m−λ)(9λ²(m−λ)+k)はE/μ3と同型。μ3は(U,V)↦(ζU,ζ²V)で自由に作用する。
+- C上でq=(m−λ)/λ、t=w/[λ(m−λ)]、ξ=−6/[β(t+3)]、η=q/ξと取り、第二平面の座標変更d↦−β d/(6λ)を施すと、純粋第二成分は上記Eへ固定される。有限被覆や根の選択は不要。
+- G不変量I2=tr(RKRᵗK)、I3=二つの対称三次trace tensorでR³を縮約したものを用いる。X=I2/8、Y=3I3/20とするとE_inv: Y²=X³+A X+B、A=162km−27m⁴、B=−243k²+810km³+54m⁶。
+- C→E_invは次数3（Xの極はC上の3点に各位数2）。C→Z→E_invと分解し、Riemann–Hurwitzからg(Z)=1、二つの次数は(1,3)または(3,1)。I2/I3の普遍恒等式とWeierstrass式・判別式は `check_product_elliptic.py` の整数係数補間で再現する。独立な全変数記号計算でもI3を検証した。
+
+#### 三次被覆を分離できなかった不変量
+
+追加の厳密記号展開では、次の二つのG不変量もE_invへ降りる。
+
+I4 = tr((R K Rᵗ K)²) = 8(X²−A),
+
+det(R) = 3X⁴+6AX²+12BX−A².
+
+後者はE_invの3-division polynomialである。従って、この計算ではC→E_invの三つの点を分離できず、Z=CかZ=E_invかは決定できない。混合階数8の条件がE_invの非零3-torsionからの除外と結びつくことは、Picard群による自然な記述を探る手がかりである。一般の商との同定は主張しない。原点はWeierstrass表示の無限遠点とする。
+
+再計算に必要な入力は既存の大域基底・族Pとtrace pairing Kだけである。I4を(t,q)座標で計算すると
+
+I4(P(t,1,q)) = 8(36q⁴−72q³−156q²t²+2484q²−222qt²+1926q+t⁴−12t²+63).
+
+これをq=m/λ−1、λ²t²=9λ²+k/(m−λ)に代入すると上式になる。det(R)も同じ代入で上記の3-division polynomialになる。これらの追加二式はSymPyの全変数恒等式として検証し、既存スクリプトの整数補間でも全恒等式を確認した。形式証明器では検証していない。
 
 ### 双一次零因子とモノポール
 
@@ -161,7 +190,7 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
 
-関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。今回の十六成分・二重構造・切片・構造定理・三次障害の新規性は未確認。
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。今回の十六成分・二重構造・楕円商・切片・構造定理・三次障害の新規性は未確認。
 
 ## 三重積の八成分分類の独立監査の範囲
 
@@ -178,6 +207,6 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 ## 確認状態・再現上の制約
 
-Python3.12.16 / SymPy1.14.0。v0.10では新規三本（Casimir成分、H成分、rank2還元）と入力二本（`check_product.py --full-model`, `check_casimir_obstruction.py`）を実行し全assert成功。新規三本は独立担当の再実行と証明読解も成功。一般rank2還元は幾何的な論証を独立監査し、数値計算を尽性証明の代用にしていない。既存flag八本・cube等の以前の監査結果は保持するが、今回再検証したとはしない。形式証明器は未使用。ラベル・参照・引用・環境とinputの静的整合も確認した。
+Python3.12.16 / SymPy1.14.0。v0.11では新規三本（Casimir成分、H成分、rank2還元）と入力二本（`check_product.py --full-model`, `check_casimir_obstruction.py`）を実行し全assert成功。新規三本は独立担当の再実行と証明読解も成功。固定三次形式上の楕円商も独立読解を行い、I2/I3とWeierstrass式・判別式の普遍恒等式を厳密補間で確認し、I3は独立な全変数記号展開でも照合した。一般rank2還元は幾何的な論証を独立監査し、数値計算を尽性証明の代用にしていない。既存flag八本・cube等の以前の監査結果は保持するが、今回再検証したとはしない。形式証明器は未使用。ラベル・参照・引用・環境とinputの静的整合も確認した。
 
-v0.10のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。PDF・SyncTeXは未生成で、原稿由来の組版エラーの有無は未確認。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。
+v0.11のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。PDF・SyncTeXは未生成で、原稿由来の組版エラーの有無は未確認。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。

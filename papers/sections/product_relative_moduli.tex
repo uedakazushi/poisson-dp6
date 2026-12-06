@@ -1,0 +1,173 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.11. 固定三次形式上の楕円パラメーター曲線。
+\subsection{固定三次形式上の楕円曲線と二つの不変量}
+\label{sec:product-elliptic-moduli-curve}
+
+前節の $\mathcal H_y$ の構成を固定した三次形式上で調べる。
+これは $\mathcal H_y$ の全軌道分類や、射影の全ファイバーの既約性を
+主張するものではない。
+
+$M_i$ を $V_i$ に対応するトレース零行列とし、
+\[
+ K_{ij}=\operatorname{tr}(M_iM_j),\qquad
+ T_{ijk}=\tfrac12\operatorname{tr}(M_iM_jM_k+M_iM_kM_j)
+\]
+と置く。混合テンソルの係数行列 $R=(R_{ia})$ に対して
+\begin{align*}
+ I_2(R)&=\sum_{i,j,a,b}K_{ij}K_{ab}R_{ia}R_{jb},\\
+ I_3(R)&=\sum_{i,j,k,a,b,c}T_{ijk}T_{abc}R_{ia}R_{jb}R_{kc}
+\end{align*}
+を定める。トレースの不変性から、これらは $G$ 不変多項式である。
+
+\begin{proposition}[固定三次形式上の楕円パラメーター曲線]
+\label{prop:product-elliptic-parameter-curve}
+$m,k\in\CC$ が $k(3k+4m^3)\ne0$ を満たすとする。
+$\beta,\gamma\in\CC^*$、$\beta\gamma=-6k$ を選び、滑らかな三次曲線を
+\[
+ E:\ Y_0^3+\beta Y_1^3+\gamma Y_2^3-6mY_0Y_1Y_2=0
+\]
+と定める。四次曲線
+\[
+ C_{m,k}:\quad
+ w^2=(m-\lambda)\bigl(9\lambda^2(m-\lambda)+k\bigr)
+\]
+の滑らかな射影モデルは種数一であり、$E$ の自由な位数三の作用の商と同型である。
+$C_{m,k}$ 上には、純粋第一成分が零で、純粋第二成分が
+\[
+ B_E=(1+\beta c^3+\gamma d^3-6mcd)\partial_c\wedge\partial_d
+\]
+に固定されたPoisson構造の有理族が存在する。
+この族は第一因子の座標変更を除いても非定数である。
+
+一般の $(m,k)$ について、この族の $\mathrm{PGL}_{3,x}$ による軌道掃引の閉包を
+$F_E\subset\mathcal H_y|_{B_E}$ と置く。$F_E$ はこのファイバーの九次元既約成分である。
+その有理商の滑らかな射影モデルを $Z$ とすると、
+$Z$ は楕円曲線である。さらに次数の積が三となる有限写像
+\[
+ C_{m,k}\longrightarrow Z\longrightarrow E_{\mathrm{inv}}
+\]
+が存在する。ここで
+\[
+ E_{\mathrm{inv}}:\quad
+ \mathsf Y^2=\mathsf X^3+(162km-27m^4)\mathsf X
+                    -243k^2+810km^3+54m^6
+\]
+は滑らかな楕円曲線である。
+従って二つの次数は $(1,3)$ または $(3,1)$ である。原点を選べばこれらは同種写像となる。
+どちらになるか、また全ファイバーの商がこの成分だけで尽くされるかは未決である。
+\end{proposition}
+\begin{proof}
+三次曲線 $E$ の偏導関数を同時に零とする条件は、
+$\beta\gamma\ne0$ の下では $\beta\gamma=8m^3$ となる。
+従って仮定 $3k+4m^3\ne0$ により $E$ は滑らかである。
+$\lambda P(t,\xi,\eta)$ の三次係数について、
+$q=\xi\eta$ として
+\[
+ m=\lambda(1+q),\qquad k=\lambda^3(t^2-9)q
+\]
+を固定する。このとき
+\[
+ q=\frac{m-\lambda}{\lambda},\qquad
+ t=\frac{w}{\lambda(m-\lambda)}
+\]
+と置くことで $C_{m,k}$ 上の有理パラメーター表示を得る。
+四次多項式の判別式は
+$-729k^3(3k+4m^3)$ なので、その滑らかな射影モデルの種数は一である。
+
+有限被覆や根の選択なしに純粋第二成分を固定できる。
+実際、
+\[
+ \xi=-\frac6{\beta(t+3)},\qquad \eta=\frac q\xi,
+ \qquad s=-\frac\beta{6\lambda}
+\]
+と選ぶ。$\lambda P(t,\xi,\eta)$ の定数、$c^3$、
+$d^3$ の三係数はそれぞれ
+\[
+ -\frac{6\lambda}\beta,\qquad -6\lambda,\qquad
+ -\frac{\beta k}{6\lambda^2}
+\]
+である。第二因子の座標変更
+$(c,d)\mapsto
+ (c,s d)$ の押し出しにより、
+これらは $(1,\beta,\gamma)$ へ変わり、混合単項式の係数 $-6m$ は保たれる。
+従って固定した $B_E$ 上の有理族を得る。
+
+二次・三次トレース不変量を全係数で計算すると
+\begin{align*}
+ I_2(\lambda P)&=8\lambda^2(t^2+3q^2-30q-6),\\
+ I_3(\lambda P)&=-\frac{20}{3}\lambda^3t(6q-t-3)(6q+t-3)
+\end{align*}
+となる。これらは純粋成分を除いた混合行列に対しての表示である。
+各式は $t,\xi,\eta$ の各変数について次数高々三である。
+\texttt{check\_product\_elliptic.py} はトレーステンソルの分母を払った整数行列を用い、
+$\{0,1,2,3\}^3$ の全六十四点で係数を検算することで
+これらの普遍恒等式を証明する。
+
+$z=\lambda t$ とし、$\mathsf X=I_2/8$、$\mathsf Y=3I_3/20$ と置くと
+\begin{align*}
+ z^2&=9\lambda^2+\frac{k}{m-\lambda},\\
+ \mathsf X&=36\lambda^2-36m\lambda+3m^2+\frac{k}{m-\lambda},\\
+ \mathsf Y&=z\left(-72\lambda^2+108m\lambda-36m^2
+                     +\frac{k}{m-\lambda}\right).
+\end{align*}
+特に $\mathsf X$ は $\lambda=m$ に極を持つ非定数関数であり、
+固定した三次形式上の族は第一因子の座標変更を除いても非定数である。
+上の三式を代入して分母 $(m-\lambda)^3$ を払うと、
+表示した $E_{\mathrm{inv}}$ の方程式を得る。
+その三次多項式の判別式は
+$-59049k(3k+4m^3)^3\ne0$ である。
+
+$\mathsf X$ は $C_{m,k}$ の $\lambda=m$ にある一点と無限遠の二点に、
+いずれも位数二の極を持ち、その他に極を持たない。
+従って $C_{m,k}\to\PP^1_{\mathsf X}$ の次数は六である。
+$E_{\mathrm{inv}}\to\PP^1_{\mathsf X}$ の次数は二なので、
+$C_{m,k}\to E_{\mathrm{inv}}$ の次数は三となる。
+この有理族の一般点では混合階数は八である。
+例えば $\lambda=1,t=2,\xi=1,\eta=-1$ から
+$m=0,k=5,\beta=-6/5,\gamma=25,s=1/5$ を得る点は、前定理の認証点の座標変更である。
+したがって一般の $(m,k)$ で混合階数八の開集合に交わる。
+第一因子の作用の固定群は自明であり、$I_2$ はこの族で非定数なので、
+軌道掃引の閉包 $F_E$ の次元は $8+1=9$ である。
+一般の $\lambda P(t,\xi,\eta)$ は上の手順で $B_E$ へ正規化されるので、
+$(m,k,\beta)$ と第二因子の座標変更を動かした $B_E$ は全三次形式空間を支配する。
+さらに $\beta$ の非零値の違いは $m,k$ を保つ座標変更で吸収できる。
+従って一般の $(m,k)$ では前定理によりファイバーの次元も九であり、
+$F_E$ はその既約成分となる。
+有理商 $Z$ の次元は一であり、$C_{m,k}\dashrightarrow Z$ は支配的である。
+不変量 $I_2,I_3$ はこの商へ降下するので、上の次数三の写像は $Z$ を経由する。
+滑らかな射影モデルに移れば非定数有理写像は有限射に延長する。
+Riemann--Hurwitz公式を二つの非定数写像へ適用すると
+$1\ge g(Z)\ge1$、従って $g(Z)=1$ を得る。
+次数の積が三であることから、二つの次数の可能性も従う。
+
+最後に $C_{m,k}$ と $E$ の関係を具体的に示す。
+$E$ のアフィン座標を $U=Y_1/Y_0,V=Y_2/Y_0$ とし、
+$\zeta$ を原始三乗根とする。
+$(U,V)\mapsto(\zeta U,\zeta^2V)$ の射影平面での固定点は三つの座標点であり、
+それらは $E$ 上にない。
+不変量
+\[
+ z_0=UV,\qquad w_0=\beta U^3-\gamma V^3
+\]
+は
+\[
+ w_0^2=(6mz_0-1)^2+24kz_0^3
+\]
+を満たす。一般の $(z_0,w_0)$ から $U^3,V^3$ が回復され、
+$UV=z_0$ を満たす三つの原像は上の作用の一軌道なので、
+この写像は次数三の商写像である。
+一方、$C_{m,k}$ で
+\[
+ z_0=\frac1{6(m-\lambda)},\qquad
+ w_0=\frac{w}{3(m-\lambda)^2}
+\]
+と置くと同じ方程式を得る。この変換には有理逆変換があるので、
+滑らかな射影モデルは同型である。
+\end{proof}
+
+\begin{remark}[残る同定問題]
+$E$、その位数三の商 $C_{m,k}$、およびPoisson構造の商 $Z$ を区別する。
+上の命題は $Z$ が楕円曲線であることを示すが、
+$C_{m,k}\to Z$ の次数、固定三次形式上のファイバーの幾何的既約性、
+$Z$ のPicard群による自然な記述はまだ決定していない。
+\end{remark}

@@ -1,6 +1,6 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-06 / v0.10（P²×P²の十六成分と階数二の構造定理、全分類は研究中）
+2026-12-06 / v0.11（P²×P²の十六成分・階数二の構造定理・固定三次形式上の楕円商、全分類は研究中）
 
 **再開：** [研究方針](00_research_plan.md) → [AGENTS.md](AGENTS.md) → [研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
@@ -24,7 +24,7 @@ Cは滑らかな二次曲線と割線、Tは三角形。Sと最初の四つの�
 
 N_x,N_yの一般点では、全Poisson概型の完備局所環が `C[[t1,…,t22,z]]/(z²)` となる。普遍的な横断一次変形と非零二次障害の両方を用いて証明した。Casimir点では接空間29、全二次障害は消えるが、内在的三次障害は非零。固定双一次因子上で零となる全構造は `adj(N)∈C Q` という八二次式で概型として記述する。
 
-K_sとK_veeの一般退化因子は三つの(1,1)因子で、各因子の行列階数は前者で2、後者で3。H_yは純粋第一成分A=0で、純粋第二成分Bの全三次形式空間A10への射影が支配的、一般fiberは9次元である。一般のBの零曲線は滑らか。H_xは因子交換。固定した一般三次式上で第一因子のPGL3を除くと一次元自由度が残るが、楕円曲線等との同定は未証明。双対Casimir点にはK_vee,H_x,H_yの少なくとも三成分が通る。
+K_sとK_veeの一般退化因子は三つの(1,1)因子で、各因子の行列階数は前者で2、後者で3。H_yは純粋第一成分A=0で、純粋第二成分Bの全三次形式空間A10への射影が支配的、一般fiberは9次元である。一般のBの零曲線は滑らか。H_xは因子交換。固定した一般三次式上では、明示族が支配する9次元ファイバー成分のPGL3_x有理商の滑らかな射影モデルZが楕円曲線である。零三次曲線Eの自由な位数3の商C=E/μ3を構成し、C→Z→E_invの合成が次数3であることを二次・三次トレース不変量から証明した。ZがCとE_invのどちらになるか、全ファイバーが幾何的に既約かは未決。双対Casimir点にはK_vee,H_x,H_yの少なくとも三成分が通る。
 
 **一般階数二の構造定理：** π=A+R+B、π²=0、一方の純粋成分が零、混合rank≥4なら、A=B=0となり、座標変更とスカラー倍を除いて標準×標準Casimir π_sただ一つである。混合rankは8で、4〜7は生じない。その葉は、二点を結ぶ直線ℓを固定した `(ℓ×ℓ)\Δ`。これはK_sの境界に属する。両純粋成分非零の階数二構造と低階数の放射支持の全帰属は残る。
 
@@ -58,7 +58,7 @@ Kuster, [arXiv:2503.14446v3](https://arxiv.org/abs/2503.14446v3), Theorem 5.7に
 | 次数6曲面S6 | Poisson概型はA7 | 商・相対問題は後続課題 |
 | (P¹)³ | 八成分、次元13,10,10,10,9,9,9,9。[指定commit](https://github.com/uedakazushi/nc-birat-3folds/blob/6887c8af698515785ae5da06bbb70f0abe75879b/monograph/classification_cube.tex)の尽性・一般正則性を独立監査し8小行列式を再現。固定滑らかな曲面への一意延長 | Jacobi ideal全体の根基性、GIT・量子化は別課題 |
 | Fl(3) | 五成分の尽性・非被約性、滑らかな偏極切断への一意延長と特殊二重点 | 成分交叉と冪零構造の詳細、特異切断 |
-| P²×P² | 十六成分、SNC部分の尽性、一般二重構造、滑らかな三次形式への支配的射影、高混合階数の階数二還元 | 全成分の尽性、Hの固定三次形式上の商、放射支持と両純粋成分非零の階数二構造 |
+| P²×P² | 十六成分、SNC部分の尽性、一般二重構造、滑らかな三次形式への支配的射影、高混合階数の階数二還元 | 全成分の尽性、Hの楕円商の自然な同定と全ファイバーの既約性、放射支持と両純粋成分非零の階数二構造 |
 
 ## 再現と確認状態
 
@@ -80,15 +80,15 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product_divisor.py` | 全行列変数による余因子・Jacobi・Pfaffian恒等式、Gaussian rank36、monopole resultantと一般族の純粋因子排除 |
 | `python computations/check_casimir_obstruction.py` | imJ=対角∧³sl3のQQ前像、全二次障害消失、非零三次障害 |
 | `python computations/check_product_casimir_components.py` | K_s/K_veeの普遍括弧・Pfaffian、J/Dの67/17証明書、混合rank8。標準Pythonのみ |
-| `python computations/check_product_elliptic.py` | H_yの普遍Jacobiの厳密補間、65/19証明書、滑らかな三次式、射影rank10。標準Pythonのみ |
+| `python computations/check_product_elliptic.py` | H_yの普遍Jacobiの厳密補間、65/19証明書、射影rank10、トレース不変量と楕円曲線の普遍恒等式。標準Pythonのみ |
 | `python computations/check_product_ranktwo.py` | 一般行列P,Qの括弧恒等式、π_sの大域表示とdet=−3、三角形放射型の共鳴核 |
 | `python computations/check_cube_certificates.py /path/to/nc-birat-3folds` | HEAD=6887c8af698515785ae5da06bbb70f0abe75879bを確認し、印刷8小行列式を再現 |
 
 
-v0.10では追加した三本と、`check_product.py --full-model`, `check_casimir_obstruction.py` を実行し、全assert成功。新しい三本は独立担当による再実行と本文証明の読解も終えた。既存のflag等の検算は以前の実行結果を保持し、今回の再検証とは区別する。
+v0.11では追加した三本と、`check_product.py --full-model`, `check_casimir_obstruction.py` を実行し、全assert成功。新しい三本は独立担当による再実行と本文証明の読解も終えた。固定三次形式上の楕円商の証明も独立読解し、三次トレース不変量は全変数の別実装による記号展開で照合した。既存のflag等の検算は以前の実行結果を保持し、今回の再検証とは区別する。
 `check_product.py --certificates`, `check_product_casimir_components.py --certificates`, `check_product_elliptic.py --certificates` は小行列式の行・列を出力する。cube入力の元コードも同じ固定commitで `python /path/to/nc-birat-3folds/computations/check_jacobi.py` を実行する。入力原稿の証明と独立監査範囲は研究ノートを参照。
 低階数支持、接ベクトル場への還元、有限étale被覆によるflagの尽性、四次元積のSNC・一般二重・支持・切片・成分認定を独立に論理点検した。証明と計算を形式証明器で検証したわけではない。文献上の新規性の全確認は未了。
 
-組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。v0.10の組版を実行したが、この環境ではformatと日本語パッケージが欠落し、本文の読み込み前に失敗。PDF・SyncTeX未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
+組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。v0.11の組版を実行したが、この環境ではformatと日本語パッケージが欠落し、本文の読み込み前に失敗。PDF・SyncTeX未生成。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
 
 正本はこのrepoのmain。通常コミットで保存後、[research-hub](https://github.com/uedakazushi/research-hub)の当該項目を更新する。GitHub Actionsは追加・実行しない。

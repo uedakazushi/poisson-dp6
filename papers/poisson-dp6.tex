@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.10. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.11. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月6日 \quad v0.10（研究草稿）}
+\date{2026年12月6日 \quad v0.11（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -46,6 +46,8 @@ Casimir 点では全二次障害が消える一方で三次障害が非零とな
 二種類の対角作用から十七次元二成分を得て、
 滑らかな三次曲線を零因子とするPoisson平面への射影を伴う十九次元二成分を構成する。
 後者の三次形式空間への射影は支配的で一般ファイバーは九次元である。
+固定した一般三次形式上では、明示族が支配するファイバー成分の有理商が楕円曲線を持つことを、
+二次・三次トレース不変量と次数三の同種写像によって証明する。
 また一般階数二かつ一方の純粋成分が零の場合、混合階数四以上の構造は
 同じ標準表現に関するCasimir型ただ一つに限られることを証明する。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
@@ -119,6 +121,10 @@ Casimir 点の三次障害についても明示式と再現計算を与える。
 さらに二つの対角作用に由来する十七次元二成分と、
 Cremmer--Gervais型の作用像を含む十九次元二成分を構成する。
 後者は三次形式空間を支配し、一般元は滑らかな零三次曲線を伴う。
+命題\ref{prop:product-elliptic-parameter-curve}では固定三次形式上に楕円曲線で
+パラメーター付けられる族を構成し、その第一因子の座標変更による有理商の
+滑らかな射影モデルも種数一であることを証明する。
+全ファイバーの幾何的既約性と商の自然な同定は残している。
 対称余随伴軌道上のKKS括弧と $r$ 行列括弧のcompatible pencilは
 \cite{DoninGurevich1995,GurevichPanyushev1994} の既知構成であり、
 $r$ 行列の分類そのものと、射影積上での全変形に対する成分性を区別する。
@@ -129,7 +135,7 @@ $r$ 行列の分類そのものと、射影積上での全変形に対する成�
 本稿ではまず、固定した次数6曲面についてpencilによるPoisson延長を直接証明する。
 次に四次元積の大域双ベクトルの分解と incidence 制限核を求め、
 SNC 分類、低い混合階数の支持、二重成分、共鳴・モノポール成分、
-二つの対角作用による成分、三次形式空間を支配する成分と階数二の還元を扱う。
+二つの対角作用による成分、三次形式空間を支配する成分、その固定三次形式上の楕円商と階数二の還元を扱う。
 旗多様体では低Gaussian階数の支持分類、高階数の具体的成分、
 接ベクトル場と有理第一積分による尽性を順に証明する。
 ここでGaussian階数は$\eta:W^*\to W$の階数であり、
@@ -1864,6 +1870,9 @@ Casimir 点を通る全成分も決定する必要がある。
 既に $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ の三成分が通ることは分かっている。
 また $\mathcal H_y$ の固定した一般三次形式上の九次元ファイバーと、
 その $\mathrm{PGL}_{3,x}$ による一次元有理商を内在的に記述せよ。
+命題\ref{prop:product-elliptic-parameter-curve}で構成した商成分の種数は一と分かっている。
+残るのは、$C_{m,k}\to Z\to E_{\mathrm{inv}}$ の二つの次数と、
+全ファイバーの幾何的既約性の決定である。
 \end{question}
 \begin{question}
 旗三様体の五成分の交叉、Jacobiイデアルの埋め込まれた成分と冪零構造を決定せよ。
