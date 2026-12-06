@@ -1,0 +1,348 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.20. Secant conic: topology and complete conic-log normal forms.
+\subsection{二次曲線と割線の補集合および対数的分岐}
+
+$E=C\cup L=\{x_0(x_1x_2-x_0^2)=0\}$ とし、
+$x_0=1$ 上で $f=ab-1$、$A=f\partial_a\wedge\partial_b$ と置く。
+全体の非零スカラー倍および射影座標変更を許してこの規格化を使う。
+
+\begin{lemma}[割線型補集合の基本群]
+\label{lem:product-secant-complement-fundamental-group}
+$U=\PP^2\setminus E\simeq\mathbb A^2\setminus\{ab=1\}$ に対し、
+$f:U\to\CC^*$ は基本群の同型 $\pi_1(U)\simeq\mathbb Z$ を誘導する。
+$C$ の正の meridian を生成元とすると、$L$ の正の meridian はその $-2$ 倍である。
+\end{lemma}
+\begin{proof}
+$U_1=U\cap\{a\ne0\}$ は $(a,f)$ により $(\CC^*)^2$ と同型である。
+$V=\{(a,b):|ab|<1/2\}$ と置くと、$U=U_1\cup V$ である。
+$V$ は $(a,b)\mapsto(ta,tb)$、$0\le t\le1$ で可縮であり、
+$U_1\cap V$ は $(a,ab)$ により $\CC^*\times\{|z|<1/2\}$ と同型である。
+交わりの基本群の像は $U_1$ の第一の生成元であり、第二の $f$ 方向は回らない。
+van Kampen の定理から主張する同型を得る。
+$L$ の一般点で $u=x_0/x_1,v=x_2/x_1$ とすると
+$f=(v-u^2)/u^2$ であるから、$u$ の正の meridian に沿う $f$ の巻数は $-2$ である。
+\end{proof}
+
+\begin{lemma}[モノドロミー固有値による対数性]
+\label{lem:product-secant-monodromy-log-test}
+$\Omega\in H^0(\PP^2,\Omega^1(E))\otimes\mathfrak{sl}_3$ を平坦とし、
+$C$ の meridian のモノドロミーを $T\in\mathrm{SL}_3$ とする。
+$T$ が相異なる三固有値を持てば、$\Omega$ は $C$ に沿って対数的である。
+$T^2$ が相異なる三固有値を持てば、
+\[
+ \Omega=M\,d\log(ab-1),\qquad M\in\mathfrak{sl}_3
+\]
+である。従って $C$ に非対数的な分岐は、$T$ が反復固有値を持つ場合に限られる。
+\end{lemma}
+\begin{proof}
+成分の一般点で $\Omega=(P\,dt+Q\,ds)/t$ と書くと、平坦性は
+$[P(0,s),Q(0,s)]=Q(0,s)$ を与える。
+横断 Fuchs 方程式のモノドロミー固有値は
+$\exp(-2\pi i\operatorname{Spec}P(0,s))$ である。
+これらが相異なるなら、留数の固有値の差は整数ではない。
+従って $\operatorname{ad}P(0,s)$ は固有値一を持たず、$Q(0,s)=0$ である。
+これはモノドロミー固有値の相異性からの結論であり、留数自身の固有値が
+相異なるだけでは整数共鳴を排除できないことに注意する。
+
+$L$ のモノドロミーは $T^{-2}$ なので、$T^2$ が相異なる固有値を持てば
+両成分で対数的となる。
+大域対数一形式の空間は一次元である。
+実際、留数完全列の写像
+$H^0(\OO_C\oplus\OO_L)\to H^1(\Omega^1_{\PP^2})\simeq\CC$
+は $(r_C,r_L)\mapsto2r_C+r_L$ であり、$H^0(\Omega^1)=0$ である。
+従ってこの空間は、留数 $(1,-2)$ を持つ $d\log(ab-1)$ によって張られる。
+\end{proof}
+
+以下では $C$ に沿って対数的な全接続を分類する。
+$\beta(M,N)=\det(y,My,Ny)$ と書き、
+$D_MF=(My)\cdot\nabla F$ を三次式への作用とする。
+これは標準チャート $y_0=1$ の体積規約での射影ベクトル場の外積と Lie 微分である。
+
+\begin{proposition}[割線型の対数分岐の全方程式]
+\label{prop:product-secant-conic-log-equations}
+$C$ に沿って対数的な接続は、一意に
+\[
+ \Omega=M\alpha_H+N\alpha_E+P\alpha_F
+\]
+と書ける。ただし
+\[
+ \alpha_H=\frac{b\,da+a\,db}{f},\quad
+ \alpha_E=\frac{b^2\,da+(2-ab)\,db}{f},\quad
+ \alpha_F=\frac{-(2-ab)\,da-a^2\,db}{f}.
+\]
+混合成分を $R=\partial_a\wedge v_U+\partial_b\wedge v_W$ とすると
+\[
+ U=-aM-(2-ab)N+a^2P,\qquad
+ W=bM+b^2N-(2-ab)P.
+\]
+$A+R+B$ が Poisson であるための必要十分条件は
+\begin{align}
+ [M,N]&=-N/2,&[M,P]&=-P/2,&[N,P]&=0,
+ \label{eq:product-secant-log-flat}\\
+ D_MB&=-2\beta(N,P),&D_NB&=-\beta(M,N),&D_PB&=\beta(M,P).
+ \label{eq:product-secant-log-cubic}
+\end{align}
+である。ここでは Poisson 階数二を仮定しない。
+\end{proposition}
+\begin{proof}
+$A^{-1}$ による収縮で、$C$ に対数的な一形式は $C$ に接する大域射影場に対応する。
+この空間は $\mathfrak{sl}_2$ に同型な三次元空間であり、上の三形式が基底である。
+平坦性の直接微分は \eqref{eq:product-secant-log-flat} を与える。
+また
+\[
+ K=\frac{v_U\wedge v_W}{f}
+ =-2b\,v_M\wedge v_N-2a\,v_M\wedge v_P-4v_N\wedge v_P.
+\]
+水平場を $D_a=\partial_a-v_W/f$、$D_b=\partial_b+v_U/f$ とすれば、
+残る Jacobi 式は $S=B-K$ の平行性 $[D_a,S]=[D_b,S]=0$ である。
+$[v_M,v_N]=v_N/2$、$[v_M,v_P]=v_P/2$、$[v_N,v_P]=0$ を使って
+$a,b$ の係数を比較すると、正確に \eqref{eq:product-secant-log-cubic} を得る。
+逆にこれらの式は平坦性と二つの平行性を与えるので十分である。
+\end{proof}
+
+\begin{theorem}[二次曲線に対数的な階数四分岐の全正常形]
+\label{thm:product-secant-conic-log-normalforms}
+前命題の Poisson 構造が一般階数四を持つとする。
+第二因子の射影座標変更、および必要なら底面の $a,b$ の交換と全体の非零定数倍により、
+以下のいずれかに限られる。$E_{ij}$ の添字は零から始め、$y=(y_0,y_1,y_2)^t$ とする。
+\begin{enumerate}
+\item $N=P=0$、$M$ は任意、$B\ne0$ は $D_MB=0$ を満たす。
+\item $P=0$、$N=E_{01}+E_{12}$、
+\[
+ M=\operatorname{diag}(-1/2,0,1/2),\qquad
+ B=y_0y_1y_2-y_1^3/2.
+\]
+\item $P=0$、$N=E_{01}$、
+\[
+ M=\operatorname{diag}(r-1/2,r,1/2-2r),\qquad
+ B=(3r-1/2)y_0y_1y_2+B_{\rm extra},\qquad r\ne1/6.
+\]
+ここで
+\[
+ \begin{array}{c|c}
+ r&B_{\rm extra}\\\hline
+ 0&q y_1^3\\
+ 1/4&q y_2^3\\
+ 1/3&q y_1y_2^2\\
+ \text{その他}&0
+ \end{array}
+ \qquad(q\in\CC)
+\]
+であり、$r=1/3$ の追加項は定数座標変更で除去できる。
+\item $P=0$、$N=E_{01}$、$w\ne0$ に対して
+\[
+ M=\operatorname{diag}(-1/3,1/6,1/6)+wE_{21},\qquad
+ B=-w y_0y_1^2.
+\]
+非零 $w$ は定数共役で規格化できる。
+\item
+\[
+ M=\operatorname{diag}(-1/6,1/3,-1/6),\quad N=E_{01},\quad P=E_{21},
+ \qquad B=y_0y_1y_2/2+2y_1^3.
+\]
+\end{enumerate}
+全ての表示は実際に階数四の Poisson 構造を与える。
+\end{theorem}
+\begin{proof}
+$[M,Q]=-Q/2$ を満たす全ての $Q\in\langle N,P\rangle$ は冪零である。
+実際 $\operatorname{tr}(Q^j)=-2\operatorname{tr}([M,Q^j])/j=0$ である。
+
+まず $N,P$ が独立な場合を考える。
+この二平面が主冪零 $Q$ を含めば、その可換な二平面は $\langle Q,Q^2\rangle$ に等しい。
+しかし $\operatorname{ad}M$ の $Q,Q^2$ に対する固有値は $-1/2,-1$ となり矛盾する。
+従って二平面の非零元は全て階数一冪零であり、共通像または共通核を持つ。
+これは二つの階数一行列 $u\alpha,v\gamma$ の一般線型結合も階数一なら、
+$u,v$ または $\alpha,\gamma$ が従属することから従う。
+
+共通像の場合、$N=E_{01},P=E_{02}$ とでき、行列関係は
+\[
+ M=\operatorname{diag}(-1/3,1/6,1/6)+uN+vP
+\]
+を与える。$N,P$ による共役で後二項を除去できる。
+三つの射影場は点ごとに平行であるため、三次式の式は $D_MB=D_NB=D_PB=0$ となる。
+$D_NB=D_PB=0$ は $B$ が $y_0$ に依存しないことを与えるが、
+そのような三次式の $M$ 重みは $1/2$ なので $B=0$ である。これは階数四を与えない。
+共通核の場合は $N=E_{01},P=E_{21}$ とでき、
+同じ共役で $M=\operatorname{diag}(-1/6,1/3,-1/6)$ とできる。
+三次式の三つの線型方程式を解けば第5項の唯一解を得る。
+例えば $y_1=1$ の座標 $(c,d)=(y_0/y_1,y_2/y_1)$ では
+$v_N=\partial_c,v_P=\partial_d,v_M=-(c\partial_c+d\partial_d)/2$ であり、
+局所双ベクトルの係数は $-cd/2-2$ となる。
+このチャートの体積符号が $y_0=1$ と逆であるため、表示した同次式は正の符号となる。
+
+次に $N=nQ,P=pQ$ が従属し、$Q\ne0$ とする。
+$np\ne0$ なら三次式の二つの方程式から $\beta(M,Q)=0$、$D_QB=0$、$D_MB=0$ である。
+$B\ne0$ なら一般点でその逆が面積形式を定める。
+これを保つ二つの平行な場 $v_M,v_Q$ は可換でなければならない。
+実際 $v_Q=h v_M$ と書けば、面積形式を保つ条件は $v_M(h)=0$ を与える。
+これは $[v_M,v_Q]=v_Q/2$ に反する。
+従って $B=0$ であり、$K=0$ なので階数四にはならない。
+$a,b$ の交換により、残りは $P=0,N\ne0$ としてよい。
+
+$N$ が主冪零なら $N=E_{01}+E_{12}$ とでき、
+$[M,N]=-N/2$ の全解は
+$\operatorname{diag}(-1/2,0,1/2)+uN+vN^2$ である。
+$N,N^2$ による共役で後二項を除去できる。
+$D_MB=0$ の三次式は $y_0y_1y_2,y_1^3$ の線型結合であり、
+$D_NB=-\beta(M,N)$ が第2項の係数を一意に定める。
+
+$N$ が階数一なら $N=E_{01}$ とし、行列方程式を解くと
+\[
+ M=\begin{pmatrix}
+ r-1/2&u&v\\0&r&0\\0&w&1/2-2r
+ \end{pmatrix}
+\]
+となる。$E_{01}$ による共役で $u$ を消去できる。
+Jordan 分解、または残る二つの共役を使えば、半単純な対角型に加えて
+\[
+ r=1/3:\quad M=M_r+vE_{02},\qquad
+ r=1/6:\quad M=M_r+wE_{21}
+\]
+だけが非半単純な可能性である。
+対角型では特解は $(3r-1/2)y_0y_1y_2$ であり、斉次解は
+$\ker D_{E_{01}}\cap\ker D_{M_r}$ の三次部分に等しい。
+$D_{E_{01}}B=0$ は $y_0$ に依存しないことを意味し、
+$y_1^j y_2^{3-j}$ の四つの重みを調べると、第3項の三つの例外だけを得る。
+$r=1/6$ の対角型は $B=0$、$\beta(M,N)=0$ なので除く。
+
+$r=1/3,v\ne0$ では $M$ の半単純部と冪零部はともに $B$ を殺す。
+従って $B$ は $y_1y_2^2$ の倍数であるが、その $D_N$ 像は零であり、
+非零な $-\beta(M,N)$ に一致しない。よって解はない。
+$r=1/6,w\ne0$ では同じ議論から $B$ は $y_0y_1^2$ の倍数であり、
+残る式が第4項を与える。
+
+全表示について、行列の三関係と三次式の三関係を直接代入すれば十分性を確認できる。
+第1項以外では $K$ の $a,b$ 依存と表示された $B$ から $S=B-K\ne0$ が従う。
+第1項では $K=0$、$B\ne0$ である。
+従って全て一般階数四である。
+\texttt{check\_product\_conic\_line\_connections.py} は全パラメーターの恒等式、例外重みの全列挙、
+主冪零型と独立二平面型の三次式の一意性を有理数上で再現する。
+\end{proof}
+
+\begin{proposition}[既知成分へ帰属する対数的正常形]
+\label{prop:product-secant-conic-log-known-membership}
+前定理の第1項は $\mathcal S\cup\mathcal Z_{CC}\cup\mathcal Z_{CT}$ に属する。
+第2項は $\mathcal C$ に属する。
+第3項で追加項が零の場合、$r=1/3$ の追加項を持つ場合、および第4項は
+$\mathcal L_{CT}$ に属する。
+第3項の $r=1/4,q\ne0$ は $\mathcal A_{PM}$、
+$r=0,q\ne0$ は $\mathcal B_y$ に属し、第5項は $\mathcal Q_{\mathrm{sr}}$ に属する。
+従って二次曲線に沿って対数的な階数四分岐は、これらの成分で尽くされる。
+\end{proposition}
+\begin{proof}
+第1項で $M=0$ なら分離構造である。
+以下では不変対 $(M,B)$ が、$B$ を SNC 三次とする不変対の極限であることを示す。
+$M$ が半単純なら、三次単項式の重みから、$B$ は三角形、二次曲線と割線、
+またはそれらを同じ $M$ の下で退化させたものである。
+固有値が相異なる場合、追加の零重み単項式があるのは一固有値が零のときで、
+$B=y_i(cy_jy_k+dy_i^2)$ となる。
+重複固有値の場合は $B=y_k q(y_i,y_j)$ である。
+
+半単純部が非零で非半単純なら、適当な座標で
+\[
+ M=\begin{pmatrix}\lambda&1&0\\0&\lambda&0\\0&0&-2\lambda\end{pmatrix},
+ \qquad B=c y_2y_1^2.
+\]
+左上ブロックの左下成分を $t$、$B$ を $c y_2(y_1^2-t y_0^2)$ に変えると、
+一般 $t$ で半単純な不変対へ変形できる。
+主冪零の場合は $M=E_{01}+E_{12}$、
+$B=c y_2^3+d y_2(2y_0y_2-y_1^2)$ である。
+\[
+ M_t=\begin{pmatrix}0&1&0\\t&0&1\\0&t&0\end{pmatrix},\quad
+ \ell_t=y_2-t y_0,\quad Q=2y_0y_2-y_1^2
+\]
+として $B_t=c\ell_t^3+d\ell_t Q$ を取れば、一般 $t$ で半単純かつ SNC へ変形できる。
+必要ならまず $d$ を非零へ変形する。
+
+階数一冪零の場合、$M=e_0\otimes(\alpha y_1+\beta y_2)$、$B$ は $y_1,y_2$ の三次式である。
+まず $B$ を相異なる三根を持つものへ変形し、座標変更で
+$B=y_1y_2(y_1-y_2)$ としてよい。
+$\mu_3-\mu_1=\alpha$、$\mu_2-\mu_3=\beta$、$\mu_1+\mu_2+\mu_3=0$ として
+\[
+ M_t=\begin{pmatrix}t\mu_3&\alpha&\beta\\0&t\mu_1&0\\0&0&t\mu_2\end{pmatrix},
+ \qquad B_t=y_1y_2(y_1-y_2+t y_0)
+\]
+と置く。これは $t\ne0$ で半単純な不変対であり、所望の極限を持つ。
+従って全て SNC 分類の二成分の閉包に入り、第1項の主張が従う。
+
+第3項の追加項零の場合、底面を
+\[
+ (a',b')=(-1/b,a/(2b))
+\]
+へ変えると、混合項の底面の二場は
+$H_x=-a'\partial_{a'}-2b'\partial_{b'}$、$E_x=\partial_{a'}+a'\partial_{b'}$ になる。
+第二因子で $(c,d)=(y_0/y_1,y_2/y_1)$ とすると、正確に
+\eqref{eq:product-conic-triangle-family}の
+\[
+ (\alpha,\lambda,\beta)=\left(\frac12,\frac{1-6r}{2},1\right)
+\]
+を得る。$r=1/3$ の追加項は $c$ を $c+\gamma d$ と変えて除去できる。
+第4項は $r=1/6+t$ の対角解を
+$\exp(wE_{21}/(3t))$ で共役し $t\to0$ とした極限であり、
+三次式は $3t y_0y_1y_2-wy_0y_1^2$ へ変わる。
+これで $\mathcal L_{CT}$ への帰属を得る。
+
+第2項では両方の affine 対が主冪零型であり、同じ底面変更と第二因子の基底反転により
+\[
+ \pi=\tfrac12 C_{PP}+D,\qquad
+ C_{PP}=aA_0-cB_0+H_x\wedge H_y,\quad D=E_x\wedge E_y
+\]
+となる。命題\ref{prop:product-principal-minimal-boundary}の指数共役恒等式は
+この主冪零・主冪零の対でも同じく成立し、
+$\varepsilon C_{PP}+\varepsilon^{-1}D$ を
+$\pi_{\rm aff}+\varepsilon C_{PP}$ へ移す。
+後者は、全Poisson概型が滑らかで唯一の通過成分が $\mathcal C$ である点
+$\pi_{\rm aff}$ を通るPoisson曲線なので、全体が $\mathcal C$ に含まれる。
+全体の非零スカラー倍も使えば、$C_{PP},D$ の全 pencil が $\mathcal C$ に含まれる。
+
+残る二つの追加項では、$M,N$ と可換な対角座標変更によって $q=1$ としてよい。
+$r=1/4$ の場合、$\mathcal A_{MP}$ の標準点を旧座標 $(u,v,z,w)$ で
+\begin{align*}
+ &(uv-1)\partial_u\wedge\partial_v+(1-4zw)\partial_z\wedge\partial_w\\
+ &\quad +(u\partial_u-v\partial_v)\wedge(z\partial_z-w\partial_w)
+       +v\partial_u\wedge\bigl(2z^2\partial_z+(2zw-1)\partial_w\bigr)
+\end{align*}
+と書く。この構造を
+\[
+ (a,b,c,d)=\left(2w,2z,-\frac{v}{4u},\frac1{4u}\right)
+\]
+で押し出して全体を $1/4$ 倍すると、正確に第3項の $r=1/4,q=1$ を得る。
+各因子の変更は射影変換であり、二因子を交換しているため帰属先は $\mathcal A_{PM}$ である。
+
+$r=0,q=1$ の構造を $\rho$ と置く。
+\[
+ p_t=2\rho+t(2bc-1)\partial_a\wedge\partial_d
+\]
+は全ての $t$ に対して Poisson である。
+$t=1$ の点を
+\[
+ (a',b',c',d')=\left(\frac dc,\frac1{2c},b,-\frac a2\right)
+\]
+で押し出して全体を $-1$ 倍すると、
+定理\ref{thm:product-borel-secant-components}の $\beta_1$ に正確に一致する。
+この同値も因子交換を含む。
+$\beta_1$ は同定理で確認した $\mathcal B_x$ 上の全 Poisson 概型の滑らかな点なので、
+既約な曲線 $p_t$ は交換側 $\mathcal B_y$ に含まれ、$\rho\in\mathcal B_y$ となる。
+これら二つの座標同値と $p_t$ の全 Jacobi 恒等式は、上の checker でも独立に全係数を検証する。
+
+最後に $\mathcal Q_{\mathrm{sr}}$ の構成に用いた一次族の一般割線型の点を考える。
+その底面の混合支持は
+\[
+ \partial_a+2a\partial_b,\qquad
+ a\partial_a+2b\partial_b,\qquad
+ (2a^2-b)\partial_a+2ab\partial_b
+\]
+によって張られ、全て同じ二次曲線 $b=a^2$ に接する。
+従って対応する接続はこの二次曲線に沿って対数的である。
+底面の純粋曲線は割線型なので $A=ab-1$ に規格化でき、前定理を適用できる。
+その点の混合階数は三であるが、第1--4項の混合階数は高々二である。
+従って必ず第5項に属する。
+第5項は一つの $G$ 軌道と非零スカラー倍で尽くされるため、所望の帰属を得る。
+$\mathcal Q_{\mathrm{sr}}$ の成分性の証明はこの正常形分類に依存しないので、循環はない。
+\end{proof}
+
+\begin{remark}[全帰属と区別する残る箇所]
+上の正常形は、二次曲線に沿って対数的な分岐の必要十分な全分類である。
+各正常形の成分への帰属も前命題で尽くした。
+一方、$C$ に非対数的で、モノドロミー $T$ が反復固有値を持つ分岐は本正常形の対象外である。
+\end{remark}

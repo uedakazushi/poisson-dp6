@@ -1,0 +1,155 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.20. 混合階数三の二次曲線・直線成分。
+\subsection{半単純支持と三次元可解支持からの二成分}
+\label{sec:product-conic-log-components}
+
+以下の場は全て射影平面上の大域ベクトル場である。
+第一因子では
+\[
+ E=\partial_a+2a\partial_b,\qquad
+ H=a\partial_a+2b\partial_b,\qquad
+ F=(2a^2-b)\partial_a+2ab\partial_b,
+\]
+第二因子では
+\[
+ m=d\partial_d,\qquad
+ n=cd\partial_c+d^2\partial_d,\qquad p=d\partial_c
+\]
+と置く。括弧は
+\begin{equation}\label{eq:product-conic-log-supports}
+ [H,E]=-E,\quad [H,F]=F,\quad [E,F]=2H,
+ \qquad [m,n]=n,\quad[m,p]=p,\quad[n,p]=0
+\end{equation}
+である。従って左の支持 $\mathfrak s=\langle E,H,F\rangle$ は
+$\mathfrak{sl}_2$ と同型であり、右の支持
+$\mathfrak r=\langle m,n,p\rangle$ は二次元可換イデアルに
+一次元代数がスカラーとして作用する三次元可解代数である。
+
+\begin{theorem}[混合階数三の二つの十六次元成分]
+\label{thm:product-conic-log-components}
+次の一次パラメーター族を定める。
+\begin{equation}\label{eq:product-conic-log-family}
+ \begin{split}
+ q_t={}&2(1+tb)(b-a^2)\partial_a\wedge\partial_b
+       +d(1+2cd+tc^2)\partial_c\wedge\partial_d\\
+      &-E\wedge m+2H\wedge n+F\wedge(2p-tm).
+ \end{split}
+\end{equation}
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、
+\[
+ \mathcal Q_{\mathrm{sr}}=\overline{(G\times\CC^*)\cdot q_1},
+ \qquad
+ \mathcal Q_{\mathrm{rs}}=\iota(\mathcal Q_{\mathrm{sr}})
+\]
+と置く。ここで $\CC^*$ はPoisson双ベクトル全体のスカラー倍、
+$\iota$ は因子交換を表す。次が成立する。
+\begin{enumerate}
+\item 全ての $q_t$ は $\mathcal Q_{\mathrm{sr}}$ に属するPoisson構造である。
+$\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ は全Poisson概型の
+相異なる十六次元被約既約成分であり、一般点で全概型は滑らかである。
+\item 一般混合階数は三、一般Poisson階数は四であり、
+両純粋零曲線は滑らかな二次曲線と割線の和である。
+\item $q_0$ では両方の直線が二次曲線の接線となる。
+この点も全Poisson概型の滑らかな十六次元点であり、
+その $(G\times\CC^*)$ 軌道は十五次元である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$q_t=q_0+tq'$ と書く。全体の射影的な大域性は表示された場と純粋三次式から従う。
+$q_0,q'$ のJacobi式と $[q_0,q']$ を係数比較すると全て零である。
+これは後述のコードで整数上の恒等式として検証される。
+Pfaffianは
+\begin{equation}\label{eq:product-conic-log-pfaffian}
+ \frac12q_t^2
+ =2d(b-a^2)\bigl((1+tb)(1+tc^2)
+       +4bd(d+tc)-4ad\bigr)
+   \partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d
+\end{equation}
+であり、零ではない。混合部分の左右の支持は全ての $t$ に対して
+それぞれ $\mathfrak s,\mathfrak r$ であり、混合階数は三である。
+
+八十四変数の全Jacobi微分を $J$ とし、$q_1$ では
+$G\times\CC^*$ の軌道写像の微分を $D_1$、$q_0$ では
+$G$ の作用、全体のスカラー倍、$t$ 方向を合わせた族の微分を $D_0$ とする。
+整数上で $JD_i=0$ であり、mod $101$ の非零小行列式は
+\[
+\begin{array}{c|cc|cc}
+ &\operatorname{rank}J\text{ の下界}&\det J_{\rm minor}
+ &\operatorname{rank}D_i\text{ の下界}&\det(D_i)_{\rm minor}\\\hline
+ q_1&68&43&16&75\\
+ q_0&68&43&16&26
+\end{array}
+\]
+となる。和が八十四なので、全て有理数上でも正確な階数である。
+実際の軌道が $q_1$ で十六次元であり、全概型の接空間も十六次元なので、
+同点の局所環は正則で、軌道閉包は全概型の既約成分である。
+$G\times\CC^*\times\mathbb A^1$ の像の閉包も既約であり、
+$q_1$ を通るためこの同じ成分に含まれる。従って全ての $q_t$ が属する。
+$q_0$ の接空間も十六次元なので、この点も滑らかである。
+$q_0$ の軌道微分のみの階数は十五であり、$t$ 方向が一つの横断方向を与える。
+
+$q_1$ の純粋式を同次化すると
+\[
+ 2(x_0+x_2)(x_0x_2-x_1^2),\qquad
+ y_2(y_0^2+y_1^2+2y_1y_2)
+\]
+である。各二次式は非退化であり、直線との交点は相異なる二点である。
+$t=0$ では二つの交点がそれぞれ一つの接点に合流する。
+
+二成分の相異性には混合支持を使う。
+因子交換は $\mathfrak s$ と $\mathfrak r$ の順序を交換するが、
+$\mathfrak{sl}_3$ 内の共役は半単純なLie代数を可解なLie代数へ移さない。
+従って $q_1$ と $\iota(q_1)$ は同じ $G\times\CC^*$ 軌道に入らない。
+両軌道は十六次元で各成分に稠密な開軌道となるため、
+成分が等しければ開軌道が交わるという矛盾を得る。
+\end{proof}
+
+\begin{remark}[退化因子と計算の再現]
+式\eqref{eq:product-conic-log-pfaffian}の最後の因子の同次形は
+\[
+ (x_0+tx_2)(y_0^2+ty_1^2)
+ +4x_2y_2(y_2+ty_1)-4x_1y_0y_2.
+\]
+$t=1$ では $x_0,x_1,x_2$ の係数に共通因子がないので既約である。
+従って一般退化因子の三因子の双次数は
+$\mathcal Q_{\mathrm{sr}}$ で $(2,0),(0,1),(1,2)$、
+$\mathcal Q_{\mathrm{rs}}$ で $(0,2),(1,0),(2,1)$ となる。
+これは二成分を区別する別の不変量でもある。
+全Jacobi係数、Pfaffianの全パラメーター恒等式、支持の括弧、
+整数積 $JD=0$ と小行列式は
+\texttt{computations/check\_product\_conic\_log\_components.py}
+が再生成する。\texttt{--certificates} は全小行列式の行・列も出力する。
+\end{remark}
+
+\begin{remark}[接線点の射影モノドロミー]
+$q_0$ は命題\ref{prop:product-tangent-conic-laurent-gauge}の
+非自明な有限射影モノドロミーを明示的に実現する。
+$z=b-a^2$ とし、場 $m,n,p$ に対応する跡零行列を
+\[
+ \widehat m=\operatorname{diag}(-1/3,-1/3,2/3),\qquad
+ \widehat n=-E_{02},\qquad \widehat p=E_{12}
+\]
+とする。行列と射影ベクトル場の括弧の符号は逆であり、
+\[
+ [\widehat m,\widehat n]=-\widehat n,\qquad
+ [\widehat m,\widehat p]=-\widehat p,\qquad
+ [\widehat n,\widehat p]=0
+\]
+である。$G=I+2a\widehat n+2b\widehat p$、$R_0=\widehat m/2$ と置くと、
+$\widehat n,\widehat p$ の任意の二つの積は零なので
+\[
+ \det G=1,\quad G^{-1}=I-2a\widehat n-2b\widehat p,\quad
+ G^{-1}dG=2\widehat n\,da+2\widehat p\,db,
+ \qquad G^{-1}R_0G=R_0-a\widehat n-b\widehat p.
+\]
+$q_0$ の混合項を $\partial_a\wedge v_U+\partial_b\wedge v_V$ と書いて
+直接代入すれば、その接続は
+\[
+ \Omega=\frac{V\,da-U\,db}{2z}
+ =2\widehat n\,da+2\widehat p\,db+
+   (R_0-a\widehat n-b\widehat p)\frac{dz}{z}
+ =G^{-1}dG+G^{-1}R_0G\frac{dz}{z}
+\]
+となる。従って射影モノドロミーは
+$[\exp(-2\pi iR_0)]=[\operatorname{diag}(1,1,-1)]$ であり、位数二である。
+\end{remark}

@@ -1,10 +1,10 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-06 / v0.19。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-06 / v0.20。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
-曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、固定commitの尽性と一般正則性の独立監査、接空間計算と印刷8小行列式の再現を終えた。P²×P²では二十二成分を確定し、全rank2構造の既成分への帰属と、全Poisson概型の一般rank2八成分の尽性を証明した。さらに一方の純粋零曲線が被約既約である全構造はS・P_net・対応するH・Jで尽くす（thm:product-integral-pure-exhaustive）。滑らか・節点・尖点を全て含む。全体の尽性は未了で、未知成分は一般rank4・非SNCで、一般点の両純粋成分がそれぞれ可約・非被約・零であるものに限られる。
+曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の8成分は [nc-birat-3folds/monograph/classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) の既存原稿を入力とし、固定commitの尽性と一般正則性の独立監査、接空間計算と印刷8小行列式の再現を終えた。P²×P²では二十八成分を確定し、全rank2構造の既成分への帰属と、全Poisson概型の一般rank2八成分の尽性を証明した。さらに一方の純粋零曲線が被約既約である全構造はS・P_net・対応するH・Jで尽くす（thm:product-integral-pure-exhaustive）。滑らか・節点・尖点を全て含む。全体の尽性は未了で、未知成分は一般rank4・非SNCで、一般点の両純粋成分がそれぞれ可約・非被約・零であるものに限られる。
 
 Fl(3)の尽性の外部入力はLPT2013 Theorem 1.1（半安定・Kfol=0の構造）、Lemma 2.5（閉形式の対数変形）、Theorem 1.2/3.2（安定の場合r(f)≤ρ−1）、Theorem 3.3（単連結Kähler上の多重ファイバー高々二つ）。各仮定は本文で検証した。Kuster2026 Theorem 5.7は先行する同じ三成分分類の主張として引用し、尽性の証明の入力にはしない。
 
@@ -67,7 +67,7 @@ Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](
 
 LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
-## 四次元積の全方程式と二十二成分
+## 四次元積の全方程式と二十八成分
 
 H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域は80⊕80。全160二次式は独立で、疎展開は2480項。`check_product.py --full-model` は標準Pythonだけで全式を生成する。基底・Schouten符号・ターゲット座標・証明書の生成法は本文 prop:product-certificates とコードに固定した。`--certificates` は必要な小行列式の行・列添字を再生成する。
 
@@ -87,8 +87,11 @@ H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域�
 | C |1|17|8|4|滑らか |
 | L_CT,L_TC |2|16|2|4|滑らか |
 | 三次接続J |1|19|8|4|滑らか |
+| A_MP,A_PM |2|16|2|4|滑らか |
+| Q_sr,Q_rs |2|16|3|4|滑らか |
+| B_x,B_y |2|17|4|4|滑らか |
 
-全体については「少なくとも二十二成分」であり、全成分数とは断定しない。SNC部分・全rank2・一方純粋曲線が被約既約の部分では尽性を証明した。本文 cor:product-components、cor:product-eight-ranktwo-components、thm:product-integral-pure-exhaustive。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。有限体でのrankのみからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用であり、有理数入力は先に分母を払って整数化する。
+全体については「少なくとも二十八成分」であり、全成分数とは断定しない。SNC部分・全rank2・一方純粋曲線が被約既約の部分では尽性を証明した。本文 cor:product-components、cor:product-eight-ranktwo-components、thm:product-integral-pure-exhaustive。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。有限体でのrankのみからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用であり、有理数入力は先に分母を払って整数化する。
 
 ### SNC部分の完全分類
 
@@ -353,6 +356,18 @@ rank4の残余三次式C0についてf²|C0(Ny)。像が二次曲線ならNᵗQN
 
 `check_product_singular_cubic_connection.py` は四パラメーター族全体の行列式・単純極・Jacobi、正規化像とBの変換を厳密に確認する。節点Weierstrass点(u,v,l,m)=(1,0,3,6)、尖点(0,0,1,1)のJacobi/固定A/族の微分階数は65/65/19、小行列式はmod101で14/54/80と29/17/34。混合rankは8と6である。節点・尖点の勾配点も65/65で、QQ階数を確認した。全四点でpure射影の微分はrank10。Jの既知次元19と合わせ、全Poisson概型の滑らかさ・固定pureファイバーの滑らかさ9次元を得る。全特異ファイバーでの概型構造や全点の滑らかさをこの証明書だけで主張しない。
 
+### 二次曲線と割線を持つ六つの成分
+
+A_MPは `(ab−1)∂a∧∂b+(1−4cd)∂c∧∂d+(a∂a−b∂b)∧(c∂c−d∂d)+b∂a∧(2c²∂c+(2cd−1)∂d)` のG×C*軌道閉包で、A_PMは因子交換である。混合rank2、左右のaffine支持の導来直線がそれぞれ最小冪零／主冪零である。Jacobi微分68・軌道微分16、整数JD=0、非零小行列式mod101は1/69、交換点では92/79。全概型の一般点は滑らか16次元。両純粋三次が二次曲線＋割線でも、従来のC17やZ_CC17だけでは尽くされない。
+
+Q_srの全一次族は本文 eq:product-conic-log-family を参照。純粋成分は `A=2(1+tb)(b−a²), B=d(1+2cd+tc²)`、混合支持は左がsl2、右が二次元可換イデアルへスカラーとして作用する三次元可解代数で、混合rank3。Q_rsは因子交換。t=1でJacobi68・G×C*軌道16、小行列式43/75。t=0で両側の直線が接線になり、群軌道＋族微分は16、小行列式43/26、群とスカラーのみでは15。従って接線点も滑らか16次元で、tが横断方向を与える。全族JacobiとPfaffianは整数多項式恒等式。Qの一般退化因子の双次数はsrで(2,0),(0,1),(1,2)、rsでは交換する。
+
+各対の二成分は内在的混合支持のLie型から区別する。G×C*の16次元軌道が各成分に開稠密なので、同じ成分なら二つの開軌道が交わる。四成分と既存16成分の分離には、一方pure零、三直線の積、mixedrank≤2という閉条件を使う。純粋曲線の型だけによる成分判定はできない。証明と恒等式の所在は thm:product-affine-secant-components、thm:product-conic-log-components。再現は `check_product_affine_secant_components.py` と `check_product_conic_log_components.py`。
+
+B_x/B_yは本文 eq:product-borel-secant-family の一次族β_tから得る17次元成分。t≠0は全てG共役で、G×C*の開軌道を持つ。一般mixed4、両pureは二次曲線＋割線。左右の導来代数は三次元Heisenberg代数で、その中心による商上の固有値は(2,−1)と(−1,−1)。この重根の有無からswapを区別する。t1でJ67/Dorbit17、minor64/12、交換点は68/61。t0はmixed2、軌道16だが族方向を加えると17、minor30/8なので全概型の滑らかな境界。Pfaffianはr=b−tcで `(1+2cd)(ar−1)−cr²`、一般退化因子は(1,0)+(2,3)でswapは交換した双次数。共鳴r=0のC-log点は、明示一次族と因子交換を含む射影座標同値によってB_yへ帰属する。checkerは有理数演算だけでこの座標同値も再現する。
+
+B_xの接続は、f=ab−1に対してdet1の有理行列N0を用い `Ω=N0⁻¹dN0` と書ける。原始化したN=fN0を同次化すると次数4、`detN=x0⁶(x1x2−x0²)³` となる。表示は本文の「四次の原始有理ゲージ」に集約した。原始性とゲージの定数左行列・有理scalarを除く一意性から、次数3以下には下げられない。これは既約三次の次数上界を可約pureへ移す方法の具体的な障害であり、非自明なモノドロミーだけが高次数の原因ではない。
+
 ### 双一次零因子とモノポール
 
 π=s_Qτ_N、s_Q=yQx≠0に対し、r=y adj(N)x、Jacobiの縮約はs_Q(s_Q dr−r ds_Q)、Pfaffianは−s_Q²r。従って固定Qの九次元切片のidealはadj(N) mod C Qの八二次式。rankN≤1は任意Q、rankN=2はQ∝adj(N)かつrankQ1、rankN3はN∝Q^-1。Qrank2ではrankN≤1のみ。thm:product-adjugate と `check_product_divisor.py`。
@@ -410,7 +425,7 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
-関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。二十二成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。二十八成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
 
 ### 可約・非被約・零の純粋成分を持つ階数四への着手
 
@@ -418,7 +433,11 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 この方法の先行文献候補はRayan, Constructing co-Higgs bundles on CP², arXiv:1309.7014（原著abstract確認）。同論文の中心はSchwarzenbergerのrank2束であり、本研究の自明rank3束に直接の分類定理を与えるとは確認していない。rank2 co-Higgsから射影束Poissonを作る一般構成と、今回のrank3・追加純粋Bの適合条件を区別する。次は特異Bの型ごとに全解とHの境界を比較し、A=B=0のM・Kなどとの接続を詰める。
 
-被約可約の場合の次の入口は、二次曲線＋直線の割線型と接線型である。各成分に沿うΩの残差と射影モノドロミーを先に求め、交点での格子条件と大域多項式次数を合わせる。既約三次の場合の基本群Z/3・単一因子det N=cf^m・線型既約性を無条件に移さない。三角形、共点三直線、二重直線＋別線、三重直線も型を分けて扱う。既知成分のpure型と混合rank、退化因子の因子次数を使い、同じ族の再発見と未知分岐を区別する。節点・尖点の次数三は既に解決したので再探索しない。
+二次曲線＋直線の割線型からA/Q/Bの六成分を得た。割線型で接続が二次曲線Cに沿って対数的な全rank4分岐は、五つの行列標準形と成分への帰属まで尽くした。帰属先は第一因子の向きでS/Z_CC/Z_CT/L_CT/C/A_PM/B_y/Q_sr（thm:product-secant-conic-log-normalforms、prop:product-secant-conic-log-known-membership）。未解決はCに非対数的な枝であり、そこではTの固有値が反復する。二次曲線に沿う対数性を課すとΩは三つの大域形式と定数行列M,N,Pで書け、平坦性は `[M,N]=−N/2,[M,P]=−P/2,[N,P]=0` となる。接線型で残る純粋Bの条件は `D_M B=β(M,N), D_N B=−2β(M,P), D_P B=β(N,P)`。独立なN,Pが共通核型なら唯一BからQの接線点が得られ、共通像型ではB=0となる。これはrank2に限定しない有限行列系である。
+
+接線型では `z=b−a²` により補集合がA¹×G_mとなる。一般の単純極flat Ωは `Ω=G⁻¹dG+G⁻¹RG dz/z`、`G∈GL3(C[a,z,z⁻¹])`、`detG=c z^(−trR)` と書ける。Rの跡は整数だが零とは限らない。Fuchs型横断方程式の有限増大と有理型Hartogsでゲージを有理化する。T=exp(−2πiR)に対し、二次曲線のmeridianはT、直線はT⁻²。異なるモノドロミー固有値群への射影はFuchs接続の元の正則格子へ延長するので、T²の各固有値群は大域定数ブロックとなる。T²が単純スペクトルならΩ=P dlogzでmixedrank≤1、残る条件はL_vP B=0。定数2+1分解がなければ射影Tは I、diag(1,1,−1)、J2(1)⊕1、J3(1)、J2(1)⊕(−1)の五型である。証明は product_tangent_conic_monodromy.tex。
+
+この五型はPoisson成分数ではなく、Laurentゲージの次数上界もまだない。留数の整数シフトは同じ接続のゲージ次数を任意に変えられるので、先にその自由を規格化する必要がある。割線型にも基本群ZとT²の定数ブロック還元は成立する。次は割線の非logC枝、および接線型の定数2+1ブロックと残る五型を分け、交点での格子条件と大域多項式次数を合わせる。原始次数4のB_xを含む制約が必要である。既約三次の場合の基本群Z/3・単一因子det N=cf^m・線型既約性を無条件に移さない。三角形、共点三直線、二重直線＋別線、三重直線も型を分けて扱う。既知成分のpure型と混合rank、退化因子の因子次数を使い、同じ族の再発見と未知分岐を区別する。節点・尖点の次数三は既に解決したので再探索しない。
 
 ## 三重積の八成分分類の独立監査の範囲
 
@@ -435,6 +454,6 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 ## 確認状態・再現上の制約
 
-Python3.12.16 / SymPy1.14.0。今回 `check_product_singular_cubic_connection.py` の普遍4パラメーター恒等式、正規化像とB変換、四代表の局所証明書を実行し全assert成功。導手補正、二次像の偶数次数障害、留数係数と正則ゲージの影響、特異点でのdMkの階数、全Picard被覆と尽性の合成は複数の独立読解を経た。Beauville Proposition1.11の一次資料も確認した。既存Moore族の普遍64係数Jacobi・境界jet・65/19証明書・次数一co-Higgs排除、全rank2の厳密計算と監査、Druel原本/訂正文・Nori・Buchweitz–Pavlovの確認は保持する。以前の実行を今回の再実行とはしない。形式証明器は未使用。TeXの一意ラベル・参照・引用キー・環境・input、Markdownリンク、Pythonの相対importは保存前の静的確認の対象である。
+Python3.12.16 / SymPy1.14.0。今回A/Q/Bの三つの成分checkerと `check_product_conic_line_connections.py` の全assertが成功し、六成分のJacobi・Pfaffian・支持・68/16と67/17証明書、Q/Bの一次族と境界、割線C-logの全標準形と共鳴帰属、Bの原始次数四ゲージを厳密検算した。Aの直接JacobiとQの族・計算・相異性は独立にも確認した。割線C-logの尽性と全帰属、Bの型と射影変換、原始ゲージ次数、割線・接線型の一般ゲージとFuchs射影による定数ブロック分解は複数の読解を経た。既存の被約既約pure尽性、Weierstrass/Moore族、導手補正・Picard被覆、全rank2の厳密計算と文献監査は保持し、今回の再実行とはしない。形式証明器は未使用。TeXの一意ラベル・参照・引用キー・環境・input、Markdownリンク、Pythonの相対importは保存前の静的確認の対象である。
 
-先のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.19の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。
+先のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.20の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。

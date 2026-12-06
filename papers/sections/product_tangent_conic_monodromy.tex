@@ -1,0 +1,208 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.20. Tangent conic: general, not necessarily logarithmic, connections.
+\subsection{二次曲線と直線の補集合における一般モノドロミー還元}
+
+本節は非対数的な単純極接続も含む。
+\[
+ D=L+Q,\qquad L=\{x_0=0\},\qquad
+ Q=\{x_0x_2-x_1^2=0\}
+\]
+と置く。$x_0=1$ の座標を $(a,b)$ とし、$z=b-a^2$ と置けば
+\[
+ U=\PP^2\setminus D\simeq\mathbb A^1_a\times\mathbb G_{m,z}.
+\]
+$\Omega\in H^0(\PP^2,\Omega^1_{\PP^2}(D))\otimes\mathfrak{sl}_3$
+は $d\Omega+\Omega\wedge\Omega=0$ を満たすものとする。
+接続 $d+\Omega$ の正の $z$ 周回のモノドロミーを $T\in\mathrm{SL}_3(\CC)$ と書く。
+以下のゲージ変換は、元の大域自明束の定数基底変更とは区別する。
+
+\begin{proposition}[Laurent 多項式ゲージと定数留数]
+\label{prop:product-tangent-conic-laurent-gauge}
+$\exp(-2\pi iR)=T$ を満たす定数行列 $R\in\mathfrak{gl}_3(\CC)$ を任意に選ぶ。
+このとき
+\[
+ G\in\mathrm{GL}_3\bigl(\CC[a,z,z^{-1}]\bigr)
+\]
+が存在して
+\begin{equation}
+ \label{eq:product-tangent-conic-laurent-gauge}
+ \Omega=G^{-1}dG+G^{-1}RG\,\frac{dz}{z}
+\end{equation}
+となる。また $\operatorname{tr}R\in\mathbb Z$ であり、ある $c\in\CC^*$ に対し
+\[
+ \det G=c\,z^{-\operatorname{tr}R}
+\]
+である。一般に $R$ を跡零と仮定してはならない。
+\end{proposition}
+\begin{proof}
+$\pi_1(U)=\mathbb Z$ なので、$d+\Omega$ と $d+R\,dz/z$ は
+基点の枠を適切に選べば同じモノドロミーを持つ。
+$Y$ を $dY=-\Omega Y$ の多価基本解行列とすると
+\[
+ G=z^{-R}Y^{-1}
+\]
+は $U$ 上で一価の正則可逆行列であり、微分により表示したゲージ公式を得る。
+
+$D$ の各成分の滑らかな一般点で、横断座標を $t$ とする。
+二つの接続の $\partial_t$ 成分はいずれも
+$t^{-1}$ と正則行列の積であり、横断方向の方程式は Fuchs 型である。
+基本解と逆基本解は、有限角度の扇形内で $|t|^{-C}$ 型の増大を持つ。
+例えば動径方向の常微分方程式に対する Gronwall 評価によりこの上界を得る。
+従って、一価である $G,G^{-1}$ は $t=0$ に沿って有限位数の極しか持たない。
+この評価は接線方向のパラメーターの小さなコンパクト集合上で一様に取れる。
+よって両行列は $D$ の滑らかな部分へ有理型に延長する。
+残る有限個の点、特に $L\cap Q$ は有理型関数の Hartogs 延長で埋まる。
+射影平面上の有理型関数は有理関数なので、$G,G^{-1}$ は有理行列である。
+$U$ 上で正則であることから、その成分は $\CC[a,z,z^{-1}]$ に属する。
+
+この環の単元は $c z^n$ であるから、$\det G=c z^n$ と書ける。
+ゲージ公式の跡を取ると
+\[
+ 0=d\log\det G+\operatorname{tr}R\,dz/z
+\]
+となり、$n=-\operatorname{tr}R$ を得る。
+また $\det T=1$ からも $\operatorname{tr}R\in\mathbb Z$ が従う。
+行列対数の跡を零にできない Jordan 型が存在するため、
+最初から $\mathfrak{sl}_3$ 内で対数を選ぶ必要はない。
+\end{proof}
+
+\begin{lemma}[Fuchs 型接続のモノドロミー固有値群]
+\label{lem:product-fuchs-spectral-projector-holomorphic}
+円板の穴あき部分上の接続 $d+A(t)\,dt/t$ を考え、$A(t)$ は円板全体で正則とする。
+局所モノドロミーの互いに異なる一般固有値空間の和に対応する水平射影は、
+元の正則束の自己準同型として原点へ正則に延長する。
+同じ主張は正則パラメーター付きでも成り立つ。
+\end{lemma}
+\begin{proof}
+留数 $A(0)$ の固有値を、$\lambda-\mu\in\mathbb Z$ という同値関係で分ける。
+異なる群の間には整数共鳴がない。
+正則基底変更 $I+\sum_{n\ge1}H_nt^n$ によって異なる群の間の成分を消す
+通常の Fuchs 展開では、次数 $n$ の非対角成分に対する作用素は
+$nI+\operatorname{ad}A(0)$ の対応する部分である。
+群間に整数差がないのでこれは全て可逆であり、逐次的に基底変更が定まる。
+大きな $n$ に対する逆作用素の大きさは $O(n^{-1})$ なので、
+正則係数の優級数を用いる Fuchs の収束証明が適用できる。
+パラメーターを小さな近傍に制限すれば同じ評価を一様に取れる。
+
+この正則基底では接続は群ごとにブロック対角となる。
+各ブロックのモノドロミーの固有値は
+$\exp(-2\pi i\lambda)$ であり、異なる群の固有値は異なる。
+従ってモノドロミーの一般固有値空間への水平射影は
+この正則分解の射影と一致し、原点へ正則に延長する。
+同じ固有値の中をさらに分ける射影については、この主張をしていない。
+\end{proof}
+
+\begin{proposition}[モノドロミーの平方による定数ブロック分解]
+\label{prop:product-tangent-conic-monodromy-blocks}
+$T^2$ の相異なる固有値に対する一般固有値空間の分解は、
+元の大域自明束 $\OO_{\PP^2}^3$ の定数部分空間による分解を与える。
+従って $\Omega$ の全係数行列は、この定数分解に関してブロック対角である。
+特に $T^2$ に複数の固有値があれば、ブロックの大きさは
+$2+1$ または $1+1+1$ である。
+\end{proposition}
+\begin{proof}
+局所系のモノドロミー群は $T$ で生成されるので、
+$T^2$ の各一般固有値空間への射影は $U$ 上の一価水平自己準同型を定める。
+$Q$ の正の meridian は $z$ の一周なので、そのモノドロミーは $T$ である。
+一方 $x_1=1$ の座標 $r=x_0/x_1$, $s=x_2/x_1$ では
+\[
+ z=(rs-1)/r^2
+\]
+となる。従って $L$ の一般点の meridian のモノドロミーは $T^{-2}$ である。
+
+$Q$ では $T^2$ の各固有値群は $T$ の固有値群の和であり、
+$L$ では $T^{-2}$ の一つの固有値群そのものである。
+前補題により各水平射影は両成分へ正則に延長する。
+接点での残る延長は正則関数の Hartogs 定理による。
+こうして得た $\OO_{\PP^2}^3$ の大域自己準同型は定数行列である。
+水平性からこの行列は $\Omega$ と可換なので、主張する分解を得る。
+\end{proof}
+
+\begin{corollary}[非共鳴領域の混合階数]
+\label{cor:product-tangent-conic-simple-square-monodromy}
+$T^2$ の固有値が三つとも異なるなら、定数基底変更後に
+\[
+ \Omega=P\,d\log(b-a^2),\qquad P\in\mathfrak{sl}_3
+\]
+となり、$P$ は対角行列に取れる。
+純粋成分 $A=(b-a^2)\partial_a\wedge\partial_b$ から来る混合成分は
+\[
+ R_{\mathrm{mix}}=-(\partial_a+2a\partial_b)\wedge v_P
+\]
+であり、混合行列階数は一以下である。
+この混合成分と $A$ に対し、他方の純粋成分 $B$ が Poisson 構造を与える条件は
+$L_{v_P}B=0$ である。
+\end{corollary}
+\begin{proof}
+前命題により $\Omega$ は対角であり、平坦性は各対角成分が閉一形式であることを意味する。
+閉じた有理一形式が被約因子に沿って高々単純極を持つなら、
+各成分の滑らかな部分で対数的で、留数は定数である。
+実際、$(p\,dt+q\,ds)/t$ の外微分の二位の極から $q|_{t=0}=0$、
+一位の極から留数の接線方向微分が零であることを得る。
+$Q,L$ に沿う留数を $r_Q,r_L$ とすると $2r_Q+r_L=0$ である。
+これは一般の射影直線へ制限した留数定理から従う。
+$r_Qd\log(Q/L^2)$ を引けば極が消え、$H^0(\PP^2,\Omega^1)=0$ から零となる。
+従って各対角成分は $d\log z$ の定数倍である。
+
+$\Omega=(V\,da-U\,db)/(b-a^2)$ と比較すると
+$U=-P$, $V=-2aP$ を得る。
+$\partial_a+2a\partial_b$ は $A$ を保ち、混合項自身の Schouten 平方は零なので、
+残る Jacobi 条件は $L_{v_P}B=0$ に等しい。
+\end{proof}
+
+\begin{corollary}[残る射影モノドロミーの有限型]
+\label{cor:product-tangent-conic-five-projective-monodromies}
+定数の $2+1$ 分解を持たない接続では、$T^2$ は単一固有値を持つ。
+この場合、射影モノドロミーは共役を除いて次の五型のいずれかである：
+\[
+ I,\qquad\operatorname{diag}(1,1,-1),\qquad
+ J_2(1)\oplus1,\qquad J_3(1),\qquad J_2(1)\oplus(-1).
+\]
+ここで $J_r(1)$ は大きさ $r$ の非自明な単位固有値 Jordan ブロックである。
+\end{corollary}
+\begin{proof}
+前命題の対偶と Jordan 標準形を用いる。
+$T^2$ が単一固有値なら、$T$ の固有値はある $\lambda\ne0$ の $\pm\lambda$ のみである。
+射影的なスカラーを除けば固有値は $\pm1$ であり、三次元の Jordan 型を列挙すると表示した五型になる。
+同じ射影型の非零 Jordan パラメーターは定数共役で規格化できる。
+\end{proof}
+
+\begin{proposition}[割線型に対する同じ還元]
+\label{prop:product-secant-conic-monodromy-comparison}
+直線が滑らかな二次曲線の割線である場合にも、
+命題\ref{prop:product-tangent-conic-monodromy-blocks}と
+系\ref{cor:product-tangent-conic-five-projective-monodromies}は同様に成立する。
+座標を $D=\{x_0(x_1x_2-x_0^2)=0\}$、$q=ab-1$ と選ぶと、
+一般ゲージ表示は
+\[
+ G\in\mathrm{GL}_3\bigl(\CC[a,b,q^{-1}]\bigr),\qquad
+ \Omega=G^{-1}dG+G^{-1}RG\,\frac{dq}{q},\qquad
+ \det G=cq^{-\operatorname{tr}R}
+\]
+となる。$T^2$ の固有値が三つとも異なる場合は
+$\Omega=P\,d\log q$ であり、対応する混合項は
+$-(a\partial_a-b\partial_b)\wedge v_P$ である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:product-secant-complement-fundamental-group}により、
+$q:U\to\CC^*$ は基本群の同型 $\pi_1(U)\simeq\mathbb Z$ を誘導する。
+
+二次曲線と直線の meridian は、それぞれこの生成元とその $-2$ 乗である。
+このため水平解の比による有理ゲージの証明と、$T^2$ の spectral projector の
+正則延長の証明はそのまま適用できる。
+この補集合の正則関数環は $\CC[a,b,q^{-1}]$ であり、単元は $cq^n$ である。
+最後に $dq=b\,da+a\,db$ を混合接続の式へ代入すれば、表示した混合項を得る。
+\end{proof}
+
+\begin{remark}[この還元が確定する範囲]
+ゲージ表示、定数ブロック分解、非共鳴領域の混合階数一以下への帰着は証明済みである。
+五つのモノドロミー型は五つの Poisson 成分を意味しない。
+また式\eqref{eq:product-tangent-conic-laurent-gauge}の Laurent 多項式行列 $G$ に対し、
+一様な次数上界や有限個の標準形を得たとは主張しない。
+例えば定数対角留数の整数部分を全て $G$ に移せば、同じ単純な接続でも $G$ の次数は任意に大きくなる。
+次に必要なのは、整数シフトの自由を規格化した上で、大域的な
+$\Omega^1_{\PP^2}(3)$ 条件と残る Jacobi 式を使い、
+定数 $2+1$ ブロックと五つの射影型を既知族または新しい族に帰属させることである。
+補集合の基本群が有限であった既約三次の場合の有理第一積分ゲージを、
+無限モノドロミーを許す本場合にそのまま適用してはいない。
+\end{remark}

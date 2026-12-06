@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.14. 四次元積の現在の成分分類と変形論。
+% 2026-12-06 / v0.20. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1050,14 +1050,19 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_doubleline_exhaustion}
 \input{sections/product_conic_component}
 \input{sections/product_conic_triangle}
+\input{sections/product_affine_secant_components}
+\input{sections/product_conic_log_components}
+\input{sections/product_borel_secant_components}
+\input{sections/product_secant_conic_log}
 \input{sections/product_ranktwo_exhaustion}
 \input{sections/product_cubic_connection}
 \input{sections/product_smooth_pure_classification}
 \input{sections/product_singular_pure_classification}
+\input{sections/product_tangent_conic_monodromy}
 
-\begin{corollary}[少なくとも二十二の成分]
+\begin{corollary}[少なくとも二十八の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十二の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十八の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1074,11 +1079,14 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の二十二の
 \mathcal P_{\mathrm{net}}&1&19&8\\
 \mathcal C&1&17&8\\
 \mathcal L_{CT},\mathcal L_{TC}&2&16&2\\
-\mathcal J&1&19&8
+\mathcal J&1&19&8\\
+\mathcal A_{MP},\mathcal A_{PM}&2&16&2\\
+\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}&2&16&3\\
+\mathcal B_x,\mathcal B_y&2&17&4
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の二十成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る十四成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の二十六成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る二十成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1096,10 +1104,21 @@ $\mathcal P_{\mathrm{net}}$ も両純粋成分が一般に非零であり、
 三成分の構成と相異性を与える。
 三次接続成分 $\mathcal J$ の成分性と相異性は
 定理\ref{thm:product-cubic-connection-component}による。
-これで二十二成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-affine-secant-components}と
+定理\ref{thm:product-conic-log-components}の四成分は全て十六次元である。
+$\mathcal A_{MP},\mathcal A_{PM}$ は純粋三次式の型により
+$\mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal L_{CT},\mathcal L_{TC}$ と異なる。
+$\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三なので、
+混合階数が高々二の $\mathcal A,\mathcal L$ と異なり、
+両純粋成分が非零なので $\mathcal E_{-1,x},\mathcal E_{-1,y}$ とも異なる。
+各対の内部の相異性は混合支持のLie代数による。
+定理\ref{thm:product-borel-secant-components}の $\mathcal B_x,\mathcal B_y$ は十七次元であり、
+一般混合階数四により一般混合階数一または八の他の十七次元成分と異なる。
+この二成分の相異性は、左右の可解支持の導来商上の固有値の重複による。
+これで二十八成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この二十二成分が全成分を尽くすことは未証明である。
+この二十八成分が全成分を尽くすことは未証明である。
 双対Casimir点は少なくとも $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ に属するが、
 全通過成分と局所既約分解は未決である。
 系\ref{cor:product-all-ranktwo-membership}で全階数二構造の既成分への帰属を得た。

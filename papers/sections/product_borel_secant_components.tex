@@ -1,0 +1,215 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.20. 混合階数四の可解支持を持つ二成分。
+\subsection{四次元可解支持を持つ割線型の二成分}
+\label{sec:product-borel-secant-components}
+
+$h_x=a\partial_a-b\partial_b$、$h_y=c\partial_c-d\partial_d$ と置き、
+\begin{align}
+ \beta_0={}&(ab-1)\partial_a\wedge\partial_b
+       +(1+2cd)\partial_c\wedge\partial_d
+       +h_x\wedge h_y+b\partial_a\wedge\partial_d,\label{eq:product-borel-secant-boundary}\\
+ \epsilon={}&-\partial_a\wedge c\partial_d
+       +\partial_b\wedge\bigl(c^2\partial_c+(cd+1)\partial_d\bigr),\notag\\
+ \beta_t={}&\beta_0+t\epsilon\label{eq:product-borel-secant-family}
+\end{align}
+と定める。
+
+\begin{theorem}[四次元可解支持からの二成分]
+\label{thm:product-borel-secant-components}
+全ての $\beta_t$ は大域Poisson構造である。
+\[
+ \mathcal B_x=\overline{(G\times\CC^*)\cdot\beta_1},
+ \qquad \mathcal B_y=\iota(\mathcal B_x)
+\]
+は $\Pois(X)_{\mathrm{red}}$ の相異なる十七次元既約成分であり、
+それぞれ $G\times\CC^*$ の稠密開軌道を持つ。
+一般点で全Poisson概型は滑らかである。
+一般混合階数は四、一般Poisson階数は四、
+両純粋零曲線は滑らかな二次曲線とその割線の和である。
+$\beta_0$ も全概型の滑らかな十七次元点であり、
+その混合階数は二、$G\times\CC^*$ 軌道の次元は十六である。
+\end{theorem}
+\begin{proof}
+各場は射影平面の大域場であり、純粋部分は三次形式
+\[
+ x_0(x_1x_2-x_0^2),\qquad y_0(y_0^2+2y_1y_2)
+\]
+に対応する。全ての $t$ で両零曲線は表示された割線型である。
+直接計算により
+\[
+ [\beta_0,\beta_0]=[\beta_0,\epsilon]=[\epsilon,\epsilon]=0
+\]
+となるので全パラメーターでJacobi恒等式を満たす。
+$Z=h_x+2h_y$ と置くと
+\[
+ [Z,\beta_0]=0,\qquad [Z,\epsilon]=3\epsilon.
+\]
+従って $t\ne0$ の全ての $\beta_t$ は同じ $G$ 軌道に属し、
+$\beta_0$ はその極限である。
+Pfaffianは、$r=b-tc$ を用いて
+\begin{equation}\label{eq:product-borel-secant-pfaffian}
+ \frac12\beta_t^2=\bigl((1+2cd)(ar-1)-cr^2\bigr)
+  \partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d
+\end{equation}
+となり、零ではない。
+$t\ne0$ での左右の混合支持は
+\[
+ \mathfrak b_x=\langle h_x,b\partial_a,\partial_a,\partial_b\rangle,
+ \qquad
+ \mathfrak b_y=\langle h_y,\partial_d,c\partial_d,
+                      c^2\partial_c+cd\partial_d\rangle
+\]
+であり、混合階数は四である。
+
+八十四変数の全Jacobi微分を $J$ とする。
+$\beta_1$ とその因子交換では $D$ を $G\times\CC^*$ の軌道微分、
+$\beta_0$ では $D$ をさらに $t$ 方向を加えた微分とすると、
+\texttt{check\_product\_borel\_secant\_components.py} による
+整数上の $JD=0$ と mod $101$ の小行列式は
+\[
+\begin{array}{c|cc|cc}
+ &\operatorname{rank}J\text{ の下界}&\det J_{\rm minor}
+ &\operatorname{rank}D\text{ の下界}&\det D_{\rm minor}\\\hline
+ \beta_1&67&64&17&12\\
+ \iota(\beta_1)&67&68&17&61\\
+ \beta_0&67&30&17&8
+\end{array}
+\]
+となる。階数の和は八十四なので、全て正確な階数である。
+実際の軌道が $\beta_1$ で十七次元、全概型の接空間も十七次元なので、
+局所環は正則で、その軌道閉包は既約成分である。
+$\beta_0$ も同成分に属し、接空間次元が十七なので滑らかである。
+同点で $t$ 方向を除いた軌道微分の階数は十六である。
+
+二つの支持Lie代数を区別する。
+行列 $H=\operatorname{diag}(0,1,-1)$ と、添字 $0,1,2$ の行列単位を用いると、
+対応する左右の部分代数は
+\[
+ \langle H,E_{12},E_{20},E_{10}\rangle,
+ \qquad \langle H,E_{20},-E_{01},E_{21}\rangle
+\]
+である。双方の導来代数 $\mathfrak n$ は三次元Heisenberg代数であり、
+中心 $[\mathfrak n,\mathfrak n]$ は一次元である。
+商 $\mathfrak n/[\mathfrak n,\mathfrak n]$ 上の $H$ の固有値は、
+左では $(2,-1)$、右では $(-1,-1)$ となる。
+一次元商 $\mathfrak b/\mathfrak n$ の生成元を変えると両固有値が同時に定数倍され、
+$\mathfrak n$ の元を加えてもこの商上の作用は変わらない。
+従って重根を持つか否かは抽象Lie代数の不変量であり、二つの支持は同型でない。
+混合テンソルから左右の支持を内在的に回収できるので、
+$\beta_1$ とその因子交換は同じ $G\times\CC^*$ 軌道に属さない。
+両方が稠密開軌道を持つことから、二成分も相異なる。
+
+既知の十七次元成分のうち、
+$\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC}$ は全点で混合階数一以下であり、
+$\mathcal B_x,\mathcal B_y$ の全点は混合階数四以下という閉条件を満たすが、
+$\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C$ の一般混合階数は八である。
+従ってこれらの十七次元成分とも異なる。
+残る既知成分は次元が異なる。
+よって本定理の二成分は全ての既知成分から区別される。
+\end{proof}
+
+\begin{remark}[退化因子と別の境界軌道]
+$U=x_2y_0-tx_0y_1$、$g=y_0^2+2y_1y_2$ と書くと、
+式\eqref{eq:product-borel-secant-pfaffian}の同次形は
+\[
+ x_0\bigl(g(x_1U-x_0^2y_0)-y_1U^2\bigr)
+\]
+である。$t\ne0$ では括弧内が $x_1$ に関して原始的な一次式である。
+実際、その一次係数 $gU$ と定数項 $-x_0^2y_0g-y_1U^2$ は互いに素である。
+従って括弧内は既約で、一般退化因子の既約因子の双次数は
+$\mathcal B_x$ で $(1,0),(2,3)$、$\mathcal B_y$ で $(0,1),(3,2)$ となる。
+
+共鳴する対数接続の境界にも本成分が現れる。
+\[
+ m=c\partial_c+2d\partial_d,\qquad
+ v=c^2\partial_c+cd\partial_d
+\]
+と置き、
+\[
+ \begin{split}
+ p_0={}&2(ab-1)\partial_a\wedge\partial_b
+       +(2c^3-cd)\partial_c\wedge\partial_d\\
+      &+\partial_a\wedge\bigl(-am+(4-2ab)v\bigr)
+       +\partial_b\wedge\bigl(bm-2b^2v\bigr),\\
+ p_t={}&p_0+t(2bc-1)\partial_a\wedge\partial_d
+ \end{split}
+\]
+とする。この一次族も全てPoissonである。
+因子交換を含む射影座標変更
+\[
+ (a',b',c',d')=\left(\frac dc,\frac1{2c},b,-\frac a2\right)
+\]
+で $p_1$ を押し出し、全体を $-1$ 倍すると、正確に $\beta_1$ を得る。
+族の像の既約性と $p_1$ を通る成分の一意性から、
+$p_0\in\mathcal B_y$ である。
+この有理座標表示は、同次座標では
+\[
+ (x_0':x_1':x_2')=(2y_1:2y_2:y_0),\qquad
+ (y_0':y_1':y_2')=(2x_0:2x_2:-x_1)
+\]
+という可逆線型座標変更から来る。
+上記コードは普遍Jacobi恒等式、Pfaffian、対称場、支持の括弧、
+小行列式、および最後の射影座標変更を有理数上で再現する。
+\end{remark}
+
+\begin{remark}[原始次数四の有理第一積分ゲージ]
+\label{rem:product-borel-degree-four-gauge}
+$\beta_t$ の混合接続は射影モノドロミー自明であるが、
+その原始的な同次式ゲージの次数は四である。
+具体的に $f=ab-1$ とし、
+\[
+ H=\operatorname{diag}(0,1,-1),\qquad
+ R=E_{20},\quad S=E_{21},\quad T=-E_{01}
+\]
+と置くと、混合項の行列は
+\[
+ U=aH+bR-tS,\qquad V=-bH+t(R+T),\qquad
+ \Omega=(V\,da-U\,db)/f
+\]
+である。$K=-t^2a^2/2+tab^2/2-tb$ と置けば
+\[
+ N_0=\begin{pmatrix}
+ 1&-ta/f&0\\
+ 0&1/f&0\\
+ ta-b^2/2&K/f&f
+ \end{pmatrix}
+\]
+は $\det N_0=1$ および $dN_0=N_0\Omega$ を満たす。
+この恒等式は行ごとにも確認できる。
+行を $(u,v,w)$ と書けば、定数 $A,B,C$ による全解は
+\[
+ w=Cf,\qquad u=A+C(ta-b^2/2),\qquad
+ fv=B-Ata+CK
+\]
+であり、これらの三つの独立な選択が $N_0$ を与える。
+
+多項式行列 $fN_0$ を次数四に同次化する。
+$C_x=x_1x_2-x_0^2$ と書くと、得られる行列は
+\[
+ N=\begin{pmatrix}
+ x_0^2C_x&-t x_1x_0^3&0\\
+ 0&x_0^4&0\\
+ C_x(tx_1x_0-x_2^2/2)&
+  -t^2x_1^2x_0^2/2+t x_1x_2^2x_0/2-t x_2x_0^3&C_x^2
+ \end{pmatrix}.
+\]
+従って
+\[
+ \det N=x_0^6C_x^3,\qquad (N^{-1}dN)_0=\Omega
+\]
+である。成分 $x_0^4$ と $C_x^2$ は互いに素なので $N$ は原始的であり、
+全ての $t$ に対してその同次次数は正確に四である。
+
+この次数は、単に非最小の表示を選んだために生じたものではない。
+同じ $\Omega$ を与える二つの有理ゲージ $N,N'$ について、
+$[N'N^{-1}]$ の微分は零なので、その射影行列は定数である。
+従って $N'=hAN$ と書ける。ただし $A\in\mathrm{GL}_3(\CC)$、
+$h$ は非零有理関数である。
+両ゲージを原始的な同次多項式行列に取れば、一意分解性により $h$ は定数であり、
+同次次数は一致する。
+従って、この接続に次数三以下の原始同次式ゲージは存在しない。
+被約既約な純粋三次曲線について得た次数一・二・三の上界は、
+被約可約な三次曲線にはそのまま拡張できない。
+行列恒等式、同次次数、原始性は
+\texttt{check\_product\_conic\_line\_connections.py}で全パラメーターについて検証する。
+\end{remark}

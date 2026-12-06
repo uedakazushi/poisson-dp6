@@ -1,0 +1,118 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.20. 最小・主冪零支持を持つ二つの十六次元成分。
+\subsection{最小・主冪零支持を持つ割線型の二成分}
+\label{sec:product-affine-secant-components}
+
+第一因子と第二因子の大域ベクトル場を、それぞれ
+\[
+ h_x=a\partial_a-b\partial_b,\qquad e_x=b\partial_a,
+ \qquad h_y=c\partial_c-d\partial_d,\qquad
+ e_y=2c^2\partial_c+(2cd-1)\partial_d
+\]
+と置く。二つの二次元支持は非可換Lie代数として同型だが、
+その導来直線の $\mathfrak{sl}_3$ 内での冪零型は異なる。
+この相違から、順序を交換しても一致しない二成分を得る。
+
+\begin{theorem}[最小・主冪零支持の二成分]
+\label{thm:product-affine-secant-components}
+\begin{equation}\label{eq:product-affine-secant-point}
+ \pi_{MP}=(ab-1)\partial_a\wedge\partial_b
+       +(1-4cd)\partial_c\wedge\partial_d
+       +h_x\wedge h_y+e_x\wedge e_y
+\end{equation}
+は大域Poisson構造である。$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、
+$\iota$ を因子交換、$\CC^*$ を双ベクトル全体のスカラー倍の作用とする。
+\[
+ \mathcal A_{MP}=\overline{(G\times\CC^*)\cdot\pi_{MP}},
+ \qquad \mathcal A_{PM}=\iota(\mathcal A_{MP})
+\]
+は $\Pois(X)_{\mathrm{red}}$ の相異なる十六次元既約成分である。
+これらの一般点で全Poisson概型は滑らかである。
+一般Poisson階数は四、一般混合階数は二であり、
+両純粋零曲線は滑らかな二次曲線とその割線の和である。
+\end{theorem}
+\begin{proof}
+$A=(ab-1)\partial_a\wedge\partial_b$、
+$B=(1-4cd)\partial_c\wedge\partial_d$ と書く。
+各場と純粋双ベクトルは射影的に大域的であり、
+\[
+ [h_x,e_x]=-2e_x,\qquad [h_y,e_y]=e_y,
+ \qquad [h_x,A]=[h_y,B]=0,
+\]
+\[
+ [e_x,A]=h_x\wedge e_x,\qquad
+ [e_y,B]=2h_y\wedge e_y
+\]
+である。異なる因子の場は可換なので、これらをSchouten括弧へ代入すると
+$[\pi_{MP},\pi_{MP}]=0$ となる。
+Pfaffianは正確に
+\begin{equation}\label{eq:product-affine-secant-pfaffian}
+ \frac12\pi_{MP}^2=(1-4cd)(ab-1+b^2c)
+  \partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d
+\end{equation}
+であり、零ではない。混合部分の二つの左右支持はいずれも二次元なので、
+混合階数は二である。純粋三次形式は
+\[
+ x_0(x_1x_2-x_0^2),\qquad y_0(y_0^2-4y_1y_2)
+\]
+であり、各二次曲線は滑らかで、表示された直線と相異なる二点で交わる。
+
+八十四変数の全Jacobi式の微分を $J$、
+$G\times\CC^*$ の軌道写像の微分を $D$ とする。
+\texttt{check\_product\_affine\_secant\_components.py} は全Jacobi係数と
+$JD=0$ を整数上で確認し、次の小行列式を再生成する。
+\[
+\begin{array}{c|cc|cc}
+ &\operatorname{rank}J\text{ の下界}&\det J_{\rm minor}
+ &\operatorname{rank}D\text{ の下界}&\det D_{\rm minor}\\\hline
+ \pi_{MP}&68&1&16&69\\
+ \iota(\pi_{MP})&68&92&16&79
+\end{array}
+\qquad (\bmod 101).
+\]
+両階数の和が八十四なので、下界は有理数上の正確な階数である。
+従って各点における実際の軌道の次元と全概型の接空間次元はともに十六である。
+各局所環は正則であり、既約な軌道閉包は既約成分を与える。
+なお $G$ のみの軌道は十五次元であり、
+$[h_x+2h_y,\pi_{MP}]=0$ はその一次元安定化群の無限小生成元を与える。
+
+二成分が相異なることを示す。混合階数二のテンソルの左右の支持は、
+他方の双対空間との縮約の像として内在的に定まる。
+上の支持に対応する行列は
+\[
+ H=\operatorname{diag}(0,1,-1),\qquad
+ E_M=E_{12},\qquad E_P=-2E_{01}-E_{20}
+\]
+であり、左右の支持は $\langle H,E_M\rangle$ と
+$\langle H,E_P\rangle$ である。ここでは行列の添字を $0,1,2$ とする。
+$[H,E_M]=2E_M$, $[H,E_P]=-E_P$ であり、導来直線はそれぞれ
+$\CC E_M$, $\CC E_P$ となる。
+$E_M$ は階数一で平方零、$E_P$ は階数二で平方は非零、三乗は零である。
+従って導来直線の最小冪零・主冪零の順序は $G\times\CC^*$ の作用で変わらず、
+二つの表示点は同一軌道に属さない。
+各軌道は対応する十六次元既約成分の稠密開軌道なので、
+成分が等しければ二つの開軌道が交わるという矛盾を得る。
+
+既知の十七次元以上の成分は、接空間次元十六の表示点を通らない。
+共鳴型と二次曲線・三角形型の十六次元成分のうち
+$\mathcal E_{-1,x},\mathcal E_{-1,y}$ は一方の純粋部分が恒等的に零であり、
+$\mathcal L_{CT},\mathcal L_{TC}$ は少なくとも一方の純粋三次形式が
+三直線の積である。どちらも成分の全点で成り立つ閉条件である。
+後者の閉性は三つの直線の積を取る射影的な写像の像が閉じていることによる。
+表示点の両純粋三次形式は既約な二次因子を持つため、これらの閉条件を満たさない。
+よって本定理の二成分は、それらの成分とも異なる。
+\end{proof}
+
+\begin{remark}[退化因子と再現]
+式\eqref{eq:product-affine-secant-pfaffian}を同次化すると
+\[
+ x_0(y_0^2-4y_1y_2)
+ \bigl(y_0(x_1x_2-x_0^2)+x_2^2y_1\bigr)
+\]
+となる。最後の因子は $y_0,y_1$ の原始的な一次式なので既約であり、
+一般退化因子の既約因子の双次数は
+$\mathcal A_{MP}$ で $(1,0),(0,2),(2,1)$、
+$\mathcal A_{PM}$ では $(0,1),(2,0),(1,2)$ である。
+上記のコードはPfaffian、対称場、混合階数、支持行列の括弧と冪零型も確認する。
+\texttt{--certificates} を付けると、使用した小行列式の行・列番号を出力する。
+\end{remark}
