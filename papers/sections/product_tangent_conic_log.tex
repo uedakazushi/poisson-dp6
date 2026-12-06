@@ -1,0 +1,216 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.21. 接線型C-logの全階数四分岐と割線型への変形。
+\subsection{二次曲線と接線の対数的分岐の尽性}
+
+第一純粋成分を $A=(b-a^2)\partial_a\wedge\partial_b$ と規格化し、
+二次曲線 $C=\{x_0x_2-x_1^2=0\}$ に対数的な混合接続を考える。
+$C$ に接する射影場を
+\[
+ E=\partial_a+2a\partial_b,\quad
+ H=a\partial_a+2b\partial_b,\quad
+ F=(2a^2-b)\partial_a+2ab\partial_b
+\]
+と置く。これらは $[H,E]=-E,[H,F]=F,[E,F]=2H$ を満たす。
+
+\begin{proposition}[接線型とその割線変形の全方程式]
+\label{prop:product-tangent-conic-log-equations}
+$C$ に対数的な接線型の混合項は一意に
+\[
+ R=-E\wedge v_M-H\wedge v_N+F\wedge v_P
+\]
+と書ける。より一般に
+\[
+ f_t=(1+tb)(b-a^2),\qquad
+ R_t=-(E+tF)\wedge v_M-H\wedge v_N+F\wedge v_P
+\]
+と置く。$f_t\partial_a\wedge\partial_b+R_t+B$ が Poisson であるための必要十分条件は
+\begin{align}
+ [M,N]&=-N/2,&[M,P]&=-P/2,&[N,P]&=0,
+ \label{eq:product-tangent-log-flat}\\
+ D_MB&=\beta(M,N),&D_NB&=-2\beta(M,P),&
+ D_PB&=2t\beta(M,N)+\beta(N,P).
+ \label{eq:product-tangent-log-cubic}
+\end{align}
+$t=0$ での水平残余三次式は
+\[
+ S=B-2\beta(M,N)+4a\beta(M,P)+2b\beta(N,P)
+\]
+である。
+\end{proposition}
+\begin{proof}
+$C$ に接する大域射影場の空間は $\langle E,H,F\rangle$ であるため、最初の一意表示を得る。
+$R_t=\partial_a\wedge v_U+\partial_b\wedge v_V$ と書けば
+\[
+ U=-(1+t(2a^2-b))M-aN+(2a^2-b)P,
+\quad V=-2a(1+tb)M-2bN+2abP.
+\]
+平坦性の左辺は
+\[
+ (b-a^2)\left[
+ 2(1-tb)([M,N]+N/2)-4a([M,P]+P/2)-2b[N,P]
+ \right]
+\]
+である。係数比較により\eqref{eq:product-tangent-log-flat}と同値になる。
+残る二つの Jacobi 式の左辺は、それぞれ
+\[
+ D_UB+\beta(U,U_a)+\beta(V,U_b),\qquad
+ D_VB+\beta(U,V_a)+\beta(V,V_b)
+\]
+である。
+$\mathcal E_M=D_MB-\beta(M,N)$、
+$\mathcal E_N=D_NB+2\beta(M,P)$、
+$\mathcal E_P=D_PB-2t\beta(M,N)-\beta(N,P)$ と置けば、
+これらは正確に
+\[
+ -(1+t(2a^2-b))\mathcal E_M-a\mathcal E_N+(2a^2-b)\mathcal E_P,
+\]
+\[
+ -2a(1+tb)\mathcal E_M-2b\mathcal E_N+2ab\mathcal E_P
+\]
+に等しい。最初の式の定数項、$a$、$b$ の係数を比較すれば三つの $\mathcal E$ が零となる。
+逆も明らかである。最後の式は
+$\beta(U,V)/(b-a^2)=2\beta(M,N)-4a\beta(M,P)-2b\beta(N,P)$ から得る。
+\end{proof}
+
+\begin{theorem}[接線型の対数的階数四分岐と既知成分への帰属]
+\label{thm:product-tangent-conic-log-exhaustive}
+第一純粋成分の零曲線が滑らかな二次曲線とその接線であり、
+混合接続が二次曲線に沿って対数的である Poisson 構造を考える。
+一般階数四を持つものは、第二因子の定数射影座標変更後に、次の型で尽くされる。
+\begin{enumerate}
+\item $N=P=0$、$D_MB=0$、$B\ne0$。
+\item
+\[
+ M=\operatorname{diag}(-1/6,1/3,-1/6),\quad N=E_{01},\quad P=E_{21},
+ \quad B=-y_0^2y_1/2-y_1^2y_2.
+\]
+\item $P=0$、$N=E_{01}$、
+\[
+ M=M_r:=\operatorname{diag}(r-1/2,r,1/2-2r),\qquad
+ B=-2(3r-1/2)y_1^2y_2+K,
+\]
+ただし $q\ne0$ に対して
+\[
+ \begin{array}{c|c}r&K\\\hline
+ 0&qy_1^3\\1/4&qy_2^3\\1/3&qy_1y_2^2
+ \end{array}
+\]
+のいずれかである。
+\item $P=0$、$N=E_{01}$、$v q\ne0$、
+\[
+ M=M_{1/3}+vE_{02},\qquad B=-y_1^2y_2+q y_1y_2^2.
+\]
+\end{enumerate}
+第1項は $\mathcal S\cup\mathcal Z_{CC}\cup\mathcal Z_{CT}$、
+第2項は $\mathcal Q_{\mathrm{sr}}$、
+第3項の $r=0,1/4,1/3$ は順に $\mathcal B_y,\mathcal A_{PM},\mathcal L_{CT}$、
+第4項は $\mathcal L_{CT}$ に属する。
+従って接線型の二次曲線に対数的な階数四分岐も既知成分で尽くされる。
+\end{theorem}
+\begin{proof}
+平坦行列の関係は割線型の式\eqref{eq:product-secant-log-flat}と同一である。
+従って定理\ref{thm:product-secant-conic-log-normalforms}の証明中の行列分類を用いる。
+その三次式の方程式を流用するのではなく、以下では
+$t=0$ の式\eqref{eq:product-tangent-log-cubic}を改めて解く。
+
+$N,P$ が独立なら、その二平面の非零元は全て階数一冪零であり、共通像または共通核を持つ。
+共通像の場合は $N=E_{01},P=E_{02}$、
+$M=\operatorname{diag}(-1/3,1/6,1/6)$ にできる。
+三つの $\beta$ は零で、$D_NB=D_PB=0$ は $B\in\CC[y_1,y_2]_3$ を与えるが、
+この空間の $M$ 重みは $1/2$ なので $B=0$ である。従って $S=0$ であり階数四ではない。
+共通核の場合は第2項の $M,N,P$ にでき、十次元の三次式空間の線型方程式は
+表示した $B$ を唯一の解として持つ。
+例えばこの場合
+\[
+ \beta(M,N)=-y_1^2y_2/2,\quad
+ \beta(M,P)=y_0y_1^2/2,\quad\beta(N,P)=-y_1^3
+\]
+であり、代入により一意解を直接確認できる。
+
+$N=nQ,P=pQ$ が従属し、$p\ne0$ とする。
+$D_PB=0$ と $D_NB=-2\beta(M,P)$ より
+$D_QB=0$、$\beta(M,Q)=0$、さらに $D_MB=0$ である。
+$B\ne0$ ならその逆の面積形式を保つ点ごとに平行な二つの場 $v_M,v_Q$ は可換であるが、
+$[v_M,v_Q]=v_Q/2\ne0$ に矛盾する。
+従って $B=0$ であり、三つの $\beta$ も全て零なので $S=0$ である。
+残る従属型は $P=0,N\ne0$ である。
+
+この場合、全三次式解は
+\[
+ B=2\beta(M,N)+K,\qquad D_MK=D_NK=0
+\]
+となり、$S=K$ である。
+$N$ が主冪零なら $N=E_{01}+E_{12}$、$M=\operatorname{diag}(-1/2,0,1/2)$ にできる。
+$\ker D_N$ の三次部分は $y_2^3,y_2(2y_0y_2-y_1^2)$ で張られ、
+それぞれの $M$ 重みは $3/2,1/2$ なので $K=0$ である。
+
+$N=E_{01}$ が最小冪零の場合、半単純 $M$ は第3項の $M_r$ にできる。
+$K\in\CC[y_1,y_2]_3$ の四つの単項式の重みを比較すると、
+非零の $K$ があるのは表示した三つの共鳴値だけである。
+非半単純な場合は $r=1/3$ の上三角項 $vE_{02}$ と、
+$r=1/6$ の下三角項 $wE_{21}$ だけが残る。
+前者は $\ker D_N$ 上で上三角項が作用しないので第4項となる。
+後者は $\ker D_N=\CC[y_1,y_2]_3$ 上で
+$D_M=1/2+w y_1\partial_{y_2}$ が可逆であり、$K=0$ である。
+以上が階数四の全分岐である。
+
+成分への帰属を示す。第1項について $M,B$ を固定して
+$A_t=f_t\partial_a\wedge\partial_b$、$R_t=-(E+tF)\wedge v_M$ と置く。
+全 $t$ で Poisson、$t\ne0$ では二次曲線と割線の C-log 型であり、
+命題\ref{prop:product-secant-conic-log-known-membership}の第1項へ帰着する。
+有限個の閉成分の和は閉なので $t=0$ もその和に属する。
+第2項は、既知の $\mathcal Q_{\mathrm{sr}}$ の接線点 $q_0$ を $1/2$ 倍し、
+第二因子の $y_1,y_2$ を交換したものに等しい。
+交換行列の行列式が $-1$ であることを含めれば、表示した $B$ の符号も一致する。
+
+第3項では $\alpha=3r-1/2$、$B_{\rm sec}=\alpha y_0y_1y_2$ と置く。
+\[
+ t=-s^2,\quad P=sN,\quad
+ B_s=2\beta(M,N)+K+2sB_{\rm sec}
+\]
+は全 $s$ について式\eqref{eq:product-tangent-log-flat}--\eqref{eq:product-tangent-log-cubic}を満たす。
+実際 $D_MB_{\rm sec}=0,D_NB_{\rm sec}=-\beta(M,N)$ である。
+$s\ne0$ では割線型となり、以下の座標変更でその正常形が分かる。
+まず $y'=(I-N/s)y$ とすると
+\[
+ M+N/(2s)\longmapsto M,\qquad
+ B_s\longmapsto2s\alpha y_0y_1y_2+K.
+\]
+底面では $X=E-s^2F$、$Y=H-sF-X/(2s)$ と置き、
+\[
+ A=\frac{1+2sa+s^2b}{1-s^2b},\qquad
+ B=\frac{1-2sa+s^2b}{1-s^2b}
+\]
+という射影座標変更を使う。これは
+$[x_0:x_1:x_2]\mapsto[x_0-s^2x_2:x_0+2sx_1+s^2x_2:x_0-2sx_1+s^2x_2]$
+から来る。直接微分により
+\[
+ (A_s)_*=2s(AB-1)\partial_A\wedge\partial_B,\quad
+ X_*=2s(A\partial_A-B\partial_B),\quad
+ Y_*=-(2-AB)\partial_A+B^2\partial_B
+\]
+である。従って全体を $1/(2s)$ 倍すれば、割線型の行列と三次式は
+\[
+ M_{\rm sec}=M,\quad N_{\rm sec}=-N/(2s),\quad P_{\rm sec}=0,\qquad
+ B_{\rm sec,new}=\alpha y_0y_1y_2+K/(2s)
+\]
+となる。$N_{\rm sec}$ の非零スカラーは対角共役で規格化でき、追加項の非消滅は保たれる。
+従って三つの共鳴値の帰属は割線型の対応する正常形と一致する。
+
+最後に第4項では $v,q\ne0$ を固定し、$r$ を $1/3$ の近傍で動かす。
+\[
+ M_r=\operatorname{diag}(r-1/2,r,1/2-2r)+vE_{02},\quad N=E_{01},
+ \quad p=(3r-1)q/v,\quad P=pN,\quad t=-p^2,
+\]
+\[
+ B_r=2p\alpha y_0y_1y_2-2\alpha y_1^2y_2+2\alpha q y_1y_2^2,
+ \qquad \alpha=3r-1/2
+\]
+と置く。式\eqref{eq:product-tangent-log-cubic}の残差は
+$pv-(3r-1)q$ の倍数なので、全 $r$ で Poisson である。
+$r=1/3$ の値は第4項の構造である。
+$r\ne1/3$ では $y'=(I+vE_{02}/(3r-1))y$ により $M_r$ を対角化でき、
+$p\,v/(3r-1)=q$ により三次式の $y_1y_2^2$ 項が消える。
+これは追加項を持たない半単純な割線型であり、$\mathcal L_{CT}$ に属する。
+閉性から $r=1/3$ も同成分に属する。
+\end{proof}

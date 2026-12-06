@@ -1,0 +1,336 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.21. 二次行列式の非対数接続と四つの成分。
+\subsection{二次行列式のブロック接続と四つの十六次元成分}
+\label{sec:product-block-connections}
+
+以下では二次曲線と割線の和を固定し、接続が定数の $2+1$ 分解を保つ
+非対数的な場合を扱う。全ての定数ブロック接続の尽性は主張しない。
+一次の二次行列式表示から得られる接続については、残る三次式を完全に解き、
+四つの成分と二枝の交叉における全局所概型を決定する。
+
+$f=ab-1$ と置き、$r,k\in\CC$ に対して
+\begin{equation}\label{eq:product-block-family}
+\begin{split}
+ \pi_{r,k}={}&f\,\partial_a\wedge\partial_b
+       +((r+1)cd+k)\,\partial_c\wedge\partial_d\\
+   &+\partial_a\wedge
+       \bigl((-rac+d)\partial_c-(r+1)ad\partial_d\bigr)\\
+   &+\partial_b\wedge
+       \bigl((r+1)bc\partial_c+(-c+rbd)\partial_d\bigr)
+\end{split}
+\end{equation}
+と定める。混合項は
+\[
+ -rV_0\wedge W_0-(r+1)V_0\wedge W_1
+ +(r+1)V_1\wedge W_0+rV_1\wedge W_1
+ +V_2\wedge W_4-V_3\wedge W_5
+\]
+なので、この双ベクトルは全ての $(r,k)$ について大域的である。
+
+\begin{proposition}[二次行列式接続の残るJacobi条件]
+\label{prop:product-block-jacobi}
+式\eqref{eq:product-block-family}について
+\begin{align}
+ \operatorname{Jac}(\pi_{r,k})
+ &=k(2r+1)\bigl(a\,\partial_a\wedge\partial_c\wedge\partial_d
+              -b\,\partial_b\wedge\partial_c\wedge\partial_d\bigr),
+       \label{eq:product-block-jacobi}\\
+ \operatorname{Pf}(\pi_{r,k})
+ &=-r(ac+d)(c+bd)+k(ab-1).
+       \label{eq:product-block-pfaffian}
+\end{align}
+従ってPoisson条件は正確に $(2r+1)k=0$ である。
+さらに第一純粋成分と混合成分をこの表示に固定した場合、
+許される第二純粋成分は $((r+1)cd+k)\partial_c\wedge\partial_d$、
+$(2r+1)k=0$ だけである。
+\end{proposition}
+\begin{proof}
+混合項を $\partial_a\wedge u+\partial_b\wedge v$ と書き、
+\[
+ H_u=-rc\partial_c-(r+1)d\partial_d,\quad
+ H_v=(r+1)c\partial_c+rd\partial_d,\quad
+ E=d\partial_c,\quad F=c\partial_d
+\]
+と置くと、$u=aH_u+E$, $v=bH_v-F$ である。
+混合二次Jacobi条件は、後述する平坦接続の表示からも、
+直接の係数比較からも成立する。
+第二純粋係数を一般の三次以下の多項式 $B(c,d)$ とすると、残る条件は
+\[
+ L_uB+u\wedge u_a+v\wedge u_b=0,\qquad
+ L_vB+u\wedge v_a+v\wedge v_b=0
+\]
+である。ただし $L_ZB=Z(B)-(\operatorname{div}Z)B$ とする。
+$a,b$ の定数項と一次項を比較すれば
+\[
+ dB_c=(r+1)d^2,\qquad cB_d=(r+1)c^2,
+ \qquad L_{H_u}B=L_{H_v}B=0
+\]
+を得る。最初の二式から $B=(r+1)cd+k$、最後の二式から
+$(2r+1)k=0$ となる。代入前の残差を保てば
+\eqref{eq:product-block-jacobi}も得られる。
+Pfaffianは $fB-\det(u,v)$ を展開して因数分解すればよい。
+\end{proof}
+
+\begin{theorem}[行列式ブロックの四成分]
+\label{thm:product-block-components}
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、$\CC^*$ は全体のスカラー倍で作用する。
+\[
+ \mathcal D_x=\overline{(G\times\CC^*)\cdot\{\pi_{r,0}:r\in\CC\}},
+ \qquad
+ \mathcal D_x^{\rm res}=
+        \overline{(G\times\CC^*)\cdot\pi_{-1/2,1}}
+\]
+と定め、因子交換により $\mathcal D_y,\mathcal D_y^{\rm res}$ を定める。
+これらは、互いに相異なる全Poisson概型の十六次元被約既約成分であり、
+それぞれの一般点で全概型は滑らかである。
+いずれも既出の二十八成分と異なる。一般元は次の性質を持つ。
+\[
+\begin{array}{c|c|c|c|c}
+ \text{成分}&\text{混合階数}&\dim(G\text{ 軌道})
+      &\text{第一純粋曲線}&\text{第二純粋曲線}\\\hline
+ \mathcal D_x&4&14&\text{二次曲線と割線}&\text{三角形}\\
+ \mathcal D_y&4&14&\text{三角形}&\text{二次曲線と割線}\\
+ \mathcal D_x^{\rm res},\mathcal D_y^{\rm res}
+      &3&15&\text{二次曲線と割線}&\text{二次曲線と割線}
+\end{array}
+\]
+全て一般Poisson階数は四であり、共鳴成分の一般 $G\times\CC^*$ 軌道は開である。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:product-block-jacobi}により二つの実際のPoisson族
+$\pi_{r,0}$ と $\pi_{-1/2,k}$ を得る。
+$c,d$ を同時に $s$ 倍する射影自己同型は、後者の $k$ を $s^2k$ に写す。
+従って $k\ne0$ の族は一つの $G$ 軌道であり、$k=0$ もその閉包に属する。
+
+八十四基底に対する全Jacobi微分を $J$ とする。
+$\pi_{1,0}$ では十六群方向、全体のスカラー方向、$r$ 方向を並べた行列を $D$ とし、
+$2\pi_{-1/2,1}$ では十六群方向とスカラー方向だけを並べた行列を $D$ とする。
+全係数は整数であり、全Jacobi式および $JD=0$ を厳密に検証するとともに、
+次の非零小行列式を得る。
+\[
+\begin{array}{c|cc|cc}
+ \text{点}&\operatorname{rank}J\text{ の下界}&\det J_{\rm minor}\bmod101
+ &\operatorname{rank}D\text{ の下界}&\det D_{\rm minor}\bmod101\\\hline
+ \pi_{1,0}&68&43&16&97\\
+ 2\pi_{-1/2,1}&68&55&16&45
+\end{array}
+\]
+階数の和は八十四なので、両階数は有理数上でも正確に確定する。
+実際の族の像の局所次元と全接空間次元が十六で一致するから、
+両点の全Poisson局所環は正則であり、表示した既約閉包は既約成分である。
+軌道方向の行列には、それぞれ十四次、十五次の非零小行列式がある。
+軌道次元の上界も明示する。$k=0$ の全族では、独立な二つの場
+\[
+ Z_1=a\partial_a-b\partial_b+d\partial_d,\qquad
+ Z_2=c\partial_c+d\partial_d
+\]
+が $[Z_i,\pi_{r,0}]=0$ を満たす。一方 $\pi_{-1/2,1}$ では
+$2Z_1-Z_2$ が非零の安定化子である。
+これらの恒等式も全 $r$ に関して整数上で検証される。
+$\dim G=16$ なので、$G$ 軌道の次元はそれぞれ正確に十四、十五である。
+
+混合係数の二つの対角場は $2r+1\ne0$ で独立であるから、
+$\pi_{r,0}$ の一般混合階数は四であり、左右の支持はそれぞれ
+\[
+ \langle a\partial_a,b\partial_b,\partial_a,\partial_b\rangle,
+ \qquad
+ \langle c\partial_c,d\partial_d,d\partial_c,c\partial_d\rangle
+\]
+である。$r=-1/2$ では混合階数は三であり、左右の支持は
+\begin{equation}\label{eq:product-block-resonant-supports}
+ \mathfrak r_0=\langle a\partial_a+b\partial_b,\partial_a,\partial_b\rangle,
+ \qquad
+ \mathfrak s_0=\langle c\partial_c-d\partial_d,d\partial_c,c\partial_d\rangle.
+\end{equation}
+$\mathfrak r_0$ は可解、$\mathfrak s_0\simeq\mathfrak{sl}_2$ は半単純である。
+後者の三次元表現は $1\oplus2$ であり、$y_0$ 軸を固定する。
+前者も無限遠直線上の点を固定する。
+
+純粋式の斉次化は
+\[
+ x_0(x_1x_2-x_0^2),\qquad
+ y_0\bigl((r+1)y_1y_2+k y_0^2\bigr)
+\]
+である。一般 $\pi_{r,0}$ では後者が三角形、$\pi_{-1/2,1}$ では
+滑らかな二次曲線と割線になる。Pfaffianの非零性は
+\eqref{eq:product-block-pfaffian}から従う。
+
+相異性を確認する。既出の成分で十六次元のものは
+$\mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal L_{CT},\mathcal L_{TC},
+\mathcal A_{MP},\mathcal A_{PM},\mathcal Q_{\rm sr},\mathcal Q_{\rm rs}$
+であり、その混合階数は全て三以下である。従って
+$\mathcal D_x,\mathcal D_y$ はこれらと異なる。
+二つの $\mathcal D$ の内部では、三直線の積となる純粋三次式の条件が閉であり、
+それを満たす因子が異なるため成分は一致しない。
+
+共鳴成分では両純粋式が非零で混合階数は三なので、
+$\mathcal E_{-1},\mathcal L,\mathcal A$ との一致は不可能である。
+さらに、混合支持の全行列が共通不変直線を持つ条件は閉条件である。
+実際、直線 $\ell\in\PP^2$ を加えたincidenceの条件
+$M_i\ell\subset\ell$ は閉で、$\PP^2$ からの射影は固有である。
+\eqref{eq:product-block-resonant-supports}の両支持はこの条件を満たすので、
+二つの共鳴成分の全体で両側に共通不変直線が存在する。
+一方、$\mathcal Q_{\rm sr},\mathcal Q_{\rm rs}$ の一般半単純支持は
+三次元既約表現による主 $\mathfrak{sl}_2$ であり、共通不変直線を持たない。
+これは式\eqref{eq:product-conic-log-supports}の
+$E=\partial_a+2a\partial_b$ が長さ三の冪零Jordan鎖を持つことからも確認できる。
+従って共鳴成分は既出の $\mathcal Q$ と異なる。
+
+$\mathcal D_x^{\rm res}$ と $\mathcal D_y^{\rm res}$ が等しければ、
+各々の稠密な開 $G\times\CC^*$ 軌道が交わるはずである。
+しかし因子交換は\eqref{eq:product-block-resonant-supports}の
+可解支持と半単純支持を交換し、各因子の射影共役では両者を移せない。
+従って二つの共鳴成分も異なる。
+非共鳴成分と共鳴成分は一般混合階数四と三により異なる。
+残る既出成分との相異性は次元による。
+\end{proof}
+
+\begin{proposition}[二枝の交点における全完備局所環]
+\label{prop:product-block-node}
+$p=2\pi_{-1/2,0}$ と置く。全Poisson概型の完備局所環は
+\[
+ \widehat{\OO}_{\Pois(X),p}
+ \simeq\CC[[z_1,\ldots,z_{15},u,v]]/(uv)
+\]
+である。その二つの局所既約成分は正確に
+$\mathcal D_x$ と $\mathcal D_x^{\rm res}$ である。
+交叉は $p$ の近傍で滑らかな十五次元であり、
+$G\times\CC^*$ 軌道はその近傍をなす。同じ結論が因子交換点でも成立する。
+\end{proposition}
+\begin{proof}
+$P=\pi_{0,0}$, $R=\partial_r\pi_{r,0}$,
+$K=\partial_c\wedge\partial_d$ とすると、$p=2P-R$ であり、
+$p+sR$ と $p+tK$ は全てPoissonである。
+整数計算は次の階数と非零小行列式を与える。
+\[
+\begin{array}{c|c|c}
+ \text{行列}&\text{階数の下界}&\text{小行列式}\bmod101\\\hline
+ J_p&67&78\\
+ D_{G\times\CC^*}(p)&15&28\\
+ (D_{G\times\CC^*}(p),R,K)&17&73\\
+ (J_p,[R,K])&68&55
+\end{array}
+\]
+第三行の全列は $\ker J_p$ に入るので、$\operatorname{rank}J_p=67$ であり、
+十七方向は全接空間を張る。第四行は、二次障害
+$[R,K]$ の $\operatorname{coker}J_p$ における類が非零であることを意味する。
+前定理の独立な二つの安定化子 $Z_1,Z_2$ は $p$ も固定するので、
+$G\times\CC^*$ 軌道の次元は十五以下であり、第二行と合わせて十五に確定する。
+従って十五軌道方向は独立であり、$R,K$ はその商で独立である。
+
+以下、計算から完備局所環を決定する論理を明示する。
+Jacobi方程式の独立な六十七の一次部分を選び、形式的陰関数定理で消去する。
+その六十七式の零点は、$p$ を含む十七次元の形式的に滑らかな空間 $H$ となる。
+残る全Jacobi方程式が定めるイデアルを $I\subset\widehat\OO_{H,p}$ とする。
+十五の独立な軌道方向と $s$ 方向、または $t$ 方向から得られる実際の族は、
+$H$ 内の十六次元の滑らかな形式部分空間を与える。
+それぞれのパラメーター写像は接空間に単射であるため、
+形式的逆関数定理によりその像は滑らかな形式的超曲面である。
+両超曲面の接空間は十五の軌道方向だけを共通部分とし、
+和は $T_pH$ 全体である。
+
+従って $H$ の形式座標を変えて、二つの像のイデアルを
+$(u)$ と $(v)$ にできる。全Poisson方程式は両方の実際の族上で零になるから
+\[
+ I\subset (u)\cap(v)=(uv)
+\]
+である。二次障害 $[R,K]\notin\operatorname{im}J_p$ は、
+残る方程式の少なくとも一つが非零の $uv$ 二次項を持つことを意味する。
+その方程式は $uv$ で割り切れるので $uv$ と単元の積となり、
+逆の包含 $(uv)\subset I$ を得る。従って $I=(uv)$ である。
+
+二つの実際の族はそれぞれ既約成分 $\mathcal D_x$ と
+$\mathcal D_x^{\rm res}$ に含まれ、両者の次元は十六である。
+よって二つの局所枝を正確に同定できる。
+交叉の次元は十五であり、その接空間を十五次元の軌道方向が張るから、
+軌道は交叉の局所近傍を与える。
+\end{proof}
+
+\begin{proposition}[非対数性と一次二次行列式ゲージの範囲]
+\label{prop:product-block-degree-one}
+$L=\begin{pmatrix}a&1\\1&b\end{pmatrix}$ と置く。
+式\eqref{eq:product-block-family}の接続は、アフィン座標 $(c,d)$ に作用する
+二次正方行列として
+\begin{equation}\label{eq:product-block-connection}
+ \Omega_{\rm aff}=L^{-1}dL+rI_2\,d\log f
+ =\frac1f\begin{pmatrix}
+ (r+1)b\,da+ra\,db&-db\\
+ -da&rb\,da+(r+1)a\,db
+ \end{pmatrix}
+\end{equation}
+と書ける。跡零三次行列への持ち上げは
+\[
+ \Omega=\operatorname{diag}(0,\Omega_{\rm aff})_0
+ =\operatorname{diag}\left(
+ -\frac{2r+1}{3}d\log f,\quad
+ L^{-1}dL+\frac{r-1}{3}I_2d\log f\right)
+\]
+であり、二次曲線 $\{f=0\}$ に非対数的である。
+その正の二次曲線meridianの射影モノドロミーは
+\[
+ [T]=[\operatorname{diag}(1,e^{-2\pi ir},e^{-2\pi ir})]
+\]
+である。従って一般の $r$ で $T^2$ は二つの固有値を持つ。
+
+さらに、$M$ が $a,b$ に関する一次以下の $2\times2$ 行列で
+$\det M=c(ab-1)$、$c\ne0$ を満たし、接続のアフィンブロックが
+\[
+ M^{-1}dM+rI_2d\log f
+\]
+の形であると仮定する。この範囲では、第二因子の定数座標変更により
+\eqref{eq:product-block-connection}へ移る。
+したがって、この仮定を満たす全Poisson構造は
+命題\ref{prop:product-block-jacobi}の二枝によって尽くされる。
+\end{proposition}
+\begin{proof}
+$\det L=f$ なので、直接微分により
+$L^{-1}dL=f^{-1}\begin{pmatrix}b\,da&-db\\-da&a\,db\end{pmatrix}$
+を得る。Maurer--Cartan等式と $d(d\log f)=0$ によって接続は平坦である。
+式の $da,db$ 係数は正確に $v/f,-u/f$ の線型作用を与える。
+
+$df\wedge\Omega$ の極を調べると、中心成分は消え、二次ブロックの分子を
+$f=0$ へ制限した行列は
+\[
+ \begin{pmatrix}-1&-b\\a&1\end{pmatrix}\,da\wedge db
+\]
+であり零ではない。従って $\Omega$ は二次曲線に対数的ではない。
+アフィンブロックの水平基本解は $L^{-1}f^{-r}$ であるから、
+射影モノドロミーの表示を得る。$T^2$ に二つの固有値がある条件は
+$e^{-4\pi ir}\ne1$ である。
+
+最後の尽性の仮定を確認する。$M$ を斉次化し、定数倍を吸収して
+\[
+ M_h=x_0A+x_1B+x_2C,\qquad \det M_h=x_1x_2-x_0^2
+\]
+とする。$B,C$ は階数一であり、$x_1x_2$ の係数が非零なので、
+両者の像と核はそれぞれ異なる。定数の左右変換により
+$B=\operatorname{diag}(1,0)$、$C=\operatorname{diag}(0,1)$ とできる。
+$A=\begin{pmatrix}p&q\\s&t\end{pmatrix}$ と置くと、
+$x_0x_1,x_0x_2,x_0^2$ の係数比較は $p=t=0$, $qs=1$ を与える。
+$B,C$ を保つ対角の左右変換により $q=s=1$ とできるので、
+\[
+ M_h\sim\begin{pmatrix}x_1&x_0\\x_0&x_2\end{pmatrix}.
+\]
+定数左変換は $M^{-1}dM$ を変えず、定数右変換はこれを共役するだけである。
+従って主張した範囲で標準形への還元が成立し、
+残る三次式は命題\ref{prop:product-block-jacobi}で既に完全に解いた。
+\end{proof}
+
+\begin{remark}[他の成分への境界と残る問題]
+\label{rem:product-block-boundaries}
+$\pi_{0,0}$ は階数二であり、
+\[
+ \pi_{0,0}=\Gamma\bigl((x_0y_0)\wedge
+           (x_1y_1+x_0y_2)\wedge(x_0y_1+x_2y_2)\bigr)
+\]
+と正確に書ける。従って $\pi_{0,0}\in\mathcal P_{\rm net}$ である。
+この点における全局所分解は、命題\ref{prop:product-block-node}の
+$r=-1/2$ の交点における局所分解とは別問題である。
+
+\texttt{check\_product\_block\_connections.py} は二パラメーター全体の
+Jacobi式とPfaffian、二つの成分性の $68/16$ 証明書、
+交点の $67/17$ 証明書と非零二次障害を整数上で再生成する。
+上の一次行列式ゲージの尽性は仮定を限定した結果であり、
+高次数の有理ゲージを持つ一般の定数 $2+1$ ブロックの尽性は未解決である。
+これらの構成および局所結果の文献上の新規性は未確認である。
+\end{remark}

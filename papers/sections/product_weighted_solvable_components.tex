@@ -1,0 +1,136 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.21. 主冪零方向を含む可解支持の二成分。
+\subsection{主冪零方向を持つ可解支持の成分}
+\label{sec:product-weighted-solvable-components}
+
+両支持が可解であることと混合階数だけでは、成分は決まらない。
+第一支持の導来イデアルに主冪零行列を許すと、さらに二つの成分が得られる。
+\[
+ \begin{aligned}
+ H&=a\partial_a-b\partial_b,&
+ K&=c\partial_c+3d\partial_d,\\
+ E&=2\partial_a-(ab\partial_a+b^2\partial_b),&
+ N&=c^2\partial_c+cd\partial_d,\\
+ F&=b\partial_a,& P&=c\partial_d
+ \end{aligned}
+\]
+と置く。
+\begin{theorem}[主冪零方向を含む可解支持の二成分]
+\label{thm:product-weighted-solvable-components}
+大域双ベクトル場
+\begin{equation}\label{eq:product-weighted-solvable-point}
+ \upsilon_x=2(ab-1)\partial_a\wedge\partial_b
+           -2cd\partial_c\wedge\partial_d
+           -H\wedge K+E\wedge N+2F\wedge P
+\end{equation}
+はPoissonである。$\upsilon_y=\sigma_*\upsilon_x$ と置くと、
+\[
+ \mathcal U_x=\overline{(G\times\CC^*)\cdot\upsilon_x},\qquad
+ \mathcal U_y=\overline{(G\times\CC^*)\cdot\upsilon_y}
+\]
+は相異なる十六次元被約既約成分であり、
+それぞれ $\upsilon_x,\upsilon_y$ で全Poisson概型は滑らかである。
+一般Poisson階数は四、一般混合行列階数は三、一般 $G$ 軌道は十五次元である。
+$\mathcal U_x$ の一般純粋零三次曲線の型は二次曲線と割線／三角形であり、
+$\mathcal U_y$ では因子の順序が逆になる。
+一般退化因子の既約因子の双次数はそれぞれ
+\[
+ (0,1),(1,1),(2,1),\qquad (1,0),(1,1),(1,2)
+\]
+である。両成分は $\mathcal T_x,\mathcal T_y$ とも異なる。
+\end{theorem}
+\begin{proof}
+各ベクトル場は射影平面上で大域的である。
+\texttt{check\_product\_weighted\_solvable\_components.py} は
+式\eqref{eq:product-weighted-solvable-point}の全Jacobi係数を整数上で零と確認する。
+$G$ 作用およびスカラー倍を実際の族として用いると、その微分 $D$ は全Jacobi微分 $J$
+について $JD=0$ を満たす。同じコードはこの積を整数上で確認し、mod $101$ で
+\[
+ \begin{array}{c|cc}
+   &\det J_{68}&\det D_{16}\\\hline
+ \upsilon_x&97&1\\
+ \upsilon_y&23&55
+ \end{array}
+\]
+となる小行列を再生成する。従って各点の接空間次元は正確に十六であり、
+既約な $G\times\CC^*$ 軌道閉包も十六次元である。
+よって各点で全概型は滑らかで、その軌道閉包は唯一の通過成分となる。
+$[h_x+h_y,\upsilon_x]=0$ と群作用微分の十五次非零小行列により、
+$G$ 軌道次元は正確に十五である。
+
+左右の混合支持は $\langle H,E,F\rangle$ と $\langle K,N,P\rangle$ であり、
+三つの外積の係数行列は可逆なので混合階数は三である。
+これらの括弧は
+\begin{align*}
+ [H,E]&=-E,&[H,F]&=-2F,&[E,F]&=0,\\
+ [K,N]&=N,&[K,P]&=-2P,&[N,P]&=0.
+\end{align*}
+従って双方とも可解である。射影行列を用いれば
+\[
+ \widehat E=2E_{10}+E_{02},\qquad \widehat F=E_{12},
+ \qquad \widehat E^2=2\widehat F\ne0,
+ \qquad \widehat E^3=0,
+\]
+なので、第一支持の導来イデアルは主冪零行列を含む。
+一方、第二支持の導来イデアルは $-E_{01},E_{21}$ で張られ、全元が平方零である。
+
+直接計算から
+\begin{equation}\label{eq:product-weighted-solvable-pfaffian}
+ \operatorname{Pf}(\upsilon_x)
+ =2c(bc-1)(2abd-b^2c-2d)
+\end{equation}
+を得る。従って一般Poisson階数は四である。
+純粋三次形式は $2x_0(x_1x_2-x_0^2)$ と $-2y_0y_1y_2$ だから、
+主張した曲線型を持つ。特に第二純粋三次式が三つの一次式に分解する閉条件により、
+$\mathcal U_x$ と $\mathcal U_y$ は相異なる。
+
+式\eqref{eq:product-weighted-solvable-pfaffian}の斉次化は
+\[
+ 2y_1(x_2y_1-x_0y_0)
+ \bigl(2(x_1x_2-x_0^2)y_2-x_2^2y_1\bigr).
+\]
+第二因子は階数二の双一次形式なので既約である。
+第三因子は $y_1,y_2$ について一次で、その二係数
+$-x_2^2,2(x_1x_2-x_0^2)$ は互いに素なので、Gaussの補題により既約である。
+これで三因子の双次数が従う。
+特に $\upsilon_x$ の退化因子は双次数 $(1,0)$ の因子を持たず、
+$\upsilon_y$ の退化因子は $(0,1)$ の因子を持たない。
+一方、$\mathcal T_x,\mathcal T_y$ の稠密軌道では両方の型の因子を持つ。
+指定次数の因子を持つ形式の集合は、射影空間どうしの乗法写像の像なので閉である。
+従って $\mathcal U_x,\mathcal U_y$ は $\mathcal T_x,\mathcal T_y$ と一致しない。
+\end{proof}
+
+\begin{proposition}[可解支持の区別と他の十六次元成分の除外]
+\label{prop:product-weighted-solvable-distinction}
+$\mathcal U_x,\mathcal U_y$ は、一般混合階数二以下の十六次元成分、
+一方の純粋成分が恒等的に零の十六次元成分、一般混合階数四の成分、
+および一方の混合支持が一般に $\mathfrak{sl}_2$ となる成分と異なる。
+$\mathcal T$ 型と $\mathcal U$ 型の可解支持は、Lie代数としても異なる。
+\end{proposition}
+\begin{proof}
+混合階数の閉上界と純粋成分の零条件により、最初の三種類を除ける。
+両 $\mathcal U$ 型支持は共通完全旗を持つ。
+実際、第一の行列表示は
+$\langle e_1\rangle\subset\langle e_1,e_0\rangle$ を保ち、
+第二は $\langle e_0\rangle\subset\langle e_0,e_2\rangle$ を保つ。
+混合階数三の開集合上で左右の支持は正則に回収され、
+共通完全旗の存在は旗多様体の射影性によって閉条件となる。
+$\mathfrak{sl}_2$ の三次元既約表現と $1\oplus2$ 表現はどちらも完全旗を保たないので、
+これらの支持を持つ成分とは一致しない。
+
+最後に、ここに現れる可解Lie代数の導来イデアルは二次元可換である。
+一次元商の非零元がその導来イデアルに作用する固有値の順序なしの比は、
+商の生成元のスカラー倍を除いて内在的である。
+$\mathcal T$ 型の二支持では重みは $(-1,1),(-1,-1)$、
+$\mathcal U$ 型では $(-1,-2),(1,-2)$ である。
+例えばスカラー倍と交換に不変な量
+$(\lambda_1+\lambda_2)^2/(\lambda_1\lambda_2)$ はそれぞれ
+$0,4$ と $9/2,-1/2$ となるので、これら四つの支持は互いに同型でない。
+\end{proof}
+
+\begin{remark}
+以上は全Poisson概型における成分の主張であり、
+半単純対称性の切片だけにおける成分次元の計算ではない。
+全Jacobi微分と実際の群軌道微分を使う点が必要である。
+構成と成分認定の文献上の新規性は未確認である。
+\end{remark}
