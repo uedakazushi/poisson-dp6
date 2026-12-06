@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.11. 固定三次形式上の楕円パラメーター曲線。
+% 2026-12-06 / v0.12. 固定三次形式上の楕円パラメーター曲線。
 \subsection{固定三次形式上の楕円曲線と二つの不変量}
 \label{sec:product-elliptic-moduli-curve}
 
@@ -54,7 +54,8 @@ $Z$ は楕円曲線である。さらに次数の積が三となる有限写像
 \]
 は滑らかな楕円曲線である。
 従って二つの次数は $(1,3)$ または $(3,1)$ である。原点を選べばこれらは同種写像となる。
-どちらになるか、また全ファイバーの商がこの成分だけで尽くされるかは未決である。
+次数は命題\ref{prop:product-relative-quotient-identification}で $(3,1)$ と決定する。
+全ファイバーの商がこの成分だけで尽くされるかは未決である。
 \end{proposition}
 \begin{proof}
 三次曲線 $E$ の偏導関数を同時に零とする条件は、
@@ -165,9 +166,261 @@ $UV=z_0$ を満たす三つの原像は上の作用の一軌道なので、
 滑らかな射影モデルは同型である。
 \end{proof}
 
-\begin{remark}[残る同定問題]
-$E$、その位数三の商 $C_{m,k}$、およびPoisson構造の商 $Z$ を区別する。
-上の命題は $Z$ が楕円曲線であることを示すが、
-$C_{m,k}\to Z$ の次数、固定三次形式上のファイバーの幾何的既約性、
-$Z$ のPicard群による自然な記述はまだ決定していない。
+\begin{proposition}[相対商の同定]
+\label{prop:product-relative-quotient-identification}
+命題\ref{prop:product-elliptic-parameter-curve}の一般の固定三次形式に対し、
+$C_{m,k}\to Z$ の次数は三であり、
+$Z\to E_{\mathrm{inv}}$ は同型である。
+従って明示族が支配するファイバー成分 $F_E$ の
+$\mathrm{PGL}_{3,x}$ 有理商の滑らかな射影モデルは $E_{\mathrm{inv}}$ である。
+\end{proposition}
+\begin{proof}
+$C_{m,k}$ 上で $z=w/(m-\lambda)=\lambda t$ と置くと、その函数体は
+\[
+ k=(m-\lambda)(z-3\lambda)(z+3\lambda)
+\]
+で表示される。以下では
+\[
+ r=m-\lambda,\qquad p=z-3\lambda,\qquad h=z+3\lambda
+\]
+と略記する。変換
+\[
+ \tau(\lambda,z)=
+ \left(m-\frac\lambda2+\frac z6,
+       3m-\frac{9\lambda}2-\frac z2\right)
+\]
+は
+\[
+ (r,p,h)\longmapsto(-p/6,-h,6r)
+\]
+を与えるから $rph=k$ を保ち、$\tau^3=1$ である。
+これは滑らかな射影モデルの位数三の自己同型へ延長する。
+$u=2m-3\lambda$ と置けば
+\[
+ (u,z)\longmapsto\left(-\frac{u+z}{2},\frac{3u-z}{2}\right),
+ \quad
+ \mathsf X=3u^2+z^2-9m^2,
+ \quad
+ \mathsf Y=z(z^2-9u^2).
+\]
+従って $\mathsf X,\mathsf Y$ はともに $\tau$ 不変である。
+既に $C_{m,k}\to E_{\mathrm{inv}}$ の次数は三と分かっているので、
+その一般ファイバーは $\tau$ の一軌道である。
+
+次に、$\tau$ で移る三点が第一因子の座標変更によって同じPoisson構造を与えることを示す。
+固定三次形式上に正規化された混合行列を $R$ とする。
+第 $j$ 列を $\mathfrak{sl}_3$ の行列
+$A_j=\sum_iR_{ij}M_i$ と読み、
+\[
+ H=\operatorname{diag}(1,1,6/(t+3)),\qquad S_j=HA_jH^{-1}
+\]
+と置く。この同時共役は第一因子の射影座標変更である。
+二行列
+\[
+ L=\begin{pmatrix}
+ 0&0&-p/\beta\\ h&0&0\\0&-6r&0
+ \end{pmatrix},\qquad
+ G=\begin{pmatrix}
+ 0&-1&0\\0&0&1\\-\beta&0&0
+ \end{pmatrix}
+\]
+を用いると、全八列は次のように表示される。
+\[
+ (S_0,S_1,S_2,S_3,S_4,S_5,S_6,S_7)
+ =(-LG-2mI,\ GL+2mI,\ L,\ G,\ L^2,\ -G^2,\ LG^2,\ GL^2).
+\]
+これは前命題の正規化
+$\xi=-6/(\beta(t+3))$、$\eta=((m-\lambda)/\lambda)/\xi$、
+$(c,d)\mapsto(c,-\beta d/(6\lambda))$
+を元の族へ代入して得られる恒等式である。
+
+$G^3=\beta I$ であり、$\beta\ne0$ だから $G$ は可逆である。
+上の $(r,p,h)$ の変換から直ちに
+\[
+ L(\tau(\lambda,z))=G L(\lambda,z)G^{-1}
+\]
+を得る。$G$ は定数なので、八つの $S_j$ 全てが同じ $G$ で同時共役される。
+元の $A_j$ については $H(\tau(\lambda,z))^{-1}GH(\lambda,z)$ による同時共役となる。
+純粋第一成分は零、純粋第二成分は固定された $B_E$ なので、
+これはPoisson構造全体の $\mathrm{PGL}_{3,x}$ による同値である。
+これらの等式はパラメーターの稠密開集合で成立すればよく、
+表示の分母が零となる点は有理商の函数体に影響しない。
+
+従って $C_{m,k}\dashrightarrow Z$ は $\tau$ 不変であり、
+$C_{m,k}/\langle\tau\rangle=E_{\mathrm{inv}}$ を経由する。
+前命題で二つの写像の次数の積は三と分かっているので、
+$C_{m,k}\to Z$ の次数は三、$Z\to E_{\mathrm{inv}}$ の次数は一である。
+滑らかな射影曲線の次数一の射は同型である。
+
+\texttt{check\_product\_relative\_quotient.py} は、元の多項式Poisson族からの
+八行列の導出、$\tau^3=1$、$rph$ と二つの不変量の不変性、
+全八行列の同時共役を、有理函数の恒等式として厳密に再現する。
+\end{proof}
+
+\begin{remark}
+この命題は、$F_E$ の有理商の同定を解決する。
+固定三次形式上のファイバー全体の幾何的既約性は別の問題であり、ここでは仮定しない。
+二行列表示は $G^3=\beta I$、$L^3=(6k/\beta)I=-\gamma I$ を満たす。
 \end{remark}
+
+
+
+\begin{corollary}[零三次曲線との同型]
+\label{cor:product-relative-zero-cubic}
+前命題の $Z$ は零三次曲線 $E$ と同型である。
+さらに $E$ と $E_{\mathrm{inv}}$ の間に、次の明示的な射影同型がある。
+$b_1^3=\beta$, $b_2^3=\gamma$ を選び、$\alpha=b_1b_2$,
+$D=4m^3+3k$ とする。
+\begin{align*}
+ T&=2mY_0+\alpha b_1Y_1+\alpha b_2Y_2,\\
+ X_h&=6DY_0-9m^2T,\\
+ Y_h&=9\alpha D(b_1Y_1-b_2Y_2),\qquad Z_h=T.
+\end{align*}
+このとき $[Y_0:Y_1:Y_2]\mapsto[X_h:Y_h:Z_h]$ が求める同型である。
+\end{corollary}
+\begin{proof}
+元の三次形式を $F$、$E_{\mathrm{inv}}$ の同次方程式を
+\[
+ W(X_h,Y_h,Z_h)=Y_h^2Z_h-X_h^3
+ -(162km-27m^4)X_hZ_h^2
+ -(-243k^2+810km^3+54m^6)Z_h^3
+\]
+と書く。表示した線型写像の行列 $M$ について、直接展開により
+\[
+ \det M=-648kD^2,\qquad W(MY)=\det(M)F(Y)
+\]
+を得る。仮定により行列式は非零なので、これは射影同型である。
+第二の恒等式は、零曲線に加えて反標準切断としてのPoisson構造の
+変換係数まで一致することを示す。
+この普遍恒等式も \texttt{check\_product\_relative\_quotient.py} が検算する。
+\end{proof}
+
+\begin{theorem}[固定三次形式上の成分と次数零直線束]
+\label{thm:product-relative-picard}
+命題\ref{prop:product-relative-quotient-identification}の一般の固定三次形式 $B_E$ と
+被約既約成分 $F_E$ を考える。
+正規化された線型行列式表示の空間を
+\[
+ \mathcal D_E=
+ \left\{(L,G)\in\operatorname{Mat}_3(\CC)^2:
+ \det(Y_0I+Y_1G-Y_2L)
+ =Y_0^3+\beta Y_1^3+\gamma Y_2^3-6mY_0Y_1Y_2\right\}
+\]
+とする。このとき次が成立する。
+\begin{enumerate}
+ \item $F_E$ は $\mathcal D_E$ と $\mathrm{PGL}_{3,x}$ 同変に同型である。
+ \item $D(Y)=Y_0I+Y_1G-Y_2L$ の余核から得られる写像は、
+ \[
+  F_E\longrightarrow\operatorname{Pic}^0(E)\setminus\{\OO_E\}
+ \]
+  という $\mathrm{PGL}_3$ 主束である。従って右辺は $F_E$ の幾何商である。
+ \item 商の滑らかな射影モデルと $E_{\mathrm{inv}}$ の同型において、
+ $\OO_E$ はWeierstrass表示の無限遠点に対応する。
+ 混合階数八の部分の商は
+ \[
+  \operatorname{Pic}^0(E)\setminus\operatorname{Pic}^0(E)[3]
+ \]
+  である。残る非零三等分点八個の各々の上には一つの $\mathrm{PGL}_3$ 軌道があり、
+ その混合階数はちょうど七である。
+ $F_E$ の全ての構造は、多様体上での一般Poisson階数が四である。
+\end{enumerate}
+これは $F_E$ という被約既約成分の記述であり、固定三次形式上の
+$\mathcal H_y$ の全ファイバーの幾何的既約性や概型構造は主張しない。
+\end{theorem}
+\begin{proof}
+まず前命題の二行列を用いて直接行列式を展開すると
+\[
+ \det(Y_0I+Y_1G-Y_2L)
+ =Y_0^3+\beta Y_1^3-\frac{6k}{\beta}Y_2^3-6mY_0Y_1Y_2
+ =Y_0^3+\beta Y_1^3+\gamma Y_2^3-6mY_0Y_1Y_2.
+\]
+この恒等式も \texttt{check\_product\_relative\_quotient.py} が元の族から再現する。
+
+任意の $(L,G)\in\mathcal D_E$ を取る。
+$i:E\hookrightarrow\PP^2_y$ として完全列
+\[
+ 0\longrightarrow\OO_{\PP^2}(-2)^{\oplus3}
+ \xrightarrow{D}\OO_{\PP^2}(-1)^{\oplus3}
+ \longrightarrow i_*\mathcal L\longrightarrow0
+\]
+を得る。$E$ は滑らかなので、$D$ の階数は $E$ 上で常に二である：
+もしある点で一以下なら全余因子が消え、$\det D$ の全偏導関数も消えるからである。
+従って $\mathcal L$ は $E$ 上の直線束である。
+上の完全列から
+$\chi(\mathcal L(n))=3n$ と $H^0(E,\mathcal L)=0$ を得る。
+$E$ の種数は一、$\deg\OO_E(1)=3$ なので
+$\deg\mathcal L=0$、$\mathcal L\not\simeq\OO_E$ である。
+
+逆に、$E$ 上の任意の非自明な次数零直線束は
+\cite[Proposition~3.1]{Beauville2000}によってこの形の線型行列式表示を持つ。
+$[1:0:0]\notin E$ なので $Y_0$ の係数は可逆であり、左からその逆行列を掛ければ
+$Y_0$ の係数を $I$ にできる。行列式の $Y_0^3$ 係数も一になるから、
+正規化された行列式は指定した三次形式に正確に一致する。
+同型な余核を持つ二表示は、最小分解の一意性
+\cite[(1.5)--(1.6)]{Beauville2000}により $D'=UDV$ と書ける。
+$Y_0$ の係数を比較すると $UV=I$ であり、これは $(L,G)$ の同時共役である。
+その $\mathrm{PGL}_3$ 固定群は自明である。
+
+この対応は族について代数的であり、
+\cite[Proposition~3.3, Remark~3.4]{Beauville2000}の正規化により
+\[
+ \mathcal D_E\longrightarrow\operatorname{Pic}^0(E)\setminus\{\OO_E\}
+\]
+はエタール位相での $\mathrm{PGL}_3$ 主束となる。
+局所的には直線束の普遍族の最小分解を取り、その二つの階数三の係数束を
+可逆な $Y_0$ 係数で同一視し、共通の基底をスカラー倍を除いて選ぶ構成である。
+従って $\mathcal D_E$ は滑らかな九次元既約多様体である。
+
+次に $\mathcal D_E$ とPoisson構造の成分を同定する。
+行列式の係数比較から
+\[
+ \operatorname{tr}L=\operatorname{tr}G
+ =\operatorname{tr}L^2=\operatorname{tr}G^2
+ =\operatorname{tr}(LG^2)=\operatorname{tr}(GL^2)=0,
+ \qquad\operatorname{tr}(LG)=-6m
+\]
+を得る。従って八行列
+\[
+ (-LG-2mI,\ GL+2mI,\ L,\ G,\ L^2,\ -G^2,\ LG^2,\ GL^2)
+\]
+はいずれも $\mathfrak{sl}_3$ に入り、固定した $B_E$ を加えて
+$H^0(\PP^2\times\PP^2,\wedge^2T)$ の元を定める。
+これを $\Psi(L,G)$ と書く。
+$L,G$ はその混合行列の添字 $2,3$ の列として回復できるので、
+$\Psi$ は閉埋込みである。ここで列の添字は $0,\ldots,7$ である。
+
+前命題の二行列表示から、$F_E$ を定める族とその群軌道は
+$\Psi(\mathcal D_E)$ に含まれる。後者は閉集合なので $F_E$ も含まれる。
+両者は九次元既約多様体だから
+\[
+ F_E=\Psi(\mathcal D_E)
+\]
+となる。この次元議論により、任意の正規化行列式表示から作った八列が
+Poisson構造を与えることも従う。これで第一、第二の主張が得られた。
+
+最後に原点と混合階数を調べる。
+$I_2,I_3$ は $F_E$ 上の正則不変函数なので、幾何商
+$\operatorname{Pic}^0(E)\setminus\{\OO_E\}$ 上の正則函数である。
+一方、前命題の射影モデル $E_{\mathrm{inv}}$ 上では
+$\mathsf X=I_2/8$、$\mathsf Y=3I_3/20$ の極は無限遠点だけである。
+従って射影モデルの同型は $\OO_E$ を無限遠点へ写し、原点を保つ楕円曲線の同型となる。
+既に得た普遍恒等式は、$E_{\mathrm{inv}}:\mathsf Y^2=\mathsf X^3+a_4\mathsf X+a_6$ と書けば
+\[
+ \det R=3\mathsf X^4+6a_4\mathsf X^2+12a_6\mathsf X-a_4^2
+ =\psi_3(\mathsf X)
+\]
+である。平面三次の接線が三重交点を持つ条件を計算すると $\psi_3=0$ であり、
+通常の群法により、これは非零三等分点の条件である。
+また $\psi_3' (\mathsf X)=12(\mathsf X^3+a_4\mathsf X+a_6)=12\mathsf Y^2$ である。
+$\psi_3=0$ と $\mathsf Y=0$ が同時に成立すれば三次多項式が重根を持つため、
+滑らかさに反する。従って零点は八個で、いずれも単純である。
+従って混合階数八の軌跡の商は
+$\operatorname{Pic}^0(E)\setminus\operatorname{Pic}^0(E)[3]$ となる。
+それぞれの非零三等分点の上で混合階数が六以下なら、
+行列式の全一次微分が消える。しかし主束は滑らかであり、
+商曲線上の単純零点の引戻しは単純零因子なので、これは矛盾である。
+従ってその混合階数は七である。
+最後に、$F_E$ の全ての点では純粋第一成分が零で $B_E\ne0$、混合階数は七または八である。
+定理\ref{thm:product-ranktwo-highmixed}より $\pi^2=0$ は不可能なので、
+多様体上の一般Poisson階数は四である。
+\end{proof}

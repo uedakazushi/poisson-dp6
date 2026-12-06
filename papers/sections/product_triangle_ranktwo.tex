@@ -1,0 +1,239 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.12. 両純粋成分を持つ階数二成分と三角形分岐の帰属。
+\subsection{両純粋成分を持つ十九次元の階数二成分}
+\label{sec:product-triangle-ranktwo}
+
+第一平面のアフィン座標を $(u,v)$、第二平面を $(c,d)$ とする。
+$p,q,r,s,t,\kappa\in\CC$ および $Q(v)=p+qv+rv^2$ に対して
+\begin{align}
+ \pi_{p,q,r,s,t,\kappa}={}&
+ uQ(v)\partial_u\wedge\partial_v
+ +s cd\partial_c\wedge\partial_d \notag\\
+ &+\bigl((-t+rv)uc+\kappa(v+d)\bigr)\partial_u\wedge\partial_c
+ -sud\partial_u\wedge\partial_d
+ +Q(v)c\partial_v\wedge\partial_c
+ \label{eq:product-triangle-ranktwo-family}
+\end{align}
+と定める。この六次元線型空間を $L_\triangle$ と書く。
+
+\begin{theorem}[両純粋成分を持つ階数二成分]
+\label{thm:product-triangle-ranktwo-component}
+$L_\triangle$ の全ての元は大域Poisson構造であり、$\pi^2=0$ を満たす。
+群掃引の閉包
+\[
+ \mathcal R_\triangle=\overline{G\cdot L_\triangle}
+\]
+は全Poisson概型の十九次元既約成分で、一般点で滑らかである。
+一般混合階数は四、点ごとの一般階数は二である。
+両純粋成分 $A,B$ は一般に非零で、その零曲線はいずれも三角形である。
+因子交換は $\mathcal R_\triangle$ を保つ。
+この成分は、上で構成した他の十六成分のどれとも異なる。
+\end{theorem}
+
+\begin{proof}
+大域性は次の六つの基底から分かる。$V_i,W_i$ は既定の射影ベクトル場である。
+\begin{align*}
+ F_p&=u\partial_u\wedge\partial_v+V_3\wedge W_0,&
+ F_q&=uv\partial_u\wedge\partial_v+V_1\wedge W_0,\\
+ F_r&=uv^2\partial_u\wedge\partial_v+V_7\wedge W_0,&
+ F_s&=cd\partial_c\wedge\partial_d-V_0\wedge W_1,\\
+ F_t&=-V_0\wedge W_0,&
+ F_\kappa&=V_4\wedge W_2+V_2\wedge W_4.
+\end{align*}
+$u\ne0$ 上で有理ベクトル場
+\[
+ U=u\partial_u-c\partial_c,
+ \qquad
+ V=Q(v)\partial_v-sd\partial_d+
+ \left((-t+rv)c+\frac{\kappa(v+d)}u\right)\partial_c
+\]
+を用いると、\eqref{eq:product-triangle-ranktwo-family}は $U\wedge V$ である。
+直接微分により $[U,V]=0$ なので、Jacobi式と $\pi^2$ はこの稠密開集合で零、
+従って大域的に零である。
+
+認証点を
+\[
+ \nu_3=\pi_{0,0,0,1,3,1}
+ =cd\partial_c\wedge\partial_d
+ +(-3uc+v+d)\partial_u\wedge\partial_c
+ -ud\partial_u\wedge\partial_d
+\]
+とする。この点でのJacobi微分を $J$、上の六つの係数方向と
+十六個の群作用方向を並べた微分を $D$ とすると、整数行列として $JD=0$ であり、
+\[
+ \begin{array}{c|cc}
+  &\text{小行列式の次数}&\text{値 mod }101\\\hline
+  J&65&29\\
+  D&19&21
+ \end{array}
+\]
+を得る。全自己括弧・相互括弧、$JD=0$ と小行列式は
+\texttt{check\_product\_triangle\_ranktwo.py} が標準Pythonのみで再生成する。
+階数の和が八十四なので、両階数は有理数上で正確に六十五、十九である。
+既約な群掃引の局所次元の下界と全概型の接空間次元が一致するため、
+$\nu_3$ は全Poisson概型の滑らかな点で、群掃引の閉包は十九次元既約成分である。
+
+混合テンソルの右支持は常に $\langle W_0,W_1,W_2,W_4\rangle$ に含まれるため、
+混合階数は四以下である。$p=r=0$, $q=s=\kappa=1$ のとき、
+行・列 $(0,1,2,4)$ の四次小行列式は $-1$ なので一般階数は四である。
+純粋第一成分の同次零式は
+$X_1(pX_0^2+qX_0X_2+rX_2^2)$、第二成分は $sY_0Y_1Y_2$ であり、
+$s\ne0$, $q^2-4pr\ne0$ のとき双方は三角形である。
+
+$p=r=0$ の族では、因子交換は
+\[
+ (q,s,t,\kappa)\longmapsto(s,q,-t,-\kappa)
+\]
+として作用する。特に $\nu_3$ の因子交換は
+$\pi_{0,1,0,0,-3,-1}\in L_\triangle$ である。
+従って $\mathcal R_\triangle$ とその因子交換は滑らかな点 $\nu_3$ を共有し、一致する。
+既出の十九次元成分 $\mathcal M,\mathcal H_x,\mathcal H_y$ では
+少なくとも一方の純粋成分が恒等的に零であるのに対し、
+$\mathcal R_\triangle$ では双方が一般に非零なので一致しない。
+他の既出成分とは次元が異なる。
+\end{proof}
+
+\begin{proposition}[三角形の純粋成分を持つ階数二構造の帰属]
+\label{prop:product-ranktwo-triangle}
+$\pi=A+R+B$ は $\pi^2=0$ を満たすPoisson構造とする。
+$A=0$ であり、$B\ne0$ の零曲線が三角形なら
+\[
+ \pi\in\mathcal R_\triangle\cup\mathcal E_{2,x}\cup\mathcal Z_{TT}.
+\]
+因子交換した主張も成立する。
+これはこの条件を満たす全構造の帰属であり、三成分の相互交叉の記述ではない。
+\end{proposition}
+
+\begin{proof}
+$R=0$ の場合は直ちに $\mathcal Z_{TT}$ に属するので、以下では $R\ne0$ とする。
+座標変更と非零スカラー倍により
+$B=cd\partial_c\wedge\partial_d$ としてよい。
+$\pi^2=0$ より $R$ は点ごとに行列階数高々一である。
+補題\ref{lem:product-pointwise-rankone}を適用する。
+同補題の $P,Q$ による第三の型では、
+定理\ref{thm:product-ranktwo-highmixed}の証明と同じJacobi成分から
+$PQ=tI$, $t\ne0$ を得て $R$ は混合階数八の標準Casimirとなり、
+残るJacobi条件が $B=0$ を強制する。これは仮定に反する。
+この議論では第三の型に入った後に混合階数の下界を使わない。
+
+右支持がある放射代数 $\mathfrak h_q$ に含まれる場合を考える。
+$R=\sum_i u_i\otimes v_i$ の右の場は点ごとに従属するので、
+$[R,R]$ の $(1,2)$ 成分は零である。
+従って $[B,R]=0$ であり、右支持の全ての場は $B$ を保つ。
+$B$ を保つ射影場の空間は二次元Cartan代数
+$\mathfrak t_y=\langle c\partial_c,d\partial_d\rangle$ である。
+この二つの場の外積は非零なので、点ごとに従属する部分空間は一次元以下となり、
+$R$ の混合階数は一以下である。
+混合階数一なら $R=u\otimes v$, $v\in\mathfrak t_y$ と書ける。
+第一因子の場 $u$ を正則半単純場で近似し、各場をCartan代数に入れると、
+$B+u\wedge v$ は $\mathcal Z_{TT}$ に属する。
+零の場合も同じ閉包に入る。
+
+残る場合は左支持がある $\mathfrak h_p$ に含まれる。
+適切な第一因子の座標で
+\[
+ \pi=B+\partial_u\wedge(-u h+vV_1+V_2)
+\]
+と書ける。Jacobi条件は
+\[
+ L_hB=0,\qquad L_{V_i}B+h\wedge V_i=0\quad(i=1,2)
+\]
+だから $h=\alpha c\partial_c+\beta d\partial_d$ である。
+$Z_h=\ker(V\mapsto L_VB+h\wedge V)$ と置く。
+既定の八つの射影場に対する作用素の値は順に
+\[
+ -\beta cd,\quad \alpha cd,\quad
+ (1-\beta)d,\quad(\alpha+1)c,\quad
+ (1-\beta)d^2,\quad(\alpha+1)c^2,\quad
+ (\alpha-\beta-1)c^2d,\quad(\alpha-\beta-1)cd^2
+\]
+である。従って共鳴直線は
+\[
+ \beta=1,\qquad\alpha=-1,\qquad\alpha-\beta=1
+\]
+の三本であり、三本の同時交点はない。
+
+共鳴直線上にない $h\ne0$ では $Z_h=\CC h$ なので、既に処理した混合階数一の場合である。
+$h=0$ では $Z_h=\mathfrak t_y$ であり、左の場の支持は
+$\langle\partial_u,v\partial_u\rangle$ となる。
+次の可換な二つの射影場を用いる。
+\[
+ X_1(\varepsilon)=\partial_u+3\varepsilon(u\partial_u+v\partial_v),
+ \qquad
+ X_2(\varepsilon)=v\partial_u-3\varepsilon v\partial_v.
+\]
+$\varepsilon\ne0$ では対応する二行列は可換かつ半単純であり、Cartan代数を張る。
+$B+X_2(\varepsilon)\wedge V_1+X_1(\varepsilon)\wedge V_2$ の
+$\varepsilon=0$ への極限により、この場合も $\mathcal Z_{TT}$ に入る。
+
+三角形の座標置換と全体のスカラー倍は三つの共鳴直線を推移的に置換する。
+例えば $(\alpha,\beta)\mapsto(-\beta,-\alpha)$ と
+$(\alpha,\beta)\mapsto(\alpha,\alpha-\beta)$ がその置換を生成する。
+よって $\beta=1$ としてよい。
+交点を除く場合は
+\[
+ Z_h=\langle h,\partial_c,d\partial_c\rangle.
+\]
+$V_1=A_1h+B_1\partial_c+C_1d\partial_c$、
+$V_2=A_2h+B_2\partial_c+C_2d\partial_c$ と書き、
+$B_1C_2-B_2C_1\ne0$ とする。
+第一因子の射影座標変更
+\[
+ u'=\frac{u-A_1v-A_2}{C_1v+C_2},\qquad
+ v'=\frac{B_1v+B_2}{C_1v+C_2}
+\]
+により
+\[
+ \pi=B+\partial_{u'}\wedge
+ \bigl(-u'h+(v'+d)\partial_c\bigr)
+ =\pi_{0,0,0,1,\alpha,1}\in L_\triangle
+\]
+となる。行列式が零の場合も、係数空間の稠密開集合からの極限なので
+$\mathcal R_\triangle$ に入る。
+
+三つの共鳴直線の交点も三角形の置換で同値なので、
+$(\alpha,\beta)=(-1,1)$ とする。このとき
+\[
+ Z_h=\langle h,\partial_c,\partial_d,d\partial_c,c\partial_d\rangle.
+\]
+$B_\varepsilon=(cd+\varepsilon)\partial_c\wedge\partial_d$ と置くと、
+この五次元空間の全ての $V$ について
+$L_VB_\varepsilon+h\wedge V=0$ が全ての $\varepsilon$ で成立する。
+従って任意の $V_1,V_2\in Z_h$ は同じ式でPoisson族へ持ち上がる。
+$\varepsilon\ne0$ では零曲線は滑らかな二次曲線と割線であり、
+この族は $\mathcal E_{2,x}$ の構成そのものである。
+対応を具体的に確認するには、既出の共鳴対
+\[
+ B_0=c(2d-c^2)\partial_c\wedge\partial_d,
+ \qquad V_0=-2c\partial_c-4d\partial_d
+\]
+を全体に $1/2$ 倍し、$(c,d)\mapsto(d/c,1/c)$ を施せばよい。
+これにより $(B_0/2,V_0/2)$ は
+$((cd-1/2)\partial_c\wedge\partial_d,-c\partial_c+d\partial_d)$ へ写る。
+非零の $\varepsilon$ の違いは $c,d$ の対角座標変更で吸収できる。
+$\mathcal E_{2,x}$ は閉なので $\varepsilon=0$ の全ての元もこの成分に入る。
+これで全ての場合を尽くした。
+\end{proof}
+
+\begin{remark}[もう一つの共鳴成分との明示的な境界]
+\label{rem:product-triangle-minusone-boundary}
+三角形の共鳴直線の通常点 $(\alpha,\beta)=(1/2,1)$ では、
+放射型の全族が $\mathcal R_\triangle$ と $\mathcal E_{-1,x}$ の双方に属する。
+実際、
+\[
+ B_\varepsilon=(cd+\varepsilon c^3)\partial_c\wedge\partial_d,
+ \qquad h=\tfrac12c\partial_c+d\partial_d
+\]
+に対して
+\[
+ Z_{h,\varepsilon}
+ =\left\langle h,\ \partial_c-2\varepsilon c\partial_d,
+ d\partial_c+2\varepsilon(c^2\partial_c+cd\partial_d)\right\rangle
+\]
+は $L_VB_\varepsilon+h\wedge V=0$ を満たす。
+$\varepsilon\ne0$ では既出の $\lambda=-1$ の共鳴族であり、
+$\varepsilon=-1/2$ は既定の共鳴対を全体に $1/2$ 倍したものに一致する。
+任意の $V_1,V_2\in Z_{h,0}$ をこの基底で持ち上げれば、全ての境界点が得られる。
+三角形の座標置換で得られる同値な三つの点についても同様である。
+全成分交叉の尽性はここでは主張しない。
+\end{remark}

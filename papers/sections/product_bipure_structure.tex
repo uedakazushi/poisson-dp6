@@ -1,0 +1,238 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.12. 両純粋成分のある階数二構造の幾何的還元。
+\subsection{両純粋成分が非零の場合の接葉層}
+\label{sec:product-bipure-structure}
+
+\begin{proposition}[接葉層の行列式と半安定性]
+\label{prop:product-bipure-semistable}
+$\pi=A+R+B$ が $\pi^2=0$, $A\ne0$, $B\ne0$ を満たすPoisson構造とし、
+$\mathcal F\subset T_X$ をその像の飽和とする。
+$\mathcal F$ は階数二の反射的接葉層であり、次を満たす。
+\begin{enumerate}
+\item $\det\mathcal F\simeq\OO_X$ であり、$\pi$ は零因子を持たない。
+\item 全ての豊富な偏極 に関して $\mathcal F$ は傾き半安定である。
+さらに次の二つのいずれか一方が成立する：全ての豊富な偏極 に関して安定である、
+または $\mathcal F$ に接する非零大域ベクトル場が存在して全ての豊富な偏極 に関して厳密半安定である。
+\item $U_A=\PP_x^2\setminus\{A=0\}$ 上では、$\mathcal F$ は
+自明な $\PP_y^2$ 束に平坦な正則 $\mathrm{PGL}_3$ 接続を定める。
+因子を交換した主張も成立する。各純粋成分 $A,B$ は、それぞれの平面上の二つの大域ベクトル場の外積として書ける。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+飽和部分層は反射的である。行列式を $\OO(a,b)$ と書く。
+$\pi$ はその非零切断を与えるので $a,b\ge0$ である。
+$A\ne0$ により $\mathcal F\to p_x^*T_{\PP_x^2}$ は一般点で同型であり、
+行列式は $\OO(3-a,-b)$ の非零切断である。従って $b\le0$。
+同様に $B\ne0$ から $a\le0$ を得る。よって $a=b=0$ であり、
+$\pi$ は $\det\mathcal F$ の非零定数切断となる。
+飽和性により $\mathcal F\subset T_X$ は余次元一で部分束なので、
+$\pi$ は $\wedge^2T_X$ の切断としても零因子を持たない。
+
+任意の飽和階数一部分層 $L\subset\mathcal F$ は反射的なので、
+$L=\OO(e,f)$ と書ける。両射影への合成は一般点で非零である。
+Euler列とK\"unneth分解によって
+\[
+ L\longrightarrow p_x^*T_{\PP_x^2}\ne0\Longrightarrow e\le1,\ f\le0,
+ \qquad
+ L\longrightarrow p_y^*T_{\PP_y^2}\ne0\Longrightarrow e\le0,\ f\le1.
+\]
+従って $e,f\le0$ である。$H=sH_x+tH_y$、$s,t>0$ に対して
+\[
+ c_1(L)H^3=3st(et+fs)\le0=\mu_H(\mathcal F)
+\]
+であり、等号は $e=f=0$ の場合に限る。
+等号なら $\OO_X\subset\mathcal F$ が非零大域ベクトル場を与える。
+逆に非零切断を飽和した直線束は有効かつ $e,f\le0$ なので自明であり、
+全ての $H$ に対して厳密半安定となる。このため安定性の二分は $H$ に依存しない。
+
+アフィン座標で
+\[
+ A=f(a,b)\partial_a\wedge\partial_b,
+ \qquad R=\partial_a\wedge U+\partial_b\wedge V
+\]
+と書く。$U,V$ は第二平面の大域射影ベクトル場に値を持つ。
+$\pi^2=0$ は $fB=U\wedge V$ と同値であり、$f\ne0$ 上で
+\[
+ H_a=\partial_a-f^{-1}V,\qquad H_b=\partial_b+f^{-1}U,
+ \qquad \pi=fH_a\wedge H_b
+\]
+となる。$[H_a,H_b]$ は鉛直な場であり、Jacobi条件はこの括弧が
+$\langle H_a,H_b\rangle$ に属することを意味するので、実際に $[H_a,H_b]=0$ である。
+これは $\mathcal F$ による水平分布の平坦性である。
+$U,V$ が第二平面の大域射影場であることから構造群は $\mathrm{PGL}_3$ となる。
+一般の $x_0$ を固定すれば
+$B=f(x_0)^{-1}U(x_0)\wedge V(x_0)$ であり、最後の主張を得る。
+$A$ についても同様である。
+\end{proof}
+
+\begin{remark}
+この命題は安定な分岐の不存在を示していない。
+また各純粋成分が大域外積であることから、積上の $\pi$ 自身が二つの大域ベクトル場の外積であるとは限らない。
+実際、そのような外積の混合階数は二以下であるが、
+定理\ref{thm:product-triangle-ranktwo-component}の一般元では混合階数は四である。
+正則な接葉層を仮定する構造定理を、この特異接葉層へそのまま適用することもできない。
+\end{remark}
+
+\begin{proposition}[反対重みの半単純作用に接する全不変構造]
+\label{prop:product-triangle-invariant-slice}
+$Z=V_0-W_0=a\partial_a-c\partial_c$ とし、
+\[
+ L_Z=\{\pi\in H^0(X,\wedge^2T_X):Z\wedge\pi=0,\ [Z,\pi]=0\}
+\]
+と置く。$L_Z$ は十一次元線型空間で、全ての元がPoissonかつ階数二以下である。
+その全表示は、$Q(b)=q_0+q_1b+q_2b^2$、$T(d)=t_0+t_1d+t_2d^2$、
+双一次式 $L(b,d)=\ell_{00}+\ell_{10}b+\ell_{01}d+\ell_{11}bd$ および $\theta\in\CC$ によって
+\begin{align*}
+ \pi={}&aQ(b)\partial_a\wedge\partial_b+cT(d)\partial_c\wedge\partial_d\\
+ &+\bigl(ac(\theta+q_2b-t_2d)+L(b,d)\bigr)\partial_a\wedge\partial_c
+ -aT(d)\partial_a\wedge\partial_d+cQ(b)\partial_b\wedge\partial_c
+\end{align*}
+である。さらに
+\[
+ \overline{G\cdot L_Z}=\mathcal R_\triangle.
+\]
+従って $\mathcal R_\triangle$ は、この共役型の一径数群に接する不変Poisson構造の閉包として記述できる。
+その一般元に接する大域ベクトル場の空間は一次元であり、$Z$ の直線を一意的に回収できる。
+中心化群を $H=C_G(Z)$ とすると、自然な射
+\[
+ G\times^H L_Z\longrightarrow\mathcal R_\triangle
+\]
+は双有理である。特に $\mathcal R_\triangle$ は有理多様体である。
+一般元の無限小Poisson自己同型の空間も一次元であり、$G$ による有理商の次元は四である。
+\end{proposition}
+\begin{proof}
+$Z$ 不変な純粋第一成分は $aQ(b)\partial_a\wedge\partial_b$、
+純粋第二成分は $cT(d)\partial_c\wedge\partial_d$ に限られる。
+$Z\wedge\pi=0$ の係数を比較すると
+\[
+ R_{bd}=0,\qquad R_{bc}=cQ(b),\qquad R_{ad}=-aT(d)
+\]
+を得る。大域射影場 $V_i,W_j$ の表示により、残る $R_{ac}$ は
+上に表示した形に限られ、全てのパラメーターは独立である。
+具体的には $Q,T$ の各三方向は
+\[
+ \begin{array}{lll}
+ a\partial_a\wedge\partial_b+V_3\wedge W_0,&
+ ab\partial_a\wedge\partial_b+V_1\wedge W_0,&
+ ab^2\partial_a\wedge\partial_b+V_7\wedge W_0,\\
+ c\partial_c\wedge\partial_d-V_0\wedge W_3,&
+ cd\partial_c\wedge\partial_d-V_0\wedge W_1,&
+ cd^2\partial_c\wedge\partial_d-V_0\wedge W_7
+ \end{array}
+\]
+であり、残る五方向は $V_0\wedge W_0$ と
+$V_i\wedge W_j$、$i,j\in\{2,4\}$ である。
+これで全表示と次元十一が従う。
+さらに \texttt{check\_product\_bipure.py} は八十四基底から
+$(Z\wedge\pi,[Z,\pi])$ への整数係数行列を組み立て、
+mod $101$ で一となる七十三次小行列式と、十一個の独立な核ベクトルを検証する。
+
+一般に $Z\wedge\pi=0$ なら関数体上で $\pi=Z\wedge Y$ と書け、
+$[Z,\pi]=0$ は $[Z,Y]\in\CC(X)Z$ を意味する。
+従って $[\pi,\pi]=0$ と $\pi^2=0$ が成立する。
+表示した族では具体的に
+\[
+ Y=Q(b)\partial_b-T(d)\partial_d+
+ \left(c(\theta+q_2b-t_2d)+\frac{L(b,d)}a\right)\partial_c
+\]
+と取ると $[Z,Y]=0$ である。
+
+$Z$ の各因子での半単純共役型は固有空間の次元が $(2,1)$ なので、
+$G$ における中心化群の次元は $4+4=8$ である。
+従って群掃引の次元は $16-8+11=19$ 以下である。
+一方、定理\ref{thm:product-triangle-ranktwo-component}の六次元線型族は $L_Z$ に含まれる。
+その群掃引の閉包は十九次元既約成分なので、
+既約性と次元から両閉包は一致する。
+
+$(q_0,q_1,q_2)=(1,2,3)$、$(t_0,t_1,t_2)=(5,7,11)$、$\theta=29$、
+$(\ell_{00},\ell_{10},\ell_{01},\ell_{11})=(13,17,19,23)$ の点を取る。
+全十六大域ベクトル場から $W\mapsto W\wedge\pi$ への行列に、
+mod $101$ で十七となる十五次小行列式がある。
+既に $Z$ は核に入るので、この点で核は正確に $\CC Z$ であり、
+半連続性から一般点でも同様である。
+$W\mapsto[W,\pi]$ についても同じ次数・値の小行列式があり、
+無限小Poisson自己同型の空間も一般に $\CC Z$ である。
+両証明書は同じスクリプトが再生成する。
+
+$\operatorname{Ad}(g)Z$ の直線は一般の像から回復できる。
+第一因子の単純固有値から重複固有値を引いた値を一と規格化すると、
+$\operatorname{Ad}(g)Z$ 自体が回復できる。従って上の射は一般に一対一であり、
+標数零であることから双有理である。
+$G/H$ は各平面における非incidentな点と直線の対を二組選ぶ空間であり、
+有理な八次元多様体である。その上の階数十一のベクトル束も有理なので、
+$\mathcal R_\triangle$ の有理性が従う。
+最後に一般群軌道の次元は $16-1=15$ なので、有理商の次元は $19-15=4$ である。
+\end{proof}
+
+\begin{proposition}[一般接葉層の明示的分解]
+\label{prop:product-triangle-tangent-resolution}
+命題\ref{prop:product-triangle-invariant-slice}の表示で $Q,T,L$ が全て非零とする。
+$\ell_x=X_1$, $\ell_y=Y_1$ を固定直線の定義式とし、
+\[
+ \widetilde L=\ell_{00}X_0Y_0+\ell_{10}X_2Y_0+
+             \ell_{01}X_0Y_2+\ell_{11}X_2Y_2
+\]
+と置く。このPoisson構造の飽和接葉層 $\mathcal F$ は、次の完全列を持つ。
+\[
+ 0\longrightarrow\OO(-1,-1)
+ \xrightarrow{(\widetilde L,\ell_y,-\ell_x)}
+ \OO\oplus\OO(-1,0)\oplus\OO(0,-1)
+ \longrightarrow\mathcal F\longrightarrow0.
+\]
+従って $c_1(\mathcal F)=0$, $c_2(\mathcal F)=H_xH_y$ であり、
+非局所自由な点の集合は
+\[
+ C=\{\ell_x=\ell_y=\widetilde L=0\}
+ \subset\PP^1\times\PP^1
+\]
+に一致する。一般の $L$ では $C$ は滑らかな双次数 $(1,1)$ の有理曲線である。
+また $H^0(X,\mathcal F)=\CC Z$ である。
+\end{proposition}
+\begin{proof}
+$e_x\in H^0(p_x^*T_{\PP_x^2}(-1,0))$、
+$e_y\in H^0(p_y^*T_{\PP_y^2}(0,-1))$ を、Euler列から得られる
+固定点 $[0:1:0]$ の切断とする。
+選んだアフィン座標では $e_x=\partial_a$, $e_y=\partial_c$ と表示され、
+$Z=\ell_xe_x-\ell_ye_y$ である。
+大域ベクトル場
+\[
+ W=q_0V_3+q_1V_1+q_2V_7+
+   \theta W_0-t_0W_3-t_1W_1-t_2W_7
+\]
+を用いると、表示したPoisson構造は
+\[
+ \pi=Z\wedge W+\widetilde L\,e_x\wedge e_y
+\]
+と書ける。
+\[
+ A_x=\ell_xW+\widetilde L e_y\in H^0(T_X(1,0)),
+ \qquad
+ A_y=\ell_yW+\widetilde L e_x\in H^0(T_X(0,1))
+\]
+と置くと、
+$\widetilde L Z+\ell_yA_x-\ell_xA_y=0$ である。
+従って $(Z,A_x,A_y)$ は、表示した余核 $\mathcal E$ から $T_X$ への射を定める。
+また
+\[
+ Z\wedge A_x=\ell_x\pi,\qquad
+ Z\wedge A_y=\ell_y\pi,\qquad
+ A_x\wedge A_y=-\widetilde L\pi.
+\]
+
+$L\ne0$ だから $\ell_x,\ell_y,\widetilde L$ の共通零点は余次元三の完全交叉である。
+余核 $\mathcal E$ はその外で局所自由であり、
+共通零点では長さ一の自由分解と深さ補題から $S_2$ を満たす。
+三つの成分に共通因子がないため捩れを持たず、従って階数二の反射層である。
+$Q,T\ne0$ より $A,B\ne0$ なので $\pi$ は零因子を持たない。
+上の三外積の等式から $\mathcal E\to T_X$ は一般点で単射であり、
+$\mathcal E$ の捩れのなさにより全域で単射となる。
+余次元一ではその像は $\mathcal F$ と一致する。
+両者は反射層なので $\mathcal E\simeq\mathcal F$ である。
+
+三つの係数のいずれかが単元なら余核は自由であり、
+全てが極大イデアルに属する点ではこの自由分解が極小なので余核は自由でない。
+これにより非局所自由集合はちょうど $C$ となる。
+Chern類は完全列から計算する。
+$H^0(\OO(-1,0))=H^0(\OO(0,-1))=H^1(\OO(-1,-1))=0$ なので、
+大域切断は $\OO$ 成分の $Z$ だけである。
+\end{proof}
