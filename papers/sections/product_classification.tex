@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.27. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.28. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1076,7 +1076,10 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_integral_residual}
 \input{sections/product_trivial_nonreduced}
 \input{sections/product_trivial_conic_residual}
+\input{sections/product_trivial_conic_finite}
 \input{sections/product_integral_residual_degrees}
+\input{sections/product_integral_low_degree}
+\input{sections/product_integral_constant_point}
 \input{sections/product_order_two_finite}
 \input{sections/product_order_two_degenerate}
 \input{sections/product_order_two_pencil_secant}
@@ -1084,6 +1087,7 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_order_two_concurrent}
 \input{sections/product_order_two_nonreduced}
 \input{sections/product_order_two_moving_rankone}
+\input{sections/product_order_two_double_moving}
 
 \begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
@@ -1139,7 +1143,8 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 \item 直線が接線なら、射影モノドロミーは自明、または位数二である。
  位数二の場合の水平残余は二重直線と別の直線であり、
  単純固有値への水平階数一射影は非定数である。
- 自明な場合の水平残余は、滑らかな二次曲線と直線、尖点を持つ被約既約三次曲線、
+ さらに原始重複行 $m$ は一次、単純行 $\ell$ は一次以下である。
+ 自明な場合の水平残余は、滑らかな二次曲線とその接線、尖点を持つ被約既約三次曲線、
  または二重直線と別の直線に限られる。
 \end{enumerate}
 第一・第二因子を交換した場合にも同じ結論が成り立つ。
@@ -1155,16 +1160,47 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 共点三線は定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされた。
 二重線で水平射影が定数なら、
 命題\ref{prop:product-order-two-double-line-constant-projector}により帰属する。
+重複行が定数の場合も定理\ref{thm:product-order-two-double-constant-row-exhaustive}で帰属するので、
+系\ref{cor:product-order-two-double-linear-row-remainder}の二つの次数組だけが残る。
 自明モノドロミーでは、滑らかな三次残余は
 命題\ref{prop:product-conic-line-smooth-residual-exclusion}、
 被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
 三重直線は定理\ref{thm:product-trivial-triple-line-exhaustive}で帰属済みである。
 割線sourceの接線付き二次残余には
 定理\ref{thm:product-trivial-tangent-conic-residual-split}を適用する。
+接線sourceの割線付き二次残余には
+定理\ref{thm:product-trivial-tangent-source-secant-conic}を適用する。
 特異既約残余の不適合な二組は
 定理\ref{thm:product-integral-residual-type-compatibility}で排除した。
 これで列挙した水平曲線型だけが残る。
 因子交換は全ての構成と分類条件を交換する。
+\end{proof}
+
+\begin{corollary}[特異既約水平残余の未分類入力は次数三だけである]
+\label{cor:product-integral-residual-cubic-remainder}
+第一純粋曲線が滑らかな二次曲線 $C$ と直線 $L$ の和で、一般階数四、
+射影モノドロミーが自明、水平残余が特異被約既約三次曲線 $\Gamma$ であるとする。
+その構造が認定済み成分の和に属さなければ、原始展開行列 $N$ は
+\[
+ \deg N=3,\qquad \det N=C^3L^3
+\]
+を満たし、$C,L$ の両方のSmith指数は $(0,1,2)$ である。
+残る入力は $N(L)$ が $\Gamma$ の滑らかな部分を動く場合と特異点である場合の二つであり、
+水平特異点の原始表示 $K$ の次数はそれぞれ三、一である。
+割線sourceと節点残余では、正規化への写像の冪指数は $m=\pm1$ に限られる。
+接線sourceと尖点残余では、その写像は次数一である。
+\end{corollary}
+\begin{proof}
+混合接続が零なら分離成分に属する。非零なら
+定理\ref{thm:product-integral-residual-degree-four}の六Smith入力を使う。
+次数二の $\det N=C^3$ は
+命題\ref{prop:product-integral-degree-two-single-conic-exclusion}で排除した。
+もう一つの次数二入力と次数四の二入力は $K$ が定数であり、
+定理\ref{thm:product-integral-constant-point-exhaustive}により
+$\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x$ に属する。
+従って次数三の二入力だけが残る。
+節点の $m=\pm2$ は命題\ref{prop:product-integral-degree-three-power-two-exclusion}で排除した。
+尖点の次数一は系\ref{cor:product-integral-residual-map-degrees}による。
 \end{proof}
 
 \begin{corollary}[少なくとも四十五の成分]

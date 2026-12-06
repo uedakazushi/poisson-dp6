@@ -1,0 +1,230 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.28. 特異既約水平残余の定数特異点と全二次放射拡張。
+
+\subsection{特異既約水平残余の定数水平点の全帰属}
+\label{sec:product-integral-constant-point}
+
+本節では定理\ref{thm:product-integral-residual-degree-four}の設定を用いる。
+第一純粋曲線は $C+L$、射影モノドロミーは自明、水平残余は節点または尖点を持つ
+被約既約三次曲線であり、混合接続は非零とする。
+次数表で水平特異点 $K$ が定数となる二行を、第二純粋成分まで含めて解く。
+
+\begin{proposition}[次数二の定数水平点は行列式成分に属する]
+\label{prop:product-integral-degree-two-constant-point}
+有限次数表の $\deg N=2$、$\det N=C^2L^2$ の全Poisson構造は
+$\mathcal H_x$ に属し、第二純粋成分は零である。
+\end{proposition}
+\begin{proof}
+系\ref{cor:product-integral-residual-horizontal-point}より、
+$N=\operatorname{adj}D$、$D$ は一次式行列、$\det D=CL$ である。
+水平三次曲線の特異点の代表を $u_*$ とすると $NK=Cu_*$ なので
+$Du_*=LK$ となる。水平座標とtarget座標をそれぞれ定数変換して
+$u_*=K=e_0$ とする。$L=1$ のアフィン表示では
+\[
+ D=\begin{pmatrix}1&\ell\\0&M\end{pmatrix},\qquad
+ \det M=f,
+\]
+ここで $\ell$ は一次式の行、$M$ は $2\times2$ の一次式行列である。
+一次二次行列式表示の定数左右同値
+（命題\ref{prop:product-block-degree-one}と
+定理\ref{thm:product-tangent-scalar-block-exhaustive}の証明）により、
+それぞれのsource型で
+\[
+ M=\begin{pmatrix}a&1\\1&b\end{pmatrix}
+ \quad\text{または}\quad
+ M=\begin{pmatrix}1&a\\a&b\end{pmatrix}
+\]
+としてよい。
+
+定理\ref{thm:product-determinantal-chart}の $\Phi_x(D)$ は、同じ第一純粋成分と
+混合接続 $\Omega=-(dD\,D^{-1})_0$ を持ち、第二純粋成分は零である。
+従って他の許される第二純粋成分 $B$ は、混合場の全てで保存されなければならない。
+$B=\sum_j y_0^j b_{3-j}(y_1,y_2)$ と書き、非零なら最大の $j$ を取る。
+上右の行は $y_0$ の次数を下げるので、$P=dM\,M^{-1}$ としたとき
+最高次数の係数 $b_n$ は
+\[
+ (\operatorname{tr}P)b_n-db_n(Pz)=0,\qquad z=(y_1,y_2)^t
+\]
+を満たす。割線型では $fP_a=\left(\begin{smallmatrix}b&-1\\0&0\end{smallmatrix}\right)$ から
+\[
+ b(b_n-y_1\partial_1b_n)+y_2\partial_1b_n=0.
+\]
+$b$ の係数と定数項を比較すると $b_n=0$ となる。
+接線型では $fP_b=\left(\begin{smallmatrix}0&0\\-a&1\end{smallmatrix}\right)$ から
+\[
+ b_n-(-ay_1+y_2)\partial_2b_n=0
+\]
+となり、$a$ の係数と定数項が同じ結論を与える。
+いずれも矛盾するので $B=0$、従って元の構造は $\Phi_x(D)\in\mathcal H_x$ である。
+\end{proof}
+
+\begin{lemma}[次数四の二次同次部分と全放射拡張]
+\label{lem:product-integral-degree-four-radial-reduction}
+有限次数表の $\deg N=4$、$\det N=C^3L^6$ の場合を考える。
+定数target点を $[e_0]$ とすると、アフィン座標 $z=(c,d)^t$ で
+\begin{equation}\label{eq:product-integral-radial-ansatz}
+ u=u_0-(\mu z)z,\qquad v=v_0-(\nu z)z,\qquad B=B_2+B_3
+\end{equation}
+と書ける。$B_i$ は $z$ に関して次数 $i$ の同次式である。
+$\mu,\nu$ は二つのtarget二次放射場と全八source射影場との積から得られる行で、
+合計十六係数を持つ。
+二次同次のPoisson構造 $(f,u_0,v_0,B_2)$ は、定数座標変更と全体のスカラー倍により
+次の五つの表示で覆われる。
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|c|c|c|c}
+ &f&u_0&v_0&B_2\\\hline
+ D_{\rm s}&ab-1&(2ac+d,ad)^t&(-bc,-c-2bd)^t&-cd\\
+ D_{\rm t}&b-a^2&(c,ac+2d)^t&(3ac+d,bc+3ad)^t&c^2\\
+ W_1&ab-1&(2ac,ad)^t&(-2bc,-bd+c)^t&-2cd\\
+ W_2&ab-1&(2ac,ad)^t&(-2bc,-bd+2ac)^t&-4cd\\
+ W_{\rm t}&b-a^2&(2c,d)^t&(4ac,2ad+c)^t&0
+\end{array}
+\]
+この表では整数共鳴に由来する二次放射項や三次純粋項を捨てていない。
+それらは全て式\eqref{eq:product-integral-radial-ansatz}の未知係数として保持する。
+\end{lemma}
+\begin{proof}
+$K,u_*$ をそれぞれ $e_0$ に取ると、$NK=C^2u_*$ により
+$N$ の第一列は $C^2e_0$ である。
+$L$ のSmith指数が $(0,3,3)$ なら下二行は $L^3$ で割れ、
+$(0,2,4)$ なら $L^2$ で割れる。
+従って $L=1$ では
+\[
+ N=\begin{pmatrix}f^2&h\\0&M\end{pmatrix},\qquad \det M=f,
+\]
+ここで $M$ の原始同次表示は次数一または二である。
+定数点を固定する接続のtarget線型部分は
+\[
+ \Gamma=M^{-1}dM-2I_2\,d\log f.
+\]
+水平三次式を特異点に関して $C_0=y_0Q(z)+R_3(z)$ と書けば、
+残余の二次同次部分は $S_2=Q(Mz)/\det M$ である。
+$Q$ は節点では非退化、尖点では非零の平方である。
+混合場は定数点で消え、$S$ も二位以上で消えるので、$B$ に定数項と一次項はない。
+target次数の最小項をJacobi式で比較すれば、$(f,u_0,v_0,B_2)$ 自体がPoissonである。
+
+$C$ 上の像写像を水平三次曲線の特異点から射影すると非定数である。
+従って二次元の線型接続も $C$ に非対数的である。
+ここで補題\ref{lem:product-squarefree-block-degree}、
+補題\ref{lem:product-square-block-valuation}、および
+定理\ref{thm:product-scalar-block-exhaustive}と
+定理\ref{thm:product-tangent-scalar-block-exhaustive}の証明中の係数比較を用いる。
+それらのモノドロミー条件 $\lambda^2\ne1$ は、定数ブロックと水平二次式の表示を
+導くための条件であり、ここでは二次同次部分から両表示を既に得ている。
+残る次数比較と二次純粋係数の計算は $r=-2\ne0$ にも適用できる。
+一次ゲージは $D_{\rm s},D_{\rm t}$、二次三角ゲージは $W_1,W_2,W_{\rm t}$ を与える。
+平方での定数ゲージは $C$ に対数的なので除かれる。
+全三次式の中で次数二以外の自由項を消すために非整数条件を使うことはなく、
+現在の次数二部分だけを分類している。
+
+定数点を固定する射影場は線型場と二次放射場の和であり、
+残る全混合係数は $\mu,\nu$ の十六係数で尽くされる。
+$B$ の残りは全四係数の $B_3$ である。
+二つの二次放射場の外積は零で、三次双ベクトルに対する二次放射場のLie微分も零なので、
+全Jacobi条件はこの二十未知数に関する線型条件となる。
+\end{proof}
+
+\begin{lemma}[二十係数の全解]
+\label{lem:product-integral-constant-point-extensions}
+前補題の五表示に対する全Poisson拡張は次の表である。
+$\rho,\sigma,\eta,\zeta$ は任意の複素数であり、$W_2$ の行だけは $\rho$ を用いない。
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|c|c|c}
+ &\mu&\nu&B_3\\\hline
+ D_{\rm s}&(2a\eta+\rho,a\zeta+\eta)&(-b\eta-\zeta,-2b\zeta+\sigma)
+   &\eta c^2d+\zeta cd^2\\
+ D_{\rm t}&(-a\zeta+\sigma,-2\zeta)&(-3a\eta-b\zeta+\rho,-3a\zeta+\sigma)
+   &\eta c^3+\zeta c^2d\\
+ W_1&(a\eta+\rho,a\zeta/2+b\rho)&(-b\eta+\zeta/2,-b\zeta/2+\sigma)
+   &\eta c^2d+\zeta cd^2+\sigma d^3\\
+ W_2&(a\eta/2,a\zeta/4)&(a\zeta/2-b\eta/2,a\sigma-b\zeta/4)
+   &\eta c^2d+\zeta cd^2+\sigma d^3\\
+ W_{\rm t}&(\rho/2,(\sigma-3\zeta)/2)&(a\rho+(\sigma-3\zeta)/2,a\sigma+\eta)
+   &\zeta d^3
+\end{array}
+\]
+各行の解空間の次元は順に $4,4,4,3,4$ である。
+$W_2$ の全拡張は可約な水平残余を持ち、本節の仮定から除かれる。
+\end{lemma}
+\begin{proof}
+source射影場を
+\[
+ (a,0),(0,b),(1,0),(0,1),(b,0),(0,a),(a^2,ab),(ab,b^2)
+\]
+とし、その各々に二つの独立な二次放射係数を置く。
+さらに $B_3$ の全四係数を加えてJacobiの全係数を比較する。
+\texttt{check\_product\_integral\_constant\_point.py}は、この二十未知数の
+全線型系を有理数上で解き、表示した全解との一致と階数
+$16,16,16,17,16$ を検証する。
+一般的な係数や非零パラメーターでの標本計算ではない。
+$W_2$ では普遍的に
+\[
+ \Phi=(a^2c+fd)(\eta c^2+\zeta cd+\sigma d^2-4c)
+\]
+となる。targetについて同次化した二因子はいずれも非定数であるから、
+水平三次曲線は被約既約ではあり得ない。
+\end{proof}
+
+\begin{theorem}[定数水平特異点の全帰属]
+\label{thm:product-integral-constant-point-exhaustive}
+本節の仮定に加えて、水平特異点 $[N^{-1}u_*]$ が定数であるとする。
+このときPoisson構造は
+\[
+ \mathcal H_x\ \cup\ \mathcal V_x\ \cup\ \mathcal B_x
+\]
+に属する。より具体的に、次数二の行は $\mathcal H_x$、次数四の行は
+$\mathcal V_x\cup\mathcal B_x$ に属する。
+\end{theorem}
+\begin{proof}
+次数二は命題\ref{prop:product-integral-degree-two-constant-point}による。
+次数四では前二補題の全拡張を調べる。
+
+$D_{\rm s}$ の解空間はアフィン四次元空間なので既約である。
+$\rho=2,\sigma=-1,\eta=\zeta=0$ の点は、
+式\eqref{eq:product-triangle-four-family}の $\nu_1$ を
+target変換 $(c,d)\mapsto(1/d,-c/d)$ で押したものに等しい。
+同様に $W_1$ の四次元解空間の
+$\rho=\sigma=1,\eta=\zeta=0$ は、
+式\eqref{eq:product-borel-secant-family}の $\beta_1$ を
+$(c,d)\mapsto(-c/d,1/d)$ で押したものに等しい。
+この二つの等式は全六双ベクトル係数について上のcheckerで検証する。
+$\nu_1,\beta_1$ は全Poisson概型の滑らかな点で、その唯一の通過成分は
+それぞれ $\mathcal V_x,\mathcal B_x$ である。
+従って既約な全拡張族も、それぞれの成分に含まれる。
+
+接線型を割線型へ変形する。
+$D_{\rm t}$ には二次元ゲージ
+\[
+ M_\epsilon=\begin{pmatrix}b&a\\a&1+\epsilon b\end{pmatrix},\quad
+ f_\epsilon=b+\epsilon b^2-a^2,\quad B_{2,\epsilon}=c^2-\epsilon d^2
+\]
+を使い、スカラー指数 $r=-2$ とする。
+$\epsilon\ne0$ では $D_{\rm s}$ 型、$\epsilon=0$ では $D_{\rm t}$ 型になる。
+もう一方は式\eqref{eq:product-tangent-W-boundary}の $r=-2,q/r=1$、すなわち
+\[
+ f_t=b+t^2b^2-a^2,\qquad p_t=a+tb,\qquad B_{2,t}=-4tcd
+\]
+を使う。$t\ne0$ では $W_1$ 型、$t=0$ では $W_{\rm t}$ 型である。
+これらの二次同次構造は全パラメーターでPoissonであり、全係数で検算する。
+
+各変形に対する全二十拡張係数のJacobi式は、変形パラメーターに多項式的に依存する
+同次線型系である。零での階数は前補題により十六であり、非零での階数も
+割線型の全解により十六である。
+従って零の近傍でその核は階数四のベクトル束をなし、特殊ファイバーの全解は
+割線型の解へ変形できる。具体的には、零で非零な十六次小行列をpivotに取れば、
+残る四変数を自由に保った正則な局所解が得られる。
+これにより $D_{\rm t}$ の全解は $\mathcal V_x$、$W_{\rm t}$ の全解は
+$\mathcal B_x$ に属する。
+$W_2$ は前補題で排除したので、次数四の全場合を尽くした。
+\end{proof}
+
+\begin{remark}[確認状態と残る次数三]
+本節は、次数表の定数水平点に対応する次数二・四の全構造を処理する。
+次数三の移動水平点を同じ議論で尽くしたとはしない。
+第二純粋成分の一意性、全二十係数の線型系、既知成分への二つの座標同定と
+接線型への普遍変形は厳密計算で確認した。
+定数階数の核による特殊ファイバーの全延長と、既約族の一意成分への帰属は本文の証明による。
+形式証明器による検証や文献上の新規性の確定はしていない。
+\end{remark}

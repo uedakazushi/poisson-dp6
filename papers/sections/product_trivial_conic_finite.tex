@@ -1,0 +1,223 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.28. 二次曲線残余の留数の明示的有限化。
+
+\subsection{接線枠の留数と四つの有限入力}
+\label{sec:product-trivial-conic-finite}
+
+命題\ref{prop:product-trivial-secant-conic-frame}の記法を使う。
+第一純粋曲線は滑らかな二次曲線と割線または接線、
+射影モノドロミーは自明、水平残余は滑らかな二次曲線と割線の和とする。
+この節の有限化は初期ゲージの次数に仮定を置かない。
+
+\begin{lemma}[原始行と境界留数の衝突]
+\label{lem:product-trivial-conic-residue-collision}
+式\eqref{eq:product-trivial-conic-finite-frame}で
+$r=(r_0,r_+,r_-)=(0,n,-m-n)$、$\gamma=(k-m)/3$ と置く。
+三つの原始同次行の次数を $d_0=d,d_+,d_-$ とする。
+境界 $C,L$ の一般点で、各行の非零の還元は接続の留数の左固有ベクトルであり、
+対応する固有値はそれぞれ
+\[
+ r_i-\gamma,\qquad -d_i-2r_i+2\gamma
+\]
+である。従って $k>0$ なら
+\begin{equation}\label{eq:product-trivial-conic-explicit-collision}
+ n(n+m)(2n+m)=0.
+\end{equation}
+$l>0$ なら三数 $-d_i-2r_i$ の少なくとも二つが等しい。
+さらに三行の $L$ 上の還元が全て比例するなら、この三数は全て等しい。
+\end{lemma}
+\begin{proof}
+$\det R=c f^k$ なので、接続の表示の跡は $(k-m)d\log f$ である。
+従ってアフィン原始行 $R_i$ は正確に
+\[
+ R_i\Omega-dR_i=(r_i-\gamma)R_i\,d\log f
+\]
+を満たす。$C$ の一般点で $t=f$ を横断変数とする。
+原始性は、行の三係数が全て $C$ で割れることを排除するので、$R_i\bmod t$ は非零である。
+上の等式の $dt$ 係数を $t$ 倍して $t=0$ とすれば、
+$R_i$ が正則であるため $t\,\partial_tR_i$ は消え、主張の固有ベクトル等式を得る。
+接線方向に単純極があっても、この法線方向の係数比較には影響しない。
+三固有値が相異なれば三行は独立となるが、$k>0$ は行列式の還元が零であることを意味する。
+これが式\eqref{eq:product-trivial-conic-explicit-collision}を与える。
+
+$L$ の一般点では、局所自明化における同次行は
+$R_i^{\mathrm{loc}}=x_0^{d_i}R_i$ であり、$f=C/x_0^2$ である。
+従って行のスカラー接続の留数は $-d_i-2(r_i-\gamma)$ となる。
+同次原始性により各還元は再び非零である。
+行列式の消滅、または三行の比例に固有ベクトルの独立性を適用すれば、残りの主張を得る。
+\end{proof}
+
+\begin{theorem}[自明二次曲線残余の四つの必要入力]
+\label{thm:product-trivial-conic-four-inputs}
+上の仮定に加え、接続は $C$ に沿って非対数的とする。
+二接線 $\tau_+,\tau_-$ の交換を許せば、
+式\eqref{eq:product-trivial-conic-finite-frame}の入力は次の四型に限られる。
+\[
+\begin{array}{c|c|c|c|c|c}
+ u&k&m&n&(d,e,l)&(d_0,d_+,d_-)\\\hline
+ 0&3&0&0&\text{従来の次数条件}&\text{和 }2k+l\le9\\
+ 1&2&0&0&\text{従来の次数条件}&\text{和 }2k+l\le9\\
+ 3&1&1&0&(0,2,0)&(0,2,0)\\
+ 4&1&2&-1&(0,3,2)&(0,2,2)
+\end{array}
+\]
+ここで第一、第二行の次数条件は
+$d+e\in\{2,3\}$、$2u\le3e$、$0\le l\le3(d+e-2)$ と
+命題\ref{prop:product-trivial-secant-conic-frame}の因子恒等式である。
+留数についての構成可能性による有限性は、これで明示的な必要候補に置き換わる。
+四型全ての実現、全係数枠の分類、成分帰属を主張するものではない。
+\end{theorem}
+\begin{proof}
+前補題と $m\in\{0,1,2\}$、$n\in\mathbb Z$ により、まず
+\begin{equation}\label{eq:product-trivial-conic-six-residues}
+ (m,n)=(0,0),(1,0),(1,-1),(2,0),(2,-1),(2,-2)
+\end{equation}
+を得る。二接線の交換は $n\mapsto-m-n$ に対応する。
+
+五型のうち $(u,k,m)=(2,1,0)$ を排除する。
+このとき $n=0$ であり、$R$ 自体が有理水平行列である。
+$C$ の一般点で $\operatorname{ord}_C\det R=1$ なのでSmith型は $(0,0,1)$ である。
+正則可逆右因子を除き、$R=G\operatorname{diag}(1,1,t)$ と書く。
+水平三次式を
+\[
+ F(z)=z_0(\kappa z_+z_-+h_0z_0^2),\qquad \kappa h_0\ne0
+\]
+とする。このSmith型では極照合の行列式
+$\beta(\operatorname{diag}(0,0,1),Q_0)$ は零である。
+従って鉛直成分の正則性は $F$ が平面 $\langle Ge_0,Ge_1\rangle$ 上で恒等的に零となることを要求する。
+$F$ の唯一の直線成分は $z_0=0$ なので、この平面は $\ker z_0$ である。
+よって $R$ の第一行 $\ell$ が $C$ で割れ、原始性に反する。
+
+以下、$m>0$ の二型の次数を絞る。
+$w=d+e-2$、$j=\operatorname{ord}_LH=3w-l$、$v_L=3e-2u$ と書く。
+式\eqref{eq:product-trivial-conic-tangent-factor}と原始性から、
+\[
+ \begin{cases}
+ j=v_L,&v_L<2w,\\
+ j=2w,&v_L>2w,\\
+ j\ge2w,&v_L=2w.
+ \end{cases}
+\]
+特に $v_L<2w$ なら、$L$ で最低次の二次式は $\ell^2$ の非零定数倍である。
+従って $\tau_+,\tau_-,\ell$ の三つの非零還元は全て比例する。
+
+$u=4,k=1,m=2$ の場合、$2u\le3e$ と $d+e\le3$ より $e=3,d=0$ である。
+このとき $w=1,v_L=1$ だから $j=1,l=2$ であり、三行は $L$ 上で比例する。
+前補題の三固有値は等しく、その共通値は $-d=0$ である。従って
+\[
+ d_+=-2n,\qquad d_-=4+2n.
+\]
+$n=0$ なら $\ell,\tau_+$ は定数行で、$L$ 上で比例するため全体でも比例する。
+$n=-2$ も $\ell,\tau_-$ について同じ矛盾を与える。
+従って $n=-1$、行次数は $(0,2,2)$ である。
+
+$u=3,k=1,m=1$ の場合は交換により $n=0$ とする。
+$C$ で行列式の付値は一なので、三行の還元の階数は二である。
+$r_0=r_+=0$ と $r_-=-1$ の相違により、$\ell$ と $\tau_+$ は $C$ 上で比例する。
+従って非零の多項式ベクトル $\ell\times\tau_+$ は $C$ で割れ、
+\begin{equation}\label{eq:product-trivial-conic-positive-degree}
+ d+d_+\ge2
+\end{equation}
+となる。$e\ge2$ なので $(d,e)$ は $(0,2),(0,3),(1,2)$ の三候補である。
+
+$(d,e)=(0,2)$ なら $w=l=0$、$d_++d_-=2$ であり、
+式\eqref{eq:product-trivial-conic-positive-degree}は $(d_+,d_-)=(2,0)$ を強制する。
+$(d,e)=(0,3)$ なら $w=1,v_L=3$ なので $j=2,l=1$ である。
+行次数の和と同式から $(d_+,d_-)=(2,1),(3,0)$ だけが残るが、
+どちらも $L$ の三留数 $0,-d_+,2-d_-$ は相異なり、$l>0$ に反する。
+$(d,e)=(1,2)$ なら $w=1,v_L=0$ なので $j=0,l=3$ であり、三行は $L$ 上で比例する。
+留数の一致は $(d_+,d_-)=(1,3)$ を与える。
+しかしこの場合 $\ell\times\tau_+$ は次数二であり、$C$ の非零定数ベクトル倍である。
+これは $L$ の一般点で非零となり、同じ二行の比例に反する。
+従って表の第三行だけが残り、証明を終える。
+\end{proof}
+
+\subsection{接線sourceと割線を持つ水平二次曲線}
+
+\begin{theorem}[接線sourceの割線二次曲線残余の全帰属]
+\label{thm:product-trivial-tangent-source-secant-conic}
+第一純粋成分を $A=(b-a^2)\partial_a\wedge\partial_b$ とする。
+一般階数四、射影モノドロミー自明、水平残余が滑らかな二次曲線と割線の和なら、
+接続は $C$ に沿って対数的である。
+定数射影座標変更と全体の非零スカラー倍により、全て
+\begin{equation}\label{eq:product-trivial-tangent-secant-conic-normalform}
+ \pi=f\,\partial_a\wedge\partial_b
+ -n(f_b\partial_a-f_a\partial_b)\wedge(c\partial_c-d\partial_d)
+ +(\kappa+\lambda cd)\partial_c\wedge\partial_d,
+ \quad f=b-a^2,\quad n\in\mathbb Z,\quad\kappa\lambda\ne0
+\end{equation}
+と書け、全て $\mathcal Z_{CC}$ に属する。
+これは表示の尽性であり、軌道の重複を除いたパラメーター化は主張しない。
+\end{theorem}
+\begin{proof}
+有理水平座標における三次式を $F=z_0(z_1z_2+z_0^2)$ とする。
+二成分の正規化上の双対化一形式は対数微分である。
+実際、二次曲線上で $u=(1,s,-1/s),w=e_2$、直線上で $u=(0,s,1),w=e_0$ とすると、
+\[
+ -\frac{\det(u,u',w)}{dF(u)(w)}\,ds=-\frac{ds}{s},\quad\frac{ds}{s}
+\]
+をそれぞれ得る。二つの節点 $[e_1],[e_2]$ における接錐は
+$Q_1(v)=v_0v_2$、$Q_2(v)=v_0v_1$ であり、方向直線上の一形式も
+\[
+ \frac{\det(e_1,v,dv)}{Q_1(v)}=\frac{ds}{s}\quad(v=(s,0,1)),\qquad
+ \frac{\det(e_2,v,dv)}{Q_2(v)}=-\frac{ds}{s}\quad(v=(s,1,0))
+\]
+となる。
+
+非対数的であると仮定する。一般点での次数付き格子を
+$N=G(s)\operatorname{diag}(1,t^p,t^q)$、$0\le p\le q$ と書く。
+定理\ref{thm:product-trivial-tangent-conic-residual-split}の局所的な場合分けを、
+今の三次式について明記する。
+$p=q=0$ に非対数項はない。
+$p=0<q$ で最初の二列の平面が $F$ に含まれなければ、
+単純極条件は $q=1$ を与えるが、$\beta=0$ と非零の極係数が矛盾する。
+平面が含まれるなら、それは唯一の直線成分の固定平面であり、
+その微分も同じ平面に入るため、非対数項は零となる。
+
+以下 $p\ge1$ とすると $F(u)=0$ である。
+$[u]$ が二次曲線の滑らかな点で直線上にない場合は
+$(p,q)=(1,1),(1,2),(1,3)$ だけが候補となる。
+第三の場合は、低重み係数と極係数の比較からその点での接線が三次式の直線成分になるため不可能である。
+第一、第二の場合は非定数有理写像 $\phi$ に対して
+$\phi^*\omega_F=-\omega_A$ または $-\omega_A/2$ を得る。
+これは補題\ref{lem:product-integral-residual-residue-maps}の滑らかな点での計算であり、
+三次曲線全体の既約性は使わない。
+
+$[u]$ が直線成分の滑らかな点なら、$p=1$、$q\ge1$ である。
+等しい重みの場合は列を選び直して、最初の二列が固定された直線成分を張るようにできる。
+従って $k_{20}=k_{21}=0$ であり、
+$\beta=-qk_{10}y_0^2y_2$ の比較から非定数写像について
+$\phi^*\omega_F=-\omega_A/q$ を得る。
+最後に $[u]$ が節点なら第一列を定数にできるので $k_{10}=k_{20}=0$ である。
+非対数項には $q=p+1$、$k_{21}\ne0$ が必要で、
+極係数は $Q_i(v)y_0y_1^2$ となる。
+同補題の重複度二の点での計算から方向直線への非定数写像 $\psi$ と
+$\psi^*\eta_i=-\omega_A/p$ を得る。これで全ての像と整数指数を尽くした。
+
+接線sourceの正規化上で $\omega_A=-ds$ は完全微分である。
+一方、上に現れた四つの水平一形式は全て $\pm d\log s$ であり、
+非定数有理写像で引き戻すと零点・極のどこかで非零留数を持つ。
+従っていずれの等式も不可能であり、接続は $C$ に沿って対数的である。
+
+補題\ref{lem:product-trivial-log-semisimple}により $\Omega=M\,d\log f$、$S=B$、
+$M$ は半単純である。
+$F$ を保存する跡零行列はちょうど $\CC\operatorname{diag}(0,1,-1)$ である。
+従って $M=n\operatorname{diag}(0,1,-1)$、自明モノドロミーにより $n\in\mathbb Z$ となり、
+式\eqref{eq:product-trivial-tangent-secant-conic-normalform}を得る。
+逆に表示した全構造は平坦性・水平性と $\kappa\lambda\ne0$ により全ての仮定を満たす。
+
+帰属には $f_t=b-a^2+t b^2$ とし、混合項も $f_t$ のHamiltonian場に置き換える。
+この族は全てPoissonであり、一般の $t$ では両純粋曲線が滑らかな二次曲線と割線である。
+従って一般の混合係数で $\mathcal Z_{CC}$ に入り、$n=0$ も混合係数の変形で同じ閉包に入る。
+閉性により元の構造も $\mathcal Z_{CC}$ に属する。
+\end{proof}
+
+\begin{remark}[残る範囲と検証]
+四入力定理の非対数的な枠を実際に解く必要が残るのは割線sourceである。
+接線sourceで水平残余が滑らかな二次曲線と\emph{接線}の和の場合は、上の全帰属定理に含まれない。
+\texttt{check\_product\_trivial\_conic\_finite.py} は六つの留数候補、
+境界次数による二つの正の $m$ の絞り込み、局所極係数、四つの対数一形式、
+無限小安定化代数、正常形と変形の全Jacobi恒等式を厳密に検算する。
+局所格子の尽性、原始性による排除、全枠に対する結論は本文の証明による。
+形式証明器は使用しておらず、先行研究に対する新規性は未確定である。
+\end{remark}

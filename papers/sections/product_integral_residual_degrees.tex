@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.27. 特異既約水平残余の随伴点と原始展開次数。
+% 2026-12-07 / v0.28. 特異既約水平残余の随伴点と原始展開次数。
 
 \subsection{特異既約水平残余に対する次数四の還元}
 \label{sec:product-integral-residual-degrees}
@@ -214,9 +214,12 @@ $\det D=CL$、$\operatorname{adj}D=N$ となり、接続の式も従う。
 \end{proof}
 
 \begin{remark}[有限還元の範囲と検証]
-以上は原始展開行列を仮定なしに次数四まで制限するが、表の各有限多項式系の全解や
-既知成分への全帰属をまだ決定しない。
-一次随伴行列型の接続を得ることと、第二純粋成分まで含めた構造の同定も区別する。
+以上は原始展開行列を仮定なしに次数四まで制限する。
+定理\ref{thm:product-integral-constant-point-exhaustive}は第二純粋成分まで含めて
+定数水平点の次数二・四入力を全帰属し、
+命題\ref{prop:product-integral-degree-two-single-conic-exclusion}は残る次数二入力を排除する。
+従って現在の未知候補は系\ref{cor:product-integral-residual-cubic-remainder}の次数三の二入力である。
+表自体はその還元に必要な境界データを保持する。
 \texttt{check\_product\_integral\_residual\_degrees.py} は一般の局所随伴恒等式、
 節点・尖点の射影の非分岐性を表す非零式、次数不等式からの全整数入力、
 水平点の重みを厳密に検証する。

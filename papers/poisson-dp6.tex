@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.27. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.28. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.27（研究草稿）}
+\date{2026年12月7日 \quad v0.28（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -115,15 +115,21 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 これらを合わせ、割線sourceの位数二モノドロミーを水平残余の全型で尽くす。
 従って割線sourceの未分類モノドロミーは自明に限られる。
 接線sourceの位数二の共点三線も、原始水平行の次数と全アフィン拡張を解いて尽くす。
-この位数二型で残るのは、二重線と別線の残余および非定数水平射影を持つ場合だけである。
+この位数二型の二重線残余では、定数重複行を持つ全構造も尽くす。
+非定数射影を持つ定数重複行の型を三つの半整数指数へ絞り、
+全アフィン拡張と割線sourceへの変形で帰属を示す。
+未分類入力には、重複行が一次、単純行が一次以下という制約が残る。
 自明モノドロミーの三重水平線は全て既知の対数成分へ帰属させ、
 割線sourceで水平残余が滑らかな二次曲線と接線なら分離型であることを示す。
-滑らかな二次曲線と割線の自明残余には、両source型で次数和九以下の原始接線枠を与え、
-非対数部分の留数パラメーターが計算可能な有限集合に属することを示す。
+滑らかな二次曲線と割線の自明残余には、次数和九以下の原始接線枠を与える。
+その原始行の留数と二境界の次数を比較し、非対数入力を四つの明示的な型へ絞る。
+接線sourceのこの残余型は全て対数的であり、既知成分へ帰属することも示す。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
-残る節点・尖点残余の非零接続は原始展開次数二から四の六つのSmith入力へ還元し、
-割線sourceと節点残余の冪写像指数を絶対値二以下に制限する。
-これら有界入力の全解と成分帰属は未完である。
+節点・尖点残余の非零接続を原始展開次数二から四へ還元した上で、
+次数二・四の全入力を帰属または排除する。
+従って未知候補は次数三の二つのSmith入力だけであり、節点残余の冪指数は $\pm1$ に限る。
+一次水平特異点の三係数が独立な場合には、全Jacobi条件を解いて二つの必要正常族も得る。
+次数三の全帰属と、残る接線枠・移動重複行の全解は未完である。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
@@ -364,8 +370,19 @@ $\mathcal D_x^{\mathrm{res}}\cup\mathcal B_y\cup\mathcal C$ である。
 一方、定理\ref{thm:product-integral-residual-degree-four}は、節点・尖点残余の
 原始展開行列自体を次数四以下に制限する。
 その随伴行列で残余の特異点を引き戻し、二つの境界の付値を比較することが要点である。
-系\ref{cor:product-integral-residual-power-two}により節点残余の冪指数も $\pm1,\pm2$ に限られる。
-これらは未解決分岐への必要な有限入力を与えるが、その各入力の存在や全帰属はまだ主張しない。
+定理\ref{thm:product-integral-constant-point-exhaustive}は、定数水平特異点を持つ
+次数二・四入力を全て $\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x$ へ帰属させる。
+整数共鳴を含む全放射拡張を残してJacobi条件を解き、接線型の全拡張を定階数核束により変形する。
+さらに横断方向が移動接線に属する条件から、残る次数二入力と次数三の冪指数二を排除する。
+系\ref{cor:product-integral-residual-cubic-remainder}が未知候補を次数三の二入力、
+節点の冪指数を $\pm1$ へ絞る。
+命題\ref{prop:product-integral-linear-point-fullrank}は、一次水平点の係数階数三の場合の
+全混合係数とJacobiイデアルを解き、二つの必要正常族を与えるが、その成分帰属は未証明である。
+また定理\ref{thm:product-trivial-conic-four-inputs}は接線枠の留数を四入力へ明示化し、
+定理\ref{thm:product-trivial-tangent-source-secant-conic}は接線sourceの場合を全帰属する。
+定理\ref{thm:product-order-two-double-constant-row-exhaustive}は、位数二二重線の定数重複行を
+無制限の半整数から三指数へ絞って尽くす。
+残る四入力の全行列枠や、次数三の全展開行列と一次重複行の全帰属はまだ主張しない。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2137,17 +2154,23 @@ $I$ と $\operatorname{diag}(1,1,-1)$ だけである。
 接線sourceの位数二の共点三線も
 定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされたので、
 この位数二型には二重線と別線および非定数水平射影の場合だけが残る。
-命題\ref{prop:product-order-two-double-line-finite-input}の六つの行次数型と
-四つの一次行の標準入力から、半整数指数の制限と全Jacobi条件を解く必要がある。
+定理\ref{thm:product-order-two-double-constant-row-exhaustive}は重複行が定数の場合も尽くした。
+従って残る行次数組は $(\deg\ell,\deg m)=(0,1),(1,1)$ である。
+命題\ref{prop:product-order-two-double-line-finite-input}の四つの一次行の標準入力について、
+半整数指数の制限と全Jacobi条件を解く必要がある。
 自明型では全被約三直線と三重線が解決済みであり、
 割線sourceで滑らかな二次残余に接線が付く場合も分離型である。
 従って未知の水平残余は、割線sourceでは滑らかな二次曲線と割線、節点三次、二重線と別線、
-接線sourceでは滑らかな二次曲線と直線、尖点三次、二重線と別線に限られる。
-割線付き二次残余は次数和九以下の接線枠と五つの境界付値型へ還元され、
-非対数な整数留数の集合は有限であるが、その具体的なリストと全解は未計算である。
-節点・尖点残余は原始次数二から四の六つのSmith入力へ還元された。
-水平特異点の原始表示が定数となる次数二・四の入力と、
-次数二の入力に現れる線型随伴行列から着手する。
+接線sourceでは滑らかな二次曲線とその接線、尖点三次、二重線と別線に限られる。
+接線sourceの割線付き二次残余は定理\ref{thm:product-trivial-tangent-source-secant-conic}で処理した。
+割線sourceの割線付き二次残余は次数和九以下の接線枠へ還元され、
+定理\ref{thm:product-trivial-conic-four-inputs}の四つの明示入力だけが残る。
+この四入力の全行列枠と成分帰属は未解決である。
+節点・尖点残余の次数二・四入力は帰属または排除され、
+系\ref{cor:product-integral-residual-cubic-remainder}の次数三の二入力だけが残る。
+一次水平特異点 $K$ の係数階数三の場合は
+命題\ref{prop:product-integral-linear-point-fullrank}の二正常族の成分帰属から進める。
+係数階数二の一次 $K$ と、次数三の $K$ を持つもう一方の入力も未解決である。
 接続の行列表示だけから第二純粋成分の適合や既知成分への帰属を結論しない。
 接線sourceの接線付き二次残余、自明型の二重線、他の共鳴対称性切片も残る核心である。
 既約純粋三次の次数三以下というゲージ上界は、
