@@ -1,6 +1,6 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-06 / v0.17。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-06 / v0.18。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
@@ -375,6 +375,21 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 三次接続の行列表示にはBuchweitz–Pavlov, *Moore matrices and Ulrich bundles on an elliptic curve*, Enseign.Math.(2)70(2024),1–24、DOI10.4171/LEM/1018、arXiv:1511.05502を用いる。[出版社版PDF](https://ems.press/content/serial-article-files/47567)のTheorem A=1.3、Remark1.4(b)、Theorem2.3、§§2.4–2.7を一次資料で確認した。Moore行列の全determinantal表示の被覆、次数9の三倍写像、kernel/cokernelの群法則と−2tの座標式は既知入力である。Poisson族Jの全パラメーター恒等式・成分認定・滑らかな純粋成分の尽性は本文の追加論証であり、これらの文献上の新規性は未確認である。
 
+**鎖モジュライとの比較。** Hua–Polishchuk, *Bosonization of Feigin–Odesskii Poisson varieties*, [arXiv:2306.14719v1](https://arxiv.org/pdf/2306.14719)、§3.3、Lemma3.10・Corollary3.11（pp.14–16）を確認した。固定した線束の二矢印鎖 $s:L_0\to L_1$, $t:L_1\to L_2$ は、次数差が3,3なら二つの非零Homの射影化がP²×P²になる。しかし同論文の標準括弧はこの場合に零であり、Jではない。以下は原論文の式に対する本研究での直接計算である。$A_i=L_iL_{i-1}^{-1}$ とすると、cotangent/tangentの微分とPoisson chain mapは
+
+\[
+ d_C(\alpha,\beta)=(-s\alpha,s\alpha-t\beta,t\beta),\qquad
+ d_T(c_0,c_1,c_2)=(s(c_0-c_1),t(c_1-c_2)),
+\]
+\[
+ \phi^{-1}(\alpha,\beta)=(s\alpha,s\alpha,t\beta),\qquad
+ \phi^0(b_0,b_1,b_2)=(0,tb_1).
+\]
+
+大域的な写像 $h(b_0,b_1,b_2)=(b_1+b_2,b_1+b_2,b_2)$ は $h d_C=\phi^{-1}$、$d_T h=\phi^0$ を満たす。従ってchain mapは零ホモトピックで、古典的な双ベクトルは零である。この確認は式の代入と独立読解によるもので、計算コードや形式証明器の検証ではない。Corollary3.11の隣接矢印への写像の標的は積Poisson構造である。シフトした対象や高階数束による別の実現は、この排除には含まれない。
+
+同著者の *Shifted Poisson structures and moduli spaces of complexes*, [arXiv:1706.09965v3](https://arxiv.org/pdf/1706.09965)、§4 Theorem4.7と§5 Theorems5.1/5.2も確認した。前者はKronecker複体を通した非可換平面上のsheaf、後者は $\mathbb P\operatorname{Ext}^1(\xi,\mathcal O)$ とFeigin–Odesskii括弧を扱う。これらとJの同定には、具体的なモジュライ問題・安定条件・P²×P²との同型と混合括弧の照合が必要であり、未実施である。刊行版の書誌情報はここでは補わず、確認したarXiv版を `references.bib` に明記する。
+
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
 関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。二十二成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
@@ -385,7 +400,9 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 この方法の先行文献候補はRayan, Constructing co-Higgs bundles on CP², arXiv:1309.7014（原著abstract確認）。同論文の中心はSchwarzenbergerのrank2束であり、本研究の自明rank3束に直接の分類定理を与えるとは確認していない。rank2 co-Higgsから射影束Poissonを作る一般構成と、今回のrank3・追加純粋Bの適合条件を区別する。次は特異Bの型ごとに全解とHの境界を比較し、A=B=0のM・Kなどとの接続を詰める。
 
-**次の還元候補（現時点で本文の定理へは昇格していない）。** 節点・尖点を持つ被約既約三次EでもNoriのZ/3と既存の「対数的平坦接続は零」が使える。一般点K=C(E)での旗の次数間隔とfの既約次数3だけを使う部分は、中心モノドロミーとゲージ次数1/2/3への還元を与える見込みである。ただし特異点でのSmith型・部分束性には滑らかな局所座標(t,s)の証明を使えない。正規化上の旗と有限点での余核補正を明示し、d+e=9の比較および像曲線の分類を再検証する必要がある。滑らかな場合のGRRやPicardの議論をそのまま移さない。
+**節点・尖点にも成立する還元。** NoriのZ/3と既存の「滑らかな部分で対数的な平坦接続は零」から中心モノドロミーを得る。E_regでFuchs評価を使い、有限特異点には有理型関数のHartogs延長を適用して有理ゲージを得る。次数上界は一般点K=C(E)での旗の次数間隔と、大域多項式のfによる可除性だけを使うので、ゲージ次数1/2/3、一般Smith型001/011/012へ還元できる。次数三の像直線・接線平面の非定数性も一般点で証明でき、係数行列の線型既約性と他方pureの一意性が従う。次数1はnet、次数2はHである（thm:product-singular-irreducible-rankfour-reduction）。したがって混合非零のrank4でHに属さない分岐は次数三だけである。
+
+**残る有限点の問題。** 特異点でのSmith型・部分束性には滑らかな局所座標(t,s)の証明を使えない。正規化上の旗と有限点での余核補正を明示し、d+e=9に代わる式と像曲線の次数を決める必要がある。特異点での基点の不存在、三次像への埋込み、二つの線型行列への分解、Jの境界による次数三の尽性は未証明である。滑らかな場合のGRRやPicardの議論をそのまま移さない。
 
 ## 三重積の八成分分類の独立監査の範囲
 
@@ -402,6 +419,6 @@ CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by 
 
 ## 確認状態・再現上の制約
 
-Python3.12.16 / SymPy1.14.0。v0.17では `check_product_moore_family.py`、`check_product_cubic_connection_component.py`、`check_smooth_pure_degreeone.py` を実行し全assert成功。Moore族の普遍64係数Jacobi、右Maurer–Cartan恒等式、境界jet、整数JD=0と65/19の非零小行列式、次数一でのco-Higgs排除を確認した。中心モノドロミー、局所graded lattice、三次数への還元、接触旗の次数と分岐、Picardによる分解、他方pureの一意性、全滑らかpureの合成定理は複数の独立読解を経た。Buchweitz–Pavlovの出版社原本も確認した。既存の一般Aに対するtripleline_kernel、doubleline_independent、doubleline_dependent、doubleline_zero_highestの厳密計算、全rank2の独立監査、Druel原本/訂正文・Nori一次資料、他成分の証明書も保持する。以前の実行を今回の再実行とはしない。形式証明器は未使用。TeXの一意ラベル・参照・引用キー・環境・input、Markdownリンク、Pythonの相対importは保存前の静的確認の対象である。
+Python3.12.16 / SymPy1.14.0。三次接続成分の厳密検証として `check_product_moore_family.py`、`check_product_cubic_connection_component.py`、`check_smooth_pure_degreeone.py` を実行し全assert成功。Moore族の普遍64係数Jacobi、右Maurer–Cartan恒等式、境界jet、整数JD=0と65/19の非零小行列式、次数一でのco-Higgs排除を確認した。中心モノドロミー、局所graded lattice、三次数への還元、接触旗の次数と分岐、Picardによる分解、他方pureの一意性、全滑らかpureの合成定理は複数の独立読解を経た。節点・尖点への一般点の還元も独立読解した。Buchweitz–Pavlovの出版社原本も確認した。既存の一般Aに対するtripleline_kernel、doubleline_independent、doubleline_dependent、doubleline_zero_highestの厳密計算、全rank2の独立監査、Druel原本/訂正文・Nori一次資料、他成分の証明書も保持する。以前の実行を今回の再実行とはしない。形式証明器は未使用。TeXの一意ラベル・参照・引用キー・環境・input、Markdownリンク、Pythonの相対importは保存前の静的確認の対象である。
 
-先のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.17の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。
+先のLuaLaTeX実行はformat欠落で本文読込前に停止した。LuaTeX-jaの欠落も確認済み。v0.18の本文組版は未確認で、PDF・SyncTeXは未生成。通常環境のビルド手順はREADME。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。

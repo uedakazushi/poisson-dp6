@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.17. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.18. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月6日 \quad v0.17（研究草稿）}
+\date{2026年12月6日 \quad v0.18（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -73,6 +73,8 @@ $\operatorname{Pic}^0(E)\setminus\{\OO_E\}$ 上の $\mathrm{PGL}_3$ 主束とな
 線型行列式表示への分解を用いて、少なくとも一方の純粋零曲線が滑らかな全構造を
 $\mathcal S,\mathcal P_{\mathrm{net}},\mathcal H_x,\mathcal H_y,\mathcal J$ に帰属させる。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式が特異または零である場合に限られる。
+次数一・二・三への還元と他方の純粋成分の一意性は節点・尖点にも成立し、
+被約既約な純粋曲線と非零混合項を持つ階数四構造の未分類部分を次数三に限る。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
 旗三様体のprimitiveな三族とモノポールの初期構成は既知であり、
@@ -210,6 +212,18 @@ Poisson 構造を構成し、有理関数体上の全 Jacobi 恒等式と整数�
 定理\ref{thm:product-smooth-pure-exhaustive}で滑らかな純粋成分を持つ全構造の尽性を得る。
 三次ゲージの分解で得る余核直線束の関係は
 $\eta^{-1},\eta^2$ であり、非自明な二等分点を排除する。
+次数の制限と他方の純粋成分の一意性は、特異点での格子の型を仮定せず、
+節点・尖点を持つ被約既約三次曲線にも拡張できる。
+定理\ref{thm:product-singular-irreducible-rankfour-reduction}により、
+この範囲の非分離な階数四構造は行列式成分か次数三ゲージに帰着する。
+特異点での零次元補正と次数三分岐の尽性は未解決である。
+関連する楕円 Poisson 構成として、Hua--Polishchuk
+\cite[Theorems~4.7, 5.1, 5.2]{HuaPolishchuk2018}
+は複体モジュライと Feigin--Odesskii 括弧を比較し、
+\cite[Theorem~3.9, Lemma~3.10, Corollary~3.11]{HuaPolishchuk2023}
+は鎖モジュライとその合成写像の Poisson 構造を与える。
+本稿の三次接続成分をこれらの特定のモジュライ問題と同定したわけではなく、
+対象・安定条件・混合括弧の照合は残る。
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
 本稿ではまず、固定した次数6曲面についてpencilによるPoisson延長を直接証明する。
@@ -1952,6 +1966,10 @@ SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の�
 滑らかな構造の帰属も解決した。
 残る核心は、両純粋三次式が特異または零である階数四構造のうち、
 被約だが非SNCまたは重複を持つ退化因子を持つものの分類である。
+片側が節点・尖点を持つ既約三次曲線で混合項が非零なら、
+定理\ref{thm:product-singular-irreducible-rankfour-reduction}により、
+行列式成分以外では次数三・一般 Smith 型 $(0,1,2)$ のゲージだけを調べればよい。
+その特異点での局所格子と、正規化上の旗の次数補正が次の課題である。
 命題\ref{prop:product-casimir-obstruction}の三次障害の全体と、
 Casimir 点を通る全成分も決定する必要がある。
 既に $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ の三成分が通ることは分かっている。
