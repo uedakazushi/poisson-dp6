@@ -113,6 +113,34 @@ def r0_identity():
     print('The resonant r=0 logarithmic point is on the swapped component: exact projective change verified.')
 
 
+def semisimple_boundaries():
+    """Two more boundary points, including exact maps to the open B_y orbit."""
+    row3={0:-2,5:2,10:-1,11:-2,18:1,19:2,29:4,32:2,47:-4,72:-1,79:-1}
+    row4={0:-2,5:2,10:-1,11:1,18:1,19:-1,29:2,69:-1,74:2,79:-1}
+    pi3=p.sum_objects((v,p.BASIS[i])for i,v in row3.items())
+    pi4=p.sum_objects((v,p.BASIS[i])for i,v in row4.items())
+    d3=p.BASIS[83]
+    d4=p.sum_objects([(1,p.BASIS[30]),(1,p.BASIS[44])])
+    for pi,delta in ((pi3,d3),(pi4,d4)):
+        assert not p.jacobi(pi) and not p.jacobi(delta)
+        assert not p.jacobi_derivative(pi,delta)
+    fwd3=[p.variable(1),p.mon((1,0,0,0),Fraction(-1,2)),
+          p.mon((0,0,-1,1),Fraction(-1,2)),p.mon((0,0,-1,0))]
+    inv3=[p.mon((0,1,0,0),-2),p.variable(0),
+          p.mon((0,0,0,-1)),p.mon((0,0,1,-1),-2)]
+    fwd4=[p.variable(1),p.mon((1,0,0,0),Fraction(-1,2)),
+          p.mon((0,0,1,0),Fraction(-1,2)),p.mon((0,0,0,1),-1)]
+    inv4=[p.mon((0,1,0,0),-2),p.variable(0),
+          p.mon((0,0,1,0),-2),p.mon((0,0,0,1),-1)]
+    for n,pi,delta,t,fwd,inv in ((3,pi3,d3,-2,fwd3,inv3),
+                               (4,pi4,d4,-4,fwd4,inv4)):
+        transformed=monomial_change(p.sum_objects([(1,pi),(t,delta)]),fwd,inv)
+        assert p.sum_objects([(-1,transformed)])==swap(family(1))
+        cert=p.analyze('B_y semisimple boundary '+str(n),pi,[pi,delta],17)
+        assert cert[:2]==(67,17)
+    print('Both semisimple slice boundary pencils lie on B_y by exact projective maps.')
+
+
 def main(show=False):
     pi,q=family_parts()
     assert not p.jacobi(pi) and not p.jacobi(q) and not p.jacobi_derivative(pi,q)
@@ -137,7 +165,7 @@ def main(show=False):
     reverse=swap(pt)
     assert p.analyze('B_y open orbit',reverse,[reverse],expected=17,show=show)[:2]==(67,17)
     assert pfaffian(pt)
-    support_check();r0_identity()
+    support_check();r0_identity();semisimple_boundaries()
     print('Full schemes smooth at t0 and t1; mixed rank 4; pure cubics conic + secant.')
     print('Pfaffian = (1+2cd)(a(b-tc)-1)-c(b-tc)^2, universally in t.')
 

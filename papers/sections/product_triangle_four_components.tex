@@ -1,0 +1,94 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.22. 三角形の純粋成分と混合階数四。
+\subsection{三角形の純粋成分と混合階数四を持つ二成分}
+\label{sec:product-triangle-four-components}
+
+$f=ab-1$ と置き、次の一次族を考える。
+\begin{align}
+ \nu_t={}&f\partial_a\wedge\partial_b-cd\partial_c\wedge\partial_d
+ -a\partial_a\wedge(c\partial_c+2d\partial_d)
+ +b\partial_b\wedge(-c\partial_c+d\partial_d)\notag\\
+ &+\partial_a\wedge\bigl(c^2\partial_c+(cd+2)\partial_d\bigr)
+ +\partial_b\wedge(\partial_c+tc\partial_d).
+ \label{eq:product-triangle-four-family}
+\end{align}
+
+\begin{theorem}[三角形と混合階数四からの二成分]
+\label{thm:product-triangle-four-components}
+全ての $\nu_t$ は大域Poisson構造であり、
+\[
+ \mathcal V_x=\overline{(G\times\CC^*)\cdot\nu_1},\qquad
+ \mathcal V_y=\iota(\mathcal V_x)
+\]
+は相異なる十七次元既約成分である。
+一般点では混合階数四、Poisson階数四で、全Poisson概型は滑らかである。
+両成分は $G\times\CC^*$ の稠密開軌道を持つ。
+$\mathcal V_x$ の一般の純粋零曲線は、第一因子では二次曲線と割線、
+第二因子では三角形であり、$\mathcal V_y$ では逆になる。
+$\nu_0$ も $\mathcal V_x$ 上の全概型の滑らかな十七次元点で、
+その $G\times\CC^*$ 軌道は十六次元である。
+\end{theorem}
+\begin{proof}
+各混合項は射影平面の大域ベクトル場の外積であり、純粋部分は
+$x_0(x_1x_2-x_0^2)$ と $-y_0y_1y_2$ に対応する。
+$\delta=\partial_b\wedge c\partial_d$ とすると、直接展開により
+\[
+ [\nu_0,\nu_0]=[\nu_0,\delta]=[\delta,\delta]=0.
+\]
+$Z=a\partial_a-b\partial_b+c\partial_c-d\partial_d$ に対して
+$[Z,\nu_0]=0$、$[Z,\delta]=3\delta$ なので、$t\ne0$ の全ての点は
+同じ $G$ 軌道に属する。Pfaffianは
+\begin{equation}\label{eq:product-triangle-four-pfaffian}
+ \frac12\nu_t^2=
+ \bigl(2(bc-1)((a-c)d-1)+tc^2(a-c)\bigr)
+ \partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d
+\end{equation}
+であり、全ての $t$ で零ではない。
+混合テンソルの左支持は
+$\langle a\partial_a,b\partial_b,\partial_a,\partial_b\rangle$ であり、
+右側の対応する四場も一次独立なので混合階数は四である。
+
+全八十四変数のJacobi微分を $J$、実際の群軌道と表示族の微分を $D$ とする。
+\texttt{check\_product\_triangle\_four\_components.py} は整数上の $JD=0$ と
+次の mod $101$ の非零小行列式を再現する。
+\[
+\begin{array}{c|cc|cc}
+ &\operatorname{rank}J\text{ の下界}&\det J_{\rm minor}
+ &\operatorname{rank}D\text{ の下界}&\det D_{\rm minor}\\\hline
+ \nu_1&67&64&17&24\\
+ \iota(\nu_1)&67&57&17&80\\
+ \nu_0&67&98&17&8
+\end{array}
+\]
+最初の二行では $D$ は $G\times\CC^*$ の軌道微分だけであり、
+第三行では $t$ 方向を加える。
+階数の和が八十四なので全て正確な階数である。
+従って $\nu_1$ とその交換で実軌道次元と全接空間次元が十七で一致し、
+局所環は正則、軌道閉包は既約成分となる。
+$G$ の軌道次元自体は十六である。
+$\nu_0$ もこの既約成分に入り、全接空間次元十七なので滑らかである。
+同点では $t$ 方向を除く軌道微分の階数は十六となる。
+
+これらの成分の全点は混合階数四以下という閉条件を満たす。
+既知の十七次元成分のうち、
+$\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C$ は一般混合階数八なので異なる。
+$\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC}$ は全点で混合階数一以下なので異なる。
+三つの一次式の積である三次形式の錐は閉じている。
+従って $\mathcal V_x$ の第二純粋成分、$\mathcal V_y$ の第一純粋成分は
+全点でこの錐に入るが、$\mathcal B_x,\mathcal B_y$ の一般純粋成分は
+両方とも既約な二次因子を持つので異なる。
+同じ閉条件と $\nu_1$ の第一純粋成分に既約二次因子があることから
+$\mathcal V_x\ne\mathcal V_y$ である。
+他の既知成分は次元が異なる。
+\end{proof}
+
+\begin{remark}
+$t\ne0$ で式\eqref{eq:product-triangle-four-pfaffian}の係数は
+$b$ に関する原始的な一次式であり、既約である。
+実際、$U=(a-c)d-1$ と置けば一次係数は $2cU$、定数項は
+$-2U+tc^2(a-c)$ であり、両者は互いに素である。
+同次化した退化因子は、$\mathcal V_x$ では双次数
+$(1,0)$ と $(2,3)$ の二因子、$\mathcal V_y$ ではその交換となる。
+この双次数だけでは $\mathcal B_x,\mathcal B_y$ と区別できず、
+上の証明では純粋三次式の因子型を用いた。
+\end{remark}

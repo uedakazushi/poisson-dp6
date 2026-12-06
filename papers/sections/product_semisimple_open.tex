@@ -1,0 +1,261 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.22. 半単純対称性の一開切片の全帰属。
+\subsection{半単純対称性の開切片と七つの帰属先}
+\label{sec:product-semisimple-open}
+
+ここでは、固定した半単純対称性を持つ切片のうち、二つの指定係数が非零の開集合を尽くす。
+これは全Poisson空間の尽性や、この対称性切片全体の尽性とは区別する。
+\[
+ h_x=a\partial_a-b\partial_b,\qquad h_y=c\partial_c-d\partial_d,
+ \qquad f=ab-1
+\]
+と置く。$A=f\partial_a\wedge\partial_b$、$[h_x+h_y,\pi]=0$ を仮定する。
+第二純粋成分は $B=(kcd+z)\partial_c\wedge\partial_d$ であり、
+混合成分 $R=\sum r_{ij}V_i\wedge W_j$ の許される係数は
+\[
+ \begin{gathered}
+ x=r_{00},\ y=r_{01},\ u=r_{10},\ v=r_{11},\quad
+ p=r_{23},\ q=r_{26},\ r=r_{32},\ s=r_{37},\\
+ e=r_{45},\ f_1=r_{54},\ g=r_{62},\ h=r_{67},\ i=r_{73},\ j=r_{76}
+ \end{gathered}
+\]
+の十四個である。以下、$qs\ne0$ とする。
+第二因子の対角変換 $(c,d)\mapsto(qc,sd)$ は
+$W_6\mapsto q^{-1}W_6$、$W_7\mapsto s^{-1}W_7$ と作用するので、
+$q=s=1$ に規格化できる。この変換は第一純粋成分 $f\partial_a\wedge\partial_b$ と
+対称場 $h_x+h_y$ を保ち、第二純粋係数を $(k,z)\mapsto(k,qsz)$ と変える。
+
+規格化後、八つのJacobi係数を順に解くと
+\begin{align}
+ u&=p-2r-x,& v&=2p-r-y,\notag\\
+ e&=k+x-y,& f_1&=-k+p+r+x-y,\notag\\
+ g&=\frac{pf_1-(x+1)r}{3},& h&=\frac{y-1-f_1}{3},\label{eq:product-semisimple-open-elimination}\\
+ i&=\frac{(v-1)p-re}{3},& j&=\frac{e-u-1}{3}.\notag
+\end{align}
+従って残る変数は $p,r,x,y,k,z$ の六個である。
+この式により指定される双ベクトルを $\Xi(p,r,x,y,k,z)$ と書く。
+
+\begin{theorem}[二辺非零の半単純切片の全閉点]
+\label{thm:product-semisimple-open-exhaustive}
+上記の仮定の下で、Poisson構造は次の七型で尽くされる。
+表の各行では式\eqref{eq:product-semisimple-open-elimination}も用いる。
+$\mathsf C$ のパラメーターは $\ell^2-r^2=1$ を満たし、
+$\mathsf N,\mathsf J,\mathsf H$ の $r$ は任意である。
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|c|c|c|c|c|c}
+ \text{型}&k&p&x&y&z&\text{帰属先}\\\hline
+ \mathsf C&1&-r&\frac{\ell-3r}{2}&-\frac{\ell+3r}{2}
+      &\frac{r(\ell-r)}2&\mathcal C\\
+ \mathsf N&1&1-r&1-2r&1-r&r(1-r)&\mathcal P_{\mathrm{net}}\\
+ \mathsf J&1&3-r&3-2r&3-r&-(r-1)(r-2)&\mathcal J\\
+ \mathsf H&0&1-r&-r&1-2r&0&\mathcal H_x\\
+ \mathsf E_2\ (r=0)&0&0&1&1&0&\mathcal E_{2,y}\\
+ \mathsf E_{-1}\ (r=0)&0&0&-1/2&-1/2&0&\mathcal E_{-1,y}\\
+ \mathsf Q\ (r=2)&2&2&-1&1&2&\mathcal Q_{\mathrm{rs}}
+\end{array}
+\]
+特に、$qs\ne0$ の切片内には、これらの既知成分に属さない閉点は存在しない。
+この主張は切片の非被約構造を主張するものではない。
+さらに $\mathsf C$ 型の $G\times\CC^*$ による掃引の閉包は $\mathcal C$ に等しい。
+\end{theorem}
+
+\begin{proof}[有限分岐の証明]
+式\eqref{eq:product-semisimple-open-elimination}は、八つのJacobi方程式を
+非零定数で割って解いただけであり、パラメーターによる除算を含まない。
+残りのJacobi係数が生成する $\mathbb Q[p,r,x,y,k,z]$ のイデアルを $I$ とする。
+\texttt{check\_product\_semisimple\_open.py} は全Jacobi係数から $I$ を再生成し、
+六変数の有理数係数Gr\"obner基底によって次のイデアル所属を検証する。
+\begin{align*}
+ &(k-1)(k-z)\in I,\\
+ &k(k-1)(k-2)\in I+(z-k),\\
+ &(p+r)(p+r-1)(p+r-3)\in I+(k-1).
+\end{align*}
+従って閉点では、まず $k=1$ と $k=z$ に分かれる。
+$k=1$ の場合は $t=p+r\in\{0,1,3\}$ である。
+$p=t-r$ を代入した残余イデアルは、次の簡潔な生成系とそれぞれ等しい。
+\[
+\begin{array}{c|l}
+ t&\text{生成系}\\\hline
+ 0&x+y+3r,\quad z+yr+2r^2,\quad 4y^2+12yr+8r^2-1\\
+ 1&x+2r-1,\quad y+r-1,\quad z+r^2-r\\
+ 3&x+2r-3,\quad y+r-3,\quad z+r^2-3r+2
+\end{array}
+\]
+$t=0$ で $\ell=x-y$ と置けば表の $\mathsf C$ 型となり、
+$t=1,3$ はそれぞれ $\mathsf N,\mathsf J$ 型となる。
+この計算で $p-r$ を割っていないため、$p=r$ の点もすべて含まれる。
+
+$k=z$ の場合は $k=0,1,2$ であり、$k=1$ は既に扱った。
+$k=z=2$ の残余イデアルは
+\[
+ (x+1,\ y-1,\ p-2,\ r-2)
+\]
+であり、$\mathsf Q$ 型だけを与える。
+$k=z=0$ の残余イデアルは、次の六式が生成するイデアルに等しい。
+\begin{gather*}
+ x-y+p,\qquad (y+2r-1)(2y-4r+1),\qquad yp-p-2r^2+2r,\\
+ r(y+2r-1),\qquad (p-r)(p+r-1),\qquad r(p+r-1).
+\end{gather*}
+$r\ne0$ なら $p=1-r,y=1-2r,x=-r$ となる。
+$r=0$ なら $p=1,y=1,x=0$、または $p=0,x=y\in\{1,-1/2\}$ となる。
+従って $\mathsf H$ 型の全曲線と二つの $\mathsf E$ 型だけが残る。
+上のイデアルの等号も同じコードが $\mathbb Q$ 上で検証する。
+これは指定した開チャートにおける有限代数計算であり、
+全八十四変数のGr\"obner計算や未確認の飽和に依存しない。
+以下の構成で表の各型が実際にPoissonであり、表示した成分に属することを示す。
+\end{proof}
+
+\begin{proof}[成分への帰属]
+まず、既約な実際のPoisson族が、全Poisson概型の滑らかな点を通る場合を考える。
+その像の閉包は既約なので、少なくとも一つの全空間の既約成分に含まれる。
+指定した点の通過成分が一意なら、その成分が像の閉包全体を含む。
+以下ではこの単純な事実を二回用いる。
+
+\medskip\noindent
+\textbf{$\mathsf C$ 型。}
+この型の全Jacobi係数は $\ell^2-r^2-1$ を法として零である。
+パラメーター曲線 $\ell^2-r^2=1$ は既約である。
+定理\ref{thm:product-conic-component}の既存二変数族を
+$\Pi_{\mathcal C}(u,v)$ と書く。次の射影行列を取る。
+\[
+ X_C=\begin{pmatrix}-2&-2&0\\4&12&48\\1&-1&-4\end{pmatrix},\qquad
+ Y_C=\begin{pmatrix}-4&0&0\\12&24&48\\1&-2&4\end{pmatrix}.
+\]
+全八十四係数について
+\[
+ \Xi_{\mathsf C}(3/4,-5/4)
+ =\frac14(X_C,Y_C)_*\Pi_{\mathcal C}(1,3)
+\]
+が成立する。$\Pi_{\mathcal C}(1,3)$ では、全Jacobi微分と既存族微分の
+相補的な $67,17$ 次小行列式が mod $101$ で $70,67$ となる。
+従ってこれは $\mathcal C$ の唯一の滑らかな通過点である。
+既約性から $\mathsf C$ 型の全点が $\mathcal C$ に属する。
+さらに同じ標準形の $G$ 方向、スカラー方向、曲線の接方向は十七次独立であり、
+整数化後の $J_{67},D_{17}$ の小行列式は mod $101$ で $58,15$ である。
+従ってその掃引閉包は十七次元で、$\mathcal C$ に一致する。
+
+\medskip\noindent
+\textbf{$\mathsf N$ 型。}
+双一次形式のGaussian構成を $\gamma$ と書くと、普遍的な恒等式
+\[
+ \Xi_{\mathsf N}(r)
+ =-\gamma\bigl(1+ad-bc,\ c-ra,\ d+(1-r)b\bigr)
+\]
+が成り立つ。従って退化値を含む全ての $r$ について
+$\Xi_{\mathsf N}(r)\in\mathcal P_{\mathrm{net}}$ である。
+例えば $r=4$ では全Jacobi微分とネット微分の相補順位は $65,19$ であり、
+小行列式は mod $101$ で $95,22$ となる。
+
+\medskip\noindent
+\textbf{$\mathsf J$ 型。}
+この全一変数族のJacobi式も恒等的に零である。
+$F=x_0(x_1x_2-x_0^2)$ に命題\ref{prop:product-cubic-gradient-boundary}を適用して得られる
+勾配Poisson構造を $\pi_F$ とする。全係数について
+\[
+ \Xi_{\mathsf J}(3/2)
+ =(1,\operatorname{diag}(2,1,-1))_*\pi_F
+\]
+である。この点では、分母を払ったJacobi微分の六十五次小行列式が
+mod $101$ で $77$ となる。一方、$\pi_F\in\mathcal J$ は既に証明されており、
+$\dim\mathcal J=19$ なので、全接空間の次元も正確に十九である。
+従ってこの点の通過成分は $\mathcal J$ 一つだけである。
+一変数族の既約性により、全ての $\mathsf J$ 型が $\mathcal J$ に属する。
+
+\medskip\noindent
+\textbf{$\mathsf H$ 型。}
+次の線型行列を考える。
+\[
+ D_r(Y)=\begin{pmatrix}
+ -Y_0&Y_2&-Y_1\\
+ -rY_1&Y_0&0\\
+ (1-r)Y_2&0&Y_0
+ \end{pmatrix},\qquad
+ \det D_r=Y_0(Y_1Y_2-Y_0^2).
+\]
+定理\ref{thm:product-determinantal-chart}の構成 $\Phi$ と因子交換 $\iota$ に対し、
+\[
+ \Xi_{\mathsf H}(r)=\iota\Phi(D_r)
+\]
+が全 $r$ で成り立つ。
+これは同節の八行列係数式に代入すれば確認できる。
+従って全ての $\mathsf H$ 型が $\mathcal H_x$ に属する。
+
+\medskip\noindent
+\textbf{二つの $\mathsf E$ 型。}
+$B_*=c(2d-c^2)\partial_c\wedge\partial_d$、$h_*=-W_0-2W_1$ とし、
+\[
+ \rho_\lambda=B_*-\lambda V_0\wedge h_*
+                   +V_4\wedge A_\lambda+V_2\wedge B_\lambda
+\]
+と置く。ここで
+\[
+ \begin{array}{c|cc}
+ \lambda&A_\lambda&B_\lambda\\\hline
+ 2&2W_6&-W_5\\
+ -1&2W_6-2W_4&-W_2-W_5
+ \end{array}
+\]
+である。これらの場は命題\ref{prop:product-resonant-construction}の対応する
+$Z_\lambda$ に属するので、$\rho_\lambda\in\mathcal E_{\lambda,x}$ である。
+\[
+ R_0=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},\qquad
+ G_0=\begin{pmatrix}0&1&0\\1&0&0\\0&0&2\end{pmatrix}
+\]
+に対して、全係数の恒等式
+\[
+ \Xi_{\mathsf E_\lambda}=-\frac12\iota(R_0,G_0)_*\rho_\lambda
+\]
+が成り立つ。従って表の帰属を得る。
+
+\medskip\noindent
+\textbf{$\mathsf Q$ 型。}
+定理\ref{thm:product-conic-log-components}の族の $q_{-1}$ を取り、
+\[
+ X_Q=\begin{pmatrix}0&0&2\\-4&4&-4\\1&1&-1\end{pmatrix},\qquad
+ Y_Q=\begin{pmatrix}-2&0&2\\4&8&4\\-1&2&-1\end{pmatrix}
+\]
+とすると
+\[
+ \Xi_{\mathsf Q}=\frac12(X_Q,Y_Q)_*\iotaq_{-1}
+\]
+が成立する。全 $q_t$ の既証明の帰属から、これは $\mathcal Q_{\mathrm{rs}}$ に属する。
+
+以上の座標変換は、行列 $M$ に対応する場を $gMg^{-1}$ に変換し、
+純粋三次式を $F\mapsto\det(g)F\circ g^{-1}$ と変換して検証した。
+したがって射影行列の代表のスカラー倍によらず、同じ恒等式になる。
+全ての恒等式と順位証明書は、上記の一つのcheckerで再生成される。
+\end{proof}
+
+\begin{proposition}[最小冪零方向を二つ持つ $\mathcal C$ の境界]
+\label{prop:product-minimal-minimal-conic-boundary}
+次の点は $\mathcal C$ に属し、全Poisson概型の滑らかな十七次元点である。
+\[
+ \eta=(ab-1)\partial_a\wedge\partial_b
+ +(1+cd)\partial_c\wedge\partial_d
+ +\frac12h_x\wedge h_y+b\partial_a\wedge c\partial_d.
+\]
+\end{proposition}
+\begin{proof}
+$\mathsf C$ 型に
+\[
+ r=\frac{2\varepsilon^2}{1-\varepsilon^4},\qquad
+ \ell=\frac{1+\varepsilon^4}{1-\varepsilon^4},\qquad
+ z=\frac{\varepsilon^2}{(1+\varepsilon^2)^2}
+\]
+を代入し、第二因子に
+\[
+ (c,d)\longmapsto
+ \left(\frac{1+\varepsilon^2}{\varepsilon}c,
+       \frac{1+\varepsilon^2}{\varepsilon}d\right)
+\]
+を作用させる。全八十四係数は $\varepsilon=0$ で可除特異点を持ち、極限は
+\[
+ (ab-1)\partial_a\wedge\partial_b+(1+cd)\partial_c\wedge\partial_d
+ +\frac12h_x\wedge h_y+2b\partial_a\wedge c\partial_d
+\]
+である。さらに第一因子の $(a,b)\mapsto(a/\sqrt2,\sqrt2b)$ によって $\eta$ を得る。
+$\mathcal C$ の閉性と群不変性から帰属が従う。
+$\eta$ の全Jacobi微分には六十七次非零小行列があり、$\dim\mathcal C=17$ なので、
+全接空間の次元も十七である。従って全概型はこの点で滑らかである。
+\end{proof}

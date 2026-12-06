@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.20. 混合階数四の可解支持を持つ二成分。
+% 2026-12-06 / v0.22. 混合階数四の可解支持を持つ二成分。
 \subsection{四次元可解支持を持つ割線型の二成分}
 \label{sec:product-borel-secant-components}
 
@@ -151,6 +151,42 @@ $p_0\in\mathcal B_y$ である。
 上記コードは普遍Jacobi恒等式、Pfaffian、対称場、支持の括弧、
 小行列式、および最後の射影座標変更を有理数上で再現する。
 \end{remark}
+
+\begin{proposition}[二つの半単純境界点]
+\label{prop:product-borel-semisimple-boundaries}
+$h_x=a\partial_a-b\partial_b$、$h_y=c\partial_c-d\partial_d$、
+$m=c\partial_c+2d\partial_d$、$n=c^2\partial_c+cd\partial_d$ と置く。
+次の二つの一次族は全て $\mathcal B_y$ に属する。
+\begin{align*}
+ \xi_t={}&2(ab-1)\partial_a\wedge\partial_b
+ +(tc^3-cd)\partial_c\wedge\partial_d-h_x\wedge m\\
+ &+\bigl((2-ab)\partial_a-b^2\partial_b\bigr)\wedge n
+ +4\partial_a\wedge\partial_d-4b\partial_a\wedge c\partial_d,\\
+ \zeta_t={}&2(ab-1)\partial_a\wedge\partial_b
+ +(2-cd)\partial_c\wedge\partial_d-h_x\wedge h_y\\
+ &+\bigl((2-ab)\partial_a-b^2\partial_b\bigr)\wedge\partial_d
+ +t\bigl(\partial_a\wedge d\partial_c+b\partial_a\wedge\partial_c\bigr).
+\end{align*}
+$\xi_0,\zeta_0$ はそれぞれ全Poisson概型の滑らかな十七次元点である。
+\end{proposition}
+\begin{proof}
+各族の定数項と一次項の全Schouten括弧は零である。
+$\xi_{-2}$ と $\zeta_{-4}$ に対して、それぞれ射影座標変更
+\[
+ (a',b',c',d')=\left(b,-\frac a2,-\frac d{2c},\frac1c\right),
+ \qquad
+ (a',b',c',d')=\left(b,-\frac a2,-\frac c2,-d\right)
+\]
+を施し、全体を $-1$ 倍すると、どちらも $\iota(\beta_1)$ に正確に一致する。
+最初の第二因子の変更は $(y_0':y_1':y_2')=(2y_1:-y_2:2y_0)$ から来る。
+$\iota(\beta_1)$ は全概型の滑らかな点なので唯一の成分 $\mathcal B_y$ を通り、
+各族の像の既約性から、退化値を含む全族がこの成分へ入る。
+全Jacobi微分と、群作用・スカラー倍・表示族を合わせた微分について、
+$\xi_0$ では階数 $67,17$、小行列式の mod $101$ の値 $57,17$、
+$\zeta_0$ では階数 $67,17$、小行列式の値 $12,42$ を得る。
+整数上の $JD=0$ と合わせれば正確な階数となり、滑らかさが従う。
+上記の座標変更と全恒等式は同じ再現コードで確認する。
+\end{proof}
 
 \begin{remark}[原始次数四の有理第一積分ゲージ]
 \label{rem:product-borel-degree-four-gauge}

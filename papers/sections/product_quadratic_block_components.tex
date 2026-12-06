@@ -1,0 +1,451 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.22. 二次三角ゲージの四成分と半単純重複固有値ブロックの尽性。
+\subsection{二次三角ゲージから得られる四つの成分}
+\label{sec:product-quadratic-block-components}
+
+$f=ab-1$、$h_x=a\partial_a-b\partial_b$ とし、$j=1,2$ について
+\[
+ X_j=j a^{j-1}\partial_b,\qquad
+ K_r=rc\partial_c+(r+1)d\partial_d
+\]
+と置く。次の一次パラメーター族を考える：
+\begin{equation}\label{eq:product-quadratic-block-family}
+ \eta_{j,r}=f\,\partial_a\wedge\partial_b
+    +jr cd\,\partial_c\wedge\partial_d
+    -h_x\wedge K_r+X_j\wedge(c\partial_d).
+\end{equation}
+
+\begin{theorem}[最小冪零支持を両側に持つ四成分]
+\label{thm:product-quadratic-block-components}
+全ての $\eta_{j,r}$ は大域Poisson構造である。
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、
+\[
+ \mathcal W_{j,x}
+ =\overline{(G\times\CC^*)\cdot\{\eta_{j,r}:r\in\CC\}},
+ \qquad \mathcal W_{j,y}=\iota(\mathcal W_{j,x})
+ \quad(j=1,2)
+\]
+と定める。これら四つは互いに相異なる十六次元被約既約成分であり、
+全Poisson概型は各成分の一般点で滑らかである。
+いずれも他の既知成分と異なる。
+一般Poisson階数は四、一般混合階数は二、一般 $G$ 軌道次元は十四である。
+$\mathcal W_{j,x}$ の一般純粋曲線は二次曲線と割線／三角形であり、
+$\mathcal W_{j,y}$ では順序が逆になる。
+\end{theorem}
+\begin{proof}
+表示中の全ベクトル場は射影平面上で大域的である。
+$P_j=\eta_{j,0}$、$R_j=\partial_r\eta_{j,r}$ と置くと、整数上で
+\[
+ \operatorname{Jac}(P_j)=\operatorname{Jac}(R_j)=[P_j,R_j]=0
+\]
+となる。以下の接続表示からも全 $r$ についてのJacobi条件が従う。
+Pfaffianは
+\begin{equation}\label{eq:product-quadratic-block-pfaffian}
+ \operatorname{Pf}(\eta_{j,r})
+   =jr c\bigl(a^j c+(ab-1)d\bigr)
+\end{equation}
+である。
+
+全Jacobi微分 $J$ と、群作用・全体のスカラー倍・$r$ 方向からなる
+実際の族の微分 $D$ について、整数等式 $JD=0$ と次の証明書を得る。
+\[
+\begin{array}{c|cc|cc}
+ \text{点}&\operatorname{rank}J\text{ の下界}&\det J_{\rm minor}\bmod101
+ &\operatorname{rank}D\text{ の下界}&\det D_{\rm minor}\bmod101\\\hline
+ \eta_{1,2}&68&90&16&36\\
+ \iota\eta_{1,2}&68&84&16&23\\
+ \eta_{2,2}&68&27&16&43\\
+ \iota\eta_{2,2}&68&73&16&30
+\end{array}
+\]
+従って各階数は有理数上でも正確であり、実際の既約族の局所次元と
+全接空間次元が十六で一致する。各点は全概型の正則点で、
+表示した閉包は十六次元既約成分となる。
+群方向だけの行列には十四次の非零小行列がある。一方
+\[
+ Z_{j,1}=h_x-jc\partial_c,\qquad
+ Z_2=c\partial_c+d\partial_d
+\]
+は独立で、全 $r$ に対して $[Z_{j,1},\eta_{j,r}]=[Z_2,\eta_{j,r}]=0$ である。
+よって表示点と稠密開部分で $G$ 軌道次元は正確に十四である。
+
+混合支持は $\langle h_x,X_j\rangle$ と
+$\langle K_r,c\partial_d\rangle$ である。双方の導来直線は最小冪零行列で張られる。
+混合階数は二であり、$r\ne0$ でのPoisson階数は
+\eqref{eq:product-quadratic-block-pfaffian}から四となる。
+純粋三次形式は $x_0(x_1x_2-x_0^2)$ と $jr y_0y_1y_2$ だから、
+主張した曲線型を持つ。
+
+既出成分との区別を整理する。異なる次元の成分とは一致しない。
+既出の十六次元成分との区別は次の閉条件による。
+\[
+\begin{array}{c|l}
+ \text{比較対象}&\text{区別する条件}\\\hline
+ \mathcal E_{-1,x/y},\mathcal Q_{\rm sr/rs},\mathcal D_x^{\rm res},
+ \mathcal D_y^{\rm res},\mathcal T_{x/y},\mathcal U_{x/y}
+ &\text{一般混合階数三に対し、}\mathcal W\text{ は全体で二以下}\\
+ \mathcal D_x,\mathcal D_y
+ &\text{一般混合階数四に対し、}\mathcal W\text{ は全体で二以下}\\
+ \mathcal A_{MP},\mathcal A_{PM}
+ &\text{両純粋曲線が真の二次因子を持ち、}\mathcal W\text{ の片側は三直線の積}\\
+ \mathcal L_{CT},\mathcal L_{TC}
+ &\text{純粋曲線型の順序、または二次曲線側の導来直線の冪零型}
+\end{array}
+\]
+最後の行を補足する。純粋曲線型の順序が同じ $\mathcal L$ 成分では、
+二次曲線側の二次元支持の導来直線は主冪零行列で張られ、階数二である。
+$\mathcal W$ では階数一で平方零である。
+混合階数二の開集合では支持をGrassmann多様体へ正則に回収でき、
+二次元Lie支持の全交換子が階数一以下となる条件は小行列式による閉条件である。
+従って両成分は一致しない。
+
+四つの $\mathcal W$ の相互の区別も示す。
+$x$ 型と $y$ 型は、三直線の積という閉条件を満たす純粋因子の側が異なる。
+同じ $x$ 型の $j=1,2$ は、第一支持の内在的な不変量で区別できる。
+二次元非可換Lie代数 $\mathfrak a=\langle H,E\rangle\subset\mathfrak{sl}_3$、
+$[H,E]=\lambda E$、$\lambda\ne0$ に対して
+\[
+ I(\mathfrak a)=\frac{\operatorname{tr}_{\CC^3}(H^2)}{\lambda^2}
+\]
+と置く。$E$ は冪零であり、$\operatorname{tr}(HE)=\operatorname{tr}(E^2)=0$ なので、
+$H$ を $aH+bE$ に変更してもこの比は不変である。
+従ってこれは支持の共役不変量であり、非可換Lie支持の開集合上の有理不変量である。
+本例では
+\[
+ H=\operatorname{diag}(0,1,-1),\quad
+ E_1=E_{20},\quad E_2=2E_{21},\quad
+ [H,E_j]=-jE_j,
+ \qquad I(\mathfrak a_j)=\frac2{j^2}.
+\]
+二つの値は $2$ と $1/2$ で異なる。
+同値に、各 $H'\in\mathfrak a_j$ に対する多項式条件
+\[
+ \operatorname{tr}_{\CC^3}((H')^2)
+ =\frac2{j^2}\bigl(\operatorname{tr}_{\mathfrak a_j}
+                   \operatorname{ad}(H')\bigr)^2
+\]
+を用いてもよい。これが混合階数二の非可換支持の開集合で異なる閉条件を与えるため、
+同じ成分の稠密部分が両方の値を取ることはない。
+よって $\mathcal W_{1,x}\ne\mathcal W_{2,x}$ であり、交換側も同様である。
+\end{proof}
+
+\subsection{半単純な重複固有値を持つブロックの尽性}
+\label{sec:product-squarefree-block-exhaustive}
+
+ここでは $A=(ab-1)\partial_a\wedge\partial_b$ を固定し、
+$C=\{x_1x_2-x_0^2=0\}$、$L=\{x_0=0\}$ と置く。
+$C$ の正のmeridianのモノドロミーを $T$ とする。
+$T^2$ に二つの固有値群があり、その次元が一と二であると仮定する。
+既証の定数ブロック還元により、第二因子の三次元ベクトル空間は定数の $1+2$ 分解を持つ。
+以下ではさらに、二次元ブロック上で $T$ が半単純で同じ固有値を持つと仮定する。
+すなわち射影モノドロミーは
+\[
+ [T]=[\operatorname{diag}(1,\lambda,\lambda)],\qquad\lambda^2\ne1
+\]
+である。一次元ブロックを $y_0$、二次元ブロックを $z=(y_1,y_2)^t$ とする。
+
+\begin{lemma}[水平三次式と二次行列ゲージ]
+\label{lem:product-squarefree-block-gauge}
+上の仮定のもとで、非零の水平残余三次式は $C_0=y_0Q(z)$ の形である。
+ここで $Q$ は非零の二変数二次式である。
+二次元ブロックのアフィン作用を表す接続は
+\[
+ \Omega_{\rm aff}=M^{-1}dM+rI_2d\log f,\qquad f=ab-1,
+ \qquad e^{-2\pi ir}=\lambda
+\]
+と書ける。特に $r\notin\tfrac12\mathbb Z$ であり、$r=0$ も除かれる。
+$M$ は共通因子を持たない同次多項式 $2\times2$ 行列の
+$x_0=1$ における表示であり、同次次数を $m$ とすれば
+$\det M_h$ の零因子は $C\cup L$ に支持される。
+水平残余係数は
+\[
+ S=\frac{Q(Mz)}{\det M}
+\]
+である。特にこの式ではスカラー接続の $f^r$ は相殺する。
+\end{lemma}
+\begin{proof}
+射影行列 $\operatorname{diag}(1,\lambda,\lambda)$ が三次双ベクトルに作用すると、
+二次元ブロックの次数 $j$ の部分の固有値は $\lambda^{j-2}$ である。
+$0\le j\le3$ と $\lambda^2\ne1$ から、不変部分は $j=2$ のみとなる。
+従って水平三次式は主張した形である。
+
+二次元ブロックの射影モノドロミーは自明である。
+既証の有理展開写像の論法を階数二に適用する。
+すなわち、補集合上の一価の $\mathrm{PGL}_2$ 値展開写像は、
+横断方向のFuchs増大評価とHartogs延長により有理写像となる。
+その原始同次行列表示を $M_h$ とすれば、補集合上で射影的に可逆なので
+行列式の零因子は $C\cup L$ に含まれる。
+$\Omega_{\rm aff}-M^{-1}dM$ はスカラー行列値一形式である。
+その跡は、接続の跡と $d\log\det M$ の差であるから、$C+L$ に高々単純極を持つ閉一形式である。
+そのようなスカラー一形式は $d\log f$ の定数倍に限られる。
+実際、閉性から滑らかな各成分で対数的となり、留数は定数で、
+次数による留数関係は $2\operatorname{res}_C+\operatorname{res}_L=0$ である。
+対応する $d\log f$ を差し引けば $\PP^2$ 上の正則一形式となり、零である。
+
+局所水平座標は $f^rMz$ なので、二次双ベクトル $Q$ の変換則から
+$Q(f^rMz)/\det(f^rM)=Q(Mz)/\det M$ を得る。
+\end{proof}
+
+\begin{lemma}[被約な二つの水平因子による次数制約]
+\label{lem:product-squarefree-block-degree}
+前補題の $Q$ が相異なる二つの一次因子を持つと仮定する。
+定数左変換により $Q=qy_1y_2$、$q\ne0$ とし、$M_h$ の各行の最大公約因子を除いて
+\[
+ M_h=\operatorname{diag}(h_1,h_2)N,\qquad
+ h_i=C^{a_i}L^{b_i},\qquad
+ N=\begin{pmatrix}\ell_1\\\ell_2\end{pmatrix}
+\]
+と書く。定数因子は各行に吸収する。$\ell_i$ の係数は共通因子を持たず、
+その $x$ 次数を $d_i$ とする。このとき、定数倍を除いて次のいずれかだけが可能である。
+\[
+\begin{array}{c|c|c}
+ \Delta=\det N&(d_1,d_2)\text{（交換を除く）}&M_h\text{ の次数}\\\hline
+ 1&(0,0)&\text{スカラー対角因子を除くと零}\\
+ C&(1,1)&1\\
+ C&(0,2)&2
+\end{array}
+\]
+第一行の接続は定数行列と $d\log f$ の積である。
+\end{lemma}
+\begin{proof}
+$h_i$ は行列式を割るので、その既約因子は $C,L$ のみである。
+$M_h$ の原始性は
+$\min(a_1,a_2)=\min(b_1,b_2)=0$ を意味する。
+水平残余係数では行の共通因子が消え、
+\[
+ S=q\frac{\ell_1\ell_2}{\Delta}.
+\]
+各 $\ell_i$ は $x$ に関して原始的なので、$\Delta$ の既約因子による消去は分子に生じない。
+Pfaffian $A S$ の正則性から、$\Delta$ は $CL$ を割る。
+従って
+\[
+ \Delta=C^kL^l,\qquad k,l\in\{0,1\},\qquad d_1+d_2=2k+l.
+\]
+
+さらに単純極条件を用いる。$D=C$ または $L$ が $\Delta$ を割るとする。
+その一般点で局所変数を $t$ とし、$h_i=t^{e_i}$ と単元の積に分ける。
+$N$ の行は原始的だから、$N|_D$ は階数一で、その像ベクトル
+$u=(u_1,u_2)^t$ の両成分は非零である。
+局所自明化で $N|_D=uv^t$ と書けば
+\[
+ \operatorname{adj}(N)\operatorname{diag}(e_1,e_2)N\bigm|_D
+ =(e_1-e_2)u_1u_2
+ \begin{pmatrix}v_1v_2&v_2^2\\-v_1^2&-v_1v_2\end{pmatrix}.
+\]
+一方、スカラー単純極を除いた接続は
+\[
+ N^{-1}dN+N^{-1}\operatorname{diag}(d\log h_1,d\log h_2)N
+\]
+である。第一項は高々単純極であるが、第二項の $dt/t^2$ 係数は上の行列に非零単元を掛けたものとなる。
+単純極条件により $e_1=e_2$、原始性により $e_1=e_2=0$ でなければならない。
+ここで $L$ 上でも、同次行列の局所表示と $x_0=1$ の表示との差は
+スカラー $m\,d\log x_0$ にすぎず、二重極の結論に影響しない。
+
+$\Delta=L$ なら $b_1=b_2=0$ であり、同次次数の等しさから
+$m=d_1+2a_1=d_2+2a_2$ を得る。
+しかし $d_1+d_2=1$ なので奇偶が矛盾する。
+$\Delta=CL$ なら $a_i=b_i=0$ なので $d_1=d_2=m$ だが、
+$d_1+d_2=3$ に矛盾する。
+$\Delta=C$ なら $a_1=a_2=0$ で、$d_1+d_2=2$ である。
+$m=d_i+b_i$ と $\min b_i=0$ から、$(d_1,d_2)=(1,1)$ では $m=1$、
+$(0,2)$ では $m=2$、$(b_1,b_2)=(2,0)$ となる。
+最後に $\Delta=1$ なら両行は定数であり、$x_0=1$ では
+$M=\operatorname{diag}(f^{a_1},f^{a_2})N$ となるので接続は定数行列と $d\log f$ の積である。
+\end{proof}
+
+\begin{lemma}[平方水平二次式の局所付値]
+\label{lem:product-square-block-valuation}
+補題\ref{lem:product-squarefree-block-gauge}で $Q$ が一次式の平方であるとする。
+$D=C,L$ の一般点における $\det M_h$ の付値を $n_D$ とすると、
+水平残余係数の付値は $-n_D$ または $n_D$ である。
+ここで係数ベクトルの付値とは、その全係数の付値の最小値を指す。
+\end{lemma}
+\begin{proof}
+横断変数を $t$、$K=\CC(D)$ とする。
+接続の単純極条件と、そのスカラー部分の単純極性から
+$M^{-1}(t\partial_tM)$ は正則である。
+従って格子 $M K[[t]]^2$ は $t\partial_t$ に安定である。
+補題\ref{lem:product-logarithmic-lattice}の証明前半と、
+命題\ref{prop:product-conic-line-smooth-residual-exclusion}で用いた次数分解により
+\[
+ M_h=G(s)\operatorname{diag}(1,t^{n_D})H(t,s),\qquad
+ G\in\mathrm{GL}_2(K),\quad H\in\mathrm{GL}_2(K[[t]])
+\]
+と書ける。最小指数が零であることは $M_h$ の原始性による。
+$H$ による二次式の変換 $Q(y)\mapsto Q(Hy)/\det H$ は
+$K[[t]]$ 上で正則可逆なので、係数の最小付値を変えない。
+右因子を除き、$Q=(\ell)^2$ として $\ell G=(A(s),B(s))$ と書くと、
+単元の定数倍を除いた残余係数は
+\[
+ A(s)^2t^{-n_D}y_1^2+2A(s)B(s)y_1y_2
+                  +B(s)^2t^{n_D}y_2^2
+\]
+である。$A\ne0$ なら付値は $-n_D$、$A=0$ なら $B\ne0$ なので $n_D$ である。
+\end{proof}
+
+\begin{proposition}[平方水平二次式は定数ブロックへ還元される]
+\label{prop:product-square-block-logarithmic}
+補題\ref{lem:product-squarefree-block-gauge}の仮定のもとで $Q$ が平方なら、
+定数座標変更の後
+\[
+ \Omega_{\rm aff}=rI_2d\log f,\qquad B=q c^2,\qquad q\ne0
+\]
+である。この構造は $\mathcal Z_{CT}$ に属する。
+\end{proposition}
+\begin{proof}
+唯一の水平一次因子を、その $x$ 係数の共通因子を除いて $\ell(x,z)$ と書き、
+その $x$ 次数を $d$ とする。Pfaffianは
+\[
+ \Phi=qL^\alpha C^\beta y_0\ell^2,
+ \qquad 2d+\alpha+2\beta=3,\quad d,\alpha,\beta\ge0
+\]
+と書ける。実際、補集合上では水平残余三次式が恒等的に零になるファイバーはないため、
+残る $x$ 因子の支持は $C\cup L$ に限られる。
+従って可能性は
+\[
+ (d,\alpha,\beta)=(1,1,0),\quad(0,1,1),\quad(0,3,0)
+\]
+のみである。
+
+$d=1$ では $S=q\ell^2/C$ なので、その $C,L$ における付値は $-1,0$ である。
+前補題から $n_C=1,n_L=0$、従って $\det M_h$ は $C$ の定数倍で $m=1$ となる。
+一次二次行列式表示の標準形と命題\ref{prop:product-block-jacobi}を適用すると、
+$r\notin\tfrac12\mathbb Z$ のもとで水平残余係数は
+\[
+ -r\frac{(ac+d)(c+bd)}f
+\]
+である。補集合上では二つの一次因子は独立であり、$r\ne0$ なので平方ではない。
+これは仮定に反する。
+
+$d=0,\beta=1$ では $S=q\ell^2$ であり、両付値が零である。
+前補題から $n_C=n_L=0$、従って同次行列 $M_h$ は定数である。
+定数座標を調整すれば $\ell=c$ とでき、接続と $B$ は主張した形となる。
+$B_\varepsilon=q c(c+\varepsilon d)$ と同じ放射場
+$c\partial_c+d\partial_d$ を用いれば、全 $\varepsilon$ に対するPoisson変形を得る。
+$\varepsilon\ne0$ では第二純粋曲線は三角形でSNC表示に入り、
+$\varepsilon=0$ への閉包から $\mathcal Z_{CT}$ への帰属が従う。
+
+最後に $d=0,\beta=0$ では $S=qL^2\ell^2/C$ で、付値は $-1,2$ である。
+従って $n_C=1,n_L=2$、$\det M_h=C L^2$、$m=2$ となる。
+$Q$ を第一座標の平方とすると、$S$ の $L$ 付値の式は
+\[
+ 2\operatorname{ord}_L(\text{第一行})-n_L=2
+\]
+を与える。第一行の全成分は $L^2$ で割れ、同次次数が二なので
+定数座標変更後に第一行を $(L^2,0)$ とできる。
+行列式を比較して
+\[
+ M_h=\begin{pmatrix}L^2&0\\p_h&C\end{pmatrix},\qquad
+ S=\frac{q c^2}{f}
+\]
+を得る。接続の表示から
+$\det(u,v)=r(bp_b-ap_a)c^2$ であり、第二純粋成分の正則性と底への非依存性は
+\[
+ q+r(bp_b-ap_a)=hf
+\]
+をある定数 $h$ について要求する。
+左辺の $ab$ 係数は零なので $h=0$、定数係数を比較すると $q=0$ となり矛盾する。
+これで全ての場合を尽くした。
+\end{proof}
+
+\begin{theorem}[半単純重複固有値ブロックの全帰属]
+\label{thm:product-scalar-block-exhaustive}
+$A=(ab-1)\partial_a\wedge\partial_b$ を持つ階数四Poisson構造を考える。
+その射影モノドロミーが
+$[\operatorname{diag}(1,\lambda,\lambda)]$、$\lambda^2\ne1$ であると仮定する。
+このとき構造は
+\[
+ \mathcal Z_{CT}\ \cup\ \mathcal D_x\ \cup\
+ \mathcal W_{1,x}\ \cup\ \mathcal W_{2,x}
+\]
+に属する。より強く、定数射影座標変更と全体のスカラー倍の後、
+定数行列と $d\log f$ の積の接続、
+式\eqref{eq:product-block-family}の $k=0$、
+または式\eqref{eq:product-quadratic-block-family}のいずれかとなる。
+\end{theorem}
+\begin{proof}
+水平二次式 $Q$ が平方の場合は命題\ref{prop:product-square-block-logarithmic}による。
+以下では $Q$ が相異なる二つの一次因子を持つ場合を扱う。
+補題\ref{lem:product-squarefree-block-degree}の三つの場合を解く。
+$\Delta=1$ では混合項が $h_x$ と
+第二因子の対角場の外積であり、$S=B=q\ell_1\ell_2$ である。
+第二純粋三次式は $y_0q\ell_1\ell_2$ という三角形で、
+SNC表示から $\mathcal Z_{CT}$ に属する。
+
+$\Delta=C$、$(d_1,d_2)=(1,1)$ では一次の二次行列式表示なので、
+命題\ref{prop:product-block-degree-one}によって
+$M=\left(\begin{smallmatrix}a&1\\1&b\end{smallmatrix}\right)$ に還元できる。
+左定数変換は接続を変えず、右定数変換は第二因子の座標変更である。
+命題\ref{prop:product-block-jacobi}の三次式の尽性を用いると
+$\pi_{r,0}$ または $r=-1/2$ の共鳴枝だけである。
+後者の射影モノドロミーは位数二で $\lambda^2=1$ なので今回の仮定から除外される。
+従って $\mathcal D_x$ に属する。
+
+残る $(d_1,d_2)=(0,2)$ では、定数座標変更と定数の吸収により
+\[
+ N=\begin{pmatrix}1&0\\p_h&C\end{pmatrix},\qquad
+ M_h=\begin{pmatrix}L^2&0\\p_h&C\end{pmatrix}
+\]
+とできる。$p=p_h(1,a,b)$ は二次以下である。
+接続と水平残余係数は
+\[
+ \Omega_{\rm aff}=\frac1f
+ \begin{pmatrix}r\,df&0\\dp&(r+1)df\end{pmatrix},
+ \qquad
+ S=q\left(cd+\frac p f c^2\right).
+\]
+$u,v$ を $\partial_a,\partial_b$ に対応する混合係数とすると
+\[
+ \det(u,v)=r(bp_b-ap_a)c^2.
+\]
+従って第二純粋成分が底に依存しないことは、ある定数 $h$ に対して
+\begin{equation}\label{eq:product-quadratic-block-weight}
+ q p+r(bp_b-ap_a)=hf
+\end{equation}
+が成り立つことと同値であり、そのとき $B=qcd+hc^2$ である。
+定数剪断 $d\mapsto d+(h/q)c$ により $p$ を $p-(h/q)f$ に、$h$ を零にできる。
+$q\ne0$ なので、$r=0$ なら $p=0$ となり第二行の原始性に反する。
+従って $r\ne0$ である。
+
+作用素 $b\partial_b-a\partial_a$ の二次以下の多項式上の非零重みは
+$\pm1,\pm2$ であり、対応する重み空間はそれぞれ
+$\CC a,\CC b,\CC a^2,\CC b^2$ である。
+式\eqref{eq:product-quadratic-block-weight}の $h=0$ の形と $q\ne0$ から、
+$p$ はこれら四つの単項式の非零定数倍でなければならない。
+第二因子の対角変換で係数を一にできる。
+$p=a^j$ なら $q=jr$ となり、正確に $\eta_{j,r}$ を得る。
+$p=b^j$ の場合は、第一因子の $a,b$ の交換と全体の $-1$ 倍により同じ表示へ移る。
+これで全場合を尽くした。
+\end{proof}
+
+\begin{corollary}[平方が非スカラーの半単純モノドロミー]
+\label{cor:product-semisimple-nonscalar-square}
+第一純粋三次曲線が滑らかな二次曲線と割線の和である階数四Poisson構造を考える。
+二次曲線meridianのモノドロミー $T$ が半単純で、$T^2$ がスカラーでなければ、
+その構造は本稿で構成した成分に属する。
+\end{corollary}
+\begin{proof}
+$T^2$ が単純スペクトルなら、既証の定数ブロック還元により
+接続は定数対角行列と $d\log f$ の積となる。
+$T^2$ の固有値群が $1+2$ の場合、二次元ブロックでの $T$ の固有値が同じなら
+定理\ref{thm:product-scalar-block-exhaustive}を適用する。
+異なるなら互いに符号だけ異なり、一次元ブロックの固有値はそのどちらとも異なる。
+従って $T$ 自体は単純スペクトルを持ち、
+補題\ref{lem:product-secant-monodromy-log-test}により二次曲線に対数的である。
+定理\ref{thm:product-secant-conic-log-normalforms}と
+命題\ref{prop:product-secant-conic-log-known-membership}の尽性により全て既知成分へ帰属する。
+\end{proof}
+
+\begin{remark}[尽性の範囲と再現]
+上の尽性では、二次元ブロック内のモノドロミーが半単純かつ同じ固有値を持つことを仮定している。
+水平二次式の相異なる二因子の場合と平方の場合はともに尽くした。
+二つの固有値が互いに符号だけ異なる場合も、上の系により既証の対数的分類へ帰属する。
+二次元ブロック内に非自明な冪単部分がある場合の尽性は、ここでは主張しない。
+原始ゲージが最初から一次であるという仮定は用いていない。
+次数制約は水平因子の重複度、正則なPfaffian、接続の単純極から証明した。
+
+\texttt{check\_product\_quadratic\_block\_components.py} は全パラメーターのJacobiとPfaffian、
+四成分の $68/16$ 証明書、十四次元軌道の上界を与える安定化子、
+最小冪零型と二つのトレース不変量を厳密に検証する。
+構成、成分認定および条件付き尽性の文献上の新規性は未確認である。
+\end{remark}

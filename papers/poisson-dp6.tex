@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.21. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-06 / v0.22. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月6日 \quad v0.21（研究草稿）}
+\date{2026年12月6日 \quad v0.22（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -35,7 +35,7 @@
 全成分の一般点は滑らかであるが、四次PfaffianはJacobiイデアルの根基に属し、
 イデアル自体には属さないため、全概型は非被約である。
 四次元積 $X=\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を使い、
-少なくとも三十六の被約既約成分を構成して成分性を証明する。
+少なくとも四十二の被約既約成分を構成して成分性を証明する。
 単純正規交叉退化因子を持つ一般階数四の部分は、次元 $20,18,17,17,17$ の五成分で尽くされる。
 さらに二十二次元の二成分について、一般点の完備局所環を
 $\CC[[t_1,\ldots,t_{22},z]]/(z^2)$ と決定する。
@@ -85,6 +85,12 @@ $\mathcal S,\mathcal P_{\mathrm{net}},\mathcal H_x,\mathcal H_y,\mathcal J$ に�
 非対数的な二次行列式ブロックから十六次元の四成分を構成し、
 その二枝の交点の全完備局所環を $\CC[[z_1,\ldots,z_{15},u,v]]/(uv)$ と決定する。
 両支持が三次元可解である二種類の族からも、十六次元の四成分を得る。
+さらに二次三角ゲージから十六次元四成分、三角形の純粋成分と混合階数四を持つ
+十七次元二成分を構成する。
+割線型の半単純重複ブロックには、水平二次式の平方も含めて
+ゲージ次数を仮定しない尽性を与える。
+固定半単純対称性の開切片は七型で尽くす。
+
 二次曲線と直線の補集合では単純極接続をLaurentゲージで定数留数へ還元し、
 モノドロミーの平方から定数ブロック分解を得る。
 水平残余三次曲線が滑らかな場合は分離構造に限られることを証明し、
@@ -275,6 +281,21 @@ Galinat の既知の表示が含まれる。この行列式表示自体と、
 命題\ref{prop:product-tangent-conic-monodromy-blocks}は、
 二次曲線と接線に沿う単純極接続を、定数留数と定数ブロック分解へ還元する。
 この還元だけでLaurentゲージの一様な次数上界や残る全分岐の帰属を得たとはしない。
+定理\ref{thm:product-quadratic-block-components}と
+定理\ref{thm:product-triangle-four-components}は、さらに六成分を構成する。
+前者の四成分は、最小冪零支持とそのトレース比によって区別される。
+後者の二成分は、混合階数四を持ち、片側の純粋三次式が三直線の積となる。
+定理\ref{thm:product-scalar-block-exhaustive}は割線型の半単純重複ブロックに
+一般ゲージからの尽性を与える。水平二次式が平方の場合も含める。
+系\ref{cor:product-semisimple-nonscalar-square}により、半単純モノドロミーの平方が
+スカラーでない全域も既知成分へ帰属する。
+定理\ref{thm:product-semisimple-open-exhaustive}は指定した対称性開切片の全閉点を尽くし、
+命題\ref{prop:product-borel-semisimple-boundaries}と
+命題\ref{prop:product-minimal-minimal-conic-boundary}はその境界の帰属を与える。
+冪単型では、補題\ref{lem:product-three-poisson-pencil}のCasimirによる排除を使い、
+定理\ref{thm:product-unipotent-squarefree-finite-reduction}において
+被約な共点三直線残余の非対数分岐を有限次数へ還元する。\nさらに命題\ref{prop:product-unipotent-012-exclusion}で全十六代表を検査し、\n非自明な冪単型では明示接線族だけが残ることを証明する。
+
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
 本稿ではまず、固定した次数6曲面についてpencilによるPoisson延長を直接証明する。
@@ -2010,7 +2031,7 @@ $(z_1z_2,z_1z_3,z_2z_3)$であり、これは
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の三十六成分が全てかを判定する。
+系\ref{cor:product-components}の四十二成分が全てかを判定する。
 SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
 全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
 さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
@@ -2022,7 +2043,11 @@ SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の�
 割線型・接線型で二次曲線に沿って対数的な階数四分岐は全帰属まで解決した。
 非対数的な二次行列式ブロックの四成分と、三次元可解支持の四成分を加え、
 前者の共鳴交点では全局所概型も決定した。
-一方、一次二次行列式ゲージという仮定を外したブロック接続の尽性は残る。
+半単純重複ブロックには、定理\ref{thm:product-scalar-block-exhaustive}で
+ゲージ次数を仮定しない尽性を与えた。
+定理\ref{thm:product-semisimple-open-exhaustive}の開切片も全閉点を尽くす。
+一方、接線型ブロックやJordan部分、指定した切片の零辺チャートには未解決の枝が残る。
+被約共点三直線の非自明な $J_2$ 型の非対数分岐は明示接線族だけである。\nこの族の成分帰属、重複水平線と $J_3$ 型の全帰属が具体的な次の課題である。
 水平残余三次が滑らかな場合は分離型なので、次は特異な残余三次式について、
 非対数的分岐の定数ブロック分解と反復モノドロミーを用い、
 交点での格子条件と大域次数を比較して全帰属を詰める。

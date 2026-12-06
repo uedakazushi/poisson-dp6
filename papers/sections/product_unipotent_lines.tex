@@ -1,0 +1,414 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.22. 被約な共点三直線の水平残余を持つ冪単型。
+
+\subsection{共点三直線の水平残余を持つ冪単型の有限還元}
+\label{sec:product-unipotent-lines}
+
+$D=C+L$ は滑らかな二次曲線とその割線または接線とし、$A$ の零因子とする。
+射影モノドロミーが $J_2(1)\oplus1$ で、水平残余三次式 $C_0$ が相異なる
+三直線の積である場合を考える。既証の不変式計算により、三直線は共点であり、
+各直線はモノドロミーにより個別に保存される。
+Pfaffian の三つの水平因子を $\ell_i(x,y)$ とし、原始な target-linear 形式として
+\[
+ \deg\ell_i=(d_i,1),\qquad 0\le d_1\le d_2\le d_3
+\]
+と置く。source のみの因子は $C\cup L$ に支えられるので
+\begin{equation}\label{eq:product-unipotent-factor-degrees}
+ \Phi=cL^\alpha C^\beta\ell_1\ell_2\ell_3,\qquad
+ d_1+d_2+d_3+\alpha+2\beta=3.
+\end{equation}
+ここで $c\ne0$、$\alpha,\beta\ge0$ である。
+この節は相異なる三直線という仮定を置き、二重直線・三重直線の残余型を含めない。
+
+\begin{lemma}[三つの Poisson 因子の pencil]
+\label{lem:product-three-poisson-pencil}
+$X=\PP^2\times\PP^2$ 上の Poisson 構造 $\pi$ と、直線束 $\mathcal L$ の
+切断 $s_1,s_2,s_3=s_1+s_2$ を考える。
+三つの零因子は互いに共通成分を持たず、いずれも Poisson 因子とする。
+$s_3$ は可約でもよい。もし
+\[
+ H^0(X,T_X\otimes\mathcal L^{-1})=0
+\]
+なら、$s_1/s_2$ は有理 Casimir である。
+特にこの比が非定数なら $\pi$ の一般階数は二以下である。
+$\mathcal L=\OO(1,1)$ はこの消滅条件を満たす。
+\end{lemma}
+\begin{proof}
+局所枠で $\pi^\#ds_i=s_iX_i$ と書く。
+\[
+ Z=X_1-X_2=\pi^\#d\log(s_1/s_2)
+\]
+は枠の選択に依存しない大域正則ベクトル場である。
+$s_3X_3=s_1X_1+s_2X_2$ であるから、
+$s_1Z=s_3(X_3-X_2)$ となる。
+$s_1$ と $s_3$ は共通成分を持たないので、各素因子の一般点で付値を比較すれば
+$Z$ は $s_3$ で割れる。これは $s_3$ が可約または非被約でも成り立つ。
+従って仮定の消滅により $Z=0$ である。
+四次元上の階数四 Poisson 構造は一般点で非退化なので、非定数の有理 Casimir を持たない。
+最後に K\"unneth 公式から
+\[
+ H^0(T_X(-1,-1))=
+ H^0(T_{\PP^2}(-1))\otimes H^0(\OO_{\PP^2}(-1))
+ \oplus H^0(\OO_{\PP^2}(-1))\otimes H^0(T_{\PP^2}(-1))=0
+\]
+である。
+\end{proof}
+
+\begin{remark}[Pfaffian の因子の Poisson 性]
+一般階数四の $\pi$ の Pfaffian の各被約因子は Poisson 因子である。
+実際、Hamiltonian 場は $\pi^2$ を保つ。
+局所体積枠で $\pi^2=\Phi\,\partial_1\wedge\cdots\wedge\partial_4$ と書けば、
+Hamiltonian 微分 $X_h$ は $X_h(\Phi)\in(\Phi)$ を満たす。
+$\Phi=g^m u$、$g\nmid u$ とし、標数零であることを使えば $g\mid X_h(g)$ を得る。
+従って各 $(g)$ は Poisson ideal であり、その積も Poisson ideal である。
+source の純粋成分の因子が常に Poisson だとは主張していない。
+以下で $L$ の Poisson 性を使うのは、$L$ が実際に $\Phi$ の因子である場合だけである。
+\end{remark}
+
+\begin{proposition}[正次数三因子と $0,1,1$ 型の排除]
+\label{prop:product-unipotent-linear-pencil-exclusion}
+一般階数四の仮定の下では
+\[
+ (d_1,d_2,d_3)=(1,1,1),\qquad(0,1,1)
+\]
+は起こらない。
+\end{proposition}
+\begin{proof}
+各 $\ell_i$ を三成分の斉次行ベクトルと見る。
+三本は補集合上で相異なり共点なので、ある原始多項式列ベクトル $p(x)$ により
+\[
+ \ell_i\times\ell_j=h_{ij}p
+\]
+と書ける。$e=\deg p$ とすると $\deg h_{ij}=d_i+d_j-e$ である。
+補集合で二本の線が一致することはないので、$h_{ij}$ の零因子は $C\cup L$ に支えられる。
+従って $h_{ij}$ は非零定数と $C,L$ の単項式の積である。
+三つの行には
+\begin{equation}\label{eq:product-unipotent-row-relation}
+ h_{23}\ell_1-h_{13}\ell_2+h_{12}\ell_3=0
+\end{equation}
+という関係がある。
+
+$(1,1,1)$ の場合、$0\le e\le2$ で、三つの $h_{ij}$ の次数は同じ $2-e$ である。
+$e=2$ なら全て定数、$e=1$ なら全て $L$ の倍数である。
+$e=0$ では各々 $C$ または $L^2$ の定数倍である。
+後者の二種類が混在すれば、式\eqref{eq:product-unipotent-row-relation}を
+$C$ または $L^2$ で割り切れるか比較することにより、
+次数一の非零行 $\ell_i$ が次数二の式で割れることになり矛盾する。
+従って全ての $h_{ij}$ は比例し、三つの $\ell_i$ は定数係数で線型従属である。
+各々が Poisson 因子を定める $\OO(1,1)$ の三切断なので、前補題により一般階数四と矛盾する。
+
+$(0,1,1)$ の場合、式\eqref{eq:product-unipotent-factor-degrees}から
+$\alpha=1,\beta=0$、すなわち $L$ 自身も Pfaffian の因子である。
+また $0\le e\le1$ である。
+$e=1$ なら $h_{12},h_{13}$ は定数、$h_{23}$ は $L$ の定数倍である。
+$e=0$ なら $h_{12},h_{13}$ は $L$ の定数倍、$h_{23}$ は $C$ または $L^2$ の定数倍である。
+$h_{23}\sim C$ は式\eqref{eq:product-unipotent-row-relation}を $L$ で還元すると
+非零定数行 $\ell_1$ が $L$ で割れることになり不可能である。
+どちらの場合も定数倍を調整して
+\[
+ \ell_3=\ell_2+L\ell_1
+\]
+とできる。三切断 $\ell_2,\ell_3,L\ell_1$ の零因子は全て Poisson である。
+ここで $L$ は純粋成分の因子だからではなく、実際の Pfaffian 因子だから Poisson である。
+再び $\OO(1,1)$ の pencil 補題に矛盾する。
+\end{proof}
+
+\begin{proposition}[二本の定数水平線を持つ分岐]
+\label{prop:product-unipotent-two-constant-lines}
+相異なる三本の水平線のうち少なくとも二本が target の定数直線であるとする。
+一般階数四の場合、次の二つに限られる。
+\begin{enumerate}
+\item 三本とも定数であり、適切な定数座標で
+\[
+ \Omega=(uE_{01}+vE_{02})\,d\log f,
+ \qquad B=F_3(y_1,y_2),
+\]
+ただし $F_3$ は相異なる三つの線型因子を持つ。
+この分岐は二次曲線に対数的であり、既証の C-log 分類へ帰属する。
+\item source は接線型 $f=b-a^2$ である。
+定数共役後、ある $A_0\kappa\ne0$ と $u\in\CC$ に対して
+\begin{equation}\label{eq:product-unipotent-tangent-family}
+ \Omega=(D+uE_{01})\,d\log f-\kappa E_{02}\frac{da}{f},\qquad
+ D=\operatorname{diag}(1/3,1/3,-2/3),\qquad B=A_0y_1^2y_2.
+\end{equation}
+この場合
+\[
+ S=A_0y_1^2y_2+\frac{\kappa}{f}y_1y_2^2,
+ \qquad\deg(\ell_1,\ell_2,\ell_3)=(0,0,2),\quad \alpha=1,\ \beta=0.
+\]
+射影モノドロミーは $u\ne0$ で $J_2(1)\oplus1$、$u=0$ で自明である。
+この非対数的な分岐の既知成分への帰属は本命題では確定しない。
+\end{enumerate}
+特に割線型には、二本が定数で残る一本が動く階数四分岐は存在しない。
+\end{proposition}
+\begin{proof}
+定数二直線を $y_1=0,y_2=0$ にする。
+水平性から接続は
+\[
+ \Omega=\begin{pmatrix}-\rho_1-\rho_2&\eta&\theta\\0&\rho_1&0\\0&0&\rho_2\end{pmatrix}
+\]
+である。平坦性により $\rho_1,\rho_2$ は閉じた大域単純極一形式なので、
+それぞれ $d\log f$ の定数倍である。
+
+三本とも定数なら、第三線を保つことは $\rho_1=\rho_2=\rho$ を意味する。
+Pfaffian の source 因子は次数三なので $LC$ または $L^3$ のいずれかである。
+$S$ はそれぞれ $F_3$ または $f^{-1}F_3$ となる。
+前者の水平性から $\rho=0$、平坦性から $d\eta=d\theta=0$ なので第1項を得る。
+後者では $\rho=-d\log f/3$ であり、全係数行列の射影場は点ごとに平行である。
+従って $\beta(U,V)=0$、$B=S=f^{-1}F_3$ となるが、$B$ は source に依存しないので矛盾する。
+
+第三線が動く場合、その原始方程式を $a(x)y_1+b(x)y_2$ と書く。
+補集合上で三線は相異なるので、$a,b$ は補集合上で零にならず、
+各々 $L,C$ の単項式の定数倍である。
+両者の次数は等しく、互いに素であるため、定数線の交換を許せば
+\[
+ a=C^m,\qquad b=cL^{2m},\qquad d_3=2m.
+\]
+次数上界 $d_3\le3$ と非定数性から $m=1$ である。
+従って source 因子は $L$ であり、定数係数を整理して
+\[
+ S=A_0y_1^2y_2+\kappa f^{-1}y_1y_2^2,\qquad A_0\kappa\ne0
+\]
+と書ける。水平性から
+$2\rho_1+\rho_2=0$、$\rho_1+2\rho_2=-d\log f$、従って対角部分は表示した $D\,d\log f$ である。
+平坦性は $d\eta=0$、$d(f\theta)=0$ を与える。
+よって $\eta=u\,d\log f$ である。
+
+$x_0=1$ のチャートでは $f\theta$ は多項式係数の閉一形式なので $dg$ と書ける。
+大域射影場の次数上界から $\deg g\le3$ であるが、その三次部分は実際には零である。
+もし $\theta=(V_\theta\,da-U_\theta\,db)/f=dg/f$ と書けば
+$U_\theta=-g_b,V_\theta=g_a$ であり、射影場の二次部分は
+\[
+ (U_\theta)_2=a(\lambda a+\mu b),\qquad
+ (V_\theta)_2=b(\lambda a+\mu b)
+\]
+の形である。$\partial_aU_\theta+\partial_bV_\theta=0$ から
+$3\lambda a+3\mu b=0$、従って $\lambda=\mu=0$ となる。
+よって $\deg g\le2$ である。
+
+$M=D+uE_{01}$ と置けば
+$U=-f_bM-g_bE_{02}$、$V=f_aM+g_aE_{02}$ であり、
+$\beta(M,E_{02})=-y_1y_2^2$ から
+\[
+ B=A_0y_1^2y_2+
+ \frac{\kappa-(f_ag_b-f_bg_a)}{f}\,y_1y_2^2.
+\]
+従ってある定数 $k$ に対して
+\begin{equation}\label{eq:product-unipotent-quadratic-g}
+ \kappa-(f_ag_b-f_bg_a)=kf
+\end{equation}
+が必要十分である。
+割線型 $f=ab-1$ では左辺の括弧は $bg_b-ag_a$ であり、
+その定数項と $ab$ 項は零である。右辺との比較は $k=\kappa=0$ を与え、矛盾する。
+接線型 $f=b-a^2$ では次数二以下の全係数を比較して
+\[
+ k=0,\qquad g=-\kappa a+\lambda f+\mu
+\]
+を得る。定数共役 $I+\lambda E_{02}$ により $d\log f$ の $E_{02}$ 成分を除けば第2項となる。
+
+最後に $G=I-\kappa aE_{02}/f$ と置けば $\det G=1$ かつ
+\[
+ \Omega=G^{-1}dG+G^{-1}(D+uE_{01})G\,d\log f.
+\]
+$D$ の三つの指数は同じ $e^{-2\pi i/3}$ なので、モノドロミーは
+\[
+ T=e^{-2\pi i/3}(I-2\pi i uE_{01})
+\]
+である。全パラメーターの Jacobi 式とこのゲージ式は直接恒等式としても確認できる。
+\end{proof}
+
+\begin{theorem}[平方因子のない $J_2$ 残余の残る一つの次数型]
+\label{thm:product-unipotent-squarefree-finite-reduction}
+本節の仮定の下で、二次曲線に非対数的な階数四構造は
+命題\ref{prop:product-unipotent-two-constant-lines}第2項、または
+\[
+ (d_1,d_2,d_3)=(0,1,2),\qquad \alpha=\beta=0
+\]
+に限られる。後者では三因子の非零定数倍を調整すると
+\begin{equation}\label{eq:product-unipotent-012-normalform}
+ \ell_3=C\ell_1+L\ell_2,
+ \qquad
+ \Phi=c\ell_1\ell_2(C\ell_1+L\ell_2)
+\end{equation}
+とできる。ここで $\ell_1$ は定数 target 直線、$\ell_2$ は原始双一次式である。
+この最後の形式を下の有限代表計算で処理する。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:product-unipotent-factor-degrees}の非負次数を列挙すると、
+二本以上が定数である型を除いて $(0,1,1),(0,1,2),(1,1,1)$ だけがある。
+前二命題により $(0,1,2)$ 以外を処理できる。
+
+残る型では前と同じ $p,h_{ij}$ を使い、$0\le e\le1$ である。
+$e=1$ なら $h_{12}$ は定数、$h_{13}\sim L$、$h_{23}\sim C$ または $L^2$ である。
+$h_{23}\sim L^2$ では行の関係から $\ell_3$ が $L$ で割れ、原始性に反する。
+従って $h_{23}\sim C$ であり、表示した関係を得る。
+$e=0$ なら $h_{12}\sim L$、$h_{13}\sim C$ または $L^2$、
+$h_{23}\sim LC$ または $L^3$ である。
+$h_{13}\sim C$ は行の関係を $L$ で還元すると $L\mid\ell_2$ を与え不可能である。
+$h_{13}\sim L^2$ の下で $h_{23}\sim L^3$ とすると、同じ関係から $L\mid\ell_3$ となり不可能である。
+残る $h_{23}\sim LC$ の場合に、$L$ を除いた関係が表示した標準形となる。
+\end{proof}
+
+\begin{remark}[最後の枝の具体的な連立式]
+残る型では $L=1$ のチャートで $z=\ell_1$、$v=\ell_2$ と書けば
+\[
+ S=\frac{zv(v+fz)}{f}
+\]
+である。定数倍を規格化したこの式の水平性は、二つの行ベクトルについて
+\[
+ z\Omega=\frac13\frac{df}{f}z,\qquad
+ v\Omega=dv-\frac23\frac{df}{f}v
+\]
+を与える。
+従って一般行列を再探索せず、定数行 $z$ と一次式行 $v$ のこの線型条件を先に解き、
+その後で平坦性と $B=S+\beta(U,V)/f$ の source 独立性を課すことができる。
+$L,C$ はこの型では Pfaffian の因子ではないため、両因子の Poisson 性を仮定した
+pencil 論法をここへ適用してはならない。
+\end{remark}
+
+\begin{proposition}[$0,1,2$ 型の非自明冪単モノドロミーの排除]
+\label{prop:product-unipotent-012-exclusion}
+式\eqref{eq:product-unipotent-012-normalform}の平方因子を持たない階数四構造で、
+射影モノドロミーが非自明な $J_2(1)\oplus1$ となるものは存在しない。
+\end{proposition}
+\begin{proof}
+定数直線を $z=y_0$、その補集合を $(c,d)=(y_1/y_0,y_2/y_0)$ とする。
+双一次式を
+\[
+ v=r_0(a,b)+r_1(a,b)c+r_2(a,b)d
+\]
+と書く。係数は全て affine 一次式である。
+source と target の座標を規格化した後の二つの係数を失わないよう、
+残余は
+\[
+ S=\lambda v^2/f+\mu v,\qquad\lambda\mu\ne0
+\]
+と書く。$\lambda$ と $\mu$ は独立に保持する必要がある。
+その水平性は前掲の行の二式と同じであり、混合場 $U,V$ が target に関して affine であることを使うと
+\begin{align}
+ (r_1,r_2)U&=f_bv-fv_b,&(r_1,r_2)V&=fv_a-f_av,
+ \label{eq:product-unipotent-012-affine-row}\\
+ \operatorname{div}_yU&=f_b,&\operatorname{div}_yV&=-f_a.
+ \label{eq:product-unipotent-012-trace}
+\end{align}
+
+まず有限代表の尽性を示す。
+$r_1,r_2$ の同次化が独立なら、その共通零点を $q\in\PP^2_x$ とする。
+$q$ が $D$ の外にあれば、そのファイバー上で $v$ が零または $z$ の倍数となり、
+三つの水平因子が相異なるという条件に反する。従って $q\in D$ である。
+pair $(C,L)$ の安定化群は $C\cap L,L\setminus C,C\setminus L$ の各々に推移的に作用する。
+割線型の $C\cap L$ の二点は因子交換で入れ替えられる。
+target の affine 座標変更により $r_0$ の $\langle r_1,r_2\rangle$ 成分を除けば、
+残る係数は双一次式の行列階数が二のとき零、三のとき非零定数へ規格化できる。
+これにより下表の最初の六行を得る。
+
+$r_1,r_2$ が従属の場合、その非零共通一次因子は $D$ の外で零にならないので $L$ に比例する。
+target の定数変換により $v=c+r_0(a,b)$ とできる。
+原始性から $r_0$ は非定数である。
+割線型の安定化群 $(a,b)\mapsto(ta,t^{-1}b)$ と交換、および定数項の除去により
+$r_0=a$ または $a+b$ となる。
+接線型の安定化群
+$(a,b)\mapsto(ta+s,t^2b+2tsa+s^2)$ により $r_0=a$ または $b$ となる。
+これが最後の二行である。
+
+各代表で、全 source 射影場八つと全 target affine 場六つの積を用いて
+$U,V$ を四十八変数で書き、式\eqref{eq:product-unipotent-012-affine-row}--\eqref{eq:product-unipotent-012-trace}を解く。
+線型系が空でない場合の解空間は三次元である。
+さらに二つの平坦性式と
+\[
+ B=\frac{\lambda v^2+\mu fv+U_cV_d-U_dV_c}{f},\qquad B_a=B_b=0
+\]
+を課す。三パラメーターへ代入した後の全係数条件は $\lambda,\mu$ を含めて一次式であり、
+有理数上の線型代数だけで次の表を得る。
+\[
+\begin{array}{c|c|c|c|c}
+q,\ \operatorname{rank}v&v\ \text{割線}&\text{結果}&v\ \text{接線}&\text{結果}\\\hline
+C\cap L,3&a+c+bd&\varnothing&b+c+ad&\text{下記唯一解}\\
+C\cap L,2&c+bd&\varnothing&c+ad&\mu=0\\
+L\setminus C,3&a+b+c+(a-b)d&\text{線型系空}&a+c+bd&\text{線型系空}\\
+L\setminus C,2&c+(a-b)d&\text{線型系空}&c+bd&\text{線型系空}\\
+C\setminus L,3&1+(a-1)c+(b-1)d&\text{線型系空}&1+ac+bd&\text{線型系空}\\
+C\setminus L,2&(a-1)c+(b-1)d&\varnothing&ac+bd&\varnothing\\
+\text{従属1}&a+c&\text{線型系空}&a+c&\text{線型系空}\\
+\text{従属2}&a+b+c&\text{線型系空}&b+c&\text{線型系空}
+\end{array}
+\]
+ここで $\varnothing$ は、行の線型系は解を持つが、平坦性と $B$ の source 独立性を加えると空であることを意味する。
+\texttt{check\_product\_unipotent\_lines.py} は四十八変数の全式を生成し、
+全十六代表の解空間と残余一次式を厳密に検証する。
+
+唯一の平方因子のない解は $f=b-a^2,v=b+c+ad$ に対する
+\[
+ \lambda=-1,\quad\mu=1,\quad B=0,\quad
+ U=(a^2+c+ad)\partial_c,\quad
+ V=(ab+ac+bd)\partial_c+(b+c+ad)\partial_d
+\]
+である。例えば行の線型系の全解は
+\[
+ U=(a^2r+ad-as+c,\ -ar+a+s),
+\]
+\[
+ V=(abr+ac+at+bd,\ ad-br+2b+c-t)
+\]
+であり、残る一次式は $r=1,s=t=0,\lambda=-1,\mu=1$ を与える。
+この解は有理な水平座標
+\[
+ q=\frac{b+c+ad}{f},\qquad h=d+aq
+\]
+を持つ。実際、$D_aq=D_bq=D_ah=D_bh=0$ であり、
+各 source 点の補集合上で $(c,d)\mapsto(q,h)$ は射影一次変換である。
+同じことは
+\[
+ N=\begin{pmatrix}f&0&0\\b&1&a\\ab&a&b\end{pmatrix},
+ \qquad\det N=f^2,\qquad
+ \frac{\operatorname{adj}N}{f}
+ =\begin{pmatrix}1&0&0\\-b&b&-a\\0&-a&1\end{pmatrix}
+\]
+からも分かる。従って射影モノドロミーは自明であり、本節の非自明 $J_2$ 型に含まれない。
+\end{proof}
+
+\begin{corollary}[平方因子のない冪単残余の非対数分岐]
+\label{cor:product-unipotent-squarefree-nonlog-normalform}
+射影モノドロミーが非自明な $J_2(1)\oplus1$ で、水平残余三次式が相異なる三直線の積であるとする。
+一般階数四かつ二次曲線に非対数的な構造は、接線型の
+式\eqref{eq:product-unipotent-tangent-family}、$uA_0\kappa\ne0$ で尽くされる。
+特に割線型では、この仮定の下の非対数分岐は存在しない。
+この接線標準形の全成分帰属、および二重・三重直線や $J_3$ 残余の尽性は別の課題である。
+\end{corollary}
+
+\begin{corollary}[非対数冪単族の一軌道への規格化]
+\label{cor:product-unipotent-single-orbit}
+式\eqref{eq:product-unipotent-tangent-family}の $uA_0\kappa\ne0$ の全点は、
+$G\times\CC^*$ の一つの軌道に属する。
+従ってこの分岐の成分帰属は、$u=A_0=\kappa=1$ の代表一点に帰着する。
+\end{corollary}
+\begin{proof}
+$s=A_0/u$ と置き、射影座標変更
+\[
+ (a,b,c,d)\longmapsto(sa,s^2b,uc,s\kappa d)
+\]
+を施し、全体を $1/s$ 倍すると、三パラメーターは全て一になる。
+全ての係数でのこの恒等式を同じ再現コードが確認する。
+\end{proof}
+
+\begin{remark}[厳密計算と未確定の帰属]
+式\eqref{eq:product-unipotent-tangent-family}の
+$u=\kappa=A_0=1$ は、アフィン座標で
+\[
+ \begin{split}
+ \tau={}&(b-a^2)\partial_a\wedge\partial_b+c^2d\partial_c\wedge\partial_d\\
+ &+(\partial_a+2a\partial_b)\wedge
+        (d\partial_d+c^2\partial_c+cd\partial_d)
+ +\partial_b\wedge(cd\partial_c+d^2\partial_d)
+ \end{split}
+\]
+である。全Jacobi微分、$G$ 軌道微分、$G\times\CC^*$ 軌道微分の階数は
+それぞれ $67,14,15$ である。
+これらは相補的な小行列式だけからの推測ではなく、
+有理数体上の行列階数として別途確認した。
+接空間は十七次元だが、既存成分への帰属や新成分性は未確定である。
+\texttt{check\_product\_unipotent\_lines.py --certificate} は、
+普遍Jacobi、Pfaffian、モノドロミーを与える有理ゲージ、
+式\eqref{eq:product-unipotent-quadratic-g}の全二次式解と三次項の排除、
+この三つの有理数階数を再現する。
+\end{remark}

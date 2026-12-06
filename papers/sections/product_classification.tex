@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.21. 四次元積の現在の成分分類と変形論。
+% 2026-12-06 / v0.22. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1056,6 +1056,8 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_block_connections}
 \input{sections/product_translation_components}
 \input{sections/product_weighted_solvable_components}
+\input{sections/product_quadratic_block_components}
+\input{sections/product_triangle_four_components}
 \input{sections/product_secant_conic_log}
 \input{sections/product_tangent_conic_log}
 \input{sections/product_ranktwo_exhaustion}
@@ -1064,10 +1066,12 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_singular_pure_classification}
 \input{sections/product_tangent_conic_monodromy}
 \input{sections/product_residual_monodromy}
+\input{sections/product_unipotent_lines}
+\input{sections/product_semisimple_open}
 
-\begin{corollary}[少なくとも三十六の成分]
+\begin{corollary}[少なくとも四十二の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の三十六の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十二の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1091,11 +1095,13 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の三十六の
 \mathcal D_x,\mathcal D_y&2&16&4\\
 \mathcal D_x^{\rm res},\mathcal D_y^{\rm res}&2&16&3\\
 \mathcal T_x,\mathcal T_y&2&16&3\\
-\mathcal U_x,\mathcal U_y&2&16&3
+\mathcal U_x,\mathcal U_y&2&16&3\\
+\mathcal W_{1,x},\mathcal W_{1,y},\mathcal W_{2,x},\mathcal W_{2,y}&4&16&2\\
+\mathcal V_x,\mathcal V_y&2&17&4
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の三十四成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る二十八成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の四十成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る三十四成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1129,10 +1135,18 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-translation-components}と定理\ref{thm:product-weighted-solvable-components}は、
 両混合支持が共通完全旗を保つ四つの十六次元成分を加える。
 混合階数、純粋三次式の型、共通完全旗と因子次数の閉条件によって、これらも全て異なる。
-これで三十六成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-quadratic-block-components}は、混合階数二・最小冪零支持を持つ
+四つの十六次元成分を加える。支持のトレース比が次数一と二を区別する。
+定理\ref{thm:product-triangle-four-components}の二つの十七次元成分は、
+片側の純粋三次式が三直線の積であることと混合階数四の閉条件で他から区別される。
+これで四十二成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この三十六成分が全成分を尽くすことは未証明である。
+この四十二成分が全成分を尽くすことは未証明である。
+半単純重複ブロックの定理\ref{thm:product-scalar-block-exhaustive}、
+指定した対称性開切片の定理\ref{thm:product-semisimple-open-exhaustive}、
+共点三直線の冪単残余に対する定理\ref{thm:product-unipotent-squarefree-finite-reduction}は
+それぞれの明示した範囲を処理するが、一般の可約・非被約・零の純粋成分を全て覆うものではない。
 双対Casimir点は少なくとも $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ に属するが、
 全通過成分と局所既約分解は未決である。
 系\ref{cor:product-all-ranktwo-membership}で全階数二構造の既成分への帰属を得た。
