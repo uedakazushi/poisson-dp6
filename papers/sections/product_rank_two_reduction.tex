@@ -142,5 +142,111 @@ $\pi_{\mathrm s}$ は対角集合の外で階数二であり、その葉は
 対角集合では双ベクトルが零となる。
 この定理により、一般階数二で少なくとも一方の純粋成分が零となる構造は、
 混合階数一、放射支持、$\pi_{\mathrm s}$ の三つの場合へ還元される。
-両方の純粋成分が非零の場合と、放射支持の全成分への帰属は別の問題として残る。
+以下では純混合部分を先に処理し、
+定理\ref{thm:product-ranktwo-onepure-exhaustive}で非零純粋成分の全三次曲線型を扱う。
+両方の純粋成分が非零の場合の尽性は別の問題として残る。
 \end{remark}
+
+\begin{proposition}[純粋成分がともに零の場合の全帰属]
+\label{prop:product-puremixed-ranktwo}
+$\pi=R$ が $\pi^2=0$ を満たすPoisson構造なら
+\[
+ \pi\in\mathcal Z_{TT}\cup\mathcal N_x\cup\mathcal N_y
+       \cup\mathcal R_\triangle\cup\mathcal K_{\mathrm s}.
+\]
+特に、二つの点を動かした全放射支持の族
+$\bigcup_{p,q}\mathfrak h_p\otimes\mathfrak h_q$ は
+$\mathcal R_\triangle$ に含まれる。
+\end{proposition}
+\begin{proof}
+$R=0$ は自明である。混合階数一なら $R=U\wedge V$ であり、
+両因子の任意の射影場を正則半単純場で近似することで
+$\mathcal Z_{TT}$ に属する。混合階数四以上は
+定理\ref{thm:product-ranktwo-highmixed}により
+$\mathcal K_{\mathrm s}$ に属する。
+残る場合も補題\ref{lem:product-pointwise-rankone}の第三型なら
+同定理の証明で $R$ は標準Casimirとなる。
+従って、因子交換を除いて左支持が放射代数に入る場合だけが残る。
+
+第一因子の座標を選び
+\[
+ R=\partial_a\wedge(-ah+bV+W)
+\]
+と書く。$h,V,W$ は第二平面の大域射影場である。
+Jacobi条件は $h\wedge V=h\wedge W=0$ である。
+$h=0$ なら左支持は可換放射二平面
+$\langle\partial_a,b\partial_a\rangle$ に含まれ、$R\in\mathcal N_x$ である。
+$h\ne0$ なら右支持の全ての場は点ごとに従属する。
+その次元が一なら既に処理済みであり、二以上なら
+補題\ref{lem:product-collinear-support}と像の飽和の一意性から
+右支持全体が一つの $\mathfrak h_q$ に含まれる。
+
+最後に $\mathfrak h_p\otimes\mathfrak h_q$ の全ての元の帰属を示す。
+座標変更後には、その全表示は
+\[
+ R=F(a,b,c,d)\partial_a\wedge\partial_c,
+ \quad
+ F=\gamma ac+aU(d)+cV(b)+L(b,d)
+\]
+である。ここで $U,V$ は一次式、$L$ は双一次式である。
+$\gamma\ne0$ の稠密開集合では射影的な剪断変換
+\[
+ a'=a+V(b)/\gamma,\qquad c'=c+U(d)/\gamma
+\]
+によって
+\[
+ R=\left(\gamma a'c'+L(b,d)-\frac{U(d)V(b)}\gamma\right)
+       \partial_{a'}\wedge\partial_{c'}
+\]
+となる。これは命題\ref{prop:product-triangle-invariant-slice}の
+$Q=T=0$ の切片に入る。$\gamma=0$ の場合はその極限であり、
+$\mathcal R_\triangle$ は閉集合なので全族の包含が従う。
+\end{proof}
+
+\begin{proposition}[既約純粋零曲線を持つ場合]
+\label{prop:product-irreducible-pure-ranktwo}
+$\pi=A+R+B$ が $\pi^2=0$ を満たし、$A=0$、$B\ne0$ とする。
+もし $\{B=0\}$ が被約かつ既約な三次曲線なら $R=0$、従って $\pi=B$ である。
+より一般に、$\mathfrak g_B=\{V:\mathcal L_VB=0\}=0$ なら同じ結論が成立する。
+因子交換した主張も成立する。
+\end{proposition}
+\begin{proof}
+まず一般の条件 $\mathfrak g_B=0$ を仮定する。
+$R\ne0$ として補題\ref{lem:product-pointwise-rankone}を適用する。
+混合階数一ならJacobi条件から右支持が $\mathfrak g_B$ に含まれ、矛盾する。
+第三型も定理\ref{thm:product-ranktwo-highmixed}の証明により $B=0$ を強制する。
+右支持が放射代数に含まれる場合には、$[R,R]$ の $(1,2)$ 成分が零なので
+$[B,R]=0$ となり、やはり右支持が $\mathfrak g_B$ に含まれる。
+左支持が放射代数に含まれる場合は
+\[
+ R=\partial_a\wedge(-ah+bV+W)
+\]
+と書け、Jacobi条件は
+\[
+ \mathcal L_hB=0,\qquad
+ \mathcal L_VB+h\wedge V=0,\qquad
+ \mathcal L_WB+h\wedge W=0
+\]
+である。仮定からまず $h=0$、続いて $V=W=0$ となる。
+従って全ての場合に $R=0$ を得る。
+
+既約平面三次曲線は滑らか、節点、尖点の三型である
+\cite[\S2.2, Figure 2]{Pym2018}。
+滑らかな場合、$\mathfrak g_B$ は偏極楕円曲線
+$(E,\OO_E(1))$ の無限小自己同型へ単射で写る。
+核は $H^0(T_{\PP^2}(-3))=0$ だからである。
+次数三の直線束を保つ平行移動は三等分点だけであり、
+原点を保つ自己同型も有限なので、このLie代数は零である。
+
+節点、尖点の場合は座標とスカラー倍を選び、それぞれ
+\[
+ B=(d^2-c^2(c+1))\partial_c\wedge\partial_d,
+ \qquad
+ B=(d^2-c^3)\partial_c\wedge\partial_d
+\]
+とする。大域八基底から三次形式への写像 $V\mapsto\mathcal L_VB$ は
+いずれも単射である。\texttt{check\_product\_ranktwo\_core.py} は
+係数行列を有理数上で作り、非零な八次小行列式 $24,36$ を再現する。
+同じコードはHesse表示の滑らかな三次式について
+$2187(\kappa^3-1)^2$ という小行列式を検証し、放射支持の剪断恒等式も再現する。
+\end{proof}

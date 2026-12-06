@@ -1,11 +1,11 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.12. 固定三次形式上の楕円パラメーター曲線。
+% 2026-12-06 / v0.13. 固定三次形式上の楕円パラメーター曲線。
 \subsection{固定三次形式上の楕円曲線と二つの不変量}
 \label{sec:product-elliptic-moduli-curve}
 
 前節の $\mathcal H_y$ の構成を固定した三次形式上で調べる。
-これは $\mathcal H_y$ の全軌道分類や、射影の全ファイバーの既約性を
-主張するものではない。
+まず明示族の商を計算し、次節の定理\ref{thm:product-determinantal-chart}で
+任意の滑らかな三次形式上の全ファイバーへ拡張する。
 
 $M_i$ を $V_i$ に対応するトレース零行列とし、
 \[
@@ -55,7 +55,7 @@ $Z$ は楕円曲線である。さらに次数の積が三となる有限写像
 は滑らかな楕円曲線である。
 従って二つの次数は $(1,3)$ または $(3,1)$ である。原点を選べばこれらは同種写像となる。
 次数は命題\ref{prop:product-relative-quotient-identification}で $(3,1)$ と決定する。
-全ファイバーの商がこの成分だけで尽くされるかは未決である。
+定理\ref{thm:product-determinantal-chart}により、この $F_E$ は全ファイバーに一致する。
 \end{proposition}
 \begin{proof}
 三次曲線 $E$ の偏導関数を同時に零とする条件は、
@@ -258,8 +258,8 @@ $C_{m,k}\to Z$ の次数は三、$Z\to E_{\mathrm{inv}}$ の次数は一であ�
 \end{proof}
 
 \begin{remark}
-この命題は、$F_E$ の有理商の同定を解決する。
-固定三次形式上のファイバー全体の幾何的既約性は別の問題であり、ここでは仮定しない。
+この命題の有理商の計算は、全ファイバーの既約性に依存しない。
+後者は定理\ref{thm:product-determinantal-chart}で別に証明する。
 二行列表示は $G^3=\beta I$、$L^3=(6k/\beta)I=-\gamma I$ を満たす。
 \end{remark}
 
@@ -324,8 +324,8 @@ $D=4m^3+3k$ とする。
  その混合階数はちょうど七である。
  $F_E$ の全ての構造は、多様体上での一般Poisson階数が四である。
 \end{enumerate}
-これは $F_E$ という被約既約成分の記述であり、固定三次形式上の
-$\mathcal H_y$ の全ファイバーの幾何的既約性や概型構造は主張しない。
+ここでの証明は $F_E$ という被約既約成分を先に扱う。
+定理\ref{thm:product-determinantal-chart}により、これは $\mathcal H_y$ の全ファイバーに一致する。
 \end{theorem}
 \begin{proof}
 まず前命題の二行列を用いて直接行列式を展開すると

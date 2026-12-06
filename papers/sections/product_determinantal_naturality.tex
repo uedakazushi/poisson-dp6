@@ -1,0 +1,174 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.13. Global determinant construction and the complete smooth-cubic fibre.
+\subsection{行列式構成の自然性と滑らかな三次形式上の全ファイバー}
+\label{sec:product-determinantal-naturality}
+
+$W=\CC^3_x$ とし、$D(Y)=Y_0D_0+Y_1D_1+Y_2D_2$ を
+$\operatorname{End}(W)$ に値を持つ線型行列とする。
+行列のトレース零部分を $Q_0=Q-\tfrac13\operatorname{tr}(Q)I$ と書く。
+同次行列値一形式
+\[
+ \Omega_D=(dD\,\operatorname{adj}D)_0
+\]
+を考える。Euler場 $\mathcal E=\sum Y_i\partial_{Y_i}$ による縮約は
+$(D\operatorname{adj}D)_0=(\det D\,I)_0=0$ であり、重みは三である。
+従って $\Omega_D$ は
+$\mathfrak{sl}(W)\otimes H^0(\PP^2_y,\Omega^1(3))$ の元である。
+$\nu=dY_0\wedge dY_1\wedge dY_2$ を固定し、
+$\iota_{R_D}\iota_{\mathcal E}\nu=-\Omega_D$ によって
+$R_D\in\mathfrak{sl}(W)\otimes H^0(T_{\PP^2_y})$ を定める。
+第一因子の射影ベクトル場との対応を使って混合双ベクトルとみなす。
+$F_D=\det D$ に対応する純粋第二成分を $B_{F_D}$ とし、
+\[
+ \Phi(D)=B_{F_D}+R_D
+\]
+と置く。この段階では大域双ベクトルの構成であり、Poisson性を仮定しない。
+
+\begin{lemma}[行列式構成の変換則]
+\label{lem:product-determinantal-covariance}
+$U,V\in\mathrm{GL}_3(\CC)$ と $g\in\mathrm{GL}_3(\CC)$ に対して
+\begin{align*}
+ \Phi(UDV)&=(\det U)(\det V)(U,1)_*\Phi(D),\\
+ (1,g)_*\Phi(D)&=(\det g)\Phi(D\circ g^{-1})
+\end{align*}
+が成り立つ。特に右 $\mathrm{SL}_3$ 作用は $\Phi$ を保つ。
+\end{lemma}
+\begin{proof}
+$\operatorname{adj}(UDV)=\det U\det V\,V^{-1}(\operatorname{adj}D)U^{-1}$
+より、第一の等式はトレース零部分を取れば従う。
+第二の等式では $g^*\nu=(\det g)\nu$ と
+$g^*\Omega_{D\circ g^{-1}}=\Omega_D$ を使う。
+純粋第二成分にも同じ行列式因子が現れる。
+\end{proof}
+
+$D=Y_0I+Y_1G-Y_2L$ とし、$\ell=\operatorname{tr}L$、$g=\operatorname{tr}G$ と書く。
+アフィン座標 $c=Y_1/Y_0,d=Y_2/Y_0$ では、混合テンソルの行列値ベクトル場は
+\[
+ R_D=(L\operatorname{adj}(I+cG-dL))_0\,\partial_c
+       +(G\operatorname{adj}(I+cG-dL))_0\,\partial_d
+\]
+である。既存の $W_0,\ldots,W_7$ 基底での八列は
+\begin{equation}
+\label{eq:product-general-determinant-columns}
+\begin{split}
+ S_0&=(gL-LG)_0,\qquad S_1=(GL-\ell G)_0,\\
+ S_2&=L_0,\qquad S_3=G_0,\\
+ S_4&=(L^2-\ell L)_0,\qquad S_5=(gG-G^2)_0,\\
+ S_6&=(L\operatorname{adj}G)_0,\qquad
+ S_7=(G\operatorname{adj}L)_0.
+\end{split}
+\end{equation}
+この係数恒等式は、$3\times3$ の余因子行列を展開することで得られる。
+\texttt{check\_product\_determinantal\_chart.py} は十八個の独立な行列変数を用いて
+全係数と以下の逆写像を厳密に検証する。
+Hesse形の場合には $\ell=g=0$、$\operatorname{tr}(LG)=-6m$、
+$\operatorname{adj}L=L^2$、$\operatorname{adj}G=G^2$ となり、
+前節の八列表示を回復する。
+
+\begin{theorem}[行列式成分の座標と全滑らかファイバー]
+\label{thm:product-determinantal-chart}
+$\mathcal H_y$ を被約既約成分として考える。
+純粋第二成分の $Y_0^3$ 係数を $b_0$ とすると、次が成立する。
+\begin{enumerate}
+ \item $\mathcal H_y\cap\{b_0\ne0\}$ は
+ $\mathbb G_m\times\operatorname{Mat}_3(\CC)^2$ と同型である。
+ 同型は $A_s=\operatorname{diag}(s,1,1)$ として
+ \[
+  (s,L,G)\longmapsto\Phi\bigl(A_s(Y_0I+Y_1G-Y_2L)\bigr)
+ \]
+ によって与えられ、純粋第二成分は
+ $s\det(Y_0I+Y_1G-Y_2L)$ である。
+ \item 任意の線型行列 $D$ に対して $\Phi(D)$ はPoisson構造であり、
+ その像の閉包は $\mathcal H_y$ である。
+ $\mathcal H_y$ 自身は $B\ne0$ の部分で滑らかな十九次元多様体である。
+ \item 零曲線 $E=\{B=0\}$ が滑らかな任意の三次形式 $B$ について、
+ 全ファイバー $\mathcal H_y|_B$ は滑らかな既約九次元概型である。
+ その $\mathrm{PGL}_{3,x}$ 幾何商は
+ \[
+  \operatorname{Pic}^0(E)\setminus\{\OO_E\}
+ \]
+ であり、商写像はエタール位相での $\mathrm{PGL}_3$ 主束である。
+ この記述は第二因子の座標変更と整合し、Hesse表示に依存しない。
+\end{enumerate}
+因子を交換すれば $\mathcal H_x$ にも同じ主張が成立する。
+\end{theorem}
+\begin{proof}
+まず $s\ne0$ とし、上の写像を $\eta$ と書く。
+その純粋第一成分は零である。
+任意の双ベクトルの混合第 $j$ 列をトレース零行列 $T_j$ と書き、
+純粋第二成分の $Y_0^2Y_1,Y_0^2Y_2$ 係数を $b_1,b_2$ とする。
+$\eta$ の像では
+\[
+ s=b_0,\qquad
+ Q_j=s^{-1}A_s^{-1}T_jA_s,
+ \qquad
+ G=Q_3+\frac{b_1}{3s}I,
+ \qquad
+ L=Q_2-\frac{b_2}{3s}I.
+\]
+これは、$\det(Y_0I+Y_1G-Y_2L)$ の
+$Y_0^2Y_1,Y_0^2Y_2$ 係数がそれぞれ
+$\operatorname{tr}G,-\operatorname{tr}L$ であることによる。
+従って $\eta$ は $\{b_0\ne0\}$ 上の正則写像の切断となり、閉埋込みである。
+その像 $Y$ は滑らかな既約十九次元閉部分多様体である。
+
+次に $D_0$ が可逆な任意の線型行列を考える。
+$s=\det D_0$ と置けば、右から
+$V=D_0^{-1}A_s\in\mathrm{SL}_3$ を掛けることによって
+$D_0$ を $A_s$ にできる。
+従って補題\ref{lem:product-determinantal-covariance}から
+$\Phi(D)\in Y$ である。
+
+前節の二行列表示により、$\mathcal H_y$ を定義した族
+$\lambda P(t,\xi,\eta)$ の稠密開集合は $\Phi$ の像に入る。
+変換則により、その第一・第二因子の群作用と非零スカラー倍も $\Phi$ の像に入る。
+実際、第二因子の座標変更に現れる $\det g$ やスカラー倍は、
+右行列の行列式によって吸収できる。
+$b_0\ne0$ の部分では対応する $D_0$ は可逆なので、これらは $Y$ に入る。
+$Y$ はこの開集合内で閉じているから
+\[
+ \mathcal H_y\cap\{b_0\ne0\}\subset Y.
+\]
+左辺は非空な既約十九次元多様体であり、右辺も既約十九次元なので等号となる。
+両者を被約概型として考えているため、これは概型の同型である。
+ここでは任意の $D$ に対するPoisson性を使っていない。
+逆にこの同定から、$D_0$ が可逆な全ての $D$ でJacobi恒等式が従う。
+Jacobi式は $D$ の全係数について多項式であり、この条件は稠密開集合なので、
+全ての線型行列 $D$ でPoisson性が成り立つ。
+また $D_0$ が可逆な部分の像が既に $\mathcal H_y$ の稠密開集合であるから、
+全像の閉包も $\mathcal H_y$ である。
+任意の非零三次形式はある点で非零なので、第二因子の座標変更によって
+$b_0\ne0$ にできる。従ってこの座標の被覆から $B\ne0$ 上での滑らかさも従う。
+
+最後に滑らかな零曲線を持つ $B$ を固定する。
+第二因子の座標を選んで $b_0\ne0$ としてよい。
+上の同型によって、その全ファイバーは
+\[
+ \left\{(L,G):\det(Y_0I+Y_1G-Y_2L)=b_0^{-1}B\right\}
+\]
+という正規化された線型決定表示の概型になる。
+\cite[Propositions~3.1, 3.3, Remark~3.4]{Beauville2000}と
+前節の最小分解の議論により、これは
+$\operatorname{Pic}^0(E)\setminus\{\OO_E\}$ 上の $\mathrm{PGL}_3$ 主束である。
+この同定は非被約な試験概型 $T$ 上の族にも適用する。
+各幾何学的点で行列の階数は二なので、可逆な二次小行列式による局所消去により
+余核は $E\times T$ 上の直線束となる。
+逆向きには相対最小分解とコホモロジーの基底変換を使い、
+可逆な $Y_0$ 係数で二つの階数三係数束を同一視して、その射影枠を選ぶ。
+従って閉点の対応だけでなく概型としての主束を得ており、ファイバーの冪零構造を捨てていない。
+従って滑らかで既約、次元は九である。
+
+座標変更 $Y\mapsto gY$ は $D$ を $D\circ g^{-1}$ に移し、
+必要な定数左行列による補正は、その余核の直線束の同型類を変えない。
+変換則の行列式因子はPoisson双ベクトルの反標準変換と一致する。
+従って余核による商の記述は座標変更と整合する。
+\end{proof}
+
+\begin{remark}[適用範囲]
+この定理は $\mathcal H_y$ という既約成分の全滑らか三次ファイバーを記述する。
+同じ純粋第二成分を持つ全Poisson構造が $\mathcal H_y$ に属するとは主張しない。
+例えば混合成分が零で純粋第一成分も零の構造は、滑らかな $B$ に対しても別に存在する。
+また $B=0$ 上の境界はこの座標では扱っていない。
+$B\ne0$ 上での $\mathcal H_y$ の滑らかさは、他の成分との交点を含む
+全Poisson概型の滑らかさを意味しない。
+\end{remark}

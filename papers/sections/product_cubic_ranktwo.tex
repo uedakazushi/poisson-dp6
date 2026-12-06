@@ -1,0 +1,324 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.13. 一方の純粋成分が零の階数二構造：全三次曲線型。
+\subsection{非零の純粋成分を持つ階数二構造の全帰属}
+\label{sec:product-cubic-ranktwo}
+
+本節では $\pi=A+R+B$、$A=0$、$B\ne0$、$\pi^2=0$ の全ての場合を扱う。
+$B=f(c,d)\partial_c\wedge\partial_d$ に対し
+\[
+ \mathfrak g_B=\{h\in H^0(T_{\PP_y^2}):L_hB=0\},\qquad
+ Z_h(B)=\{V:L_VB+h\wedge V=0\}
+\]
+と置く。$\mathfrak g_B$ は零曲線の自己同型Lie代数全体ではなく、
+Poisson双ベクトルそのものを保つ場の空間である。
+
+\begin{lemma}[必要な分岐と核の持ち上げ]
+\label{lem:product-cubic-ranktwo-reduction}
+上の仮定の下で、次の三つの場合を調べれば十分である。
+\begin{enumerate}
+\item $R=U\otimes V$、$V\in\mathfrak g_B$、または $R=0$。
+\item 右支持が点ごとに従属し、$\mathfrak g_B$ に含まれる。
+\item 第一因子の適当な座標 $(u,v)$ において
+\[
+ \pi=B+\partial_u\wedge(-uh+vV_1+V_2),
+ \qquad h\in\mathfrak g_B,\quad V_1,V_2\in Z_h(B)
+\]
+と書ける。
+\end{enumerate}
+また $(B_\varepsilon,h_\varepsilon)$ が正則一径数族で
+$L_{h_\varepsilon}B_\varepsilon=0$ を満たし、
+$\dim Z_{h_\varepsilon}(B_\varepsilon)$ が一般の $\varepsilon$ と $0$ で一致すれば、
+$Z_{h_0}(B_0)$ の任意の二つの場は $0$ のZariski近傍上でこの核の正則切断へ持ち上がる。
+従って上の第三型の全ての元を、同じ形のPoisson族へ持ち上げられる。
+\end{lemma}
+\begin{proof}
+$R=0$ は自明なので、以下 $R\ne0$ とする。
+$\pi^2=0$ から $R$ は点ごとに階数高々一である。
+補題\ref{lem:product-pointwise-rankone}を適用する。
+同補題の $P,Q$ による第三型では、
+定理\ref{thm:product-ranktwo-highmixed}の証明と同じJacobi成分から
+$PQ=tI$, $t\ne0$ を得る。この型に入った後には混合階数の仮定を使わない。
+従って $R$ は混合階数八の標準Casimirとなり、残るJacobi条件が $B=0$ を強制するので除外される。
+混合階数一ではJacobi条件が $L_VB=0$ を与える。
+右支持が放射型なら、右の場の外積が零なので
+$[R,R]$ の $(1,2)$ 成分は零となり、$[B,R]=0$ から右支持は $\mathfrak g_B$ に入る。
+左支持が放射型の場合は、三つの場 $\partial_u,u\partial_u,v\partial_u$ を使って
+表示した式へ移り、Jacobi条件は記載の線型条件と同値となる。
+
+最後の主張について、作用素 $V\mapsto L_VB_\varepsilon+h_\varepsilon\wedge V$ を
+八個の大域場と十個の三次単項式で行列表示する。
+一般階数と $\varepsilon=0$ での階数が一致すれば、零で消えない最大小行列式を選べる。
+その小行列式を可逆にした近傍で階数は一定となり、核はベクトル束である。
+自由変数を定数とし、主変数をその小行列式で解くことで、任意の核ベクトルが正則に持ち上がる。
+二つの場は独立に持ち上げてよい。
+\end{proof}
+
+\begin{theorem}[片方の純粋成分が零の階数二構造：非零三次の場合]
+\label{thm:product-ranktwo-onepure-nonzero}
+$A=0$, $B\ne0$, $\pi^2=0$ を満たす全てのPoisson構造は
+\[
+ \mathcal S\cup\mathcal Z_{TC}\cup\mathcal Z_{TT}\cup\mathcal N_y
+ \cup\mathcal E_{2,x}\cup\mathcal E_{-1,x}\cup\mathcal R_\triangle
+\]
+に含まれる。より具体的には次の表の成分へ帰属する。
+\[
+\begin{array}{c|l}
+ B\text{ の零三次曲線}&\text{帰属先}\\\hline
+ \text{滑らか、節点、尖点}&\mathcal S\quad(R=0)\\
+ \text{滑らかな二次曲線と割線または接線}
+   &\mathcal Z_{TC}\cup\mathcal E_{2,x}\cup\mathcal E_{-1,x}\\
+ \text{三角形}&\mathcal Z_{TT}\cup\mathcal R_\triangle\cup\mathcal E_{2,x}\\
+ \text{共点の相異なる三直線}&\mathcal N_y\cup\mathcal R_\triangle\cup\mathcal E_{2,x}\\
+ \text{二重直線と別の直線}&\mathcal Z_{TT}\cup\mathcal N_y\cup\mathcal R_\triangle\cup\mathcal E_{2,x}\\
+ \text{三重直線}&\mathcal Z_{TC}\cup\mathcal N_y\cup\mathcal R_\triangle\cup\mathcal E_{2,x}
+\end{array}
+\]
+因子交換した主張も成立する。表は包含を主張するもので、成分交叉の全記述ではない。
+\end{theorem}
+
+\begin{proof}
+三次曲線の射影同値による通常の分類は、表の九型で尽くされる
+\cite[\S2.2, Figure~2]{Pym2018}。
+スカラー倍と座標変更により、特異型には以下のアフィン表示を用いる。
+既定の八つの場を $W_0,\ldots,W_7$ と書く。
+\[
+\begin{array}{c|c|c}
+\text{型}&f(c,d)&\mathfrak g_B\\\hline
+\text{節点}&d^2-c^2(c+1)&0\\
+\text{尖点}&d^2-c^3&0\\
+\text{二次曲線と割線}&c(2d-c^2)&\CC h_s,\quad h_s=-W_0-2W_1\\
+\text{二次曲線と接線}&d(2d-c^2)&\CC h_t,\quad h_t=W_4-W_6\\
+\text{共点三直線}&cd(c-d)&\langle W_6,W_7\rangle\\
+\text{二重直線と直線}&c^2d&\langle W_1,W_6,W_7\rangle\\
+\text{三重直線}&1&\langle W_0-W_1,W_2,W_3,W_4,W_5\rangle
+\end{array}
+\]
+これらは $L_VB=0$ の全係数比較で得られる。
+滑らかな三次の場合も、偏極楕円曲線の射影自己同型群が有限なので $\mathfrak g_B=0$ である。
+$\mathfrak g_B=0$ のときは前補題の三分岐すべてで $R=0$ となる。
+三角形の場合は命題\ref{prop:product-ranktwo-triangle}で解決済みである。
+以下、残る五型を処理する。
+
+\paragraph{二次曲線と直線。}
+割線型で $h=\lambda h_s$ とすると、$\lambda\notin\{-1,2\}$ では
+$Z_h=\CC h_s$、$\lambda=2$ では五次元、$\lambda=-1$ では三次元である。
+後二者は既出の $\mathcal E_{2,x},\mathcal E_{-1,x}$ の構成である。
+接線型でも $h=\lambda h_t$ として共鳴値は同じであり、
+\begin{align*}
+ Z_{2h_t}&=\langle 2W_0+W_1,W_2,W_4,W_6,W_7\rangle,\\
+ Z_{-h_t}&=\langle W_0+2W_1,W_2+W_5,W_4-W_6\rangle.
+\end{align*}
+他の $\lambda$ では $Z_h=\CC h_t$ である。
+この核の尽性は八場の係数比較で確認できる。
+例えば一般七次小行列式は、割線型では
+$8\lambda(\lambda-2)^4(\lambda+1)^2$、接線型では
+$-(\lambda-2)^4(\lambda+1)^2(\lambda+4)$ である。
+余分な根 $0,-4$ では別の小行列式により階数七を確認する。
+
+接線型の共鳴核を割線型へ持ち上げるため
+\[
+ f_\varepsilon=(d+\varepsilon c)(2d-c^2),\qquad
+ h_\varepsilon=h_t-\varepsilon(W_0+2W_1)
+\]
+と置く。$L_{h_\varepsilon}B_\varepsilon=0$ であり、$\varepsilon\ne0$ で割線型になる。
+実際、同次座標を
+\[
+ \begin{pmatrix}Y_0\\Y_1\\Y_2\end{pmatrix}
+ =\begin{pmatrix}
+ 1&-\varepsilon^{-1}&(2\varepsilon^2)^{-1}\\
+ 0&1&-\varepsilon^{-1}\\0&0&1
+ \end{pmatrix}
+ \begin{pmatrix}Z_0\\Z_1\\Z_2\end{pmatrix}
+\]
+と変えると、対 $(B_\varepsilon,h_\varepsilon)$ は
+$\varepsilon(B_s,h_s)$ へ写る。
+従って各共鳴核の次元三・五は $\varepsilon=0$ でも変わらず、前補題により全ての場が持ち上がる。
+よって接線型の全共鳴族は対応する $\mathcal E$ に入る。
+
+残る混合階数一の場合、第一因子の任意の射影場を正則半単純場で近似すれば、
+割線型の構造は $\mathcal Z_{TC}$ に入る。
+接線型は上の $(B_\varepsilon,h_\varepsilon)$ を使って同じ結論を得る。
+右支持型も $\dim\mathfrak g_B=1$ から混合階数一へ還元される。
+
+\paragraph{共点三直線。}
+$f=cd(c-d)$ とし、$h=\alpha W_6+\beta W_7$ と書く。
+$Z_h$ は通常 $\langle W_6,W_7\rangle$ である。
+共鳴直線は
+\[
+ \alpha=-1,\qquad\beta=-1,\qquad\alpha+\beta=1
+\]
+であり、一つの直線上では次元三、二直線の交点では次元五となる。
+これ以外の跳躍はない。実際、作用素の次数三の部分の四次行列式は
+$(\alpha+1)(\beta+1)(\alpha+\beta-1)$ であり、
+次数二の部分の三つの二次小行列式は
+\[
+ -(\beta-2)(\beta+1),\quad
+ -(\alpha+1)(\beta+1),\quad
+ -(\alpha-2)(\alpha+1)
+\]
+である。後者が同時に消えるのは三つの共鳴交点だけであり、
+そこで全作用素の階数は三である。
+また次数三のブロックの三次小行列式の最大公約因子は、
+$\beta=-1$ と $\beta=1-\alpha$ 上では $(\alpha-2)(\alpha+1)$、
+$\alpha=-1$ 上では $(\beta-2)(\beta+1)$ である。
+従って各共鳴直線の交点以外ではこのブロックの階数は三であり、表にない特殊値はない。
+
+非共鳴の場合は $h,V_1,V_2$ がすべて可換放射平面
+$\langle W_6,W_7\rangle$ に入るので、構造は $\mathcal N_y$ に属する。
+混合階数一と右支持型も同じ理由で $\mathcal N_y$ に入る。
+共鳴の場合には
+\[
+ f_\varepsilon=cd(c-d+\varepsilon),\quad
+ h_\varepsilon=\alpha(W_6+\varepsilon W_0)+\beta(W_7-\varepsilon W_1)
+\]
+を用いる。$\varepsilon\ne0$ で三角形となり、
+$(C,D)=(c/(c-d+\varepsilon),d/(c-d+\varepsilon))$ により
+$B_\varepsilon$ は $\varepsilon CD\partial_C\wedge\partial_D$、
+$h_\varepsilon$ は $\varepsilon(\alpha C\partial_C-\beta D\partial_D)$ へ写る。
+全体を $\varepsilon^{-1}$ 倍すると、三角形型の共鳴パラメーターは $(\alpha,-\beta)$ である。
+核次元三・五は保たれるので、全核の持ち上げにより、
+直線の通常点は $\mathcal R_\triangle$、交点は $\mathcal E_{2,x}$ に入る。
+
+\paragraph{二重直線と直線。}
+$f=c^2d$ とし、$h=\alpha W_1+\beta W_6+\gamma W_7$ と書く。
+$\alpha\ne0$ なら、$B$ を保つ $W_7$ の一径数群によって $\gamma=0$ とできる。
+核の全分類は次の通りである。
+\[
+\begin{array}{c|c|c}
+\text{条件}&Z_h&\dim\\\hline
+\alpha\ne0,\ \gamma=0,\ \beta\ne-1&\CC h&1\\
+\alpha\ne0,\ \gamma=0,\ \beta=-1&\langle h,W_3,W_5\rangle&3\\
+\alpha=0,\ \gamma\ne0,\ \beta\ne-1&\langle W_6,W_7\rangle&2\\
+\alpha=0,\ \gamma\ne0,\ \beta=-1&\langle W_6,W_7,W_5-\gamma(W_0+W_1)\rangle&3\\
+\alpha=\gamma=0,\ \beta\notin\{-1,2\}
+ &\langle W_6,W_7,\beta W_0+(\beta-1)W_1\rangle&3\\
+\alpha=\gamma=0,\ \beta=-1&\langle W_6,W_7,W_0+2W_1,W_3,W_5\rangle&5\\
+\alpha=\gamma=0,\ \beta=2&\langle W_6,W_7,2W_0+W_1,W_2,W_4\rangle&5
+\end{array}
+\]
+表は $h=0$ も含む。係数比較による全核の確認は後述の検算コードに収録する。
+
+$\alpha\ne0,\gamma=0$ には
+\[
+ f_\varepsilon=cd(c+\varepsilon),\qquad
+ h_\varepsilon=\alpha W_1+\beta(W_6+\varepsilon W_0)
+\]
+を用いる。三角形座標 $(C,D)=(c/(c+\varepsilon),d/(c+\varepsilon))$ と
+全体の $\varepsilon^{-1}$ 倍により、パラメーターは $(\beta,\alpha/\varepsilon)$ になる。
+$\beta=-1$ では一般の非零 $\varepsilon$ に対して三次元共鳴核を持ち、
+$\varepsilon=0$ でも次元三なので $\mathcal R_\triangle$ へ入る。
+それ以外は混合階数一であり、同じ変形と第一因子の半単純近似から $\mathcal Z_{TT}$ へ入る。
+
+$\alpha=0,\gamma\ne0,\beta\ne-1$ は右支持が $\langle W_6,W_7\rangle$ に入るので
+$\mathcal N_y$ に属する。$\beta=-1$ には
+\[
+ f_\varepsilon=cd(c-\varepsilon d),\qquad
+ h_\varepsilon=\beta W_6+\gamma W_7
+\]
+を用いる。$(C,D)=(c,\varepsilon d)$ により共点三直線のパラメーターは
+$(\beta,\gamma/\varepsilon)$ となり、一般の $\varepsilon\ne0$ で三次元共鳴核を持つ。
+従って全核が持ち上がり、$\mathcal R_\triangle$ へ入る。
+
+$\alpha=\gamma=0$ には
+\[
+ f_\varepsilon=cd(c+\varepsilon),\qquad
+ h_\varepsilon=\varepsilon W_1+\beta(W_6+\varepsilon W_0)
+\]
+を用いる。三角形型のパラメーターは $(\beta,1)$ なので、
+$\beta\notin\{-1,2\}$ では核次元三が保たれて $\mathcal R_\triangle$、
+$\beta=-1,2$ では核次元五が保たれて $\mathcal E_{2,x}$ へ入る。
+
+右支持が点ごとに従属する場合も確認する。
+$\mathfrak g_B=\langle W_1,W_6,W_7\rangle$ の中で、
+二次元以上の点ごとに従属する部分空間は $\langle W_6,W_7\rangle$ だけである。
+実際 $W_1\wedge W_6=-c^2d$、$W_1\wedge W_7=-cd^2$ は独立である。
+従ってこの場合は $\mathcal N_y$ に入る。
+混合階数一では、右の場がこの可換放射平面に属せば $\mathcal N_y$、
+そうでなければ上の三角形への変形により $\mathcal Z_{TT}$ に属する。
+
+\paragraph{三重直線。}
+$f=1$ では $\mathfrak g_B$ はアフィン平面の面積を保つアフィン場のLie代数
+$\mathfrak{sl}_2\ltimes\CC^2$ である。
+その作用で $h$ は次のいずれかに移る。
+\[
+\begin{array}{c|c|c}
+h&Z_h&\dim\\\hline
+\alpha(c\partial_c-d\partial_d),\ \alpha\ne0&\CC h&1\\
+d\partial_c+\beta\partial_d,\ \beta\ne0&\CC h&1\\
+d\partial_c&\langle\partial_c,d\partial_c\rangle&2\\
+\partial_c&\langle\partial_c,d\partial_c,c\partial_c+\partial_d\rangle&3\\
+0&\mathfrak g_B&5
+\end{array}
+\]
+正規形の尽性は、線型部分が可逆、非零冪零、零の場合に分ければ分かる。
+可逆なら平行移動部分を消し、冪零なら線型部分を $d\partial_c$ にして
+その像に沿う平行移動を消す。零なら非零の平行移動を $\partial_c$ へ移す。
+核の表は全八場の係数比較で得られる。
+
+最初の二行は混合階数一である。ここではより一般に、任意の
+$h\in\mathfrak g_B$ を右支持に持つ混合階数一の構造が $\mathcal Z_{TC}$ に入る。
+実際、$h=X_H$ となる次数二以下のHamiltonian多項式 $H$ を選び、
+一般の二次多項式 $K$ に対して
+\[
+ H_\varepsilon=H+\varepsilon K,\qquad
+ B_\varepsilon=(1+\varepsilon H_\varepsilon)\partial_c\wedge\partial_d,
+ \qquad h_\varepsilon=X_{H_\varepsilon}
+\]
+と置く。$L_{h_\varepsilon}B_\varepsilon=0$ であり、
+一般の $\varepsilon\ne0$ において零三次曲線は無限遠直線と滑らかな二次曲線の横断的な和になる。
+これは $K$ を一般に選べば、二次斉次部分の判別式と同次二次形式の行列式が非零になるためである。
+第一因子の場も正則半単純場へ近似すれば、一般元は $\mathcal Z_{TC}$ に入り、
+$\varepsilon=0$ で所望の構造を得る。
+
+第三行では全右支持が $\langle\partial_c,d\partial_c\rangle$ に入るので
+$\mathcal N_y$ に属する。第四行には
+\[
+ B_\varepsilon=(1+\varepsilon d)^2\partial_c\wedge\partial_d,
+ \qquad h_\varepsilon=(1+\varepsilon d)\partial_c
+\]
+を用いる。一般の非零 $\varepsilon$ で二重直線型となり、核次元は三である。
+前の分類からその全族は $\mathcal R_\triangle$ に入り、$\varepsilon=0$ でも核次元三なので
+全ての場が持ち上がる。
+最後の $h=0$ には
+\[
+ B_\varepsilon=(1+\varepsilon cd)\partial_c\wedge\partial_d,
+ \qquad h_\varepsilon=\varepsilon(-c\partial_c+d\partial_d)
+\]
+を用いる。核は全ての $\varepsilon$ で
+$\langle-c\partial_c+d\partial_d,\partial_c,\partial_d,d\partial_c,c\partial_d\rangle$
+という五次元空間である。非零 $\varepsilon$ では $\mathcal E_{2,x}$ の族なので、全ての元がその閉包に入る。
+
+最後に右支持型を考える。点 $q$ が無限遠直線外にあれば、面積を保つアフィン座標変更で原点へ移せる。
+その放射空間は $\langle E,cE,dE\rangle$、$E=c\partial_c+d\partial_d$ であり、
+発散はそれぞれ $2,3c,3d$ なので $\mathfrak g_B$ との交叉は零である。
+$q$ が無限遠直線上にあれば、その交叉は座標変更後に
+$\langle\partial_c,d\partial_c\rangle$ となる。
+従って混合階数二以上の右支持型は常に $\mathcal N_y$ に入る。
+これで全ての三次曲線型と前補題の全分岐を尽くした。
+\end{proof}
+
+\begin{corollary}[一方の純粋成分が零の階数二構造の全帰属]
+\label{thm:product-ranktwo-onepure-exhaustive}
+$\pi^2=0$ かつ $A=0$ または $B=0$ を満たす全Poisson構造は
+\[
+ \mathcal S\cup\mathcal Z_{TC}\cup\mathcal Z_{CT}\cup\mathcal Z_{TT}
+ \cup\mathcal N_x\cup\mathcal N_y
+ \cup\bigcup_{i=x,y}(\mathcal E_{2,i}\cup\mathcal E_{-1,i})
+ \cup\mathcal R_\triangle\cup\mathcal K_{\mathrm s}
+\]
+に含まれる。この主張は既知成分への帰属を尽くすものであり、
+各成分との交叉のスキーム構造や全Poisson構造の尽性を主張するものではない。
+\end{corollary}
+\begin{proof}
+$A=B=0$ は命題\ref{prop:product-puremixed-ranktwo}による。
+一方が非零の場合には定理\ref{thm:product-ranktwo-onepure-nonzero}とその因子交換を適用する。
+\end{proof}
+
+\begin{remark}[厳密検算の範囲]
+\texttt{check\_product\_cubic\_ranktwo.py} は、各 $\mathfrak g_B$ と
+共鳴核を有理数または有理関数体上で再構成する。
+一般小行列式の因数と、その余分な零点の個別階数を併せて確認し、
+パラメーターの特殊値を有限個の数値標本で代用しない。
+核次元の跳躍表と七種類の保存変形の恒等式を厳密に検算する。
+全帰属には前補題の幾何的還元、座標変更、核の持ち上げを併用している。
+\end{remark}

@@ -69,11 +69,11 @@ def check_toric_radial_point():
                                    (2,p.wedge(p.VX[4],p.VY[0])),
                                    (11,p.wedge(p.VX[2],p.VY[0]))])
     parameters.append(alpha_derivative)
-    result=p.analyze('toric radial unresolved family',point,parameters)
+    result=p.analyze('toric radial boundary subfamily',point,parameters)
     assert result[:2]==(65,16)
     assert s.Matrix(p.derivative_matrix(point)).rank()==65
     assert s.Matrix(p.parameter_matrix(point,parameters)).rank()==16
-    print('toric radial point: exact tangent dimension 19, family rank 16; component unresolved')
+    print('toric radial point: tangent dimension 19, subfamily rank 16; contained in R_triangle')
 
 
 if __name__ == '__main__':

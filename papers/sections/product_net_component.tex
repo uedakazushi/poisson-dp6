@@ -1,0 +1,255 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-06 / v0.13. 双一次形式のnetによる階数二成分。
+\subsection{既約な純粋三次曲線と安定な接葉層}
+\label{sec:product-bipure-stable}
+
+\begin{proposition}[接大域場と純粋成分]
+\label{prop:product-bipure-tangent-fields}
+$\pi=A+R+B$ を $\pi^2=0$, $A\ne0$, $B\ne0$ を満たすPoisson構造とし、
+$\mathcal F\subset T_X$ をその飽和接葉層とする。
+非零切断 $Z\in H^0(X,\mathcal F)$ が存在するとき、
+$Z=Z_x+Z_y$ の両成分は非零であり、ある $c\in\CC$ に対して
+\[
+ [Z,\pi]=c\pi,\qquad [Z_x,A]=cA,\qquad [Z_y,B]=cB
+\]
+が成立する。さらに各平面上の大域ベクトル場 $U_x,U_y$ を選んで
+\[
+ A=Z_x\wedge U_x,\qquad B=Z_y\wedge U_y
+\]
+と書ける。
+一方の純粋三次形式が既約、すなわち零曲線が被約かつ既約ならば、
+このような非零 $Z$ は存在せず、
+$\mathcal F$ は全ての豊富な偏極に関して傾き安定である。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:product-bipure-semistable}により $\det\mathcal F=\OO_X$ であり、
+$\pi$ はその非零定数切断である。
+$\mathcal F$ の可積分性から $[Z,\mathcal F]\subset\mathcal F$ である。
+従って余次元二以上の集合を除いて $[Z,\pi]=h\pi$ と書ける。
+$\mathcal F\subset T_X$ は余次元一で部分束なので $h$ は全ての余次元一点で正則であり、
+正規性と射影性により定数 $c$ に等しい。純粋成分を取れば最初の三等式を得る。
+$\mathcal F$ の各因子への射影は一般点で同型なので、$Z_x,Z_y$ は共に非零である。
+
+$R=\sum_i X_i\wedge Y_i$ と書く。
+$Z\wedge\pi=0$ の双次数 $(2,1)$ の部分は
+\[
+ A\wedge Z_y+\sum_i Z_x\wedge X_i\wedge Y_i=0
+\]
+である。$Z_y(y_0)\ne0$ となる点 $y_0$ と
+$\eta\in T_{y_0}^*\PP_y^2$、$\eta(Z_y(y_0))=1$ を選ぶと、
+$U_x=-\sum_i\eta(Y_i(y_0))X_i$ により $A=Z_x\wedge U_x$ を得る。
+$B$ についても同様である。
+
+以下、$A$ の零曲線が被約かつ既約とする。
+滑らかな場合、$[Z_x,A]=cA$ は $Z_x$ がその曲線に接することを意味するが、
+補題\ref{lem:plane-snc-logfields}によって $Z_x=0$ となり矛盾する。
+特異な既約平面三次曲線は、射影変換の後、節点型または尖点型の
+\[
+ A_{\mathrm n}=(b^2-a^2-a^3)\partial_a\wedge\partial_b,
+ \qquad A_{\mathrm c}=(b^2-a^3)\partial_a\wedge\partial_b
+\]
+である。$Z_x=\sum_{i=0}^7z_iV_i$ を代入して係数を比較すると、
+\[
+ \{(Z_x,c):[Z_x,A_{\mathrm n}]=cA_{\mathrm n}\}=0,
+ \qquad
+ \{(Z_x,c):[Z_x,A_{\mathrm c}]=cA_{\mathrm c}\}
+ =\CC(2V_0+3V_1,1)
+\]
+となる。この比較は十行九列の整数行列の核計算であり、
+\texttt{check\_product\_net.py} は節点型の九次小行列式 $53$、
+尖点型の八次小行列式 $36$ を mod $101$ で再生成し、
+尖点型の表示した核ベクトルも整数上で検証する。
+尖点型では $Z_x$ を $2a\partial_a+3b\partial_b$ と規格化できるが、
+任意の大域射影ベクトル場 $U_x$ に対して $Z_x\wedge U_x$ の
+$\partial_a\wedge\partial_b$ 係数には $a^3$ の項が現れない。
+従って $A_{\mathrm c}=Z_x\wedge U_x$ は不可能である。
+これで全ての場合に非零接大域場が排除される。
+最後の安定性は命題\ref{prop:product-bipure-semistable}の二分から従う。
+\end{proof}
+
+\subsection{双一次形式のnetから得られるPl\"ucker錐成分}
+\label{sec:product-net-component}
+
+$L=\OO_X(1,1)$、$W=H^0(X,L)$ と置く。$\dim W=9$、
+$K_X\simeq L^{-3}$ である。
+$f_0,f_1,f_2\in W$ の局所表示に対して
+\begin{equation}
+\label{eq:product-net-form}
+ \omega(f_0,f_1,f_2)
+ =f_0\,df_1\wedge df_2-f_1\,df_0\wedge df_2+f_2\,df_0\wedge df_1
+\end{equation}
+と置く。これは $\Omega_X^2\otimes L^3\simeq\wedge^2T_X$ の切断を定めるので、
+交代三重線型写像
+\[
+ \Gamma:\wedge^3W\longrightarrow H^0(X,\wedge^2T_X)
+\]
+を得る。符号は、アフィン座標で
+$\iota_{\Gamma(f_0\wedge f_1\wedge f_2)}(da\wedge db\wedge dc\wedge dd)
+=\omega(f_0,f_1,f_2)$ となるように取る。
+
+\begin{theorem}[netのPl\"ucker錐成分]
+\label{thm:product-net-component}
+写像 $\Gamma$ は八十四次元線型空間の同型である。
+その下で、$\operatorname{Gr}(3,W)$ のアフィンPl\"ucker錐の像
+\[
+ \mathcal P_{\mathrm{net}}
+ =\{\Gamma(f_0\wedge f_1\wedge f_2): f_i\in W\}
+\]
+は $X$ のPoisson概型の十九次元既約成分をなす。
+この成分は有理で、一般点における全Poisson概型は滑らかである。
+全ての非零元の一般点でのPoisson階数は二であり、
+一般元の混合階数は八、両純粋零曲線は滑らかな三次曲線である。
+その飽和接葉層は全ての豊富な偏極に関して安定である。
+因子交換は $\mathcal P_{\mathrm{net}}$ を保ち、一般 $G$ 軌道の次元は十六、
+従って $G$ による有理商の次元は三である。
+\end{theorem}
+\begin{proof}
+まず $L$ の局所枠を変更して $f_i$ が $g^{-1}f_i$ に変わると、
+\eqref{eq:product-net-form} は $g^{-3}\omega$ に変わる。
+$dg$ を含む項は相殺するので、$\omega$ は確かに
+$\Omega_X^2\otimes L^3$ の大域切断である。
+また $f_0\ne0$ 上では
+\begin{equation}
+\label{eq:product-net-integrable}
+ \omega=f_0^3\,d(f_1/f_0)\wedge d(f_2/f_0).
+\end{equation}
+従って対応する双ベクトル場は階数二以下であり、一般点での像は
+二つの有理関数 $f_1/f_0,f_2/f_0$ の共通等位面に接する。
+この分布は可積分なので、階数二の双ベクトル場のJacobi条件が成立する。
+従って全ての分解可能三ベクトルの像がPoissonである。
+
+$U=H^0(\PP_x^2,\OO(1))$、$V=H^0(\PP_y^2,\OO(1))$ とする。
+$\mathrm{SL}(U)\times\mathrm{SL}(V)$ に関するCauchy分解は
+\[
+ \wedge^3(U\otimes V)
+ \simeq (\operatorname{Sym}^3U\otimes\wedge^3V)
+ \oplus (S_{(2,1)}U\otimes S_{(2,1)}V)
+ \oplus (\wedge^3U\otimes\operatorname{Sym}^3V)
+\]
+であり、三つの互いに非同型な既約成分の次元は $10,64,10$ である。
+値域の純粋第一・混合・純粋第二成分も、同じ三つの既約表現に分解する。
+写像 $\Gamma$ はこの群に関して同変である。
+同次座標 $x_0,x_1,x_2$、$y_0,y_1,y_2$ を用いると、三つの入力
+\[
+ (x_0y_0,x_0y_1,x_0y_2),\qquad
+ (x_0y_0,x_1y_0,x_2y_0),\qquad
+ (x_0y_0,x_1y_0,x_0y_1)
+\]
+の像はそれぞれ
+$\partial_a\wedge\partial_b$、$\partial_c\wedge\partial_d$、
+$-\partial_b\wedge\partial_d$ である。
+従って各既約成分上で $\Gamma$ は非零であり、Schurの補題から同型である。
+この同型には、九個の単項式の全三つ組に対する整数係数行列の
+mod $101$ で $23$ となる八十四次行列式という独立な証明書もある。
+
+よって $\mathcal P_{\mathrm{net}}$ はPl\"ucker錐と同型な閉既約集合であり、
+その次元は $\dim\operatorname{Gr}(3,9)+1=19$ である。
+Grassmann多様体の標準開胞により有理性も従う。
+$\Gamma$ は単射なので非零の分解可能三ベクトルの像は非零であり、
+その一般Poisson階数は正確に二となる。
+
+全Poisson概型における成分性は、次の整数係数の一点で確認する。
+$f_i=x^{\mathsf t}M_i y$ とし、
+\[
+ M_0=\begin{pmatrix}3&-1&3\\-3&-3&1\\-1&0&0\end{pmatrix},\quad
+ M_1=\begin{pmatrix}1&-1&-2\\2&-2&-1\\0&-3&-2\end{pmatrix},\quad
+ M_2=\begin{pmatrix}1&0&-3\\-3&-3&2\\0&0&-3\end{pmatrix}
+\]
+と取る。$J$ をこの点での全Jacobi方程式の微分行列、
+$D$ を三つの $f_i$ の二十七係数による微分行列とする。
+\texttt{check\_product\_net.py} は $JD=0$ を整数上で検証し、
+mod $101$ でそれぞれ $69,98$ となる六十五次・十九次小行列式を再生成する。
+従って標数零で正確に
+\[
+ \operatorname{rank}J=65,\qquad \operatorname{rank}D=19,
+ \qquad \dim T_\pi\operatorname{Pois}(X)=19
+\]
+である。局所次元は既に十九以上なので、この点は全Poisson概型の滑らかな点であり、
+既約な閉集合 $\mathcal P_{\mathrm{net}}$ は既約成分である。
+
+同じ点で混合行列の八次行列式は mod $101$ で $43$ である。
+各純粋三次形式の三つの同次偏微分に全六個の二次単項式を掛けて得られる
+十五行十八列の行列は、両方とも階数十五である。
+その十五次小行列式はそれぞれ mod $101$ で $85,87$ となる。
+従って三つの偏微分が生成するイデアルは全ての四次斉次式を含み、
+射影的共通零点を持たない。これで両純粋三次曲線の滑らかさが厳密に証明される。
+これらは開条件なので一般元でも成立し、
+命題\ref{prop:product-bipure-tangent-fields}から接葉層の安定性を得る。
+別の検算として、同じ点における
+$H^0(T_X)\to H^0(\wedge^3T_X)$、$Z\mapsto Z\wedge\pi$ の
+十六次小行列式は mod $101$ で $41$ であり、接大域場の不存在を直接確認できる。
+
+因子交換は $W$ とその分解可能三ベクトルの集合を保つため、
+この成分を保つ。一般元に対して $[Z,\pi]=0$ なら、その純粋成分から
+$[Z_x,A]=[Z_y,B]=0$ である。両純粋三次曲線が滑らかなので
+補題\ref{lem:plane-snc-logfields}により $Z_x=Z_y=0$ となる。
+従って一般軌道は十六次元であり、商次元は $19-16=3$ である。
+\end{proof}
+
+\begin{remark}[二つの行列式三次曲線と一般葉]
+\label{rem:product-net-leaves}
+$f_i=x^{\mathsf t}M_i y$ に対して、$i$ 行目をそれぞれ
+$x^{\mathsf t}M_i$、$(M_i y)^{\mathsf t}$ とする三行三列行列を
+$N_x(x),N_y(y)$ と書く。
+\eqref{eq:product-net-form}の係数を取ることにより、純粋成分は
+\[
+ A=\det N_x(x),\qquad B=\det N_y(y)
+\]
+という三次形式に対応する。
+両方が滑らかな一般の場合、共通基底曲線
+\[
+ E=\{f_0=f_1=f_2=0\}\subset X
+\]
+は滑らかな楕円曲線であり、二つの射影はそれぞれ
+$E\simeq\{\det N_x=0\}$、$E\simeq\{\det N_y=0\}$ を与える。
+実際、滑らかな行列式三次曲線上では行列の階数は常に二である。
+階数一以下なら全ての余因子が零となり、三次曲線が特異になるためである。
+従ってその核の射影点が一意に定まり、二次小行列式が非零な局所表示で
+$E$ が核写像のグラフであることを概型として確認できる。
+
+有理写像 $[f_0:f_1:f_2]:X\dashrightarrow\PP^2$ の一般ファイバーの閉包 $S$ は、
+二つの $(1,1)$ 因子の滑らかな完全交叉である。
+随伴公式により $-K_S=L|_S$ は豊富で
+$K_S^2=(H_x+H_y)^4=6$ となるので、$S$ は次数六のdel Pezzo曲面である。
+さらに $E\subset S$ は残る一つの $(1,1)$ 切断で切り出されるため反標準曲線であり、
+\eqref{eq:product-net-integrable}により一般のシンプレクティック葉は $S\setminus E$ である。
+$E$ は滑らかな余次元三の完全交叉なので、その上で $df_0,df_1,df_2$ は独立であり、
+二つの独立な線型結合で切る $S$ は $E$ 上で滑らかである。
+$E$ の外での一般ファイバーの滑らかさは有理写像の一般滑らかさから従い、
+一般の $S$ の連結性は豊富因子の完全交叉の連結性から従う。
+\end{remark}
+
+\begin{remark}[標準表現同士のCasimir点]
+\label{rem:product-net-casimir}
+三つの双一次形式を
+\[
+ (f_0,f_1,f_2)
+ =(x_1y_2-x_2y_1,\ x_2y_0-x_0y_2,\ x_0y_1-x_1y_0)
+\]
+と取ると、$\Gamma(f_0\wedge f_1\wedge f_2)=\pi_{\mathrm s}$ である。
+実際、アフィン座標でその像は
+\[
+ \bigl((c-a)\partial_a+(d-b)\partial_b\bigr)
+ \wedge
+ \bigl((a-c)\partial_c+(b-d)\partial_d\bigr)
+\]
+となり、標準表現同士のCasimir双ベクトル場の表示と一致する。
+従って $\pi_{\mathrm s}\in\mathcal K_{\mathrm s}\cap\mathcal P_{\mathrm{net}}$ である。
+対応する有理写像は二点 $x,y$ を通る直線を与える。
+このnetの基底集合は対角面であり、前の注意で用いた一般性は満たさない。
+\end{remark}
+
+\begin{remark}[分類における位置]
+\label{rem:product-net-position}
+$\mathcal P_{\mathrm{net}}$ と $\mathcal R_\triangle$ は共に十九次元で、
+一般Poisson階数は二であるが、前者の一般混合階数は八、後者は四である。
+接葉層についても、前者は安定、後者は接大域場を持つ厳密半安定な分岐である。
+従ってこの二成分は異なる。
+他の十九次元成分 $\mathcal M,\mathcal H_x,\mathcal H_y$ との相異性は、
+それらでは少なくとも一方の純粋成分が恒等的に零であることから従う。
+他の既成分との相異性は次元から従う。
+以上は既約成分を一つ追加するものであり、安定な接葉層を持つ全ての構造が
+netから得られること、または十八成分の尽性を主張していない。
+有理写像の等位面から葉層を作る構成の既知性と、ここでのGaussian同型および
+積の全Poisson概型における成分性は区別する。文献上の新規性は未確定である。
+\end{remark}
