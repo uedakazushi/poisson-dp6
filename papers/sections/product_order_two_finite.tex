@@ -1,0 +1,338 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.25. 位数二・滑らかな水平二次曲線の次数還元と定数直線の尽性。
+
+\subsection{位数二型の非対数分岐と水平直線の次数}
+\label{sec:product-order-two-finite}
+
+本節では射影モノドロミーが $[\operatorname{diag}(1,1,-1)]$ であり、
+水平残余が滑らかな二次曲線とその割線である場合を扱う。
+$C$ に対数的な部分は既に分類されているので、以下では非対数的と仮定する。
+命題\ref{prop:product-order-two-bounded-projector}の記法
+\[
+ \Phi=cL^\alpha C^\beta\ell q,\qquad
+ \deg_x\ell=d,\quad\deg_xq=e,\quad
+ \delta=\ell\operatorname{adj}(Q)\ell^t
+\]
+を用いる。定数因子は随時吸収する。
+
+\begin{proposition}[非対数型の三つの次数と水平立方]
+\label{prop:product-order-two-sharp-degrees}
+上の仮定の下で、可能な次数は
+\begin{equation}\label{eq:product-order-two-sharp-degrees}
+ (d,e,\alpha,\beta)=(0,2,1,0),\ (0,3,0,0),\ (1,2,0,0)
+\end{equation}
+だけである。さらに
+\[
+ \delta=c_1C^2L^{2(d+e-2)},\qquad
+ \det Q=c_2C^3L^{3e-6},\qquad c_1c_2\ne0.
+\]
+従って、水平階数一射影 $\mathsf P$ は $L=1$ 上で次数二以下の多項式行列であり、
+$(d,e)=(0,2)$ では定数である。
+また、非零定数倍を除いて
+\begin{equation}\label{eq:product-order-two-horizontal-cube}
+ \left(\frac{\ell(x,y)}{L^d}\right)^3
+\end{equation}
+は水平な垂直双ベクトルである。
+特に $d=0$ なら、定数の三重直線を零因子とする非零平面Poisson構造を
+混合接続の全係数が保存する。
+\end{proposition}
+\begin{proof}
+$C$ の一般点で、単純固有値への水平射影は元の正則束へ延長する。
+従って正則基底で接続を二次元と一次元に分解できる。
+二次元ブロックのモノドロミーはスカラーなので、横断変数 $t$ と
+$K=\CC(C)$ を用いた次数付き格子の議論により、その水平枠との変換を
+\[
+ G(s)\operatorname{diag}(1,t^p)H(t,s),\qquad
+ p\ge0,\quad H\in\mathrm{GL}_2(K[[t]])
+\]
+と書ける。ここでは共通スカラー冪を除いている。
+一次元ブロックの相対指数を $r\in\tfrac12+\mathbb Z$ とする。
+正則な右因子を取り除けば、三つの指数は $(0,p,r)$ である。
+接続の単純極条件により、$p\ge2$ なら $G^{-1}G_s$ の下左成分は零であり、
+$p=0$ の場合にも非対数部分はない。
+現在は非対数的なので $p=1$ であり、その下左成分 $k(s)$ は非零である。
+従って極の非対数係数は $kE_{10}$ である。
+
+水平二次曲線と割線を、この局所水平枠で
+$y_2(Q_0(y_0,y_1)+cy_2^2)$ と書く。$Q_0$ は非退化で、$c\ne0$ である。
+三次双ベクトルの変換則を用いると残余は、単元の定数倍を除いて
+\begin{equation}\label{eq:product-order-two-local-cubic}
+ S=y_2\left(A(s)t^{-1}y_0^2+B(s)y_0y_1
+            +D(s)t y_1^2+c(s)t^{2r-1}y_2^2\right),
+ \qquad AD-B^2/4\ne0,\quad c(s)\ne0.
+\end{equation}
+この表示で留数のスカラー部分を除いた行列を
+$R=\operatorname{diag}(0,1,r)$ とすれば
+\[
+ \det(y,Ry,kE_{10}y)=-rk y_0^2y_2.
+\]
+正則な全双ベクトルの極係数を照合すると、$rk\ne0$ により $A(s)\ne0$ である。
+従って $S$ は $C$ で正確に単純極を持ち、$\beta=0$ となる。
+他方 $S$ の単純極性と $2r\in2\mathbb Z+1$ から $r\ge1/2$ である。
+
+原始因子 $q$ は式\eqref{eq:product-order-two-local-cubic}の括弧に $t$ を掛けたものなので、
+\[
+ \operatorname{ord}_C\delta=2,\qquad
+ \operatorname{ord}_C\det Q=2+2r.
+\]
+一方 $e\le3$ と $\deg\det Q=3e$ から
+$2(2+2r)\le3e\le9$ である。
+$r\in\tfrac12+\mathbb Z$, $r\ge1/2$ を合わせると $r=1/2$ だけが残る。
+従って $\operatorname{ord}_C\det Q=3$、$e\ge2$ であり、
+$d+e+\alpha=3$ は式\eqref{eq:product-order-two-sharp-degrees}を与える。
+既証の支持条件と斉次次数から、二つの行列式の表示が従う。
+$C^2$ は射影の式の分子にも消去されるため、分母は
+$L^{2(d+e-2)}$ を割り、次数は二以下となる。
+
+最後に、$q$ を $\ker\ell$ とその極へ直交分解する。
+極の方向の成分は $(\det Q/\delta)\ell^2$ であり、この分解は水平である。
+従って残余の対応する成分
+\[
+ L^{\alpha-1}C^{-1}\frac{\det Q}{\delta}\ell^3
+\]
+も水平である。表示した行列式と $d+e+\alpha=3$ を代入すると、
+これは非零定数倍を除いて $L^{-3d}\ell^3$ に等しい。
+\end{proof}
+
+\subsection{水平直線が定数である全非対数型}
+
+\begin{theorem}[位数二・定数水平直線の全帰属]
+\label{thm:product-order-two-constant-line-exhaustive}
+命題\ref{prop:product-order-two-sharp-degrees}の仮定に加えて $d=0$ とする。
+このとき第一純粋曲線は割線型であり、構造は
+\[
+ \mathcal D_x^{\rm res}\ \cup\ \mathcal B_y\ \cup\ \mathcal C
+\]
+に属する。従って、この水平曲線型に未分類の非対数的構造が残るなら
+その次数は必ず $(d,e,\alpha,\beta)=(1,2,0,0)$ である。
+\end{theorem}
+\begin{proof}
+定数水平立方を $y_0^3$ に規格化し、アフィン座標を $c=y_1/y_0,d=y_2/y_0$ とする。
+この双ベクトルの保存は、混合係数が発散零のアフィンベクトル場であることを意味する。
+従って接続は
+\[
+ \Omega_{\rm aff}=A(x)\binom c d+b(x),\qquad \operatorname{tr}A=0
+\]
+の形を持つ。$S$ はアフィン座標で二次以下であり、アフィン混合場どうしの外積も
+二次以下なので、$B=S+\beta(U,V)/f$ は二次以下である。
+第二因子の通常の多項式次数で最高次部分を取ると、
+同じ第一純粋成分、線型混合係数 $A$、二次同次第二純粋成分を持つ
+別のPoisson構造を得る。その水平二次式は非退化である。
+
+この二次元接続の射影モノドロミーは自明である。
+補題\ref{lem:product-squarefree-block-gauge}の有理ゲージの証明と
+補題\ref{lem:product-squarefree-block-degree}の次数の証明を適用する。
+ここでは水平二次式が二つの相異なる一次因子を持つことを既に知っているので、
+前補題でその形をモノドロミーから導く際の $\lambda^2\ne1$ は不要である。
+次数制約の証明そのものは $r$ に関する除外を用いていない。
+非対数的な場合、行列式は $f$ となり、跡零性から $r=-1/2$ である。
+
+割線型では、定数座標変更の後、線型混合項と二次純粋項は次の三型に限られる：
+\[
+\begin{array}{c|c|c|c}
+ &u&v&B_2\\\hline
+ D&(ac/2+d,-ad/2)&(bc/2,-c-bd/2)&cd/2\\
+ W_1&(ac/2,-ad/2)&(-bc/2,bd/2+c)&-cd/2\\
+ W_2&(ac/2,-ad/2)&(-bc/2,bd/2+2ac)&-cd
+\end{array}
+\]
+ここで混合項は $\partial_a\wedge u+\partial_b\wedge v$ と表した。
+接線型では、同じ次数補題の一次行列式の場合は
+式\eqref{eq:product-tangent-determinant-square}により水平二次式が平方になる。
+三角行列の場合も、$q-r(\partial_a+2a\partial_b)$ の可逆性による既証の議論から
+対数的な場合だけが残る。従って接線型は現在の仮定では生じない。
+
+各表の行に任意の大域平行移動混合項と任意の一次・定数純粋項を加え、
+全Jacobi条件を課す。大域性により一つの平行移動方向の係数対は
+\[
+ (U,V)=\bigl(x_2+ax_0+bx_4+a^2x_6+abx_7,
+             x_3+bx_1+ax_5+abx_6+b^2x_7\bigr)
+\]
+という八係数形であり、二方向で十六変数である。
+その全係数比較は次の結果を与える：定数の第二因子平行移動を除けば、
+$D,W_2$ には平行移動混合項がなく、$W_1$ だけに一つの係数 $k$ が残る。
+残る三族は、$D$ 型が $\pi_{-1/2,h}$、$W_2$ 型が
+\begin{equation}\label{eq:product-order-two-W2}
+ \zeta_h=(ab-1)\partial_{ab}+(-cd+h)\partial_{cd}
+            +\tfrac12h_x\wedge h_y+2a\partial_b\wedge(c\partial_d),
+\end{equation}
+$W_1$ 型が
+\begin{equation}\label{eq:product-order-two-affine-family}
+\begin{split}
+ \chi_{k,h}={}&(ab-1)\partial_{ab}+(-cd/2+h)\partial_{cd}
+                  +\tfrac12h_x\wedge h_y+\partial_b\wedge(c\partial_d)\\
+ &+\frac{k}{2}\bigl(a^2\partial_a+(ab-2)\partial_b\bigr)\wedge\partial_c
+                  +ka\partial_b\wedge\partial_d
+\end{split}
+\end{equation}
+である。$h,k$ は任意の定数であり、滑らかな水平二次曲線を要求すると $h\ne0$ となる。
+この係数比較は \texttt{check\_product\_order\_two\_finite.py} が
+十六変数を省略せず、有理数上の線型消去と残余イデアルの等号で再現する。
+
+$D$ 型は定義から $\mathcal D_x^{\rm res}$ に属する。
+$\zeta_h$ を $(c,d)\mapsto(d,c)$ で押すと、
+定理\ref{thm:product-semisimple-zero-exhaustive}の表の $(n)$ の $\tau$ 像
+（$e=-2,z=-h$）に等しい。従って全体が $\mathcal C$ に属する。
+
+最後に $\chi_{k,h}$ を同定する。
+$\beta_1$ を式\eqref{eq:product-borel-secant-family}の点、$\iota\beta_1$ をその因子交換とする。
+$kh\ne0$ のとき $s^3=2h/k^2$ を選び、$\iota\beta_1$ の座標を $(A,B,C,D)$ として
+\[
+ (a,b,c,d)=(sA,-2B/s,-ksD,-ks^2C)
+\]
+と変換する。この押し出しの $1/2$ 倍は正確に $\chi_{k,h}$ である。
+従って $kh\ne0$ で $\mathcal B_y$ に属し、パラメーター空間の既約性と閉包から
+全ての $k,h$ でも同じ成分に属する。
+これで $d=0$ の全場合を尽くした。
+\end{proof}
+
+\begin{corollary}[残る型の一次行と一次列への還元]
+\label{cor:product-order-two-linear-pair}
+上の仮定で $d=1$ とする。$L=1$ 上で一次以下の行と列
+\[
+ \ell=\ell_0+a\ell_1+b\ell_2,\qquad
+ v=v_0+av_1+bv_2
+\]
+を選んで、$\mathsf P=v\ell$, $\ell v=1$ と書ける。
+これらは、$\Omega=(V\,da-U\,db)/f$ に対して
+\begin{equation}\label{eq:product-order-two-linear-pair}
+ \ell V=f\ell_a,\qquad \ell U=-f\ell_b,\qquad
+ Vv=-fv_a,\qquad Uv=fv_b
+\end{equation}
+を満たす。従って $\ell,v$ を固定した後の混合係数の条件は線型である。
+\end{corollary}
+\begin{proof}
+$\mathsf P$ の核は $\ell$ の核なので、関数体上で $\mathsf P=v\ell$ と書ける。
+$\ell$ の三係数は共通因子を持たず、$\mathsf P$ は多項式行列である。
+従って $\CC[a,b]$ の素因子ごとに分母を比較すれば $v$ も多項式列である。
+$\deg\ell=1$ と $\deg\mathsf P\le2$ から $\deg v\le1$ である。
+跡一の条件は $\ell v=1$ を与える。
+水平立方 $\ell^3$ の方程式を、跡零接続を用いて微分すると
+$d\ell=\ell\Omega$ となる。水平射影の方程式と合わせれば
+$dv+\Omega v=0$ であり、表示した四式を得る。
+\end{proof}
+
+\begin{theorem}[独立な三係数を持つ一次水平直線]
+\label{thm:product-order-two-fullrank-line}
+系\ref{cor:product-order-two-linear-pair}の行 $\ell$ の三係数が
+一次形式として線型独立であるとする。この場合は第一純粋曲線が割線型であり、
+構造は $\mathcal C$ に属する。
+従って、滑らかな水平二次曲線と割線を持つ位数二型で、なお未分類の非対数部分は、
+$\ell$ の係数行列の階数が二である場合だけである。
+\end{theorem}
+\begin{proof}
+第二因子の定数座標変換により $\ell=(1,a,b)$ とできる。
+$\ell v=1$ の全一次以下の解は、三定数 $r,s,t$ によって
+\[
+ v=(1+ra+sb,-r+tb,-s-ta)^t
+\]
+と表される。式\eqref{eq:product-order-two-linear-pair}を、
+混合項の全六十四係数に対して解く。
+最初の二式は、両方の $f$ に対して十九の自由係数を残す。
+$t\ne0$ の場合、残る二式には十八個の消去pivotがあり、
+その全ては $t$ と非零有理数の積である。
+従って特殊な $r,s$ を除外せず、全解が一自由係数 $n$ で表示される。
+この消去の各恒等式は同じcheckerが再生成する。
+
+割線型 $f=ab-1$ では、平坦性の係数に
+\[
+ \frac{rs}{t},\qquad \frac{r(rs+t^2)}{2t},\qquad
+ \frac{s(rs+t^2)}{2t}
+\]
+が現れる。従って $r=s=0$ である。
+自由係数を $n=t(m+t)$ と書き換えると、全平坦性は
+\[
+ 4m^2+4mt-1=0
+\]
+と同値であり、行列は
+\begin{align*}
+ U={}&\begin{pmatrix}
+ at&-a^2m&1-abm\\
+ abt(m+t)-t&am&b(2m+t-1)\\
+ -a^2t(m+t)&0&-a(m+t)
+ \end{pmatrix},\\
+ V={}&\begin{pmatrix}
+ bt&-abm-1&-b^2m\\
+ b^2t(m+t)&-b(m+t)&0\\
+ -abt(m+t)-t&a(2m+t+1)&bm
+ \end{pmatrix}
+\end{align*}
+となる。残る全Jacobi係数を一般の三次以下の $B$ に対して比較すると
+\[
+ B=-cd-t(m+t)
+\]
+だけを得る。第二因子の変換 $(c,d)\mapsto(-d,c)$ を施せば、
+前節の二辺非零切片で
+\[
+ q=s=1,\quad p=-t,\quad r=t,\quad
+ x=-m-2t,\quad y=m-t,\quad k=1,\quad z=-t(m+t)
+\]
+となる。ここで $\ell_{\rm par}=-2m-t$ と置くと
+$\ell_{\rm par}^2-r^2=1$ であり、
+定理\ref{thm:product-semisimple-open-exhaustive}の $\mathsf C$ 型に正確に等しい。
+従って $\mathcal C$ への帰属を得る。
+
+接線型 $f=b-a^2$、$t\ne0$ では、平坦性の係数に
+\[
+ \frac{rt-s^2}{2},\qquad \frac{2n+rt-s^2}{2},\qquad
+ \frac{2ns+rst-s^3+t^2}{t}
+\]
+が現れる。最初の二式から $rt=s^2,n=0$ となり、最後の式は $t=0$ を要求する。
+従ってこの場合に解はない。
+
+残る $t=0$ も列挙する。割線型では、$a\mapsto\lambda a,b\mapsto\lambda^{-1}b$ と
+対応する第二因子の反変変換は $(r,s)\mapsto(r/\lambda,\lambda s)$ と作用する。
+二つの座標の交換も許せるので、$(r,s)=(1,s)$ と $(0,0)$ を調べればよい。
+$s\ne0$ の全線型系は $s$ と非零有理数だけをpivotとして解け、
+平坦性イデアルには $s^2$ が含まれるため不可能である。
+$s=0,r=1$ の平坦性イデアルは単位イデアルである。
+$r=s=0$ の全閉点では、平坦性の二分岐と全Jacobi条件を合わせると
+$B=-cd$ となり、混合場は第二因子の原点で消える。
+このとき $\mathsf P$ の像はその原点であるが、$S$ もそこで消える。
+滑らかな二次曲線に関する割線の極は二次曲線上にないので、現在の仮定に反する。
+
+接線型では
+$(a,b)\mapsto(a+u,b+2ua+u^2)$ が
+$(r,s)\mapsto(r-2us,s)$ と作用し、重み付き拡大は
+$(r,s)\mapsto(r/\lambda,s/\lambda^2)$ と作用する。
+従って $(r,s)=(0,1),(1,0),(0,0)$ の三つで尽くされる。
+第一の場合は平坦性イデアル、第三の場合は平坦性の全閉点における
+残余Jacobiイデアルがそれぞれ単位イデアルである。
+第二の場合には唯一の解があり、そのPfaffianは
+\[
+ -\frac14(ac+bd+1)(ac+2ad+bd+c+2d+1)^2
+\]
+である。従って水平二次因子は平方で、滑らかな場合を与えない。
+
+以上の全線型系と有限個の残余イデアルの等号は
+\texttt{check\_product\_order\_two\_linear\_pair.py} で有理数上に検証する。
+消去に用いる分母を各場合の非零座標に限定するため、
+関数体上の一般解だけで特殊点の尽性を推測してはいない。
+\end{proof}
+
+\begin{remark}[還元と尽性の区別]
+上の結果は $(d,e)=(1,2)$ の全帰属を含まない。
+この場合は $\det Q=cC^3$, $\delta=c'C^2L^2$ であり、
+$\ell$ の係数行列の階数が二である場合に、
+式\eqref{eq:product-order-two-linear-pair}と平坦性・全Jacobi条件の全解の分類が残る。
+ただし、その係数が共通に消える唯一の点 $p\in\PP^2_x$ は $L$ 上にある。
+実際、斉次化した恒等式 $\ell_hv_h=L^2$ を $p$ で評価すればよい。
+$(C,L)$ の自己同型により $p$ は $C\cap L$ と $L\setminus C$ の二つの型に分かれ、
+第二因子の定数変換の後、残る行は
+\[
+ \ell=(1,h,0),\qquad
+ \begin{array}{c|cc}
+ &p\in C\cap L&p\in L\setminus C\\\hline
+ \text{割線型}&h=a&h=a-b\\
+ \text{接線型}&h=a&h=b
+ \end{array}
+\]
+に規格化できる。$\ell v=1$ と $\deg v\le1$ から
+\[
+ v=(1-\rho h,\rho,\sigma_0+\sigma_1a+\sigma_2b)^t
+\]
+である。従って次の課題には、この四つの行と四係数の列を具体的な入力として使える。
+水平立方 $(\ell/L)^3$ は $L$ に三次極を持ち得るため、
+これを大域正則な垂直双ベクトルとして自由に加える議論は使えない。
+定数水平直線の分類を、移動する一次直線へ適用してはならない。
+\end{remark}

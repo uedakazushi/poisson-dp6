@@ -1,0 +1,243 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.25. 特異既約な水平三次式と留数型の制約。
+
+\subsection{特異既約な水平三次式と底面の留数型}
+\label{sec:product-integral-residual}
+
+本節の三次曲線は純粋成分の零曲線ではなく、水平座標での残余三次曲線である。
+射影モノドロミーが自明なら、原始有理ゲージによって
+\[
+ \Omega=(N^{-1}dN)_0,\qquad
+ S=\frac{C_0(Ny)}{\det N}
+\]
+と書ける。以下では $\Gamma=\{C_0=0\}$ が節点または尖点を持つ
+被約既約三次曲線であると仮定する。
+ゲージの次数には上界を仮定しない。
+
+\begin{lemma}[非対数的な境界と二種類の留数写像]
+\label{lem:product-integral-residual-residue-maps}
+第一純粋成分の被約な境界成分を $D_i$ とし、その一般点で
+\[
+ A=a(s,t)t\,\partial_s\wedge\partial_t,\qquad D_i=\{t=0\}
+\]
+と書く。$D_i$ に沿う混合接続が非対数的なら、次のいずれかが成り立つ。
+\begin{enumerate}
+\item 正規化の間の非定数有理写像
+ $\phi:\widetilde D_i\dashrightarrow\widetilde\Gamma$ が存在し、
+ 双対化一形式 $\omega_{C_0}$ と $A^{-1}$ の留数 $\omega_A$ について
+ \[
+  \phi^*\omega_{C_0}=-\omega_A
+  \quad\text{または}\quad
+  \phi^*\omega_{C_0}=-\tfrac12\omega_A
+ \]
+ となる。
+\item $u\in\CC^3\setminus\{0\}$ を $\Gamma$ の特異点の代表とする。
+ 商空間 $W=\CC^3/\CC u$ 上の非零二次形式 $Q$ を
+ \[
+ C_0(u z_0+v z_1+w z_2)
+   =z_0 Q(vz_1+wz_2)+C_0(vz_1+wz_2)
+ \]
+ により定める。$\PP(W)$ 上の有理一形式
+ \[
+  \eta=\frac{\det(u,v,dv)}{Q(v)}
+ \]
+ と非定数有理写像 $\psi:\widetilde D_i\dashrightarrow\PP(W)$、
+ 正整数 $p$ が存在して
+ \[
+  \psi^*\eta=-\frac1p\omega_A
+ \]
+ となる。$\eta$ は、節点なら相異なる二点で単純極を持ち、
+ 尖点なら一点で二位の極を持つ。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+補題\ref{lem:product-simple-pole-graded-lattice}の一般点での証明は、
+境界が被約であることと単純極条件だけを使う。
+従って $K=\CC(D_i)$ 上で、正則可逆な右因子を除いて
+\[
+ N=G(s)\operatorname{diag}(1,t^p,t^q),\qquad 0\le p\le q,
+ \qquad G=(u,v,w)\in\mathrm{GL}_3(K)
+\]
+と書ける。右因子は $K[[t]]$ 上で正則可逆であり、その $y$ の変更は
+元の垂直成分の正則性と $D_i$ の一般点での非対数性を保つ。
+以下はこの変更後の座標で計算し、有限個の特殊点で同じ枠が取れるとは仮定しない。
+$F=C_0\circ G$、$K_0=G^{-1}G'=(k_{ij})$、$P=\operatorname{diag}(0,p,q)$ とする。
+接続の接線方向の極係数 $Q_0$ は、
+指数差が一である位置の $k_{ij}$ だけを持つ。
+指数差が二以上である位置の $k_{ij}$ は単純極条件によって零である。
+正則な垂直成分から得られる極の一致は
+\begin{equation}\label{eq:product-integral-residual-pole-match}
+ \frac{[t^{p+q-1}]F(y_0,t^py_1,t^qy_2)}{\det G}
+    =a(s,0)\,\beta(P,Q_0),\qquad
+ \beta(P,Q_0)=\det(y,Py,Q_0y)
+\end{equation}
+である。また、それより低い $t$ 次数の係数は零である。
+この符号は $A=a t\partial_s\wedge\partial_t$ の規約による。
+
+$p=0<q$ なら、既約性により $F(y_0,y_1,0)\ne0$ である。
+単純極条件は $q=1$ を与えるが、このとき
+$\beta(P,Q_0)=0$ なので式\eqref{eq:product-integral-residual-pole-match}に反する。
+$p=q=0$ では非対数項がない。従って $p\ge1$ であり、$C_0(u)=0$ である。
+
+まず $[u]$ が $\Gamma$ の滑らかな点であるとする。
+単純極条件と $F$ の既約性から、滑らかな残余三次式を扱った
+命題\ref{prop:product-conic-line-smooth-residual-exclusion}と同じ重み比較により
+\[
+ (p,q)=(1,1),(1,2),(1,3)
+\]
+だけが残る。この比較で必要なのは $[u]$ での滑らかさであり、
+$\Gamma$ 全体の滑らかさではない。
+$(1,3)$ では極係数に現れる $y_1^3$ の係数が零となり、
+低重み項の消滅と合わせて $y_2\mid F$ となるので排除される。
+
+$(1,1)$ では
+\[
+ Q_0=k_{10}E_{10}+k_{20}E_{20},\qquad
+ \beta(P,Q_0)=y_0^2(k_{20}y_1-k_{10}y_2).
+\]
+$F$ の勾配が非零なので $(k_{10},k_{20})\ne(0,0)$ であり、
+$[u(s)]$ は非定数である。必要なら $v,w$ を交換して $k_{10}\ne0$ としてよい。
+$\gamma=dC_0(u)(w)$ とすると式\eqref{eq:product-integral-residual-pole-match}は
+$\gamma/\det G=-a(s,0)k_{10}$ を与える。
+双対化一形式の標準的な同次表示から
+\[
+ \phi^*\omega_{C_0}
+ =-\frac{\det(u,u',w)}{dC_0(u)(w)}ds
+ =\frac{ds}{a(s,0)}=-\omega_A.
+\]
+$(1,2)$ では $[u,v]$ は接線であり、
+\[
+ Q_0=k_{10}E_{10}+k_{21}E_{21},\qquad
+ \beta(P,Q_0)=k_{21}y_0y_1^2-2k_{10}y_0^2y_2.
+\]
+同じ比較は $\gamma/\det G=-2a(s,0)k_{10}$ を与える。
+$\gamma\ne0$ なので $k_{10}\ne0$ であり、
+命題\ref{prop:product-singular-cubic-residue-differential}と同じ計算で
+$\phi^*\omega_{C_0}=-\omega_A/2$ を得る。
+
+残る場合は $[u]$ が $\Gamma$ の唯一の特異点である。
+第一列のスカラーを変えて $u$ 自身を定数にできるため、
+$k_{10}=k_{20}=0$ である。
+非零の $Q_0$ が残るためには $q=p+1$ かつ $k_{21}\ne0$ が必要であり、
+\[
+ Q_0=k_{21}E_{21},\qquad
+ \beta(P,Q_0)=p k_{21}y_0y_1^2.
+\]
+特異点の重複度は二なので、極の重み $p+q-1=2p$ に現れる項は
+$Q(v)y_0y_1^2$ だけである。
+従って
+\[
+ \frac{Q(v)}{\det G}=a(s,0)p k_{21},\qquad
+ \det(u,v,v')=k_{21}\det G.
+\]
+この二式を割れば、表示した $\eta$ の引き戻しを得る。
+$k_{21}\ne0$ は方向 $[v]\in\PP(W)$ が非定数であることを意味する。
+$Q$ は $u$ の方向の成分を変えても不変であり、
+分子と分母は $v$ のスカラー変更に対して同じ二次の重みを持つので、
+$\eta$ は $\PP(W)$ 上で定義される。
+節点の接錐は相異なる二直線、尖点の接錐は二重直線であるから、
+最後の極型の記述も従う。
+以上の等式は関数体上で成立するので、正規化上の有理一形式の等式として延長する。
+\end{proof}
+
+\begin{lemma}[C-log型の既約水平残余]
+\label{lem:product-conic-log-integral-residual}
+第一純粋曲線が滑らかな二次曲線と割線または接線からなり、
+接続が二次曲線に沿って対数的であるとする。
+水平残余が被約既約三次曲線なら $\Omega=0$ である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:product-secant-conic-log-normalforms}と
+定理\ref{thm:product-tangent-conic-log-exhaustive}の全正常形を使う。
+第1項の $N=P=0$ では $S=B$、$D_MB=0$ である。
+滑らかな三次式の安定化Lie代数は零であり、節点・尖点でも同じである。
+後二者は標準形
+\[
+ y_0y_2^2-y_1^3-y_0y_1^2,\qquad y_0y_2^2-y_1^3
+\]
+に $M\in\mathfrak{sl}_3$ を代入し、十個の係数を比較すると $M=0$ となる。
+
+他の正常形では $S$ は可約である。
+例えば割線型の主冪零の場合は
+\[
+ S=(y_1-2b y_2)(y_0y_2-y_1^2/2)
+\]
+である。最小冪零の場合は $y_1$ または $y_2$ が共通因子となり、
+独立な二行列の場合も $y_1$ が共通因子となる。
+接線型の従属な場合は $S=K\in\CC[y_1,y_2]_3$ であり、
+独立な場合は
+\[
+ S=-\frac{y_1}{2}(y_0^2-4a y_0y_1+4b y_1^2)
+\]
+である。従って既約残余を持つのは第1項の $M=0$ だけである。
+\end{proof}
+
+\begin{theorem}[割線・接線と節点・尖点の不適合な組合せの排除]
+\label{thm:product-integral-residual-type-compatibility}
+第一純粋曲線が滑らかな二次曲線と直線からなる、一般階数四のPoisson構造を考える。
+射影モノドロミーが自明であり、水平残余三次曲線が被約既約かつ特異であるとする。
+次の二つの場合には $\Omega=0$、すなわち構造は分離型である。
+\[
+ \begin{array}{c|c}
+  \text{第一純粋曲線}&\text{水平残余三次曲線}\\\hline
+  \text{滑らかな二次曲線と割線}&\text{尖点型}\\
+  \text{滑らかな二次曲線と接線}&\text{節点型}
+ \end{array}
+\]
+従って自明モノドロミーで混合項が非零、水平残余が特異既約なら、
+残る組合せは割線型と節点型、または接線型と尖点型に限られる。
+この二つの残る組合せの全帰属は本定理では主張しない。
+\end{theorem}
+\begin{proof}
+二次曲線 $C$ 上の留数を調べる。
+割線型では $s=a,t=ab-1$ と置くと
+$A=s t\partial_s\wedge\partial_t$ なので
+\[
+ \omega_A=-ds/s.
+\]
+これは正規化 $C\simeq\PP^1$ 上で相異なる二点に単純極と非零留数を持つ。
+接線型では $s=a,t=b-a^2$ と置くと
+\[
+ A=t\partial_s\wedge\partial_t,\qquad \omega_A=-ds,
+\]
+従って唯一の極は無限遠点の二位の極である。
+
+尖点三次の双対化一形式は、正規化上で一点だけに二位の極を持つ。
+$\PP^1$ 上でこれは有理関数の微分であり、引き戻した形式も完全微分なので全ての留数が零である。
+補題\ref{lem:product-integral-residual-residue-maps}の第二の場合の $\eta$ も同じ性質を持つ。
+従って割線型の $-ds/s$ と非零定数比例にはなり得ない。
+
+節点三次の双対化一形式は、正規化上の相異なる二点に単純極を持つので、
+座標を選べば $c\,dz/z$、$c\ne0$ となる。
+任意の非定数有理写像による引き戻しは対数微分であり、高々単純極しか持たない。
+節点の場合の $\eta$ も同じ性質を持つ。
+従って接線型の二位の極を持つ $-ds$ と非零定数比例にはなり得ない。
+
+よっていずれの組合せでも $C$ に非対数的であることは不可能である。
+補題\ref{lem:product-conic-log-integral-residual}を適用すると $\Omega=0$ となる。
+\end{proof}
+
+\begin{corollary}[残る適合型の有理写像]
+\label{cor:product-integral-residual-map-degrees}
+前定理の設定で、混合接続が $C$ に非対数的であるとする。
+接線型と尖点型の組合せでは、
+補題\ref{lem:product-integral-residual-residue-maps}の $\phi$ または $\psi$ は次数一である。
+割線型と節点型の組合せでは、両辺の二つの極を $0,\infty$ に取る座標に関して、
+対応する写像は $z=\gamma s^m$、$\gamma\ne0$, $m\in\mathbb Z\setminus\{0\}$ と書ける。
+その次数は $|m|$ である。
+\end{corollary}
+\begin{proof}
+尖点型では標準座標により、二つの有理一形式の等式は
+$dh=c\,ds$、$c\ne0$ となる。従って $h=cs+c'$ であり次数一である。
+節点型では $dh/h=c\,ds/s$ となる。
+有理関数 $h$ の零点・極は $0,\infty$ だけなので、
+$h=\gamma s^m$ と書け、留数の比較から $c=m$ となる。
+\end{proof}
+
+\begin{remark}[検証と適用範囲]
+\texttt{check\_product\_integral\_residual.py} は、整数 $p$ を記号のまま保持した
+極係数、四つの重み型、節点・尖点の安定化Lie代数、
+C-log正常形の残余因子を有理数上で検証する。
+任意次数の有理写像に関する極の排除は本文の証明による。
+特異純粋曲線の分類とは異なる結果であり、水平残余を他方の純粋成分と同一視しない。
+\end{remark}

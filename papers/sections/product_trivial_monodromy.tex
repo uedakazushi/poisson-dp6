@@ -1,0 +1,458 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.25. 自明モノドロミーの共点三線と三角形の原始行表示。
+
+\subsection{自明モノドロミーと共点三直線の全帰属}
+\label{sec:product-trivial-monodromy}
+
+前節までの非半単純型の尽性とは別に、射影モノドロミーが自明である
+場合にも、水平残余の共点三直線型は全て既知成分へ帰属する。
+ここでは三直線は相異なると仮定する。二重線や三重線はこの主張に含めない。
+
+\begin{theorem}[自明モノドロミーの被約共点三線]
+\label{thm:product-trivial-concurrent-exhaustive}
+第一純粋零曲線が滑らかな二次曲線とその割線または接線である
+階数四Poisson構造を考える。
+射影モノドロミーが自明で、水平残余が相異なる共点三直線からなるなら、
+その構造は
+\[
+ \mathcal S\ \cup\ (\mathcal W_{1,x}\cap\mathcal W_{2,x})
+ \ \cup\ \mathcal H_x
+\]
+に属する。より具体的には、定数射影座標変更と全体の非零スカラー倍を除いて、
+分離型、または接線型 $f=b-a^2$ に対する次の二つの表示で尽くされる：
+\begin{align}
+ \sigma_{A,\kappa}={}&f\,\partial_a\wedge\partial_b
+   +Ac^2d\,\partial_c\wedge\partial_d
+   +(\partial_a+2a\partial_b)\wedge(d\partial_d)
+   +\kappa\partial_b\wedge(cd\partial_c+d^2\partial_d),
+   \quad A\kappa\ne0,
+   \label{eq:product-trivial-concurrent-W}\\
+ \chi={}&f\,\partial_a\wedge\partial_b
+   +\partial_a\wedge\bigl((a^2+c+ad)\partial_c\bigr)\notag\\
+  &+\partial_b\wedge\bigl((ab+ac+bd)\partial_c+(b+c+ad)\partial_d\bigr).
+   \label{eq:product-trivial-concurrent-H}
+\end{align}
+前者は $\mathcal W_{1,x}\cap\mathcal W_{2,x}$、後者は $\mathcal H_x$ に属する。
+因子を交換した主張も成立する。
+\end{theorem}
+\begin{proof}
+モノドロミーが自明なので、三つの水平直線は個別に保存される。
+原始方程式 $\ell_i$ の二重次数を $(d_i,1)$ とし、$d_1\le d_2\le d_3$ とする。
+\ref{sec:product-unipotent-lines}節における
+式\eqref{eq:product-unipotent-factor-degrees}、
+命題\ref{prop:product-unipotent-linear-pencil-exclusion}の証明、
+命題\ref{prop:product-unipotent-two-constant-lines}の証明、および
+定理\ref{thm:product-unipotent-squarefree-finite-reduction}の次数還元は、
+共点性、各直線の個別保存、単純極、大域性と階数四だけを用いる。
+そこではモノドロミーの非自明なJordan部分を使っていない。
+従って、それらの証明を現在の仮定にも適用できる。
+これにより、二本以上の定数線を持つ場合と、
+\[
+ (d_1,d_2,d_3)=(0,1,2),\qquad
+ \ell_3=C\ell_1+L\ell_2
+\]
+だけが残る。
+
+三本とも定数の場合、同命題の証明により
+$\Omega=(uE_{01}+vE_{02})d\log f$ である。
+その射影モノドロミーが自明となるのは $u=v=0$ の場合だけなので、分離型になる。
+二本が定数で第三線が動く場合は、
+式\eqref{eq:product-unipotent-tangent-family}に帰着する。
+同式のモノドロミーは $u=0$ のときに限って自明であり、
+その双ベクトルが式\eqref{eq:product-trivial-concurrent-W}である。
+$\mathcal W_{1,x}\cap\mathcal W_{2,x}$ への帰属は
+命題\ref{prop:product-unipotent-w-membership}の全パラメーターの変形に含まれる。
+
+最後の $(0,1,2)$ 型についても、
+命題\ref{prop:product-unipotent-012-exclusion}の証明中の
+全十六代表の線型方程式と、その後の平坦性・第二純粋成分の条件は、
+非自明モノドロミーを仮定せずに解かれている。
+平方因子のない唯一の解は同証明に表示した $U,V,B=0$ であり、これが $\chi$ である。
+同証明がモノドロミーの非自明性を使うのは、最後にこの唯一解を排除する段階だけである。
+現在はその解を残す。
+
+$\chi$ の帰属を直接確認する。
+線型同次行列とその $x_0=1$ における余因子行列を
+\[
+ D(x)=\begin{pmatrix}
+ x_0&0&0\\-x_2&x_2&-x_1\\0&-x_1&x_0
+ \end{pmatrix},\qquad
+ N=\operatorname{adj}D\bigm|_{x_0=1}
+ =\begin{pmatrix}f&0&0\\b&1&a\\ab&a&b\end{pmatrix}
+\]
+と置くと、$\det D=x_0(x_0x_2-x_1^2)$、$\det N=f^2$ である。
+従って
+\[
+ (N^{-1}dN)_0=-(dD\,D^{-1})_0,\qquad
+ U=(D_b\operatorname{adj}D)_0,\quad
+ V=-(D_a\operatorname{adj}D)_0
+\]
+であり、誘導される射影ベクトル場は式\eqref{eq:product-trivial-concurrent-H}の二つの混合係数に一致する。
+これは定理\ref{thm:product-determinantal-chart}の行列式構成を
+第一因子に適用したものに等しく、$\chi\in\mathcal H_x$ を得る。
+\end{proof}
+
+\begin{remark}[二つの非分離表示の確認]
+$v=b+c+ad$ と置くと、
+\[
+ \operatorname{Pf}(\sigma_{A,\kappa})
+ =cd(Afc+\kappa d),\qquad
+ \operatorname{Pf}(\chi)=v(f-v).
+\]
+いずれも零でない。$\chi$ の有理水平座標は
+\[
+ q=v/f,\qquad h=d+aq
+\]
+であり、これがその自明な射影モノドロミーを直接示す。
+$\sigma_{A,\kappa}$ は $(c,d)\mapsto(Ac,\kappa d)$ により
+$\sigma_{1,1}$ に移る。
+ここで主張したのは全帰属と表示の尽性であり、
+$\chi$ や $\sigma_{1,1}$ における全通過成分・全局所環の分類ではない。
+特に非自明冪単点のtacnode局所環を $u=0$ の点へ流用しない。
+\end{remark}
+
+\subsection{三角形残余の原始行表示と有限連立式}
+
+\begin{lemma}[三角形を個別に保存する接続の原始行表示]
+\label{lem:product-triangle-primitive-frame}
+第一純粋零曲線を $C+L$ とし、一般階数四とする。
+水平残余が三角形、すなわち相異なる非共点三直線であり、
+モノドロミーがその各直線を個別に保存すると仮定する。
+その原始的な水平因子を $\ell_i=R_i(x)y$、$\deg_xR_i=d_i$ とし、
+三行を並べた行列を $R_h$ とする。このとき、定数倍を除いて
+\begin{equation}
+ \label{eq:product-triangle-primitive-determinant}
+ \Delta_h=\det R_h=C^kL^l,\qquad
+ k,l\in\{0,1\},\qquad
+ d_1+d_2+d_3=2k+l\le3.
+\end{equation}
+$L=\{x_0=0\}$、$x_0=1$ 上で $f=C(1,a,b)$、$R=R_h(1,a,b)$、
+$\omega=d\log f$ と書くと、ある $r_i\in\CC$ と $\kappa\in\CC^*$ に対し
+\begin{equation}
+ \label{eq:product-triangle-primitive-connection}
+ \Omega=\left(R^{-1}dR+R^{-1}\operatorname{diag}(r_1,r_2,r_3)R\,\omega\right)_0,
+ \qquad
+ S=\kappa\frac{(R_1y)(R_2y)(R_3y)}{\det R}.
+\end{equation}
+$r_i$ の同時平行移動は $\Omega$ を変えない。
+二次曲線meridianの射影モノドロミーは
+$\operatorname{diag}(e^{-2\pi i r_1},e^{-2\pi i r_2},e^{-2\pi i r_3})$ と共役であり、
+自明であるための必要十分条件は $r_i-r_j\in\mathbb Z$ である。
+\end{lemma}
+\begin{proof}
+各水平因子はFuchs増大評価と射影性により有理的に延長する。
+その全係数の共通因子を除けば、表示した原始同次行を取れる。
+三線は補集合上で三角形なので $\Delta_h\ne0$ であり、その零因子は $C\cup L$ に支えられる。
+
+補集合上の単連結な開集合で水平座標を選ぶと、対応する三行は
+$h_iR_i$ と書ける。$h_i$ は零のない局所正則関数である。
+各 $R_i$ の水平性は
+\[
+ R_i\Omega-dR_i=\theta_iR_i
+\]
+というスカラー一形式を定め、平坦性は $d\theta_i=0$ を与える。
+境界成分の一般点で、局所枠を選び $R_i$ のある成分を単元とすると、
+この式から $\theta_i$ は高々単純極を持つ。
+閉じたスカラー一形式はその境界に対数的で、留数は定数である。
+$x_0=1$ で $C$ の留数を $r_i$ とし、$r_i\omega$ を引く。
+差は $\mathbb A^2$ 上の正則閉一形式であり、多項式の完全微分 $dp_i$ である。
+$L$ の近傍での $R_i$ の局所枠変更は、$d_i\,d\log x_0$ 型の
+対数一形式を加えるだけである。
+従って $dp_i$ は $L$ に高々単純極を持つ。
+非定数多項式の微分は無限遠直線で二位以上の極を持つので、$p_i$ は定数である。
+よって $\theta_i=r_i\omega$ であり、行を並べれば接続表示を得る。
+トレース零を課す前の表示との差はスカラー部分だけである。
+
+局所水平座標の行列は
+$\operatorname{diag}(f^{r_1},f^{r_2},f^{r_3})R$ と取れる。
+水平残余はこの座標で $\kappa y_0y_1y_2$ であり、
+三次双ベクトルの変換則では三つのスカラー行因子が分子と行列式で相殺する。
+これにより $S$ の表示が従う。係数 $\kappa$ は水平性により定数である。
+同じ座標からモノドロミーに関する主張も従う。
+
+同次化したPfaffianは
+\[
+ \Phi=\kappa\frac{LC\,\ell_1\ell_2\ell_3}{\Delta_h}
+\]
+である。各 $\ell_i$ は原始的なので、$C$ も $L$ もその全係数を割らない。
+従って分母の $C,L$ の因子は分子の水平部分から消去できない。
+$\Phi$ の正則性から $\Delta_h\mid CL$ であり、
+行列式の同次次数を比較して式\eqref{eq:product-triangle-primitive-determinant}を得る。
+\end{proof}
+
+\begin{proposition}[固定した原始行行列上の線型条件]
+\label{prop:product-triangle-frame-linear-system}
+前補題の $R_h$ と $(k,l)$ を固定する。
+式\eqref{eq:product-triangle-primitive-connection}で構成した接続が
+元の自明束上で $\Omega\in H^0(\Omega^1(C+L))\otimes\mathfrak{sl}_3$ となる条件、
+および
+\[
+ \Omega=(V\,da-U\,db)/f,\qquad
+ B=S+\beta(U,V)/f
+\]
+が第二因子の大域三次双ベクトルとなる条件は、
+$r_i$ の二つの差と $\kappa$ に関するアフィン線型方程式である。
+これらの条件と $\kappa\ne0$ は、この $R_h$ による階数四Poisson構造を
+構成するための必要十分条件である。
+\end{proposition}
+\begin{proof}
+接続は $r_i$ にアフィン線型に依存するので、単純極と大域混合成分の条件は線型である。
+$r_1=0$ と規格化し、$K=R^{-1}\operatorname{diag}(0,r_2,r_3)R$ と書く。
+$r_i=0$ における混合係数を $U_0,V_0$ とすれば、スカラー行列を無視して
+\[
+ U=U_0-f_bK,\qquad V=V_0+f_aK.
+\]
+$K$ の係数に関して二次の項は
+$-f_af_b\beta(K,K)=0$ である。
+従って $\beta(U,V)$ は $r_2,r_3$ にアフィン線型である。
+$S$ は $\kappa$ に線型なので、$B$ の分母消去、第一因子への非依存性と
+第二因子の三次双ベクトルの条件も全てアフィン線型になる。
+
+式\eqref{eq:product-triangle-primitive-connection}の接続は平坦であり、
+同式の $S$ は水平である。
+従って上記の大域性と第二純粋成分の条件を満たせば、
+$\pi=f\partial_a\wedge\partial_b+\partial_a\wedge v_U+
+\partial_b\wedge v_V+B$ はJacobi恒等式を満たす。
+逆に実際のPoisson構造がこれらの条件を満たすことは前補題による。
+$\kappa\ne0$ と $\det R\ne0$ により $S\ne0$ なので一般階数は四である。
+\end{proof}
+
+\begin{remark}[有限表示の範囲]
+行の次数は非負で、その和は三以下である。
+従って式\eqref{eq:product-triangle-primitive-determinant}の行列式条件と、
+前命題の線型条件は、有限個の次数配分に対する有限多項式系を与える。
+これは単純極接続の原始展開行列そのものの次数を三以下に制限する主張ではない。
+行のスカラー因子を除いた三角形の原始行だけに対する制約である。
+$r_i-r_j\in\mathbb Z$ という自明モノドロミー条件は別に保持する。
+以下では自明モノドロミーの部分を尽くす。一般の留数に対する有限系の全解の分類は、
+この有限表示だけからは従わない。
+\end{remark}
+
+\begin{lemma}[単純な行列式境界における行関係と留数]
+\label{lem:product-triangle-row-residue}
+補題\ref{lem:product-triangle-primitive-frame}の表示を用いる。
+$C\mid\Delta_h$ なら、$C$ の一般点での $R_h$ の左核は
+$\operatorname{diag}(r_1,r_2,r_3)$ の固有直線である。
+さらに、この核の非零成分は正確に二つであり、それらの添字を $i,j$ とすると
+\[
+ r_i=r_j\ne r_k,\qquad C\mid R_i\times R_j.
+\]
+$L\mid\Delta_h$ の場合、$L$ の一般点での左核は
+\[
+ \operatorname{diag}(-d_1-2r_1,-d_2-2r_2,-d_3-2r_3)
+\]
+の固有直線であり、その非零成分は少なくとも二つである。
+\end{lemma}
+\begin{proof}
+行列式が境界の一般点で単純に消えるので、$R_h$ はそこで階数二である。
+局所方程式を $t$ とし、その局所行列を $R_{\rm loc}$ と書く。
+接続の $dt/t^2$ 係数の消滅は
+\[
+ \operatorname{adj}(R_{\rm loc})\,E\,R_{\rm loc}\bigm|_{t=0}=0
+\]
+であり、これは $E$ が $\operatorname{im}R_{\rm loc}|_{t=0}$ を保つこと、
+すなわち左核が $E$ の固有直線であることと同値である。
+$C$ 上では $E=\operatorname{diag}(r_i)$ である。
+$L$ 上では $R=\operatorname{diag}(t^{-d_i})R_{\rm loc}$、
+$\omega=d\log C_{\rm loc}-2dt/t$ なので、$E=\operatorname{diag}(-d_i-2r_i)$ となる。
+左核が一つの座標だけに支えられれば、その行は境界方程式で割れて原始性に反する。
+
+$C$ 上の左核が三つの非零成分を持つ場合、全ての $r_i$ は等しい。
+このとき接続は $(R^{-1}dR)_0$ である。
+$C$ の一般点で、正則可逆な右因子を除いて
+$R=G(s)\operatorname{diag}(1,1,t)$ と書ける。
+この表示には $t\partial_t$ 安定格子の次数分解を用いる。
+留数を $P=\operatorname{diag}(0,0,1)$ とすると、非対数の極係数 $Q_0$ は
+$E_{20},E_{21}$ の線型結合であるから $\beta(P,Q_0)=0$ である。
+一方、水平三次式は $y_0y_1y_2$ であり、
+$\operatorname{im}R|_C$ はどの座標平面にも含まれない。
+従ってこの三次式の像平面への制限は非零で、$S$ は消えない一位の極を持つ。
+これは第二純粋成分の正則性と矛盾する。
+同じ理由で、左核が二成分だけを持っても $r_1=r_2=r_3$ は不可能である。
+従って $C$ 上では正確に二つの等しい留数と一つの異なる留数があり、
+その等しい二成分に左核が支えられる。
+これは表示した二行の外積が $C$ で割れることを意味する。
+\end{proof}
+
+\begin{proposition}[一次三行の排除と行列式 $CL$ の自明型]
+\label{prop:product-triangle-CL-reduction}
+補題\ref{lem:product-triangle-primitive-frame}の条件を満たす階数四構造では、
+$(d_1,d_2,d_3)=(1,1,1)$ は起こらない。
+射影モノドロミーが自明で $\Delta_h=CL$ なら、行次数は $(0,1,2)$ であり、
+同時平行移動後の留数は $(r_1,r_2,r_3)=(1,0,0)$ となる。
+この場合、ある線型同次行列 $D$ によって
+\[
+ \det D=CL,\qquad N=\operatorname{adj}D,\qquad
+ \Omega=(N^{-1}dN)_0=-(dD\,D^{-1})_0
+\]
+と書け、第二純粋成分は零である。
+従って構造は $\mathcal H_x$ に属する。
+接線型ではこの分岐の水平残余は三角形にならない。
+\end{proposition}
+\begin{proof}
+まず三行が全て一次とする。前補題により、$C$ 上の左核に現れる二行を
+$R_1,R_2$ とすれば、その外積は $Cp$、$p$ は非零定数列である。
+従ってこの二行は固定した平面を張り、$L$ の一般点でも独立である。
+$r_1=r_2\ne r_3$ であり、行次数が等しいので、$L$ 上の留数の固有値群も
+$\{1,2\}$ と $\{3\}$ に分かれる。
+$L$ 上の左核は前者に支えられれば二行の独立性に反し、
+後者だけに支えられれば第三行の原始性に反する。よって不可能である。
+
+以下では自明モノドロミーを仮定し、$r_i$ の同時平行移動により $r_i\in\mathbb Z$ とする。
+$\Delta_h=CL$ なら行次数の和は三なので、交換を除いて
+$(0,0,3),(0,1,2),(1,1,1)$ の三つだけである。
+最後の型は既に排除した。
+$(0,0,3)$ では $L$ 上の留数 $-d_i-2r_i$ の偶奇から、
+左核に現れ得る二つの添字は最初の二つだけである。
+しかし定数の二行は独立なので、その型も不可能である。
+
+$(0,1,2)$ では同じ偶奇から、$L$ 上の左核は第1行と第3行に支えられ、
+\[
+ -2r_1=-2-2r_3,\qquad r_1=r_3+1.
+\]
+$C$ 上で外積が $C$ で割れる二行の次数和は二以上なので、
+前補題の等しい留数の組は第1行と第3行、または第2行と第3行である。
+前者は直前の等式に反する。従って、同時平行移動後
+\[
+ (r_1,r_2,r_3)=(1,0,0),\qquad
+ C\mid R_2\times R_3,\quad L\mid R_1\times R_3.
+\]
+二次同次行列
+\[
+ N_h=\begin{pmatrix}CR_1\\LR_2\\R_3\end{pmatrix}
+\]
+を作ると $\det N_h=(CL)^2$ であり、$C$ と $L$ の両方で階数が一以下になる。
+従って全二次小行列式が $CL$ で割れ、
+\[
+ D=\frac{\operatorname{adj}N_h}{CL}
+\]
+は線型行列である。余因子恒等式により $\det D=CL$、$\operatorname{adj}D=N_h$ となる。
+$x_0=1$ では $N_h=\operatorname{diag}(f,1,1)R$ なので、
+この $D$ は主張した混合接続を与える。
+
+第二純粋成分が零であることも確認する。
+定数座標変更で $R_1=(1,0,0)$ とする。
+$L\mid R_1\times R_3$ から、$L=1$ のチャートで
+\[
+ R=\begin{pmatrix}
+ 1&0&0\\p_1&m_{11}&m_{12}\\p_2&m_{21}&m_{22}
+ \end{pmatrix},\qquad
+ M=(m_{ij}),\quad\det M=f
+\]
+と書ける。$m_{ij}$ と $p_1$ は一次以下、$p_2$ は二次以下である。
+$p=(p_1,p_2)^t$ とすると、$N=\operatorname{diag}(f,1,1)R$ が誘導する
+ target affine 接続の線型部分は
+\[
+ \Gamma=M^{-1}dM-I_2\omega
+\]
+である。平行移動部分の具体形は必要ない。
+一次の二次行列式表示の定数左右同値により、割線型では
+$M=\left(\begin{smallmatrix}a&1\\1&b\end{smallmatrix}\right)$、
+接線型では $M=\left(\begin{smallmatrix}b&a\\a&1\end{smallmatrix}\right)$ としてよい。
+左変換は接続を変えず、右変換はtargetの定数線型変更である。
+
+線型行列 $D$ の行列式構成 $\Phi_x(D)$ は、同じ第一純粋成分と混合部分を持ち、
+第二純粋成分は零である。
+従って元の構造と $\Phi_x(D)$ の差 $B(c,d)\partial_c\wedge\partial_d$ は
+混合場で保存される。
+$B_m$ を非零なら存在する最高次数の同次部分とする。
+平行移動部分はtarget次数を下げるので、$B_m$ は混合場の線型部分で保存される。
+$\partial_a$ に対応する線型部分は、割線型では $(ac+d)\partial_c$、
+接線型では $(ac+d)\partial_d$ である。
+割線型の $a$ の係数と定数項は
+\[
+ c\partial_cB_m-B_m=0,\qquad d\partial_cB_m=0
+\]
+を与え、従って $B_m=0$ となる。
+接線型では
+\[
+ c\partial_dB_m=0,\qquad d\partial_dB_m-B_m=0
+\]
+から同じ矛盾を得る。よって $B=0$ であり、$\pi=\Phi_x(D)\in\mathcal H_x$ である。
+
+最後に接線型の三角形仮定を排除する。
+$R_1=y_0$ なので水平三次式は $y_0Q(z_1,z_2)$ であり、$Q$ は非退化な二次式である。
+$N$ のtarget affine線型部分は $M/f$ だから、$S$ のtarget次数二の部分は
+$Q(Mz)/f$ となる。
+第二純粋成分が零であることと混合項の次数二を比較すれば、
+式\eqref{eq:product-tangent-determinant-square}の $r=-1$ が適用され、
+$Q=z_2^2$ を得る。これは非退化性に反する。
+\end{proof}
+
+\begin{theorem}[自明モノドロミーの三角形残余の全帰属]
+\label{thm:product-trivial-triangle-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と直線からなり、一般階数四で、
+射影モノドロミーが自明であるとする。
+水平残余が三角形なら、割線型の場合は
+\[
+ \mathcal Z_{CT}\cup\mathcal D_x\cup\mathcal W_{1,x}\cup\mathcal W_{2,x}\cup\mathcal H_x,
+\]
+接線型の場合は $\mathcal Z_{CT}$ に属する。
+割線型で $\Delta_h=C$ となる非対数的な場合は、
+定数射影座標変更と非零スカラー倍を除いて、
+$\pi_{r,0}$ または $\eta_{j,r}$（$j=1,2$、$r\in\mathbb Z\setminus\{0\}$）で尽くされる。
+$\Delta_h=CL$ となる残る場合は前命題の線型行列式構成である。
+接線型には非対数的な三角形残余は存在しない。
+\end{theorem}
+\begin{proof}
+三つの水平直線は個別に保存されるので、原始行表示を使える。
+$\Delta_h=CL$ は前命題によって処理された。
+$\Delta_h=1,L$ の場合、$R$ は $C$ の一般点で正則可逆だから、接続は $C$ に対数的である。
+C-log正常形のモノドロミーは補題\ref{lem:product-conic-log-monodromy-exponential}により
+$\exp(-2\pi iM)$ と共役である。
+これが射影的に自明なら $M$ は半単純で、固有値差は整数である。
+従って正常形の $[M,N]=-N/2$、$[M,P]=-P/2$ は $N=P=0$ を与える。
+$\Omega=M\omega$、$S=B$ となり、三角形を保存する $M$ は対角化できる。
+割線型ではSNC分類、接線型では第一因子を割線型へ変形する既証の族により
+$\mathcal Z_{CT}$ に属する。
+
+$\Delta_h=C$ では行次数は $(0,1,1)$ または $(0,0,2)$ である。
+補題\ref{lem:product-triangle-row-residue}の二行の外積は $Cp$、$p$ は非零定数列となる。
+それらは $p$ を零化する固定平面を張り、残る行は定数である。
+残る行は $p$ を零化しないので、target の定数基底変更によって
+$R$ は定数 $1+2$ ブロックに分かれる。
+二行側の留数は等しいから、target affine 接続と残余は
+\[
+ \Gamma=M^{-1}dM+rI_2\omega,\qquad
+ S=\frac{Q(Mz)}{\det M},\qquad
+ r\in\mathbb Z,
+\]
+となる。ここで $Q$ は相異なる二つの一次因子を持つ。
+
+この表示を得た後の計算には、モノドロミーの固有値が相異なるという仮定は不要である。
+割線型の $(1,1)$ 二行は、命題\ref{prop:product-block-jacobi}により
+$\pi_{r,0}$ となる。共鳴枝は $r=-1/2$ なので整数条件から除かれる。
+また水平係数は $-r(ac+d)(c+bd)/f$ であるから $r\ne0$ である。
+$(0,2)$ 二行は、式\eqref{eq:product-quadratic-block-weight}の全係数比較により
+$p=a^j$ または $b^j$、$j=1,2$ となり、交換を許せば $\eta_{j,r}$ である。
+この計算でも $r=0$ は $Q\ne0$ と原始性から排除される。
+これらの帰属は定理\ref{thm:product-block-components}および
+定理\ref{thm:product-quadratic-block-components}による。
+
+接線型の $(1,1)$ 二行では、
+式\eqref{eq:product-tangent-determinant-square}の係数比較は全ての $r$ に有効であり、
+$Q=-r z_2^2$ しか与えない。従って三角形という仮定に反する。
+$(0,2)$ 二行では $qp-rE(p)=hf$、$q\ne0$、
+$E=\partial_a+2a\partial_b$ となる。
+二次以下の多項式上で $E$ は冪零なので、$q-rE$ は全ての $r$ に対して可逆である。
+従って $p=(h/q)f$ となり、原始性に反する。
+よって接線型では非対数分岐がない。
+\end{proof}
+
+\begin{corollary}[自明モノドロミーの被約三直線残余]
+\label{cor:product-trivial-reduced-lines-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と割線または接線からなり、一般階数四で、
+射影モノドロミーが自明であるとする。
+水平残余が相異なる三直線の積なら、その構造は全て本稿の既知成分に属する。
+共点型と三角形型を合わせた帰属先は
+\[
+ \mathcal S\cup\mathcal H_x\cup\mathcal Z_{CT}\cup\mathcal D_x
+ \cup\mathcal W_{1,x}\cup\mathcal W_{2,x}
+\]
+である。因子を交換した主張も成立する。
+\end{corollary}
+\begin{proof}
+三本の相異なる直線は、共点または三角形のどちらかである。
+定理\ref{thm:product-trivial-concurrent-exhaustive}と
+定理\ref{thm:product-trivial-triangle-exhaustive}を合わせる。
+\end{proof}

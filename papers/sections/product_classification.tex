@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.24. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.25. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1072,6 +1072,10 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_nilpotent_centralizer}
 \input{sections/product_semisimple_open}
 \input{sections/product_semisimple_zero}
+\input{sections/product_trivial_monodromy}
+\input{sections/product_integral_residual}
+\input{sections/product_order_two_finite}
+\input{sections/product_order_two_degenerate}
 
 \begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
@@ -1097,9 +1101,9 @@ $J_2(1)\oplus1$、$J_3(1)$、$J_2(1)\oplus(-1)$ の五つである。
 残る二型は半単純で、射影位数は一または二である。
 \end{proof}
 
-\begin{corollary}[少なくとも四十三の成分]
+\begin{corollary}[少なくとも四十五の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十三の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十五の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1126,11 +1130,12 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十三の
 \mathcal T_x,\mathcal T_y&2&16&3\\
 \mathcal U_x,\mathcal U_y&2&16&3\\
 \mathcal W_{1,x},\mathcal W_{1,y},\mathcal W_{2,x},\mathcal W_{2,y}&4&16&2\\
-\mathcal V_x,\mathcal V_y&2&17&4
+\mathcal V_x,\mathcal V_y&2&17&4\\
+\mathcal Y_x,\mathcal Y_y&2&16&3
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の四十一成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る三十五成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の四十三成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る三十七成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1170,10 +1175,12 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 片側の純粋三次式が三直線の積であることと混合階数四の閉条件で他から区別される。
 定理\ref{thm:product-minimal-minimal-component}の交換不変な十六次元成分は、
 両導来直線の最小冪零性と両純粋曲線の既約二次因子によって他から区別される。
-これで四十三成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
+二成分の間は、三角形となる純粋曲線の因子によって区別される。
+これで四十五成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この四十三成分が全成分を尽くすことは未証明である。
+この四十五成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は

@@ -1,4 +1,4 @@
-% 2026-12-06 / v0.24. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.25. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月6日 \quad v0.24（研究草稿）}
+\date{2026年12月7日 \quad v0.25（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -35,7 +35,7 @@
 全成分の一般点は滑らかであるが、四次PfaffianはJacobiイデアルの根基に属し、
 イデアル自体には属さないため、全概型は非被約である。
 四次元積 $X=\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を使い、
-少なくとも四十三の被約既約成分を構成して成分性を証明する。
+少なくとも四十五の被約既約成分を構成して成分性を証明する。
 単純正規交叉退化因子を持つ一般階数四の部分は、次元 $20,18,17,17,17$ の五成分で尽くされる。
 さらに二十二次元の二成分について、一般点の完備局所環を
 $\CC[[t_1,\ldots,t_{22},z]]/(z^2)$ と決定する。
@@ -105,6 +105,13 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 符号付き型 $J_2(1)\oplus(-1)$ も全て二次曲線に対数的である。
 従って二次曲線と割線または接線を持つ未分類領域は、
 射影モノドロミーが自明または位数二の場合に限られる。
+位数二の一次移動射影子から、片側の混合支持がLie部分代数でない十六次元二成分を構成する。
+自明モノドロミーの被約三直線残余を共点・非共点とも全て既知成分へ帰属させ、
+位数二の水平三角形も一次射影の定数像・定数核により尽くす。
+滑らかな二次曲線と割線の水平残余を持つ位数二の非対数型では、
+定数水平線と独立な三係数を持つ一次線を尽くし、未分類部分を
+一次の行と列の積で表される水平射影で、行の係数階数が二のものへ還元する。
+特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
@@ -319,6 +326,15 @@ Galinat の既知の表示が含まれる。この行列式表示自体と、
 大域自明束での中心化代数還元、Poisson条件の全解と成分帰属を本稿の具体的な結論として区別する。
 系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
 この純粋曲線型に残る未分類領域の射影モノドロミーは位数二以下となる。
+定理\ref{thm:product-nonlie-support-components}は、その有限領域からさらに二つの成分を与える。
+各代表で全Jacobi微分の階数六十八と実際の軌道微分の階数十六を相補的に認証し、
+非Lie混合支持によって他の同次元・同階数成分と区別する。
+定理\ref{thm:product-trivial-concurrent-exhaustive}は自明な共点三線残余を尽くし、
+定理\ref{thm:product-order-two-constant-line-exhaustive}は滑らかな水平二次曲線を持つ
+位数二の定数直線分岐を尽くす。残る移動一次線には
+系\ref{cor:product-order-two-linear-pair}の有限な行・列表示を与える。
+定理\ref{thm:product-integral-residual-type-compatibility}は、任意のゲージ次数を許して
+特異既約残余と底面の二次曲線・直線の型の適合条件を証明する。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2055,7 +2071,7 @@ $(z_1z_2,z_1z_3,z_2z_3)$であり、これは
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の四十三成分が全てかを判定する。
+系\ref{cor:product-components}の四十五成分が全てかを判定する。
 SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
 全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
 さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
@@ -2081,6 +2097,15 @@ $J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
 従って系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
 二次曲線と直線の型で残る射影モノドロミーは
 $I$ と $\operatorname{diag}(1,1,-1)$ だけである。
+有限領域では非Lie支持の $\mathcal Y_x,\mathcal Y_y$ を認定した。
+位数二の滑らかな水平二次曲線と定数直線の非対数型に加え、
+定理\ref{thm:product-order-two-fullrank-line}で独立な三係数を持つ移動一次線も尽くした。
+残る移動一次線は $\mathsf P=v\ell$, $\ell v=1$ の一次行・列表示で、
+$\ell$ の係数行列の階数が二の場合に限る。
+自明型の全被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
+位数二の水平三角形は定理\ref{thm:product-order-two-triangle-exhaustive}で尽くした。
+位数二の共点三線、両有限型の重複水平線、自明型の二次曲線と直線、
+割線sourceと節点残余、接線sourceと尖点残余など、有限領域全体の帰属は未完である。
 これらの有限モノドロミーと、他の共鳴対称性切片が次の核心である。
 水平残余三次が滑らかな場合は分離型なので、特異な残余三次式について、
 交点の格子条件と大域次数を比較して全帰属を詰める。

@@ -1,0 +1,395 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.25. 位数二の退化水平曲線、一次射影と非Lie支持の二成分。
+
+\subsection{位数二の退化水平三次式と一次射影}
+\label{sec:product-order-two-degenerate}
+
+\begin{lemma}[位数二の水平曲線型]
+\label{lem:product-order-two-residual-types}
+射影モノドロミーが $\operatorname{diag}(1,1,-1)$ である階数四構造の
+水平残余曲線は、滑らかな二次曲線と割線、非共点の三直線、
+共点の相異なる三直線、二重直線と別の直線、三重直線のいずれかである。
+滑らかな二次曲線と接線の和は現れない。
+非共点の三直線は全て個別にモノドロミーで保存される。
+共点の相異なる三直線では、一本が保存され、残る二本が交換される。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:product-conic-line-residual-monodromy}により、水平三次式は
+\[
+ y_2\bigl(Q(y_0,y_1)+c y_2^2\bigr)
+\]
+である。$\operatorname{rank}Q=2$, $c\ne0$ なら二次因子は滑らかで、
+$y_2=0$ との交点は相異なる二点である。
+$\operatorname{rank}Q=2$, $c=0$ なら非共点の三直線を得る。
+$\operatorname{rank}Q=1$, $c\ne0$ なら $Q=\ell^2$ として
+$y_2(\ell+\gamma y_2)(\ell-\gamma y_2)$、$\gamma\ne0$ となる。
+三直線は共点であり、二本が交換される。
+$\operatorname{rank}Q=1$, $c=0$ および $Q=0$, $c\ne0$ は
+それぞれ二重直線と別線、三重直線を与える。これで非零の全場合を尽くす。
+\end{proof}
+
+\begin{proposition}[三角形残余の射影は一次以下]
+\label{prop:product-order-two-triangle-linear-projector}
+第一純粋曲線が滑らかな二次曲線 $C$ と割線または接線 $L$ の和であり、
+射影モノドロミーが $\operatorname{diag}(1,1,-1)$、水平残余が
+非共点の三直線であるとする。
+単純固有値に対応する水平階数一射影を $\mathsf P$ と書く。
+$L=\{x_0=0\}$、$a=x_1/x_0$, $b=x_2/x_0$ とすると
+\[
+ \mathsf P=P_0+aP_1+bP_2
+\]
+と書ける。非定数なら、その像直線または核平面の少なくとも一方は一定である。
+適切な第二因子の定数座標では、次のいずれかの形を持つ：
+\begin{equation}\label{eq:product-order-two-linear-projector-forms}
+ \mathsf P=\begin{pmatrix}0&0&0\\0&0&0\\h_1&h_2&1\end{pmatrix},
+ \qquad
+ \mathsf P=\begin{pmatrix}0&0&h_1\\0&0&h_2\\0&0&1\end{pmatrix},
+ \qquad h_i\in\CC a+\CC b.
+\end{equation}
+各形から得られるPoisson構造の全帰属は、定理\ref{thm:product-order-two-triangle-exhaustive}で求める。
+\end{proposition}
+\begin{proof}
+前補題により三直線は個別に保存される。
+補題\ref{lem:product-triangle-primitive-frame}の原始行列を $R$ とし、
+最初の二行を $r_1,r_2$、単純固有値側の共変直線を第三行 $\ell$ とする。
+同補題により
+\[
+ \Delta=\det R=cC^kL^l,\qquad k,l\in\{0,1\},
+ \qquad \deg r_1+\deg r_2+\deg\ell=2k+l.
+\]
+三つの水平直線の交点から
+\[
+ \mathsf P=R^{-1}E_{22}R
+ =\frac{(r_1\times r_2)\ell}{\Delta}
+\]
+を得る。分子の各成分は分母と同じ次数 $2k+l$ の同次式である。
+補題\ref{lem:product-fuchs-spectral-projector-holomorphic}から
+$\mathsf P$ は $C$ の一般点で正則なので、$k=1$ なら分子の全成分が $C$ で割れる。
+したがって $\mathsf P=P_h/L^l$、$\deg P_h=l\le1$ となり、最初の主張を得る。
+
+残る行列の主張を示す。$\mathsf P$ の値は全て階数一であり、
+その係数の線型包に属する全行列も階数一以下である。
+実際、二次小行列式は係数パラメータの同次多項式であり、
+定数係数が一のアフィン超平面で零なので、そのスカラー倍の稠密集合でも零である。
+階数一行列 $u\alpha$, $v\beta$ の和の階数が一以下なら、
+$u,v$ または $\alpha,\beta$ のいずれかが比例する。
+基準となる非零行列を一つ固定してこの事実を適用すれば、
+線型包全体が共通像直線または共通核平面を持つ。
+像と核の両方に独立な方向があると、それらを与える二行列の和が階数二となるからである。
+
+共通像の場合、定数共役で像を $\CC e_2$、$P_0$ を $E_{22}$ にできる。
+冪等条件は第三成分を恒等的に一とし、残り二成分の定数項は零となる。
+共通核の場合も双対の議論を適用する。これが表示した二形である。
+\end{proof}
+
+\begin{lemma}[定数射影と三角形残余のブロック]
+\label{lem:product-order-two-triangle-blocks}
+前命題の仮定に加えて $\mathsf P$ が定数であるとする。
+接続が $C$ に非対数的なら、source は割線型であり、
+定数座標変更と全体のスカラー倍の後の構造は
+\[
+ \pi_{r,0},\qquad \eta_{1,r},\qquad\eta_{2,r},
+ \qquad r\in\tfrac12+\mathbb Z
+\]
+のいずれかである。接線型では全て $C$ に対数的である。
+\end{lemma}
+\begin{proof}
+定数射影により、接続は定数の $1+2$ ブロックに分かれる。
+単純固有値側を無限遠直線に取るアフィン座標を用いると、
+二次元接続のモノドロミーは $-I_2$ で、水平残余は相異なる二直線を与える二次同次式である。
+したがって補題\ref{lem:product-squarefree-block-gauge}の有理ゲージ表示と
+補題\ref{lem:product-squarefree-block-degree}の次数制約を適用できる。
+これらの証明で $\lambda^2\ne1$ を使うのは、定数ブロックと水平残余の型を得る箇所だけであり、
+現在はいずれも仮定から得ている。
+スカラー指数は $r\in\frac12+\mathbb Z$ で、特に $r\ne0$ である。
+
+割線型の残りの係数比較は定理\ref{thm:product-scalar-block-exhaustive}の証明と同じで、
+次数零のゲージは $C$ に対数的、一次の行列式ゲージは $\pi_{r,0}$、
+二次の三角ゲージは $\eta_{j,r}$ を与える。
+$r=-1/2$ における $\pi_{r,k}$ の $k\ne0$ は滑らかな水平二次曲線を持つので、
+三角形という仮定から除かれる。
+接線型の一次ゲージは式\eqref{eq:product-tangent-determinant-square}により
+平方の水平二次式しか与えず、二次三角ゲージの方程式は
+二次以下の多項式上の冪零作用素 $E=\partial_a+2a\partial_b$ を用いる
+$qp-rE(p)=hf$ である。$q\ne0$ なので、$f$ の定数倍を除けば $p=0$ となる。
+よって接線型の非対数的な場合は存在しない。
+\end{proof}
+
+\begin{theorem}[位数二かつ水平三角形の全帰属]
+\label{thm:product-order-two-triangle-exhaustive}
+第一純粋曲線が滑らかな二次曲線と割線または接線の和であり、
+射影モノドロミーが $\operatorname{diag}(1,1,-1)$、水平残余が
+非共点の三直線である階数四Poisson構造は、
+本稿の既知四十五成分のいずれかに属する。
+接線型では全て二次曲線に沿って対数的である。
+\end{theorem}
+\begin{proof}
+$C$ に対数的な場合は既証のC-log分類による。
+以下では非対数的な場合だけを扱う。
+命題\ref{prop:product-order-two-triangle-linear-projector}の定数射影は前補題で尽くされるので、
+同命題の二つの非定数形を調べる。
+
+\emph{定数像の場合。}
+像を $\CC e_2$ とする。
+三角形の原始行列の最初の二行は $e_2$ を消し、第三行は
+$\ell=(h_1,h_2,1)$ である。$h_i$ は一次同次のアフィン多項式で、少なくとも一つは非零である。
+第三行を斉次化した第三成分が $L$ なので、$\Delta=\det R$ は $L$ で割れる。
+$\Delta\mid CL$ から、その二次正方部分 $R_2$ の行列式は $1$ または $C$ である。
+前者では二行の次数が零となり、接続は $C$ に対数的なので除外される。
+従って $\det R_2=C$、二行の次数は $(1,1)$ または $(0,2)$ である。
+
+$(1,1)$ では定数左右変換で
+\[
+ R_2=\begin{pmatrix}a&1\\1&b\end{pmatrix}
+ \quad\text{または}\quad
+ R_2=\begin{pmatrix}a&b\\1&a\end{pmatrix}
+\]
+とできる。後者の行列式は接線型の $-f$ である。
+原始行列の表示における二次元側の定数留数を $A$ とする。
+$R_2^{-1}AR_2d\log f$ が単純極しか持たないことから、$A$ は
+$C$ 上で $R_2$ の像となる全直線を保存する。
+この像は $\PP^1$ 全体を動くので $A=\lambda I_2$ である。
+跡零条件を用いて接続を
+\begin{equation}\label{eq:product-order-two-image-frame}
+ \Omega=N^{-1}dN-N^{-1}\operatorname{diag}(\lambda,\lambda,1-2\lambda)N\,d\log f,
+ \qquad
+ N=\begin{pmatrix}R_2&0\\h_1&h_2&1\end{pmatrix}
+\end{equation}
+と書く。$k=3\lambda-1$ と置くと、位数二条件は $k\in\frac12+\mathbb Z$ である。
+$\Omega=(V\,da-U\,db)/f$ の各行列成分が大域的な一形式であるためには、
+$U,V$ の二次部分が射影場のEuler条件を満たす必要がある。
+上の二つの $R_2$ に代入すると、下段二成分の条件は正確に
+$k h_1=k h_2=0$ となる。これは非定数性と位数二条件に矛盾する。
+
+$(0,2)$ では
+\[
+ N=\begin{pmatrix}1&0&0\\g&f&0\\h_1&h_2&1\end{pmatrix},
+ \qquad \deg g\le2.
+\]
+第二行の原始性から $g$ は $f$ で割れず、二重極の消滅が二つの留数の一致を強制する。
+したがって再び式\eqref{eq:product-order-two-image-frame}で接続を書ける。
+水平残余は
+\[
+ S=\frac{\kappa}{f}\,y_0(gy_0+fy_1)(h_1y_0+h_2y_1+y_2),\qquad \kappa\ne0.
+\]
+$\{p,q\}=p_aq_b-p_bq_a$ と書く。
+第二純粋成分の各係数が底に依存しない条件は、ある定数 $A,D_0,E_0,F_0$ を用いて
+\begin{align}
+ \kappa g-k\{f,g\}&=Af,\notag\\
+ \{f,h_2\}+\kappa h_2&=D_0,\notag\\
+ \{f,h_1\}+\{g,h_2\}+\kappa h_1+Ah_2&=E_0,\label{eq:product-order-two-image-pure-conditions}\\
+ \{g,h_1\}+Ah_1&=F_0\notag
+\end{align}
+と同値である。
+定数剪断により $g$ を $g-(A/\kappa)f$、$h_1$ を
+$h_1-(A/\kappa)h_2$ に置き換えて $A=0$ とできる。
+$f_2,g_2$ を最高二次部分とすると、Euler条件は
+\[
+ (2k-1)h_2f_2=0,\qquad (2k+1)h_1f_2-2h_2g_2=0
+\]
+である。したがって非定数の場合は、$h_2=0$, $k=-1/2$、または
+$h_2\ne0$, $k=1/2$ に限る。
+
+接線型の $\{f,\cdot\}=-(\partial_a+2a\partial_b)$ は二次以下の多項式上で冪零である。
+$A=0$ とした最初の式と $\kappa\ne0$ は $g=0$ を与え、原始性に反する。
+割線型では $\{f,\cdot\}=b\partial_b-a\partial_a$ なので、
+最初の式の非零解は $g$ が $a^j,b^j$ の定数倍であるものに限り、$j=1,2$ である。
+$a,b$ の交換と全体の負号を用いて $g=p a^j$ とする。
+$k=-1/2$ では第二・第三式が $j=2$、$h_1=qa$, $h_2=0$ を強制する。
+$k=1/2$ では $j=2$、$h_2=qb$ となり、Euler条件から $h_1=pqa$ を得る。
+従って残る二族は
+\[
+\begin{array}{c|c|c|c|c}
+\lambda&g&(h_1,h_2)&\kappa&B\\\hline
+1/6&pa^2&(qa,0)&1&y_0y_1y_2\\
+1/2&pa^2&(pqa,qb)&-1&-y_0y_1y_2
+\end{array}
+\]
+である。いずれも $[h_x+2c\partial_c+d\partial_d,\pi]=0$ を満たす。
+第二因子の射影変換 $(c,d)\mapsto(c/d,1/d)$ によりこの対称性は $h_x+h_y$ となる。
+よって系\ref{cor:product-semisimple-slice-exhaustive}により既知成分へ帰属する。
+
+\emph{定数核の場合。}
+一定の核を無限遠直線とするアフィン座標を取れば、射影の像は
+$(c,d)=h(a,b)$ であり、$h$ は一次以下の二成分多項式である。
+定数平行移動で定数項を除く。
+接続はアフィン接続であり、水平な像を原点とする $z=(c,d)^t-h$ では
+\[
+ dz+\Gamma z=0
+\]
+と書ける。線型部分 $\Gamma$ の各成分は大域的な一形式である。
+水平三角形の二つのアフィン直線はこの原点で交わるので、水平残余は $z$ の二次同次式である。
+第二因子を $(c,d)\mapsto(\varepsilon c,\varepsilon d)$ で拡大して
+$\varepsilon\to0$ とすると、第一純粋項、線型混合項、二次純粋項からなる
+Poisson構造を得る。これは係数が $\varepsilon$ の多項式となる実際の退化である。
+その水平残余は相異なる二因子を持ち、定数射影を持つので前補題を適用できる。
+$\Gamma$ が $C$ に対数的なら、$h$ は $C$ 上正則なので元のアフィン接続も対数的となる。
+従って非対数的な場合は割線型の $\pi_{r,0}$ または $\eta_{j,r}$ の線型接続に限る。
+これらの規格化は二次元ブロックを保つ定数線型変換と $L$ を保つsource変換で行えるため、
+$h$ が一次以下であることを保つ。必要なら定数平行移動で定数項を再び除く。
+
+$h=(u_0a+u_1b,v_0a+v_1b)^t$ と置く。
+線型接続を $\Gamma=\Gamma_a da+\Gamma_b db$、元の線型水平残余を $S_0$ とすれば、
+全ての係数は
+\[
+ u=-f\bigl(\Gamma_b((c,d)^t-h)-\partial_bh\bigr),\quad
+ v=f\bigl(\Gamma_a((c,d)^t-h)-\partial_ah\bigr),\quad
+ B=S_0((c,d)^t-h)+\det(u,v)/f
+\]
+で決まる。$u,v$ の大域性と $B$ の底独立性を係数比較すると、正確に次の条件となる。
+\[
+\begin{array}{c|l}
+\Gamma&\text{全条件}\\\hline
+\pi_{r,0}&u_1=v_0=0,\ (r+1)u_0=(r+1)v_1=0,\ u_0v_1=0\\
+\eta_{1,r}&u_1=v_1=0,\ (2r+1)u_0=(2r+3)v_0=0,\ u_0v_0=0\\
+\eta_{2,r}&u_0=u_1=v_0=v_1=0
+\end{array}
+\]
+この全パラメータの係数比較は同じcheckerが有理数上のGroebner基底で検証する。
+$r\in\frac12+\mathbb Z$ なので、最初と最後の行は定数射影に戻る。
+第二行の非定数の場合は
+\[
+ r=-1/2,\ h=(qa,0)^t,\qquad\text{または}\qquad
+ r=-3/2,\ h=(0,qa)^t
+\]
+だけである。
+前者は $h_x+c\partial_c+2d\partial_d$ を対称性として持つ。
+$(c,d)\mapsto(d/c,1/c)$ で $h_x+h_y$ に移るので、再び既証の切片分類へ入る。
+後者は式\eqref{eq:product-nonlie-support-family}の $\chi_q/2$ であり、
+定理\ref{thm:product-nonlie-support-components}により $\mathcal Y_x$ に属する。
+これで全ての場合を尽くした。
+\end{proof}
+
+\subsection{非Lie混合支持を持つ二つの十六次元成分}
+\label{sec:product-nonlie-support-components}
+
+一次射影の定数核型からは、既知成分の境界だけでなく、さらに二つの成分が得られる。
+以下で $\partial_{ab}=\partial_a\wedge\partial_b$、
+$\partial_{cd}=\partial_c\wedge\partial_d$ と略記し、
+\[
+ f=ab-1,\quad H=a\partial_a-b\partial_b,\quad
+ E=a^2\partial_a+(ab-2)\partial_b,\quad F=\partial_b,
+ \quad K=3c\partial_c+d\partial_d,
+ \quad P=c\partial_d,\quad Q=\partial_d
+\]
+と置く。
+\begin{theorem}[非Lie支持の二成分]
+\label{thm:product-nonlie-support-components}
+全ての $t\in\CC$ に対し
+\begin{equation}\label{eq:product-nonlie-support-family}
+ \chi_t=2f\partial_{ab}-3cd\partial_{cd}
+        +H\wedge K+2F\wedge P-tE\wedge Q
+\end{equation}
+は大域Poisson構造である。$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、
+因子交換を $\iota$ と書くと、
+\[
+ \mathcal Y_x=\overline{(G\times\CC^*)\cdot\chi_1},\qquad
+ \mathcal Y_y=\iota(\mathcal Y_x)
+\]
+は、互いに、および既出の四十三成分と異なる十六次元被約既約成分である。
+$\chi_1$ と $\iota(\chi_1)$ で全Poisson概型は滑らかであり、
+一般Poisson階数は四、一般混合階数は三、一般 $G$ 軌道次元は十五である。
+$\mathcal Y_x$ の一般純粋曲線型は二次曲線と割線／三角形で、
+$\mathcal Y_y$ では逆となる。
+$\mathcal Y_x$ の一般点では第一混合支持がLie部分代数ではなく、第二混合支持はLie部分代数である。
+$\mathcal Y_y$ ではこの二性質が交換される。
+全 $t$ について $\chi_t\in\mathcal Y_x$ であり、
+\[
+ \chi_0=2\eta_{1,-3/2}\in\mathcal Y_x\cap\mathcal W_{1,x}.
+\]
+\end{theorem}
+\begin{proof}
+表示した全ベクトル場は射影平面上で大域的である。
+$\pi_t=\chi_t/2$ の混合係数を $u,v$ と書くと
+\[
+ u=\begin{pmatrix}3ac/2\\ad/2-ta^2/2\end{pmatrix},
+ \qquad
+ v=\begin{pmatrix}-3bc/2\\-bd/2+c-tab/2+t\end{pmatrix}.
+\]
+$z=(c,d-ta)^t$ と置けば、その平坦接続は
+\[
+ dz+\Omega_0z=0,\qquad
+ \Omega_0=\frac1f
+ \begin{pmatrix}-\frac32df&0\\da&-\frac12df\end{pmatrix}
+ =M^{-1}dM-\frac32I_2d\log f,
+ \qquad M=\begin{pmatrix}1&0\\a&f\end{pmatrix}
+\]
+の元の $(c,d)$ 座標における表示である。
+水平残余は
+\[
+ S=-\frac32\left(c(d-ta)+\frac a f c^2\right),
+ \qquad S+\frac{\det(u,v)}f=-\frac32cd.
+\]
+従って全Jacobi条件を満たす。
+また $M$ と平行移動は有理ゲージなので、二次曲線meridianの射影モノドロミーは
+$[\operatorname{diag}(1,-1,-1)]$ である。
+対応する単純固有値の水平射影は
+\[
+ \mathsf P=\begin{pmatrix}1&0&0\\0&0&0\\ta&0&0\end{pmatrix}
+\]
+であり、前命題の定数核型を具体的に実現する。
+
+\texttt{check\_product\_order\_two\_degenerate.py} は、全 $t$ における
+Jacobi恒等式、上のゲージ表示と残余係数を厳密計算で確認する。
+さらに $\chi_1$ と交換点における全Jacobi微分 $J$ と、実際の
+$G\times\CC^*$ 軌道の微分 $D$ に対し、整数上の $JD=0$ および
+\[
+ \begin{array}{c|cc|cc}
+ &\operatorname{rank}J\text{ の下界}&\det J_{68}\bmod101
+ &\operatorname{rank}D\text{ の下界}&\det D_{16}\bmod101\\\hline
+ \chi_1&68&52&16&100\\
+ \iota(\chi_1)&68&63&16&13
+ \end{array}
+\]
+を検証する。従って両点で実軌道次元と全接空間次元が十六で一致し、
+局所環は正則で、その既約な軌道閉包が唯一の通過成分である。
+$[H+d\partial_d,\chi_1]=0$ と群軌道微分の十五次非零小行列により、
+$G$ 軌道次元は十五である。
+$t\ne0$ なら $(c,d)\mapsto(c/t,d/t)$ は $\chi_t$ を $\chi_1$ に移す。
+従って全族が $\mathcal Y_x$ に属し、$t=0$ の表示を比較すると
+主張した $\mathcal W_{1,x}$ との共通点を得る。
+この共通点での全局所環や全通過成分の分類はここでは主張しない。
+
+混合テンソルの二支持は、$t=1$ で
+\[
+ \mathfrak s_x=\langle H,E,F\rangle,
+ \qquad \mathfrak s_y=\langle K,P,Q\rangle
+\]
+であり、それぞれ三次元なので混合階数は三である。
+$[F,E]=a\partial_b$ は $\mathfrak s_x$ に属さない。
+実際、$H,E$ の $\partial_a$ 係数 $a,a^2$ は一次独立なので、
+$\partial_a$ 係数が零の線型結合は $F$ の定数倍だけである。
+一方 $[K,P]=2P$, $[K,Q]=-Q$, $[P,Q]=0$ である。
+よって支持に関する主張が従う。
+
+既出の同じ十六次元成分との相異性を確認する。
+$\mathcal E_{-1,x/y}$ は一般Poisson階数二、
+$\mathcal L_{CT/TC}$、$\mathcal A_{MP/PM/MM}$、$\mathcal W_{j,x/y}$ は
+一般混合階数二、$\mathcal D_{x/y}$ は一般混合階数四なので、いずれも一致しない。
+残る $\mathcal Q_{\mathrm{sr/rs}}$, $\mathcal D_{x/y}^{\mathrm{res}}$,
+$\mathcal T_{x/y}$, $\mathcal U_{x/y}$ は、両方の一般混合支持がLie部分代数である。
+これはそれぞれ式\eqref{eq:product-conic-log-supports}、
+式\eqref{eq:product-block-resonant-supports}、
+定理\ref{thm:product-translation-components}、
+定理\ref{thm:product-weighted-solvable-components}の支持表示による。
+混合階数三の開集合上で支持はGrassmann多様体への正則写像で回収でき、
+$[\mathfrak s,\mathfrak s]\subset\mathfrak s$ はそこで閉条件である。
+従ってこれらの一般支持の性質と矛盾し、同じ成分にはならない。
+他の既出成分とは次元が異なる。
+
+第一純粋三次式は $2x_0(x_1x_2-x_0^2)$、第二は $-3y_0y_1y_2$ である。
+三つの一次式の積の錐は閉であるため、$\mathcal Y_x$ と $\mathcal Y_y$ も異なる。
+最後に
+\begin{equation}\label{eq:product-nonlie-support-pfaffian}
+ \operatorname{Pf}(\chi_t)=6c\bigl(tf a-fd-ac\bigr)
+\end{equation}
+は非零であり、一般Poisson階数は四である。
+$t\ne0$ で斉次化した退化因子は
+\[
+ 6y_0y_1\bigl(t x_1C y_0-x_0^2x_1y_1-x_0C y_2\bigr),
+ \qquad C=x_1x_2-x_0^2.
+\]
+最後の因子の三係数は最大公約因子一なので、関数体上の一次式とGaussの補題により既約である。
+従って一般因子の双次数は $(0,1),(0,1),(3,1)$、交換側では
+$(1,0),(1,0),(1,3)$ である。
+\end{proof}
