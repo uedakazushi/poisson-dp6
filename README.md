@@ -1,29 +1,46 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-06 / v0.6（研究中）
+2026-12-06 / v0.7（研究中、全分類は未完）
 
-**入口：** [研究方針](00_research_plan.md) → [研究ノート](notes/research_notes.md) → [日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
+**再開：** [研究方針](00_research_plan.md) → [AGENTS.md](AGENTS.md) → [研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
-複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型・既約成分・超平面切断への制限と延長を分類する。対象は次数6曲面、\((\mathbb P^1)^3\)、\(\mathrm{Fl}(3)\)、\(\mathbb P^2\times\mathbb P^2\)。Fujita分類の滑らかな非錐型を対象にし、特異・錐型への拡張は別問題。
+複素数上の滑らかな次数6のdel Pezzo多様体のPoisson概型を分類する。現在はFl(3)の被約成分の尽性を優先し、四次元積P²×P²、三重積(P¹)³、曲面および切断・延長を同じ研究計画で扱う。
 
-**初期の確実な成果：** \((\mathbb P^1)^3\) 上の固定した滑らかな \((1,1,1)\) 因子に対する全Poisson構造の明示的な一意延長を直接証明。\(\mathbb P^2\times\mathbb P^2\) の双ベクトル空間の84次元分解、incidence超平面への双ベクトル制限の9次元核、旗多様体の非零Poisson族も直接証明。詳細は主原稿。
+## Fl(3)で確定した五成分
 
-**既存研究（独立再証明未了）：** [nc-birat-3folds](https://github.com/uedakazushi/nc-birat-3folds) の [classification_cube.tex](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex) は \((\mathbb P^1)^3\) のPoisson概型の被約台の8成分分類と一般点の被約性を記載。ここでは同分類を「既存原稿に証明あり」と扱い、本リポジトリでの全証明の検証済み主張とはしない。新規性・先行性も未確定。
+| 被約成分 | 次元 | 一般Gaussian階数 | 幾何的表示 |
+|---|---:|---:|---|
+| R | 13 | 2 | Gr(2,8)のpencil錐 |
+| B | 10 | 4 | 二つの平面のpencilの積 |
+| P−, P+ | 8,8 | 6 | 各Segre P²×P⁵のアフィン錐、二次形式×pencil |
+| A | 7 | 6 | 正則冪零元を含む二次元affine Lie代数作用の軌道閉包 |
 
-**現在の追加成果：** 四次元積の分離20次元族は一般点で滑らかな既約成分（滑らかな偏極三次曲線の無限小自己同型消滅による）。混合階数1は両純粋項の保存ベクトル場で必要十分判定。旗多様体では h0(∧²T)=28、h0(∧³T)=27、h0(∧²T(-H))=1。固定滑らかな超平面切断への双ベクトル延長は一次元アフィン直線、Poisson延長は集合として常に一意。旗多様体のGaussian写像 ∧²H0(H)→H0(Ω¹(2H)) が同型、Jacobi二次式27本が線型独立、13次元pencil錐が一般点で滑らかな既約成分であることを証明。整数係数・有理数の階数計算28,27,15を実行し、15次小行列式 mod101=35を確認。固定滑らかなSへのPoisson延長は集合として常に一意、トーラス不変反標準断面の一次元空間上だけファイバーが二重点、他は被約一点（主原稿 §4）。
+五成分はそれぞれ一般点で滑らか。Gaussian階数四の支持概型はP²×P²に同型で、**階数四以下はR∪Bで尽くされる**。**零因子を持つ全非零Poisson構造はP±で尽くされる**。P±上のGaussian階数は二次形式の階数の二倍。
 
-**旗多様体の第二成分：** 旗多様体ではJacobi条件を L(η∧η)=0、L:∧⁴W→H0(2H)（全射、核43次元）と記述した。階数4は支持四次元空間Eの線型射影の像が高々2次元であることと同値。二つのP²のpencilの積から E=U⊗V を構成し、10次元の第二既約成分が一般点で滑らかであることを証明（階数4、接空間次元10）。13次元pencil成分と異なる。
+階数六では、支持の跡直交補空間Kが可換という追加条件の下でP±とAの三型に分類できる。非正則な大域ベクトル場に接する場合も全解が既知五成分に属する。**一般のKの可換性と階数八の不存在は未証明**であり、五成分の無条件尽性は主張しない。ここでGaussian階数は8×8反対称行列の階数で、三様体上の双ベクトルの点ごとの階数とは異なる。
 
-**旗多様体の階数6成分：** Fl(3)で階数6の二つの8次元放物型成分を確定。3次元線型Poisson族をPGL3で動かし、Jacobi微分階数20と作用族微分階数8（有理数計算）で一般点の滑らかさ・成分性を証明。支持が平面型・直線型の極大放物部分代数なので相異なり、双対性が交換する。トーラス固定概型は三つの2次元線型空間の被約和、共通直線を持ち、Gaussian階数は高々4。全体の階数8の有無は未決定。
+## 他の確立した内容
 
-**階数4支持の完全分類：** Fl(3)の階数4支持概型 Y=Gr(4,W)∩P(ker L) は滑らかであり、矩形族 Gr(2,3)×Gr(2,3)→Y は同型。トーラス固定9点（零重み交叉次元0,1,2で0,6,3個）を完全列挙、全接空間次元4、矩形射微分階数4を有理数で確認し、射影固定点存在・正則性・有限étale次数1で尽性と概型同型を証明。Gaussian階数4以下はpencilと二重pencil成分で集合として完全分類。
+- 三重積の固定滑らかな(1,1,1)曲面への全Poisson構造の一意延長。
+- Fl(3)の滑らかな偏極切断への集合として一意な延長と、特殊な二重点ファイバー。
+- P²×P²の双ベクトル空間84=10+64+10、incidenceへの一般制限核9、分離20次元既約成分、混合階数一の必要十分条件。
+- 三重積8成分の全分類は [nc-birat-3foldsの既存原稿](https://github.com/uedakazushi/nc-birat-3folds/blob/main/monograph/classification_cube.tex)を明示的な入力とする。本repoでの全証明の独立監査は未了。
 
-**最優先の未解決問題：** \(\mathbb P^2\times\mathbb P^2\) と \(\mathrm{Fl}(3)\) の全Poisson概型の既約成分・境界・非被約性の分類。既存分類と同じ固定複素多様体上の概型を先に分類し、自己同型群商は別に扱う。
+## 再現と確認状態
 
-## 組版・確認
+Python 3 + SymPyで、ルートから次のスクリプトを個別に実行する。
 
-TeX Live（LuaLaTeX, LuaTeX-ja, latexmk）、BibTeXを用いる。リポジトリ直下で `latexmk papers/poisson-dp6.tex`。PDFとSyncTeXは `build/` に出力し、Git追跡しない。VS CodeではLaTeX Workshop推奨のレシピを用いる。GitHub Actionsは追加・実行しない。
+| コード | 検証内容 |
+|---|---|
+| `python computations/check_flag.py` | Gaussian/Jacobi次元、既存4成分の微分、延長式、torus固定ideal |
+| `python computations/check_support.py` | 階数4支持の全9固定点と接空間・矩形射微分 |
+| `python computations/check_affine.py` | 7次元成分の明示式、rank6、核、Jacobi微分21・軌道微分7 |
+| `python computations/check_rank6_supports.py` | 可換核五型、局所化ideal等式、principal nilpotentの全軌道表示 |
+| `python computations/check_tangent_symmetries.py` | 非正則接ベクトル場二型でのPfaffian ideal包含・二乗包含 |
+| `python computations/check_divisorial.py` | adjugate恒等式、放物型の二次形式表示とGaussian恒等式 |
 
-有限検算：Python 3 + SymPyで `python computations/check_flag.py`。Gaussian rank 28、pencil Jacobi rank 15、小行列式 mod 101 = 35、Jacobi quadratic rank 27を再確認。新成分のJacobi rank 18、小行列式 mod 101 = 88、Plücker map rank 27、延長式の記号恒等式も確認済み。放物型2点のJacobi rank 20、作用族 rank 8、小行列式 mod101=(52,14),(66,84)、トーラス固定イデアルも確認済み。追加検算 `python computations/check_support.py` は実行済み（固定点9、全接空間次元4、全矩形射微分階数4）。LuaLaTeX組版・独立査読は未実施。
+有限計算は厳密な有理数・記号計算で実行済み。主原稿の該当証明に仮定と適用範囲を記した。全概型の被約性、形式証明、文献上の新規性は未確認。
 
-研究正本はこのリポジトリの `main`。進展時には本研究の方針・ノート・本文を先に更新し、次に [research-hub](https://github.com/uedakazushi/research-hub) の研究一覧を更新する。
+組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。今回の環境ではformatと日本語パッケージが欠落し、組版は本文の読み込み前に失敗。PDF生成成功とは扱わない。VS Codeでは既存LaTeX Workshopレシピを使用する。
+
+正本はこのrepoのmain。通常コミットで保存後、[research-hub](https://github.com/uedakazushi/research-hub)の当該項目を更新する。GitHub Actionsは追加・実行しない。
