@@ -91,7 +91,7 @@ MPS2021 Theorems1.2–1.4／§3.1の正規交叉近傍の変形とP^4の40成分
 
 Python3.12.16 / SymPy1.14.0。今回の検証対象は doubleline_hamiltonian、triangle_minimal_diagonal、doubleline_log_semisimple、doubleline_image_local、doubleline_image_final。N^dlの全十一次元族・普遍横断方向と66/17/18/67証明書、最小Qの全対角切片の閉点被覆・全係数同定・実conic変形、零を含む全半単純留数の必要十分式を厳密確認した。Ξ0では実二変数族とB^△への全パラメーター射影同定、局所次元17と二形式枝、真の三次／四次初項による上界を、原稿の証明と併用して確認した。新しい各証明は別担当による独立読解とchecker再実行でも点検した。既存全成分の全計算を今回再実行したとは主張しない。七十四は成分数の下界であり、形式証明器は未使用、文献上の新規性は未確定である。
 
-通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。現行v0.42のLuaLaTeX組版と新節主要頁の表示確認は進行中である。著者欄は空。2026-12-08のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
+通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。現行v0.42はLuaLaTeXで438頁に組版した。未定義参照・引用、重複ラベル、欠字、はみ出しはなく、新節の主要頁と成分一覧の表示を確認した。著者欄は空。2026-12-08のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
 
 ## 一般の研究運営原則と保存許可（研究固有方針とは別）
 
