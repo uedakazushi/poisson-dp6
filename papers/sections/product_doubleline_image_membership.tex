@@ -1,0 +1,283 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.41. 共通像の正常族の帰属。
+\subsection{共通像の正常族のCasimir退化と成分帰属}
+\label{sec:product-doubleline-image-membership}
+
+前節の九正常族のうち八族について、特殊パラメーターを含む成分帰属を決定する。
+以下で $\mathcal P_{\mathrm{known}}$ は本稿で認定した既約成分の有限和を表す。
+新しい三角形成分 $\mathcal B^\triangle$ の表示は
+\begin{equation}\label{eq:product-image-triangle-F}
+ F_{t,s,r}=(ab,\ ac,\ tad+rc-srb,\ sbc-c^2,\ bd-cd,\ (1-s)cd)
+\end{equation}
+であり、その群・尺度掃引閉包を用いる。
+成分性は定理\ref{thm:product-triangle-minimal-affine-components}による。
+本節ではその認定とは独立に、共通像の正常族との全係数比較を示す。
+
+\begin{theorem}[共通像の八正常族の帰属]
+\label{thm:product-doubleline-image-memberships}
+定理\ref{thm:product-doubleline-image-completion}の正常族は、
+全ての表示パラメーターについて次の包含を満たす。
+\[
+\begin{array}{c|c}
+ \text{正常族}&\text{帰属先}\\\hline
+ \mathsf O&\mathcal K_\vee\\
+ \mathsf L,\mathsf N&\mathcal P_{\mathrm{known}}\quad(\text{全点で階数二以下})\\
+ \mathsf K,\mathsf K_{1,0}&\mathcal B^\triangle\\
+ \mathsf K_-&\mathcal P_{\mathrm{known}}\\
+ \mathsf K_2&\mathcal J\\
+ \mathsf K_{1/2}&\mathcal P_{\mathrm{known}}
+\end{array}
+\]
+残る $\mathsf K_{1,1}$ は本定理の帰属対象に含めない。
+従って九正常族による全閉点の被覆と合わせ、
+独立な共通像型の未帰属点は $\mathsf K_{1,1}$ の群・尺度掃引へ限定される。
+これは固定純粋切片の概型構造や全Poisson局所環の決定ではない。
+\end{theorem}
+
+\begin{proof}[$\mathsf O$ の双対Casimir成分への帰属]
+第\ref{sec:product-casimir-standard}節の双対対角場 $D_0,\ldots,D_7$ と
+Casimir双ベクトル $\pi_C$ を用いる。
+\[
+ J_0=D_0\wedge D_3,\qquad J_1=D_1\wedge D_3,\qquad
+ E=D_5\wedge D_3
+\]
+と書く。定数target変換
+\[
+ (c,d)\longmapsto(c+t+ud,d)
+\]
+を $\mathsf O(k,r,u,t)$ に作用させると、全六係数が正確に
+\begin{equation}\label{eq:product-image-O-diagonal}
+ \pi_C+J_0+kJ_1+\bigl(r+(k-1)u\bigr)E
+\end{equation}
+になる。例えば $u=t=r=0$ の表示は
+\[
+ \pi_C+(D_0+kD_1)\wedge D_3
+\]
+であり、第一純粋係数は $a$、第二純粋係数は $(k-1)cd^2$ である。
+この同定にはアフィンチャート上だけの任意の座標変更を用いず、
+両因子の定数射影変換だけを用いている。
+
+まず $E$ の係数を零とした族を扱う。
+\[
+ r'=D_2\wedge D_6+D_3\wedge D_7-D_4\wedge D_5,
+ \qquad h'=D_0\wedge D_1
+\]
+と置く。$r'$ は両因子の同次座標の添字 $1,2$ を交換した標準 $r$ 行列である。
+従って $\langle\pi_C,r',h'\rangle$ の掃引は $\mathcal K_\vee$ に含まれる。
+Lie微分の全係数恒等式は
+\[
+ \mathcal L_{D_3}r'=-J_0-2J_1,\qquad
+ \mathcal L_{D_3}h'=J_0,\qquad
+ \mathcal L_{D_3}^{\,2}r'=\mathcal L_{D_3}^{\,2}h'=0,
+ \qquad\mathcal L_{D_3}\pi_C=0
+\]
+である。そこで
+\[
+ R_k=-\frac{k}{2}r'+\left(1-\frac{k}{2}\right)h'
+\]
+と置けば、$\mathcal L_{D_3}R_k=J_0+kJ_1$ となる。
+$\varepsilon\ne0$ に対して
+\begin{equation}\label{eq:product-image-O-contraction}
+ \pi_C+J_0+kJ_1+\varepsilon R_k
+ =\exp(\varepsilon^{-1}\mathcal L_{D_3})(\pi_C+\varepsilon R_k)
+ \in\mathcal K_\vee.
+\end{equation}
+ここで指数は $D_3$ に対応する代数的一径数冪単群の作用であり、
+表示した双ベクトル上では一次で打ち切られる。
+右辺の群元自体を $\varepsilon=0$ へ延長する必要はない。
+左辺は $\varepsilon$ の多項式なので、閉性により
+$\pi_C+J_0+kJ_1\in\mathcal K_\vee$ が全ての $k$ について従う。
+
+さらに
+\[
+ \mathcal L_{D_5}(J_0+kJ_1)=(k-1)E,\qquad
+ \mathcal L_{D_5}E=\mathcal L_{D_5}\pi_C=0.
+\]
+従って $k\ne1$ では $\exp(q\mathcal L_{D_5})$ により $E$ の任意の係数を得る。
+式\eqref{eq:product-image-O-diagonal}は全パラメーターの多項式族だから、
+$k=1$ も閉性で含まれる。これで $\mathsf O$ 全体の帰属が得られる。
+この議論はCasimir点の全局所分解を必要としない。
+\end{proof}
+
+\begin{proof}[$\mathsf K$ と $\mathsf K_{1,0}$]
+$(h,k,\varepsilon)\in\CC^3$ に対して
+\begin{equation}\label{eq:product-image-K-bridge}
+\begin{split}
+ \Theta_{h,k,\varepsilon}=\bigl(&a(1+2\varepsilon b),\
+ ac(d+h)+b(d+\varepsilon)+1,\
+ a(d^2-\varepsilon^2),\\
+ &c(1+kbd+(2-k)\varepsilon b),\
+ k(d-\varepsilon)(1+b(d+\varepsilon)),\
+ (k-1)c(d^2-\varepsilon^2)\bigr)
+\end{split}
+\end{equation}
+と置く。これは全パラメーターについて大域Poisson構造であり、
+$\Theta_{h,k,0}=\mathsf K(h,k)$ である。
+$\varepsilon\ne0$ では座標変換
+\[
+ (a,b,c,d)\longmapsto(\varepsilon a,\varepsilon b,c,d/\varepsilon)
+\]
+と全体尺度 $\varepsilon^{-1}$ により
+$\Theta_{h,k,\varepsilon}$ を $\Theta_{h/\varepsilon,k,1}$ へ移せる。
+次に $\Theta_{h,k,1}/2$ に
+\[
+ (a,b,c,d)\longmapsto
+ \left(a,1+2b,\frac{c}{d+1},\frac{d-1}{d+1}\right)
+\]
+を作用させると、六係数は
+\begin{equation}\label{eq:product-image-K-triangle-normal}
+ \left(ab,\frac{h+1}{2}ac+\frac{b-d}{4},ad,
+        bc-kcd,kbd-kd^2,(k-1)cd\right)
+\end{equation}
+になる。$k\ne0$ では、さらに
+$(a,b,c,d)\mapsto(a,b/k,d,c)$ により正確に
+\[
+ F_{(h+1)/2,k,-1/4}
+\]
+となる。従って $\varepsilon k\ne0$ の稠密開部分は
+$\mathcal B^\triangle$ に含まれ、族の多項式性と閉性から
+$\Theta$ の全点、特に $\mathsf K$ の全点が同じ成分に入る。
+
+$h\ne0$ では、$\mathsf K(h,1)$ に定数射影変換
+\begin{equation}\label{eq:product-image-Konezero-conjugacy}
+ (a,b,c,d)\longmapsto
+ \left(a,b+wa,c+w-\frac{u+2w}{h}d,d\right)
+\end{equation}
+を作用させた全六係数は、正確に
+$\mathsf K_{1,0}(h,u,w)$ と一致する。
+ここでも分母を持つ変換を $h=0$ で使わず、
+$\mathsf K_{1,0}$ の全パラメーター族の多項式性により
+$h=0$ の全点を閉性で含める。
+\end{proof}
+
+\begin{proof}[$\mathsf K_2$ と $\mathsf K_{1/2}$]
+まず $\mathsf K_2(v)$ に因子交換と定数射影チャート変更
+\[
+ (a,b,c,d)\longmapsto(c/d,1/d,a,b)
+\]
+を施し、全体を $-1$ 倍する。結果は
+\begin{equation}\label{eq:product-image-Ktwo-switched}
+ \left(a,\ b+d+vc^2,\ -a+vc(b+d),\ -c,\ -2(b+d),\ -c\right)
+\end{equation}
+となる。第一純粋係数は再び $a$ である。
+混合行列の定数項と一次項のうち必要なものは
+\[
+ M_2=E_{12}-vE_{01},\qquad M_3=\operatorname{diag}(1,0,-1),\qquad
+ M_0=-E_{20}.
+\]
+$v\ne0$ とし、targetの基底を
+$f_0=e_2,f_1=e_1,f_2=-ve_0$ に取れば、これらは順に
+\[
+ E_{10}+E_{21},\qquad\operatorname{diag}(-1,0,1),\qquad vE_{02}
+\]
+となる。従って補題\ref{lem:product-doubleline-regular-normalization}の
+正則冪零正常化で $m_7=-v\ne0$ であり、
+定理\ref{thm:product-doubleline-regular-open}の二正常族へ入る。
+その負符号族の第二純粋式
+$-c(2\rho c^2+(d-\rho)^2)$ は $\rho\ne0$ で
+相異なる共点三直線の積になる。
+式\eqref{eq:product-image-Ktwo-switched}の第二純粋曲線は二重直線と別線なので、
+その型は射影変換のもとで保存され、負符号族なら $\rho=0$ に限られる。
+従って正符号族、または二族の共通点 $\rho=0$ であり、
+命題\ref{prop:product-doubleline-regular-plus-membership}により
+$\mathcal J$ に属する。$\mathcal J$ は因子交換で不変である。実際、一般点では両純粋曲線が滑らか、
+混合階数が八、Poisson階数が四であり、因子交換後もこれらを保つ。
+定理\ref{thm:product-integral-pure-exhaustive}の全帰属のうち
+$\mathcal S,\mathcal P_{\rm net},\mathcal H_x,\mathcal H_y$ は
+それぞれ混合零、階数二以下、一方の純粋成分零という閉条件で排除される。
+従って交換後も $\mathcal J$ に入り、既約性と閉性で交換不変性を得る。
+これを用いて元の族へ戻し、$v=0$ も閉性で含める。
+
+次に $\mathsf K_{1/2}(r)$ に対して
+\begin{equation}\label{eq:product-image-Khalf-conic-pencil}
+ \mathsf K_{1/2}(r)+\varepsilon(-b^2,2bc,bd,0,0,0)
+\end{equation}
+は全ての $(r,\varepsilon)$ で大域Poisson構造である。
+第一純粋同次式は
+\[
+ x_0(x_0x_1-\varepsilon x_2^2).
+\]
+$\varepsilon\ne0$ では二次因子の行列式は $\varepsilon/4\ne0$ であり、
+$x_0=0$ はその接線である。
+従って定理\ref{thm:product-conic-line-pure-exhaustive}が適用でき、
+$\varepsilon=0$ の全点も $\mathcal P_{\mathrm{known}}$ の閉性で含まれる。
+$\mathsf L,\mathsf N,\mathsf K_-$ の帰属は
+定理\ref{thm:product-doubleline-image-completion}で既に証明した。
+\end{proof}
+
+\begin{proposition}[残る一族の単一軌道への還元]
+\label{prop:product-doubleline-image-final-orbit}
+因子交換・チャート変更・尺度を $\mathsf K_{1,1}$ に適用すると
+\begin{equation}\label{eq:product-image-oneone-affine}
+ \Xi_{u,v,r}=(-r,\ b+uc+d,\ vc+r,\ -c,\ -b-d,\ -c)
+\end{equation}
+となる。$r(v+u^2/4)\ne0$ の全点は、$G\times\CC^*$ の作用を除いて
+\begin{equation}\label{eq:product-image-final-representative}
+ \Xi_0=\Xi_{0,1,1}=(-1,b+d,c+1,-c,-b-d,-c)
+\end{equation}
+という一つの点に等しい。その群・尺度軌道は十五次元であり、
+変換後の族 $\Xi$ の全点の掃引閉包はこの軌道閉包と一致する。
+元の $\mathsf K_{1,1}$ の掃引閉包は、その因子交換で得られる。
+$\Xi_0$ の全Poisson接空間は二十一次元である。
+$r=0$ の全点は既に $\mathcal B^\triangle$ に入る。
+$\Xi_0$ 自身の成分帰属は未解決であり、
+その十五次元軌道閉包を新しい既約成分として数えない。
+\end{proposition}
+\begin{proof}
+全係数の変換は式\eqref{eq:product-image-oneone-affine}を与える。
+さらに定数アフィン変換
+\[
+ (a,b,c,d)\longmapsto(a+\alpha b,b,c,d+\alpha c)
+\]
+はパラメーターを
+\[
+ (u,v,r)\longmapsto(u-2\alpha,v+\alpha u-\alpha^2,r)
+\]
+へ移す。$\alpha=u/2$ により $(0,V,r)$、$V=v+u^2/4$ とできる。
+$\lambda\mu\ne0$ に対し
+\[
+ (a,b,c,d)\longmapsto(\lambda a,\mu b,\mu^2c/\lambda,\mu d)
+\]
+と全体尺度 $\mu^{-1}$ は
+\[
+ (0,V,r)\longmapsto(0,\lambda^2V/\mu^2,\lambda r)
+\]
+を与える。$rV\ne0$ では $\lambda=1/r$、$\mu^2=V/r^2$ とすればよい。
+複素数体上で非零の平方根が存在するため、これは全ての該当点に使える。
+$\Xi$ は三パラメーター多項式族であり、この開部分は稠密だから、
+残る全点も同じ軌道閉包に入る。
+
+$\Xi_0$ における全Jacobi微分 $J$ と群・尺度微分 $D$ は
+有理数上で $\operatorname{rank}J=63$、$\operatorname{rank}D=15$ であり、
+$JD=0$ とそれぞれ $53,8\pmod{101}$ の非零小行列式を持つ。
+これで全接空間二十一次元と軌道十五次元を得る。
+最後に $r=0$ の元は、$w(w+u)=v$ を満たす $w\in\CC$ を取れば
+$\mathsf K_{1,0}(0,u,w)$ そのものなので、既証の帰属を適用できる。
+\end{proof}
+
+
+\begin{remark}[残る点のアフィンLie型表示]
+式\eqref{eq:product-image-oneone-affine}のアフィンチャートで
+\[
+ A=a+\frac v2c,\qquad W=b-d,\qquad Y=b+d,\qquad Z=c
+\]
+と置けば、非零括弧は
+\[
+ \{A,W\}=-2r,\quad \{A,Y\}=vZ,\quad \{A,Z\}=Y+uZ,
+ \quad \{Y,W\}=2Y,\quad\{Z,W\}=2Z
+\]
+であり、$\{Y,Z\}=0$ である。また元の座標のPfaffianは
+\[
+ Y^2+uYZ-vZ^2
+\]
+となる。$u^2+4v\ne0$ では $\langle Y,Z\rangle$ 上の $A$ の作用は
+相異なる二固有値を持つ。この有限次元Lie型の表示は後続の変形構成に使えるが、
+$Y,W$ は二因子を混ぜるため、この座標変更を
+$\PP^2\times\PP^2$ の自己同型として帰属証明に用いない。
+\end{remark}
+
+上の全係数同定、全パラメーターでのJacobi恒等式、大域八十四基底への展開、
+Casimirの冪単微分恒等式、および正則冪零境界の三行列の同定は
+\nolinkurl{check_product_doubleline_image_membership.py} が再生成する。
+既存の帰属定理を入力として使う箇所はその定理番号を明記し、
+本節の有限計算を既存全分類の再実行とは扱わない。

@@ -1,0 +1,350 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.41. omega_0の被約完備局所環、全三枝と非零冪零元。
+\subsection{零パラメーターの全三枝と特殊な非被約構造}
+\label{sec:product-triangle-zero-lifting}
+
+前節の四つの二次障害錐のうち、一つは高次の持上げを妨げられる。
+ここでは実際のJacobi方程式を形式的に消去し、被約完備局所環と
+通過する全成分を決定する。同時に、全Poisson概型にはこの点で
+非零の平方零元があることを示す。
+
+\begin{theorem}\label{thm:product-triangle-zero-three-branches}
+$p=\omega_0$ とし、
+式\eqref{eq:product-triangle-zero-obstruction-cones}の錐を用いる。
+全Poisson概型の被約完備局所環は
+\begin{equation}\label{eq:product-triangle-zero-reduced-completion}
+ \bigl(\widehat{\OO}_{\Pois,p}\bigr)_{\mathrm{red}}
+ \simeq
+ \CC[[t_1,\ldots,t_{13},z_0,\ldots,z_8]]/
+       (I_{\Gamma_0}\cap I_{\Gamma_1}\cap I_{\Gamma_3})
+\end{equation}
+である。従って $p$ を通る既約成分は正確に
+\[
+ \mathcal O_y^\triangle,\qquad \mathcal F_3,\qquad
+ \mathcal B^\triangle
+\]
+の三つであり、順に $\Gamma_0,\Gamma_1,\Gamma_3$ に対応する。
+$\mathcal B^\triangle$ は
+定理\ref{thm:product-triangle-minimal-affine-components}の十七次元成分である。
+各被約成分の形式的局所型は次の通りである。
+\[
+\begin{array}{c|c|l}
+ \text{成分}&\text{局所次元}&\text{十三の滑らかな変数を除いた局所型}\\\hline
+ \mathcal O_y^\triangle&16&\text{三次元の滑らかな芽}\\
+ \mathcal F_3&17&\text{三行二列の階数一以下の行列錐の頂点}\\
+ \mathcal B^\triangle&17&\text{二行二列の行列式錐と直線の積の原点}
+\end{array}
+\]
+全接錐の被約台も、十三次元線型空間と
+$\Gamma_0\cup\Gamma_1\cup\Gamma_3$ の積である。
+二次障害の第四の錐 $\Gamma_2$ は全接錐の新しい成分を与えない。
+
+さらに、全完備局所環には
+\begin{equation}\label{eq:product-triangle-zero-nilpotent}
+ D=z_0z_3-z_1z_2\ne0,\qquad D^2=0
+\end{equation}
+を満たす元がある。従って全Poisson概型は $p$ で非被約である。
+これは、通過三成分がそれぞれ一般点で滑らかなことと両立する。
+全非被約イデアルの準素分解や、冪零層全体の決定は主張しない。
+\end{theorem}
+
+\paragraph{消去後の九変数と四行列。}
+前節の九方向 $\delta_i$ をそのまま用い、記法を
+\[
+\begin{gathered}
+ \alpha=z_0,\quad\beta=z_1,\quad r=z_2,\quad s=z_3,
+ \\
+ w=z_4,\quad k=z_5,\quad u=z_6,\quad v=z_8,
+ \qquad L=z_6+z_7+z_8.
+\end{gathered}
+\]
+と置き換える。従って $z_7=L-u-v$ である。
+$e_j$ を既定の八十四基底の第 $j$ 元とし、添字は零から数える。
+$D=\alpha s-\beta r$ と置いて、
+\begin{equation}\label{eq:product-triangle-zero-rational-slice}
+ \Phi(z)=p+\sum_{i=0}^8z_i\delta_i
+  +T_2e_2+T_{43}e_{43}+T_{45}e_{45}+T_{49}e_{49}
+  -De_{60}+De_{62}
+\end{equation}
+を考える。ここで $T=(T_2,T_{43},T_{45},T_{49})^{\mathsf t}$ は
+\begin{equation}\label{eq:product-triangle-zero-linear-elimination}
+ MT+C=0
+\end{equation}
+の唯一の原点近傍の解であり、
+\[
+M=\begin{pmatrix}
+1-\alpha+u-v+L&0&s&-r\\
+\alpha+\beta-r-s-2L&1-s&-2s&2r\\
+r-\alpha&r&1+r&0\\
+s-\beta&-s&0&1-r-2s
+\end{pmatrix},
+\]
+\[
+C=\begin{pmatrix}
+w(2\alpha-s-2u+2v-2L)+k(\alpha-r-u+v-L)\\
+w(-2\alpha-2\beta+2r+3s+4L)+k(-\alpha-\beta+3r+2s+2L)\\
+w(2\alpha-2r)+k(\alpha-2r)\\
+w(2\beta-3s)+k(\beta-r-2s)
+\end{pmatrix}.
+\]
+$M(0)=I_4$ なので $T=-M^{-1}C$ は原点で正則であり、
+$T$ の各成分の位数は二以上である。
+式\eqref{eq:product-triangle-zero-rational-slice}の全Jacobi係数が生成する
+九変数の完備局所環内のイデアルを $\mathcal J$ と書く。
+これにより、展開の打切りを含まない全局所環の表示
+\begin{equation}\label{eq:product-triangle-zero-full-presentation}
+ \widehat{\OO}_{\Pois,p}
+ \simeq\CC[[t_1,\ldots,t_{13},z_0,\ldots,z_8]]/\mathcal J
+\end{equation}
+が得られる。次の証明では、この具体的な $\mathcal J$ の根基と
+一つの冪零元を決める。
+
+\begin{proof}[全Jacobi方程式の厳密消去]
+$J$ を $p$ における全Jacobi微分とする。
+前節で確認した $\operatorname{rank}J=62$ と群・尺度の階数十三から、
+作用群 $G\times\CC^*$ の単位元の形式的近傍で、
+軌道微分が単射となる十三次元の形式的滑らかな部分空間を選べる。
+$J$ の独立な六十二列に対応する基底を $e_j$ とすると、
+$\delta_0,\ldots,\delta_8$ とこれらの $e_j$ は軌道方向に横断する
+七十一次元線型空間を張る。
+作用写像の微分は周囲の八十四次元空間への同型である。
+形式的逆関数定理とJacobi条件の不変性により、
+全Poisson芽はこの線型切片と十三次元の滑らかな芽の積に分解する。
+
+$J$ の独立な六十二行を選び、その六十二列との小行列を逆行列化する。
+切片上のJacobi係数の当該六十二行にこの逆行列を掛ける。
+検証器は、補正座標のうち
+\[
+ 2,43,45,49,60,62
+\]
+以外の五十六座標を零に置いたとき、六十二式のうち五十六式が
+恒等的に零になり、残る式が正確に
+\[
+ MT+C=0,\qquad T_{60}+D=0,\qquad T_{62}-D=0
+\]
+であることを全係数で確認する。
+元の六十二補正変数に関する微分は単位行列なので、形式的陰関数定理により
+この解は六十二変数全体で唯一である。
+従って五十六座標を零に固定することは新たな仮定ではない。
+これで式\eqref{eq:product-triangle-zero-full-presentation}を得る。
+\end{proof}
+
+\begin{proof}[非零平方零元と三次障害]
+$E=rv-su$ とする。
+消去後の全Jacobi係数には、非零定数倍を除いて、正確に
+\begin{equation}\label{eq:product-triangle-zero-D-relations}
+ D-E,\qquad D(\alpha-u),\qquad D(\beta-v)
+\end{equation}
+が含まれる。従って恒等式
+\[
+ 2D^2=D(D-E)+sD(\alpha-u)-rD(\beta-v)
+\]
+から $D^2\in\mathcal J$ である。
+一方 $\mathcal J\subset(z)^2$ であり、その二次初項の空間は前節の
+$\operatorname{coker}J$ 内の二次障害の空間に等しい。
+\[
+ (z_0,\ldots,z_8)=(-1,-1,1,2,0,0,3,-8,5)
+\]
+では十九個の二次障害が全て零となるが、$D=-1$ である。
+従って $D$ の二次式はこれらの二次初項の線型結合ではなく、
+$D\notin\mathcal J$ である。
+これが式\eqref{eq:product-triangle-zero-nilpotent}を証明する。
+複素数上有限型の局所環は優良であり、被約局所環の完備化は被約なので、
+完備化にこの非零冪零元があることから元のPoisson局所環も非被約である。
+
+特に $D(\alpha-u)$ と $D(\beta-v)$ は、二次項が恒等的に零である
+実際の消去後方程式の三次初項である。
+$\Gamma_2$ 上では $\alpha=2r-u,\ \beta=2s-v$ だから、
+この二つの三次式は $2D(r-u),2D(s-v)$ となる。
+$D\ne0$ なら $r=u,s=v$ が従い、$D=0$ に矛盾する。
+従って全接錐の $\Gamma_2$ 内の部分は $D=0$ に含まれ、
+その部分は既に $\Gamma_1$ に含まれる。
+これは特定の一次速度を持つ通常の弧だけを排除する議論ではなく、
+全接錐の初期イデアルに属する三次式による排除である。
+\end{proof}
+
+\begin{proof}[被約な全解の三分解]
+以下は $\det M$ および原点で非零の有限個の分母を可逆にした局所環で行う。
+平方零元 $D$ は任意の素イデアルに含まれるので、
+被約台では $D=0$ としてよい。
+全Jacobi係数からさらに
+\begin{equation}\label{eq:product-triangle-zero-base-equations}
+\begin{gathered}
+ \alpha v-\beta u=0,\qquad rv-su=0,\\
+ rL=sL=(\alpha-2u)L=(\beta-2v)L=0
+\end{gathered}
+\end{equation}
+を得る。また、$D=0$ と置いた後の方程式には
+\begin{align}
+ &(r-u)w=0,\qquad (s-v)k=0,\label{eq:product-triangle-zero-w-first}\\
+ &(r+s+z_7)w+(u-r)k=0,\qquad
+ (v-s)w+(r+s+z_7)k=0,\label{eq:product-triangle-zero-w-second}\\
+ &(\alpha-s-2u-z_7)w+(\alpha-r)k=0,\label{eq:product-triangle-zero-w-third}\\
+ &(s-\beta)w+(r-\beta+z_7+2v)k=0\label{eq:product-triangle-zero-w-fourth}
+\end{align}
+が含まれる。
+
+まず $L\ne0$ とする。
+式\eqref{eq:product-triangle-zero-base-equations}から
+$r=s=0,\ \alpha=2u,\ \beta=2v$ である。
+上の四組の式は $uw=vk=0$、
+$z_7w+uk=vw+z_7k=0$、
+$2uk-z_7w=-2vw+z_7k=0$ を与える。
+従って $u,v,z_7$ のそれぞれと $w,k$ の積が零である。
+その和 $L$ が非零なので $w=k=0$ となる。
+これは正確に $\Gamma_0$ の条件である。
+
+次に $L=0$ とする。
+$D=0$ と式\eqref{eq:product-triangle-zero-base-equations}は
+\begin{equation}\label{eq:product-triangle-zero-rankone-base}
+ \operatorname{rank}\begin{pmatrix}\alpha&\beta\\u&v\\r&s\end{pmatrix}\leq1
+\end{equation}
+を与える。$w=k=0$ なら、これは正確に $\Gamma_1$ である。
+$w,k$ の少なくとも一方が非零なら、
+$a_0=r-u,b_0=s-v$ と置くと
+式\eqref{eq:product-triangle-zero-w-first}--\eqref{eq:product-triangle-zero-w-second}は
+\[
+ a_0w=b_0k=0,\qquad b_0w=a_0k
+\]
+となる。体上ではこれらから $a_0=b_0=0$、すなわち $r=u,s=v$ を得る。
+残る二式は
+\[
+ (\alpha-u)(w+k)=(\beta-v)(w+k)=0
+\]
+となる。$w+k=0$ なら $\Gamma_3$ に入る。
+
+最後に $w+k\ne0$ を仮定すると、$\alpha=u,\beta=v$ である。
+この場合、式\eqref{eq:product-triangle-zero-linear-elimination}を解き、
+全Jacobi式に代入すると、残る非零式は次の二式だけになる。
+\begin{equation}\label{eq:product-triangle-zero-exceptional-products}
+ \frac{(w+k)\{ku+(2u+v-2)w\}}{(u-1)(v-1)},\qquad
+ \frac{(w+k)\{(u-2)k-vw\}}{(u-1)(v-1)}.
+\end{equation}
+分母は原点で単元であり、括弧内の二つの線型式の係数行列の行列式は
+$-2(u-1)(u+v-2)$ で、これも単元である。
+従って $w=k=0$ となり仮定に矛盾する。
+以上により、被約全解は三錐の和に含まれる。
+この議論は任意の素イデアルによる商の分数体で行えるので、
+複素閉点だけから形式的な芽の尽性を推測してはいない。
+\end{proof}
+
+\begin{proof}[三つの実族による逆包含]
+$\Gamma_0$ と $\Gamma_1$ では、補正を全て零とした
+$p+\sum z_i\delta_i$ 自体が恒等的にPoissonである。
+$\Gamma_3$ では $r=u,s=v,k=-w,L=0$ とし、
+$\alpha v-\beta u=0$ を課す。
+\[
+ \Delta=(u-1)(\alpha-u+v-1)
+\]
+と置くと、補正は次の式になる。
+\begin{equation}\label{eq:product-triangle-zero-Gamma3-lift}
+\begin{aligned}
+ T_2=T_{45}&=\frac{w\{(u-1)\alpha-u^2+uv\}}{\Delta},\\
+ T_{43}&=-\frac{w\{2u\alpha-\alpha-\beta-2u^2+2uv-u+v\}}{\Delta},\\
+ T_{49}&=\frac{w\{u\alpha-\beta-u^2+uv-u+v\}}{\Delta},\qquad
+ T_{60}=T_{62}=0.
+\end{aligned}
+\end{equation}
+$\Delta(0)=1$ であり、全Jacobi係数の分子は
+$\alpha v-\beta u$ で割り切れる。
+従ってこれは錐の頂点を含む実際のPoisson族である。
+$u\ne0$ のパラメーター化だけに依存せず、$u=v=0$ の部分も含めている。
+
+これらの族は全て九変数 $z$ を保つので、消去後の切片への閉埋込みを与える。
+三錐のイデアルは、前節の線型錐および階数一行列錐のイデアルである。
+これらの錐は正規であり、複素数上有限型の正規局所環は完備化後も正規なので、
+これらの完備イデアルも素である。
+必要条件と逆包含を合わせて
+\[
+ \sqrt{\mathcal J}=I_{\Gamma_0}\cap I_{\Gamma_1}\cap I_{\Gamma_3}
+\]
+を得る。これで式\eqref{eq:product-triangle-zero-reduced-completion}が証明された。
+三つのイデアルは互いに包含されず、形式的枝は正確に三つである。
+また三族の補正の位数は二以上なので、それぞれの接錐は表示した錐に等しい。
+これと三次初項による上界から、全接錐の被約台も正確に三錐の和となる。
+\end{proof}
+
+\begin{proof}[三つの大域成分との同定]
+$\Gamma_0$ の族は、三角形一境界表示において
+\[
+ A_0=\begin{pmatrix}-z_7&0&-2v\\0&0&0\\2u&0&z_7\end{pmatrix},\quad
+ H=\operatorname{diag}(1/3,-2/3,1/3),\quad
+ P=E_{01}+E_{21},\quad B=c(u+z_7d+vd^2)
+\]
+である。$I-E_{20}$ による定数共役で $P=E_{01}$ とすると、旧三パラメーター表示では
+$x=-z_7-2v,\ w^{\prime}=2L,\ h=v$ となる。従って
+命題\ref{prop:product-triangle-minimal-zero-resonance}の
+三パラメーター枝に入るので、全体が $\mathcal O_y^\triangle$ に属する。
+$\Gamma_1$ では $w=k=0$ なので、第一純粋成分の係数 $1-s$ を除いて
+$U=aA_0+P,V=bH$ の一境界表示である。
+一般点では $H/(1-s)$ の三固有値は相異なり、
+対角正常形のパラメーターは $(r-s)/(1-s)$ である。
+これは一般に共鳴値を避けるので、最小冪零一境界の非共鳴対角型になる。
+例えば検証点 $r=2,s=6$ では $H$ の固有値は $1,2,-3$、
+gradingの重みは $1-s=-5$、対角パラメーターは $4/5$ である。
+その対角型は式\eqref{eq:product-triangle-minimal-diagonal-F3}により
+$\mathcal F_3$ に属する。族の既約性と閉性から全体の帰属を得る。
+
+$\Gamma_3$ では
+\[
+ (\alpha,\beta,u,v,w)=(10,25,2,5,7)
+\]
+を取る。この点の第一純粋成分は $-4ab+\frac73b^2$、
+第二純粋成分は $c(d-1)(5d-2)$ である。
+射影変換
+\[
+ (a,b,c,d)\longmapsto
+ \left(a-\frac7{12}b, b, \frac{c}{5d-2},\ \frac{d-1}{5d-2}\right)
+\]
+と全体の尺度 $-1/4$ により、六係数は
+\[
+ \left(
+ ab,\ \frac{7abd-12ac-21bcd+3c^2}{4},\
+ -\frac{3d(5a+7bd-c)}4,\
+ \frac{b(7bd-4c)}4,\ -\frac{3bd}4,\ -\frac{3cd}4
+ \right)
+\]
+となる。さらに第一因子を $(a,b)\mapsto(a/b,1/b)$、
+第二因子を $(c,d)\mapsto(d/c,1/c)$ とし、全体を $-1$ 倍した後、
+第一因子で $b\mapsto4b/7$ とすると、
+式\eqref{eq:product-triangle-borel-family}の
+\[
+ (t,s,r)=(-2,1/4,-21/4)
+\]
+に一致する。全六係数のこの恒等式と全Jacobi微分の階数六十七により、
+この点は $\mathcal B^\triangle$ 上の全概型の滑らかな十七次元点である。
+$\Gamma_3$ の実族とその群・尺度掃引は既約なので、全体が
+$\mathcal B^\triangle$ に属する。
+
+三枝の次元はそれぞれ $16,17,17$ であり、これらの大域成分の次元と一致する。
+各表示族の形式的枝は相異なるから、三つの同定は尽くされている。
+他の大域成分が $p$ を通れば、完備局所環に別の最小素イデアルを与えるので不可能である。
+\end{proof}
+
+\begin{corollary}\label{cor:product-triangle-zero-intersections}
+$p$ における被約三成分の概型的な局所交叉について、
+$\mathcal O_y^\triangle\cap\mathcal F_3$ は滑らかな十五次元、
+$\mathcal O_y^\triangle\cap\mathcal B^\triangle$ は滑らかな十三次元である。
+$\mathcal F_3\cap\mathcal B^\triangle$ は十三の滑らかな変数と
+二行二列行列式錐の頂点との積であり、次元十六である。
+三重交叉は滑らかな十三次元である。
+ここで交叉するのは全Poisson概型の冪零構造を除いた各成分である。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:product-triangle-zero-reduced-completion}で各二素イデアルの和を取る。
+$\Gamma_0\cap\Gamma_1$ は $L=0$ を満たす $(u,v)$ 平面、
+$\Gamma_0\cap\Gamma_3$ は原点であり、
+$\Gamma_1\cap\Gamma_3$ は $w=0$ と $\alpha v-\beta u=0$ で与えられる。
+いずれもこのイデアルの和で被約である。
+\end{proof}
+
+\paragraph{検証範囲。}
+\nolinkurl{computations/check_product_triangle_zero_lifting.py} は
+全八十四変数の微分、六十二変数の厳密消去、実際の三次初項、
+平方零恒等式と $D$ の非消滅、被約全帰属の必要式と単元行列式、
+三錐からの実Poisson族、滑らかな比較点の全Jacobi階数を有理数上で再現する。
+$\Gamma_3$ と $\mathcal B^\triangle$ の全六係数同定は
+\nolinkurl{computations/check_product_triangle_minimal_affine.py}
+でも検算する。形式的分解、根基の尽性と大域成分の同定には上記の証明を併用する。
+全非被約イデアルは式\eqref{eq:product-triangle-zero-full-presentation}で指定したが、
+その準素分解と冪零層全体の構造は未決である。
