@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.32. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.33. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1104,6 +1104,11 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_trivial_double_constant_simple}
 \input{sections/product_trivial_double_both_linear}
 \input{sections/product_trivial_tangent_residual}
+\input{sections/product_trivial_tangent_linear_metric}
+\input{sections/product_trivial_tangent_linear_determinant}
+\input{sections/product_trivial_tangent_constant_line}
+\input{sections/product_trivial_tangent_constant_line_zero}
+\input{sections/product_trivial_tangent_constant_line_four}
 
 \begin{theorem}[自明モノドロミーの割線付き水平二次曲線の全帰属]
 \label{thm:product-trivial-secant-conic-exhaustive}
@@ -1251,11 +1256,17 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 第一純粋曲線が滑らかな二次曲線と直線の和である一般階数四Poisson構造で、
 認定済み成分の和に属さないものが存在すれば、第一純粋曲線の直線は接線であり、
 射影モノドロミーは自明、水平残余も滑らかな二次曲線とその接線である。
-混合接続は第一二次曲線に非対数的であり、原始水平二次形式 $Q$ は非定数である。
-その次数と行列式の付値は、
-命題\ref{prop:product-trivial-tangent-residual-valuations}と
-命題\ref{prop:product-trivial-tangent-residual-finite-input}の十六個の必要入力に限られる。
-これらの入力の全実現・全解・全帰属は未完である。
+混合接続は第一二次曲線に非対数的である。
+原始水平二次形式 $Q$ と原始水平直線 $\ell$ のsource次数は正確に
+\[
+ e=\deg Q=2,\qquad d=\deg\ell=1
+\]
+であり、斉次行列式は
+\[
+ \det Q=c_QC^uL^{6-2u},\qquad c_Q\ne0,\qquad u\in\{0,1,3\}
+\]
+に限られる。ここで $C$ は第一二次曲線、$L$ はその接線の定義式である。
+これら三つは必要入力であり、その全実現・全解・全帰属は未完である。
 第一・第二因子を交換した場合にも同じ結論が成り立つ。
 \end{corollary}
 \begin{proof}
@@ -1270,14 +1281,23 @@ C-log型は既知の全分類で処理される。
 接線sourceの割線付き二次残余には
 定理\ref{thm:product-trivial-secant-conic-exhaustive}を適用する。
 従って残余も接線付き二次曲線に限られる。
-その定数二次形式の場合は定理\ref{thm:product-trivial-tangent-constant-metric}で全帰属し、
-非定数の場合には表示した二命題の必要条件が適用できる。
+その定数二次形式の場合は定理\ref{thm:product-trivial-tangent-constant-metric}で全帰属する。
+正次数の場合には命題\ref{prop:product-trivial-tangent-residual-finite-input}の十六入力がある。
+一次二次形式の六入力は
+定理\ref{thm:product-trivial-tangent-linear-metric-exhaustive}と
+定理\ref{thm:product-trivial-tangent-linear-determinant-exhaustive}で尽くされる。
+定数水平直線の残り七入力は
+定理\ref{thm:product-tangent-constant-line-odd}、
+定理\ref{thm:product-tangent-constant-line-zero}、
+定理\ref{thm:product-trivial-tangent-constant-line-four-exhaustive}で尽くされ、
+零付値の正常形も定理\ref{thm:product-rankfour-double-components}の成分に属する。
+従って $e+d\le3$ のもとで残るのは表示した三入力だけである。
 因子交換は全ての構成と分類条件を交換する。
 \end{proof}
 
-\begin{corollary}[少なくとも四十六の成分]
+\begin{corollary}[少なくとも四十八の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十六の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十八の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1306,11 +1326,15 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十六の
 \mathcal W_{1,x},\mathcal W_{1,y},\mathcal W_{2,x},\mathcal W_{2,y}&4&16&2\\
 \mathcal V_x,\mathcal V_y&2&17&4\\
 \mathcal Y_x,\mathcal Y_y&2&16&3\\
-\mathcal X&1&15&6
+\mathcal X&1&15&6\\
+\mathcal N_x^{(4)},\mathcal N_y^{(4)}&2&15&4
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の四十四成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る三十八成分で四である。
+$\mathcal N_x,\mathcal N_y,\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ の一般点で全概型は二重構造を持ち、
+他の四十四成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},
+\mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、
+残る四十成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1353,11 +1377,15 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
 定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
-他の四十五成分はいずれも十六次元以上なので、それらと相異なる。
-これで四十六成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+十六次元以上の四十五成分とは次元によって区別される。
+定理\ref{thm:product-rankfour-double-components}の
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
+一般混合階数四によって $\mathcal X$ と異なる。
+この二成分の相異性は、一方の純粋三次式が零または非被約である閉条件による。
+これで四十八成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この四十六成分が全成分を尽くすことは未証明である。
+この四十八成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は

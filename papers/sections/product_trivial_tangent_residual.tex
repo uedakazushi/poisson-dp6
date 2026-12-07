@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.32. 接線source・接線二次曲線残余の局所型と有限入力。
+% 2026-12-07 / v0.33. 接線source・接線二次曲線残余の有限入力と二つの具体族の帰属。
 \subsection{接線sourceの接線付き二次曲線残余}
 \label{sec:product-trivial-tangent-residual}
 
@@ -9,7 +9,7 @@ $C=x_0x_2-x_1^2$、$L=x_0$ とする。
 割線sourceの定理\ref{thm:product-trivial-tangent-conic-residual-split}では
 完全微分と非零留数の不適合を用いたが、今回は $\omega_A=-da$ 自身が完全微分である。
 そのため同じ排除は使えない。
-以下は定数水平二次形式の全帰属と、残る非定数の場合の有限入力、および具体点一つの成分同定であり、
+以下は定数水平二次形式の全帰属と、残る非定数の場合の有限入力、および二つの具体族の成分同定であり、
 この残余型全体の尽性はまだ結論しない。
 
 \begin{proposition}[非対数境界の四つの二次形式付値]
@@ -237,8 +237,8 @@ $t\ne0$ では第二純粋曲線は $q$ と割線 $c=0$ であり、
 による $\Omega=(N^{-1}dN)_0$、$S=F(Ny)/\det N$ から直接確認できる。
 \end{proof}
 
-\begin{remark}[残る有限入力と検証範囲]
-定数 $Q$ を除いた未処理の必要次数は、次の十六組に含まれる。
+\begin{remark}[次数還元の全入力と検証範囲]
+定数 $Q$ を除いた次数還元の必要入力は、次の十六組に含まれる。
 \[
  \begin{array}{c|c|c}
  u&e&d\\\hline
@@ -253,7 +253,10 @@ $t\ne0$ では第二純粋曲線は $q$ と割線 $c=0$ であり、
 各組で必要な平坦性、水平式、接線条件、第二純粋係数の底独立性は
 式\eqref{eq:product-tangent-residual-horizontal-equations}と
 \eqref{eq:product-tangent-residual-pfaffian-input}に明記した。
-この十六組の実現・全解・全帰属は未完であり、表は成分数を意味しない。
+この表は成分数や各入力の実現を意味しない。
+後続の五節で $e=1$ または $d=0$ を全分類する。
+系\ref{cor:product-conic-line-refined-remainder}にまとめるように、
+未解決なのは $(e,d,u)=(2,1,0),(2,1,1),(2,1,3)$ の三入力だけである。
 
 \nolinkurl{computations/check_product_trivial_tangent_residual.py} は
 局所の最小重みと行列式付値、有限次数の全列挙、跡からの二つの水平式、
@@ -356,8 +359,139 @@ $\mathcal V_x$ の閉性から $\pi_{\mathrm{ex}}\in\mathcal V_x$ を得る。
 これが滑らか性と唯一の通過成分を与える。
 \end{proof}
 
-この命題は十六の必要次数配分のうち一つの具体点を同定するものであり、
-その配分の全解や全帰属を尽くすものではない。
-検算コードに含まれる第二の一次水平二次形式の例については、成分帰属は未確認である。
-同コードの通常実行は、上の有理枠と全 Jacobi 式、変形の大域性、
-式\eqref{eq:product-tangent-degree-one-V-change}の逆変換および全六係数の一致を検証する。
+\begin{proposition}[二次原始行を持つ $\mathcal J$ の一軌道]
+\label{prop:product-tangent-degree-two-J-family}
+$h\in\CC$ に対して、次の跡零行列と第二純粋係数を取る。
+\begin{equation}\label{eq:product-tangent-degree-two-J-family}
+ \begin{gathered}
+ U_h=\begin{pmatrix}
+ 1&-a-h&-4a^2-ah-2b\\
+ 0&0&2a+h\\
+ 0&0&-1
+ \end{pmatrix},\\
+ V_h=\begin{pmatrix}
+ a-h&-ah+b+h^2/2&-4ab+ah^2/2+4bh\\
+ -1&-a&4b-h^2/2\\
+ 0&1&h
+ \end{pmatrix},\\
+ B_h=-d(c^2+3hcd+h^2d^2-2d).
+ \end{gathered}
+\end{equation}
+$U_h,V_h$ が誘導する第二因子の射影場を $u_h,v_h$ とし、
+\[
+ \rho_h=f\partial_a\wedge\partial_b
+       +\partial_a\wedge u_h+\partial_b\wedge v_h
+       +B_h\partial_c\wedge\partial_d
+\]
+と置く。全ての $\rho_h$ は本節の非対数型の仮定を満たす大域 Poisson 構造であり、
+原始水平因子を
+\[
+ Q=\begin{pmatrix}0&0&1\\0&1&a\\1&a&-4b\end{pmatrix},\qquad
+ \ell_h=(1,-a-h,-2a^2-2ah-2b-h^2/2)
+\]
+と取れる。従って $(u,e,d)=(0,1,2)$ である。
+この族は一つの $G$ 軌道に含まれ、全て $\mathcal J$ に属する。
+各点で全 Poisson 概型は滑らかな十九次元であり、通過する既約成分は $\mathcal J$ 一つである。
+\end{proposition}
+\begin{proof}
+各係数対 $((U_h)_{ij},(V_h)_{ij})$ は第一因子の大域射影場の係数対であり、
+$B_h$ は三次式だから、大域性を得る。
+$K=E_{10}-E_{21}$ とし、
+\[
+ T_h=\begin{pmatrix}
+ 1&-a-h&-2a^2-2ah-2b-h^2/2\\
+ 0&1&2a+h\\0&0&1
+ \end{pmatrix},\qquad
+ N_h=\exp(-aK)\operatorname{diag}(1,f,f^2)T_h
+\]
+と置く。$K^3=0$ なので指数は多項式である。直接の行列積から
+\[
+ \det N_h=f^3,\qquad
+ \Omega_h=(V_h\,da-U_h\,db)/f=(N_h^{-1}dN_h)_0,
+ \qquad\det Q=-1,\qquad
+ \ell_h\operatorname{adj}(Q)\ell_h^t=0
+\]
+を得る。さらに $F(z)=z_0(2z_0z_2+z_1^2)$ に対して
+\[
+ \operatorname{Pf}(\rho_h)=(\ell_hy)(y^tQy),\qquad
+ \frac{F(N_hy)}{\det N_h}=\frac{(\ell_hy)(y^tQy)}f
+\]
+となる。これらは全 Jacobi 条件と、自明な射影モノドロミー、指定した水平残余を与える。
+$(V_h-2aU_h)|_{b=a^2}$ の $(1,0)$ 成分は $-1$ なので非対数的である。
+
+まず $h$ が軌道上で除けることを示す。$s\in\CC$ に対して
+\begin{equation}\label{eq:product-tangent-degree-two-h-shift}
+ \begin{split}
+ (a,b)&\longmapsto(a+s,b+2sa+s^2),\\
+ [y_0:y_1:y_2]&\longmapsto
+ [y_0-5sy_1-10s^2y_2:y_1+4sy_2:y_2]
+ \end{split}
+\end{equation}
+という $g_s\in G$ を取る。両同次行列の行列式は一である。
+第二の同次行列を $P_s$ と書き、第一の逆変換を
+$a=A-s$、$b=B-2sA+s^2$ と代入すると、
+\[
+ P_sU_h(a,b)P_s^{-1}=U_{h-6s}(A,B),\qquad
+ P_s(V_h+2sU_h)(a,b)P_s^{-1}=V_{h-6s}(A,B)
+\]
+が成立する。第二純粋式の同次化も $P_s^{-1}$ の代入で $B_{h-6s}$ に移り、
+第一純粋式 $f$ は不変である。従って
+\[
+ (g_s)_*\rho_h=\rho_{h-6s}.
+\]
+$s=h/6$ と取れば、全ての $h$ は $h=0$ と $G$ 同値になる。
+
+$\rho_0$ の帰属を実際の Poisson 変形で示す。係数の順序を $(ab,ac,ad,bc,bd,cd)$ として、
+大域双ベクトル $\delta$ を
+\begin{align*}
+ \delta^{ab}&=2ab^2,&
+ \delta^{ac}&=2b(ac+2),&
+ \delta^{ad}&=-a(ac+2bd+2),\\
+ \delta^{bc}&=2b^2c,&
+ \delta^{bd}&=-b(ac+2bd+1),&
+ \delta^{cd}&=c
+\end{align*}
+で定める。$\Pi_t=\rho_0+t\delta$ は、全係数を展開すると全ての $t$ で Jacobi 式を満たす。
+第一純粋係数の同次化は
+\[
+ A_t(x)=x_0^2x_2-x_0x_1^2+2t x_1x_2^2
+\]
+であり、$t\ne0$ なら滑らかな三次曲線を定める。
+実際、その勾配が消える点では
+\[
+ 2x_0x_2=x_1^2,\qquad x_0x_1=t x_2^2,\qquad
+ x_0^2=-4t x_1x_2
+\]
+である。一つの座標が零なら全て零になり、全て非零なら最初の二式から
+$t x_1x_2=2x_0^2$ を得る。第三式と合わせて $9x_0^2=0$ となるので、いずれも射影点を与えない。
+
+第二純粋係数は $B_t=-d(c^2-2d)+tc\ne0$ であり、
+混合係数 $\Pi_t^{ac}$ の $a^2cd$ 係数は常に四である。
+また
+\[
+ \operatorname{Pf}(\Pi_t)(0,0,0,1)=2
+\]
+だから、全ての $t$ で一般 Poisson 階数は四である。
+$t\ne0$ に定理\ref{thm:product-smooth-pure-exhaustive}を適用する。
+混合部分が零でないので $\mathcal S$、階数四なので $\mathcal P_{\rm net}$、
+第二純粋成分が零でないので $\mathcal H_x$ はいずれも除かれる。
+従って $\Pi_t\in\mathcal J$ であり、閉性から $\rho_0\in\mathcal J$ を得る。
+$G$ 不変性と式\eqref{eq:product-tangent-degree-two-h-shift}により全 $h$ の帰属が従う。
+
+最後に、同じ検算コードの \texttt{--tangent-spaces} は $\rho_0$ における
+全 Jacobi 微分の有理数上の階数を $65$ と確認する。
+次数 $65$ の非零小行列式は mod $101$ で $42$ である。
+従って接空間次元は十九であり、既知の $\dim\mathcal J=19$ と一致する。
+局所環は正則で、この点を通る成分は $\mathcal J$ 一つである。
+全ての $\rho_h$ は同じ $G$ 軌道にあるので、全 $h$ について同じ結論を得る。
+\end{proof}
+
+\begin{remark}[具体族の帰属と検証範囲]
+本節の二つの具体族の同定自体は、十六の必要次数配分全体の尽性を主張しない。
+\nolinkurl{computations/check_product_trivial_tangent_residual.py} の通常実行は、
+二族の有理枠と全 Jacobi 式、実際の変形の大域性、第一例の $\nu_2$ への全六係数同定、
+第二例の全 $h$ の座標同定と全 $t\ne0$ での三次曲線の滑らかさを検証する。
+最後の滑らかさは三つの射影座標チャートで $t$ を可逆にした勾配イデアルが単位イデアルとなることでも確認する。
+\texttt{--tangent-spaces} は両例の全 Jacobi 微分と軌道微分の厳密な有理数上の階数を再現する。
+成分帰属から全概型の滑らかさと唯一の通過成分を得る論理は、上の二命題の証明による。
+\end{remark}

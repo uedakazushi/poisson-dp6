@@ -1,0 +1,220 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.33. 定数単純行・二次形式の行列式指数四の全帰属。
+
+\subsection{定数水平直線と行列式指数四}
+\label{sec:product-trivial-tangent-constant-line-four}
+
+$f=b-a^2$ とし、射影モノドロミー自明、水平残余が滑らかな二次曲線とその接線である
+一般階数四の構造を考える。
+命題\ref{prop:product-trivial-tangent-residual-finite-input}の $u=4$ は
+$(e,d)=(3,0)$ に限られる。本節ではこの入力全体を解く。
+
+\begin{theorem}[行列式指数四の全正常族]
+\label{thm:product-trivial-tangent-constant-line-four-exhaustive}
+上の入力の全構造は、定数source・target射影変換の後、
+次の四パラメーター族に属する。
+$\alpha,\beta,\gamma\in\CC$、$\delta\in\CC^*$ に対して
+\[
+ r=\alpha+a\beta+a^2\gamma+ab\delta,\qquad
+ s=a\alpha+b\beta+ab\gamma+b^2\delta,\qquad
+ t=\alpha+a\beta+b\gamma+ab\delta
+\]
+と置き、
+\begin{equation}\label{eq:product-tangent-constant-line-four-family}
+ \begin{split}
+ \pi_{\alpha,\beta,\gamma,\delta}
+ ={}&f\partial_a\wedge\partial_b\\
+ &+\partial_a\wedge\bigl((c+ad+r)\partial_c-\delta f\partial_d\bigr)\\
+ &+\partial_b\wedge\bigl((ac+bd+s)\partial_c+(c+ad+t)\partial_d\bigr).
+ \end{split}
+\end{equation}
+第二純粋成分は零である。全ての表示点は実際に $u=4,e=3,d=0$ の入力を実現し、
+$\mathcal H_x$ に属する。
+この表示は全解を覆う正常族であり、パラメーター間の軌道同値を分類する主張ではない。
+\end{theorem}
+\begin{proof}[一次方向の二つの幾何型]
+定数target変換によって単純水平直線を $\ell=y_0$ とする。
+補題\ref{lem:product-tangent-constant-line-factorization}を用い、
+\[
+ Q=\begin{pmatrix}
+ A&B&C\\B&\eta m_1^2&\eta m_1m_2\\
+ C&\eta m_1m_2&\eta m_2^2
+ \end{pmatrix},\qquad \gcd(m_1,m_2)=1
+\]
+と書く。$\eta=\eta_0f^j$、$Bm_2-Cm_1=\chi f^k$ であり、
+\[
+ j+2k=4,\qquad 2j+2\deg m\le3.
+\]
+従って $j=0,k=2$ である。
+非零定数 $\eta_0$ は $m$ に吸収し、$\eta=1$ としてよい。
+$\deg m\le1$ だが、$m$ が定数なら
+$\deg(Bm_2-Cm_1)\le3$ に対して $\deg f^2=4$ となるので不可能である。
+ゆえに $m$ は原始な一次行である。
+
+$m$ の二つの斉次一次成分は独立である。
+実際、従属ならその共通一次因子が原始性に反し、両方が定数なら今の次数条件に反する。
+その共通零点を $P\in\PP^2$ とする。
+$B,C$ を次数三、$m$ を次数一へ斉次化すると
+\[
+ B_h(m_2)_h-C_h(m_1)_h=\chi(x_0x_2-x_1^2)^2.
+\]
+従って $P$ は二次曲線上にある。
+放物型のsource平行移動
+$(a,b)\mapsto(a+\varepsilon,b+2\varepsilon a+\varepsilon^2)$ は
+$f\partial_a\wedge\partial_b$ を保ち、$C\setminus L$ に推移的に作用する。
+$C\cap L$ は一点である。
+targetの下二座標の定数基底変更を合わせると、全ての $m$ は
+\begin{equation}\label{eq:product-tangent-constant-line-four-two-rows}
+ m=(1,a),\qquad m=(a,b)
+\end{equation}
+に覆われる。前者の共通零点は $C\cap L$、後者は $C$ のアフィン点である。
+sourceに依存するtarget変換は使っていない。
+\end{proof}
+
+\begin{proof}[全大域接続と平行移動の消去]
+$\theta=d\log f$、$\Omega=(V\,da-U\,db)/f$ とする。
+$\ell\Omega=\theta\ell/3$ より
+\[
+ U_{0\bullet}=(-1/3,0,0),\qquad V_{0\bullet}=(-2a/3,0,0).
+\]
+下二次元ブロックを $\Lambda$ とする。
+下二次形式 $m^tm$ の水平式から
+\[
+ dm=m\Lambda+\frac23m\theta
+\]
+を得る。ここでは、非零行 $m$ に対して
+$z^tm+m^tz=0$ が $z=0$ を含意することを用いる。
+従って下 $2\times2$ 行列 $U_2,V_2$ は
+\[
+ mU_2=-fm_b+\frac23m,\qquad
+ mV_2=fm_a+\frac{4a}{3}m
+\]
+を満たす。
+
+全六十四大域混合係数についてこの線型系を解くと、
+式\eqref{eq:product-tangent-constant-line-four-two-rows}のどちらでも
+\[
+ U_2=\begin{pmatrix}2/3&a\\0&-1/3\end{pmatrix},\qquad
+ V_2=\begin{pmatrix}a/3&b\\1&a/3\end{pmatrix}
+\]
+に限られる。
+残るのは第一列下二成分の、全十六個の平行移動係数である。
+その一般形を
+\[
+ \begin{split}
+ u_0={}&\binom{x_2+ax_0+bx_4+a^2x_6+abx_7}
+                   {y_2+ay_0+by_4+a^2y_6+aby_7},\\
+ v_0={}&\binom{x_3+bx_1+ax_5+abx_6+b^2x_7}
+                   {y_3+by_1+ay_5+aby_6+b^2y_7}
+ \end{split}
+\]
+と書く。
+全平坦性はこれらについて線型であり、その全解は正確に
+\[
+ \begin{split}
+ (x_0,\ldots,x_7)&=(\beta,\beta,\alpha,0,0,\alpha,\gamma,\delta),\\
+ (y_0,\ldots,y_7)&=(0,\gamma,0,\alpha,-\delta,\beta,\delta,0)
+ \end{split}
+\]
+である。
+従って接続の全正常族は
+\begin{equation}\label{eq:product-tangent-constant-line-four-connection}
+ U=\begin{pmatrix}-1/3&0&0\\r&2/3&a\\-\delta f&0&-1/3\end{pmatrix},\qquad
+ V=\begin{pmatrix}-2a/3&0&0\\s&a/3&b\\t&1&a/3\end{pmatrix}
+\end{equation}
+となる。
+
+さらに一般の第二純粋三次式の全十係数を $B_0,\ldots,B_9$ として
+全Jacobi条件を比較すると、そのイデアルは正確に
+\[
+ (B_0,\ldots,B_9)\subset
+ \CC[B_0,\ldots,B_9,\alpha,\beta,\gamma,\delta]
+\]
+である。
+従って第二純粋成分は零であり、例外パラメーターに別の枝は生じない。
+ここまでの線型系およびイデアル等号は、付属checkerが全係数を保持して再生成する。
+\end{proof}
+
+\begin{proof}[Pfaffianによる型の排除と原始性]
+表示\eqref{eq:product-tangent-constant-line-four-connection}のPfaffianの
+target二次部分は常に $-(c+ad)^2$ である。
+一方、$m=(a,b)$ の場合、$\Phi=\kappa\ell q$ の二次部分は
+$\kappa(ac+bd)^2$ でなければならない。
+二行 $(1,a),(a,b)$ の行列式は $f\ne0$ なので、
+これらは $\CC(a,b)$ 上でも比例しない。従って後者の型は不可能である。
+
+残る $m=(1,a)$ では $\kappa=-1$ とし、$q=-\Phi$ と規格化できる。
+$z_1=c+ad+r$、$z_2=ac+bd+s$ と置けば
+\begin{equation}\label{eq:product-tangent-constant-line-four-quadratic}
+ q=z_1^2+f(\gamma z_1+\delta z_2).
+\end{equation}
+$t-r=\gamma f$ を用いると、これは二つの混合場の行列式そのものである。
+$q=(1,c,d)Q(1,c,d)^t$ と書いたとき、全係数を展開すると
+\[
+ Q_{\{1,2\},\{1,2\}}
+ =\begin{pmatrix}1&a\\a&a^2\end{pmatrix},\qquad
+ \det Q=-\frac{\delta^2}{4}f^4,
+ \qquad aQ_{01}-Q_{02}=-\frac\delta2f^2.
+\]
+従って非退化な水平二次曲線の必要十分条件は $\delta\ne0$ である。
+
+式\eqref{eq:product-tangent-constant-line-four-quadratic}には
+高次数の積が見えるが、展開後の各係数のsource次数は三以下である。
+$Q_{00}$ の $b^3$ 係数は $\delta^2$、$Q_{11}=1$ なので、
+$\delta\ne0$ では次数は正確に三で、アフィン上の共通因子はない。
+次数三へ斉次化した全成分の共通因子は $Q_{11,h}=x_0^3$ の因子に限られるが、
+$Q_{00,h}$ は $\delta^2x_2^3$ を含むため $x_0$ では割れない。
+従って斉次表示も原始的である。
+単純行は定数の $y_0$ なので $d=0$ である。
+$\delta=0$ では二次形式の行列式が零となり、滑らかな二次残余という仮定から外れる。
+これは許容される例外値を捨てる操作ではない。
+\end{proof}
+
+\begin{proof}[実現、有理枠、および全族の帰属]
+\begin{equation}\label{eq:product-tangent-constant-line-four-determinant}
+ D=\begin{pmatrix}
+ 1&0&0\\-\alpha&b&-a\\-\beta-a\gamma-b\delta&-a&1
+ \end{pmatrix},\qquad
+ R=\operatorname{adj}D
+ =\begin{pmatrix}f&0&0\\r&1&a\\s&a&b\end{pmatrix}
+\end{equation}
+と置く。$\det D=f$、$\det R=f^2$ であり、
+\[
+ dR=R\left(\Omega+\frac23I\,d\log f\right).
+\]
+従って $R$ は有理射影水平枠で、射影モノドロミーは自明である。
+$z=Ry$ について、式\eqref{eq:product-tangent-constant-line-four-quadratic}を同次に書けば
+\[
+ y^tQy=z_1^2+\gamma z_0z_1+\delta z_0z_2.
+\]
+水平三次式は
+\[
+ F=-z_0(z_1^2+\gamma z_0z_1+\delta z_0z_2)
+\]
+であり、その二次形式の行列式は $-\delta^2/4$ である。
+$\delta\ne0$ なら二次曲線は滑らかで、$z_0=0$ に接する。
+また $F(Ry)/\det R=-y_0q/f$ である。
+Pfaffian $-q$ は非零なので一般階数は四であり、
+$V-2aU\bmod f$ の $(2,1)$ 成分が一なので接続は $C$ に非対数的である。
+これで表示した全パラメーターの実現を確認した。
+
+行列 $D$ の斉次化は一次行列であり、その行列式は
+$x_0(x_0x_2-x_1^2)$ である。
+トレース零部分を下添字 $0$ で表すと
+\[
+ U=(D_b\operatorname{adj}D)_0,\qquad
+ V=-(D_a\operatorname{adj}D)_0.
+\]
+従って表示族は、定理\ref{thm:product-determinantal-chart}の
+因子交換した一次行列式構成そのものであり、全て $\mathcal H_x$ に属する。
+同定は全六係数で成立し、追加の一般性条件を必要としない。
+\end{proof}
+
+\begin{remark}[検証の範囲]
+\nolinkurl{computations/check_product_trivial_tangent_constant_line_four.py} は
+二つの一次行それぞれについて全六十四係数を解き、残る全十六平行移動の平坦性、
+全十純粋係数のJacobiイデアル、Pfaffian、二次形式の行列式と原始次数、
+有理枠、行列式構成の全六係数同定を厳密に検算する。
+一次行の二型による被覆とrank一分解は本文および参照した補題による。
+全パラメーターの軌道の重複はここでは除いていない。
+\end{remark}

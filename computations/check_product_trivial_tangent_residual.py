@@ -1,11 +1,10 @@
 """Tangent source and smooth conic plus tangent horizontal residual.
 
-2026-12-07 / v0.32. Exact local valuation identities, the bounded finite
+2026-12-07 / v0.33. Exact local valuation identities, the bounded finite
 input, scalar horizontal equations, and the complete constant-metric
-branch. The sixteen nonconstant-metric degree profiles are not solved.
+branch. This checker does not classify every nonconstant-metric profile.
 Two exact degree-one metric examples are also checked. The first is an
-explicit V_x boundary; membership of the second and exhaustiveness of
-the nonconstant-metric degree profiles remain open.
+explicit V_x boundary; the second is a single G orbit in J for every h.
 Use --tangent-spaces for their exact tangent-space and orbit observations.
 """
 import itertools
@@ -243,8 +242,65 @@ def first_degree_one_membership(examples):
     print('First degree-one example: universal global Poisson deformation and all six coefficients of nu_2 in V_x: PASS')
 
 
+def second_degree_one_membership(h, examples):
+    """The full h family is one orbit and deforms to a smooth-pure J point."""
+    import check_product as engine
+
+    def lift(field):
+        pp, qq = (s.Poly(s.expand(value), c, d) for value in field)
+        trace_zero = -(pp.coeff_monomial(c)+qq.coeff_monomial(d))/3
+        return s.Matrix([
+            [trace_zero, -pp.coeff_monomial(c*c), -pp.coeff_monomial(c*d)],
+            [pp.coeff_monomial(1), trace_zero+pp.coeff_monomial(c), pp.coeff_monomial(d)],
+            [qq.coeff_monomial(1), qq.coeff_monomial(c), trace_zero+qq.coeff_monomial(d)]])
+
+    pi = examples[1]
+    U = lift((pi[0, 2], pi[0, 3]))
+    V = lift((pi[1, 2], pi[1, 3]))
+    shift = s.symbols('shift')
+    source = s.Matrix([[1, 0, 0], [shift, 1, 0], [shift*shift, 2*shift, 1]])
+    target = s.Matrix([[1, -5*shift, -10*shift*shift], [0, 1, 4*shift], [0, 0, 1]])
+    assert source.det() == target.det() == 1
+    inverse_target = target.inv()
+    inverse_source = {a: a-shift, b: b-2*shift*a+shift*shift}
+    zero(target*U.subs(inverse_source, simultaneous=True)*inverse_target-U.subs(h, h-6*shift))
+    zero(target*(V+2*shift*U).subs(inverse_source, simultaneous=True)*inverse_target-V.subs(h, h-6*shift))
+    B_homogeneous = sum(co*y[0]**(3-i-j)*y[1]**i*y[2]**j
+                        for (i, j), co in s.Poly(pi[2, 3], c, d).terms())
+    zero([B_homogeneous.subs(dict(zip(y, inverse_target*Y)), simultaneous=True)
+          -B_homogeneous.subs(h, h-6*shift),
+          f.subs(inverse_source, simultaneous=True)-f])
+    print('Second degree-one example: all h are G-equivalent by the exact shift h -> h-6s: PASS')
+
+    t, inverse_t = s.symbols('t inverse_t')
+    delta = bivector(2*a*b*b, (2*b*(a*c+2), -a*(a*c+2*b*d+2)),
+                     (2*b*b*c, -b*(a*c+2*b*d+1)), c)
+    family = pi.subs(h, 0)+t*delta
+    zero(jacobi(delta))
+    zero(jacobi(family))
+    global_object = {
+        ij: {exponent: co for exponent, co in s.Poly(s.expand(family[ij]), *coords).terms() if co}
+        for ij in engine.PAIRS if family[ij] != 0
+    }
+    engine.coordinates(global_object)
+    pf = family[0, 1]*family[2, 3]-family[0, 2]*family[1, 3]+family[0, 3]*family[1, 2]
+    zero([pf.subs({a: 0, b: 0, c: 0, d: 1})-2,
+          family[2, 3]+d*(c*c-2*d)-t*c])
+    assert s.Poly(family[0, 2], *coords).coeff_monomial(a*a*c*d) == 4
+
+    x0, x1, x2 = s.symbols('x0 x1 x2')
+    cubic = x0*x0*x2-x0*x1*x1+2*t*x1*x2*x2
+    zero([cubic.subs({x0: 1, x1: a, x2: b})-family[0, 1]])
+    gradient = [s.diff(cubic, variable) for variable in (x0, x1, x2)]
+    for chart in (x0, x1, x2):
+        variables = [variable for variable in (x0, x1, x2) if variable != chart]+[t, inverse_t]
+        equations = [equation.subs(chart, 1) for equation in gradient]+[t*inverse_t-1]
+        assert list(s.groebner(equations, *variables)) == [1]
+    print('Second degree-one example: global Poisson deformation, smooth first pure for all t != 0, and exclusion of S/P_net/H_x: PASS')
+
+
 def tangent_space_observations(h, examples):
-    """Exact ranks; first-example component membership is checked separately."""
+    """Exact ranks; component membership of both examples is checked separately."""
     import check_product as engine
     from sympy.polys.matrices import DomainMatrix
 
@@ -285,7 +341,7 @@ def tangent_space_observations(h, examples):
             assert engine.annihilates(J, Dh)
             assert certify('G orbit plus h derivative', Dh) == expected[1]
             print('  h derivative belongs to the G-orbit tangent space at h=0.')
-    print('PASS: exact tangent/orbit observations; first-example membership is checked separately.')
+    print('PASS: exact tangent/orbit observations; both examples have separately proved component membership.')
 
 
 def main(tangent_spaces=False):
@@ -294,9 +350,10 @@ def main(tangent_spaces=False):
     zero_pure_and_deformation()
     h, examples = degree_one_metric_examples()
     first_degree_one_membership(examples)
+    second_degree_one_membership(h, examples)
     if tangent_spaces:
         tangent_space_observations(h, examples)
-    print('PASS: the constant-metric branch is covered; the sixteen nonconstant profiles remain open.')
+    print('PASS: constant metrics and both explicit degree-one families are covered; sixteen-profile exhaustiveness is not asserted here.')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,234 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.33. 接線source・定数行列式の一次水平二次形式の全分類。
+
+\subsection{接線sourceにおける一次水平二次形式の定数行列式型}
+\label{sec:product-trivial-tangent-linear-metric}
+
+本節では第一純粋係数を $f=b-a^2$ とし、
+一般階数四、射影モノドロミー自明、水平残余が滑らかな二次曲線とその接線である場合を考える。
+命題\ref{prop:product-trivial-tangent-residual-finite-input}の記法で
+$u=0,e=1$ の三つの必要入力を解く。
+原始水平直線の次数は $0\le d\le2$ である。
+対数型は分離型で原始水平二次形式が定数となるため、$e=1$ では非対数型だけを考えればよい。
+
+\begin{theorem}[定数行列式の一次二次形式の全帰属]
+\label{thm:product-trivial-tangent-linear-metric-exhaustive}
+上の仮定と $u=0,e=1$ のもとで、$d=0$ の構造は存在しない。
+定数のsource・target射影座標変換と全体の非零スカラー倍の後、
+全ての構造は次の二つの正常形に尽くされる。
+ここで $Q(s,t)=\left(\begin{smallmatrix}0&0&1\\0&1&s\\1&s&t\end{smallmatrix}\right)$ とする。
+\[
+ \begin{array}{c|c|c|c}
+ d&Q&\text{正常形}&\text{帰属先}\\\hline
+ 1&Q(a,0)&\text{式}\eqref{eq:product-tangent-degree-one-example}&\mathcal V_x\\
+ 2&Q(a,-4b)&\text{式}\eqref{eq:product-tangent-degree-two-J-family}&\mathcal J
+ \end{array}
+\]
+第二の正常形のパラメーター $h$ は任意であり、全て同じ自己同型軌道に属する。
+特にこの三入力の全閉点は $\mathcal V_x\cup\mathcal J$ に属する。
+\end{theorem}
+
+\begin{proof}[五つの二次形式による全被覆]
+$L=1$ 上では $\det Q$ が非零定数なので、
+補題\ref{lem:product-constant-determinant-symmetric-pencil}から
+定数target合同変換だけで $Q=Q(s,t)$、$s,t$ は一次以下とできる。
+$s=s_0+s_1$、$t=t_0+t_1$ とし、$s_1,t_1$ の定数項を零とする。
+定数上三角行列
+\[
+ T_0=\begin{pmatrix}
+ 1&0&(s_0^2-t_0)/2\\0&1&-s_0\\0&0&1
+ \end{pmatrix}
+\]
+による合同変換は $Q(s,t)$ を $Q(s_1,t_1-2s_0s_1)$ に移す。
+従って $s,t$ は定数項を持たないとしてよい。
+さらに
+\[
+ G_\tau=\begin{pmatrix}1&\tau&-\tau^2/2\\0&1&-\tau\\0&0&1\end{pmatrix},
+ \qquad D_z=\operatorname{diag}(z,1,z^{-1})\quad(z\ne0)
+\]
+はそれぞれ
+\begin{equation}\label{eq:product-tangent-linear-metric-target-actions}
+ (s,t)\longmapsto(s,t-2\tau s),\qquad
+ (s,t)\longmapsto(s/z,t/z^2)
+\end{equation}
+と作用する。
+
+sourceの射影変換
+\begin{equation}\label{eq:product-tangent-linear-metric-source-actions}
+ (a,b)\longmapsto
+ (\lambda a+\eta,\lambda^2b+2\lambda\eta a+\eta^2),\qquad\lambda\ne0
+\end{equation}
+は $C,L$ を保ち、$f$ を $\lambda^2f$ に移す。
+そのJacobianは $\lambda^3$ なので、双ベクトルの引き戻し後に全体を $\lambda$ 倍すれば
+第一純粋係数は再び $f$ となる。
+
+$s=Aa+Bb$ で $B\ne0$ なら、$\eta=-A/(2B)$ として $a$ 係数を消し、
+定数項を除いた後 $D_z$ で $s=b$ とできる。
+$G_\tau$ で $t$ の $b$ 成分を除くと $t=\zeta a$ である。
+sourceの尺度変更と $D_{\lambda^2}$ を合わせれば $s=b$ を保って
+$\zeta\mapsto\zeta\lambda^{-3}$ となるので、$\zeta=0,1$ に尽くされる。
+$B=0,A\ne0$ なら $s=a$ とでき、$G_\tau$ で $t$ の $a$ 成分を除いて
+$t=\nu b$ とする。この $\nu$ は自由な複素数のまま保持する。
+最後に $s=0$ なら $e=1$ より $t\ne0$ であり、同じsource変換と $D_z$ で
+$t=a$ または $b$ となる。
+従って全ての入力は
+\begin{equation}\label{eq:product-tangent-linear-metric-five-inputs}
+ Q(0,a),\quad Q(0,b),\quad Q(a,\nu b)\ (\nu\in\CC),\quad Q(b,0),\quad Q(b,a)
+\end{equation}
+に覆われる。各操作はsource・targetそれぞれの定数射影変換であり、
+sourceに依存するtarget変換は含まれない。
+\end{proof}
+
+\begin{proof}[全混合係数の線型系と例外値の保持]
+$u=0$ なので水平式は
+\begin{equation}\label{eq:product-tangent-linear-metric-horizontal}
+ V^tQ+QV=fQ_a,\qquad U^tQ+QU=-fQ_b.
+\end{equation}
+この式を、全大域混合係数について解く。
+計算の係数番号を固定するため、sourceの場の係数対を
+\[
+ (a,0),(0,b),(1,0),(0,1),(b,0),(0,a),(a^2,ab),(ab,b^2)
+\]
+の順とする。targetの跡零行列基底は
+\[
+ \left(\operatorname{diag}(-1,2,-1)/3,
+ \operatorname{diag}(-1,-1,2)/3,
+ E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}\right)
+\]
+の順とし、そのテンソル積係数を $m_{8i+j}$（$0\le i,j\le7$）とする。
+全六十四係数を保った式\eqref{eq:product-tangent-linear-metric-horizontal}の
+解空間の次元と、その後の結論は次の通りである。
+\[
+ \begin{array}{c|c|c}
+ Q&\text{水平線型解の次元}&\text{全Jacobi後の許容解}\\\hline
+ Q(0,a)&14&\text{なし： }C\mid\Phi\\
+ Q(0,b)&14&\text{なし}\\
+ Q(a,0)&9&\text{第一正常形のみ}\\
+ Q(a,\nu b),\ \nu\ne0&9&\nu=-4\text{ の第二正常族のみ}\\
+ Q(b,0)&9&\text{なし}\\
+ Q(b,a)& &\text{水平線型系に解なし}
+ \end{array}
+\]
+ここで許容解とは、一般階数四かつ $C\nmid\Phi$ の解をいう。
+この非可除性は命題\ref{prop:product-trivial-tangent-residual-valuations}による。
+
+パラメーターを持つ入力では、$\nu=0$ を独立に扱う。
+$\nu\ne0$ の水平線型系の係数行列は $145\times64$ であり、
+次数 $55$ の小行列式の一つが正確に
+\begin{equation}\label{eq:product-tangent-linear-metric-rank-minor}
+ -\frac{2^{21}}{3^8}\nu^4
+\end{equation}
+である。九自由変数による明示解の分母も $\nu$ の冪と非零有理数だけである。
+従って階数は $\CC^*$ 上で常に $55$ であり、$\nu=\pm4$ 等の特殊値で
+新たな線型解を失っていない。
+以後の非零 $\nu$ の計算は逆変数 $z$ と $z\nu-1=0$ を加えて行う。
+これは $\mathbb Q(\nu)$ 上だけの一般値の計算ではなく、全ての非零複素数を保持する計算である。
+\end{proof}
+
+\begin{proof}[全平坦性イデアルと全Jacobiイデアル]
+線型解に平坦性
+\[
+ f(U_a+V_b)+2aU-V+VU-UV=0
+\]
+を課し、続いて底に依存しない一般の三次式
+$B\in\CC[c,d]_{\le3}$ の十係数を用いて全四つのJacobi恒等式を課す。
+以下のイデアル等号は係数を全て比較した厳密計算による。
+\nolinkurl{computations/check_product_trivial_tangent_linear_metric.py}
+は各等号を有理数係数のGr\"obner基底の一致として再生成する。
+
+$Q(a,0)$ では $\xi=m_{41}$、$h=m_{46}$、$k=m_{55}$ と置く。
+線型帰結と $m_{47}=-h^2/2$ を消去した全平坦性イデアルは
+\[
+ \begin{split}
+ I_0=\langle\,&\xi^2+5\xi-k+6,\ (\xi+1)h,\ (\xi+1)k,\\
+              &h(k-2),\ k(k-2)\,\rangle.
+ \end{split}
+\]
+正確なイデアル等号
+\begin{equation}\label{eq:product-tangent-linear-metric-zero-branches}
+ I_0=\langle\xi+2,h,k\rangle
+ \cap\langle\xi+3,h,k\rangle
+ \cap\langle\xi+1,k-2\rangle
+\end{equation}
+が成立する。例えば $k(k-2)=0$ で二つに分けると、$k=0$ では
+$h=0$、$(\xi+2)(\xi+3)=0$、$k=2$ では $\xi=-1$ となる。
+三分岐は互いに交わらず、上のイデアル等号も直接確認できる。
+それぞれの全Jacobiイデアルは順に
+\[
+ \begin{array}{c|c|c}
+ (\xi,h,k)&B&\Phi\\\hline
+ (-2,0,0)&\gamma c^3-c^2d/2&\gamma f c^3\\
+ (-3,0,0)&-c^2d&-(1+ac)(c^2+2d+2acd)\\
+ (-1,h,2)&\text{解なし}&
+ \end{array}
+\]
+を与える。ここで $\gamma\in\CC$ は自由である。
+第一分岐は $C\mid\Phi$ または $\Phi=0$、第三分岐は単位イデアルなので除かれ、
+第二分岐だけが残る。
+
+$Q(a,\nu b)$、$\nu\ne0$ では、同じ $\xi,h,k$ に対し
+線型帰結と
+\[
+ m_{47}=-h^2/2,\qquad k=\frac{4-\nu}{2}(\xi+2)
+\]
+を消去した全平坦性イデアルは
+\begin{equation}\label{eq:product-tangent-linear-metric-nonzero-branches}
+ \langle(\xi+1)(\xi+2),(\xi+1)h\rangle
+ =\langle\xi+2,h\rangle\cap\langle\xi+1\rangle
+\end{equation}
+である。第一分岐では全Jacobi条件が
+\[
+ B=\nu d^2+\frac{\nu-1}{2}c^2d,\qquad\Phi=0
+\]
+を与える。第二分岐では全Jacobiイデアルが正確に
+\[
+ \nu+4=0,\qquad
+ B=-d(c^2+3hcd+h^2d^2-2d)
+\]
+で生成される。ただし $B$ の等式は十係数の等式を表し、
+局所化関係 $z\nu-1=0$ は保持する。
+従って全ての例外値を含め、非零Pfaffianの候補は $\nu=-4$ の一族だけである。
+
+残る固定入力も省略しない。
+$Q(0,a)$ の平坦性イデアルは十三個の独立な線型式であり、
+$h=m_{46}$ だけが残る。その全Jacobi条件は
+\[
+ B=\gamma(c+2hd)^3-\frac18(c+2hd)d^2,\qquad
+ \Phi=\gamma f(c+2hd)^3
+\]
+を与えるので除かれる。
+$Q(0,b)$ と $Q(b,0)$ は平坦性後の全Jacobiイデアルが単位イデアルである。
+$Q(b,a)$ は既に水平線型系が不整合である。
+これで式\eqref{eq:product-tangent-linear-metric-five-inputs}の全てを尽くした。
+\end{proof}
+
+\begin{proof}[原始直線の全次数と正常形の帰属]
+第一の許容解の行列 $U,V$ と $B$ は
+命題\ref{prop:product-tangent-degree-one-V-boundary}のものと全係数で一致する。
+その原始水平直線は $\ell=(1,a,0)$ であり、$d=1$ である。
+第二の許容解も式\eqref{eq:product-tangent-degree-two-J-family}の全係数と一致し、
+\[
+ \ell_h=\left(1,-a-h,-2a^2-2ah-2b-h^2/2\right)
+\]
+である。その次数二への同次化は、最初の成分が $x_0^2$、
+最後の成分が $-2x_1^2$ を含むので共通因子を持たず、全ての $h$ で原始次数は正確に二である。
+両正常形とも $\ell\operatorname{adj}(Q)\ell^t=0$ と $r=-1$ の水平式を満たす。
+また $q$ は一般底点で非退化な二次形式なので、$\Phi$ からその線型因子は一意に復元される。
+従って別の原始直線を選ぶことによる $d=0$ の解や、未計上の次数はない。
+
+両例の大域性、全Jacobi条件、非対数性、自明射影モノドロミーと接線残余の実現は、
+命題\ref{prop:product-tangent-degree-one-V-boundary}および
+命題\ref{prop:product-tangent-degree-two-J-family}で既に証明した。
+第一例は $\mathcal V_x$、第二族は全て $\mathcal J$ に属し、後者の全 $h$ は同じ軌道に属する。
+従って上の必要条件による全消去は、実現と帰属を備えた全分類となる。
+\end{proof}
+
+\begin{remark}[検証の範囲]
+本節のcheckerは、正常化に使う合同変換・source変換の恒等式、
+全六十四混合係数の線型系、非零 $\nu$ 全域での階数保証、
+全平坦性イデアルとその分岐、各分岐の全Jacobiイデアル、
+Pfaffianの排除条件、原始直線の次数・水平式・接線条件を厳密に検算する。
+五入力による幾何的被覆は本文の証明による。
+二正常形の成分帰属は参照した命題の実際のPoisson変形と全係数同定によるものであり、
+接空間次元の一致だけから帰属を推測していない。
+\end{remark}

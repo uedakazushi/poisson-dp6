@@ -1,0 +1,239 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.33. 定数水平直線の因子分解と奇数行列式付値の全分類。
+\subsection{定数水平直線と奇数の二次形式付値}
+\label{sec:product-trivial-tangent-constant-line}
+
+本節では節\ref{sec:product-trivial-tangent-residual}と同じく
+$f=b-a^2$ とし、一般階数四、射影モノドロミー自明、
+水平残余が滑らかな二次曲線とその接線である非対数型を考える。
+原始水平直線が定数の場合に限り、targetの定数射影変換で $\ell=y_0$ とする。
+二次形式を $q=y^tQy$、$Q$ の原始source次数を $e\le3$ とすれば、
+\[
+ \det Q=c_Qf^u,\qquad c_Q\ne0,\qquad
+ \ell\operatorname{adj}(Q)\ell^t=0,
+ \qquad u\in\{0,1,3,4\}
+\]
+である。ここでsourceの無限遠直線を $L=1$ とした。
+以下の因子分解は四つの $u$ に共通し、その後で奇数の $u=1,3$ を尽くす。
+
+\begin{lemma}[定数接線の下二次形式の因子分解]
+\label{lem:product-tangent-constant-line-factorization}
+$R=\CC[a,b]$ とし、$Q\in\operatorname{Sym}_3(R)$ は上の行列式条件と接線条件を満たすとする。
+$Q$ の下 $2\times2$ ブロックは
+\[
+ \eta m m^t,\qquad m=(m_1,m_2)^t\in R^2,\qquad
+ \gcd(m_1,m_2)=1,\qquad \eta\ne0
+\]
+と書ける。$Q$ の第一行を $(A,B,C)$、$w=Bm_2-Cm_1$ とすると、
+非零定数 $\eta_0,\chi$ と非負整数 $s,k$ に対して
+\begin{equation}\label{eq:product-tangent-constant-line-factorization}
+ \eta=\eta_0f^s,\qquad w=\chi f^k,\qquad
+ s+2k=u,\qquad
+ 2s+2\deg m\le e,\qquad 2k\le e+\deg m
+\end{equation}
+が成立する。ただし $\deg m=\max_i\deg m_i$ である。
+特に $u$ が奇数なら $s=1$、$m$ は定数であり、定数target変換により
+\begin{equation}\label{eq:product-tangent-constant-line-odd-metric}
+ Q=\begin{pmatrix}A&B&f^k\\B&f&0\\f^k&0&0\end{pmatrix},
+ \qquad (u,k)=(1,0)\ \text{または}\ (3,1)
+\end{equation}
+と規格化できる。
+\end{lemma}
+\begin{proof}
+接線条件は下ブロックの行列式が零であることを意味する。
+$\det Q\ne0$ なので、このブロックは零行列ではなく、商体上で階数一である。
+これを $\left(\begin{smallmatrix}D&E\\E&G\end{smallmatrix}\right)$ と書く。
+$D\ne0$ のとき、$g=\gcd(D,E)$ として $D=gm_1$、$E=gm_2$、
+$\gcd(m_1,m_2)=1$ と取る。$DG=E^2$ より $m_1\mid g$ であるから、
+$g=\eta m_1$ と書けば
+$D=\eta m_1^2$、$E=\eta m_1m_2$、$G=\eta m_2^2$ となる。
+$D=0$ なら $E=0$、$G\ne0$ なので $m=(0,1)^t$、$\eta=G$ とすればよい。
+
+行列式の直接展開により
+\[
+ \det Q=-\eta(Bm_2-Cm_1)^2=-\eta w^2
+\]
+である。$R$ は一意分解整域で、$f$ は既約だから、
+$\eta$ と $w$ の非定数既約因子は全て $f$ に限られ、最初の三式を得る。
+下ブロックの最大次数は $\deg\eta+2\deg m=2s+2\deg m$ なので第一の次数不等式を得る。
+$\deg w\le e+\deg m$ は第二の不等式を与える。
+
+$u$ が奇数なら $s$ も奇数であり、$2s\le e\le3$ から $s=1$ となる。
+さらに $2+2\deg m\le3$ より $m$ は定数である。
+最後の二座標の定数線型変換で $m=(1,0)^t$ とし、
+二座標をそれぞれ非零定数倍すれば、下ブロックの非零係数を $f$、
+第一行第三成分を $f^k$ にできる。これは $y_0$ を固定する変換であり、表示した規格形を得る。
+\end{proof}
+
+\begin{theorem}[奇数付値の全分類と平行移動成分への帰属]
+\label{thm:product-tangent-constant-line-odd}
+本節の仮定のもとで、$u=3$ の構造は存在しない。
+$u=1$ なら必ず $e=2$ であり、定数target変換の後に
+\begin{equation}\label{eq:product-tangent-constant-line-odd-normal}
+ \begin{split}
+ \pi_\kappa={}&f\partial_a\wedge\partial_b
+      +\kappa c^2\partial_c\wedge\partial_d\\
+ &+\partial_a\wedge\bigl(-c\partial_c+(-d+2\kappa^2)\partial_d\bigr)\\
+ &+\partial_b\wedge\bigl((-2\kappa-2ac)\partial_c-2ad\partial_d\bigr),
+ \qquad \kappa\ne0
+ \end{split}
+\end{equation}
+となる。全ての非零 $\kappa$ は $\kappa=-1/2$ と $G$ 同値である。
+逆にこの正常形は指定した仮定を満たし、全て既知成分 $\mathcal T_x$ に属する。
+特に $u=1,e=3$ の入力も存在しない。
+\end{theorem}
+\begin{proof}
+$\theta=df/f$ と置く。水平式\eqref{eq:product-tangent-residual-horizontal-equations}は
+\begin{equation}\label{eq:product-constant-line-metric-connection}
+ dQ=\Omega^tQ+Q\Omega+\frac u3Q\theta,
+ \qquad
+ \ell\Omega=(u/3-1)\ell\theta
+\end{equation}
+となる。全ての $\Omega$ の成分は $C=\{f=0\}$ で高々単純極を持つ。
+
+まず $u=3$ とする。式\eqref{eq:product-tangent-constant-line-odd-metric}で $k=1$ であり、
+$\Omega$ の第一行は零である。跡零行列を
+\[
+ \Omega=\begin{pmatrix}0&0&0\\\alpha&\beta&\gamma\\\delta&\varepsilon&-\beta\end{pmatrix}
+\]
+と書く。二次形式の $(1,2)$ 成分と $(1,1)$ 成分の水平式から
+$\gamma=\beta=0$ となり、残る非自明な式は
+\[
+ \alpha+\varepsilon=d(B/f),\qquad
+ d(A/f)=2(B/f)\alpha+2\delta
+\]
+である。多項式 $B$ が $f$ で割れなければ $d(B/f)$ は $C$ に二位の極を持つので、
+最初の式から $f\mid B$ を得る。このとき第二式の右辺は高々単純極だから、同じ議論で $f\mid A$ となる。
+従って $Q$ の全成分が $f$ で割れ、原始性に反する。
+
+以下 $u=1$、$k=0$ とする。同じ行列成分の比較から、接続は
+\begin{equation}\label{eq:product-constant-line-one-connection}
+ \Omega=\begin{pmatrix}
+ -2\theta/3&0&0\\
+ \alpha&\theta/3&0\\
+ \delta&\varepsilon&\theta/3
+ \end{pmatrix},\qquad
+ dB=f\alpha+\varepsilon,\qquad
+ dA=-A\theta+2B\alpha+2\delta
+\end{equation}
+に限られる。
+平坦性の $(2,1)$ 成分は $d\varepsilon=0$ を与える。
+単純極しか持たない閉一形式は、$C$ の滑らかな一般点で
+$r\,df/f$ と正則形式の和であり、$r$ は定数である。
+実際、局所座標 $(t,s)$ で $(p\,dt+q\,ds)/t$ と書いて閉性を比較すれば
+$q|_{t=0}=0$、続いて $\partial_s(p|_{t=0})=0$ となる。
+
+$y_0\ne0$ 上のアフィン接続の線形部分は
+$\Gamma=\theta I_2+\varepsilon E_{21}$ である。
+小さな正向きの周回に沿うそのモノドロミーは
+$I_2-2\pi i rE_{21}$ なので、射影モノドロミーが自明という仮定から $r=0$ となる。
+従って $\varepsilon$ は $C$ で正則である。
+さらに $\varepsilon=(v\,da-u\,db)/f$ と書けば、$(u,v)$ は第一因子の大域射影場の係数対で、
+各成分の次数は二以下である。正則性から $u=\lambda f$、$v=\mu f$、$\lambda,\mu\in\CC$ となる。
+大域射影場の二次部分は必ず
+\[
+ (u_2,v_2)=\bigl(a(\xi a+\zeta b),\ b(\xi a+\zeta b)\bigr)
+\]
+の形である。これと $(-\lambda a^2,-\mu a^2)$ を比較すると
+$\mu=\xi=\lambda=\zeta=0$ となり、$\varepsilon=0$ を得る。
+
+$H=fA-B^2$ と置けば、式\eqref{eq:product-constant-line-one-connection}は
+\[
+ \alpha=dB/f,\qquad \delta=dH/(2f)
+\]
+となる。大域性は $-B_b\partial_a+B_a\partial_b$ と
+$-H_b\partial_a+H_a\partial_b$ が大域射影場であることを要求する。
+これらの発散は零である。一般の大域射影場の二次部分
+$(a(\xi a+\zeta b),b(\xi a+\zeta b))$ の発散は $3(\xi a+\zeta b)$ なので、
+発散零の場はアフィン一次以下である。従って
+\begin{equation}\label{eq:product-constant-line-quadratic-potentials}
+ \deg B\le2,\qquad\deg H\le2.
+\end{equation}
+
+第二純粋係数を $P(c,d)$ と書く。誘導される二つの射影場は
+\[
+ u_y=(-c-B_b,-d-H_b/2),\qquad
+ v_y=(-2ac+B_a,-2ad+H_a/2)
+\]
+である。$E=\partial_a+2a\partial_b$ とすると
+\[
+ \det(u_y,v_y)=E(B)d-\tfrac12E(H)c
+              +\tfrac12(B_aH_b-B_bH_a).
+\]
+Pfaffianの式は、ある $\kappa\ne0$ に対して
+\begin{equation}\label{eq:product-constant-line-pf-coefficients}
+ fP-\det(u_y,v_y)=\kappa(A+2Bc+fc^2+2d)
+\end{equation}
+である。従って $P=\kappa c^2+p_1c+p_2d+p_0$ であり、$d$ 係数は
+$E(B)+2\kappa=p_2f$ を与える。
+二次以下の多項式
+$B=b_0+b_1a+b_2b+b_3a^2+b_4ab+b_5b^2$ に対し
+\[
+ E(B)=b_1+2(b_2+b_3)a+b_4b+2b_4a^2+4b_5ab
+\]
+だから、$b$ と $a^2$ の係数を比べれば $p_2=0$ であり、
+\[
+ B=-2\kappa a+\beta+\lambda f
+\]
+となる。定数target変換
+$c'=c+\lambda$、$d'=d+\beta(c+\lambda)$ により $B=-2\kappa a$ とできる。
+この変換は式\eqref{eq:product-constant-line-quadratic-potentials}も保つ。
+
+次に $c$ 係数から $E(H)=-8\kappa^2a-2p_1f$ を得る。
+同じ二次多項式の係数比較により $p_1=0$、
+$H=-4\kappa^2b+\mu f+\nu$ となる。
+$A=(H+B^2)/f=\mu-4\kappa^2+\nu/f$ が多項式なので $\nu=0$ である。
+式\eqref{eq:product-constant-line-pf-coefficients}の定数係数からさらに $p_0=0$ を得る。
+$d'=d+\mu/2$ により $\mu$ を除けば、式\eqref{eq:product-tangent-constant-line-odd-normal}を得る。
+その原始二次形式は
+\[
+ Q=\begin{pmatrix}-4\kappa^2&-2\kappa a&1\\-2\kappa a&f&0\\1&0&0\end{pmatrix}
+\]
+であり、source次数は正確に二である。
+定数target変換はこの次数を変えず、原始同次行列のアフィン次数が $e$ 未満なら全成分が $L$ で割れる。
+従って元の $e$ も二であり、$e=3$ は存在しない。
+
+正常形の逆向きの確認も行う。
+\[
+ N=\begin{pmatrix}1&0&0\\-2\kappa a&f&0\\-2\kappa^2b&0&f\end{pmatrix},
+ \qquad F(z)=\kappa z_0(z_1^2+2z_0z_2)
+\]
+とすれば、$\det N=f^2$、$\Omega=(N^{-1}dN)_0$ であり、
+\[
+ \operatorname{Pf}(\pi_\kappa)
+ =\kappa(-4\kappa^2-4\kappa ac+fc^2+2d),\qquad
+ \frac{F(Ny)}{\det N}=\frac{\operatorname{Pf}(\pi_\kappa)}f
+\]
+である。従って全 Jacobi 条件、自明モノドロミー、接線付き水平二次曲線を得る。
+$C$ 上の接線方向の極係数の一成分は $-2\kappa\ne0$ なので非対数的である。
+さらに $c'=-c/(2\kappa)$、$d'=d/(4\kappa^2)$ は、全六係数について
+$\pi_\kappa$ を $\pi_{-1/2}$ に移す。
+
+最後に $\pi_{-1/2}$ の成分帰属を示す。六係数の順序を $(ab,ac,ad,bc,bd,cd)$ として
+\[
+ \Delta=(b^2,-2bc,-2bd,0,0,2d^2),\qquad
+ \Pi_t=\pi_{-1/2}+t^2\Delta
+\]
+と置く。全ての $t$ で大域的であり、全 Jacobi 式は零である。
+$t\ne0$ に対して
+\begin{equation}\label{eq:product-tangent-constant-line-T-change}
+ A=1+2t(a+tb),\qquad B=1+2t(-a+tb),\qquad
+ C=c/(2t)-d,\qquad D=c/(2t)+d
+\end{equation}
+と変換し、全体を $1/(2t)$ 倍する。
+この二つの同次変換行列は可逆であり、変換後の六係数は
+\[
+ (AB-1,-AC,1-AD,1+BC,BD,-CD)
+\]
+となる。これは式\eqref{eq:product-translation-point}の $\tau_x$ なので、
+$\Pi_t\in\mathcal T_x$ である。閉性と $G$ 不変性から全 $\pi_\kappa\in\mathcal T_x$ を得る。
+\end{proof}
+
+\begin{remark}[検証範囲]
+\nolinkurl{computations/check_product_trivial_tangent_constant_line.py} は、
+階数一ブロックの行列式、二つの奇数付値での全水平行列式、
+大域射影場の発散と正則成分の消失、二次ポテンシャルの全係数解、
+全定数座標正規化、正常形の有理枠、実際の Poisson 変形と $\tau_x$ への全六係数同定を厳密に検証する。
+一意分解整域での因子分解、モノドロミーによる留数の消失と成分帰属の論理は本文の証明による。
+この定理は $u=0,4$ の分類や、$\pi_{-1/2}$ の全局所既約分解を主張しない。
+\end{remark}

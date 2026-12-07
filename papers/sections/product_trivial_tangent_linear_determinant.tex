@@ -1,0 +1,226 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.33. 一次対称行列式 u=e=1 の全正常化と全帰属。
+
+\subsection{行列式が二次曲線となる一次水平二次形式}
+\label{sec:product-trivial-tangent-linear-determinant}
+
+$f=b-a^2$ とする。本節では
+命題\ref{prop:product-trivial-tangent-residual-finite-input}のうち
+$u=e=1$、$d=\deg\ell\in\{0,1,2\}$ の三入力を尽くす。
+まず一次対称行列の正常化を、Poisson条件とは独立に証明する。
+
+\begin{lemma}[二次行列式を持つ一次対称行列の合同正常形]
+\label{lem:product-symmetric-linear-conic-determinant}
+$Q(a,b)$ を複素数係数の対称 $3\times3$ 行列とし、各成分の次数は一以下、
+$\det Q=c_Q(b-a^2)$、$c_Q\ne0$ と仮定する。
+ある定数可逆行列による合同変換で
+\begin{equation}\label{eq:product-symmetric-linear-conic-determinant}
+ Q=\begin{pmatrix}1&a&0\\a&b&0\\0&0&-1\end{pmatrix}
+\end{equation}
+となる。sourceの座標変更は必要ない。
+\end{lemma}
+\begin{proof}
+$Q_0=Q(0,1)$ は非退化である。
+$A=Q_0^{-1}Q_a$、$B=Q_0^{-1}Q_b$ と置けば
+\[
+ Q=Q_0\bigl(I+aA+(b-1)B\bigr),\qquad
+ \det\bigl(I+aA+(b-1)B\bigr)=b-a^2.
+\]
+$A,B$ は $Q_0$ に関して自己随伴である。
+特に $\det(I+tB)=1+t$ なので、$B$ の特性多項式は
+$\lambda^2(\lambda-1)$ である。
+異なる固有値の一般固有空間は直交し、各制限は非退化である。
+従って $B$ の零固有空間が半単純な場合と、二次Jordanブロックを持つ場合だけを考えればよい。
+
+半単純の場合、定数基底を選んで
+$Q_0=I$、$B=\operatorname{diag}(0,0,1)$ とする。
+$A=\left(\begin{smallmatrix}D&v\\v^t&\eta\end{smallmatrix}\right)$ と書く。
+$\det Q$ の $b$ 係数が一であることから
+$\det(I_2+aD)=1$、すなわち $\operatorname{tr}D=\det D=0$ である。
+また $\det(I+aA)=1-a^2$ の一次係数から $\operatorname{tr}A=0$ なので $\eta=0$ となる。
+余因子を展開すると
+\[
+ \det Q=b-a^2v^tv+a^3v^tDv.
+\]
+従って $v^tv=1$、$v^tDv=0$ である。
+二次元直交群で $v=(1,0)^t$ とすれば、$D_{11}=0$、$\operatorname{tr}D=0$ より
+$D_{22}=0$、さらに $\det D=0$ より $D_{12}^2=0$ である。
+複素数上の行列なので $D=0$ を得る。
+第二・第三座標を交換すれば、表示\eqref{eq:product-symmetric-linear-conic-determinant}の
+最後の対角成分を $+1$ とした行列となる。
+最後の座標を $i$ 倍する合同変換が主張の形を与える。
+
+零固有空間が非半単純の場合、そのJordan鎖をWitt基底に取れば
+\[
+ Q_0=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+自己随伴性と $\operatorname{tr}A=0$ を用いると、一般の $Q$ は
+\[
+ Q=\begin{pmatrix}
+ ax&1+au&aq\\
+ 1+au&b-1+av&aw\\
+ aq&aw&b-2au
+ \end{pmatrix}
+\]
+となり、その行列式は $-b+a^2$ に等しくなければならない。
+$ab^2$ 係数から $x=0$、次に $ab$ 係数から $u=0$、
+$a^2b$ 係数から $q^2=0$ を得る。
+従って $q=0$ であり、このとき行列式は $-b$ となって矛盾する。
+以上で全ての合同型を尽くした。
+\end{proof}
+
+\begin{theorem}[$u=e=1$ の三入力の全分類]
+\label{thm:product-trivial-tangent-linear-determinant-exhaustive}
+第一純粋成分を $f\partial_a\wedge\partial_b$ とし、一般階数四、
+射影モノドロミー自明、水平残余が滑らかな二次曲線とその接線であるとする。
+原始二次行列が $e=u=1$ を満たすなら、定数target射影変換の後に
+\begin{equation}\label{eq:product-trivial-tangent-linear-determinant-normal}
+ \begin{split}
+ \pi_*={}&f\partial_a\wedge\partial_b\\
+ &+\frac{1+ac+d}{2}\,
+       \partial_a\wedge\bigl(-c\partial_c+(1-d)\partial_d\bigr)\\
+ &+\partial_b\wedge\bigl((1+ac+d)\partial_c+
+                  (a(1+d)+bc)\partial_d\bigr)
+ \end{split}
+\end{equation}
+となる。第二純粋成分は零、$d=1$ であり、$d=0,2$ の入力には解がない。
+この点は $\mathcal H_x$ に属し、全Poisson概型はこの点で滑らかである。
+この点を通る既約成分は $\mathcal H_x$ だけである。
+\end{theorem}
+\begin{proof}
+前補題で $Q$ を式\eqref{eq:product-symmetric-linear-conic-determinant}へ移す。
+$\Omega=(V\,da-U\,db)/f$、$U,V\in\mathfrak{sl}_3$ とする。
+全八個の大域source場と全八個のtarget場による六十四係数を保持し、
+\[
+ V^tQ+QV=fQ_a+\frac{2a}{3}Q,\qquad
+ U^tQ+QU=-fQ_b+\frac13Q
+\]
+を解く。全線型解の次元は九である。
+その自由係数を $p_1,\ldots,p_9$ とし、
+\[
+ \begin{array}{lll}
+ h=ap_9+p_3,&k=bp_9+p_4,&s=ap_8+p_2,\\
+ t=ap_7-p_1,&v=bp_8+p_5,&w=bp_7+p_6
+ \end{array}
+\]
+と略記すると、全解は正確に
+\begin{equation}\label{eq:product-tangent-linear-determinant-nine-parameters}
+ \begin{split}
+ U&=\begin{pmatrix}
+ -ah+1/6&-bh+a/2&t\\
+ h&ah-1/3&s\\
+ as+t&at+bs&1/6
+ \end{pmatrix},\\
+ V&=\begin{pmatrix}
+ -ak+a/3&-bk+b&w\\
+ k&ak-2a/3&v\\
+ av+w&aw+bv&a/3
+ \end{pmatrix}
+ \end{split}
+\end{equation}
+である。
+これを全平坦性
+\[
+ f(U_a+V_b)+2aU-V+[V,U]=0
+\]
+へ代入する。その全係数イデアルは、$\CC[p_1,\ldots,p_9]$ において正確に
+\begin{equation}\label{eq:product-tangent-linear-determinant-flat-ideal}
+ \left(p_1+\frac{p_5}{2},p_2,p_3,p_4-p_5^2,
+ p_5^3-p_5,p_6,p_7,p_8,p_9\right)
+\end{equation}
+となる。
+この等号は有理数上の係数消去で検証でき、特定パラメーターの非零性は仮定していない。
+従って $z=p_5=0,1,-1$ の三枝だけが残る。
+$z=\pm1$ は $Q$ を保つ定数変換 $\operatorname{diag}(1,1,-1)$ で交換される。
+
+単純行の方程式は
+\begin{equation}\label{eq:product-tangent-linear-determinant-row-equations}
+ \ell V=f\ell_a+\frac{4a}{3}\ell,\qquad
+ \ell U=-f\ell_b+\frac23\ell
+\end{equation}
+である。
+$z=0$ において次数二以下の全十八係数を解くと
+$\ell\in\CC f(0,1,0)$ となり、非零の原始行は存在しない。
+この排除には留数からのモノドロミー判定を追加していない。
+
+$z=1$ の枝は
+\begin{equation}\label{eq:product-tangent-linear-determinant-connection}
+ U=\begin{pmatrix}1/6&a/2&1/2\\0&-1/3&0\\1/2&a/2&1/6\end{pmatrix},\qquad
+ V=\begin{pmatrix}-2a/3&0&0\\1&a/3&1\\a&b&a/3\end{pmatrix}
+\end{equation}
+であり、式\eqref{eq:product-tangent-linear-determinant-row-equations}の
+次数二以下の全解は
+\begin{equation}\label{eq:product-tangent-linear-determinant-all-rows}
+ \ell=\alpha(1,a,1)+\beta(a,b,a)+\gamma(2a^2-b,ab,b)
+\end{equation}
+となる。接線条件は
+\[
+ \ell\operatorname{adj}(Q)\ell^t=f^2(4\alpha\gamma-\beta^2)=0
+\]
+である。
+さらに第二純粋成分の全十係数を残してJacobi条件を課すと、正確に $B=0$ を得る。
+このときPfaffianは
+\begin{equation}\label{eq:product-tangent-linear-determinant-pfaffian}
+ \Phi=\frac12(1+ac+d)(1+2ac+bc^2-d^2).
+\end{equation}
+二次因子は $Q$ の式であり、$\CC(a,b)$ 上で非退化、従って既約である。
+ゆえに $\Phi=\kappa\ell q$、$\kappa\ne0$ は
+$\kappa\alpha=1/2$、$\beta=\gamma=0$ を強制する。
+原始単純行は $(1,a,1)$ の定数倍であり、その次数は正確に一である。
+以上で全三入力の尽性と表示\eqref{eq:product-trivial-tangent-linear-determinant-normal}を得た。
+
+逆に、この表示が指定された水平型と自明モノドロミーを持つことも確認する。
+\begin{equation}\label{eq:product-tangent-linear-determinant-frame}
+ N=\begin{pmatrix}1&a&1\\a&b&a\\2a^2-b&ab&b\end{pmatrix},
+ \qquad\det N=2f^2
+\end{equation}
+と置くと
+\[
+ dN=N\left(\Omega+\frac23I\,d\log f\right).
+\]
+従って $N$ は有理射影水平枠である。
+$z=Ny$ とすれば
+\[
+ z_0=(1,a,1)y,\qquad
+ z_1^2-z_0z_2=f\,y^tQy.
+\]
+水平三次式 $F=z_0(z_1^2-z_0z_2)$ は滑らかな二次曲線とその接線の積であり、
+$F(Ny)/\det N=\ell q/(2f)$ である。
+また $V-2aU\bmod f$ は零でないので接続は $C$ に非対数的である。
+式\eqref{eq:product-tangent-linear-determinant-pfaffian}は非零なので一般階数は四である。
+
+最後に既知成分への帰属を明示する。
+\begin{equation}\label{eq:product-tangent-linear-determinant-D}
+ D=\begin{pmatrix}b&0&-1\\-2a&2&0\\b&-2a&1\end{pmatrix},\qquad
+ \det D=4f,\qquad\operatorname{adj}D=2N
+\end{equation}
+であり、その斉次化は一次行列式表示
+$\det D_h=4x_0(x_0x_2-x_1^2)$ である。
+$M_0=M-\operatorname{tr}(M)I/3$ と書けば、全係数について
+\[
+ U=\frac14(D_b\operatorname{adj}D)_0,\qquad
+ V=-\frac14(D_a\operatorname{adj}D)_0.
+\]
+従って $\pi_*$ は定理\ref{thm:product-determinantal-chart}の
+因子交換した行列式構成の $1/4$ 倍そのものであり、$\mathcal H_x$ に属する。
+これは接続の型だけによる比較でなく、二つの純粋係数と四つの混合係数の同定である。
+
+整数係数を持つ $2\pi_*$ における全八十四変数のJacobi微分には、
+mod $101$ で $21$ となる六十五次小行列式がある。
+従って $\pi_*$ の全接空間次元は十九以下である。
+一方、既知の十九次元成分 $\mathcal H_x$ がこの点を通るため、局所次元は十九以上である。
+両者は一致し、局所環は正則となる。
+ゆえに全Poisson概型は滑らかで、通過する既約成分は $\mathcal H_x$ のみである。
+非零スカラー倍は全概型の自己同型なので、$2\pi_*$ と $\pi_*$ の間でこの結論は変わらない。
+\end{proof}
+
+\begin{remark}[厳密計算の範囲]
+\nolinkurl{computations/check_product_trivial_tangent_linear_determinant.py} は
+合同正常化で用いる二つのスペクトル型の係数恒等式、全六十四係数の線型解、
+式\eqref{eq:product-tangent-linear-determinant-flat-ideal}のイデアル等号、
+全十八行係数と全十純粋係数、Pfaffian、水平枠、および行列式構成の全六係数を検証する。
+全Jacobi微分の有理数上の階数も正確に六十五と確認する。
+任意の対称一次行列に対する正常化の尽性と、原始性・閉包・局所環の議論は本文の証明による。
+形式証明器は使用していない。
+\end{remark}

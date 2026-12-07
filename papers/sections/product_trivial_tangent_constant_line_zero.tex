@@ -1,0 +1,349 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.33. 定数接線・零付値型と二つの十五次元横断二重成分。
+
+\subsection{定数接線の零付値型と一般階数四の横断二重成分}
+\label{sec:product-trivial-tangent-constant-line-zero}
+
+本節では $f=b-a^2$ とし、接線source、自明射影モノドロミー、
+滑らかな水平二次曲線とその接線という
+命題\ref{prop:product-trivial-tangent-residual-finite-input}の仮定を保つ。
+原始水平直線 $\ell$ が定数、行列式付値が $u=0$ の場合を解く。
+正の次数 $e=\deg Q\le3$ について一つの軌道だけが残り、
+その軌道閉包は新しい一般横断二重成分となる。
+
+\begin{theorem}[零付値・定数水平直線の全分類]
+\label{thm:product-tangent-constant-line-zero}
+上の仮定に加えて $u=0$、$d=\deg\ell=0$、$e>0$ とする。
+必ず $e=2$ であり、定数source・target射影変換と全体の非零スカラー倍の後、
+構造は正確に
+\begin{equation}\label{eq:product-rankfour-double-normal}
+ \begin{split}
+ \zeta_x={}&(b-a^2)\partial_a\wedge\partial_b
+ +(-c+ad)\partial_a\wedge\partial_c
+ -2d\partial_a\wedge\partial_d\\
+ &+(1-3ac+bd)\partial_b\wedge\partial_c
+ +(c-3ad)\partial_b\wedge\partial_d
+ +2d^2\partial_c\wedge\partial_d
+ \end{split}
+\end{equation}
+となる。従って $e=1,3$ の入力には解がない。
+この正常形の原始水平因子は
+\begin{equation}\label{eq:product-rankfour-double-metric}
+ \ell=(1,0,0),\qquad
+ Q=\begin{pmatrix}0&0&-1\\0&1&a\\-1&a&a^2\end{pmatrix},\qquad
+ \Phi=(c+ad)^2-2d
+\end{equation}
+であり、$(u,e,d)=(0,2,0)$ である。
+\end{theorem}
+
+\begin{proof}[原始下行の三つの正常形]
+定数target座標で $\ell=(1,0,0)$ とし、$\theta=df/f$ と置く。
+水平式は
+\[
+ \ell\Omega=-\ell\theta,\qquad dQ=\Omega^tQ+Q\Omega
+\]
+である。
+補題\ref{lem:product-tangent-constant-line-factorization}で $u=0$ とすると、
+$Q$ の下 $2\times2$ ブロックは $\eta mm^t$、$\eta\ne0$ は定数、
+$m=(m_1,m_2)^t$ は原始列で次数一以下となる。
+第一行を $(A_q,B_q,C_q)$ とすれば
+\[
+ B_qm_2-C_qm_1=w\in\CC^*
+\]
+である。従って $m_1,m_2$ はアフィン底上に共通零点を持たない。
+
+$m$ が非定数なら、その二つの一次式の一次部分は独立でない。
+独立なら二本のアフィン直線に共通点があるからである。
+共通零点がないことから、二成分の定数線型結合の一つは非零定数となる。
+従って最後の二target座標の定数変換で $m=(1,h)^t$、
+$h$ は定数項のない非零一次式とできる。
+式\eqref{eq:product-tangent-linear-metric-source-actions}のsource変換と定数target変換により、
+$h=a$ または $b$ にできる。
+$m$ が定数の場合も含め、全入力は
+\[
+ m=(1,0)^t,\qquad (1,a)^t,\qquad (1,b)^t
+\]
+に覆われる。いずれの操作もsource依存のtarget座標変更を使わない。
+下ブロックの水平式と $\eta\in\CC^*$ から、$M$ を $\Omega$ の下ブロックとして
+$d(m^t)=m^tM$ が従う。
+\end{proof}
+
+\begin{proof}[定数下行は定数二次形式に限る]
+$m=(1,0)^t$ の場合、定数target変換と二次形式の定数倍により
+\[
+ Q=\begin{pmatrix}A_q&B_q&1\\B_q&1&0\\1&0&0\end{pmatrix},\qquad
+ \Omega=\begin{pmatrix}-\theta&0&0\\\alpha&0&0\\\delta&\varepsilon&\theta\end{pmatrix}
+\]
+と書ける。平坦性の $(1,0)$、$(2,1)$ 成分は
+\[
+ d(f\alpha)=d(f\varepsilon)=0
+\]
+である。各成分の分子は全大域source射影場の係数対である。
+射影場 $(P,R)$ の発散 $P_a+R_b$ が零なら、その二次の放射項は消える。
+従って閉形式 $f\alpha,f\varepsilon$ は次数一以下であり、
+次数二以下の多項式 $p,q$ を用いて $f\alpha=dp$、$f\varepsilon=dq$ と書ける。
+
+二次形式の $(0,1)$ 成分の水平式は
+\[
+ dB_q=-B_q\theta+\alpha+\varepsilon
+\]
+なので $fB_q=p+q+\text{定数}$ である。
+$\deg f=2$ より $B_q$ は定数に限られる。
+定数target変換で $B_q=0$ とすれば、$\varepsilon=-\alpha$、
+$\delta=(dA_q+2A_q\theta)/2$ となる。
+この成分が大域混合項を与えるためには
+\begin{equation}\label{eq:product-constant-line-zero-top-field}
+ \left(-\frac{f(A_q)_b+2A_q}{2},\,
+       \frac{f(A_q)_a-4aA_q}{2}\right)
+\end{equation}
+が大域source射影場の係数対でなければならない。
+
+$A_q$ の次数を $j\ge2$ と仮定し、その最高次斉次部分を $A_j$ とする。
+式\eqref{eq:product-constant-line-zero-top-field}の次数 $j+1>2$ の項から
+$(A_j)_b=0$、$a(A_j)_a+4A_j=0$ を得る。
+従って $A_j$ は $a^j$ の定数倍で、$(j+4)A_j=0$ となり矛盾する。
+$j=1$ の場合は $A_q=\alpha_0a+\beta_0b+\gamma_0$ と書く。
+第二係数の $a^2$ 成分が $-5\alpha_0/2$ なので $\alpha_0=0$、
+二次項が放射型である条件が $\beta_0/2=-2\beta_0$ なので $\beta_0=0$ となる。
+結局 $A_q$ も定数であり、$e=0$ に戻る。
+従って正次数の本節の入力にはこの場合は存在しない。
+\end{proof}
+
+\begin{proof}[二つの非定数下行と全Jacobi条件]
+$\Omega=(V\,da-U\,db)/f$ と書く。
+固定直線の水平式から $U$ の第一行は $(1,0,0)$、$V$ の第一行は $(2a,0,0)$ である。
+下行の水平式は
+\begin{equation}\label{eq:product-constant-line-zero-lower-equations}
+ m^tU_{\rm low}=-f(m^t)_b,\qquad
+ m^tV_{\rm low}=f(m^t)_a
+\end{equation}
+である。
+
+$m=(1,b)^t$ とし、$g=U_{21}$、$h=V_{21}$ と置くと、
+跡零条件と式\eqref{eq:product-constant-line-zero-lower-equations}から
+\[
+ U_{12}=a^2-b^2g,\qquad V_{12}=2ab-b^2h
+\]
+となる。$g,h$ は多項式なので、前者の $a^2$ 係数は一、後者の $ab$ 係数は二である。
+大域source射影場の二次部分ではこの二係数は等しくなければならず、矛盾する。
+
+$m=(1,a)^t$ なら同じ計算で
+\[
+ U_{12}=a-a^2g,\qquad V_{12}=b+a^2-a^2h
+\]
+を得る。両係数の次数が二以下であることから $g,h$ は定数である。
+第二係数に $a^2$ 項がないことと放射型条件から $h=1,g=0$ となる。
+従って全線型解は
+\begin{equation}\label{eq:product-constant-line-zero-six-functions}
+ U=\begin{pmatrix}1&0&0\\P&0&a\\R&0&-1\end{pmatrix},\qquad
+ V=\begin{pmatrix}2a&0&0\\Q_1&-a&b\\S&1&-a\end{pmatrix}
+\end{equation}
+であり、$(P,Q_1)$、$(R,S)$ は任意の大域source射影場の係数対である。
+これは全六十四混合係数から得られる十六自由係数の全線型解である。
+
+平坦性の残る二式は
+\[
+ f(P_a+(Q_1)_b)-aP+bR-aS=0,\qquad
+ f(R_a+S_b)+P-aR+S=0.
+\]
+全係数を比較すると、自由係数 $\lambda_1,\ldots,\lambda_6$ によって
+\begin{equation}\label{eq:product-constant-line-zero-flat-parameters}
+ \begin{split}
+ P&=\lambda_1a+\lambda_4b-\lambda_3,\qquad
+ Q_1=\lambda_5a-(2\lambda_1+\lambda_6)b+\lambda_2,\\
+ R&=\lambda_4a/3+\lambda_1+\lambda_6,\qquad
+ S=\lambda_6a-2\lambda_4b/3+\lambda_3
+ \end{split}
+\end{equation}
+と書ける場合だけが残る。
+次に第二純粋係数 $B_{\rm pure}$ の全十係数を保持して全Jacobi式を課す。
+その係数イデアルは正確に
+\begin{equation}\label{eq:product-constant-line-zero-Jacobi-ideal}
+ \lambda_1+\lambda_6/3=0,\qquad
+ \lambda_3+\lambda_5/3=0,\qquad \lambda_4=0,\qquad
+ B_{\rm pure}=2(d-\lambda_6/3)^2
+\end{equation}
+で生成される。最後の等式は十個の係数等式を意味する。
+ここでは係数の非零性を仮定した除算は行っていない。
+上の全線型解、平坦性イデアルの十個の線型生成元、
+式\eqref{eq:product-constant-line-zero-Jacobi-ideal}とのイデアル等号を
+\nolinkurl{computations/check_product_trivial_tangent_constant_line_zero.py} が厳密に検算する。
+
+定数target平行移動 $c\mapsto c-\lambda_5/3$、$d\mapsto d-\lambda_6/3$ を施し、
+$p=\lambda_2$ と置く。全解は
+\[
+ U_p=\begin{pmatrix}1&0&0\\0&0&a\\0&0&-1\end{pmatrix},\qquad
+ V_p=\begin{pmatrix}2a&0&0\\p&-a&b\\0&1&-a\end{pmatrix},\qquad
+ B_{\rm pure}=2d^2
+\]
+となり、そのPfaffianと二次形式は
+\[
+ \Phi_p=(c+ad)^2-2pd,\qquad
+ Q_p=\begin{pmatrix}0&0&-p\\0&1&a\\-p&a&a^2\end{pmatrix},\qquad
+ \det Q_p=-p^2
+\]
+である。滑らかな水平二次曲線という仮定から $p\ne0$ を要する。
+定数target尺度変更 $(c,d)\mapsto(c/p,d/p)$ は全六係数について $p$ を一に移す。
+$Q_p$ は成分に一を含むので原始で、$a^2$ 成分により次数は正確に二である。
+これで必要な全入力を尽くした。
+\end{proof}
+
+\begin{proof}[正常形の実現]
+式\eqref{eq:product-rankfour-double-normal}の混合部分は
+\begin{align*}
+ &-\partial_a\wedge(c\partial_c+2d\partial_d)
+ +(a\partial_a+b\partial_b)\wedge d\partial_c\\
+ &\hspace{12mm}-3a\partial_b\wedge(c\partial_c+d\partial_d)
+ +\partial_b\wedge(\partial_c+c\partial_d)
+\end{align*}
+なので大域的である。
+\[
+ N=\begin{pmatrix}
+ 1&0&0\\a&f&af\\-a^2/2&-af&-bf
+ \end{pmatrix},\qquad F(z)=-z_0(2z_0z_2+z_1^2)
+\]
+とすると、直接の行列恒等式により
+\[
+ \det N=-f^3,\qquad
+ \Omega=(V_1\,da-U_1\,db)/f=(N^{-1}dN)_0,\qquad
+ \frac{F(Ny)}{\det N}=\frac{(c+ad)^2-2d}{f}
+\]
+を得る。従って全Jacobi式、自明射影モノドロミー、指定した接線付き水平二次曲線が成立する。
+$\det Q=-1$、$\ell\operatorname{adj}(Q)\ell^t=0$ も直接確認できる。
+さらに $(V_1-2aU_1)|_{b=a^2}$ の $(1,0)$ 成分は一なので非対数的である。
+Pfaffianは非零であり、一般Poisson階数は四である。
+これで定理\ref{thm:product-tangent-constant-line-zero}の逆向きも示された。
+\end{proof}
+
+\begin{theorem}[一般階数四の二つの十五次元横断二重成分]
+\label{thm:product-rankfour-double-components}
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+$\zeta_y$ を $\zeta_x$ の因子交換とする。
+\[
+ \mathcal N_x^{(4)}=\overline{G\cdot\zeta_x},\qquad
+ \mathcal N_y^{(4)}=\overline{G\cdot\zeta_y}
+\]
+は、全Poisson概型の被約化の互いに異なる十五次元既約成分である。
+一般Poisson階数は四、一般混合階数は四であり、前出の四十六成分とも異なる。
+全Poisson概型の各標準点での完備局所環は
+\begin{equation}\label{eq:product-rankfour-double-completion}
+ \widehat{\mathcal O}_{\operatorname{Pois},\zeta_x}\simeq
+ \widehat{\mathcal O}_{\operatorname{Pois},\zeta_y}\simeq
+ \CC[[t_1,\ldots,t_{15},z]]/(z^2)
+\end{equation}
+である。特に各成分に沿う全概型の一般横断構造は二重点である。
+\end{theorem}
+
+\begin{proof}[接空間、実際の軌道、二次障害の整数証明書]
+全大域双ベクトルの八十四次元空間で $\zeta_x$ を考える。
+全Jacobi微分を $J:\CC^{84}\to\CC^{160}$、
+十六群方向の軌道微分を $D:\CC^{16}\to\CC^{84}$ とする。
+次の整数係数の大域双ベクトル $\Delta$ を取る。
+\begin{equation}\label{eq:product-rankfour-double-transverse-vector}
+ \begin{split}
+ (\Delta^{ab},\Delta^{ac},\Delta^{ad})
+ &=(-16b^2,-3a+48bc,-16ac+48bd-14),\\
+ (\Delta^{bc},\Delta^{bd},\Delta^{cd})
+ &=(33b,-27a-16bc,32c^2).
+ \end{split}
+\end{equation}
+その八十四座標列も $\Delta$ と書き、$q=\operatorname{Jac}(\Delta)$ の百六十座標列とする。
+整数恒等式と非零小行列式は
+\[
+ J[D\mid\Delta]=0,
+ \qquad
+ \begin{array}{c|c|c}
+ \text{行列}&\text{有理数上の階数}&\text{非零小行列式 mod }101\\\hline
+ J&68&91\\
+ D&15&4\\
+ {[D\mid\Delta]}&16&37\\
+ {[J\mid q]}&69&10
+ \end{array}
+\]
+となる。checkerは各行列を全係数から再生成し、表示した小行列式と
+独立な有理数上の階数計算をともに検証する。
+軌道微分の核には、実際に構造を保つ場
+\[
+ -\partial_a-2a\partial_b+d\partial_c
+\]
+がある。従って $\operatorname{rank}D\le15$ はこの明示関係からも分かる。
+一方 $[D\mid\Delta]$ の階数十六と整数包含から $\operatorname{rank}J\le68$ であり、
+上の小行列式が反対の不等式を与える。
+従って $\Delta$ は軌道外の唯一の接方向を張る。
+最後の小行列式は
+\begin{equation}\label{eq:product-rankfour-double-obstruction}
+ \operatorname{Jac}(\Delta)\notin\operatorname{im}J
+\end{equation}
+を証明する。これは接空間の余剰次元だけによる判定ではなく、
+軌道外方向の二次変形が実際に妨げられることの証明書である。
+\end{proof}
+
+\begin{proof}[形式的横断切片と全完備局所環]
+$G\cdot\zeta_x$ の接空間に横断し、$\Delta$ を接方向に含む
+六十九次元のアフィン線型切片 $S$ を取る。
+$G$ の単位元の近傍では、軌道へ接写像が同型に写る十五方向を選び、
+それらを接空間とする十五次元の形式的部分多様体 $Z\subset G$ を取る。
+作用写像
+\[
+ Z\times S\longrightarrow H^0(\textstyle\bigwedge^2T_{\PP^2\times\PP^2})
+\]
+の接写像は同型なので、形式的逆関数定理により標準点で形式的同型となる。
+Schouten括弧の $G$ 同変性により、Jacobi方程式の引き戻しイデアルは
+$Z\times(S\cap\operatorname{Pois})$ のイデアルに正確に一致する。
+従ってこの積分解は非被約構造を含む概型の分解である。
+安定化群の簡約性や別のslice定理は仮定していない。
+
+$S$ 上のJacobi微分は階数六十八である。
+独立な線型部分を持つ六十八個の方程式を形式的に解けば、
+残る完備局所環は $\CC[[z]]/I$ と書ける。
+ここで $z$ の接方向を $\Delta$ としてよく、$I\subset(z^2)$ である。
+二次までの変形を $\zeta_x+z\Delta+z^2\eta+O(z^3)$ と書くと、
+Jacobi式の二次項は
+\[
+ J\eta+\operatorname{Jac}(\Delta)
+\]
+である。式\eqref{eq:product-rankfour-double-obstruction}によりこれは消せない。
+従って $I$ の一つの元は非零の二次係数を持ち、
+一変数の形式冪級数環では $I=(z^2)$ となる。
+十五個の実際の群方向を戻すことで、式\eqref{eq:product-rankfour-double-completion}を得る。
+因子交換は全Poisson概型の自己同型なので、$\zeta_y$ でも同じ完備局所環である。
+\end{proof}
+
+\begin{proof}[成分性、一般二重構造、相異性]
+上の完備局所環の被約局所次元は十五で、局所的な既約成分は一つである。
+実際の $G$ 軌道の次元も十五なので、その既約な閉包は全Poisson概型の既約成分となる。
+軌道はその閉包の開稠密部分であり、同じ完備局所環が軌道上の全点で成立する。
+従って一般横断二重構造も得られる。
+なお、$s\ne0$ に対する
+\[
+ (a,b,c,d)\longmapsto(sa,s^2b,s^{-1}c,s^{-2}d)
+\]
+は $\zeta_x$ を $s\zeta_x$ に移すので、全体の非零スカラー倍も同じ $G$ 軌道に含まれる。
+全六十四混合係数の行列の階数は四であり、一般混合階数は四である。
+Pfaffian非零から一般Poisson階数は四となる。
+
+前出の四十六成分のうち、十五次元のものは
+定理\ref{thm:product-double-flag-component}の $\mathcal X$ だけである。
+それ以外は次元が十六以上なので、新成分とは等しくない。
+$\mathcal X$ の一般混合階数は六であるのに対し、
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ の全点では混合階数が四以下である。
+後者は行列の小行列式で定義される閉条件なので、$\mathcal X$ とも異なる。
+
+最後に二つの新成分を区別する。
+$\zeta_x$ の第一純粋曲線は被約な滑らかな二次曲線とその接線であり、
+第二純粋係数の同次化は $2y_0y_2^2$ である。
+零または非被約三次式である条件は閉じている。
+実際、非零の非被約三次式は $\ell^2m$ であり、対応する射影パラメーター空間の像は閉じている。
+従って $\mathcal N_y^{(4)}$ の第一純粋係数は全て零または非被約であるが、
+$\zeta_x$ の第一純粋係数はそうでない。
+ゆえに $\mathcal N_x^{(4)}\ne\mathcal N_y^{(4)}$ である。
+\end{proof}
+
+\begin{remark}[二重構造の検証範囲]
+本節のcheckerは全係数消去、正常形への全六係数同定、有理枠、
+全八十四座標でのJacobi・群軌道・二次障害、整数包含と四つの非零小行列式を検証する。
+一般係数の正常化、定数下行の次数排除、形式的積分解からの完備局所環、
+成分性と相異性は本文の数学的証明による。
+二次障害を持つ $\Delta$ 自身を実際のPoisson変形とは扱わない。
+形式証明器は使用していない。
+\end{remark}

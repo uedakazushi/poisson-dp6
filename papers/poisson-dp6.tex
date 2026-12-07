@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.32. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.33. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.32（研究草稿）}
+\date{2026年12月7日 \quad v0.33（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -35,10 +35,13 @@
 全成分の一般点は滑らかであるが、四次PfaffianはJacobiイデアルの根基に属し、
 イデアル自体には属さないため、全概型は非被約である。
 四次元積 $X=\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を使い、
-少なくとも四十六の被約既約成分を構成して成分性を証明する。
+少なくとも四十八の被約既約成分を構成して成分性を証明する。
 単純正規交叉退化因子を持つ一般階数四の部分は、次元 $20,18,17,17,17$ の五成分で尽くされる。
 さらに二十二次元の二成分について、一般点の完備局所環を
 $\CC[[t_1,\ldots,t_{22},z]]/(z^2)$ と決定する。
+一般階数四にも十五次元の二成分を構成し、その一般点の完備局所環を
+$\CC[[t_1,\ldots,t_{15},z]]/(z^2)$ と決定する。
+従って認定した成分のうち四つに沿って全概型は一般に非被約で、他の四十四成分の一般点は滑らかである。
 共鳴から二十次元二成分と十六次元二成分を得て、
 既知のモノポール構成を含む十九次元成分では一般混合テンソル階数が八となる。
 双次数 $(1,1)$ の因子上で消える全構造を余因子行列の八つの二次式で記述し、
@@ -140,8 +143,10 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 動く重複行を持つ定数単純行は $\mathcal D_x$ へ帰属する。両一次行は存在しない。
 従って、一方の純粋零曲線が滑らかな二次曲線と割線である全Poisson構造を、
 階数・モノドロミー・水平残余の重複度の追加仮定なしに既知成分へ帰属させる。
-接線sourceの接線付き水平二次曲線残余では、定数二次形式を全帰属し、
-非定数の場合を次数三以下の十六個の必要入力へ還元する。
+接線sourceの接線付き水平二次曲線残余では、定数および一次二次形式を全帰属し、
+定数水平直線の場合も全て分類する。
+零付値の定数直線から、前述の十五次元の一般横断二重成分を得る。
+残る必要入力は、二次形式の次数二、水平直線の次数一、行列式付値 $u=0,1,3$ の三つに限られる。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
 節点・尖点残余の非零接続を原始展開次数二から四へ還元した上で、
 次数二・四の全入力を帰属または排除する。
@@ -416,7 +421,13 @@ $\mathcal A_{MM},\mathcal B_x,\mathcal H_x$ へ帰属させる。
 定理\ref{thm:product-order-two-constant-simple-row}は単純行が定数の分岐も尽くす。
 その中の構造 $\xi$ は、全Jacobi微分の階数六十九と実際の軌道微分の階数十五を持つ。
 定理\ref{thm:product-double-flag-component}が、その軌道閉包を十五次元成分 $\mathcal X$ と認定する。
-他の四十五成分との相異性は次元から従い、成分数の下界は四十六となる。
+十六次元以上の四十五成分との相異性は次元から従う。
+定理\ref{thm:product-rankfour-double-components}は、混合階数四の十五次元成分
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ を構成する。
+軌道次元十五に対して接空間は十六次元であり、唯一の軌道外方向に非零の二次障害がある。
+全Jacobi微分と実際の群作用の整数証明書を用い、全完備局所環を
+$\CC[[t_1,\ldots,t_{15},z]]/(z^2)$ と決定する。
+混合階数と非被約純粋三次式の閉条件が成分の相異性を与え、成分数の下界は四十八となる。
 命題\ref{prop:product-double-flag-linear-model}は、代表 $\xi$ を定義する $\PP^2\times\PP^2$ の $\mathbb A^4$ チャートを
 四次元可解Lie代数の線型Lie--Poisson構造へ多項式座標変換で同定する。
 定理\ref{thm:product-order-two-both-linear-exhaustive}は、両原始行が一次の最後の分岐を
@@ -444,7 +455,17 @@ $\mathcal H_x\cup\mathcal T_x\cup\mathcal D_y^{\rm res}$ へ帰属させる。
 残る接線付き二次曲線残余は、二次形式の行列式付値 $u=0,1,3,4$ と有限次数の水平式へ還元する。
 定理\ref{thm:product-trivial-tangent-constant-metric}は定数二次形式を全帰属し、
 その第二純粋成分零の唯一正常形には、既知対数型への実際のPoisson変形を与える。
-非定数二次形式の十六個の必要次数入力の全解は未完である。
+定理\ref{thm:product-trivial-tangent-linear-metric-exhaustive}と
+定理\ref{thm:product-trivial-tangent-linear-determinant-exhaustive}は、一次二次形式の六入力を尽くす。
+定数行列式の場合は $\mathcal V_x$ または $\mathcal J$、行列式が二次曲線の式である場合は
+$\mathcal H_x$ に入り、それぞれの不要な直線次数は存在しない。
+命題\ref{prop:product-tangent-degree-two-J-family}は二次水平直線を持つ全一径数族を
+一つの $G$ 軌道へ同定し、実際のPoisson変形で $\mathcal J$ への帰属とその滑らか性を示す。
+定数水平直線は補題\ref{lem:product-tangent-constant-line-factorization}で下二次形式を階数一に分解し、
+奇数付値、零付値、付値四を各々全分類する。
+この場合は $\mathcal T_x,\mathcal N_x^{(4)},\mathcal H_x$ に帰属する型だけが残る。
+系\ref{cor:product-conic-line-refined-remainder}により、未解決の必要入力は
+$(e,d,u)=(2,1,0),(2,1,1),(2,1,3)$ の三つである。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2184,7 +2205,7 @@ $(z_1z_2,z_1z_3,z_2z_3)$であり、これは
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の四十六成分が全てかを判定する。
+系\ref{cor:product-components}の四十八成分が全てかを判定する。
 SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
 全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
 さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
@@ -2236,9 +2257,13 @@ $J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
 従って定理\ref{thm:product-secant-pure-exhaustive}により、
 割線付き二次曲線を一方の純粋零曲線に持つ全構造は処理済みである。
 この純粋曲線型の未知点は、接線source・自明モノドロミー・接線付き水平二次曲線に限られる。
-その定数二次形式も全帰属済みであり、残るのは
-命題\ref{prop:product-trivial-tangent-residual-finite-input}の十六個の必要入力である。
-まず一次二次形式を定数合同で規格化し、接線条件と全六十四混合係数の水平式を解く。
+その定数および一次二次形式と定数水平直線は全分類済みであり、
+零付値・二次二次形式の定数直線からは一般階数四の新しい横断二重成分
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ を得た。
+残るのは系\ref{cor:product-conic-line-refined-remainder}の
+$(e,d,u)=(2,1,0),(2,1,1),(2,1,3)$ の三つの必要入力である。
+まず原始一次水平行の係数階数と基点の位置を区別し、
+接線条件と全六十四混合係数の水平式を解く。
 この有限係数系と、他の純粋曲線型・共鳴対称性切片が次の核心である。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
