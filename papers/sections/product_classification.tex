@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.40. 四次元積の現在の成分分類と変形論。
+% 2026-12-08 / v0.41. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1310,7 +1310,7 @@ $(u,e,d)=(0,2,1),(1,2,1),(3,2,1)$ の三入力である。
 零または三つの一次式の積である。一次因子の重複を許す。
 従って残る非零純粋零曲線の型は、三角形、相異なる共点三直線、
 二重直線と別線、三重直線の四つである。
-これは残る全入力の実現や、認定済み七十成分の尽性を主張するものではない。
+これは残る全入力の実現や、認定済み七十二成分の尽性を主張するものではない。
 \end{corollary}
 \begin{proof}
 階数二以下は系\ref{cor:product-all-ranktwo-membership}で既知成分へ入る。
@@ -1329,15 +1329,17 @@ $(u,e,d)=(0,2,1),(1,2,1),(3,2,1)$ の三入力である。
 \input{sections/product_triangle_resonant_crossings}
 \input{sections/product_triangle_zero_obstruction}
 \input{sections/product_triangle_affine_boundaries}
+\input{sections/product_triangle_minimal_affine}
 \input{sections/product_doubleline_regular}
 \input{sections/product_doubleline_triangular}
 \input{sections/product_doubleline_minimal}
 \input{sections/product_doubleline_kernel_completion}
 \input{sections/product_doubleline_image_completion}
+\input{sections/product_doubleline_log_affine}
 
-\begin{corollary}[少なくとも七十の成分]
+\begin{corollary}[少なくとも七十二の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の七十の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の七十二の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1380,15 +1382,17 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の七十の相
 \mathcal K^\triangle&1&16&4\\
 \mathcal P_x^\triangle,\mathcal P_y^\triangle&2&16&5\\
 \mathcal Q_x^\triangle,\mathcal Q_y^\triangle&2&16&5\\
-\mathcal I_x,\mathcal I_y&2&17&4
+\mathcal I_x,\mathcal I_y&2&17&4\\
+\mathcal B^\triangle&1&17&5\\
+\mathcal D^\triangle&1&16&5
 \end{array}
 \]
 $\mathcal N_x,\mathcal N_y,\mathcal N_x^{\mathrm{ham}},\mathcal N_y^{\mathrm{ham}},
 \mathcal N_x^{(4)},\mathcal N_y^{(4)}$ の一般点で全概型は二重構造を持ち、
-他の六十四成分の一般点は滑らかである。
+他の六十六成分の一般点は滑らかである。
 一般の点ごとの階数は $\mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},
 \mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、
-残る六十二成分で四である。
+残る六十四成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1435,7 +1439,7 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
 定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
-十六次元以上の六十七成分とは次元によって区別される。
+十六次元以上の六十九成分とは次元によって区別される。
 定理\ref{thm:product-rankfour-double-components}の
 $\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
 一般混合階数四によって $\mathcal X$ と異なる。
@@ -1470,10 +1474,14 @@ $\mathcal Q_x^\triangle,\mathcal Q_y^\triangle$ は、三境界の法線行列�
 純粋係数比により $\mathcal P^\triangle$ の対とも異なる。
 定理\ref{thm:product-common-kernel-concurrent-component}の
 $\mathcal C_{\mathrm{conc}}$ は、一般混合階数八により他の十八次元成分と異なる。
-これで七十成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-triangle-minimal-affine-components}の
+$\mathcal B^\triangle,\mathcal D^\triangle$ は一般混合階数五を持つ。
+前者は既出の十七次元成分と混合階数で異なり、後者は既出の十六次元・混合階数五成分と
+三角形純粋係数比で異なる。両者はそれぞれ因子交換で不変である。
+これで七十二成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この七十成分が全成分を尽くすことは未証明である。
+この七十二成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は

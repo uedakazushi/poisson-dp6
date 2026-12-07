@@ -1,0 +1,258 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.41. 最小定数境界から生じる二つのBorel支持成分。
+
+\subsection{最小定数境界と混合階数五の二成分}
+\label{sec:product-triangle-minimal-affine}
+
+前節の片側アフィン入力
+\eqref{eq:product-triangle-regular-affine-input}において、
+定数境界 $Q$ が最小冪零である場合を調べる。
+この切片には、十七次元の二パラメーター成分と、
+十六次元の稠密軌道成分が現れる。
+本節の結論は二つの成分の認証であり、最小 $Q$ の全切片の尽性ではない。
+
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ として
+\begin{align}
+ \Phi_{t,s,r}
+  &=\bigl(ab,\ ac,\ tad+rc-srb,\ sbc-c^2,\ bd-cd,\ (1-s)cd\bigr),
+       \label{eq:product-triangle-borel-family}\\
+ \Psi_{r,v}
+  &=\bigl(ab,\ ac-vbcd,\ 3ad-vbd^2+rc,
+                  -2bc-c^2,\ -bd-cd,\ cd\bigr)
+       \label{eq:product-triangle-borel-resonant-family}
+\end{align}
+と置く。全パラメーターを複素数全体で動かし、零値も許す。
+
+\begin{theorem}[最小定数境界から生じる二つの成分]
+\label{thm:product-triangle-minimal-affine-components}
+次の二つは、全Poisson概型の相異なる被約既約成分であり、
+本節以前の成分とも異なる。
+\[
+ \mathcal B^\triangle
+   =\overline{(G\times\CC^*)\cdot
+                     \{\Phi_{t,s,r}:(t,s,r)\in\mathbb A^3\}},
+ \qquad
+ \mathcal D^\triangle
+   =\overline{(G\times\CC^*)\cdot\Psi_{1,1}}.
+\]
+$\mathcal B^\triangle$ は十七次元、$\mathcal D^\triangle$ は十六次元であり、
+両者は一般点で全Poisson概型の滑らかな点を与える。
+両者の一般混合階数は五、一般Poisson階数は四で、
+両純粋零曲線は三角形である。
+二つの成分はそれぞれ因子交換で不変である。
+また、全ての $\Psi_{r,v}$ が $\mathcal D^\triangle$ に属し、
+$\mathcal D^\triangle$ は $G\times\CC^*$ の稠密開軌道を持つ。
+\end{theorem}
+
+\begin{proof}[構成と成分性]
+$D_t$ を式\eqref{eq:product-triangle-minimal-gradings}の対角行列とする。
+族 $\Phi$ は式\eqref{eq:product-triangle-regular-affine-input}において
+\begin{equation}\label{eq:product-triangle-borel-matrices}
+ \begin{gathered}
+ A_0=-D_t,\qquad
+ H=\operatorname{diag}\left(-\frac{s+1}{3},\frac{2s-1}{3},
+                                     \frac{2-s}{3}\right),\\
+ Q=E_{01},\qquad P=rE_{21},\qquad R=-srE_{20},\qquad
+ B=(1-s)cd
+ \end{gathered}
+\end{equation}
+としたものである。
+族 $\Psi$ は
+\begin{equation}\label{eq:product-triangle-borel-resonant-matrices}
+ A_0=-D_3,\quad H=\operatorname{diag}(1,-1,0),\quad
+ Q=E_{01},\quad P=rE_{21},\quad R=vE_{02},\quad B=cd
+\end{equation}
+である。いずれも全パラメーターについて六行列・六三次式、
+または全四Jacobi係数への直接代入によりPoisson条件を満たす。
+この表示に現れる第一因子の場は
+\[
+ a\partial_a,\ b\partial_b,\ \partial_a,\ \partial_b,\ b\partial_a
+\]
+の五つだけであるから、全族の混合階数は五以下である。
+両一般支持は五次元Borel部分代数となる。
+
+$\Phi$ のPfaffianは
+\begin{equation}\label{eq:product-triangle-borel-pfaffian}
+ \operatorname{Pf}(\Phi_{t,s,r})
+   =c(sb-c)\bigl(ad(t-1)-r(sb-c)\bigr)
+\end{equation}
+であり、$(t,s,r)=(4,2,1)$、$(a,b,c,d)=(1,1,1,1)$ で値二を取る。
+$\Psi_{1,1}$ のPfaffianは同じ座標点で値 $-8$ を取る。
+従って二つの族は一般Poisson階数四を持つ。
+
+整数八十四座標で、全Jacobi微分を $J$、
+十六群方向・全体尺度・表示されたパラメーター方向の実微分を $D$ と書く。
+次の厳密有理数計算を得る。
+\[
+\begin{array}{c|c|c|c|c|c|c}
+ \text{点}&\operatorname{rank}J&\operatorname{rank}D
+ &\dim G\pi&\dim(G\times\CC^*)\pi
+ &\operatorname{rank}R_\pi&\text{小行列式 }(J,D,R_\pi)\bmod101\\\hline
+ \Phi_{4,2,1}&67&17&14&15&5&(62,13,87)\\
+ \Psi_{1,1}&68&16&15&16&5&(81,43,5)
+\end{array}
+\]
+さらに整数行列等式 $JD=0$ を確認する。
+ここで $R_\pi$ は八行八列の混合係数行列であり、
+$D$ の各列は実際の大域Poisson族を微分したものである。
+従って掃引族の次元下界は、それぞれ全接空間の次元十七、十六に一致する。
+二点の全局所環は正則となり、その各々を通る唯一の成分が上の二つの閉包である。
+混合階数五の下界も示されたので、先の上界と合わせて一般混合階数は五となる。
+
+$\Psi$ の全パラメーター空間と $G\times\CC^*$ は既約である。
+その像の閉包は滑らかな点 $\Psi_{1,1}$ を通るので、
+同点を通る唯一の成分 $\mathcal D^\triangle$ に含まれる。
+従って零値を含む全 $\Psi_{r,v}$ が同成分へ帰属する。
+また $\Psi_{1,1}$ の尺度を含む軌道は既に十六次元であり、
+その軌道が同成分の稠密開部分を与える。
+\end{proof}
+
+\begin{proof}[因子交換不変性]
+$\iota$ を二因子の交換とする。
+$\iota_*\Phi_{t,s,r}$ に対し、第一因子の同次座標を
+$(x_0,x_1,x_2)\mapsto(x_1,x_2,x_0)$、第二因子を
+$(y_0,y_1,y_2)\mapsto(y_2,y_0,y_1)$ と置換し、
+全体を $(1-s)^{-1}$ 倍し、最後に $b\mapsto(s-1)b$ とする。
+$s\ne1$ では結果が正確に
+\begin{equation}\label{eq:product-triangle-borel-exchange}
+ \Phi_{\frac{s+t-2}{s-1},\,\frac{s}{s-1},\,\frac{r}{s-1}}
+\end{equation}
+となる。従って稠密開部分の像が $\mathcal B^\triangle$ 内にあり、
+閉包を取れば $\iota_*\mathcal B^\triangle=\mathcal B^\triangle$ を得る。
+
+$\iota_*\Psi_{1,v}$ に対して、両因子で同次座標の第零成分と第一成分を交換し、
+全体を $-1$ 倍すると $\Psi_{1,v}$ 自身に戻る。
+特に滑らかな点 $\Psi_{1,1}$ の尺度を含む軌道が因子交換で保たれるので、
+その閉包 $\mathcal D^\triangle$ も交換不変である。
+これらは全六係数での有理式恒等式であり、支持空間だけの同定ではない。
+\end{proof}
+
+\begin{proof}[既出成分との相異性]
+二つの新成分は次元が異なるので互いに異なる。
+本節以前の十七次元成分の一般混合階数は一、三、四、八のいずれかであり、
+従って一般混合階数五の $\mathcal B^\triangle$ とは一致しない。
+
+$\mathcal D^\triangle$ と比較すべき十六次元・一般混合階数五の既出成分は
+$\mathcal P_x^\triangle,\mathcal P_y^\triangle,
+\mathcal Q_x^\triangle,\mathcal Q_y^\triangle$ だけである。
+これらはそれぞれ尺度を含む稠密開軌道を持つ。
+両純粋零曲線が三角形である点において、各々を座標三角形へ移す。
+座標三角形を保つ射影変換は対角変換と座標置換からなり、
+三角形のPoisson係数を符号を除き保つ。
+従って二つの純粋係数の比は、全体尺度を除いた後、符号を除き軌道不変である。
+$\mathcal D^\triangle$ の稠密軌道におけるこの比は一であり、
+上の四成分の稠密軌道では絶対符号を除き $1/2$ または二である。
+もし二つの成分が一致すれば稠密開軌道が交わり同一軌道になるが、
+この不変量が異なるため不可能である。
+これで既出全成分との相異性が従う。
+\end{proof}
+
+\begin{proposition}[共通像入力の三角形変形との同定]
+\label{prop:product-triangle-borel-image-bridge}
+次の大域Poisson族を考える。
+\[
+ \Theta_{h,k}
+ =\left(ab,\ \frac{h+1}{2}ac+\frac{b-d}{4},\ ad,
+                bc-kcd,\ kbd-kd^2,\ (k-1)cd\right).
+\]
+$k\ne0$ において射影変換 $(a,b,c,d)\mapsto(a,b/k,d,c)$ は
+$\Theta_{h,k}$ を $\Phi_{(h+1)/2,k,-1/4}$ へ移す。
+従って全 $\Theta_{h,k}$ は $\mathcal B^\triangle$ に属する。
+\end{proposition}
+\begin{proof}
+六係数の直接変換で恒等式を得る。$k=0$ の点については、
+全 $h,k$ に対する多項式族と成分の閉性を用いる。
+\end{proof}
+
+\begin{proposition}[対角grading部分の全係数還元]
+\label{prop:product-triangle-minimal-affine-diagonal}
+$Q=E_{01}$、$A_0=-D_t$、$H=\operatorname{diag}(h,k,-h-k)$ とする。
+$P,R,B$ の全係数を残したPoisson条件は、次の表示と十八式に必要十分である。
+\begin{equation}\label{eq:product-triangle-minimal-affine-diagonal-normal}
+ \begin{aligned}
+ P&=pE_{01}+qE_{02}+rE_{21},\\
+ R&=xE_{01}+yE_{02}+q(1-2h-k)E_{12}-r(1+h+2k)E_{20},\\
+ B&=-(h+2k)cd+f d^3+gcd^2+jc^3.
+ \end{aligned}
+\end{equation}
+ここで全パラメーターは任意の複素数であり、条件は
+\begin{equation}\label{eq:product-triangle-minimal-affine-diagonal-ideal}
+ \begin{aligned}
+ p(h-k-1)&=0,&x(h-k-1)&=0,&y(2h+k-1)&=0,\\
+ q(h+2k-1)(2h+k-1)&=0,&
+ r(h+2k+1)(2h+k+1)&=0,\\
+ j(t-2)&=0,&gt&=0,&f(2t-1)&=0,\\
+ kj&=0,&g(2h+k)&=0,&f(h+k)&=0,\\
+ p(2h+k+t-2)-2gr&=0,&
+ q(3h+3k+t-2)-3fr&=0,\\
+ 3qj(2h+k-1)+x(2h+4k+t-1)&=0,&
+ y(2h+4k+t-1)&=0,\\
+ gr(h+2k+1)&=0,&qg(2h+k-1)&=0,\\
+ q(h-k+t)(2h+k-1)+3fr(h+2k+1)&=0.
+ \end{aligned}
+\end{equation}
+この主張は $t=0,1$ や全係数の零値でも成立する。
+ただし $t=0,1$ で $H$ を非対角にした部分は、この命題の仮定に含めない。
+$t\ne0,1$ の半単純gradingに対しては $[H,A_0]=0$ から $H$ が対角となるので、
+全解がこの表示で覆われる。
+\end{proposition}
+
+\begin{proof}
+$[Q,P]=0$ の全解は
+\[
+ P=u\operatorname{diag}(1,1,-2)+pE_{01}+qE_{02}+rE_{21}
+\]
+である。$[H,P]+[Q,R]=P$ の対角係数を比較すると $u=0$ を得る。
+同式から $R$ の $E_{12},E_{20}$ 係数が表示の値となり、
+残りは $E_{01},E_{02},E_{21}$ と対角成分だけになる。
+$[H,R]=R$ の対角係数により $R$ の対角成分が零となる。
+
+$L_QB=X_H\wedge X_Q$ を全十係数で解くと
+\[
+ B=-(h+2k)cd+f d^3+gcd^2+\ell c^2d+jc^3
+\]
+となる。$L_{A_0}B=0$ の $c^2d$ 係数は $\ell=0$ であり、
+$L_PB-X_{A_0}\wedge X_P+X_Q\wedge X_R=0$ の対応係数から
+$R$ の $E_{21}$ 成分も零となる。
+従って表示\eqref{eq:product-triangle-minimal-affine-diagonal-normal}を得る。
+残る行列式と三次式の係数は、定数係数の線形結合と
+既に得た式の多項式倍を差し引くことにより、正確に
+\eqref{eq:product-triangle-minimal-affine-diagonal-ideal}が生成するイデアルとなる。
+逆に同表示を全六行列・六三次式へ戻すと、十八式のイデアルで全て零となる。
+再現コードは $P$ の四係数、$R$ の八係数、$B$ の十係数を保つ元のイデアルと
+表示後のイデアルの等号を $\mathbb Q$ 上で確認する。
+パラメーターを逆元にする消去は行っていない。
+\end{proof}
+
+\begin{remark}[残る有限分岐の入口]
+$f=g=j=0$ の場合、$p,q,r,x,y$ の各非零性が課すgrading条件は次の通りである。
+\[
+\begin{array}{c|l}
+ \text{非零係数}&\text{許されるgrading}\\\hline
+ p&h=1-t/3,\quad k=-t/3\\
+ q&(h,k)=((1-2t)/3,(1+t)/3)
+       \ \text{または}\ ((1+t)/3,(1-2t)/3)\\
+ r&h=-2k-1\ \text{または}\ 2h+k+1=0\\
+ x&h=(5-t)/6,\quad k=-(t+1)/6\\
+ y&h=(t+3)/6,\quad k=-t/3
+\end{array}
+\]
+複数係数が非零なら対応する条件を同時に課す。
+全係数零の場合も元の十八式に含まれている。
+$r$ の第二分岐が $\mathcal B^\triangle$ の族を与え、
+$r,y$ の同時非零分岐 $(t,h,k)=(3,1,-1)$ が
+$\mathcal D^\triangle$ の族を与える。
+他の共鳴分岐の全帰属、重複固有値gradingの非対角中心化部分、
+および非半単純gradingは引き続き扱う必要がある。
+この表を成分の個数表とは解釈しない。
+\end{remark}
+
+\paragraph{再現と未解決範囲。}
+\nolinkurl{computations/check_product_triangle_minimal_affine.py}
+は全パラメーターのJacobi恒等式、大域八十四座標、
+全Jacobi微分・実族微分・混合行列の有理数上の階数、
+二つの因子交換恒等式、共通像変形との同定、および対角gradingの全係数イデアルの等号を再現する。
+\texttt{--certificates} は小行列式の行・列を出力する。
+最小 $Q$ のgrading $A_0$ には非半単純な型もあり、
+一般の $P,R,H,B$ を上の二族だけで覆ったとは主張しない。
+全帰属には、零枝と共鳴枝を保持した残余方程式の解決が必要である。
