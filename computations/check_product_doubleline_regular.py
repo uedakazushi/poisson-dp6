@@ -1,6 +1,6 @@
 """The regular-nilpotent double-line chart and its two reduced branches.
 
-2026-12-07 / v0.36. Python 3 + SymPy.
+2026-12-07 / v0.37. Python 3 + SymPy.
 All 64 mixed and ten second-pure coefficients are retained before the stated
 constant conjugacies. The m7 != 0 chart is normalized to m7=-1.
 The quotient ideal is computed by reversible rational row operations and
@@ -249,7 +249,7 @@ def minus_membership():
 
 
 def plus_research_direction():
-    """An exact compatible conic pencil; membership is deliberately unclaimed."""
+    """Exact compatible direction used to prove the entire plus branch lies in J."""
     entries = {
         1: -s.Rational(1, 2), 2: 1, 7: -2, 12: -1, 14: -1, 15: -2,
         16: 2, 20: -2, 22: -2, 23: -1, 24: 1, 26: s.Rational(1, 2),
@@ -259,6 +259,98 @@ def plus_research_direction():
         74: 1, 76: -1, 81: -1, 82: 1}
     return engine.sum_objects((coefficient, engine.BASIS[i])
                               for i, coefficient in entries.items())
+
+
+def plus_membership():
+    """A certified J point on the pencil, then all nonzero r by one G orbit."""
+    point = dictionary(pi_matrix(*normal_family(1, 1)))
+    delta = plus_research_direction()
+    delta_coordinates = engine.coordinates(delta)
+    delta_rule = dict(zip(base.xs, delta_coordinates[10:74]))
+    displayed_U = s.Matrix([
+        [-2*a*a+b/2-s.Rational(1, 2), -2*a, 2*a*a+b/2],
+        [-2*a*b-a, 0, 2*a*b-a],
+        [-2*a*a+3*b/2, -2*a, 2*a*a-b/2+s.Rational(1, 2)]])
+    displayed_V = s.Matrix([
+        [-2*a*b, -b, 2*a*b],
+        [-2*b*b-2*b+1, 2*a, 2*b*b-2*b],
+        [-2*a*b+2*a, 1-b, 2*a*b-2*a]])
+    base.zero(base.U.subs(delta_rule)-displayed_U)
+    base.zero(base.V.subs(delta_rule)-displayed_V)
+    assert not engine.jacobi(delta) and not engine.jacobi_derivative(point, delta)
+    t = s.symbols('t')
+    family = engine.sum_objects([(1, point), (t, delta)])
+    def expression(poly):
+        return s.expand(sum(co*s.prod(z**k for z, k in zip(base.coords, mon))
+                            for mon, co in poly.items()))
+    six = [expression(family.get(ij, {})) for ij in engine.PAIRS]
+    assert s.expand(six[0]-a-t*(b*b-b/2-2*a*a)) == 0
+    assert s.expand(six[5]-(d-1)*(t*c*c-c*(d-1)-t*(d+1))) == 0
+    sample = s.zeros(4)
+    for ij, coefficient in zip(engine.PAIRS, six):
+        sample[ij], sample[ij[::-1]] = 2*coefficient.subs(t, 1), -2*coefficient.subs(t, 1)
+    rank_certificate(sample, 65, 81)
+    assert s.Matrix(8, 8, engine.coordinates(dictionary(sample))[10:74]).rank() == 8
+    L = 4*a*c+8*a-4*b*c+b*d-5*b-1
+    Q = (c-2*a*(d-1))**2-2*(b*(d-1)-1)*(b*(d-1)-d)
+    pf = s.expand(six[0]*six[5]-six[1]*six[4]+six[2]*six[3])
+    assert s.expand(pf.subs(t, 1)+L*Q/2) == 0
+    # Constant changes of the two projective planes identify t=1 with the
+    # certified family of product_trivial_conic_linear_line, parameter s0.
+    target = s.zeros(4)
+    for ij, coefficient in zip(engine.PAIRS, six):
+        target[ij], target[ij[::-1]] = coefficient.subs(t, 1), -coefficient.subs(t, 1)
+    coordinates = engine.coordinates(dictionary(target))
+    U = base.U.subs(dict(zip(base.xs, coordinates[10:74])))
+    V = base.V.subs(dict(zip(base.xs, coordinates[10:74])))
+    rt = s.sqrt(2)
+    aa, bb = s.symbols('aa bb')
+    source_a = 4*(b-s.Rational(1, 4)+rt*(a-s.Rational(1, 4)))
+    source_b = -4*(b-s.Rational(1, 4)-rt*(a-s.Rational(1, 4)))
+    inverse = {a: s.Rational(1, 4)+rt*(aa+bb)/16,
+               b: s.Rational(1, 4)+(aa-bb)/8}
+    T = s.Matrix([
+        [-s.Rational(1, 4), 0, s.Rational(1, 4)],
+        [-s.Rational(5, 8)+rt/2, -s.Rational(1, 2)+rt/4, s.Rational(1, 8)],
+        [s.Rational(5, 8)+rt/2, s.Rational(1, 2)+rt/4, -s.Rational(1, 8)]])
+    assert s.simplify(T.det()-rt/16) == 0
+    source_D = s.Matrix([source_a, source_b]).jacobian([a, b])
+    assert s.simplify(source_D.det()+32*rt) == 0
+    scale = 1/(2*rt)
+    pure_a = (scale*source_D.det()*target[0, 1]).subs(inverse, simultaneous=True)
+    assert s.simplify(pure_a-aa*bb+1) == 0
+    Up = (scale*T*(source_D[0, 0]*U+source_D[0, 1]*V)*T.inv()).subs(
+        inverse, simultaneous=True).applyfunc(s.simplify)
+    Vp = (scale*T*(source_D[1, 0]*U+source_D[1, 1]*V)*T.inv()).subs(
+        inverse, simultaneous=True).applyfunc(s.simplify)
+    s0 = (rt-1)/2
+    h0 = s.Rational(1, 4)
+    assert s.simplify(s0*(s0+1)-h0) == 0
+    expected_U = s.Matrix([
+        [-aa*(s0+1), 0, 1],
+        [aa*bb*h0+s0+2, aa, -bb*s0],
+        [-aa*aa*h0, 0, aa*s0]])
+    expected_V = s.Matrix([
+        [-bb*s0, -1, 0],
+        [bb*bb*h0, bb*(s0+1), 0],
+        [-aa*bb*h0+s0-1, -aa*(s0+1), -bb]])
+    assert all(s.simplify(q) == 0 for q in Up-expected_U)
+    assert all(s.simplify(q) == 0 for q in Vp-expected_V)
+    Y = s.Matrix([1, c, d])
+    forward_y, inverse_y = T*Y, T.inv()*Y
+    pure_b = s.cancel(scale*T.det()*target[2, 3]/forward_y[0]**3).subs(
+        {c: inverse_y[1]/inverse_y[0], d: inverse_y[2]/inverse_y[0]},
+        simultaneous=True)
+    assert s.simplify(pure_b+c*d+h0) == 0
+
+    # Every nonzero r is equivalent to r=1; retain the full symbolic identity.
+    lam = s.symbols('lam', nonzero=True)
+    diagonal = s.diag(lam**3, lam**2, 1/lam, 1/lam**2)
+    inverse = {a: a/lam**3, b: b/lam**2, c: c*lam, d: d*lam**2}
+    moved = (diagonal*pi_matrix(*normal_family(1))*diagonal.T/lam**2).applyfunc(
+        lambda q: s.cancel(q.subs(inverse, simultaneous=True)))
+    base.zero(moved-pi_matrix(*normal_family(1, r/lam**2)))
+    print('Plus branch: compatible pencil, exact constant identification with J, Jacobi65/minor81, all-r scaling: PASS', flush=True)
 
 
 def research_inputs():
@@ -298,27 +390,6 @@ def research_inputs():
     assert list(actual) == list(expected)
     print('Common point: five transverse directions and second obstruction x4*(x0,x2,x3): PASS', flush=True)
 
-    point = dictionary(pi_matrix(*normal_family(1, 1)))
-    delta = plus_research_direction()
-    assert not engine.jacobi(delta) and not engine.jacobi_derivative(point, delta)
-    t = s.symbols('t')
-    family = engine.sum_objects([(1, point), (t, delta)])
-    def expression(poly):
-        return s.expand(sum(co*s.prod(z**k for z, k in zip(base.coords, mon))
-                            for mon, co in poly.items()))
-    six = [expression(family.get(ij, {})) for ij in engine.PAIRS]
-    assert s.expand(six[0]-a-t*(b*b-b/2-2*a*a)) == 0
-    assert s.expand(six[5]-(d-1)*(t*c*c-c*(d-1)-t*(d+1))) == 0
-    sample = s.zeros(4)
-    for ij, coefficient in zip(engine.PAIRS, six):
-        sample[ij], sample[ij[::-1]] = 2*coefficient.subs(t, 1), -2*coefficient.subs(t, 1)
-    rank_certificate(sample, 65, 81)
-    assert s.Matrix(8, 8, engine.coordinates(dictionary(sample))[10:74]).rank() == 8
-    L = 4*a*c+8*a-4*b*c+b*d-5*b-1
-    Q = (c-2*a*(d-1))**2-2*(b*(d-1)-1)*(b*(d-1)-d)
-    pf = s.expand(six[0]*six[5]-six[1]*six[4]+six[2]*six[3])
-    assert s.expand(pf.subs(t, 1)+L*Q/2) == 0
-    print('Plus branch: compatible conic pencil, t1 mixed8/Jacobi65, Pfaffian L*Q; membership remains open: PASS', flush=True)
 
 
 def main(include_research=False):
@@ -326,6 +397,7 @@ def main(include_research=False):
     normalization_checks(U, V, B, variables)
     zero_point_membership()
     minus_membership()
+    plus_membership()
     if include_research:
         research_inputs()
     print('PASS: open regular double-line chart and certified membership assertions.', flush=True)

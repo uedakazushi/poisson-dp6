@@ -1,0 +1,140 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.37. 両純粋成分を零に固定した部分概型の三成分。
+\subsection{純混合部分概型の三成分とSS・Casimir点}
+\label{sec:product-puremixed-components}
+
+全Poisson概型の閉部分概型
+\[
+ \mathcal P_0=\{\pi:A=B=0\}\subset\Pois(\PP^2\times\PP^2)
+\]
+を考える。これは混合係数六十四変数に全Jacobi式を課した概型であり、
+一般Poisson階数を制限していない。
+以下の成分はこの部分概型の成分である。
+全Poisson概型の成分数へ加算するものではない。
+
+左右の固定Cartan部分代数を $\mathfrak t_x,\mathfrak t_y$ とし、
+式\eqref{eq:product-ss-universal-family}の族 $\Pi$ を使って
+\begin{equation}\label{eq:product-puremixed-three-components}
+ \begin{split}
+ \mathcal P^0_2&=\overline{G\cdot(\mathfrak t_x\otimes\mathfrak t_y)},\\
+ \mathcal P^0_4&=\overline{G\cdot
+       \{\Pi(\lambda,\kappa,\mu,0,0,w):\lambda,\kappa,\mu,w\in\CC\}},\\
+ \mathcal P^0_8&=\overline{(G\times\CC^*)\cdot\pi_C}
+ \end{split}
+\end{equation}
+と置く。閉包には被約構造を入れる。
+ここで $\pi_C$ は双対Casimir点であり、$L=1+ac+bd$ を用いると
+\begin{equation}\label{eq:product-puremixed-incidence}
+ \pi_C=L\bigl((1+ac)\partial_a\wedge\partial_c
+       +ad\partial_a\wedge\partial_d
+       +bc\partial_b\wedge\partial_c
+       +(1+bd)\partial_b\wedge\partial_d\bigr)
+\end{equation}
+である。添字 $2,4,8$ は、それぞれの一般混合階数を表す。
+
+\begin{theorem}[純混合部分概型の三成分]
+\label{thm:product-puremixed-three-components}
+式\eqref{eq:product-puremixed-three-components}の三つの閉集合は、
+$\mathcal P_0$ の相異なる既約成分である。
+次元はそれぞれ十六、十六、九であり、
+$\mathcal P_0$ は各成分の一般点で滑らかである。
+いずれも一般Poisson階数は四である。
+さらに次が成り立つ。
+\begin{enumerate}
+ \item 全ての純混合階数三・一般Poisson階数四の点は
+ $\mathcal P^0_4$ に属する。一般SS点では $\mathcal P_0$ は
+ 十六次元の滑らかな概型であり、通過成分は $\mathcal P^0_4$ だけである。
+ \item $\pi_C$ では $\mathcal P_0$ は九次元の滑らかな概型であり、
+ $G\times\CC^*$ 軌道はその局所的な開集合である。
+ 従って両純粋成分を零に保つ局所変形は、両因子の射影変換と全体尺度で尽くされる。
+\end{enumerate}
+この三成分が $\mathcal P_0$ 全体を尽くすとは主張しない。
+第二項は全Poisson概型におけるCasimir点の局所変形とは異なる。
+\end{theorem}
+
+\begin{proof}
+三つの表示族は既約である。
+Cartanテンソルは左右の場が可換なので全てPoissonである。
+第二族の全Jacobiは $u=v=0$ により零であり、
+第三族の大域性とJacobiも
+式\eqref{eq:product-puremixed-incidence}から直接確認できる。
+
+固定した八十四基底の全Jacobi微分を $J$ とする。
+純混合部分概型のJacobi微分 $J_0$ は、
+左右の純粋三次式の二十列を除いた $160\times64$ 行列である。
+実際の表示族のパラメーター方向と十六群方向からなる行列も
+純混合の六十四行に制限し、$D_0$ と書く。
+第三族ではパラメーター方向を尺度方向 $\pi_C$ 一つとする。
+各方向で純粋部分は恒等的に零なので、この制限は正当である。
+
+Cartanの検算点は
+\[
+ p_2=2(a\partial_a)\wedge(c\partial_c)
+ +3(a\partial_a)\wedge(d\partial_d)
+ +5(b\partial_b)\wedge(c\partial_c)
+ +7(b\partial_b)\wedge(d\partial_d).
+\]
+第二族では $p_4=\Pi(2,3,5,0,0,7)$ と
+$p_{\mathrm{ss}}=\Pi(2,3,5,0,0,0)$ を取る。
+以下は有理数上の厳密な階数と、非零小行列式である。
+\[
+\begin{array}{c|cc|cc}
+ \text{点}&\operatorname{rank}J_0&\operatorname{rank}D_0
+ &\det J_{0,\mathrm{minor}}\bmod101&\det D_{0,\mathrm{minor}}\bmod101\\\hline
+ p_2&48&16&59&37\\
+ p_4&48&16&64&42\\
+ p_{\mathrm{ss}}&48&16&35&71\\
+ \pi_C&55&9&100&97
+\end{array}
+\]
+整数恒等式 $J_0D_0=0$ と階数の和が六十四になることにより、
+実族の像の局所次元と全接空間次元が一致する。
+従って各点の $\mathcal P_0$ の局所環は正則で、
+対応する掃引閉包はその点を通る唯一の既約成分である。
+混合階数は $p_2,p_4,\pi_C$ でそれぞれ二、四、八である。
+前二者は同次元で一般混合階数が異なるため相異なり、
+第三は次元が異なるので前二者と相異なる。
+
+一般Poisson階数四も確認する。
+Cartanの場合のPfaffianは非零な定数倍の $abcd$ である。
+第二族では
+\[
+ \operatorname{Pf}\Pi(\lambda,\kappa,\mu,0,0,w)
+ =-bd(\kappa+wbd)(\lambda ac+\mu bd),
+\]
+第三族では $\operatorname{Pf}\pi_C=-L^3$ である。
+いずれも表示した検算点で恒等的に零ではない。
+
+SS型の全点は、定理\ref{thm:product-puremixed-ss-components}の射影剪断により
+$w=0$ の第二族の閉包に属する。
+定理\ref{thm:product-puremixed-three-common-closure}から
+混合階数三・一般Poisson階数四の全点が $\mathcal P^0_4$ に属する。
+$p_{\mathrm{ss}}$ の相補証明書と階数の開条件により、
+SS層の非空開集合で $\mathcal P_0$ は滑らか十六次元となる。
+
+最後に $\pi_C$ の $G$ 軌道次元は八であり、
+尺度を加えた実微分の階数は九である。
+従って $G\times\CC^*$ 軌道と $\mathcal P_0$ の接空間は
+$\pi_C$ で一致する。群軌道は局所閉で、同じ九次元の成分に稠密であるから開となる。
+その開軌道上では全ての局所変形が群作用と尺度で記述される。
+形式的には、九次元の群作用の局所切片から得る写像は
+接空間同型を持つ滑らかな九次元形式概型の同型である。
+\end{proof}
+
+\begin{remark}[全概型と固定pure部分概型]
+一般SS点の全Poisson局所環は
+$\CC[[t_1,\ldots,t_{16},r,s]]/(rs)$ であるが、
+両pureを零に固定した部分概型は上の滑らかな十六次元概型となる。
+また、Casimir点の全接空間は二十九次元であるのに対し、
+両pureを零に固定した接空間は九次元である。
+この差により、固定pureでの局所剛性と
+全Poisson変形における複数成分・高次障害は両立する。
+全概型のCasimir点の完備局所環をここで決定したわけではない。
+\end{remark}
+
+\paragraph{再現。}
+\nolinkurl{computations/check_product_puremixed_components.py}
+が全表示族のJacobi、純混合性、Pfaffian、全四組の相補証明書を再生成する。
+\texttt{--certificates} は小行列式の行・列を表示する。
+混合階数四以上の全帰属、三つの表示成分の全境界、
+および $\mathcal P_0$ 全体の尽性は別の課題である。

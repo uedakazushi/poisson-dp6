@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.36. 二重直線の正則冪零境界における全係数切片。
+% 2026-12-07 / v0.37. 二重直線の正則冪零境界における全係数切片。
 \subsection{二重直線の正則冪零境界と二つの正常族}
 \label{sec:product-doubleline-regular}
 
@@ -179,6 +179,11 @@ $(-|\nu|,-\nu_1,\ldots,-\nu_n)$ の辞書式順序である。
 全パラメーターで大域Poisson構造であり、一般の点ごとの階数は四である。
 $\sigma=-1$ は式\eqref{eq:product-doubleline-regular-chart-ring}の $x=0$、
 $\sigma=1$ は $y=0$ に対応する。
+さらに全ての $r$ について
+\[
+ \rho_r^-\in\mathcal C,\qquad \rho_r^+\in\mathcal J.
+\]
+従ってこの開切片の全閉点は $\mathcal C\cup\mathcal J$ に属する。
 \end{theorem}
 \begin{proof}
 source変換 $(a,b)\mapsto(a,b+ha)$ と
@@ -203,6 +208,8 @@ $h=-w/2$ とすれば $w'=0$ となり、
 従って必要条件だけでなく十分性も成立する。
 さらに $(a,b)=(0,0)$ でPfaffianは $c^2-2d$ となるので、
 全ての $r,\sigma$ で一般階数は四である。
+成分帰属は命題\ref{prop:product-doubleline-regular-minus-membership}と
+命題\ref{prop:product-doubleline-regular-plus-membership}で示す。
 \end{proof}
 
 \begin{proposition}[二枝の共通点と三次接続成分]
@@ -308,12 +315,122 @@ $r$ 方向と尺度を加えた実微分の階数は十六である。
 固定純粋成分の表示族を十七次元の新成分と数えてはいない。
 \end{proof}
 
+\begin{proposition}[正符号族の三次接続成分への全帰属]
+\label{prop:product-doubleline-regular-plus-membership}
+全ての $r$ について $\rho_r^+\in\mathcal J$ である。
+$r\ne0$ の点は $G\times\CC^*$ の一つの軌道に属する。
+\end{proposition}
+\begin{proof}
+次の大域双ベクトルを取る。
+\[
+ \delta_+=
+ (b^2-b/2-2a^2)\partial_a\wedge\partial_b+
+ \partial_a\wedge v_{U_\delta}+
+ \partial_b\wedge v_{V_\delta}+
+ (d-1)(c^2-d-1)\partial_c\wedge\partial_d,
+\]
+\begin{equation}\label{eq:product-doubleline-plus-direction}
+ \begin{gathered}
+ U_\delta=\begin{pmatrix}
+ -2a^2+b/2-1/2&-2a&2a^2+b/2\\
+ -2ab-a&0&2ab-a\\
+ -2a^2+3b/2&-2a&2a^2-b/2+1/2
+ \end{pmatrix},\\[2pt]
+ V_\delta=\begin{pmatrix}
+ -2ab&-b&2ab\\
+ -2b^2-2b+1&2a&2b^2-2b\\
+ -2ab+2a&1-b&2ab-2a
+ \end{pmatrix}.
+ \end{gathered}
+\end{equation}
+全係数恒等式
+$[\rho_1^+,\delta_+]=[\delta_+,\delta_+]=0$
+により $\rho_1^++t\delta_+$ は実Poisson pencilである。
+その純粋成分は
+\[
+ A_t=a+t(b^2-b/2-2a^2),\qquad
+ B_t=(d-1)\bigl(tc^2-c(d-1)-t(d+1)\bigr).
+\]
+$t=1$ の点を $\eta$ と置く。
+
+$k=\sqrt2$ とし、定数の両因子射影変換 $g$ を
+\begin{equation}\label{eq:product-doubleline-plus-conic-identification}
+ \begin{gathered}
+ \alpha=4\bigl(b-\tfrac14+k(a-\tfrac14)\bigr),\qquad
+ \beta=-4\bigl(b-\tfrac14-k(a-\tfrac14)\bigr),\\
+ [y'_0:y'_1:y'_2]=[T(y_0,y_1,y_2)^t],\qquad
+ T=\begin{pmatrix}
+ -1/4&0&1/4\\
+ -5/8+k/2&-1/2+k/4&1/8\\
+ 5/8+k/2&1/2+k/4&-1/8
+ \end{pmatrix}
+ \end{gathered}
+\end{equation}
+で与える。sourceのJacobianは $-32k$、$\det T=k/16$ なので、
+両方とも可逆である。
+$s=(k-1)/2$ と置くと、全六係数の恒等式
+\begin{equation}\label{eq:product-doubleline-plus-J-identity}
+ \frac1{2k}g_*\eta=\pi_s
+\end{equation}
+が成り立つ。右辺は
+式\eqref{eq:product-trivial-conic-linear-line-matrices}の族であり、
+第一純粋成分を $\alpha\beta-1$ と読む。
+実際、source逆変換は
+\[
+ a=\frac14+\frac{k(\alpha+\beta)}{16},\qquad
+ b=\frac14+\frac{\alpha-\beta}{8},
+\]
+で、変換後の純粋成分はそれぞれ
+$\alpha\beta-1$ と $-c'd'-1/4$ となる。
+混合行列は
+\[
+ \frac1{2k}T(\alpha_aU_\eta+\alpha_bV_\eta)T^{-1},\qquad
+ \frac1{2k}T(\beta_aU_\eta+\beta_bV_\eta)T^{-1}
+\]
+へ上の逆変換を代入したものに等しい。
+これを展開すると、同式の $s=(k-1)/2$、$s(s+1)=1/4$ の行列に一致する。
+ここで使ったtarget変換はsourceに依存しない。
+定理\ref{thm:product-trivial-conic-linear-line-exhaustive}により
+$\eta\in\mathcal J$ を得る。
+
+$2\eta$ を八十四大域基底で整数化すると、
+全Jacobi微分の六十五次小行列式は $81\bmod101$ であり、
+有理数上の階数も六十五である。
+$\dim\mathcal J=19$ と合わせて $\eta$ は全Poisson概型の滑らかな点で、
+唯一の通過成分は $\mathcal J$ である。
+従って上の既約なPoisson pencilは全て $\mathcal J$ に含まれ、
+$\rho_1^+\in\mathcal J$ となる。
+
+最後に、$\lambda\ne0$ に対し
+\[
+ g_\lambda:(a,b;c,d)\longmapsto
+ (\lambda^3a,\lambda^2b;c/\lambda,d/\lambda^2)
+\]
+と置く。全パラメーターの全六係数で
+\begin{equation}\label{eq:product-doubleline-plus-r-scaling}
+ \lambda^{-2}(g_\lambda)_*\rho_r^+
+ =\rho_{r/\lambda^2}^+
+\end{equation}
+が成り立つ。$r\ne0$ なら $\lambda^2=r$ を選べるので、
+これらは $\rho_1^+$ と同じ $G\times\CC^*$ 軌道に属する。
+$\mathcal J$ の閉性から $r=0$ も含めて結論を得る。
+
+\nolinkurl{check_product_doubleline_regular.py} の既定実行は、
+$\delta_+$ の全大域係数、二つのSchouten恒等式、
+式\eqref{eq:product-doubleline-plus-J-identity}の
+$\mathbb Q(\sqrt2)$ 上の全六係数一致、
+Jacobi階数と小行列式、
+式\eqref{eq:product-doubleline-plus-r-scaling}の記号恒等式を再生成する。
+共通点 $\rho_0\in\mathcal J\cap\mathcal C$ での一意性は使っていない。
+\end{proof}
+
 \begin{proposition}[閉じた $m_7=0$ 入力の三角化]
 \label{prop:product-doubleline-regular-closed-flag}
 正則冪零正常化の後で $m_7=0$ となる全閉点では、
 $U,V$ は同じ定数旗を保存する。
 上で固定した基底では両方とも下三角行列となる。
-その全解と成分帰属はまだ主張しない。
+全閉点の有限正常族への還元は
+定理\ref{thm:product-doubleline-triangular-closed}で与える。
 \end{proposition}
 \begin{proof}
 三十二変数の段階で、$a=0$ における行列は
@@ -341,11 +458,11 @@ $m_{47}^2=0$ から $m_{47}=0$ を使ったのは閉点の主張であり、
 
 \begin{remark}[適用範囲]
 本節の全係数尽性は、正則冪零正常化後の $m_7\ne0$ 開部分についてのものである。
-正符号族 $\rho_r^+$ の全パラメーターの成分帰属は未完であり、
-$\rho_0\in\mathcal J$ だけから全族の $\mathcal J$ 帰属は結論しない。
-共通点は $\mathcal C$ にも属するため、そこで通過成分の一意性を使えないからである。
-$m_7=0$ の三角化後の全帰属、境界像が階数一の冪零だけからなる場合、
-および $U_0=0$ の対数枝は別の入力である。
+二つの正常族の全成分帰属は上で証明した。
+$m_7=0$ の全閉点の正常族は
+定理\ref{thm:product-doubleline-triangular-closed}を参照し、
+その成分帰属はそこで明示した範囲に限る。
+境界像が階数一の冪零だけからなる場合、および $U_0=0$ の対数枝は別の入力である。
 式\eqref{eq:product-doubleline-regular-chart-ring}の
 $(x^2y,xy^2)$ は二枝の交差に埋込み構造を持つが、
 第一純粋三次の変形を許した全Poisson概型の局所環にはそのまま移せない。
@@ -361,30 +478,9 @@ $\rho_0$ の全Jacobi微分の階数は六十四、$G$ 軌道は十五次元で�
 となる。これは二次障害の決定であり、
 その零集合を実際の局所枝や全局所環と同一視していない。
 
-また $\rho_1^+$ には実Poisson pencil $\rho_1^++t\delta_+$ があり、
-その二つの純粋式は
-\[
- A_t=a+t(b^2-b/2-2a^2),\qquad
- B_t=(d-1)\bigl(tc^2-c(d-1)-t(d+1)\bigr)
-\]
-である。$t=1$ の混合階数は八、
-全Jacobi微分は階数六十五であるが、
-Pfaffianは
-\[
- -\frac12 LQ,\qquad
- L=4ac+8a-4bc+bd-5b-1,
-\]
-\[
- Q=(c-2a(d-1))^2
-   -2\bigl(b(d-1)-1\bigr)\bigl(b(d-1)-d\bigr)
-\]
-と分かれる。
-従って被約既約な水平残余の定理をこの点へ適用していない。
-成分帰属は未決である。
-五横断方向と $\delta_+$ の全八十四基底座標は
-\nolinkurl{check_product_doubleline_regular.py} の
-\texttt{research\_inputs} と
-\texttt{plus\_research\_direction} に固定してあり、
-\texttt{--research-inputs} で全Jacobiと二次障害を再生成する。
+五横断方向の全八十四基底座標は、再現コードの関数
+\texttt{research\_inputs} に固定してある。
+\nolinkurl{check_product_doubleline_regular.py} に
+\texttt{--research-inputs} を指定して全Jacobiと二次障害を再生成する。
 探索pickleを必要としない。
 \end{remark}

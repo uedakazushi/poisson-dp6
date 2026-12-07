@@ -1,0 +1,266 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.37. 一境界非対数の二次元行列束と四つの新成分。
+
+\subsection{三角形の一境界非対数型と混合階数四の四成分}
+\label{sec:product-triangle-one-boundary}
+
+第一純粋係数を $ab$ とし、第一因子の三境界のうち
+$a=0$ だけが非対数的である場合を扱う。
+式\eqref{eq:product-triangle-UV}の記号では
+$M_3=M_5=M_6=M_7=0$ である。
+$A_0=M_0$、$H=M_1$、$P=M_2$、$Q=M_4$ と置くと
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-UV}
+ U=aA_0+P+bQ,\qquad V=bH,\qquad (P,Q)\ne(0,0).
+\end{equation}
+ここで $A_0$ は行列であり、第一純粋係数 $ab$ と区別する。
+以下の $L_M B$ は第二純粋双ベクトルに対するLie微分を意味する。
+三角形の全係数系から、必要十分条件は
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-equations}
+ \begin{gathered}
+ [H,A_0]=0,\qquad [H,P]=P,\qquad [H,Q]=Q,\\
+ L_{A_0}B=L_HB=0,\qquad
+ L_PB=X_{A_0}\wedge X_P,\qquad
+ L_QB=(X_{A_0}-X_H)\wedge X_Q
+ \end{gathered}
+\end{equation}
+となる。特に $W=\langle P,Q\rangle$ は $\operatorname{ad}H$ の固有値一の空間に含まれる。
+行列束の抽象的な基底変更をsourceの座標変換とはみなさず、
+順序付き対 $(P,Q)$ の全係数をこの式で保持する。
+
+次の二つの一パラメーター族を定義する。
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-four-families}
+ \begin{gathered}
+ A_x=\operatorname{diag}\left(x,\tfrac13-x,-\tfrac13\right),\quad
+ H_{\rm r}=\operatorname{diag}(1,0,-1),\quad
+ H_{\rm k}=\operatorname{diag}\left(\tfrac13,\tfrac13,-\tfrac23\right),\\
+ \rho_x:\quad
+ (A_0,H,P,Q,B)=
+ \left(A_x,H_{\rm r},E_{12},E_{01},(x+\tfrac13)cd\right),\\
+ \lambda_x:\quad
+ (A_0,H,P,Q,B)=
+ \left(A_x,H_{\rm k},E_{02},E_{12},(x-\tfrac23)cd\right).
+ \end{gathered}
+\end{equation}
+いずれも式\eqref{eq:product-triangle-one-boundary-UV}から六係数を定める。
+全 $x\in\CC$ を含めて
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-four-closures}
+ \begin{split}
+ \mathcal Y_y^{\triangle,4}
+ &=\overline{(G\times\CC^*)\cdot\{\rho_x:x\in\CC\}},\qquad
+ \mathcal Y_x^{\triangle,4}=\iota(\mathcal Y_y^{\triangle,4}),\\
+ \mathcal L_x^\triangle
+ &=\overline{(G\times\CC^*)\cdot\{\lambda_x:x\in\CC\}},\qquad
+ \mathcal L_y^\triangle=\iota(\mathcal L_x^\triangle)
+ \end{split}
+\end{equation}
+と置く。$\mathcal Y$ の添字は非Lieとなる支持の因子を表す。
+$\mathcal L_x^\triangle$ の添字は、導来二平面が共通像を持つ支持の因子を表す。
+$\mathcal L_{CT},\mathcal L_{TC}$ とは異なる記号である。
+
+\begin{theorem}[一境界非対数型からの四成分]
+\label{thm:product-triangle-one-boundary-components}
+式\eqref{eq:product-triangle-one-boundary-four-closures}の四つの閉包は、
+全Poisson概型の相異なる十六次元既約成分であり、既出の成分とも相異なる。
+一般混合階数は四、一般Poisson階数は四で、全概型の一般点は滑らかである。
+一般の両純粋零曲線は三角形である。
+因子交換は各表示対を交換する。
+\end{theorem}
+
+\begin{proof}[普遍族と支持]
+両族を式\eqref{eq:product-triangle-one-boundary-equations}へ代入すると
+全パラメーターで成立する。全混合項は大域射影場の外積であり、大域性も従う。
+六係数を明示すると
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-six}
+ \begin{aligned}
+ \rho_x={}&\bigl(ab,\ a(\tfrac13-2x)c+d-bc^2,
+      -a(x+\tfrac13)d-bcd,\ -bc,\ -2bd,\ (x+\tfrac13)cd\bigr),\\
+ \lambda_x={}&\bigl(ab,\ a(\tfrac13-2x)c-cd+bd,
+      -a(x+\tfrac13)d-d^2,\ 0,\ -bd,\ (x-\tfrac23)cd\bigr).
+ \end{aligned}
+\end{equation}
+六係数の順序は $(ab,ac,ad,bc,bd,cd)$ である。
+Pfaffianはそれぞれ
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-pfaffians}
+ \Phi_{\rho_x}=bd\bigl((\tfrac43-2x)ac+2d-bc^2\bigr),\qquad
+ \Phi_{\lambda_x}=-bd\bigl((x+\tfrac13)ac+cd-bd\bigr)
+\end{equation}
+なので、全 $x$ で一般Poisson階数四である。
+
+一般 $x$ で左右の混合支持は四次元となる。
+$\mathfrak t\subset\mathfrak{sl}_3$ を対角Cartan部分代数とすると、
+両族の左支持および二つの右支持は、それぞれ
+\[
+ \mathfrak t+\langle E_{10},E_{12}\rangle,\qquad
+ \mathfrak t+\langle E_{01},E_{12}\rangle,\qquad
+ \mathfrak t+\langle E_{02},E_{12}\rangle
+\]
+である。第二の空間だけは $[E_{01},E_{12}]=E_{02}$ を含まないので非Lieである。
+他の二空間はLie部分代数であり、その導来部分代数は表示の二平面である。
+左の導来二平面は共通像 $\CC e_1$ を持ち、共通核も一次元である。
+最後の導来二平面は共通核 $\langle e_0,e_1\rangle$ を持ち、像の和は二次元である。
+これらは定数射影共役で保たれる性質である。
+\end{proof}
+
+\begin{proof}[成分性と相異性]
+整数点 $3\rho_2$、$3\lambda_2$ における全八十四係数のJacobi微分を $J$ とする。
+実際の十六の群作用方向、$x$ 方向、スカラー方向を並べた行列を $D$ とすると、
+整数等式 $JD=0$ および次の証明書を得る。
+\[
+ \begin{array}{c|cc|cc}
+ &\operatorname{rank}_{\mathbb Q}J&\det J_{\rm minor}\pmod {101}
+ &\operatorname{rank}_{\mathbb Q}D&\det D_{\rm minor}\pmod {101}\\\hline
+ 3\rho_2&68&51&16&18\\
+ 3\lambda_2&68&31&16&18
+ \end{array}
+\]
+両点で $G$ 軌道微分の階数は十四、スカラーを加えると十五、
+さらに実パラメーター方向を加えると十六となる。
+掃引閉包は既約であり、その次元の下界十六が全接空間次元十六と一致するため、
+各点は全概型の滑らかな十六次元点で、掃引閉包は既約成分である。
+因子交換にも同じ結論が従う。
+
+混合階数四の開集合上で支持はGrassmann多様体への正則写像として回収できる。
+支持のLie閉性から、$\mathcal Y_x^{\triangle,4}$ と
+$\mathcal Y_y^{\triangle,4}$ は互いに異なり、両Lie支持の
+$\mathcal L_x^\triangle,\mathcal L_y^\triangle$ とも異なる。
+導来空間が二次元である開集合では導来二平面も正則に回収でき、
+その像の和が一次元以下である条件は閉である。
+上の共通像・共通核の相違から $\mathcal L_x^\triangle\ne\mathcal L_y^\triangle$ となる。
+
+既出の十六次元成分のうち一般混合階数四なのは
+$\mathcal D_x,\mathcal D_y$ だけである。
+その一般点では一方の純粋三次式が滑らかな二次曲線と直線の積となる。
+新四成分では両純粋三次式が三一次式の積または零であるという閉条件を満たすので、
+これらとも一致しない。他の既出成分とは次元または一般混合階数が異なる。
+\end{proof}
+
+\begin{theorem}[二次元境界行列束と正則一次元行列束の尽性]
+\label{thm:product-triangle-one-boundary-exhaustive}
+式\eqref{eq:product-triangle-one-boundary-UV}の一般Poisson階数四の構造を考える。
+$\dim W=2$、または $W$ が正則冪零行列を含むなら、
+定数射影変換と双ベクトル全体の非零スカラー倍により、次の族で覆われる。
+\begin{enumerate}
+ \item 式\eqref{eq:product-triangle-one-boundary-four-families}の
+ $\rho_x$ または $\lambda_x$。
+ \item $N=E_{01}+E_{12}$ として、
+ \begin{equation}
+  \label{eq:product-triangle-one-boundary-conic-families}
+  \begin{aligned}
+  \sigma_p:\ &(A_0,H,P,Q,B)
+   =\left(\tfrac13H_{\rm r},H_{\rm r},pE_{01}+E_{12},E_{01},
+                 \tfrac23cd-\tfrac p3c^3\right),\quad p\ne0,\\
+  \tau_x:\ &(A_0,H,P,Q,B)
+   =\left(xH_{\rm r},H_{\rm r},N,0,2xcd-xc^3\right),\quad x\in\CC.
+  \end{aligned}
+ \end{equation}
+ \item 式\eqref{eq:product-triangle-nonlie-family}の既知族 $\pi_t$。
+\end{enumerate}
+第二項は定理\ref{thm:product-conic-line-pure-exhaustive}と閉性により既知成分へ帰属する。
+第三項は $\mathcal Y_y^\triangle$ に属する。
+従ってこの範囲では全構造の成分帰属が得られる。
+この表示は同じ族内の軌道を一意化する主張ではない。
+\end{theorem}
+
+\begin{proof}[正則元を含む場合]
+$[H,R]=R$ を満たす正則冪零元を $R=N$ に共役する。
+すると $H=H_{\rm r}+uN+vN^2$ であり、
+$\exp(uN+\tfrac v2N^2)$ による共役は $N$ を保って $H$ を $H_{\rm r}$ にする。
+従って $[H,A_0]=0$ と $P,Q\in\ker(\operatorname{ad}H-1)$ より
+\[
+ A_0=\operatorname{diag}(x,y,-x-y),\qquad
+ P=pE_{01}+qE_{12},\quad Q=rE_{01}+sE_{12}.
+\]
+$L_HB=0$ の全十係数解は $B=kcd+\ell c^3$ である。
+残る全条件は正確に
+\begin{equation}
+ \label{eq:product-triangle-one-boundary-regular-five}
+ \begin{gathered}
+ \ell y=0,\qquad p(k+x+2y)+3\ell q=0,\qquad q(k-2x-y)=0,\\
+ r(k+x+2y-1)+3\ell s=0,\qquad s(k-2x-y+2)=0
+ \end{gathered}
+\end{equation}
+となる。第三式に $s$、第五式に $q$ を掛けて引くと $qs=0$ を得る。
+正則元を含むため $(q,s)\ne(0,0)$ である。
+二つの対数境界を交換する $(a,b)\mapsto(a/b,1/b)$ と全体の $-1$ 倍は
+\[
+ (A_0,H,P,Q,B)\longmapsto(H-A_0,H,-Q,-P,-B)
+\]
+を与える。従って $q\ne0,s=0$ としてよい。
+
+$\dim W=2$ なら $r\ne0$ であり、全条件は
+\[
+ x+y=\tfrac13,\quad k=2x+y,\quad
+ \ell=-\frac{p}{3q},\quad py=0
+\]
+と同値である。$p=0$ の枝では、targetの対角変換とsourceの対角変換により
+$q=r=1$ とでき、$\rho_x$ を得る。
+$p\ne0$ の枝では $y=0,x=1/3$ であり、同じ定数変換で $q=r=1$ とすると
+$\sigma_p$ を得る。この分岐は非零と確認した $q,r$ だけで割っている。
+
+$\dim W=1$ なら $qs=0$ と比例性より、上の境界交換後は $P=N,Q=0$ とできる。
+式\eqref{eq:product-triangle-one-boundary-regular-five}は
+\[
+ k=2x+y,\qquad \ell=-x-y,\qquad y(x+y)=0
+\]
+となる。$y=0$ は $\tau_x$、$x+y=0$ は
+式\eqref{eq:product-triangle-nonlie-family}の $t=-x$ である。
+全枝を保っている。
+
+$p\ne0$ の $\sigma_p$ の第二純粋同次式は
+$y_1(2y_0y_2-py_1^2)/3$、$x\ne0$ の $\tau_x$ では
+$xy_1(2y_0y_2-y_1^2)$ となる。
+括弧内は滑らかな二次曲線で、$y_1=0$ は割線である。
+従って既証の二次曲線と直線の全分類が適用できる。
+既知成分の和集合は有限個の閉集合の和なので、$\tau_0$ も閉性により帰属する。
+\end{proof}
+
+\begin{proof}[全非零元の階数が一の二次元行列束]
+補題\ref{lem:product-triangle-nilpotent-pencil}より共通像または共通核の場合だけである。
+順序付き独立対に対するtargetの定数射影変換により、前者は
+$(P,Q)=(E_{01},E_{02})$、後者は $(E_{02},E_{12})$ とできる。
+これはsource上の任意の $\mathrm{GL}_2$ 作用を用いる操作ではない。
+
+共通像の場合、$[H,P]=P,[H,Q]=Q$ の全解は
+$H=H_{\rm i}+uP+vQ$、$H_{\rm i}=\operatorname{diag}(2/3,-1/3,-1/3)$ である。
+$\exp(uP+vQ)$ による共役で $H=H_{\rm i}$ とする。
+すると
+\[
+ A_0=\begin{pmatrix}x&0&0\\0&y&z\\0&w&-x-y\end{pmatrix},\qquad
+ B=wc^2-(x+2y)cd-zd^2
+\]
+が全解となる。実際 $L_HB=0$ は $B$ を二次同次式に制限し、
+$L_PB=X_{A_0}\wedge X_P$ が表示の三係数を一意に定める。
+残る式は恒等的に成立するが、Pfaffianは恒等的に零である。
+従って一般Poisson階数四ではこの場合は起こらない。
+
+共通核の場合も $H=H_{\rm k}+uP+vQ$ を同様に $H=H_{\rm k}$ にする。
+全未知数を
+\[
+ A_0=\begin{pmatrix}x&z&0\\w&y&0\\0&0&-x-y\end{pmatrix},\qquad
+ B=d(k+\ell c+hc^2)
+\]
+と書く。式\eqref{eq:product-triangle-one-boundary-equations}の全係数イデアルは
+\[
+ (k,h,z,w,\ x+y-\tfrac13,\ \ell+y+\tfrac13)
+\]
+に等しい。これは有理数上のGr\"obner基底の比較、
+または $L_PB,L_QB$ の一次係数を先に解いて直接確認できる。
+従って全解が $\lambda_x$ であり、証明を終える。
+\end{proof}
+
+\paragraph{検算と残る範囲.}
+\nolinkurl{computations/check_product_triangle_one_boundary.py} は
+全grading行列の線型解、全十係数の不変三次式空間、
+式\eqref{eq:product-triangle-one-boundary-regular-five}の全イデアル、
+共通像・共通核の全係数解、普遍Jacobi式とPfaffianを有理数上で確認する。
+新成分について全Jacobi微分と実族微分の厳密有理数階数、整数 $JD=0$、
+非零小行列式を再生成し、\texttt{--certificates} で行・列の添字も表示する。
+ここで得た尽性は、一境界非対数型のうち二次元行列束または正則冪零方向を持つ範囲である。
+最小冪零行列一つが張る一次元境界空間、二境界以上が非対数的な場合、
+および新成分の境界・交叉の全局所概型は未決である。
