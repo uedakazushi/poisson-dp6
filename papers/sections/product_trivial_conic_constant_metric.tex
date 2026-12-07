@@ -1,0 +1,167 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.31. 定数水平二次形式の四入力を因子交換へ還元する。
+\subsection{定数水平二次形式を持つ入力の全帰属}
+\label{sec:product-trivial-conic-constant-metric}
+
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十配分のうち、
+$e=0$ の四配分を扱う。固定した非退化二次形式を保つ混合部分の外積には、
+その二次形式自身が因子として現れる。この事実を用いると、
+第二純粋成分の零の場合を排除した後に、因子交換した対数的分岐の既証分類を適用できる。
+
+\begin{lemma}[直交支持の外積と零純粋成分]
+\label{lem:product-orthogonal-support-zero-pure}
+$q(y)=y^tQy$ を第二射影平面上の定数係数の非退化二次形式とし、
+$\mathfrak{so}(Q)$ をその跡零直交代数とする。
+\begin{enumerate}
+\item 写像
+\[
+ \beta:\bigwedge^2\mathfrak{so}(Q)\longrightarrow
+ q\,H^0(\PP^2,\OO(1)),\qquad
+ M\wedge N\longmapsto\det(y,My,Ny)
+\]
+は線型同型である。
+\item 一般階数四の Poisson 構造
+\[
+ \pi=A+\sum_{i=1}^r X_i\wedge Z_i
+\]
+の第二純粋成分が零であり、$Z_i$ が $\mathfrak{so}(Q)$ に対応する射影場なら、
+その一般水平退化三次式は $q$ とその接線との積である。
+従って $q$ と割線との積にはならない。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+定数線型座標変更により $Q=I$ としてよい。
+$u\in\CC^3$ に対し $J(u)y=u\times y$ と置くと、
+$u\mapsto J(u)$ は $\CC^3\simeq\mathfrak{so}_3$ を与え、
+\begin{equation}\label{eq:product-orthogonal-wedge-identity}
+ \det(y,J(u)y,J(v)y)=(y\cdot y)\det(y,u,v),
+ \qquad [J(u),J(v)]=J(u\times v).
+\end{equation}
+外積 $u\wedge v\mapsto u\times v$ は三次元空間の同型なので、第1項を得る。
+
+第2項では、混合部分のテンソル階数を $r$ として、
+$X_1,\ldots,X_r$ および $Z_1,\ldots,Z_r$ をそれぞれ線型独立に選ぶ。
+特に $r\le3$ である。第二純粋成分が零なので、
+Jacobi 式の第一因子で一次、第二因子で二次の成分は
+\[
+ \sum_{i<j}[X_i,X_j]\otimes(Z_i\wedge Z_j)=0
+\]
+である。第1項により $Z_i\wedge Z_j$ は線型独立であり、
+従って全ての $X_i$ は可換である。
+
+一般階数四の仮定から、$X_i$ は第一射影平面の一般点で接空間を張る。
+そうでなければ混合部分の平方は零であり、$\pi^2=0$ となる。
+$X_1,X_2$ を一般点で独立に選び、他の場を関数体上で
+$X_i=g_iX_1+h_iX_2$ と書く。$[X_1,X_i]=[X_2,X_i]=0$ より
+\[
+ X_1(g_i)=X_2(g_i)=X_1(h_i)=X_2(h_i)=0.
+\]
+二つの場は関数体の微分を張るので $dg_i=dh_i=0$、すなわち $g_i,h_i\in\CC$ である。
+選んだ場の線型独立性から $r=2$ と分かる。
+
+$W=\langle Z_1,Z_2\rangle$ とする。Jacobi 式の第一因子で二次、
+第二因子で一次の成分を $H^0(T\PP^2)/W$ へ射影すると、
+\[
+ (X_1\wedge X_2)\otimes([Z_1,Z_2]\bmod W)=0
+\]
+を得る。従って $[W,W]\subset W$ である。
+$Z_1,Z_2$ を $J(u),J(v)$ に対応させ、$n=u\times v$ と置く。
+行列と射影場の括弧には符号差があるが、部分代数条件は同じであり、
+$n\in\langle u,v\rangle$ である。一方で $n$ は $u,v$ の両方と直交する。
+従って $n\ne0$ かつ $n\cdot n=0$ であり、$n\cdot y=0$ は
+滑らかな二次曲線 $q=0$ の点 $[n]$ における接線である。
+式\eqref{eq:product-orthogonal-wedge-identity}により、
+Pfaffian は第一因子だけに依存する非零有理関数を除いて
+$q(y)(n\cdot y)$ となる。これが第2項である。
+\end{proof}
+
+\begin{theorem}[定数水平二次形式を持つ四入力の帰属]
+\label{thm:product-trivial-conic-constant-metric-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と割線であり、一般階数四、
+自明射影モノドロミー、滑らかな水平二次曲線と割線を持つ構造を考える。
+接線枠の入力が $(u,k,m,n)=(0,3,0,0)$ で、
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の $e=0$ の場合、すなわち
+\[
+ \begin{array}{c|c|c|c}
+ d&e&l&(d_0,d_+,d_-)\\\hline
+ 2&0&0&(2,0,4),\ (2,1,3),\ (2,2,2)\\
+ 3&0&3&(3,3,3)
+ \end{array}
+\]
+であるとする。この構造は既知の被約既約成分の和に属する。
+より具体的には、因子交換を $\iota$ として、次の和に属する。
+\begin{equation}\label{eq:product-constant-metric-known-union}
+ \iota\bigl(
+ \mathcal S\cup\mathcal Z_{CC}\cup\mathcal Z_{CT}\cup\mathcal C
+ \cup\mathcal L_{CT}\cup\mathcal A_{PM}\cup\mathcal B_y
+ \cup\mathcal Q_{\mathrm{sr}}\bigr).
+\end{equation}
+従って、この四配分は未知成分の一般点を与えない。
+\end{theorem}
+\begin{proof}
+$x_0=1$ で $f=ab-1$、$A=f\partial_a\wedge\partial_b$ とする。
+$e=0$ なので、原始水平二次形式は定数係数の非退化形式
+$q(y)=y^tQy$ である。接線枠の恒等式
+\[
+ R^tQ_FR=f^2Q,\qquad
+ \operatorname{tr}(R^{-1}dR)=3\,d\log f
+\]
+を微分すれば、跡零接続に対して
+\[
+ \Omega=\frac{V\,da-U\,db}{f},\qquad
+ \Omega^tQ+Q\Omega=0
+\]
+を得る。従って混合部分の第二因子の支持は $\mathfrak{so}(Q)$ に含まれる。
+これは六十四混合係数を二十四係数へ制限するが、以下ではその全係数消去を必要としない。
+
+第二純粋三次式を $B(y)$、Pfaffian の同次三次係数を $\Phi$ と書く。
+その恒等式は
+\[
+ \Phi=fB-\beta(U,V)
+\]
+である。$q$ は水平残余の因子なので $q\mid\Phi$ であり、
+補題\ref{lem:product-orthogonal-support-zero-pure}第1項より
+$q\mid\beta(U,V)$ でもある。$f$ は第二因子に依存しないから
+\begin{equation}\label{eq:product-constant-metric-second-pure}
+ B(y)=q(y)b(y),\qquad b\in H^0(\PP^2,\OO(1)).
+\end{equation}
+もし $B=0$ なら、同補題第2項により一般水平直線は $q$ の接線となり、
+割線の仮定に反する。従って $b\ne0$ である。
+
+因子を交換すると、第一純粋零曲線は $q=0$ と $b=0$ の和であり、
+直線 $b=0$ は二次曲線の割線または接線である。
+この因子交換後の混合接続は $q=0$ に沿って対数的である。
+実際、混合部分を $\sum X_i\wedge Z_i$ と書けば、
+全ての $Z_i$ は $q=0$ に接する。
+第二因子の局所座標 $(c,d)$ で
+$Z_i=p_i\partial_c+r_i\partial_d$ と書くと、対応する接続一形式は
+符号を除いて
+\[
+ \alpha_i=\frac{r_i\,dc-p_i\,dd}{qb}
+\]
+であり、$dq\wedge(qb\alpha_i)=-Z_i(q)\,dc\wedge dd$ は $q$ で割れる。
+従って $\alpha_i\in\Omega^1(\log\{q=0\})(\{b=0\})$ である。
+ここで適用する対数性は因子交換後のものであり、元の第一二次曲線に沿う対数性は仮定しない。
+
+割線なら定理\ref{thm:product-secant-conic-log-normalforms}と
+命題\ref{prop:product-secant-conic-log-known-membership}、
+接線なら定理\ref{thm:product-tangent-conic-log-exhaustive}を適用できる。
+それぞれの全正常形の帰属先の和を取り、因子を戻すと
+式\eqref{eq:product-constant-metric-known-union}を得る。
+\end{proof}
+
+\begin{remark}[仮定と検算の範囲]
+証明の後半は、一般階数四、非零の第一純粋成分、固定非退化二次形式を保つ混合支持、
+およびその二次曲線と割線からなる一般水平残余だけを使う。
+特定の行次数、整数共鳴の一般値、混合テンソル階数三は仮定していない。
+従って四配分の例外パラメーターや低混合階数も同時に含む。
+各配分の実現や、式\eqref{eq:product-constant-metric-known-union}の各成分が
+この入力で必要であることを主張するものではない。
+
+\nolinkurl{computations/check_product_trivial_conic_constant_metric.py} は
+式\eqref{eq:product-orthogonal-wedge-identity}、外積写像の全階数、
+任意の混合係数とその一階微分に対する四つの全 Jacobi 式の分解、
+$B=qb$ の水平作用、および因子交換後の対数性を記号的恒等式として検算する。
+零純粋成分の不存在と成分への帰属は、上の証明と明記した既証分類による。
+形式証明器による検証は行っていない。
+\end{remark}

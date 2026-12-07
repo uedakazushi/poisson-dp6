@@ -1,0 +1,223 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.31. 付値三の定数水平直線を持つ二配分の全帰属。
+
+\subsection{付値三の接線枠における定数水平直線}
+\label{sec:product-trivial-conic-constant-line}
+
+本節では $f=ab-1$、$h_x=a\partial_a-b\partial_b$ とする。
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十配分のうち、
+原始水平直線 $\ell$ が定数である二配分を全て処理する。
+
+\begin{theorem}[定数直線の付値三入力は一軌道]
+\label{thm:product-trivial-conic-constant-line-exhaustive}
+第一純粋成分が $f\partial_{ab}$、一般階数が四、射影モノドロミーが自明、
+水平残余が滑らかな二次曲線と割線であり、接続は $C$ に沿って非対数的とする。
+接線枠の入力を $(u,k,m,n)=(0,3,0,0)$ とし、原始水平直線 $\ell$ が定数なら、
+全ての構造は $G\times\CC^*$ の一つの軌道に属する。
+その表示として、任意の $t\ne0$ に対する
+\begin{equation}\label{eq:product-trivial-conic-constant-line-family}
+ \begin{split}
+ \rho_t={}&f\partial_{ab}+2cd\partial_{cd}
+   -h_x\wedge(c\partial_c+2d\partial_d)
+   +2a\partial_b\wedge c\partial_d\\
+   &-t\partial_a\wedge\partial_c+2t\partial_b\wedge\partial_d
+ \end{split}
+\end{equation}
+を取れる。全て $\mathcal B_x$ に属する。
+原始行次数は $(0,2,4)$ であり、もう一つの候補 $(0,3,3)$ は実現しない。
+\end{theorem}
+
+\begin{proof}
+\emph{二つの行列式表示への還元。}
+定数target座標により $\ell=y_0$ とする。
+既証の $C$ 上の階数一と原始行次数により
+\[
+ R=\begin{pmatrix}1&0\\p&fM\end{pmatrix},\qquad \det M=f
+\]
+と書ける。$M$ の二行の次数上限は、二配分に応じて $(0,2)$ または $(1,1)$ である。
+接続はtargetの無限遠直線を保つので、混合場はaffineであり、
+その線型部分は
+\[
+ \Gamma=M^{-1}dM+I_2d\log f
+\]
+である。$S$ と混合場の行列式はいずれもtarget次数二以下なので、第二純粋係数 $B$ も二次以下となる。
+$M$ の定数左変換は接続を変えず、定数右変換はtarget線型座標変更である。
+$p$ と水平二次形式もこれに従って変更する。
+
+$(1,1)$ の場合は命題\ref{prop:product-block-degree-one}により
+\[
+ M=\begin{pmatrix}a&1\\1&b\end{pmatrix}
+\]
+となる。この線型混合部は式\eqref{eq:product-block-family}の $r=1$ であり、
+最高target次数のJacobi条件から $B_2=2cd$ である。
+$(0,2)$ の場合は、定数の非零な第一行を規格化して
+\[
+ M=\begin{pmatrix}1&0\\g&f\end{pmatrix},\qquad \deg g\le2
+\]
+とできる。その線型混合場は
+\[
+ U_1=(-ac,-g_b c-2ad),\qquad V_1=(bc,g_a c+2bd).
+\]
+
+\emph{三角表示の全最高次係数。}
+水平二次曲線と $\ell$ の二交点が相異なるので、水平二次式の最高次部分は非退化である。
+それを $A_0z_1^2+\kappa z_1z_2+D_0z_2^2$ と書く。
+平行移動 $p$ はこの最高次比較に影響しない。
+水平式と第二pureの底独立性は
+\[
+ B_2=\frac{A_0c^2+\kappa c(gc+fd)+D_0(gc+fd)^2-H(g)c^2}{f},
+ \qquad H=a\partial_a-b\partial_b
+\]
+を与える。$d^2$ 係数から $D_0=0$、非退化性から $\kappa\ne0$ となる。
+残りは $B_2=\nu c^2+\kappa cd$ と
+\[
+ A_0+\kappa g-H(g)=\nu f
+\]
+に等しい。
+定数target剪断と $M$ の定数左剪断により
+$g$ を $g-(\nu/\kappa)f+A_0/\kappa$ に取り替えると、
+$B_2=\kappa cd$、$H(g)=\kappa g$ となる。
+次数二以下の多項式の全重みを比較すると、次の三つだけが残る：
+\[
+ g=0\ (\kappa\ne0),\qquad g=a\ (\kappa=1),\qquad
+ g=a^2\ (\kappa=2).
+\]
+ここでは非零係数を定数target拡大で規格化し、負の重みはsource交換と全体の符号変更で正の重みへ移した。
+$g=0$ の場合を落としておらず、この場合の $\kappa$ も一般値へ特殊化しない。
+
+\emph{全affine拡張と全六pure係数。}
+各平行移動のsource係数を全八大域射影場で表す。
+すなわち $x=(x_0,\ldots,x_7)$ に対して
+\[
+ \mathcal U(x)=x_2+ax_0+bx_4+a^2x_6+abx_7,\qquad
+ \mathcal V(x)=x_3+bx_1+ax_5+abx_6+b^2x_7
+\]
+とし、$U=U_1+(\mathcal U(x),\mathcal U(z))$、
+$V=V_1+(\mathcal V(x),\mathcal V(z))$ と置く。
+第二純粋係数は
+$B=h_0+h_1c+h_2d+h_3c^2+h_4cd+h_5d^2$ とする。
+まず平坦性の全係数を有理数上の線型消去で解く。
+残る平行移動 $(u,v)=(U-U_1,V-V_1)$ は正確に次の表である：
+\[
+\begin{array}{c|c|c}
+ M\text{ の型}&u&v\\\hline
+ (1,1)&(az_3+z_1,\ -2az_1+z_2+bz_4)
+       &(-2bz_3+x_3+ax_5,\ bz_1+z_3)\\
+ g=a&(-az_3-bz_2,\ -az_1+z_2)
+       &(bz_3+x_3+ax_5,\ bz_1+z_3)\\
+ g=a^2&(-(az_5+z_3)/2,\ -az_1)
+       &(bz_5/2+x_3+ax_5,\ bz_1+z_3+az_5)\\
+ g=0&(-ax_1+x_2+bx_4,\ -az_1)
+       &(bx_1+x_3+ax_5,\ bz_1)
+\end{array}
+\]
+この表の自由変数と六つの $h_i$ を全て残して全Jacobi条件を課すと、
+最初の三型のイデアルは、それぞれ次の表示された関係のイデアルと正確に等しい：
+\begin{align*}
+ (1,1):\quad&
+ x_3=x_5=z_2=z_4=h_3=h_5=0,\quad h_4=2,\\
+ &z_1=h_1/2,\quad z_3=-h_2/2,\quad 2h_0=h_1h_2;\\
+ g=a:\quad&
+ x_3=x_5=z_2=h_3=h_5=0,\quad h_4=1,\\
+ &z_1=2h_1,\quad z_3=h_2,\quad h_0=h_1h_2;\\
+ g=a^2:\quad&
+ x_3=x_5=h_3=h_5=0,\quad h_4=2,\\
+ &z_1=h_1,\quad z_5=h_2,\quad 2h_0=h_1h_2.
+\end{align*}
+$g=0$ では $k=h_4$ と置くと、正確なイデアルは
+\begin{gather*}
+ h_3=h_5=0,\quad h_2=kx_1,\quad 2h_1=kz_1,
+ \quad h_0=kx_1z_1/2,\\
+ (k-2)x_2=(k+2)x_3=(k-4)x_4=(k+4)x_5=0
+\end{gather*}
+である。
+これらの等号は、表を代入した全係数のGroebner基底と、表示した関係のGroebner基底を
+同じ有理数係数環で比較して検証できる。
+平坦性の消去では有理定数だけをpivotに用い、その後はイデアル等号を用いているので、
+未知パラメーターの非零性を仮定した除算はない。
+
+\emph{退化した残余の排除。}
+定数target平行移動により、$(1,1)$ は
+式\eqref{eq:product-block-family}の $\pi_{1,0}$、$g=a$ は
+式\eqref{eq:product-quadratic-block-family}の $\eta_{1,1}$ になる。
+それぞれのPfaffianは
+\[
+ -(ac+d)(c+bd),\qquad c(ac+fd)
+\]
+なので、水平二次残余は相異なる直線の和であり、現在の仮定に反する。
+特に元の行次数 $(0,3,3)$ は実現しない。
+$g=0$ では $(c,d)\mapsto(c+x_1,d+z_1/2)$ により
+\[
+ U=(-ac+u+bw,-2ad),\quad
+ V=(bc+v+az,2bd),\quad B=kcd
+\]
+となる。全条件は
+$(k-2)u=(k+2)v=(k-4)w=(k+4)z=0$ である。
+ここでもPfaffianは
+\[
+ d\bigl(kfc-2b(u+bw)-2a(v+az)\bigr)
+\]
+と分解するため、全ての共鳴値を含め滑らかな二次残余を持たない。
+
+\emph{残る族と原始枠。}
+$g=a^2$ の全解は
+$(c,d)\mapsto(c+h_2/2,d+h_1/2)$ と $t=z_3/2$ により
+式\eqref{eq:product-trivial-conic-constant-line-family}となる。
+そのPfaffianは
+\begin{equation}\label{eq:product-trivial-conic-constant-line-pfaffian}
+ \operatorname{Pf}(\rho_t)
+ =2\bigl(a^2c^2+fcd+2tac+tbd+t^2\bigr).
+\end{equation}
+二次式の同次対称行列を $Q$ とすると
+\[
+ \det Q=-2t^2,\qquad
+ (1,0,0)\operatorname{adj}(Q)(1,0,0)^t=-f^2.
+\]
+従って指定残余型のためには正確に $t\ne0$ が必要である。
+この全族を与える有理水平枠と定数三次式は
+\[
+ R_t=\begin{pmatrix}
+ 1&0&0\\
+ tb&f&0\\
+ ta^2b-2ta&a^2f&f^2
+ \end{pmatrix},\qquad
+ F_t(z)=2z_0(z_1z_2+t^2z_0^2).
+\]
+直接計算により $\Omega=(R_t^{-1}dR_t)_0$、
+$S=F_t(R_ty)/\det R_t$、$\det R_t=f^3$ となる。
+$t\ne0$ では三行は原始的で、その同次次数は $(0,2,4)$ である。
+全Jacobi式、非対数性、一般階数四も表示から確認できる。
+$(c,d)\mapsto(c/t,d/t)$ は $\rho_t$ を $\rho_1$ へ写すので、非零部分は一軌道である。
+
+\emph{$\mathcal B_x$ への実際の退化。}
+六係数を $(\pi^{ab},\pi^{ac},\pi^{ad},\pi^{bc},\pi^{bd},\pi^{cd})$ の順に並べて
+\[
+ P_h=(f,\ ac,\ -ad+b-c,\ -bc+c^2,\ bd+cd+h,\ 2cd+h)
+\]
+と置く。この多項式族は全てPoissonであり、
+$P_1$ は式\eqref{eq:product-borel-secant-family}の $\beta_1$ に等しい。
+$\beta_1$ は $\mathcal B_x$ 上の全概型の滑らかな点なので、
+この既約な族の像は全て $\mathcal B_x$ に入る。
+二つの射影自己同型の積
+\[
+ \Psi(a,b,c,d)=(b,a,-1/c,2d/c),\qquad
+ \Psi^{-1}(a,b,c,d)=(b,a,-1/c,-d/(2c))
+\]
+に対して、全六係数で
+\[
+ \rho_1=-\Psi_*P_0
+\]
+が成り立つ。従って $\rho_1\in\mathcal B_x$、さらに全 $t\ne0$ で同じ帰属を得る。
+\end{proof}
+
+\begin{remark}[検証と残る範囲]
+\nolinkurl{check_product_trivial_conic_constant_line.py} は、一般二次多項式 $g$ と水平二次式の
+最高次比較、四つの線型部の全十六平行移動係数、全六第二pure係数のイデアル等号、
+定数平行移動、全共鳴値の保持、残余因子型を厳密に検証する。
+$\rho_t$ と $P_h$ の全Jacobi恒等式、原始枠・判別式、非対数性、
+一軌道への規格化、$\mathcal B_x$ への全六係数同定も検証する。
+任意の元のゲージから有限枠への還元は既証の原始接線枠定理による。
+この結果で十配分のうち定数 $\ell$ の二配分を処理した。
+他の八配分の尽性を本節からは結論しない。
+形式証明器は未使用であり、文献上の新規性は未確定である。
+\end{remark}

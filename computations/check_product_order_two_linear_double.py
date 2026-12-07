@@ -2,7 +2,8 @@
 
 2026-12-07 / v0.29. Python 3 + SymPy and the existing global 84-basis engine.
 All identities are exact; finite-field minors certify lower bounds, paired with
-an exact JD=0 to obtain equality. The both-linear row case is not classified.
+an exact JD=0 to obtain equality. The both-linear row case is handled separately by
+check_product_order_two_both_linear.py.
 """
 import itertools
 import sympy as s

@@ -1,0 +1,212 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.31. 付値三・非定数一次二次形式の全解。
+
+\subsection{付値三枠における一次水平二次形式の全帰属}
+\label{sec:product-trivial-conic-moving-data}
+
+本節では割線source $f=ab-1$、自明射影モノドロミー、
+滑らかな水平二次曲線と割線、$C$ に沿う非対数性を仮定する。
+接線枠の入力を $(u,k,m,n)=(0,3,0,0)$ とし、
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十配分のうち、
+原始水平二次形式 $q=y^tQy$ が $e=1$ である三配分を解く。
+以下の行列 $U,V$ は跡零で、混合接続は
+\[
+ \Omega=\frac{V\,da-U\,db}{f}
+\]
+である。対応する混合場は、$y=(1,c,d)^t$ に対して
+$u_i=(Uy)_i-y_i(Uy)_0$、$v_i=(Vy)_i-y_i(Vy)_0$、$i=1,2$ とする。
+
+\begin{theorem}[非定数一次二次形式の三配分]
+\label{thm:product-trivial-conic-linear-metric-exhaustive}
+上の仮定と $e=1$ の下では、定数射影座標変換と全体の非零スカラー倍を除いて、
+全ての構造は次の三つの正常形に尽くされる。
+\[
+\begin{array}{c|c|c|c}
+ (d,e,l)&(d_0,d_+,d_-)&\text{正常形}&\text{帰属先}\\\hline
+ (1,1,0)&(1,1,4)&\rho_V&\mathcal V_x\\
+ (1,1,0)&(1,2,3)&\rho_0&\mathcal J\\
+ (2,1,1)&(2,2,3)&\rho_1&\mathcal J
+\end{array}
+\]
+第一の正常形は
+\begin{equation}\label{eq:product-trivial-linear-metric-V}
+ U_V=\begin{pmatrix}0&0&0\\1&a&0\\0&-1&-a\end{pmatrix},\qquad
+ V_V=\begin{pmatrix}-b&-1&0\\0&0&0\\0&0&b\end{pmatrix},\qquad B_V=cd
+\end{equation}
+である。残りの二つは次の実際の多項式Poisson族の $\lambda=0,1$ である：
+\begin{equation}\label{eq:product-trivial-linear-metric-J-family}
+ \begin{split}
+ U_\lambda&=\begin{pmatrix}
+ 0&-\lambda b/2&-\lambda ab+\lambda/2\\
+ -1&-a&-\lambda b/2\\0&1&a
+ \end{pmatrix},\\
+ V_\lambda&=\begin{pmatrix}-b&1&2a-\lambda b^2\\0&0&-2\\0&0&b\end{pmatrix},
+ \qquad B_\lambda=\lambda d^3-cd.
+ \end{split}
+\end{equation}
+この全族は $\mathcal J$ に属する。
+特に三配分はいずれも実現し、次数条件だけによって排除されるものではない。
+\end{theorem}
+
+\begin{proof}[二次形式の全正常化]
+$u=0$ と $e=1$ から $\det Q$ はアフィン底上の非零定数である。
+補題\ref{lem:product-constant-determinant-symmetric-pencil}により、
+定数target変換だけを使って
+\[
+ Q=Q(u_1,v_1):=
+ \begin{pmatrix}0&0&1\\0&1&u_1\\1&u_1&v_1\end{pmatrix}
+\]
+とできる。ここでは離散入力の $u=0$ と区別するため、二つの一次形式を $u_1,v_1$ と書いた。
+定数の上三角変換で $u_1,v_1$ の定数項を零にできる。
+$J=Q(0,0)$ を保つ定数変換
+\[
+ G_t=\begin{pmatrix}1&t&-t^2/2\\0&1&-t\\0&0&1\end{pmatrix},
+ \qquad D_z=\operatorname{diag}(z,1,z^{-1})
+\]
+は、それぞれ
+\[
+ (u_1,v_1)\longmapsto(u_1,v_1-2tu_1),\qquad
+ (u_1,v_1)\longmapsto(u_1/z,v_1/z^2)
+\]
+と作用する。sourceの尺度変更 $(a,b)\mapsto(ta,b/t)$ と交換も使うと、
+非定数の $Q$ は次の全入力へ帰着する：
+\begin{equation}\label{eq:product-trivial-linear-metric-inputs}
+ (u_1,v_1)=(0,a),\ (0,a+b),\ (a,0),\ (a,b),\ (a+b,\nu(a-b)),
+ \qquad \nu\in\CC.
+\end{equation}
+実際、$u_1=0$ なら非零の $v_1$ の一方または両方の係数を規格化すればよい。
+$u_1\ne0$ なら、その二係数の片方が零の場合を $u_1=a$、両方が非零の場合を
+$u_1=a+b$ とできる。$G_t$ で $v_1$ の $u_1$ 方向を除く。
+前者では残る非零係数もsourceの尺度と $D_z$ で一にできる。
+後者では自由係数 $\nu$ を保つ。この操作はsource依存のtarget変換を含まない。
+\end{proof}
+
+\begin{proof}[全混合係数と全Jacobi条件]
+恒等式 $R^tQ_FR=f^2Q$ の微分と $\operatorname{tr}(R^{-1}dR)=3d\log f$ から
+\[
+ dQ=\Omega^tQ+Q\Omega
+\]
+を得る。従って全六十四混合係数に課す線型条件は正確に
+\begin{equation}\label{eq:product-trivial-linear-metric-linear-system}
+ V^tQ+QV=fQ_a,\qquad U^tQ+QU=-fQ_b
+\end{equation}
+である。続いて平坦性
+\[
+ f(U_a+V_b)-bU-aV+VU-UV=0
+\]
+と一般の第二純粋三次式 $B$ に対する全Jacobi恒等式を課す。
+\nolinkurl{check_product_trivial_conic_moving_data.py} は、
+全source射影場八個と全target跡零行列八個を保持してこれらを生成する。
+必要な全解は次の表の通りである。
+\[
+\begin{array}{c|c|c}
+ (u_1,v_1)&\text{線型系の自由係数数}&\text{平坦性と全Jacobi後の結果}\\\hline
+ (0,a)&14&C\mid\Phi\\
+ (0,a+b)&14&\text{解なし}\\
+ (a,0)&9&\rho_V,\ \rho_0,\ \text{または }C\mid\Phi\\
+ (a,b)&9&\rho_1\\
+ (a+b,\nu(a-b))& &\nu=0\text{ を強制し、その後は解なし}
+\end{array}
+\]
+$\nu=0$ は式\eqref{eq:product-trivial-linear-metric-linear-system}の係数イデアルに属し、
+一般的な $\nu$ に限定した消去ではない。
+残る五つの固定入力では有理数係数の線型消去だけを行い、
+全平坦性イデアルと、その後の各分岐の全Jacobiイデアルの等号を検証する。
+
+全場合分けが小さいことを具体的に記す。
+$(u_1,v_1)=(a,0)$ では平坦性を線型消去した残りの三変数を $h,k,t$ と取ると、
+閉点での必要十分条件は
+\[
+ h(h+2)=hk=(h+2)t=k(2k+1)=kt=0.
+\]
+従って $(h,k,t)=(-2,0,t),(0,0,0),(0,-1/2,0)$ の三分岐だけである。
+第一分岐の全Jacobi条件は $t=0$ と $B=-cd$、
+第二分岐は $B=cd$、第三分岐は $B=\gamma c^3+cd/2$ を与える。
+第三分岐のPfaffianは $f$ で割れる。
+$(a,b)$ でも平坦性後の一変数 $t$ は全Jacobiによって零となり、
+$B=d^3-cd$ だけが残る。
+$(0,a)$ では全Jacobi解を代入したPfaffianが恒等的に $f$ で割れる。
+他の二固定入力ではJacobi係数イデアルが単位イデアルとなる。
+
+本節の非対数入力では既証の原始枠還元により $\beta=0$、すなわち
+$C\nmid\Phi$ である。従って表の可除分岐は除かれ、表示した三正常形だけを得る。
+ここでは未分類の接続を $C$-log と仮定して除外したのではなく、
+全Jacobi解のPfaffianに対する多項式可除性を使った。
+\end{proof}
+
+\begin{proof}[枠・実現・帰属]
+$q_0=2y_0y_2+y_1^2+2ay_1y_2$ とすると、第一正常形のPfaffianは
+\[
+ \Phi_V=-(by_0+y_1)q_0
+\]
+である。原始接線枠を
+\[
+ R_V=\begin{pmatrix}
+ b&1&0\\1&a&0\\b^2&-ab^2+2b&-2f^2
+ \end{pmatrix}
+\]
+と取れば、$\det R_V=-2f^3$、三行の次数は $(1,1,4)$ である。
+各行は $R_{V,i}\Omega-dR_{V,i}=-R_{V,i}d\log f$ を満たす。
+$z=R_Vy$ について $z_0^2-z_+z_-=f^2q_0$ なので、
+水平三次式は $F(z)=2z_0(z_0^2-z_+z_-)$ と取れる。
+target変換
+\[
+ (c,d)\longmapsto(-1/c,d/c)
+\]
+は全六係数について $\rho_V$ を
+定理\ref{thm:product-semisimple-zero-exhaustive}の一零辺型 $(d)$、$p=-1$ に移す。
+従って $\rho_V\in\mathcal V_x$ である。
+
+次に式\eqref{eq:product-trivial-linear-metric-J-family}について
+\[
+ \begin{split}
+ q_\lambda&=2y_0y_2+y_1^2+2ay_1y_2+\lambda b y_2^2,\\
+ \ell_\lambda&=by_0-y_1+(-2a+\lambda b^2/2)y_2
+ \end{split}
+\]
+と置く。全ての $\lambda$ で全Jacobi式は零で、$\Phi_\lambda=\ell_\lambda q_\lambda$ である。
+原始接線枠は
+\begin{equation}\label{eq:product-trivial-linear-metric-J-frame}
+ R_\lambda=\begin{pmatrix}
+ b&-1&-2a+\lambda b^2/2\\
+ 1&-a&-2a^2+\lambda b/2\\
+ b^2&ab^2-2b&\lambda b^3/2-2
+ \end{pmatrix}
+\end{equation}
+であり、$\det R_\lambda=2f^3$ である。
+$z=R_\lambda y$ とすると
+\[
+ z_0^2-z_+z_-=f^2q_\lambda,\qquad
+ \ell_\lambda\operatorname{adj}(Q_\lambda)\ell_\lambda^t=-f^2.
+\]
+従って水平三次式は $F(z)=2z_0(z_0^2-z_+z_-)$ と取れ、
+射影モノドロミーは自明である。
+三行は原始的で、次数は $\lambda=0$ で $(1,2,3)$、
+$\lambda\ne0$ で $(2,2,3)$、後者の同次行列式は $2C^3L$ となる。
+表示した混合接続は $C$ に非対数的であり、$\det Q_\lambda=-1$ だから、
+各正常形は指定した入力を実現する。
+
+$\lambda=0$ ではtarget変換 $(c,d)\mapsto(1/c,2d/c)$ が
+全六係数について $\rho_0$ を
+定理\ref{thm:product-semisimple-open-exhaustive}の $\mathsf J$ 型、$r=1$ に移す。
+従って $\rho_0\in\mathcal J$ である。
+$2\rho_0$ における全八十四変数のJacobi微分の六十五次小行列式は
+mod $101$ で $62$ となる。
+$\dim\mathcal J=19$ なので、全概型はこの点で滑らかであり、通過成分は $\mathcal J$ 一つだけである。
+非零スカラー倍は全Poisson概型の自己同型なので、$\rho_0$ 自身も同じ性質を持つ。
+実際のPoisson族 $\lambda\mapsto\rho_\lambda$ の像の閉包は既約でこの点を通るため、
+全族が $\mathcal J$ に含まれる。
+これは有限体の順位だけによる成分同定ではなく、既知成分の次元・正確な帰属と
+全接空間の上界を合わせた議論である。
+\end{proof}
+
+\begin{remark}[隣接する配分と検証範囲]
+本節は三つの $e=1$ 配分を全て扱う。
+$d=1,e=2,l=1$、行次数 $(1,3,3)$ は
+定理\ref{thm:product-trivial-conic-linear-line-exhaustive}で全て $\mathcal J$ に帰属する。
+checkerは二次形式の全正常化に使う恒等式、全六十四混合係数の線型系、
+全平坦性・全Jacobiイデアル、原始枠、普遍 $\lambda$ 族、
+二つの座標同定および必要な六十五次小行列式を厳密検証する。
+幾何的な正常化の尽性と既約族の帰属は上の証明による。
+形式証明器は使用しておらず、文献上の新規性は未確定である。
+\end{remark}

@@ -1,0 +1,92 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.31. 定数行列式を持つ一次対称行列の正常形。
+
+\subsection{定数行列式を持つ一次二次形式}
+\label{sec:product-symmetric-pencil}
+
+水平二次形式の係数がsourceの一次式である場合、次の初等的な補題で
+その全係数を二つの一次形式へまとめられる。
+sourceに依存するtargetの座標変更は用いない。
+
+\begin{lemma}[定数行列式の対称行列束]
+\label{lem:product-constant-determinant-symmetric-pencil}
+$Q(x)$ を複素数上の対称 $3\times3$ 行列とし、その各成分は
+有限個の変数 $x=(x_1,\ldots,x_s)$ の一次以下の多項式とする。
+$\det Q(x)$ が非零定数なら、定数可逆行列による合同変換の後、
+\begin{equation}\label{eq:product-constant-determinant-symmetric-pencil}
+ Q(x)=
+ \begin{pmatrix}
+ 0&0&1\\
+ 0&1&u(x)\\
+ 1&u(x)&v(x)
+ \end{pmatrix}
+\end{equation}
+と書ける。ここで $u,v$ は一次以下の多項式である。
+特に $Q$ の非定数係数行列が張る線型空間の次元は二以下である。
+また、この二次曲線族は固定点 $[1:0:0]$ を含み、その点で固定直線 $y_2=0$ に接する。
+\end{lemma}
+\begin{proof}
+$Q_*=Q(0)$ とし、
+\[
+ Q(x)=Q_*\left(I+\sum_i x_iA_i\right)
+\]
+と書く。各 $A_i$ は $Q_*$ に関して自己随伴である。
+行列式が定数であることから、$\mathcal L=\langle A_1,\ldots,A_s\rangle$ の
+任意の元 $A$ は $\det(I+tA)=1$ を満たすので冪零である。
+
+まず $\mathcal L$ が正則冪零元 $N$ を含む場合を考える。
+自己随伴性に適合するJordan鎖を取ると、定数基底で
+\[
+ N=E_{01}+E_{12},\qquad
+ Q_*=J:=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}
+\]
+とできる。具体的には、$N$ をこのJordan形にした後の対称行列は
+\[
+ \begin{pmatrix}0&0&\alpha\\0&\alpha&\beta\\\alpha&\beta&\gamma\end{pmatrix},
+ \qquad \alpha\ne0
+\]
+である。$N$ と可換な $aI+bN+cN^2$ による合同変換で、
+順に $\alpha=1,\beta=0,\gamma=0$ と規格化できる。
+
+任意の $B\in\mathcal L$ は自己随伴かつ跡零なので
+\[
+ B=\begin{pmatrix}
+ h&j&k\\p&-2h&j\\r&p&h
+ \end{pmatrix}
+\]
+と書ける。$N+tB$ が全ての $t$ で冪零であることにより、
+\[
+ \operatorname{tr}(NB)=2p=0,\qquad
+ \operatorname{tr}(N^2B)=r=0.
+\]
+さらに $\operatorname{tr}(B^2)=0$ は $6h^2=0$ となる。
+従って $h=p=r=0$ であり、$B=jN+kN^2$ である。
+よって $\mathcal L\subset\langle N,N^2\rangle$ を得る。
+
+次に正則冪零元を含まない場合、$\mathcal L$ の全ての非零元は
+階数一で平方零である。階数一の自己随伴行列は
+$\lambda z(z^tQ_*)$、$z^tQ_*z=0$ と書ける。
+二つの像直線が異なれば、その二行列の非零係数での和は階数二となり矛盾する。
+像直線が同じなら二行列は比例するので、$\dim\mathcal L\le1$ である。
+等方直線を $\CC e_0$ とするWitt基底を選べば、非零の生成元は
+$E_{02}=N^2$ の定数倍となる。$\mathcal L=0$ の場合も含め、
+同じ表示 $\mathcal L\subset\langle N,N^2\rangle$ を得る。
+
+以上から $Q=J(I+uN+vN^2)$ であり、これは
+式\eqref{eq:product-constant-determinant-symmetric-pencil}である。
+最後の接性は、対応する二次式
+\[
+ q=2y_0y_2+y_1^2+2u\,y_1y_2+v\,y_2^2
+\]
+を直接微分すれば分かる。
+\end{proof}
+
+\begin{remark}
+ここでの正常化は定数合同変換だけによる。
+$I+uN+vN^2$ の多項式平方根を用いればアフィン底上でさらに定数二次形式へ変えられるが、
+そのsource依存変換は $\PP^2\times\PP^2$ の積の射影自己同型とは限らず、
+大域性や成分帰属を保存するとは主張しない。
+\nolinkurl{check_product_symmetric_pencil.py} は自己随伴条件、跡恒等式、
+Jordan鎖の合同規格化および二次曲線族の固定接点を厳密に検算する。
+任意の線型空間への尽性は上の証明による。
+\end{remark}

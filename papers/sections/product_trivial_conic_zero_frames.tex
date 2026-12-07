@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.30. 指数零・行列式C^2の全接線枠。
+% 2026-12-07 / v0.31. 指数零・行列式C^2の全接線枠。
 
 \subsection{指数零の接線枠：行列式の二次曲線付値が二の場合}
 \label{sec:product-trivial-conic-zero-frames}
@@ -201,17 +201,17 @@ $j=2$ は式\eqref{eq:product-block-family}の因子交換を用いて
 枠の三行は原始的で、$\det R=f^2$、付値 $u=1$、非対数性も直接確認できる。
 \end{proof}
 
-\begin{corollary}[自明な割線二次曲線残余の残る一入力]
+\begin{corollary}[自明な割線二次曲線残余の付値三入力への還元]
 \label{cor:product-trivial-conic-one-input}
 割線source・自明モノドロミー・滑らかな水平二次曲線と割線を持つ未知候補は、
 接線枠の $(u,k,m,n)=(0,3,0,0)$ に限られる。
 接線sourceと正指数の二型の全帰属は、それぞれ
 定理\ref{thm:product-trivial-tangent-source-secant-conic}と
 定理\ref{thm:product-trivial-conic-positive-frames}による。
-残る付値三入力の全係数解・成分帰属は未完である。
+この系は付値三への還元であり、その内部の分類は後続の諸節で扱う。
 \end{corollary}
 
-\begin{proposition}[残る付値三入力の十個の行次数配分]
+\begin{proposition}[付値三入力の十個の必要行次数配分]
 \label{prop:product-trivial-conic-zero-kthree-degrees}
 残る入力 $(u,k,m,n)=(0,3,0,0)$ では、接線二行の交換を除いて、
 原始行の次数は次の十配分に限られる。
@@ -227,7 +227,8 @@ $j=2$ は式\eqref{eq:product-block-family}の因子交換を用いて
  3&0&3&(3,3,3)
  \end{array}
 \]
-これは必要な次数条件であり、十配分全ての実現や全係数解を主張するものではない。
+これは必要な次数条件である。全配分の帰属または排除は、
+後続の定理\ref{thm:product-trivial-secant-conic-exhaustive}でまとめる。
 \end{proposition}
 \begin{proof}
 前定理と同じ単純極比較により、$R_h|_C$ は階数一である。
@@ -250,15 +251,16 @@ $(1,1,5)$ では二つの一次行の外積が $C$ と $L$ の両方で割れる
 従って表が全ての必要次数配分を尽くす。
 \end{proof}
 
-\begin{remark}[残る有限系への具体的な入口]
+\begin{remark}[付値三の二つの構造的還元]
 定数 $\ell$ の二配分では、$\ell=y_0$ とした後、$C$ 上の階数一から
 \[
  R=\begin{pmatrix}1&0\\p&fM\end{pmatrix},\qquad \det M=f
 \]
 と書ける。$M$ の二行の次数上限はそれぞれ $(0,2)$ または $(1,1)$ であり、
 $p$ の二成分の次数上限は $(2,4)$ または $(3,3)$ である。
-まずこの二つの二次行列式表示から得る全混合係数の大域性と、
-第二純粋係数の底独立性を解けばよい。
+この二つの二次行列式表示から得る全混合係数の大域性と、
+第二純粋係数の底独立性を解いた結果が、
+定理\ref{thm:product-trivial-conic-constant-line-exhaustive}である。
 
 また $e=0$ の四配分では、水平二次形式 $Q$ は定数非退化行列である。
 定数行列 $Q_F$ を用いる接線枠の恒等式
@@ -267,8 +269,9 @@ $R^tQ_FR=f^2Q$ と $\operatorname{tr}(R^{-1}dR)=3d\log f$ を微分すると、
  \Omega^tQ+Q\Omega=dQ=0
 \]
 を得る。従って混合接続は固定した三次元代数 $\mathfrak{so}(Q)$ に値を取り、
-全六十四混合係数を二十四係数へ制限して平坦性と全Jacobi条件を解ける。
-これらは次の計算の入力を指定するもので、その解集合の尽性は未証明である。
+全六十四混合係数を二十四係数へ制限できる。
+定理\ref{thm:product-trivial-conic-constant-metric-exhaustive}では、
+直交支持の外積と因子交換を用いて、この四配分を一括して既知成分へ帰属させる。
 \end{remark}
 
 \begin{remark}[検証範囲]

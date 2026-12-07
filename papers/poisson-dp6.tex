@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.30. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.31. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.30（研究草稿）}
+\date{2026年12月7日 \quad v0.31（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -128,7 +128,11 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 滑らかな二次曲線と割線の自明残余には、次数和九以下の原始接線枠を与える。
 その原始行の留数と二境界の次数を比較し、非対数入力を四つの明示的な型へ絞る。
 正の指数を持つ二型と、零指数で二次曲線付値が二の型を全帰属させる。
-この残余型で未解決なのは零指数・付値三の一入力だけである。
+零指数・付値三も十個の行次数配分へ還元した後に全て処理する。
+定数二次形式は因子交換後の対数型へ、一次二次形式は冪零対称行列束の正常形へ還元する。
+最後の一次直線・二次二次形式は、接線の比の対数微分から二つの整数指数に限り、
+三次接続成分へ全帰属させる。
+従って割線sourceの被約水平残余は、モノドロミーの追加仮定なしで全て既知成分へ入る。
 接線sourceのこの残余型は全て対数的であり、既知成分へ帰属することも示す。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
 節点・尖点残余の非零接続を原始展開次数二から四へ還元した上で、
@@ -413,8 +417,17 @@ $\mathcal A_{MM},\mathcal B_x,\mathcal H_x$ へ帰属させる。
 系\ref{cor:product-order-two-tangent-exhaustive}により接線sourceの位数二型全体を尽くす。
 定理\ref{thm:product-trivial-conic-zero-ktwo}は零指数の付値二の接線枠を
 $\mathcal H_x\cup\mathcal T_x\cup\mathcal D_y^{\rm res}$ へ帰属させる。
-零指数の付値三の接線枠には未解決の入力が残るが、
-命題\ref{prop:product-trivial-conic-zero-kthree-degrees}はその必要行次数配分を十個に限る。
+零指数・付値三の十配分も、定理\ref{thm:product-trivial-secant-conic-exhaustive}で全て処理する。
+定数直線の二配分は一つの $\mathcal B_x$ 軌道または不存在となり、
+定数二次形式の四配分は直交支持の外積から因子交換後の対数型へ入る。
+補題\ref{lem:product-constant-determinant-symmetric-pencil}は、
+非零定数の行列式を持つ一次対称行列を定数合同だけで二つの一次形式にまとめ、
+一次二次形式の三配分を $\mathcal V_x$ または $\mathcal J$ へ帰属させる。
+最後の行次数 $(1,3,3)$ は接線の比の留数条件によって一次行列式表示へ還元され、
+基点を持つ直線束は全て排除される。
+残る族は半単純切片の $\mathsf J$ 型に全六係数で一致する。
+系\ref{cor:product-secant-reduced-residual-exhaustive}により、
+割線sourceの被約水平残余全体が既知成分の和に入る。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2194,20 +2207,17 @@ $J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
 自明型では全被約三直線と三重線が解決済みであり、
 割線sourceで滑らかな二次残余に接線が付く場合も分離型である。
 被約既約な水平残余は系\ref{cor:product-integral-residual-exhaustive}で全帰属した。
-従って未知の水平残余は、割線sourceでは滑らかな二次曲線と割線または二重線と別線、
-接線sourceでは滑らかな二次曲線とその接線または二重線と別線に限られる。
-接線sourceの割線付き二次残余は定理\ref{thm:product-trivial-tangent-source-secant-conic}で処理した。
-割線sourceの割線付き二次残余は次数和九以下の接線枠へ還元され、
-定理\ref{thm:product-trivial-conic-positive-frames}で正指数の二入力を処理したので、
-さらに定理\ref{thm:product-trivial-conic-zero-ktwo}で付値二の入力を処理した。
-従って系\ref{cor:product-trivial-conic-one-input}の
-$(u,k,m,n)=(0,3,0,0)$ だけが残る。
-命題\ref{prop:product-trivial-conic-zero-kthree-degrees}により必要行次数配分は十個である。
-定数水平直線の二配分は $\det M=f$ の二行列へ、
-定数二次形式を持つ四配分は $\mathfrak{so}(Q)$ 値接続の二十四係数へ還元できる。
-この入力の全行列枠と成分帰属は未解決である。
-接続の行列表示だけから第二純粋成分の適合や既知成分への帰属を結論しない。
-接線sourceの接線付き二次残余、自明型の二重線、他の共鳴対称性切片も残る核心である。
+さらに割線sourceの割線付き二次残余も、
+定理\ref{thm:product-trivial-secant-conic-exhaustive}で全帰属した。
+四つの整数入力の最後だった付値三の十配分は、
+定数直線、定数二次形式、一次二次形式、および行次数 $(1,3,3)$ に分けて尽くされる。
+最後の型では、二本の接線と水平直線の比の対数微分を用い、
+比を $a^n,b^n$、$n=1,2$ へ絞る。一次行列式の全比較で基点を持つ場合を除き、
+残る一径数族を $\mathsf J$ 型へ同定する。
+従って割線sourceでは被約水平残余全体が処理され、
+未知の水平残余は二重直線と別線だけに限られる。
+接線sourceでは滑らかな二次曲線とその接線、または二重直線と別線が残る。
+これら自明モノドロミーの二型と、他の純粋曲線型・共鳴対称性切片が次の核心である。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
 三角形、共点三直線、二重直線と別の直線、三重直線、

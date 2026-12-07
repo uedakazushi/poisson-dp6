@@ -1,0 +1,200 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.31. 最後の付値三配分 (1,2,1;1,3,3) の全J帰属。
+\subsection{一次水平直線を持つ最後の付値三入力}
+\label{sec:product-trivial-conic-linear-line}
+
+$f=ab-1$、$C=x_1x_2-x_0^2$、$L=x_0$ とする。
+本節は、命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の最後に残る
+$d=1,e=2,l=1$、原始行次数 $(1,3,3)$ を扱う。
+二接線の境界での比例比を残余一形式によって制限すると、
+全六十四混合係数の消去を使わずに一つの族へ還元できる。
+
+\begin{theorem}[一次水平直線の最後の配分の全帰属]
+\label{thm:product-trivial-conic-linear-line-exhaustive}
+第一純粋成分を $f\partial_a\wedge\partial_b$ とし、一般階数四、
+自明射影モノドロミー、滑らかな水平二次曲線と割線、
+$C$ に非対数的な混合接続を持つ構造を考える。
+接線枠の入力が $(u,k,m,n)=(0,3,0,0)$、
+$(d,e,l;d_0,d_+,d_-)=(1,2,1;1,3,3)$ なら、
+一次行 $\ell$ の三係数は線型独立である。
+定数target射影変換の後、構造は次の族 $\pi_s$、$s(s+1)\ne0$ に等しい。
+
+$T=s(s+1)$ と置き、混合項を
+$\partial_a\wedge v_U+\partial_b\wedge v_V$ と書くと、
+\begin{equation}\label{eq:product-trivial-conic-linear-line-matrices}
+ \begin{gathered}
+ U=\begin{pmatrix}
+ -a(s+1)&0&1\\
+ abT+s+2&a&-bs\\
+ -a^2T&0&as
+ \end{pmatrix},\\[2pt]
+ V=\begin{pmatrix}
+ -bs&-1&0\\
+ b^2T&b(s+1)&0\\
+ -abT+s-1&-a(s+1)&-b
+ \end{pmatrix},\qquad
+ B=-cd-T.
+ \end{gathered}
+\end{equation}
+ここで $v_M$ は跡零行列 $M$ の射影場を表す。
+この全族は $\mathcal J$ に属する。
+表示自体は $s=0,-1$ にも延び、その二点では原始行次数が
+接線行の交換を除いて $(1,2,3)$ に下がる。
+\end{theorem}
+\begin{proof}
+\emph{二接線の境界比。}
+定数倍を調整して、接線枠と水平二次式を
+\begin{equation}\label{eq:product-linear-line-frame-input}
+ R=\begin{pmatrix}\ell\\\tau_+\\\tau_-\end{pmatrix},\qquad
+ \det R=\eta f^3,\qquad
+ q_0=\frac{\tau_+\tau_--\ell^2}{f^2},\qquad \eta\ne0
+\end{equation}
+と書く。行と対応する一次式を同じ記号で表す。
+$q_0$ はsource次数二以下の非退化二次形式であり、
+ある $\kappa\ne0$ に対して $\Phi=\kappa\ell q_0$ である。
+また $\Omega=(R^{-1}dR)_0$ である。
+
+$C$ の一般点で $R$ は階数一、Smith型は $(0,1,2)$ である。
+三行は全て原始的なので、その像は実際の水平三次式
+$F=\kappa\eta z_0(z_+z_--z_0^2)$ の二次曲線成分の滑らかな部分にある。
+そこで $t=z_+/z_0$ と置くと、二次曲線成分上では $z_-/z_0=t^{-1}$ であり、
+その双対化一形式は非零定数倍の $d\log t$ である。
+補題\ref{lem:product-integral-residual-residue-maps}の Smith型 $(0,1,2)$ における
+極比較は、境界像 $\phi$ に対して
+\[
+ \phi^*\omega_F=-\tfrac12\omega_A,\qquad \omega_A=-d\log a
+\]
+を与える。ここで使うのは像の点での滑らかさであり、
+三次曲線全体の既約性ではない。
+この同じ適用は定理\ref{thm:product-trivial-tangent-source-secant-conic}の局所的証明でも用いている。
+等式は一般点で得られた有理一形式の等式なので、
+$\ell$ の係数が特殊な点で同時に零となっても、正規化された $C$ 全体へ延長する。
+
+従って $t$ は $C\setminus L\simeq\CC^*$ の非定数単元であり、
+\[
+ \frac{\tau_+|_C}{\ell|_C}=\gamma a^j,\qquad
+ \frac{\tau_-|_C}{\ell|_C}=\gamma^{-1}a^{-j}
+\]
+となる。二接線の交換と非零定数倍により $\gamma=1,j>0$ とできる。
+$b=a^{-1}$ 上で三次以下の多項式の Laurent 指数は $[-3,3]$ に含まれる。
+一方、原始な一次行 $\ell$ は非定数なので、その係数の少なくとも一つは
+指数 $1$ または $-1$ の非零項を持つ。
+$a^j\ell$ と $a^{-j}\ell$ の双方にこの次数上界を課すと、$j\le2$ となる。
+よって $j=1,2$ の二場合だけを調べればよい。
+
+\emph{二つの有限線型系。}
+$\tau_+-a^j\ell$ と $\tau_--b^j\ell$ は係数ごとに $f$ で割れる。
+従って一次以下の行 $\sigma_+,\sigma_-$ が存在して
+\[
+ \tau_+=a^j\ell+f\sigma_+,\qquad
+ \tau_-=b^j\ell+f\sigma_-,\qquad
+ D=\begin{pmatrix}\ell\\\sigma_+\\\sigma_-\end{pmatrix},\qquad
+ \det D=\eta f
+\]
+となる。式\eqref{eq:product-linear-line-frame-input}へ代入すると、
+$q_0$ の多項式性は正確に
+\begin{equation}\label{eq:product-linear-line-small-system}
+ b^j\sigma_++a^j\sigma_-+A_j\ell=f w,\qquad
+ A_1=1,\quad A_2=ab+1,
+ \qquad q_0=\sigma_+\sigma_-+\ell w
+\end{equation}
+となる。$w$ は $j=1$ で定数行、$j=2$ で一次以下の行である。
+この同値では $f\nmid\ell$ と次数だけを使う。
+
+$\ell=E_0+aE_1+bE_2$ と書く。
+$j=2$ の式の定数項、$a$ 項、$b$ 項は $w=-\ell$ を強制し、
+$ab$ 項は $2E_0=0$ を強制する。
+しかし既証の判別式恒等式
+$\ell\operatorname{adj}(Q)\ell^t=c f^2$、$c\ne0$ を $(a,b)=(0,0)$ で評価すると
+$E_0\ne0$ である。従って $j=2$ は不可能である。
+
+$j=1$ の全線型解は、任意の定数行 $K$ に対して
+\begin{equation}\label{eq:product-linear-line-universal-sigma}
+ \sigma_+=-E_2+aK,\qquad
+ \sigma_-=-E_1-b(E_0+K),\qquad w=-E_0
+\end{equation}
+である。その行列式は普遍的に
+\begin{equation}\label{eq:product-linear-line-universal-determinant}
+ \det D=f\bigl(
+ \det(E_0,E_1,E_2)-a\det(E_0,E_1,K)-b\det(E_0,E_2,K)\bigr)
+\end{equation}
+となる。$\det D=\eta f$、$\eta\ne0$ の定数項を比較すると
+$\det(E_0,E_1,E_2)=\eta\ne0$ である。
+従って $\ell$ は必ず階数三であり、階数二の全場合が同時に排除される。
+ここでは $\ell$ の基点位置の軌道分けを必要としない。
+
+\emph{残る一族の全係数。}
+定数target座標変更により $\ell=(1,a,b)$ とできる。
+式\eqref{eq:product-linear-line-universal-determinant}の $a,b$ 係数は $K=(s,0,0)$ を与える。
+従って
+\begin{equation}\label{eq:product-linear-line-surviving-frame}
+ R_s=\begin{pmatrix}
+ 1&a&b\\
+ a(1+sf)&a^2&1\\
+ b(1-(1+s)f)&1&b^2
+ \end{pmatrix},\qquad \det R_s=f^3.
+\end{equation}
+この行列から $U=-f(R_s^{-1}\partial_bR_s)_0$、
+$V=f(R_s^{-1}\partial_aR_s)_0$ を求めると、
+式\eqref{eq:product-trivial-conic-linear-line-matrices}の全混合係数を得る。
+$a^2,ab$ の対と $ab,b^2$ の対はそれぞれ大域射影場の係数をなし、
+全ての $s$ で混合部分は大域的である。
+
+このとき
+\begin{equation}\label{eq:product-linear-line-quadratic}
+ q_0=(sa-d)(-(1+s)b-c)-(1+ac+bd)
+\end{equation}
+である。Pfaffian 恒等式から
+$fB=\kappa\ell q_0+\beta(U,V)$ であるが、全係数について
+\begin{equation}\label{eq:product-linear-line-pure-identity}
+ \kappa\ell q_0+\beta(U,V)
+ =f\bigl(-cd-s(s+1)\bigr)+(\kappa+2)\ell q_0
+\end{equation}
+が成立する。$q_0$ の同次対称行列について
+$\det Q_0=1/4$ であり、$\ell|_C$ も零ではないので、
+$f\nmid\ell q_0$ である。
+従って $B$ の正則性だけで $\kappa=-2$ が必要となり、
+この値では表示した $B=-cd-s(s+1)$ は底に依存しない。
+これで残る全純粋係数も一意に定まった。
+
+逆に、全ての $s$ について表示された構造は Poisson であり、
+\[
+ \operatorname{Pf}(\pi_s)=-2\ell q_0,\qquad
+ \det Q_0=\tfrac14,\qquad
+ \ell\operatorname{adj}(Q_0)\ell^t=-\tfrac14 f^2.
+\]
+その有理枠は式\eqref{eq:product-linear-line-surviving-frame}であり、
+水平三次式は $F(z)=2z_0(z_0^2-z_+z_-)$ と取れる。
+従って一般階数四、指定された水平残余、自明射影モノドロミーを持つ。
+$C$ での非対数性も表示した接続から従う。
+$s(s+1)\ne0$ なら三行は原始的で次数 $(1,3,3)$ を持ち、$\deg_xQ_0=2$ である。
+$s=0$ または $s=-1$ なら、一つの接線行と $Q_0$ の次数がそれぞれ二と一へ下がる。
+この二点も同じ大域 Poisson 族の一部として保持する。
+
+\emph{$\mathcal J$ への全六係数同定。}
+target の射影自己同型
+$\Psi(c,d)=(-d,c)$ による押し出しは、
+定理\ref{thm:product-semisimple-open-exhaustive}の記法で
+\[
+ \Psi_*\pi_s=\Xi(p,r,x,y,k,z),\qquad
+ \begin{gathered}
+ r=1-s,\quad p=s+2=3-r,\quad x=2s+1=3-2r,\\
+ y=s+2=3-r,\quad k=1,\quad
+ z=-s(s+1)=-(r-1)(r-2)
+ \end{gathered}
+\]
+となる。これは $\mathsf J$ 型そのものであり、全六係数での恒等式である。
+同定理から全ての $s$ で $\pi_s\in\mathcal J$ を得る。
+\end{proof}
+
+\begin{remark}[検証と依存]
+\nolinkurl{computations/check_product_trivial_conic_linear_line.py} は
+式\eqref{eq:product-linear-line-small-system}の全線型解、
+式\eqref{eq:product-linear-line-universal-determinant}の独立な十二係数に対する恒等式、
+残る有理枠・全大域係数・全 Jacobi 式・純粋係数の一意性・判別式・非対数性・
+二つの次数低下、および既知 $\mathsf J$ 型への全六係数同定を厳密に検算する。
+境界比の単元性は、上で明記した局所極比較と有理一形式の延長による証明である。
+この議論では半整数指数の結果を整数指数へ流用せず、
+原始行の次数と両接線の Laurent 指数から $j=1,2$ を直接導いた。
+形式証明器は使用していない。
+\end{remark}

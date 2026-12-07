@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.30. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.31. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -1079,6 +1079,11 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_trivial_conic_finite}
 \input{sections/product_trivial_conic_frames}
 \input{sections/product_trivial_conic_zero_frames}
+\input{sections/product_trivial_conic_constant_line}
+\input{sections/product_trivial_conic_constant_metric}
+\input{sections/product_symmetric_pencil}
+\input{sections/product_trivial_conic_moving_data}
+\input{sections/product_trivial_conic_linear_line}
 \input{sections/product_integral_residual_degrees}
 \input{sections/product_integral_low_degree}
 \input{sections/product_integral_pencil_point}
@@ -1094,6 +1099,63 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_order_two_double_moving}
 \input{sections/product_order_two_linear_double}
 \input{sections/product_order_two_both_linear}
+
+\begin{theorem}[自明モノドロミーの割線付き水平二次曲線の全帰属]
+\label{thm:product-trivial-secant-conic-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と直線の和であり、一般階数四、
+自明射影モノドロミー、滑らかな水平二次曲線と割線を持つPoisson構造は、
+本稿で認定した既約成分の和に属する。
+第一純粋曲線の直線が割線の場合と接線の場合の双方を含み、
+初期ゲージの次数に追加仮定は不要である。
+
+特に割線sourceで残されていた $(u,k,m,n)=(0,3,0,0)$ の十配分は、
+次の通り全て帰属または排除される。
+\[
+\begin{array}{c|c|c|c|c}
+ d&e&l&(d_0,d_+,d_-)&\text{結論}\\\hline
+ 0&2&0&(0,2,4)&\mathcal B_x\\
+ 0&2&0&(0,3,3)&\text{不存在}\\
+ 1&1&0&(1,1,4)&\mathcal V_x\\
+ 1&1&0&(1,2,3)&\mathcal J\\
+ 2&0&0&(2,0,4),(2,1,3),(2,2,2)&\text{因子交換後の対数型}\\
+ 1&2&1&(1,3,3)&\mathcal J\\
+ 2&1&1&(2,2,3)&\mathcal J\\
+ 3&0&3&(3,3,3)&\text{因子交換後の対数型}
+\end{array}
+\]
+定数二次形式の四配分については、既知成分の和への帰属を主張し、
+各配分の実現や最小の帰属先集合を主張するものではない。
+\end{theorem}
+\begin{proof}
+二次曲線に沿う対数型は既証の全分類で処理される。
+接線sourceには定理\ref{thm:product-trivial-tangent-source-secant-conic}を適用する。
+割線sourceの非対数型は、定理\ref{thm:product-trivial-conic-four-inputs}によって
+四つの整数入力へ還元される。
+正指数の二入力と零指数の付値二は、それぞれ
+定理\ref{thm:product-trivial-conic-positive-frames}と
+定理\ref{thm:product-trivial-conic-zero-ktwo}で尽くされる。
+
+残る付値三は命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十配分に限られる。
+定数直線の二配分は定理\ref{thm:product-trivial-conic-constant-line-exhaustive}、
+定数二次形式の四配分は定理\ref{thm:product-trivial-conic-constant-metric-exhaustive}、
+一次二次形式の三配分は定理\ref{thm:product-trivial-conic-linear-metric-exhaustive}、
+最後の一次直線・二次二次形式は定理\ref{thm:product-trivial-conic-linear-line-exhaustive}による。
+これで表の全場合を尽くした。
+\end{proof}
+
+\begin{corollary}[割線sourceの被約水平残余の全帰属]
+\label{cor:product-secant-reduced-residual-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と割線であり、一般階数四、
+一般水平残余三次曲線が被約であるPoisson構造は、全て認定済み成分の和に属する。
+射影モノドロミーの自明性は仮定しない。
+\end{corollary}
+\begin{proof}
+非自明モノドロミーには系\ref{cor:product-conic-line-finite-monodromy-reduction}を適用する。
+自明モノドロミーで被約既約の残余には系\ref{cor:product-integral-residual-exhaustive}、
+相異なる三直線には系\ref{cor:product-trivial-reduced-lines-exhaustive}を適用する。
+残る被約型は滑らかな二次曲線と直線であり、割線は直前の定理、
+接線は定理\ref{thm:product-trivial-tangent-conic-residual-split}で処理される。
+\end{proof}
 
 \begin{corollary}[未分類領域の自明射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
@@ -1142,15 +1204,11 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 認定済み成分の和に属さないものが存在すれば、射影モノドロミーは自明であり、
 次を満たす。
 \begin{enumerate}
-\item 直線が割線なら、水平残余は滑らかな二次曲線と割線、
- または二重直線と別の直線に限られる。
- 前者の原始接線枠は $(u,k,m,n)=(0,3,0,0)$ であり、
- 命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十個の必要行次数配分のいずれかを持つ。
+\item 直線が割線なら、水平残余は二重直線と別の直線に限られる。
 \item 直線が接線なら、水平残余は滑らかな二次曲線とその接線、
  または二重直線と別の直線に限られる。
 \end{enumerate}
 第一・第二因子を交換した場合にも同じ結論が成り立つ。
-十個の必要配分の全てが実現する、または既知成分に属するとは主張しない。
 \end{corollary}
 \begin{proof}
 射影モノドロミーの自明性は
@@ -1163,11 +1221,10 @@ C-logの場合は既知の全分類により帰属するので、未知点は $C
 定理\ref{thm:product-trivial-tangent-conic-residual-split}を適用する。
 接線sourceの割線付き二次残余には
 定理\ref{thm:product-trivial-tangent-source-secant-conic}を適用する。
-割線sourceの割線付き二次残余では、正指数の二枠と零指数の付値二の枠を
-定理\ref{thm:product-trivial-conic-positive-frames}、
-定理\ref{thm:product-trivial-conic-zero-ktwo}で処理した。
-系\ref{cor:product-trivial-conic-one-input}と
-命題\ref{prop:product-trivial-conic-zero-kthree-degrees}が残る入力を与える。
+割線sourceの割線付き二次残余も
+定理\ref{thm:product-trivial-secant-conic-exhaustive}で全帰属済みである。
+従って割線sourceでは被約残余が全て除かれ、三重線も既に処理したので、
+二重直線と別の直線だけが残る。
 因子交換は全ての構成と分類条件を交換する。
 \end{proof}
 
