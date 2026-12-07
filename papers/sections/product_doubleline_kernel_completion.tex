@@ -1,0 +1,281 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.40. 共通核境界の全補完と交換不変な十八次元成分。
+\subsection{共通核境界の全補完と共点三直線の十八次元成分}
+\label{sec:product-doubleline-kernel-completion}
+
+ここでは第一純粋係数 $A=a$ と
+\begin{equation}\label{eq:product-doubleline-kernel-boundary}
+ U|_{a=0}=E_{10}+bE_{20}
+\end{equation}
+を満たす全補完を解く。前節の六パラメーター族だけではこの切片を尽くさない。
+以下で得られる二つの追加族は、両純粋曲線が一般に共点三直線となる
+一つの十八次元成分へ入る。
+
+四パラメーター $(h,q,z,t)\in\CC^4$ と
+$R=1+zac$, $L=bc-d$ に対し、六係数の順序を $(ab,ac,ad,bc,bd,cd)$ として
+\begin{equation}\label{eq:product-concurrent-eighteen-family}
+\begin{split}
+ \Pi_{h,q,z,t}=\bigl(&a(1-tz^2a^2),\ R^2,\ R(b+zad)+ac+tza^2,\\
+ &c+zRL+tza,\\
+ &q(b-ac+zad)+(zb^2+(1-h)b)c+(h-zb)d
+       +az^2dL+ta(zb+h+1),\\
+ &t-c^2\bigr)
+\end{split}
+\end{equation}
+と置く。
+
+\begin{theorem}[共点三直線を持つ交換不変な十八次元成分]
+\label{thm:product-common-kernel-concurrent-component}
+式\eqref{eq:product-concurrent-eighteen-family}は全てのパラメーターで
+大域Poisson構造を定める。その掃引閉包
+\[
+ \mathcal C_{\mathrm{conc}}
+ =\overline{(G\times\CC^*)\cdot
+       \{\Pi_{h,q,z,t}:(h,q,z,t)\in\CC^4\}}
+\]
+は全Poisson概型の被約部分の十八次元既約成分であり、因子交換で不変である。
+一般混合階数は八、一般Poisson階数は四、両純粋零因子は一般に
+相異なる共点三直線の和である。全Poisson概型はこの成分の一般点で滑らかである。
+この成分は既出の成分のいずれとも異なる。
+\end{theorem}
+\begin{proof}
+八十四基底への展開と全Jacobi恒等式は
+$\mathbb Q[h,q,z,t]$ 上で成立する。Pfaffianは
+\begin{equation}\label{eq:product-concurrent-eighteen-pfaffian}
+ \frac12\Pi_{h,q,z,t}^{\wedge2}
+ =-(1+zac)^2\bigl(q(b-ac+zad)+h(at-bc+d)\bigr)
+       \,\partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d.
+\end{equation}
+認証点 $(h,q,z,t)=(3,0,1,1)$ で、全八十四変数のJacobi微分を $J$ とし、
+$h,q,t$ の実微分、十六群方向、尺度方向から作る行列を $D$ とする。
+有理数上の正確な階数と整数恒等式は
+\[
+ \operatorname{rank}J=66,\qquad \operatorname{rank}D=18,
+ \qquad JD=0.
+\]
+それぞれの非零小行列式は $4,71\pmod {101}$ である。
+従ってこの点の全Poisson接空間次元と実族の局所次元はともに十八であり、
+局所環は正則となる。既約な掃引像の閉包は唯一の通過成分そのものである。
+認証点の混合行列は階数八であり、式\eqref{eq:product-concurrent-eighteen-pfaffian}は
+$-3(1+ac)^2(a-bc+d)$ なので、一般混合階数八、一般Poisson階数四も従う。
+
+$tz\ne0$ では純粋同次式は
+\[
+ x_1(x_0^2-tz^2x_1^2),\qquad y_0(ty_0^2-y_1^2)
+\]
+であり、両方とも相異なる共点三直線の積である。
+既出の十八次元成分 $\mathcal Z_{TT},\mathcal G_x,\mathcal G_y$ の
+一般混合階数はそれぞれ二、四、四なので、この成分とは異なる。
+他の既出成分とは次元が異なる。
+
+交換不変性には滑らかな認証点を使う。
+$z=t=1$ とし、sourceに定数射影変換 $(a,b)\mapsto(1/a,b/a)$ を施すと、
+六係数は
+\begin{equation}\label{eq:product-concurrent-eighteen-symmetric}
+\begin{split}
+ \widehat\Pi_{h,q}=\bigl(&1-a^2,\ -(a+c)^2,\
+       -(a+c)(b+d)-ac-1,\\
+ &-(a+c)(b+d)+ac+1,\\
+ &-(b+d)^2+h(ad-bc)+h+1+q(b+d-c),\ 1-c^2\bigr).
+\end{split}
+\end{equation}
+$q=0$ では、因子交換に続けて $(a,c)\mapsto(-a,-c)$ と全体尺度 $-1$ を施すと
+全六係数が元に戻る。$h=3,q=0$ は上の滑らかな認証点の群移動なので、
+この点を通る成分の一意性から
+$\iota(\mathcal C_{\mathrm{conc}})=\mathcal C_{\mathrm{conc}}$ を得る。
+ここで交換後の全族のパラメーター同定は必要ない。
+\end{proof}
+
+全補完の表示のため $H_h=\operatorname{diag}(-h-1,2-h,2h-1)/3$ とする。
+第一純粋係数は以下の全族で $a$ とし、$k=p+\alpha$ と書く。
+旧族\eqref{eq:product-doubleline-minimal-family}を $\mathsf I$ と呼ぶ。
+次の二族を追加する。
+\begin{equation}\label{eq:product-doubleline-kernel-s0}
+\begin{split}
+ \mathsf S_0:\quad
+ U&=E_{10}+(b+\alpha a)E_{20}+aE_{21},\\
+ V&=H_h+pE_{10}
+    +\bigl(a((h+1)s-qp+p^2+p\alpha)+bq+r\bigr)E_{20}\\
+   &\hspace{17mm}+\bigl(a(-q-h\alpha+p)+(1-h)b\bigr)E_{21},\\
+ B&=s-c^2-kc,
+ \qquad(h,\alpha,p,q,r,s)\in\CC^6.
+\end{split}
+\end{equation}
+もう一つの六パラメーター族 $\mathsf S_1$ は
+$(h,\alpha,p,q,r,z)\in\CC^6$ により次のように表す。
+\begin{gather}
+ \ell=(kz/2,z,0),\qquad
+ v=(-z,kz/2,(\alpha-p)/2)^T,\qquad
+ M_6=v\ell,\quad M_7=e_2\ell,\nonumber\\
+ M_0=\begin{pmatrix}-z&0&0\\kz&z&0\\\alpha&1&0\end{pmatrix},\qquad
+ M_1=\begin{pmatrix}0&0&0\\kz/2&z&0\\q&1-h&-z\end{pmatrix},\qquad
+ M_3=H_h+pE_{10}+rE_{20}-zE_{12},\nonumber\\
+ M_5=\begin{pmatrix}
+ -z(2q+hk+p-3\alpha)/6&0&z^2\\
+ z(p^2-\alpha^2)/4&z(-2q-hk+2p)/6&-kz^2/2\\
+ -qp+k(3p-\alpha-hk)/4+rkz/2&-q-h\alpha+p+rz&z(4q+2hk-p-3\alpha)/6
+ \end{pmatrix},\nonumber\\
+ \mathsf S_1:\quad
+ U=E_{10}+bE_{20}+aM_0+a^2M_6+abM_7,\nonumber\\
+ V=M_3+bM_1+aM_5+abM_6+b^2M_7,\qquad
+ B=-(c+k/2)^2.
+ \label{eq:product-doubleline-kernel-s1}
+\end{gather}
+この表示では $M_6,M_7$ を消していない。
+
+残る二族は第二純粋曲線が滑らかな二次曲線と接線になる族である。
+$(\alpha,p,q,r,w)\in\CC^5$ に対して
+\[
+ \beta=\frac{q+3p+\alpha}{3},\qquad
+ s_1=rw-\frac{q^2}{9}+\frac{qp}{3}+\frac{q\alpha}{9}
+                  +\frac{p\alpha}{3}+\frac{2\alpha^2}{9}
+\]
+と置き、
+\begin{equation}\label{eq:product-doubleline-kernel-c1}
+\begin{split}
+ \mathsf C_1:\quad
+ U&=(1+wa)E_{10}+(b+\alpha a+wab-\beta wa^2)E_{20}-3aE_{21},\\
+ V&=H_1+(p-wb+2\beta wa)E_{10}-3\beta aE_{21}\\
+   &\quad+\bigl(r+qb+wb^2-\beta wab
+       +a(2s_1-qp+p^2+p\alpha-2rw)\bigr)E_{20},\\
+ B&=s_1+c^2-kc+wd
+\end{split}
+\end{equation}
+とする。また $(\alpha,p,r,w)\in\CC^4$ に対して
+\begin{equation}\label{eq:product-doubleline-kernel-c2}
+\begin{split}
+ \mathsf C_2:\quad
+ U&=(1+wa)E_{10}+(b+\alpha a)E_{20}+aE_{21},\\
+ V&=\operatorname{diag}(-1,0,1)
+       +(p+w(p-\alpha)a-wb)E_{10}\\
+   &\quad+\left(r-\alpha b+\frac{a}{4}(p^2+2p\alpha-3\alpha^2)\right)E_{20}
+       +((p-\alpha)a-b)E_{21},\\
+ B&=-(c+k/2)^2+2wd+wr
+\end{split}
+\end{equation}
+とする。これら二族も $w=0$ へ多項式的に延長される。
+
+\begin{theorem}[共通核境界の五族による全補完]
+\label{thm:product-doubleline-common-kernel-completion}
+$A=a$ と式\eqref{eq:product-doubleline-kernel-boundary}を満たす大域Poisson構造の
+全閉点は、固定した座標のままで
+\[
+ \mathsf I,\quad\mathsf C_1,\quad\mathsf C_2,\quad\mathsf S_0,\quad\mathsf S_1
+\]
+の五つの表示族で尽くされる。逆に全ての表示パラメーターは大域Poisson構造を与える。
+族同士の重複と零パラメーターを許す。
+$\mathsf I\subset\mathcal I_x$、$\mathsf S_0\cup\mathsf S_1\subset\mathcal C_{\mathrm{conc}}$ である。
+$\mathsf C_1,\mathsf C_2$ の $w\ne0$ 部分は
+定理\ref{thm:product-conic-line-pure-exhaustive}の既知有限和へ全帰属し、
+$w=0$ 部分はそれぞれ $\mathsf I,\mathsf S_0$ に入る。
+従ってこの共通核境界入力の全閉点は、これらの既知成分と
+$\mathcal C_{\mathrm{conc}}$ の有限和へ帰属する。
+\end{theorem}
+\begin{proof}[全係数消去と閉点の被覆]
+式\eqref{eq:product-doubleline-regular-global}の全六十四混合係数と
+第二純粋成分の全十係数を使う。境界を固定するために代入するのは
+$M_2=E_{10},M_4=E_{20}$ だけであり、$V|_{a=0}$ や最高次行列に仮定を置かない。
+全Jacobi係数は百七十四式である。
+有理数上の行基本変形と定数係数を持つ変数の多項式消去で、
+二十九変数六十七式、続いて十六変数五十四式へ落ちる。
+残る変数は
+\[
+ B_0,m_{10},m_{11},m_2,m_{25},m_{26},m_{27},m_3,m_{42},
+ m_5,m_{51},m_{52},m_{56},m_{58},m_{59},m_8
+\]
+であり、方程式には
+\[
+ m_{56}^2=0,\qquad (m_{25}-1)(m_5-1)=0,\qquad
+ 9(m_5-1)^2m_8^2+8m_5m_{56}=0
+\]
+が含まれる。従って閉点では $m_{56}=0$ であり、
+$(m_{25},m_8)=(1,0)$ または $m_5=1$ である。
+
+前者の枝は同じ可逆な消去により八変数十二式となる。
+そのイデアルには
+\[
+ (m_{10}-m_{59})(m_{10}+m_{59}),\qquad
+ m_{59}(m_{10}+m_{59}),\qquad m_{59}^2(m_5+3)
+\]
+が属する。$m_{59}=0$ なら $m_{10}=0$ となり、全残余式は
+六自由変数の族 $\mathsf I$ に等しい。
+$m_{59}\ne0$ なら $m_{10}=-m_{59},m_5=-3$ であり、
+$w=m_{59}$ の冪だけを割って可逆な消去を行うと、五自由変数の
+$\mathsf C_1$ に等しくなる。
+
+後者 $m_5=1$ の枝は九変数二十一式となる。
+$k=m_{26}+m_3$, $u=m_2$, $v=m_{59}$, $z=m_8$ と略記すると、
+残余イデアルは次の五式を含む。
+\begin{gather*}
+ v(u-2v)^2=0,\qquad z(u-2v)^2=0,\qquad
+ z(2u-3kz+2v)=0,\\
+ v(3B_0z^2+2uv-v^2)=0,\qquad
+ z(3B_0z^2+2uv-v^2)=0.
+\end{gather*}
+$(v,z)\ne(0,0)$ なら $u=2v$ となる。
+$z=0$ と仮定すると第四式から $v=0$ となり矛盾するため、$z\ne0$ である。
+第三、第五式から $2v=kz$、$B_0=-k^2/4$ を得る。
+これらを全残余式に代入すると六自由変数で式が全て消え、正確に $\mathsf S_1$ となる。
+一方 $v=z=0$ を全残余式へ代入したイデアルには $u^2(m_{25}-2)$ が属する。
+$u=0$ なら六自由変数の $\mathsf S_0$ となり、
+$u\ne0$ なら $m_{25}=2$ として $w=u$ の冪だけを割った消去が
+四自由変数の $\mathsf C_2$ を与える。
+
+五族の自由係数の対応は共通して
+$(\alpha,p,q,r)=(m_3,m_{26},m_{11},m_{27})$ であり、
+$\mathsf I$ では $2\lambda-1=m_5$、$\mathsf S_0,\mathsf S_1$ では $h=m_{25}$ である。
+$\mathsf C_2$ では $q=-\alpha$ が消去される。
+以上のイデアル所属は有理数上のGr\"obner剰余零として検証し、
+各枝の最終式と五つの表示式の一致は全係数で検証する。
+全ての零パラメーターでの逆向きの主張は、表示族の普遍Jacobi恒等式による。
+平方零式からその根を零とした箇所は閉点の議論であり、
+元の切片概型の被約性やイデアルの根基そのものを主張していない。
+\end{proof}
+
+\begin{proof}[二つの追加族の全帰属]
+全共通核境界入力の掃引の次元は十七以下であることを先に示す。
+二重直線と別線の積となる非零純粋三次式の軌道は、
+二本の順序付き直線と尺度を選ぶので五次元である。
+純粋係数を $a$ に固定した後のsource安定化変換は、尺度との組合せを許して
+\[
+ (a,b)\longmapsto(ua,vb+wa+\kappa),\qquad uv\ne0
+\]
+の形である。この作用は $U|_{a=0}$ の定数倍と $b$ のアフィン変換を与えるため、
+独立な共通核pairという性質を保つ。
+順序付きpair $(E_{10},E_{20})$ の $\operatorname{PGL}_3$ 中の同時中心化群は
+$I+uE_{10}+vE_{20}$ で表される二次元群なので、その軌道は六次元である。
+各pairに対するfiberは定数target共役により上で解いた固定切片と同型であり、
+この切片は次元六以下の五族の有限和である。
+従って全掃引の次元は
+\[
+ 5+6+6=17
+\]
+以下となる。source安定化群の残りの自由度をこの数に加える必要はない。
+それは既に固定純粋係数のfiber内の境界pairと補完の作用として数えられている。
+
+式\eqref{eq:product-concurrent-eighteen-family}では
+$z=0$ とすると $\mathsf S_0$ の $\alpha=p=r=0,s=t$ 部分族に一致し、
+$t=0$ とすると $\mathsf S_1$ の $\alpha=p=r=0$ 部分族に一致する。
+前者の $(h,q,t)=(3,0,2)$ と後者の $(h,q,z)=(3,0,1)$ で、
+$h,q$ 微分、群方向、尺度方向の正確な階数はともに十七である。
+各 $\mathsf S_i$ の掃引閉包は既約で次元十七以下であり、
+この部分族の掃引が既に十七次元なので、部分族の掃引は全掃引に稠密である。
+$\mathcal C_{\mathrm{conc}}$ の閉性により
+$\mathsf S_0\cup\mathsf S_1\subset\mathcal C_{\mathrm{conc}}$ となる。
+
+$\mathsf C_1,\mathsf C_2$ の第二純粋同次式は、$w\ne0$ ならそれぞれ
+\[
+ y_0(s_1y_0^2+y_1^2-ky_0y_1+wy_0y_2),\qquad
+ y_0(-(y_1+ky_0/2)^2+2wy_0y_2+wry_0^2)
+\]
+である。二次因子は滑らかで、$y_0=0$ との交点は二重点なので、
+定理\ref{thm:product-conic-line-pure-exhaustive}が適用できる。
+$w=0$ では $\mathsf C_1$ は $\mathsf I$ の $\lambda=-1$ 部分族となる。
+$\mathsf C_2$ は $h=2,q=-\alpha,s=-k^2/4$ の $\mathsf S_0$ となる。
+これで全特殊値を含めて帰属が従う。
+
+全係数消去、イデアル所属、五族の普遍恒等式、実微分の階数、
+非零小行列式と交換不変性は
+\nolinkurl{check_product_doubleline_kernel_completion.py} が再生成する。
+この計算器は旧族 $\mathsf I$ を開始仮定とせず、全六十四混合係数から始める。
+\end{proof}

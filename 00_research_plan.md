@@ -1,12 +1,12 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-07 / v0.39。入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は本書 → [AGENTS.md](AGENTS.md) → 必要な[研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)の順に読む。**正本は `uedakazushi/poisson-dp6/main`** であり、旧会話・旧bundleは再開の前提にしない。
+2026-12-08 / v0.40。入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は本書 → [AGENTS.md](AGENTS.md) → 必要な[研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)の順に読む。**正本は `uedakazushi/poisson-dp6/main`** であり、旧会話・旧bundleは再開の前提にしない。
 
 ## 研究固有の目標と達成基準
 
 複素数上の滑らかな次数6 del Pezzo多様体、とくに **P²×P²のPoisson概型の被約既約成分を完全分類する**。全成分の構成・次元・一般点の局所構造・相異性と、既知成分の和が全閉点を覆う尽性を証明することが達成基準である。自己同型商、成分交叉の全構造、量子化は主分類を支える範囲から進める。特異・錐型は現段階の対象外。
 
-**P²×P²で認定した成分は少なくとも六十七。全体の尽性は未完である。** 次元別には22×2、20×3、19×8、18×3、17×14、16×34、15×3。一般階数二成分は正確に八つ、既知の一般階数四成分は五十九。N_x,N_y、N_x^(4),N_y^(4)、N_x^ham,N_y^hamの六成分は一般横断二重構造を持ち、残る六十一成分は一般点で滑らかである。六十七を総数の予想として固定しない。全rank≤2点の既知成分への帰属と、rank≤2閉部分概型自体の最小素イデアル・冪零構造は別の問題である。両pureを零に固定した部分概型P0の成分数も、全Poisson概型の成分数とは区別する。
+**P²×P²で認定した成分は少なくとも七十。全体の尽性は未完である。** 次元別には22×2、20×3、19×8、18×4、17×14、16×36、15×3。一般階数二成分は正確に八つ、既知の一般階数四成分は六十二。N_x,N_y、N_x^(4),N_y^(4)、N_x^ham,N_y^hamの六成分は一般横断二重構造を持ち、残る六十四成分は一般点で滑らかである。七十を総数の予想として固定しない。全rank≤2点の既知成分への帰属と、rank≤2閉部分概型自体の最小素イデアル・冪零構造は別の問題である。両pureを零に固定した部分概型P0の成分数も、全Poisson概型の成分数とは区別する。
 
 ## 主要到達点と証明の入口
 
@@ -14,13 +14,17 @@
 
 | 範囲 | 現行の確定結果 | 主原稿の参照 |
 |---|---|---|
-| 六十七成分 | S、Z四成分、N二成分、E四成分、M、K二成分、H二成分、R_△、P_net、C、L二成分、J、A_MP/A_PM/A_MM、Q二成分、B二成分、D四成分、T/U四成分、W四成分、V二成分、Y二成分、X、N^(4)二成分、N^ham二成分、F3/F4、Y^△二成分、Y^(△,4)二成分、L^△二成分、G二成分、O^△二成分、K^△、P^△二成分、I二成分 | cor:product-components |
+| 七十成分 | S、Z四成分、N二成分、E四成分、M、K二成分、H二成分、R_△、P_net、C、L二成分、J、A_MP/A_PM/A_MM、Q二成分、B二成分、D四成分、T/U四成分、W四成分、V二成分、Y二成分、X、N^(4)二成分、N^ham二成分、F3/F4、Y^△二成分、Y^(△,4)二成分、L^△二成分、G二成分、O^△二成分、K^△、P^△二成分、I二成分、Q^△二成分、C_conc | cor:product-components |
 | 最小境界のO_x^△/O_y^△ | 各16次元、一般mixed3・rank4、一般点滑らか。両pure三角形、片側非Lie・Lie包絡4次元で旧Y^△の5次元と区別。全Jacobi68・実族16、半単純共鳴t=0の全切片はF3∪O_y^△へ帰属 | thm:product-triangle-minimal-components、prop:product-triangle-minimal-zero-resonance |
 | 片側の固定四次元アフィン直和支持 | 片側がembedded aff1⊕aff1へ射影内共役な全mixed4純混合構造は、他方も同じ支持型となり全P0_4へ帰属。全32係数の相手支持を保持し、二共線平面の可換性から証明 | thm:product-puremixed-one-sided-affine-support |
 | 共通核成分K^△と全定数二境界 | K^△は16次元・mixed4・rank4・交換不変、Jacobi68・群尺度16。A=ab、U=aA0+P、V=bH+Qの全切片を零・比例・非半単純も含め帰属。一般交差一次項M4,M5は別課題 | thm:product-triangle-common-kernel-component、thm:product-triangle-constant-two-boundaries |
 | 混合階数五のP_x^△/P_y^△ | 各16次元・一般rank4・一般点滑らか、稠密G×C*軌道、両pure三角形。Jacobi68・群尺度16。交換対は純粋係数比で区別 | thm:product-triangle-mixed-five-components |
 | O^△の二通常交叉 | r=1/2,1で全完備局所環C[[t1,…,t15,u,v]]/(uv)。実族6ω_(r+u)+vδ_rと像外二次障害による。全通過成分は順にO_y/P_xとO_y/K。ω_0は未完 | thm:product-triangle-minimal-nodes |
-| 二重直線最小境界のI_x/I_y | 各17次元・mixed4・rank4・一般点滑らか。最小境界束の五入力を尽くし、共通核型の六パラメーター族を構成。非被約pureの側で交換対を区別。全補完の分類は未完 | prop:product-doubleline-minimal-five-inputs、thm:product-doubleline-minimal-components |
+| 二重直線最小境界のI_x/I_y | 各17次元・mixed4・rank4・一般点滑らか。最小境界束の五入力を尽くし、共通核型の六パラメーター族を構成。非被約pureの側で交換対を区別。共通核全補完は下記の五族で完了 | prop:product-doubleline-minimal-five-inputs、thm:product-doubleline-minimal-components |
+| 正則定数境界のQ_x^△/Q_y^△ | 各16次元・mixed5・rank4・一般点滑らか。全Jacobi68・群尺度16。三境界の階数{0,1,2}でP対と区別。S=0,Q正則の全切片は二直線と五軌道で尽くし全帰属 | thm:product-triangle-regular-affine-components、thm:product-triangle-one-cross-regular-exhaustive |
+| 共通核全補完とC_conc | A=a,U0=E10+bE20の全閉点はI,C1,C2,S0,S1の五族。S0/S1は交換不変な18次元C_conc、一般mixed8・rank4・両pure共点三直線、全Jacobi66・実族18。入力全体の帰属完了 | thm:product-common-kernel-concurrent-component、thm:product-doubleline-common-kernel-completion |
+| 共通像の全閉点正常形 | A=a,U0=E10+bE12の全補完を、境界を保つ変換・尺度を除き九正常族で被覆。特殊値−1,1/2,1,2と全零枝を保持。L,Nはrank≤2、K_−は二次曲線型への帰着で全帰属。他の一般rank4枝の帰属は未完。九成分という主張ではない | thm:product-doubleline-image-completion |
+| ω0の全局所次元 | 全接空間22、群尺度13、商接空間9。二次障害の被約零集合は次元3,4,4,4の四錐。形式的上界とF3への帰属から全局所次元17。全局所環・全通過成分は未決 | prop:product-triangle-zero-local-dimension |
 | 一般純混合支持と中間階数 | 任意S,Tに括弧像・外積核の必要十分条件。7次元支持の括弧像は全sl3、6次元で像不足なら非正則Zの中心化代数を含むLagrangian逆像。mixed5/6/7のrank4実例を保持 | prop:product-puremixed-support-jacobi、prop:product-puremixed-large-support-bracket、prop:product-puremixed-intermediate-ranks |
 | 三角形の混合階数四の四成分 | Y_x^(△,4)/Y_y^(△,4)とL_x^△/L_y^△は各16次元、一般mixed4・rank4、両pure三角形。前者は片側非Lie、後者は両側Lieで導来二平面の共通像・共通核を区別。全Jacobi68・実族16、各対は因子交換 | thm:product-triangle-one-boundary-components |
 | 二重直線・共点三直線のG_x/G_y | 各18次元、一般mixed4・rank4、一般点滑らか。五パラメーター族と尺度・群作用の実微分18、全Jacobi66で成分性を認定。非被約pureとなる側で二成分を区別 | thm:product-doubleline-triangular-components |
@@ -64,11 +68,11 @@
 
 ## 残る核心と優先順位
 
-未知成分があれば一般rank4・非SNCであり、両純粋三次式はそれぞれ零または三一次式の積（重複可）である。全rank2、被約既約pure、二次曲線＋直線pureは帰属済み。三角形の全一境界型と全定数二境界切片、二重直線の正則冪零正常化は全帰属した。残る一般境界条件の解には新成分が現れ得るため、新成分構成と全帰属を並行する。pure零・mixed3・一般rank4は全F3∩F4、片側の所定アフィン直和支持を持つmixed4は全P0_4へ帰属済み。mixed5/6/7は実在するので、非Lie支持を保持して分類を進める。完全分類という目標を維持し、六十七を総数の予想として固定しない。
+未知成分があれば一般rank4・非SNCであり、両純粋三次式はそれぞれ零または三一次式の積（重複可）である。全rank2、被約既約pure、二次曲線＋直線pureは帰属済み。三角形の全一境界型と全定数二境界切片、二重直線の正則冪零正常化は全帰属した。残る一般境界条件の解には新成分が現れ得るため、新成分構成と全帰属を並行する。pure零・mixed3・一般rank4は全F3∩F4、片側の所定アフィン直和支持を持つmixed4は全P0_4へ帰属済み。mixed5/6/7は実在するので、非Lie支持を保持して分類を進める。完全分類という目標を維持し、七十を総数の予想として固定しない。
 
-1. **一般二境界・三境界と、二重直線の五入力の全補完を解く。** 三角形ではA=abの10行列＋8三次式を正本とする。無限遠だけが対数的な入力はU=aA0+P+bR、V=bH+Q+aSの六行列・六三次式へ必要十分に還元済みで、R=S=0は全帰属した。次はRまたはSが非零の順序付き四係数を、各境界の冪零空間の型と整合させる。全一境界型や全定数二境界へ戻さず、零枝を保持する。二重直線では正則冪零正常化の全閉点は帰属済み。正則冪零を含まないU0=M2+bM4は0、E10、bE10、E10+bE12、E10+bE20の五入力へ還元したので、各入力の全U,V,Bを解く。共通核型ではIの六パラメーター族を得たが全解ではない。共点・三重直線型の尽性も残る。固定pure切片と全Poisson局所環を区別し、相対係数を保つ。帰属は全係数同定・実Poisson変形・既約性と閉性、成分性は実族と全Jacobi微分・必要な高次障害で証明する。
+1. **一般三角形境界と、二重直線の残る入力を解く。** 三角形ではA=abの10行列＋8三次式を正本とする。無限遠だけが対数的なU=aA0+P+bR、V=bH+Q+aSの六行列・六三次式のうち、R=S=0に加え、S=0かつQ正則冪零の全切片を帰属した。次はS=0かつQ最小冪零、続いてR,Sが共に非零の順序付き四係数を扱う。全一境界型や解決済み切片へ戻さず、零枝と純粋係数比を保持する。二重直線では正則冪零正常化と最小共通核入力の全補完は帰属済み。共通像入力は全閉点正常族まで還元できたので、一般rank4枝の帰属を次に解く。残る0、E10、bE10の全補完、共点・三重直線型の尽性も未完。帰属は全係数同定・実Poisson変形・閉性、成分性は実族の次元と全Jacobi微分で証明する。
 
-2. **固定pure零部分概型P0の一般支持を分類する。** 現在少なくとも四成分M（19次元）、P0_2/P0_4（各16次元）、P0_8（9次元）がある。mixed≤3・一般rank4層は正確にCartan側16次元とSS側15次元の二成分。mixed4では片側が所定のembedded aff1⊕aff1へ共役なら全P0_4となる。次は支持対S,Tの括弧像・外積核の必要十分条件から、他の埋込み型を求める。mixed5/6/7の実例があるためその層を排除しない。特にmixed7の両支持は必ず非Lie。dim6で括弧像が不足する場合は、Z=diag(1,1,−2)またはE01の中心化代数を含むLagrangian逆像を入力にできる。P0の尽性、F4純混合部分の全境界、F3∩F4全体、特殊SS点は未完。Oのt=1/2,1は全局所通常交叉と通過二成分を決定したので、次の特殊点はω0とする。CasimirでP0は滑らか9次元だが、全Poissonの局所環・全通過成分は別課題。一方だけpure零の場合は他方の三直線型と全相対係数を保持する。
+2. **固定pure零部分概型P0の一般支持を分類する。** 現在少なくとも四成分M（19次元）、P0_2/P0_4（各16次元）、P0_8（9次元）がある。mixed≤3・一般rank4層は正確にCartan側16次元とSS側15次元の二成分。mixed4では片側が所定のembedded aff1⊕aff1へ共役なら全P0_4となる。次は支持対S,Tの括弧像・外積核の必要十分条件から、他の埋込み型を求める。mixed5/6/7の実例があるためその層を排除しない。特にmixed7の両支持は必ず非Lie。dim6で括弧像が不足する場合は、Z=diag(1,1,−2)またはE01の中心化代数を含むLagrangian逆像を入力にできる。P0の尽性、F4純混合部分の全境界、F3∩F4全体、特殊SS点は未完。Oのt=1/2,1は全局所通常交叉と通過二成分を決定したので、ω0は全局所次元17まで確定し、次は四つの二次障害錐の高次持上げと全通過成分を調べる。CasimirでP0は滑らか9次元だが、全Poissonの局所環・全通過成分は別課題。一方だけpure零の場合は他方の三直線型と全相対係数を保持する。
 3. **分類を支える境界と相対概型。** H/Jの特異三次ファイバー、可約三次への退化、Casimir全通過成分を調べる。双対CasimirにはK_vee/H_x/H_yが通るが全分解は未決。Mの一般Pfaffianには純粋因子が残らないため、初期点の因子だけで非包含性を主張しない。Dの通常交叉とτのtacnodeは全局所環まで確定済みである。
 
 4. **公表に向けた一次文献比較。** 全モデルの新規性、Fl(3)の冪零指数・成分交叉、量子化と商は主分類の進展に応じて扱う。既存構成の再発見と本稿の成分性・尽性・局所概型の結果を分ける。
@@ -77,13 +81,13 @@
 
 模型分類はKuznetsov–Prokhorov Theorem1.2(vi)。Fl(3)ではLPT2013の一般的な葉層定理を使うがPicard数1のTheorem9.1は直接適用しない。Kusterのprimitive三族は先行する主張として引用し、本稿の尽性はそれに依存しない。三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。この指定版の尽性・一般正則性・八つの小行列式まで監査し、GIT・量子化は監査範囲外である。
 
-四次元積ではPym2018の一般公式とモノポール例、FKMMのSL2構成、既存r行列構成を引用する。Okumura2020 Theorem1.2とPymの積に関する因子次元≥3の仮定をP²へ拡張しない。Nori1983 Proposition6.5/Example6.7の基本群、Druel2018 Theorem6.1/Proposition8.4と訂正文、BeauvilleのACM層・行列式表示、Buchweitz–PavlovのMoore行列、Ishitsuka Remark4のWeierstrass表示を、明記した仮定のもとで使う。Compoint–Corel2013 §4.2 Proposition52/Lemma54（pp.332–333）の対数格子と留数安定旗は既知の局所入力であり、冪単対数の延長には独立の有限次元Jordan分解の証明も付す。大域定数性とPoisson分岐の尽性をこの入力と区別する。書誌・定理番号・確認箇所・既知結果との比較の正本はIntroduction、[references.bib](papers/references.bib)、ノートの文献節とする。六十七成分・尽性・局所概型の文献上の新規性は未確認である。Hua–Polishchukの固定線束二矢印鎖の標準括弧は本研究のJとは異なることをノートに保持し、別モジュライ同定は未確定とする。
+四次元積ではPym2018の一般公式とモノポール例、FKMMのSL2構成、既存r行列構成を引用する。Okumura2020 Theorem1.2とPymの積に関する因子次元≥3の仮定をP²へ拡張しない。Nori1983 Proposition6.5/Example6.7の基本群、Druel2018 Theorem6.1/Proposition8.4と訂正文、BeauvilleのACM層・行列式表示、Buchweitz–PavlovのMoore行列、Ishitsuka Remark4のWeierstrass表示を、明記した仮定のもとで使う。Compoint–Corel2013 §4.2 Proposition52/Lemma54（pp.332–333）の対数格子と留数安定旗は既知の局所入力であり、冪単対数の延長には独立の有限次元Jordan分解の証明も付す。大域定数性とPoisson分岐の尽性をこの入力と区別する。書誌・定理番号・確認箇所・既知結果との比較の正本はIntroduction、[references.bib](papers/references.bib)、ノートの文献節とする。七十成分・尽性・局所概型の文献上の新規性は未確認である。Hua–Polishchukの固定線束二矢印鎖の標準括弧は本研究のJとは異なることをノートに保持し、別モジュライ同定は未確定とする。
 
 ## 確認状態・再現・保存先
 
-Python3.12.16 / SymPy1.14.0。今回の新規checkerは triangle_two_boundaries、triangle_resonant_crossings、doubleline_minimal、puremixed_support_reduction の四つであり、それぞれ作成担当と別担当が本文を読解し、厳密計算を独立再実行した。KとP対は全Jacobi68・実群尺度16、I対は67・実族17を認証し、全て整数JD=0と非零小行列式を確認した。二つの通常交叉では全Jacobi67、実node接方向17、群尺度方向15、像外二次障害添加68を用いる。全定数二境界切片の係数イデアル等号と射影正常化、一般二境界入力の必要十分式、Iの六パラメーター普遍族、片側支持の全32係数Jacobi、Mの固定pure零45/19証明書、中間混合階数の普遍式も確認した。成分性・相異性・局所環には本文の数学的証明を併用する。既存成果の全計算を今回再実行したとは主張しない。六十七は成分数の下界であり、形式証明器は未使用、文献上の新規性は未確定である。
+Python3.12.16 / SymPy1.14.0。今回の検証対象は triangle_affine_boundaries、doubleline_kernel_completion、triangle_zero_obstruction、および doubleline_image_completion。Q対は全Jacobi68・群尺度16・mixed5、C_concは66・実族18・mixed8を厳密QQ計算と非零小行列式で認証した。対応する全係数イデアル、全零枝を含む正常族、実Poisson変形、境界不変量、交換不変性を確認した。共通像の九正常族の根基等号、K_−の帰属を支える二次曲線の非退化性、開枝の三方向の互換なPoisson変形も確認した。ω0では62/13・商接空間9、二次障害の全式と局所化のイデアル等号を確認し、本文の形式的次元論とF3への帰属を併用した。新しい成分・全帰属・局所次元の証明は別担当による独立読解と計算再実行でも点検した。全成分の全計算を今回再実行したとは主張しない。七十は成分数の下界であり、形式証明器は未使用、文献上の新規性は未確定である。
 
-通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。今回、LuaLaTeXによる全397頁のPDF再生成に成功し、未定義参照・未定義引用・欠落字形・Overfullがないことを最終ログで確認した。新しい証明と成分表などの主要頁を選択して表示確認した。ソースの静的整合確認と今回の組版成功を区別する。著者欄は空。2026-12-07のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
+通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。今回、LuaLaTeXによる全410頁のPDF再生成に成功した。最終ログで未定義参照・未定義引用・重複ラベル・欠落字形・Overfullがないことを確認し、新しい四節と成分表を含む主要頁を表示確認した。ソースの静的整合確認と今回の組版成功を区別する。著者欄は空。2026-12-08のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
 
 ## 一般の研究運営原則と保存許可（研究固有方針とは別）
 

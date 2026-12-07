@@ -1,0 +1,327 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.40. 共通像型境界の全閉点正常形。
+\subsection{共通像型境界の全補完と共鳴する特殊枝}
+\label{sec:product-doubleline-image-completion}
+
+第一純粋係数を $A=a$ とし、独立な共通像型の境界
+\begin{equation}\label{eq:product-doubleline-image-boundary}
+ U|_{a=0}=E_{10}+bE_{12}
+\end{equation}
+を固定する。本節では全ての混合係数と第二純粋係数を残して、
+この境界の\emph{全閉点}を有限個の正常族へ還元する。
+一般階数四の正常族の既約成分への帰属は、正常形の尽性とは別の未解決問題である。
+
+以下では
+\[
+ H=\frac13\operatorname{diag}(-1,2,-1),\qquad
+ H_k=\frac13\operatorname{diag}(-k-1,2-k,2k-1)
+\]
+と置く。全ての族で第一純粋係数は $a$ であり、
+$(U,V,B)$ から作る双ベクトルの規約は前節までと同じとする。
+
+\paragraph{一つの四パラメーター族。}
+$(k,r,u,t)\in\CC^4$ に対して、次の族を $\mathsf O$ と呼ぶ。
+\begin{equation}\label{eq:product-doubleline-image-open-family}
+\begin{split}
+ U&=\begin{pmatrix}
+ -a(1+at)&-a^2&-a(1+b+au)\\
+ (1+at)^2&a(1+at)&(1+at)(b+au)+at\\
+ 0&0&0
+ \end{pmatrix},\\
+ V&=\begin{pmatrix}
+ -abt-b-(k+1)/3&-ab&v_{02}\\
+ v_{10}&abt-au+(2-k)/3&v_{12}\\
+ 1+at&a&au+b+(2k-1)/3
+ \end{pmatrix},\\
+ B&=d^2\bigl((k-1)(c+t)-rd\bigr).
+\end{split}
+\end{equation}
+ここで行列の三成分を
+\[
+\begin{aligned}
+ v_{02}&=-abu+a((1-k)u-r)-b^2-bk,\\
+ v_{10}&=abt^2-aut+bt-u+t,\\
+ v_{12}&=abut+a((k-1)ut-u^2+rt)+b^2t+b(kt-u)+r
+\end{aligned}
+\]
+と略記した。
+
+\paragraph{階数二以下の二族。}
+$(h,z,t,v)\in\CC^4$ に対して
+\begin{equation}\label{eq:product-doubleline-image-ranktwo-L}
+\begin{split}
+ \mathsf L:\quad
+ U&=E_{10}+bE_{12}
+   +a\left(\frac13\operatorname{diag}(-h-z,2h-z,-h+2z)
+                  +tE_{20}-vE_{02}\right),\\
+ V&=H,\qquad B=-c(t+zd+vd^2)
+\end{split}
+\end{equation}
+と置く。もう一つは $(h,z,t)\in\CC^3$ による族
+\begin{equation}\label{eq:product-doubleline-image-ranktwo-N}
+ \mathsf N:\quad
+ U=(1+ah)E_{10}+bE_{12},\qquad
+ V=H+(az-bh)E_{10}+atE_{12},\qquad B=0
+\end{equation}
+である。
+
+\paragraph{二パラメーター族と三つの特殊枝。}
+まず $(h,k)\in\CC^2$ に対して
+\begin{equation}\label{eq:product-doubleline-image-K}
+ \mathsf K:\quad
+ U=E_{10}+bE_{12}+a(hH-E_{02}),\qquad
+ V=H_k-kbE_{02},\qquad B=(k-1)cd^2
+\end{equation}
+と置く。次の三つの一パラメーター族を併せて用いる。
+表中の $U_*,V_*,B_*$ は、それぞれ
+式\eqref{eq:product-doubleline-image-K}に $h=0$ と指定した $k$ を代入したものである。
+\begin{equation}\label{eq:product-doubleline-image-exceptional}
+\begin{array}{c|c|c|c|c}
+ \text{族}&k&U&V&B\\\hline
+ \mathsf K_-&-1&U_*+auE_{10}&V_*-buE_{10}&B_*-ud\\
+ \mathsf K_2&2&U_*+a^2vE_{12}&V_*+avE_{10}+abvE_{12}&B_*\\
+ \mathsf K_{1/2}&1/2&U_*&V_*&B_*+rd^3
+\end{array}
+\end{equation}
+
+\paragraph{$k=1$ における二族。}
+$(h,u,w)\in\CC^3$ に対して
+\begin{equation}\label{eq:product-doubleline-image-one-zero}
+\begin{split}
+ \mathsf K_{1,0}:\quad
+ U&=E_{10}+bE_{12}+a(hH-E_{02}-hwE_{10}+uE_{12}),\\
+ V&=H_1-bE_{02}+a\bigl(hwH-hw^2E_{10}+w(w+u)E_{12}\bigr),\qquad B=0
+\end{split}
+\end{equation}
+と置く。最後の族は $(u,v,r)\in\CC^3$ による
+\begin{equation}\label{eq:product-doubleline-image-one-nonzero}
+ \mathsf K_{1,1}:\quad
+ U=E_{10}+(b+au)E_{12}-aE_{02},\qquad
+ V=H_1-bE_{02}+(av+r)E_{12},\qquad B=-rd^3
+\end{equation}
+である。各表示のパラメーターは全ての複素数を動いてよい。
+従って各族には特殊化による重複がある。
+
+\begin{theorem}[独立な共通像型境界の全閉点正常形]
+\label{thm:product-doubleline-image-completion}
+$A=a$ と式\eqref{eq:product-doubleline-image-boundary}を満たす
+全ての大域Poisson構造は、この二条件を保つ定数射影座標変更と
+非零の全体尺度倍を除いて、上の九族
+\[
+ \mathsf O,\quad\mathsf L,\quad\mathsf N,\quad\mathsf K,
+ \quad\mathsf K_-,\quad\mathsf K_2,\quad\mathsf K_{1/2},
+ \quad\mathsf K_{1,0},\quad\mathsf K_{1,1}
+\]
+のいずれかに属する。逆にこれらの全てのパラメーター値は
+境界条件を満たす大域Poisson構造を定める。
+$\mathsf L,\mathsf N$ は全点で $\pi\wedge\pi=0$ を満たすため、
+系\ref{cor:product-all-ranktwo-membership}により既認定成分の和に含まれる。
+また $\mathsf K_-$ も全点で既認定成分の和に含まれる。
+本定理は固定した純粋成分の切片の閉点分類であり、
+九族の非重複性、九つの既約成分、または全Poisson局所環の表示を主張しない。
+\end{theorem}
+
+\begin{proof}
+必要性を全係数の消去から示す。跡零行列の基底を
+\[
+ (T_0,\ldots,T_7)=
+ \left(H,\frac13\operatorname{diag}(-1,-1,2),
+ E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}\right),\qquad
+ M_i=\sum_{j=0}^7m_{8i+j}T_j
+\]
+とし、
+\[
+ U=M_2+aM_0+bM_4+a^2M_6+abM_7,\qquad
+ V=M_3+bM_1+aM_5+abM_6+b^2M_7
+\]
+と書く。第二純粋係数は全ての三次以下の単項式を含める。
+境界条件は $M_2=E_{10},M_4=E_{12}$ であり、
+この時点では残り四十八個の混合係数と十個の第二純粋係数に仮定を置かない。
+
+全Jacobi式の百八十一個の係数式を有理数上で行簡約すると、
+三十三変数七十五式となる。そこには順に
+\[
+ m_{57}^2=0,\qquad
+ m_{25}m_{57}+\frac12(m_9-2m_8)^2=0,
+\]
+および前二式による閉点上の代入後に $m_{54}=m_8^2$ が現れる。
+従って全閉点で
+\begin{equation}\label{eq:product-doubleline-image-first-radical}
+ m_{57}=0,\qquad m_9=2m_8,\qquad m_{54}=m_8^2
+\end{equation}
+である。さらにこの代入後の係数式は
+\[
+ m_8(m_1-m_8)=m_8(m_7-1)=m_8^2(m_0-2m_8)=m_8^2m_3=0
+\]
+を含む。
+
+$m_8\ne0$ の場合を先に扱う。$\mu=m_8$ とし、sourceを
+$(a,b)\mapsto(a,\mu b)$、targetを
+$\operatorname{diag}(1,\mu,\mu^{-1})$、全体尺度を $\mu^{-1}$ とする。
+この変換は $A=a$ と境界条件を保ち、$m_8$ を一にする。
+よって $m_0=2,m_1=m_7=1,m_3=0$ となる。
+閉点上で成立するこれらの代入を行った後、定数を係数とする
+変数の消去により、残る五変数は
+\[
+ m_{12},m_{25},m_{28},m_{55},m_{60}
+\]
+であり、残る二式は
+\[
+ -\rho^2/3=0,\qquad -(m_{25}-1/2)\rho=0,
+ \qquad \rho=m_{12}-m_{25}m_{60}+m_{55}
+\]
+となる。閉点では $\rho=0$ であり、
+$(m_{25},m_{28},m_{55},m_{60})=(k,r,u,t)$ と置けば $\mathsf O$ を得る。
+
+次に $m_8=0$ とする。式\eqref{eq:product-doubleline-image-first-radical}も代入すると、
+二十八変数五十四式になり、その中に
+\begin{equation}\label{eq:product-doubleline-image-k-split}
+ m_{25}m_1=m_{25}m_3=m_{25}(m_7-1)=0
+\end{equation}
+がある。$k=m_{25}$ と置く。
+残留する座標変更をここで明示する。
+sourceで $b'=b+\alpha a$、targetで $c'=c+R+Sd,\ d'=d$ とすると、
+境界を保ったまま
+\begin{equation}\label{eq:product-doubleline-image-gauge}
+ m_{26}'=m_{26}+\alpha-R,\qquad
+ m_{28}'=m_{28}+(k-1)S,\qquad
+ m_{12}'=m_{12}+\alpha-kR
+\end{equation}
+となる。$k\ne1$ なら
+\[
+ \alpha=\frac{km_{26}-m_{12}}{1-k},\quad
+ R=m_{26}+\alpha,\quad S=-\frac{m_{28}}{k-1}
+\]
+により $m_{26}=m_{28}=m_{12}=0$ とできる。
+$k=1$ の場合には $m_{26}=0$ だけを課し、残る共鳴係数を保持する。
+
+まず $k=0$ とする。上の三係数の正常化後、定数係数による消去で
+十変数三十二式を得る。残る変数は
+\[
+ m_0,m_1,m_2,m_3,m_7,m_{42},m_{43},m_{44},m_{58},m_{60}
+\]
+であり、その係数イデアルの根基は正確に
+\begin{equation}\label{eq:product-doubleline-image-zero-radical}
+ (m_{43},m_{58},m_{60})
+ +(m_0,m_1,m_3,m_7)(m_2,m_{42},m_{44})
+\end{equation}
+である。後半は互いに別の変数に関する座標イデアル二つの積であり、
+その共通部分に一致するので根基的である。零点集合は
+零点集合は
+\[
+ m_2=m_{42}=m_{44}=0
+ \quad\text{または}\quad
+ m_0=m_1=m_3=m_7=0
+\]
+の和である。前者に $(m_0,m_1,m_3,m_7)=(h,z,t,v)$ を、
+後者に $(m_2,m_{42},m_{44})=(h,z,t)$ を代入すると、
+それぞれ $\mathsf L,\mathsf N$ を得る。
+
+$k\ne0,1$ では式\eqref{eq:product-doubleline-image-k-split}により
+$m_1=m_3=0,m_7=1$ である。
+三係数の正常化後は八変数十九式となる。第二純粋係数の $d^3$ 係数を $B_3$ と書くと、
+$k-1$ を可逆にした環での根基は
+\begin{equation}\label{eq:product-doubleline-image-k-radical}
+\begin{split}
+ \bigl(&m_{40},m_{44},m_4,
+ m_0m_2,m_0m_{42},m_0B_3,\\
+ &(k+1)m_2,(k-2)m_{42},(2k-1)B_3\bigr).
+\end{split}
+\end{equation}
+従って $(m_0,m_2,m_{42},B_3)=(h,u,v,r)$ と書けば
+\[
+ hu=hv=hr=0,\qquad
+ (k+1)u=(k-2)v=(2k-1)r=0.
+\]
+全ての閉点は、$u=v=r=0$、または
+$(k,h)=(-1,0),(2,0),(1/2,0)$ の三つの特殊枝に入る。
+これらが $\mathsf K,\mathsf K_-,\mathsf K_2,\mathsf K_{1/2}$ である。
+式\eqref{eq:product-doubleline-image-k-radical}は、これら四つの素イデアルの
+共通部分でもあるので根基的である。
+
+最後に $k=1$ とする。$m_{26}=0$ のみを正常化して消去すると、
+六変数 $m_0,m_{28},m_4,m_{40},m_{44},m_{60}$ の十式が残る。
+その根基は
+\begin{equation}\label{eq:product-doubleline-image-one-radical}
+ \bigl(m_{60},m_0m_{28},m_{40}m_{28},
+              m_{40}^2+m_0m_4m_{40}-m_0^2m_{44}\bigr).
+\end{equation}
+$m_{60}=0$ とし $(m_0,m_{28},m_4,m_{40},m_{44})=(h,r,u,\tau,v)$ と置くと、
+残る三式は
+\[
+ hr=r\tau=0,\qquad Q=\tau^2+hu\tau-h^2v=0.
+\]
+そのイデアルは $(r,Q)\cap(h,\tau)$ である。
+$Q$ は $v$ に関する原始な一次式で既約なので、この共通部分は根基的である。
+第一枝 $r=0$ では、$h\ne0$ なら $w=\tau/h$ により $v=w(w+u)$ と書ける。
+$h=0$ でも $\tau=0$ であり、複素数上では二次方程式
+$w(w+u)=v$ が解を持つので同じ表示が全点を覆う。
+これは $\mathsf K_{1,0}$ を与える。
+第二枝 $h=\tau=0$ は $\mathsf K_{1,1}$ そのものである。
+
+以上の根基等号の有限計算についても、両包含を検証する。
+\nolinkurl{check_product_doubleline_image_completion.py} は元の百八十一式から
+全消去を再生成し、各表示イデアル $J$ について元のイデアル $I\subset J$ を
+Gr\"obner剰余零で確認する。逆包含には、$J$ の各生成元の
+一乗、二乗または三乗が $I$ に入ることを確認する。
+$k\ne1$ の計算には補助変数 $s$ と $s(k-1)-1$ だけを添加し、
+特殊値 $-1,1/2,2$ を可逆化していない。
+上で示した各 $J$ の根基性から $\sqrt I=J$ を得る。
+この手順は、一般パラメーターへの特殊化による枝の省略を含まない。
+
+十分性は各正常族の表示から確認する。
+全ての $U,V$ は八つの source 射影場による大域表示と整合し、
+$B$ は三次以下の多項式である。各族の全Jacobi係数はその全パラメーターの
+多項式環で恒等的に零となる。同じcheckerはこの恒等式と
+八十四次元の大域基底への係数展開を検証する。
+最後に $\mathsf L$ では
+\[
+ U_c=1+bd+ac(h+vd),\quad U_d=a(t+zd+vd^2),\quad
+ V_c=c,\quad V_d=0,
+\]
+なので $aB+U_dV_c=0$ であり、$\mathsf N$ では $B=U_d=V_d=0$ である。
+従って両族のPfaffianは恒等的に零で、述べた既成分への帰属を得る。
+$\mathsf K_-$ では $B=-d(2cd+u)$ であり、$u\ne0$ なら同次式は
+$-Y_2(2Y_1Y_2+uY_0^2)$ となる。二次因子は滑らかで $Y_2=0$ はその接線だから、
+定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+既認定成分の有限和は閉なので、$u=0$ への特殊化も同じ和に含まれる。
+\end{proof}
+
+\begin{remark}[残る帰属問題]
+正常族のパラメーター数は、その群掃引閉包の次元や全Poisson接空間の次元と異なる。
+特に $\mathsf K$ のPfaffianは
+\[
+ -kd(1+bd)(1+bd+ahc)
+\]
+であり、一般には階数四である。
+$\mathsf O$ および $\mathsf K$ とその共鳴枝を全て既成分へ同定するには、
+実際のPoisson変形または全係数の座標同定がなお必要である。
+本節の九族を新成分の一覧として数えてはならない。
+\end{remark}
+
+\begin{remark}[共点型への明示Poisson変形]
+次の実際の変形は、帰属問題の再開に使える。
+$\pi_0=\mathsf O(2,0,0,0)$ とし、六係数を $(ab,ac,ad,bc,bd,cd)$ の順に並べて
+\[
+\begin{aligned}
+ Q_\varepsilon&=(-a^3,\ a^2d,\ 0,\ abd+a,\ 0,\ 0),\\
+ Q_\delta&=(-2a^2,\ 2ad,\ 0,\ acd-2ac+bd,\ ad^2-ad,\ d^2),\\
+ Q_\rho&=(0,\ 0,\ 0,\ -acd-d,\ -ad^2,\ d^3)
+\end{aligned}
+\]
+と置く。このとき
+\[
+ \pi_0+\varepsilon Q_\varepsilon+\delta Q_\delta+\rho Q_\rho
+\]
+は全ての $(\varepsilon,\delta,\rho)\in\CC^3$ に対して大域Poisson構造であり、
+純粋係数は
+\[
+ A=a-2\delta a^2-\varepsilon a^3,\qquad
+ B=d^2(c+\delta)+\rho d^3
+\]
+である。第一純粋曲線は一般に三つの相異なる共点直線となり、
+第二純粋曲線は二重直線と別の直線の和である。
+全ての自己括弧・相互括弧の消滅は同じcheckerの
+\texttt{open\_boundary\_deformation()} が多項式恒等式として検証する。
+この具体的な変形の成分への帰属も、現時点では未確認である。
+\end{remark}

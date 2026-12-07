@@ -1,0 +1,275 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.40. 正則定数境界を持つ全片側アフィン切片と二成分。
+
+\subsection{正則定数境界を持つ片側アフィン切片}
+\label{sec:product-triangle-affine-boundaries}
+
+三角形の定数二境界型から、交差係数を一つだけ許した全切片を扱う。
+第一純粋係数を $ab$ とし、
+\begin{equation}\label{eq:product-triangle-regular-affine-input}
+ U=aA_0+P+bR,\qquad V=bH+Q,\qquad
+ A_0,H,P,Q,R\in\mathfrak{sl}_3
+\end{equation}
+と書く。従って無限遠境界は対数的であり、$S=M_5=0$ である。
+以下で分類するのは $Q$ が正則冪零である全切片であって、
+$R$ の零・非零や第二純粋三次式 $B$ には追加仮定を置かない。
+その内部から、既出の混合階数五の成分とは異なる二成分が生じる。
+
+\begin{theorem}[正則境界を持つ二つの三角形成分]
+\label{thm:product-triangle-regular-affine-components}
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とし、
+\begin{equation}\label{eq:product-triangle-regular-affine-point}
+ \chi=\bigl(2ab,\ 2ac+bc^2-2cd,\ 4ad+bcd-2d^2,
+              -2bc-2c^2+2d,\ -bd-2cd,\ cd\bigr)
+\end{equation}
+と置く。このとき
+\[
+ \mathcal Q_x^\triangle
+   =\overline{(G\times\CC^*)\cdot\chi},\qquad
+ \mathcal Q_y^\triangle=\iota_*\mathcal Q_x^\triangle
+\]
+は全Poisson概型の相異なる十六次元既約成分であり、既出の全成分とも異なる。
+両者の一般点は滑らかで、一般混合階数は五、一般Poisson階数は四である。
+それぞれ $G\times\CC^*$ の稠密開軌道を持ち、
+その両純粋零曲線は三角形となる。
+\end{theorem}
+
+\begin{proof}[成分の認証]
+$N=E_{01}+E_{12}$ と置くと、$\chi/2$ は
+式\eqref{eq:product-triangle-regular-affine-input}において
+\begin{equation}\label{eq:product-triangle-regular-affine-matrices}
+ \begin{gathered}
+ A_0=\operatorname{diag}(-1,0,1),\quad
+ H=\operatorname{diag}(1/2,-1/2,0),\\
+ P=N^2,\quad Q=N,\quad R=-E_{01}/2,\quad B=cd/2
+ \end{gathered}
+\end{equation}
+である。全Jacobi式が恒等的に零となることは直接代入で確かめられる。
+Pfaffianは
+\[
+ \operatorname{Pf}(\chi)
+ =-d(4abc+4ac^2-8ad+b^2c^2-4bcd+4d^2)
+\]
+であり、$(a,b,c,d)=(0,0,0,1)$ で値 $-4$ を取る。
+整数八十四座標の点 $\chi$ における全Jacobi微分 $J$ と、
+十六群方向および尺度方向の実微分 $D$ は
+\[
+ \operatorname{rank}_{\mathbb Q}J=68,\qquad
+ \operatorname{rank}_{\mathbb Q}D=16,\qquad JD=0
+\]
+を満たす。非零小行列式はそれぞれ $39,98\bmod101$ である。
+群方向だけの階数は十五であり、混合行列の階数は五で、
+五次小行列式 $77\bmod101$ がある。
+従って全接空間と掃引軌道はいずれも十六次元であり、
+この点の全局所環は正則となる。
+軌道閉包は十六次元既約成分で、局所閉軌道はその稠密開部分である。
+因子交換は全Poisson概型の自己同型なので、交換側の主張も従う。
+\end{proof}
+
+\begin{proof}[既出成分との相異性]
+次元と一般混合階数を用いると、比較が必要なのは
+$\mathcal P_x^\triangle,\mathcal P_y^\triangle$ だけである。
+これらも定理\ref{thm:product-triangle-mixed-five-components}により
+尺度を含む稠密開軌道を持つ。
+
+まず三角形の各source境界に沿う混合部分の法線係数を考える。
+境界の一般点で法線束を自明化すると、これはtargetの大域射影場、
+従って一意なトレース零三次行列を与える。
+自明化の変更は非零スカラー倍、targetの定数射影変換は共役を与えるので、
+この行列の階数は不変である。
+三境界の置換を許すと、その三つの一般階数の無順序組が
+$G\times\CC^*$ 軌道不変量となる。
+特に階数一と二の冪零型は、この操作で入れ替わらない。
+
+$\chi/2$ のsource境界 $a=0,b=0,x_0=0$ における法線行列はそれぞれ
+\[
+ N^2-\frac b2 E_{01},\qquad N,\qquad 0
+\]
+である。最初の行列は平方零かつ階数一、二番目は正則冪零で階数二なので、
+不変量は $\{0,1,2\}$ となる。
+一方、$\mathcal P_x^\triangle$ の稠密軌道には
+\[
+ \eta'=\omega_{1/2}+(a+2c)\partial_b\wedge\partial_d
+\]
+が含まれる。実際、定義代表 $6\omega_{1/2}+\delta_{1/2}$ を
+$1/6$ 倍して $b\mapsto6b$ とすればよい。
+この代表では
+\[
+ \begin{split}
+ U&=a\operatorname{diag}(1/2,0,-1/2)+E_{01}+E_{21},\\
+ V&=b\operatorname{diag}(1/3,-2/3,1/3)+aE_{20}+2E_{21}.
+ \end{split}
+\]
+三境界の法線行列は順に
+\[
+ E_{01}+E_{21},\qquad aE_{20}+2E_{21},\qquad 0
+\]
+となり、最初の二つはいずれも平方零かつ階数一である。
+従って不変量は $\{0,1,1\}$ であり、$\mathcal Q_x^\triangle$ と
+$\mathcal P_x^\triangle$ の稠密軌道は一致しない。
+両成分が等しければ稠密開軌道が交わって一致するので矛盾する。
+
+残る区別には純粋係数比を用いる。
+三角形を保つ射影変換の対角部分は三角形のPoisson係数を保ち、
+座標置換は符号だけを変える。
+従って第二純粋係数と第一純粋係数の比は、全体尺度を消去した後、
+符号を除いて軌道不変である。
+$\chi,\iota_*\chi$ の比はそれぞれ $1/2,2$ であり、
+$\mathcal P_x^\triangle,\mathcal P_y^\triangle$ の代表の比は $-1/2,-2$ である。
+これにより $\mathcal Q_x^\triangle\ne\mathcal Q_y^\triangle$、
+$\mathcal Q_x^\triangle\ne\mathcal P_y^\triangle$、
+$\mathcal Q_y^\triangle\ne\mathcal P_x^\triangle$ が従う。
+$\mathcal Q_y^\triangle\ne\mathcal P_y^\triangle$ は
+既に証明した非一致に因子交換を施せばよい。
+\end{proof}
+
+\begin{theorem}[一つの正則定数境界を持つ全切片の帰属]
+\label{thm:product-triangle-one-cross-regular-exhaustive}
+式\eqref{eq:product-triangle-regular-affine-input}で $Q$ が正則冪零である
+全Poisson構造は、$\mathcal Q_x^\triangle$ と本節以前の既出成分の和に属する。
+定数target共役とsourceの尺度により、次に記す $q=0$ の二直線と
+$q\ne0$ の五つの代表で尽くされる。
+第二純粋成分、Poisson階数、混合階数の非消滅仮定は不要である。
+sourceの二つの有限境界を交換した切片、および因子交換した切片にも
+対応する結論が成立する。
+\end{theorem}
+
+\begin{proof}[全grading空間の正常化と係数イデアル]
+まず定数target共役で $Q=N=E_{01}+E_{12}$ とする。
+平坦性の $[Q,A_0]=Q$ より、全grading空間は
+\[
+ -A_0=H_{\rm r}+uN+vN^2,\qquad
+ H_{\rm r}=\operatorname{diag}(1,0,-1)
+\]
+となる。$Z=uN+vN^2/2$ として $T=\exp Z=I+Z+Z^2/2$ と置けば
+\[
+ T(-A_0)T^{-1}=H_{\rm r},\qquad TNT^{-1}=N
+\]
+である。さらに $[Q,P]=0$ なので $P=pN+qN^2$ であり、この $T$ は $P$ も保つ。
+次に $[H,A_0]=0$ より、$H$ は対角となる。
+従って行列の半単純性を仮定せずに
+\[
+ A_0=-H_{\rm r},\qquad H=\operatorname{diag}(h,k,-h-k),\qquad
+ P=pN+qN^2
+\]
+へ至る。
+
+ここで $R\in\mathfrak{sl}_3$ の全八係数と三次式 $B$ の全十係数を残す。
+場 $X_{A_0}=c\partial_c+2d\partial_d$ の作用から、$L_{A_0}B=0$ は
+$B=\alpha cd+\beta c^3$ を与える。
+$L_NB=X_H\wedge X_N$ の $d^2,c^2d$ 係数を比較すると
+\[
+ \alpha=2h+k,\qquad\beta=-(h+k)
+\]
+である。また $[H,P]+[N,R]=P$ の全九行列係数を解くと
+\[
+ R=p(H+A_0)+rE_{01}+tE_{12}+wN^2,\qquad
+ q(2h+k-1)-r+t=0
+\]
+となる。この段階で残る純粋方程式の一つは、正確に
+\[
+ \begin{split}
+ L_PB-X_{A_0}\wedge X_P+X_N\wedge X_R
+  ={}&4pd^2-2pc^2d-wd^3\\
+    &+\{q(2h+k-1)-r+t\}cd^2
+ \end{split}
+\]
+である。従って $p=w=0$ が従う。
+$L_HB=0$ は $k(h+k)=0$、$[H,R]=R$ は
+$r(h-k-1)=t(h+2k-1)=0$ を与える。
+さらに $L_RB=(X_{A_0}-X_H)\wedge X_R$ の $c^2d,d^2$ 係数は
+\[
+ r(h-k-1)-3t(h+k)=0,\qquad 2t(2h+k+1)=0
+\]
+となる。これらの $t$ を含む三条件は
+$t(h+1)=t(k-1)=0$ と定数係数の線形結合で同値である。
+以上の消去にはパラメーターによる除算を要しない。
+
+六行列・六三次式の残余条件のイデアルは正確に
+\begin{equation}\label{eq:product-triangle-regular-affine-normal}
+ \begin{gathered}
+ p=0,\qquad R=rE_{01}+tE_{12},\\
+ B=(2h+k)cd-(h+k)c^3
+ \end{gathered}
+\end{equation}
+と
+\begin{equation}\label{eq:product-triangle-regular-affine-ideal}
+ \bigl(k(h+k),\ r(h-k-1),\ t(h+1),\ t(k-1),\
+       q(2h+k-1)-r+t\bigr)
+\end{equation}
+で生成されるイデアルに等しい。
+これは全係数での $\mathbb Q$ 上のGr\"obner基底の一致であり、
+$q$ やgradingの重みで局所化した計算ではない。
+再現コードはこのイデアルを、正常形の全四Jacobi係数からも独立に再生成する。
+\end{proof}
+
+\begin{proof}[零枝と五つの非零枝]
+$q=0$ では最後の式から $r=t$ となる。
+これが非零なら $t(h+1)=t(k-1)=0$ より $(h,k)=(-1,1)$ であり、
+$r(h-k-1)=0$ と矛盾する。
+従って $r=t=0$ で、残る条件は $k(h+k)=0$ だけである。
+この二直線は高々一境界が非対数的なので、
+定理\ref{thm:product-triangle-one-boundary-complete}により全て既出成分に帰属する。
+
+$q\ne0$ では、sourceの定数変換 $a\mapsto\lambda a$ が
+$(q,r,t)$ を $(\lambda q,\lambda r,\lambda t)$ へ移す。
+従って $q=1$ とできるが、分類を読みやすくするため $q$ を残して表示する。
+全閉点は正確に次の五枝である。
+\[
+\begin{array}{c|c|c|c}
+ (h,k)&(r/q,t/q)&B&\text{帰属の根拠}\\\hline
+ (1/2,0)&(0,0)&cd-c^3/2&\text{二次曲線と割線}\\
+ (1,0)&(1,0)&2cd-c^3&\text{二次曲線と割線}\\
+ (1,-1)&(0,0)&cd&\text{定数二境界型}\\
+ (1/2,-1/2)&(-1/2,0)&cd/2&\mathcal Q_x^\triangle\\
+ (-1,1)&(0,2)&-cd&\text{下記の二次曲線変形}
+\end{array}
+\]
+実際、$k=0$ なら $t=0,r=q(2h-1)$ となり、
+$r(h-1)=0$ より最初の二枝を得る。
+$h=-k$ かつ $t\ne0$ なら $(h,k)=(-1,1)$、$r=0,t=2q$ である。
+$h=-k,t=0$ なら $r=-q(k+1)$ であり、
+$r(-2k-1)=0$ より残る二枝となる。
+従って特殊grading値を除外していない。
+
+最初の二枝では第二純粋三次式を同次化すると
+$y_1(y_0y_2-y_1^2/2)$ および $y_1(2y_0y_2-y_1^2)$ となる。
+括弧内は滑らかな二次曲線で、$y_1=0$ は異なる二点で交わる割線なので、
+定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+三番目は $R=0$ なので定理\ref{thm:product-triangle-constant-two-boundaries}に帰着する。
+四番目の $q=1$ は $\chi/2$ であり、全非零 $q$ は同じ尺度を含む軌道に属する。
+
+最後の枝の $q=1$ の点を $\zeta$ と書くと、その六係数は
+\[
+ \zeta=(ab,\ ac+2bd-cd,\ 2ad-d^2,
+             2bc-c^2+d,\ bd-cd,\ -cd)
+\]
+である。これは次の大域Poisson直線に載る。
+\begin{equation}\label{eq:product-triangle-regular-affine-conic-pencil}
+ \zeta_\varepsilon
+ =\zeta+\varepsilon\bigl(
+       -1/2,\ -1,\ b-c/2,\ 0,\ 0,\ 0\bigr).
+\end{equation}
+全 $\varepsilon$ に対して全Jacobi係数は恒等的に零であり、
+第一純粋係数は $ab-\varepsilon/2$ となる。
+$\varepsilon\ne0$ ではその同次式
+\[
+ x_0(x_1x_2-\varepsilon x_0^2/2)
+\]
+が滑らかな二次曲線と割線を与えるため、同じ尽性定理を適用できる。
+既出成分の有限和は閉じているので、$\varepsilon=0$ の $\zeta$ もそこに属する。
+sourceの尺度で全非零 $q$ も帰属し、零 $q$ は既に扱った。
+これで全切片の帰属が証明された。
+sourceの交換と必要な全体尺度、および因子交換はPoisson概型の自己同型なので、
+交換された切片にも結論が従う。
+\end{proof}
+
+\paragraph{再現と適用範囲。}
+\nolinkurl{computations/check_product_triangle_affine_boundaries.py}
+は全係数イデアルの等式、全零枝と五非零枝、大域八十四座標、
+全パラメーターのJacobi恒等式、定数正常化、全三境界の型、
+および有理数上の接空間・実軌道・混合行列の階数を再現する。
+\texttt{--certificates} は非零小行列式の行・列も出力する。
+本節は $S=0,Q$ 正則冪零という全切片の尽性であり、
+$R,S$ が同時に非零の一般入力や、$S=0,Q$ 最小冪零の全切片の尽性を主張しない。
+計算は有限係数の有理数恒等式および階数の検証であり、形式証明器による確認ではない。
