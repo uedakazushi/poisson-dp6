@@ -103,8 +103,9 @@ $L^{2(d+e-2)}$ を割り、次数は二以下となる。
 \[
  \mathcal D_x^{\rm res}\ \cup\ \mathcal B_y\ \cup\ \mathcal C
 \]
-に属する。従って、この水平曲線型に未分類の非対数的構造が残るなら
-その次数は必ず $(d,e,\alpha,\beta)=(1,2,0,0)$ である。
+に属する。従って、この水平曲線型の全帰属を示すには、本定理の $d=0$ に加えて
+次数 $(d,e,\alpha,\beta)=(1,2,0,0)$ の入力を処理すればよい。
+この入力は以下の階数三・階数二の水平行の分類で全て処理される。
 \end{theorem}
 \begin{proof}
 定数水平立方を $y_0^3$ に規格化し、アフィン座標を $c=y_1/y_0,d=y_2/y_0$ とする。
@@ -166,7 +167,7 @@ $W_1$ 型が
 \end{split}
 \end{equation}
 である。$h,k$ は任意の定数であり、滑らかな水平二次曲線を要求すると $h\ne0$ となる。
-この係数比較は \texttt{check\_product\_order\_two\_finite.py} が
+この係数比較は \nolinkurl{check_product_order_two_finite.py} が
 十六変数を省略せず、有理数上の線型消去と残余イデアルの等号で再現する。
 
 $D$ 型は定義から $\mathcal D_x^{\rm res}$ に属する。
@@ -217,8 +218,10 @@ $dv+\Omega v=0$ であり、表示した四式を得る。
 系\ref{cor:product-order-two-linear-pair}の行 $\ell$ の三係数が
 一次形式として線型独立であるとする。この場合は第一純粋曲線が割線型であり、
 構造は $\mathcal C$ に属する。
-従って、滑らかな水平二次曲線と割線を持つ位数二型で、なお未分類の非対数部分は、
-$\ell$ の係数行列の階数が二である場合だけである。
+従って、滑らかな水平二次曲線と割線を持つ位数二型の全帰属は、
+$\ell$ の係数行列の階数が二である場合へ還元される。
+この場合も定理\ref{thm:product-order-two-pencil-secant-exclusion}と
+命題\ref{prop:product-order-two-tangent-pencil-exclusion}が全て処理する。
 \end{theorem}
 \begin{proof}
 第二因子の定数座標変換により $\ell=(1,a,b)$ とできる。
@@ -305,7 +308,7 @@ $(r,s)\mapsto(r/\lambda,s/\lambda^2)$ と作用する。
 である。従って水平二次因子は平方で、滑らかな場合を与えない。
 
 以上の全線型系と有限個の残余イデアルの等号は
-\texttt{check\_product\_order\_two\_linear\_pair.py} で有理数上に検証する。
+\nolinkurl{check_product_order_two_linear_pair.py} で有理数上に検証する。
 消去に用いる分母を各場合の非零座標に限定するため、
 関数体上の一般解だけで特殊点の尽性を推測してはいない。
 \end{proof}

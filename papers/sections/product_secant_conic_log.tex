@@ -145,7 +145,11 @@ $a,b$ の係数を比較すると、正確に \eqref{eq:product-secant-log-cubic
 \end{theorem}
 \begin{proof}
 $[M,Q]=-Q/2$ を満たす全ての $Q\in\langle N,P\rangle$ は冪零である。
-実際 $\operatorname{tr}(Q^j)=-2\operatorname{tr}([M,Q^j])/j=0$ である。
+実際
+\[
+ \operatorname{tr}(Q^j)=-2\operatorname{tr}([M,Q^j])/j=0
+\]
+である。
 
 まず $N,P$ が独立な場合を考える。
 この二平面が主冪零 $Q$ を含めば、その可換な二平面は $\langle Q,Q^2\rangle$ に等しい。
@@ -215,7 +219,7 @@ $r=1/6,w\ne0$ では同じ議論から $B$ は $y_0y_1^2$ の倍数であり、
 第1項以外では $K$ の $a,b$ 依存と表示された $B$ から $S=B-K\ne0$ が従う。
 第1項では $K=0$、$B\ne0$ である。
 従って全て一般階数四である。
-\texttt{check\_product\_conic\_line\_connections.py} は全パラメーターの恒等式、例外重みの全列挙、
+\nolinkurl{check_product_conic_line_connections.py} は全パラメーターの恒等式、例外重みの全列挙、
 主冪零型と独立二平面型の三次式の一意性を有理数上で再現する。
 \end{proof}
 

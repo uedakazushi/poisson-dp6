@@ -215,10 +215,14 @@ $F$ を保存する跡零行列はちょうど $\CC\operatorname{diag}(0,1,-1)$ 
 
 \begin{remark}[残る範囲と検証]
 四入力定理の非対数的な枠は割線sourceだけを考えればよい。
-さらに正の $m$ の二型は定理\ref{thm:product-trivial-conic-positive-frames}で全帰属するので、
-未解決入力は系\ref{cor:product-trivial-conic-two-inputs}の $m=n=0$ の二型に限られる。
+正の $m$ の二型は定理\ref{thm:product-trivial-conic-positive-frames}、
+指数零の $k=2$ 型は定理\ref{thm:product-trivial-conic-zero-ktwo}で全帰属する。
+従って現在の未解決入力は、系\ref{cor:product-trivial-conic-one-input}の
+$(u,k,m,n)=(0,3,0,0)$ の一型であり、
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十個の必要行次数配分に限られる。
+これらの配分の全係数解と成分帰属は未完である。
 接線sourceで水平残余が滑らかな二次曲線と\emph{接線}の和の場合は、上の全帰属定理に含まれない。
-\texttt{check\_product\_trivial\_conic\_finite.py} は六つの留数候補、
+\nolinkurl{check_product_trivial_conic_finite.py} は六つの留数候補、
 境界次数による二つの正の $m$ の絞り込み、局所極係数、四つの対数一形式、
 無限小安定化代数、正常形と変形の全Jacobi恒等式を厳密に検算する。
 局所格子の尽性、原始性による排除、全枠に対する結論は本文の証明による。

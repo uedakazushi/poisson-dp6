@@ -205,27 +205,29 @@ $t=0$ の点もその和に属する。
 
 以上の係数消去、全三族のPfaffian・水平射影、三つの変形の全Jacobiと大域性、
 二つの成分同定の全六係数は
-\texttt{check\_product\_order\_two\_double\_moving.py}で厳密検算する。
+\nolinkurl{check_product_order_two_double_moving.py}で厳密検算する。
 \end{proof}
 
 \begin{corollary}[接線source・位数二の重複因子の必要次数]
 \label{cor:product-order-two-double-linear-row-remainder}
-二重線と別線を持つ接線sourceの未知候補は、二重因子 $m$ が一次、
-単純因子 $\ell$ が一次以下の場合に限る。
+二重線と別線を持つ接線sourceで、前定理が扱う定数 $m$ 以外の入力は、
+二重因子 $m$ が一次、単純因子 $\ell$ が一次以下の場合に限る。
 従って次数組は $(\deg\ell,\deg m)=(0,1),(1,1)$、
 $m$ は命題\ref{prop:product-order-two-double-line-finite-input}の四標準行で覆われる。
 定理\ref{thm:product-order-two-constant-simple-row}は $(0,1)$ も全帰属する。
-残る $(1,1)$ では、半整数 $r$ の有限化と全係数解・帰属が未完である。
+残る $(1,1)$ は定理\ref{thm:product-order-two-both-linear-exhaustive}で
+半整数 $r=1/2$ の一つの軌道へ還元され、全て $\mathcal C$ に帰属する。
 \end{corollary}
 
 
-\begin{remark}[残る単純行の非消滅]
-未解決の一次 $m$ 分岐でも、単純固有値射影 $P$ は $U$ 上で正則で、
+\begin{remark}[単純行の非消滅と両一次行の規格化]
+一次 $m$ の分岐でも、単純固有値射影 $P$ は $U$ 上で正則で、
 $C$ の一般点へ正則に延長する。従って $L=1$ 上では多項式行列である。
 原始行 $\ell$ により $P=v\ell$ と書けば、各素因子での原始性から $v$ も多項式列で、
 $\operatorname{tr}P=1$ は $\ell v=1$ を与える。
 特に $\ell$ は $\mathbb A^2$ 上で共通零点を持たない。
 一次 $\ell$ を先に規格化する場合は、定数行、$(1,a,b)$、$(1,a,0)$、$(1,b,0)$ の四型で覆える。
 これは $m$ の四つの規格化と独立に同時適用できるという意味ではないが、
-残る二行の係数比較に追加できる制約である。
+二行の係数比較に用いる制約である。
+定理\ref{thm:product-order-two-both-linear-exhaustive}では、この単純行の規格化を先に行って全帰属を証明する。
 \end{remark}

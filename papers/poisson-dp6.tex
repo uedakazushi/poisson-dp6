@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.29. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.30. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.29（研究草稿）}
+\date{2026年12月7日 \quad v0.30（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -104,7 +104,7 @@ $\CC[[z_1,\ldots,z_{15},u,v]]/(v(v-u^2))$ となる。
 $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含めて既知成分へ帰属させる。
 符号付き型 $J_2(1)\oplus(-1)$ も全て二次曲線に対数的である。
 従って二次曲線と割線または接線を持つ未分類領域は、
-射影モノドロミーが自明または位数二の場合に限られる。
+射影モノドロミーが自明または位数二の場合へまず還元される。
 位数二の一次移動射影子から、片側の混合支持がLie部分代数でない十六次元二成分を構成する。
 自明モノドロミーの被約三直線残余を共点・非共点とも全て既知成分へ帰属させ、
 位数二の水平三角形も一次射影の定数像・定数核により尽くす。
@@ -121,21 +121,24 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 さらに単純行が定数の場合を尽くし、二重双一次因子を持つ十五次元成分 $\mathcal X$ を得る。
 この成分は因子交換で不変、一般混合階数は六で、群の稠密軌道を持つ。
 一般点で全Poisson概型は滑らかであり、両純粋零曲線は二次曲線と接線の和である。
-この位数二型の未分類入力では、重複行と単純行がともに一次である。
+残る両一次行の全係数も解き、半整数指数を $r=1/2$ に限って、既存の二次曲線対成分へ全帰属させる。
+これで接線sourceの位数二型も尽くされ、この純粋曲線型の未知点は自明モノドロミーに限られる。
 自明モノドロミーの三重水平線は全て既知の対数成分へ帰属させ、
 割線sourceで水平残余が滑らかな二次曲線と接線なら分離型であることを示す。
 滑らかな二次曲線と割線の自明残余には、次数和九以下の原始接線枠を与える。
 その原始行の留数と二境界の次数を比較し、非対数入力を四つの明示的な型へ絞る。
-正の指数を持つ二型は全アフィン拡張と行列式表示により帰属させ、零指数の二入力を残す。
+正の指数を持つ二型と、零指数で二次曲線付値が二の型を全帰属させる。
+この残余型で未解決なのは零指数・付値三の一入力だけである。
 接線sourceのこの残余型は全て対数的であり、既知成分へ帰属することも示す。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
 節点・尖点残余の非零接続を原始展開次数二から四へ還元した上で、
 次数二・四の全入力を帰属または排除する。
 次数三の一次水平点も、係数階数三と二の全正常形を解き、Weierstrass族からの退化で
 三次接続成分 $\mathcal J$ へ全帰属する。
-従ってこの水平残余型の未知候補は、原始展開次数と水平特異点の次数がともに三で、
-両境界の像が滑らかな部分を動く一入力に限られる。節点残余の冪指数は $\pm1$ である。
-この入力の全帰属と、残る接線枠・一次行対の全解は未完である。
+残る原始展開次数と水平特異点の次数がともに三の入力は、
+直線境界上の二次元の定数核と、二つの境界での接線条件から排除する。
+これにより、滑らかな場合も含む被約既約水平残余を既知五成分の和へ全帰属する。
+可約・非被約な水平残余には未解決の入力が残る。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
@@ -183,11 +186,11 @@ Kuster \cite[Theorem 5.7]{Kuster2026}は$F$上の標準束が自明な
 
 既存の研究リポジトリ
 \url{https://github.com/uedakazushi/nc-birat-3folds}
-の\texttt{monograph/classification\_cube.tex}には、
+の\nolinkurl{monograph/classification_cube.tex}には、
 $(\PP^1)^3$について被約台の8成分（アフィン次元13が1、
 10が3、9が4）と各成分の一般点での被約性の証明が記載されている。
 本稿では固定 commit
-\texttt{6887c8af698515785ae5da06bbb70f0abe75879b} の
+\nolinkurl{6887c8af698515785ae5da06bbb70f0abe75879b} の
 主定理 \texttt{cube:th:classification} を明示的入力として扱う。
 その固定三重積上の成分の尽性と一般点での正則性の証明を独立に読解し、
 有理数上の接空間計算および本文の八つの非零小行列式を再現した。
@@ -349,7 +352,7 @@ Galinat の既知の表示が含まれる。この行列式表示自体と、
 局所の対数格子理論は既知の入力であり、
 大域自明束での中心化代数還元、Poisson条件の全解と成分帰属を本稿の具体的な結論として区別する。
 系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
-この純粋曲線型に残る未分類領域の射影モノドロミーは位数二以下となる。
+この純粋曲線型に残る未分類領域の射影モノドロミーは自明となる。
 定理\ref{thm:product-nonlie-support-components}は、その有限領域からさらに二つの成分を与える。
 各代表で全Jacobi微分の階数六十八と実際の軌道微分の階数十六を相補的に認証し、
 非Lie混合支持によって他の同次元・同階数成分と区別する。
@@ -387,7 +390,11 @@ $\mathcal D_x^{\mathrm{res}}\cup\mathcal B_y\cup\mathcal C$ である。
 定理\ref{thm:product-integral-pencil-point-exhaustive}は、係数階数三と二の全族を
 $\mathcal J$ へ帰属させる。Weierstrass族の明示退化で滑らかな通過点を作り、
 全係数族の既約性を使うことが要点である。
-系\ref{cor:product-integral-residual-cubic-remainder}により、未知は水平点も次数三となる一入力だけとなる。
+定理\ref{thm:product-integral-cubic-point-exclusion}は、水平点も次数三となる最後の入力を排除する。
+直線境界上の定数核は二次元だが、二境界の接線条件を満たす二次列の空間は、
+節点型で零次元、尖点型で一次元となる。
+系\ref{cor:product-integral-residual-exhaustive}は、被約既約水平残余を全て
+$\mathcal S\cup\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x\cup\mathcal J$ へ帰属する。
 また定理\ref{thm:product-trivial-conic-four-inputs}は接線枠の留数を四入力へ明示化し、
 定理\ref{thm:product-trivial-tangent-source-secant-conic}は接線sourceの場合を全帰属する。
 定理\ref{thm:product-trivial-conic-positive-frames}は正の指数を持つ二型の全枠を
@@ -398,7 +405,16 @@ $\mathcal A_{MM},\mathcal B_x,\mathcal H_x$ へ帰属させる。
 その中の構造 $\xi$ は、全Jacobi微分の階数六十九と実際の軌道微分の階数十五を持つ。
 定理\ref{thm:product-double-flag-component}が、その軌道閉包を十五次元成分 $\mathcal X$ と認定する。
 他の四十五成分との相異性は次元から従い、成分数の下界は四十六となる。
-零指数の二接線枠、次数三の残る展開行列、単純・重複行がともに一次の分岐は未解決である。
+命題\ref{prop:product-double-flag-linear-model}は、代表 $\xi$ を定義する $\PP^2\times\PP^2$ の $\mathbb A^4$ チャートを
+四次元可解Lie代数の線型Lie--Poisson構造へ多項式座標変換で同定する。
+定理\ref{thm:product-order-two-both-linear-exhaustive}は、両原始行が一次の最後の分岐を
+全六係数の射影座標同定で $\mathcal C$ に入れる。
+半整数全体を保持した消去で $r=1/2$ の一軌道だけが残り、
+系\ref{cor:product-order-two-tangent-exhaustive}により接線sourceの位数二型全体を尽くす。
+定理\ref{thm:product-trivial-conic-zero-ktwo}は零指数の付値二の接線枠を
+$\mathcal H_x\cup\mathcal T_x\cup\mathcal D_y^{\rm res}$ へ帰属させる。
+零指数の付値三の接線枠には未解決の入力が残るが、
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}はその必要行次数配分を十個に限る。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -833,7 +849,7 @@ pencil族$\gamma(\{s\wedge t\})$は13次元の既約成分であり、
 を$(i,j)$の辞書式順序で並べる。
 係数三成分を$(a,b,c)$の指数の辞書式昇順に展開し、
 現れる単項式を全列で合併して得た係数行列の階数は28である。
-この計算は付属の\texttt{computations/check\_flag.py}の整数係数生成と
+この計算は付属の\nolinkurl{computations/check_flag.py}の整数係数生成と
 有理数行消去による（以下も同じ）。
 密チャート上の制限が単射で、定理\ref{thm:flagsections}より余域も28次元なので、
 $\gamma$は同型である。
@@ -993,7 +1009,7 @@ $T$を対角トーラスとする。零重み空間$C=\langle e_0,e_1\rangle$、
 従って$T$固定四次元部分空間は
 $C$の部分空間（次元0,1,2）と、根空間の直和からなる。
 以下の計算は整数係数行列式と有理数行消去だけで実行できる
-（付属の\texttt{computations/check\_support.py}）。
+（付属の\nolinkurl{computations/check_support.py}）。
 
 $L(e_{i_1}\wedge\cdots\wedge e_{i_4})$を基底
 \eqref{eq:flag-basis}の多項式と三つの偏微分からなる
@@ -1105,7 +1121,9 @@ Poisson既約成分であり、一般点で滑らか、一般元のGaussian階�
 \begin{proof}
 $T_-$の三つの基底二形式は分解可能であり、互いの外積は
 それぞれ添字集合
-$\{1,2,3,5\},\{0,2,3,7\},\{0,1,5,7\}$
+\[
+ \{1,2,3,5\},\qquad\{0,2,3,7\},\qquad\{0,1,5,7\}
+\]
 に対応する。これらに対して$L$が零となることは、
 命題\ref{prop:plucker}の四行行列式を基底の多項式で展開して確認できる。
 実際、最初の集合の四断面は$c,1,ac,a$からなる。
@@ -1131,14 +1149,15 @@ $J_\pm$の行は定理\ref{thm:flaggauss}と同じ単項式順である。
  +&66&84
 \end{array}
 \]
-$J_-$の行は
-$0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,25,26$、
-列は
-$0,1,2,3,4,5,7,8,9,11,12,14,16,17,18,19,20,23,24,25$。
-$J_+$の行は
-$0,2,3,4,5,6,8,9,10,11,12,13,14,15,17,18,20,25,26,28$、
-列は
-$0,1,2,3,5,6,7,8,9,10,11,13,14,15,16,18,20,21,22,27$。
+$J_\pm$ の小行列式に用いる行・列の添字は次の通りである。
+\[
+\begin{array}{c|l}
+ J_-\text{ の行}&0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,25,26\\
+ J_-\text{ の列}&0,1,2,3,4,5,7,8,9,11,12,14,16,17,18,19,20,23,24,25\\
+ J_+\text{ の行}&0,2,3,4,5,6,8,9,10,11,12,13,14,15,17,18,20,25,26,28\\
+ J_+\text{ の列}&0,1,2,3,5,6,7,8,9,10,11,13,14,15,16,18,20,21,22,27
+\end{array}
+\]
 $D_-$の行は$0,1,2,6,7,8,10,13$、
 $D_+$の行は$0,2,3,4,7,11,12,23$、
 両者の列は$0,1,2,3,4,6,7,9$である。
@@ -1227,7 +1246,7 @@ $H^0(\Omega_{\PP^2}^1(2))\otimes\CC^3\to H^0(\Omega_F^1(2,1))$
  da\wedge db\wedge dc.
 \]
 この恒等式は一般の九変数行列で
-\texttt{computations/check\_divisorial.py}でも検証する。
+\nolinkurl{computations/check_divisorial.py}でも検証する。
 従って可積分性は$\operatorname{adj}(B)$が歪対称であることと同値である。
 三次の歪対称行列の階数は0か2である一方、随伴行列の階数は0,1,3のいずれかなので、
 $\operatorname{adj}(B)=0$、すなわち$\operatorname{rank}B\le1$となる。
@@ -1311,7 +1330,7 @@ $\eta_A B\,\operatorname{coord}(N)=\eta_A B\,\operatorname{coord}(N^2)=0$であ�
 成分性には定理\ref{thm:parabolic}と同じ順序で
 Jacobi微分行列$J_A$と随伴軌道微分行列$D_A$を用いる。
 前者は28列、後者は$\mathfrak{sl}_3$の8生成元に対応する8列である。
-付属の\texttt{computations/check\_affine.py}は有理数上で
+付属の\nolinkurl{computations/check_affine.py}は有理数上で
 \[
  \operatorname{rank}J_A=21,\qquad \operatorname{rank}D_A=7,
  \qquad J_A D_A=0
@@ -1398,7 +1417,7 @@ $\gamma(\eta)\wedge d\gamma(\eta)$ の係数イデアルを $I$ とする。
 有理数上の有限多項式計算により、最初の二型では $P\in I$ である。
 したがって、これらの支持には階数六の解が存在しない。
 用いる多項式、基底、Gr\"obner 基底の剰余検査は
-\texttt{computations/check\_rank6\_supports.py} にすべて明示する。
+\nolinkurl{computations/check_rank6_supports.py} にすべて明示する。
 
 $K_+$ については
 \[
@@ -1537,7 +1556,7 @@ $X_n$ の場合には
 と置くと、$J\notin J_n\cup J_n'$ の二十四個について
 $P_J\in I_{X_n}$、$J\in J_n'$ について $P_J^2\in I_{X_n}$ である。
 線型核、係数多項式、各イデアル包含の厳密な剰余検査は
-\texttt{computations/check\_tangent\_symmetries.py} に収録する。
+\nolinkurl{computations/check_tangent_symmetries.py} に収録する。
 二乗に関する包含は複素閉点での消滅を与えるものであり、
 その二つの Pfaffian 自身がイデアルに属するとは主張しない。
 
@@ -1637,7 +1656,7 @@ $b:\wedge^2\mathfrak{sl}_3\to\mathfrak{sl}_3$の核上で$T=-\mathrm{id}$であ�
 \]
 を全八基底行列について作り、28個の$X_{e_i}\times X_{e_j}$を
 28個の$\gamma(e_i\wedge e_j)$で展開して$T$を得る。
-\texttt{computations/check\_affine.py}は有理数上で
+\nolinkurl{computations/check_affine.py}は有理数上で
 \[
  (T+I)(2T-I)=0,\quad \operatorname{rank}(T+I)=8,
  \quad\operatorname{rank}b=8,\quad (T+I)(\ker b)=0
@@ -2035,7 +2054,7 @@ Gaussian階数は四なので$\mathcal B\setminus\mathcal R$に属する。
 $r(f)=2$である。
 これは\cite[Example 5.6]{Kuster2026}の、代数的可積分な二重対数型が常に二つの対数成分の交叉に属するという補足記述には反するが、
 同論文Theorem 5.7の三成分分類の反例ではない。
-局所式、階数、第一積分との比例は\texttt{computations/check\_foliation\_examples.py}で有理数上検算できる。
+局所式、階数、第一積分との比例は\nolinkurl{computations/check_foliation_examples.py}で有理数上検算できる。
 \end{remark}
 
 \subsection{三次共変式とPoisson概型の非被約性}
@@ -2076,7 +2095,7 @@ $L$の四行行列式を三変数多項式に展開し、27個の独立Jacobi二
 現れる1397個の四次単項式の係数で並べると、階数は579である。
 $P$の列を加えると階数580となる。
 一方$15P+\operatorname{tr}(bC)$は元の600列の張る空間に属する。
-\texttt{computations/check\_cubic\_obstruction.py}はこの行列を全て入力から生成し、
+\nolinkurl{computations/check_cubic_obstruction.py}はこの行列を全て入力から生成し、
 有理数行消去によって264個の非零二次乗数の証明書を得て、
 その多項式の全係数を再照合する。
 $P$は重み零の四次式で、$I$は同次かつトーラス不変だから、
@@ -2158,37 +2177,35 @@ $\mathcal W_{1,x}\cap\mathcal W_{2,x}$ の一軌道となり、
 二重・三重水平因子を含む全 $J_2(1)\oplus1$ 型を処理した。
 $J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
 符号付き $J_2(1)\oplus(-1)$ 型は $\mathcal Z_{CT}\cup\mathcal L_{CT}$ へ帰属する。
-従って系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
-二次曲線と直線の型で残る射影モノドロミーは
-$I$ と $\operatorname{diag}(1,1,-1)$ だけである。
 有限領域では非Lie支持の $\mathcal Y_x,\mathcal Y_y$ を認定した。
 位数二の滑らかな水平二次曲線と割線は、階数二の移動直線束まで含めて全て尽くした。
-さらに完全微分の留数条件と三重線の極の矛盾により、
+完全微分の留数条件と三重線の極の矛盾を合わせ、
 定理\ref{thm:product-order-two-secant-exhaustive}で割線sourceの位数二全体を処理した。
-従って系\ref{cor:product-conic-line-refined-remainder}により、
-割線sourceの未知点は射影モノドロミー自明に限られる。
-接線sourceの位数二の共点三線も
-定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされたので、
-この位数二型には二重線と別線および非定数水平射影の場合だけが残る。
-定理\ref{thm:product-order-two-double-constant-row-exhaustive}は重複行が定数の場合も尽くした。
-単純行が定数の場合も定理\ref{thm:product-order-two-constant-simple-row}で尽くし、
-十五次元の $\mathcal X$ を新たに認定した。
-従って残る行次数組は $(\deg\ell,\deg m)=(1,1)$ だけである。
-命題\ref{prop:product-order-two-double-line-finite-input}の四つの一次行の標準入力について、
-半整数指数の制限と全Jacobi条件を解く必要がある。
+接線sourceの共点三線は
+定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされた。
+二重線と別線では、重複行が定数の場合を
+定理\ref{thm:product-order-two-double-constant-row-exhaustive}、
+単純行が定数の場合を定理\ref{thm:product-order-two-constant-simple-row}で尽くし、
+十五次元の $\mathcal X$ を認定した。
+最後の両一次行は定理\ref{thm:product-order-two-both-linear-exhaustive}で全て $\mathcal C$ へ入る。
+従って系\ref{cor:product-order-two-tangent-exhaustive}で接線sourceの位数二も尽くされ、
+系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
+両sourceで未知点の射影モノドロミーは自明に限られる。
 自明型では全被約三直線と三重線が解決済みであり、
 割線sourceで滑らかな二次残余に接線が付く場合も分離型である。
-従って未知の水平残余は、割線sourceでは滑らかな二次曲線と割線、節点三次、二重線と別線、
-接線sourceでは滑らかな二次曲線とその接線、尖点三次、二重線と別線に限られる。
+被約既約な水平残余は系\ref{cor:product-integral-residual-exhaustive}で全帰属した。
+従って未知の水平残余は、割線sourceでは滑らかな二次曲線と割線または二重線と別線、
+接線sourceでは滑らかな二次曲線とその接線または二重線と別線に限られる。
 接線sourceの割線付き二次残余は定理\ref{thm:product-trivial-tangent-source-secant-conic}で処理した。
 割線sourceの割線付き二次残余は次数和九以下の接線枠へ還元され、
 定理\ref{thm:product-trivial-conic-positive-frames}で正指数の二入力を処理したので、
-系\ref{cor:product-trivial-conic-two-inputs}の零指数の二入力だけが残る。
-この二入力の全行列枠と成分帰属は未解決である。
-節点・尖点残余の次数二・四入力は帰属または排除され、
-一次水平特異点の全構造も $\mathcal J$ に帰属した。
-従って系\ref{cor:product-integral-residual-cubic-remainder}の、$N,K$ がともに次数三で
-$L$ の像も滑らかな部分を動く一入力だけが残る。
+さらに定理\ref{thm:product-trivial-conic-zero-ktwo}で付値二の入力を処理した。
+従って系\ref{cor:product-trivial-conic-one-input}の
+$(u,k,m,n)=(0,3,0,0)$ だけが残る。
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}により必要行次数配分は十個である。
+定数水平直線の二配分は $\det M=f$ の二行列へ、
+定数二次形式を持つ四配分は $\mathfrak{so}(Q)$ 値接続の二十四係数へ還元できる。
+この入力の全行列枠と成分帰属は未解決である。
 接続の行列表示だけから第二純粋成分の適合や既知成分への帰属を結論しない。
 接線sourceの接線付き二次残余、自明型の二重線、他の共鳴対称性切片も残る核心である。
 既約純粋三次の次数三以下というゲージ上界は、

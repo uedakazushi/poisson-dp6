@@ -17,10 +17,12 @@
 \begin{enumerate}
 \item $m=1$ では $j\in\{1,2\}$、$th\ne0$ に対する
 \begin{equation}\label{eq:product-trivial-conic-mone-normalform}
+ \begin{gathered}
  \pi_{j,t,h}=f\partial_a\wedge\partial_b
  +(jcd+h)\partial_c\wedge\partial_d
- -h_x\wedge h_y+jta^{j-1}\partial_b\wedge\partial_c,
- \qquad h_x=a\partial_a-b\partial_b,\quad h_y=c\partial_c-d\partial_d.
+ -h_x\wedge h_y+jta^{j-1}\partial_b\wedge\partial_c,\\
+ h_x=a\partial_a-b\partial_b,\qquad h_y=c\partial_c-d\partial_d.
+ \end{gathered}
 \end{equation}
 $j=1$ の全族は $\mathcal A_{MM}$、$j=2$ の全族は $\mathcal B_x$ に属する。
 \item $m=2$ では $k l\ne0$ に対する、第二純粋成分が零の族
@@ -172,7 +174,7 @@ $m=1$ の枠の表示と $m=2$ の $N$ はともに有理的なので、射影�
 \end{corollary}
 
 \begin{remark}[検証範囲]
-\texttt{check\_product\_trivial\_conic\_frames.py} は枠の接続、全重み条件、
+\nolinkurl{check_product_trivial_conic_frames.py} は枠の接続、全重み条件、
 二つの正常形の全Jacobi係数、全十六アフィン拡張と全六純粋係数のイデアル等号、
 $\mathcal A_{MM},\mathcal B_x$ への全六係数の座標同値、
 $\mathcal H_x$ の一次行列式・随伴行列・水平三次式を厳密検証する。

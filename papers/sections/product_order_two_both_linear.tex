@@ -1,0 +1,265 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.30. 接線source・位数二の両一次行と全帰属。
+
+\subsection{二つの一次水平直線と位数二型の尽性}
+\label{sec:product-order-two-both-linear}
+
+前節までの還元で残ったのは、接線sourceの二重線残余
+$\Phi=\lambda\ell m^2$ において、単純因子 $\ell$ と重複因子 $m$ の
+原始行がともに一次である場合である。
+この場合は半整数指数を一般値へ特殊化せずに尽くせる。
+以下の係数比較は
+\nolinkurl{computations/check_product_order_two_both_linear.py}
+が全六十四混合係数から再生成する。
+
+\begin{lemma}[非対数極係数の固定]
+\label{lem:product-double-linear-pole-coefficient}
+$f=b-a^2$ とし、接続を
+\[
+ \Omega=\frac{V\,da-U\,db}{f},\qquad
+ Q=(V-2aU)|_{b=a^2}
+\]
+と書く。補題\ref{lem:product-order-two-rankone-polynomial-rows}の仮定と記法で、
+$\ell_C=\ell|_{b=a^2}$、$m_C=m|_{b=a^2}$ と置くと、
+\begin{equation}\label{eq:product-double-linear-pole-fixed}
+ Q=-\frac{\lambda}{r}(\ell_C^t\mathbin\times m_C^t)m_C.
+\end{equation}
+従って $m$ の非零定数倍により
+\begin{equation}\label{eq:product-double-linear-pole-normalized}
+ Q=(\ell_C^t\mathbin\times m_C^t)m_C,\qquad \lambda=-r
+\end{equation}
+とできる。ここで $r\in\tfrac12+\mathbb Z$ であり、特に $r\ne0,1$ である。
+\end{lemma}
+\begin{proof}
+$\alpha=-(1+r)/3$, $\beta=(2r-1)/3$ と置く。
+原始行の式\eqref{eq:product-rankone-scalar-rows}を $C$ に制限すると、
+\[
+ \ell_C(-U_C)=\beta\ell_C,\qquad
+ m_C(-U_C)=\alpha m_C,\qquad \ell_CQ=m_CQ=0
+\]
+を得る。二行は $C$ の一般点で独立である。
+従って $v=\ell_C^t\times m_C^t$ は $-U_C$ の固有値
+$\gamma=-\alpha-\beta=\alpha+1$ の右固有列であり、$Q=vh$ と書ける。
+平坦性の $f=0$ における係数は $[-U_C,Q]=Q$ であるから、
+$h(-U_C)=\alpha h$ となる。
+$\alpha,\beta,\gamma$ は相異なるので $h=\kappa m_C$ である。
+非対数性により $\kappa\ne0$ である。
+
+一方、$\Phi=fB_{\mathrm{hom}}-\det(y,Uy,Vy)$ なので、$C$ 上で
+\[
+ \lambda(\ell_Cy)(m_Cy)^2
+ =-\kappa(m_Cy)\det(y,U_Cy,v)
+ =-\kappa r(\ell_Cy)(m_Cy)^2.
+\]
+ここで最後の等号は二つの左固有値の差 $\beta-\alpha=r$ による。
+従って $\kappa=-\lambda/r$ は非零定数であり、主張を得る。
+$m$ を $\sqrt\kappa m$ に取り替えれば規格化も従う。
+\end{proof}
+
+\begin{theorem}[両一次水平行の全帰属]
+\label{thm:product-order-two-both-linear-exhaustive}
+第一純粋成分を $f\partial_{ab}$、$f=b-a^2$ とする。
+一般階数四、位数二半単純射影モノドロミー、$C$ に非対数的、
+水平残余が二重線と別線であると仮定する。
+その二つの原始行が $\deg\ell=\deg m=1$ を満たすなら、必ず
+$r=1/2$ であり、構造は $G\times\CC^*$ によって次の一点と同値である。
+\begin{equation}\label{eq:product-double-bilinear-normal-point}
+ \begin{gathered}
+ U=\frac12\begin{pmatrix}
+ -a&-a(a+1)&-2a^2-ab-4a-b\\
+ 1&a+1&4a+b+4\\0&0&-1
+ \end{pmatrix},\\
+ V=\frac12\begin{pmatrix}
+ 2a-b&-ab+2a+b&-2ab+4a-b^2-2b\\
+ -2&-2a-2&2b-4\\1&a+1&b+2
+ \end{pmatrix},\qquad
+ B=-\frac12c^2d+2d^3+2d^2.
+ \end{gathered}
+\end{equation}
+行列 $U,V$ の射影場を混合項として用いる。
+この点を $\rho$ と書けば、
+\begin{equation}\label{eq:product-double-bilinear-normal-pfaffian}
+ \operatorname{Pf}(\rho)
+ =-\frac14(1+ac+bd)
+       \bigl(1+(a+1)c+(b+2a+2)d\bigr)^2.
+\end{equation}
+さらに $\rho\in\mathcal C$ である。
+従って、この両一次行の全場合は既認定成分 $\mathcal C$ に属する。
+\end{theorem}
+
+\begin{proof}
+\emph{単純行と最高次数の規格化。}
+単純固有値への射影は $U$ 上で正則で、$C$ の一般点へ正則に延長する。
+従って $L=1$ 上では多項式射影であり、原始行を用いて $P=v\ell$ と書けば
+$v$ も多項式列となる。跡一から $\ell v=1$ を得るので、
+$\ell$ は $\mathbb A^2$ 上に共通零点を持たない。
+定数target変換と $(C,L)$ を保つsource変換の後、一次の $\ell$ は
+\[
+ (1,a,b),\qquad(1,a,0),\qquad(1,b,0)
+\]
+のいずれかである。
+係数階数二の場合の共通零点は $L$ 上にあり、接点とそれ以外の二軌道が後二つに対応する。
+
+全大域混合係数では $Q$ の $a$ 次数は四以下である。
+前補題の規格化を用い、$m$ の $b$ 係数を $m_b$ と書く。
+右辺の最高次数を比較すると次の入力を得る。
+\begin{equation}\label{eq:product-double-linear-row-inputs}
+\begin{array}{c|c|c}
+ \ell&\text{条件}&m\\\hline
+ (1,a,b)&m_b\ne0&(T+u,Ta+v,Tb+wa+z),\quad T\ne0\\
+ (1,a,b)&m_b=0&(p_0+p_1a,p_2+p_3a,p_4+p_5a)\\
+ (1,a,0)&\text{両方}&(p_0+p_1a,p_2+p_3a+Tb,p_4+p_5a)\\
+ (1,b,0)&m_b\ne0&(p_0,p_1+ua+Tb,p_2),\quad T\ne0\\
+ (1,b,0)&m_b=0&(p_0+p_1a,p_2+p_3a,p_4+p_5a)
+\end{array}
+\end{equation}
+例えば $\ell=(1,a,b)$ かつ $m_b\ne0$ では、次数六の係数から
+$m_b=T(0,0,1)$、次数五から $m_a=T(0,1,0)+w(0,0,1)$ を得る。
+$m_b=0$ ならこの二番目の結論を使用せず、全六係数を残す。
+他の二つの $\ell$ も同じ比較による。
+
+\emph{全六十四係数の消去。}
+大域場の八つのsource成分を
+\[
+ (a,0),(0,b),(1,0),(0,1),(b,0),(0,a),(a^2,ab),(ab,b^2)
+\]
+とし、各々に任意の $\mathfrak{sl}_3$ 行列を掛けて $U,V$ を表す。
+以下の三条件を全ての多項式係数について課す：
+\begin{equation}\label{eq:product-double-linear-elimination-system}
+ \begin{aligned}
+ \ell V&=f\ell_a+\beta f_a\ell,&
+ \ell U&=-f\ell_b-\beta f_b\ell,\\
+ (V-2aU)|_C&=(\ell_C^t\times m_C^t)m_C,\\
+ mV&=fm_a+\alpha f_am,&
+ mU&=-fm_b-\alpha f_bm.
+ \end{aligned}
+\end{equation}
+最初の二行は混合係数と $r$ に関する有理定数係数の線型系である。
+その独立な行を有理数上で選んで解き、残る行を整合条件として全て保持する。
+従って、以下の消去では未分類のパラメーターで割っていない。
+
+まず $\ell=(1,a,0)$ とする。最後まで自由に残る混合係数の一部を $h_j$ と書くと、
+上の全係数条件は特に
+\begin{align*}
+ Tp_5&=0,&
+ p_5(2Tp_4+p_0p_5-p_1p_4)&=0,\\
+ -p_0p_4p_5+p_1p_4^2+2rp_5&=0,&
+ -2Tp_4^2+p_2p_5^2-p_3p_4p_5-p_5&=0,\\
+ h_{45}p_5+p_1p_2p_4-2rp_3&=0,&
+ -Tp_0p_4+h_{11}p_4+p_1p_2p_5-p_1&=0,\\
+ h_{13}p_4+p_0+p_2p_3p_5-p_3&=0
+\end{align*}
+を含む。$p_5\ne0$ なら最初の二式から $T=0$ と $p_0p_5=p_1p_4$ を得て、
+第三式は $2rp_5=0$ となるので矛盾する。
+従って $p_5=0$ である。
+$p_4\ne0$ では第三・第四式から $p_1=T=0$、第五式から $p_3=0$ を得る。
+$p_4=0$ では第六・第五・第七式から $p_1=p_3=p_0=0$ となり、
+残る二つの係数条件は $T(2r+1)=T(1-2r)=0$ なので $T=0$ である。
+いずれも $m$ は定数となり、仮定に反する。
+
+$\ell=(1,b,0)$ で $m_b\ne0$ の場合は、全係数条件に
+\[
+ Tp_2u-2Tr-T+h_{53}p_2+p_0=0,\qquad
+ Tp_2u-T+h_{53}p_2+p_0=0
+\]
+が含まれる。差を取れば $2Tr=0$ となり矛盾する。
+$m_b=0$ の場合は
+\[
+ 2rp_5=0,\qquad h_{53}p_5+p_1=0,\qquad h_{45}p_5-2rp_3=0
+\]
+が含まれるため、$p_1=p_3=p_5=0$ となる。
+これも $m$ 定数しか与えない。
+
+次に $\ell=(1,a,b)$ で $m_b=0$ とする。
+全係数条件は $p_1(4r+1)=0$ を含み、半整数 $r$ に対して $4r+1\ne0$ だから $p_1=0$ である。
+この代入後、必要な係数条件は
+\[
+ p_0^2p_3=p_0^2p_5=0,\qquad
+ p_0p_2p_5+2rp_3=0,\qquad -p_0p_4p_5+2rp_5=0
+\]
+を含む。$p_0\ne0$ と $p_0=0$ のどちらでも $p_3=p_5=0$ となるので、やはり $m$ は定数である。
+
+\emph{唯一残る全イデアル。}
+$\ell=(1,a,b)$、$m_b\ne0$ の入力に対しては、$U,V$ の自由混合係数は残らない。
+式\eqref{eq:product-double-linear-elimination-system}の全整合条件のイデアルを $I$ とする。
+$Tr\ne0$ を保った全イデアルは、厳密に
+\begin{equation}\label{eq:product-double-linear-full-ideal}
+ I\CC[T^{\pm1},r^{\pm1},u,v,w,z]
+ =(u,\ 2v-w,\ w^2-2,\ 2r-1,\ Tz-1)
+\end{equation}
+である。
+これは必要条件の一部だけによる結論ではない。
+補助変数 $q$ と $qTr-1$ を加えた、有理数上の全Groebner基底を
+辞書式順序 $q,u,v,z,T,w,r$ で比較すると、両辺はともに
+\[
+ q-2z,\quad u,\quad v-w/2,\quad Tz-1,\quad w^2-2,\quad r-1/2
+\]
+を与える。付属checkerは元の全六十四係数からこのイデアル等号を再生成する。
+従って $r=1/2$ であり、
+\[
+ m=T\bigl(1,a+\delta,b+2\delta a+2\delta^2\bigr),\qquad
+ \delta=\frac{w}{2T}\ne0
+\]
+となる。
+
+変換 $(a,b,c,d)\mapsto(a/\delta,b/\delta^2,\delta c,\delta^2d)$
+による押し出しを $\delta$ 倍すると、全ての $T\ne0$ と $w$ の両符号は
+$T=1/\sqrt2$, $w=\sqrt2$ に一致する。
+全六十四係数の一意な解は式\eqref{eq:product-double-bilinear-normal-point}の $U,V$ である。
+これに一般の第二純粋三次式を加えた全Jacobi条件を解くと、
+同式の $B$ が一意に得られる。
+全Jacobi式、全大域基底への所属と式\eqref{eq:product-double-bilinear-normal-pfaffian}は
+直接の有理数計算でも確認できる。
+
+\emph{既認定成分への同定。}
+定理\ref{thm:product-conic-component}の普遍族を $\Pi(u,v)$ とし、
+次の二つの射影座標変換の積を取る：
+\[
+ F(a,b,c,d)=
+ \left(\frac{a}{a+1},\frac{2b}{a+1},
+       -\frac{c+1}{c+d},\frac1{2(c+d)}\right).
+\]
+その逆は
+\[
+ F^{-1}(a,b,c,d)=
+ \left(\frac{a}{1-a},\frac{b}{2(1-a)},
+       -\frac{c}{2d}-1,\frac{c+1}{2d}+1\right).
+\]
+全六係数について
+\[
+ \rho=\frac12F_*\Pi(1,-1)
+\]
+が成り立つ。従って $\rho\in\mathcal C$ であり、全パラメーターの帰属も従う。
+この結論では、接空間次元だけから成分名を推定していない。
+\end{proof}
+
+\begin{corollary}[接線sourceの位数二モノドロミーの全帰属]
+\label{cor:product-order-two-tangent-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と接線の和である一般階数四Poisson構造を考える。
+二次曲線meridianの射影モノドロミーが位数二半単純型なら、
+水平残余の重複度、射影の定数性、初期ゲージ次数の追加仮定なしに、
+全て認定済み成分の和へ帰属する。
+\end{corollary}
+\begin{proof}
+C-logの場合は既証の全分類を用いる。
+非対数の場合、水平残余の全型は補題\ref{lem:product-order-two-residual-types}で尽くされる。
+滑らかな二次曲線と割線は系\ref{cor:product-order-two-tangent-smooth-logarithmic}、
+三角形は定理\ref{thm:product-order-two-triangle-exhaustive}、
+共点三線は定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で帰属済みである。
+三重線は命題\ref{prop:product-order-two-triple-line-logarithmic}によりC-logとなる。
+二重線と別線では、次数の全入力を
+命題\ref{prop:product-order-two-double-line-finite-input}が与える。
+$m$ 定数は定理\ref{thm:product-order-two-double-constant-row-exhaustive}、
+$\ell$ 定数は定理\ref{thm:product-order-two-constant-simple-row}、
+残る両一次行は直前の定理で全て帰属する。
+\end{proof}
+
+\begin{remark}[有限射影モノドロミーの残る型]
+割線sourceは定理\ref{thm:product-order-two-secant-exhaustive}、
+接線sourceは直前の系で位数二半単純型を全帰属した。
+従って、これまでの全非半単純型とC-log分類を合わせると、
+二次曲線と直線を第一純粋零曲線に持つ未知点は
+\emph{射影モノドロミーが自明な場合}に限る。
+この尽性は位数二型の閉点の既知成分への帰属であり、
+Poisson概型全体の尽性や、全成分交叉・冪零構造の決定を意味しない。
+\end{remark}

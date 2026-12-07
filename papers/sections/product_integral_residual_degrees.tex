@@ -221,10 +221,11 @@ $\det D=CL$、$\operatorname{adj}D=N$ となり、接続の式も従う。
 一次水平点の係数階数三と二も、それぞれ
 定理\ref{thm:product-integral-linear-point-fullrank-membership}と
 定理\ref{thm:product-integral-pencil-point-exhaustive}で $\mathcal J$ へ帰属する。
-従って現在の未知候補は系\ref{cor:product-integral-residual-cubic-remainder}の
-次数三・$L$ の像が滑らかな部分を動く一入力である。
-表自体はその還元に必要な境界データを保持する。
-\texttt{check\_product\_integral\_residual\_degrees.py} は一般の局所随伴恒等式、
+次数三・$L$ の像が滑らかな部分を動く入力は、
+定理\ref{thm:product-integral-cubic-point-exclusion}の二境界の接線条件で排除される。
+従って系\ref{cor:product-integral-residual-exhaustive}により、この水平残余型の帰属は尽くされる。
+表はその証明に必要な境界データを与える。
+\nolinkurl{check_product_integral_residual_degrees.py} は一般の局所随伴恒等式、
 節点・尖点の射影の非分岐性を表す非零式、次数不等式からの全整数入力、
 水平点の重みを厳密に検証する。
 付値と大域次数の議論、および共通零因子を除いた写像次数の不等式は本文の証明による。

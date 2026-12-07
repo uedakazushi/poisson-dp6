@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.29. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.30. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -246,7 +246,7 @@ $JD=0$ と両階数の和が $84$ であることは上界も与える。
 従って表の階数は有理数上で厳密に成立する。
 族の次元と接空間次元が一致するので各点の局所環は正則であり、成分性を得る。
 
-\texttt{computations/check\_product.py} は全基底と全行列を生成し、
+\nolinkurl{computations/check_product.py} は全基底と全行列を生成し、
 \texttt{--certificates} で小行列式の行・列添字も出力する。
 \texttt{--full-model} は全 $160$ 個の Jacobi 係数二次式を構成し、
 それらの全 $2480$ 非零項を再生成する。
@@ -446,7 +446,7 @@ $x_0x_1x_2$ 項の $D_H$ 像を不変項で消せず、ちょうど $b_2=0$ が�
 
 
 線形解表の各等式と解空間次元は
-\texttt{check\_product\_supports.py} が有理数体または有理関数体上で検証する。
+\nolinkurl{check_product_supports.py} が有理数体または有理関数体上で検証する。
 一変数族の例外が尽くされることは、本文に示した四つの重みから従う。
 
 \subsection{点ごとに従属な支持と二十二次元の二重成分}
@@ -563,7 +563,7 @@ Jacobi 微分を $J$、固定 $p$ の二十方向と群作用の十六方向を�
 従って $\operatorname{rank}_{\mathbb Q}J=61$、$\dim\ker J=23$、
 $\operatorname{rank}D=22$ であり、
 $\operatorname{Jac}(\epsilon)\notin\operatorname{im}J$。
-全基底・行列・小行列式は \texttt{check\_product.py} の
+全基底・行列・小行列式は \nolinkurl{check_product.py} の
 \texttt{check\_collinear\_double()} が外部入力なしに再構成する。
 
 最後に、この有限計算から一般点の局所環を求める。
@@ -670,7 +670,7 @@ $\lambda=-1$ では表示した $Z_{-1}$ の基底で、係数を $(1,2,3)$ と 
  -1&68&16&86&67
 \end{array}
 \]
-を満たす。\texttt{check\_product.py} の \texttt{check\_resonance\_components()}
+を満たす。\nolinkurl{check_product.py} の \texttt{check\_resonance\_components()}
 は、固定線型族の全自己括弧・相互括弧と $JD=0$ を整数係数で検証し、
 表の小行列式を再構成する。
 両階数の和が八十四なので、これは有理数上の厳密な階数である。
@@ -684,7 +684,7 @@ $\lambda=-1$ では表示した $Z_{-1}$ の基底で、係数を $(1,2,3)$ と 
 \begin{remark}
 この結果は全ての混合階数三の解の分類ではない。
 作用素 $Z_\lambda$ の核と共鳴値の尽性は
-\texttt{check\_product\_supports.py} で記号的に検証する。
+\nolinkurl{check_product_supports.py} で記号的に検証する。
 接線型の二次曲線と直線についても同じ共鳴値が現れるが、
 その境界の完全な記述はまだ行っていない。
 \end{remark}
@@ -738,7 +738,7 @@ $(-J_{123},J_{023},-J_{013},J_{012})$ とする。
 $J_{ijk}=\sum_\ell(\pi_{i\ell}\partial_\ell\pi_{jk}
 +\pi_{j\ell}\partial_\ell\pi_{ki}+\pi_{k\ell}\partial_\ell\pi_{ij})$
 で展開することでも直ちに確認できる。
-\texttt{check\_product\_divisor.py} はこの一般の恒等式を記号計算する。
+\nolinkurl{check_product_divisor.py} はこの一般の恒等式を記号計算する。
 
 $q\ne0$ なので Jacobi 条件は $d(r/q)=0$ と同値、従って $r\in\CC q$ と同値である。
 $H^0(\OO(1,1))$ と行列の同一視により、閉点に関する主張を得る。
@@ -768,7 +768,7 @@ $\operatorname{Pf}(s_Q\tau_N)=-s_Q^2(y\operatorname{adj}(N)x)$ である。
 滑らかな双一次因子は $Q$ が可逆である場合で、一般階数四なら
 $\operatorname{adj}(N)\ne0$ なので表の最終行だけが残る。
 混合テンソル階数八は、跡双対基底による Casimir テンソルの表示からも、
-\texttt{check\_product.py} の八次非零小行列式からも従う。
+\nolinkurl{check_product.py} の八次非零小行列式からも従う。
 \end{proof}
 
 \begin{remark}
@@ -884,7 +884,7 @@ $\overline{G\cdot L}$ はPoisson概型の被約既約成分であり、次元は
 \]
 従って全て大域的である。四つの自己Schouten括弧と六つの相互括弧は、
 アフィン座標の各多項式係数を展開すると恒等的に零となる。
-この十個の恒等式を、\texttt{check\_product.py} の
+この十個の恒等式を、\nolinkurl{check_product.py} の
 \texttt{check\_monopole\_component()} が整数係数で再計算する。
 四つのテンソルの一次独立性は上の座標からも、以下の微分階数からも分かる。
 
@@ -951,7 +951,7 @@ resultant と四つの一階偏導関数は全て零である。
 被約な退化因子を持つ条件は開である。
 一方、SNC 軌跡の閉包の全元の混合階数は高々二であるが、
 この成分の一般混合階数は八なので、一般元も非 SNC である。
-resultant と上の特異点の式は \texttt{check\_product\_divisor.py} で検証する。
+resultant と上の特異点の式は \nolinkurl{check_product_divisor.py} で検証する。
 \end{proof}
 
 \begin{remark}
@@ -1006,7 +1006,7 @@ $J$ の五十五次小行列式は $51$ なので、核の表示と次元は有�
 具体的には上の五十五次小行列式の行・列を用いて逆行列を作り、
 得られた前像を元の百六十行全体で検算すると一致する。
 全前像の分母は一または三である。
-この有限恒等式は \texttt{check\_casimir\_obstruction.py} が再構成し、
+この有限恒等式は \nolinkurl{check_casimir_obstruction.py} が再構成し、
 像の等式を厳密に検証する。
 
 外積作用は Schouten 括弧を保ち、$\pi_C$ は対角作用に不変なので
@@ -1078,10 +1078,12 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_trivial_conic_residual}
 \input{sections/product_trivial_conic_finite}
 \input{sections/product_trivial_conic_frames}
+\input{sections/product_trivial_conic_zero_frames}
 \input{sections/product_integral_residual_degrees}
 \input{sections/product_integral_low_degree}
 \input{sections/product_integral_pencil_point}
 \input{sections/product_integral_constant_point}
+\input{sections/product_integral_cubic_point}
 \input{sections/product_order_two_finite}
 \input{sections/product_order_two_degenerate}
 \input{sections/product_order_two_pencil_secant}
@@ -1091,19 +1093,16 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_order_two_moving_rankone}
 \input{sections/product_order_two_double_moving}
 \input{sections/product_order_two_linear_double}
+\input{sections/product_order_two_both_linear}
 
-\begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
+\begin{corollary}[未分類領域の自明射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
 第一純粋成分の零因子が滑らかな二次曲線とその割線または接線である
 一般階数四のPoisson構造を考える。
-二次曲線meridianの射影モノドロミー $[T]$ の位数が一または二でなければ、
+二次曲線meridianの射影モノドロミー $[T]$ が自明でなければ、
 その構造は本稿で認定した既約成分のいずれかに属する。
-従って、この純粋曲線型で未分類の構造が存在するなら
-\[
- [T]=[I]\quad\text{または}\quad
- [T]=[\operatorname{diag}(1,1,-1)]
-\]
-に限られる。水平残余三次式の重複度とゲージ次数の追加仮定は不要である。
+従って、この純粋曲線型で未分類の構造が存在するなら $[T]=[I]$ に限られる。
+水平残余三次式の重複度と初期ゲージ次数の追加仮定は不要である。
 \end{corollary}
 \begin{proof}
 $T^2$ に複数の異なる固有値があれば、
@@ -1113,7 +1112,9 @@ $J_2(1)\oplus1$、$J_3(1)$、$J_2(1)\oplus(-1)$ の五つである。
 最後の三型は、それぞれ系\ref{cor:product-unipotent-J2-exhaustive}、
 定理\ref{thm:product-regular-unipotent-exhaustive}、
 定理\ref{thm:product-signed-jordan-exhaustive}で全帰属を得た。
-残る二型は半単純で、射影位数は一または二である。
+位数二型は、割線sourceでは定理\ref{thm:product-order-two-secant-exhaustive}、
+接線sourceでは系\ref{cor:product-order-two-tangent-exhaustive}によって尽くされる。
+従って自明型だけが残る。
 \end{proof}
 
 \begin{theorem}[割線型の位数二モノドロミーの全帰属]
@@ -1135,83 +1136,42 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 対数型には既証の全分類を適用する。これで全ての場合を尽くした。
 \end{proof}
 
-\begin{corollary}[未分類の二次曲線型に対する改良された制約]
+\begin{corollary}[未分類の二次曲線型に対する制約]
 \label{cor:product-conic-line-refined-remainder}
-第一純粋曲線が滑らかな二次曲線と直線の和である階数四Poisson構造で、
-認定済み成分の和に属さないものが存在すれば、次を満たす。
+第一純粋曲線が滑らかな二次曲線と直線の和である一般階数四Poisson構造で、
+認定済み成分の和に属さないものが存在すれば、射影モノドロミーは自明であり、
+次を満たす。
 \begin{enumerate}
-\item 直線が割線なら、射影モノドロミーは自明である。
- 水平残余は、滑らかな二次曲線と割線、節点を持つ被約既約三次曲線、
+\item 直線が割線なら、水平残余は滑らかな二次曲線と割線、
  または二重直線と別の直線に限られる。
-\item 直線が接線なら、射影モノドロミーは自明、または位数二である。
- 位数二の場合の水平残余は二重直線と別の直線であり、
- 単純固有値への水平階数一射影は非定数である。
- さらに原始重複行 $m$ と単純行 $\ell$ はともに一次である。
- 自明な場合の水平残余は、滑らかな二次曲線とその接線、尖点を持つ被約既約三次曲線、
+ 前者の原始接線枠は $(u,k,m,n)=(0,3,0,0)$ であり、
+ 命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十個の必要行次数配分のいずれかを持つ。
+\item 直線が接線なら、水平残余は滑らかな二次曲線とその接線、
  または二重直線と別の直線に限られる。
 \end{enumerate}
 第一・第二因子を交換した場合にも同じ結論が成り立つ。
+十個の必要配分の全てが実現する、または既知成分に属するとは主張しない。
 \end{corollary}
 \begin{proof}
-系\ref{cor:product-conic-line-finite-monodromy-reduction}から、
-未分類なら射影位数は一または二に限る。
-割線型の位数二は前定理で尽くされた。
-接線型の位数二では、滑らかな二次曲線と割線は
-系\ref{cor:product-order-two-tangent-smooth-logarithmic}、
-三角形は定理\ref{thm:product-order-two-triangle-exhaustive}、
-三重直線は命題\ref{prop:product-order-two-triple-line-logarithmic}によって尽くされる。
-共点三線は定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされた。
-二重線で水平射影が定数なら、
-命題\ref{prop:product-order-two-double-line-constant-projector}により帰属する。
-重複行が定数の場合も定理\ref{thm:product-order-two-double-constant-row-exhaustive}で帰属するので、
-系\ref{cor:product-order-two-double-linear-row-remainder}の二つの次数組だけが残る。
-このうち単純行が定数の場合は
-定理\ref{thm:product-order-two-constant-simple-row}で、新成分 $\mathcal X$ を含めて尽くされた。
-自明モノドロミーでは、滑らかな三次残余は
-命題\ref{prop:product-conic-line-smooth-residual-exclusion}、
+射影モノドロミーの自明性は
+系\ref{cor:product-conic-line-finite-monodromy-reduction}による。
+C-logの場合は既知の全分類により帰属するので、未知点は $C$ に非対数的である。
+被約既約な水平残余は系\ref{cor:product-integral-residual-exhaustive}、
 被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
-三重直線は定理\ref{thm:product-trivial-triple-line-exhaustive}で帰属済みである。
+三重直線は定理\ref{thm:product-trivial-triple-line-exhaustive}で全帰属済みである。
 割線sourceの接線付き二次残余には
 定理\ref{thm:product-trivial-tangent-conic-residual-split}を適用する。
 接線sourceの割線付き二次残余には
 定理\ref{thm:product-trivial-tangent-source-secant-conic}を適用する。
-特異既約残余の不適合な二組は
-定理\ref{thm:product-integral-residual-type-compatibility}で排除した。
-これで列挙した水平曲線型だけが残る。
+割線sourceの割線付き二次残余では、正指数の二枠と零指数の付値二の枠を
+定理\ref{thm:product-trivial-conic-positive-frames}、
+定理\ref{thm:product-trivial-conic-zero-ktwo}で処理した。
+系\ref{cor:product-trivial-conic-one-input}と
+命題\ref{prop:product-trivial-conic-zero-kthree-degrees}が残る入力を与える。
 因子交換は全ての構成と分類条件を交換する。
 \end{proof}
 
-\begin{corollary}[特異既約水平残余の未分類入力は一型に限られる]
-\label{cor:product-integral-residual-cubic-remainder}
-第一純粋曲線が滑らかな二次曲線 $C$ と直線 $L$ の和で、一般階数四、
-射影モノドロミーが自明、水平残余が特異被約既約三次曲線 $\Gamma$ であるとする。
-その構造が認定済み成分の和に属さなければ、原始展開行列 $N$ は
-\[
- \deg N=3,\qquad \det N=C^3L^3
-\]
-を満たし、$C,L$ の両方のSmith指数は $(0,1,2)$ である。
-$N(L)$ は $\Gamma$ の滑らかな部分を非定数に動き、
-水平特異点の原始表示 $K$ の次数は三である。
-割線sourceと節点残余では、正規化への写像の冪指数は $m=\pm1$ に限られる。
-接線sourceと尖点残余では、その写像は次数一である。
-\end{corollary}
-\begin{proof}
-混合接続が零なら分離成分に属する。非零なら
-定理\ref{thm:product-integral-residual-degree-four}の六Smith入力を使う。
-次数二の $\det N=C^3$ は
-命題\ref{prop:product-integral-degree-two-single-conic-exclusion}で排除した。
-もう一つの次数二入力と次数四の二入力は $K$ が定数であり、
-定理\ref{thm:product-integral-constant-point-exhaustive}により
-$\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x$ に属する。
-これで次数三の二入力へ還元される。
-そのうち $L$ の像が特異点である入力では $K$ が一次となる。
-原始な一次列の係数階数は二または三であり、
-定理\ref{thm:product-integral-linear-point-fullrank-membership}と
-定理\ref{thm:product-integral-pencil-point-exhaustive}により全て $\mathcal J$ に属する。
-従って $L$ の像が滑らかな部分を動く一型だけが残る。
-節点の $m=\pm2$ は命題\ref{prop:product-integral-degree-three-power-two-exclusion}で排除した。
-尖点の次数一は系\ref{cor:product-integral-residual-map-degrees}による。
-\end{proof}
+
 
 \begin{corollary}[少なくとも四十六の成分]
 \label{cor:product-components}

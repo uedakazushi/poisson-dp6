@@ -1,0 +1,241 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.30. 二つの境界の接線条件による三次水平点の排除。
+
+\subsection{二つの境界の接線条件と三次入力の排除}
+\label{sec:product-integral-cubic-point}
+
+特異既約水平残余の最後の入力では、直線境界上の像写像が既に
+三次式の全次数を使う。そのため右側の核が定数となり、
+二本の独立な二次多項式列を作らなければならない。
+二次曲線上の像と直線上の接線を同時に調べると、
+そのような列の空間は高々一次元であり、この入力は存在しない。
+
+\begin{theorem}[滑らかな直線境界像を持つ次数三入力の排除]
+\label{thm:product-integral-cubic-point-exclusion}
+定理\ref{thm:product-integral-residual-degree-four}の設定で、
+原始展開行列が次数三、$\det N=C^3L^3$、両境界のSmith型が $(0,1,2)$、
+かつ $N|_L$ の像が水平三次曲線 $\Gamma$ の滑らかな部分を動く、
+という場合は存在しない。
+従って系\ref{cor:product-integral-only-cubic-point-remainder}に残った
+原始水平点 $K$ の次数三の入力は排除される。
+\end{theorem}
+
+\begin{proof}[二次列の共通条件への還元]
+仮定を満たす $N$ があるとする。
+命題\ref{prop:product-integral-degree-three-power-two-exclusion}と
+系\ref{cor:product-integral-residual-power-two}により、
+$C,L$ のいずれからも $\Gamma$ の正規化への写像は次数一である。
+両者を平面三次曲線への写像として、共通零点のない三次の列
+$u_C,u_L$ で表す。$N|_L$ 自身も次数三なので
+\[
+ N|_L=u_Lv_L,\qquad 0\ne v_L\in(\CC^3)^*
+\]
+であり、$v_L$ は定数行である。
+この因数分解は各列を $u_L$ の関数体上の倍として書き、
+$u_L$ の三成分の最大公約因子が一であることから分母を除けば得られる。
+従って $E=\ker v_L$ は二次元である。
+
+各 $e\in E$ に対して、同次二次多項式の列 $Q_e$ を
+\[
+ Ne=LQ_e
+\]
+で定める。$N$ は関数体上で可逆なので、$e\mapsto Q_e$ は単射である。
+二次曲線上では $N$ の像が $u_C$ であり、$L$ は一般点で非零なので、
+同じ分母除去と次数比較から
+\begin{equation}\label{eq:product-integral-cubic-quadratic-column}
+ Q_e|_C=u_Cw_e,\qquad w_e\in\CC[s,t]_1
+\end{equation}
+となる。ここで $C$ の正規化座標を $(s,t)$ とし、
+$Q_e|_C$ の次数は四、$u_C$ の次数は三である。
+
+さらに $Q_e|_L$ は $[u_L]$ における $\Gamma$ の射影接線に入る。
+実際、$L$ の一般点で $N=G\operatorname{diag}(1,z,z^2)H$ と書くと、
+$Ne$ が $z$ で割れることから $(He)_0$ も $z$ で割れる。
+従って $z^{-1}Ne\bmod z$ は $G$ の最初の二列の張る平面に入り、
+補題\ref{lem:product-integral-residual-residue-maps}のSmith型 $(0,1,2)$ の
+極係数比較により、この平面は $\Gamma$ の接線である。
+正則右因子 $H$ の一次項も第一列の方向に入るので、これを無視していない。
+
+以下では、式\eqref{eq:product-integral-cubic-quadratic-column}とこの接線条件を
+満たす全二次列の空間を計算する。
+二つの組合せは定理\ref{thm:product-integral-residual-type-compatibility}により
+割線と節点、接線と尖点に限られる。
+\end{proof}
+
+\begin{proof}[割線と節点の場合]
+sourceを
+\[
+ C=x_1x_2-x_0^2,
+ \qquad L=x_0,
+ \qquad [x_0:x_1:x_2]=[st:s^2:t^2]
+\]
+とし、水平節点三次曲線を
+\[
+ F=y_0y_1y_2+y_1^3+y_2^3,
+ \qquad u_C(s,t)=(-(s^3+t^3),s^2t,st^2)^t
+\]
+と取ることができる。実際、留数写像は $\gamma(s/t)^{\pm1}$ であり、
+sourceの尺度変更と交換で係数と符号を規格化できる。
+$L$ 上でも留数一形式は $C\cap L$ の二点にだけ単純極を持つ。
+同じ留数写像の等式と次数一により、$X=x_1,Y=x_2$ とすると
+\[
+ u_L=u(\kappa X,Y)\quad\text{または}\quad
+ u_L=u(\kappa Y,X),\qquad \kappa\ne0
+\]
+である。ここで $u(p,q)=(-(p^3+q^3),p^2q,pq^2)^t$ とした。
+両向きを含めて計算するので、二つの境界での尺度の相互関係を課す必要はない。
+
+$w=\alpha s+\beta t$ と書けば、式\eqref{eq:product-integral-cubic-quadratic-column}を
+満たす全二次列は
+\[
+ Q=\begin{pmatrix}
+ -\alpha x_1^2-\beta x_0x_1-\alpha x_0x_2-\beta x_2^2+z_0C\\
+ \alpha x_0x_1+\beta x_1x_2+z_1C\\
+ \alpha x_1x_2+\beta x_0x_2+z_2C
+ \end{pmatrix}
+\]
+で尽くされる。二次式で $C$ 上で消えるものは $C$ の定数倍だからである。
+従って
+\[
+ Q|_L=\begin{pmatrix}
+ -\alpha X^2-\beta Y^2+z_0XY\\
+ (\beta+z_1)XY\\
+ (\alpha+z_2)XY
+ \end{pmatrix}.
+\]
+節点三次曲線の原始接線行は
+\[
+ g(p,q)=\bigl(p^2q^2,\ q(2p^3-q^3),\ p(-p^3+2q^3)\bigr)
+\]
+である。条件 $g(\kappa X,Y)Q|_L=0$ を $XY$ で割って
+$X^4,X^3Y,X^2Y^2,XY^3,Y^4$ の係数を比較する。
+未知数を $(\alpha,\beta,z_0,z_1,z_2)$ の順に取った五次の係数行列の
+行列式は $-\kappa^{10}$ である。
+もう一方の向き $g(\kappa Y,X)$ では同じ行列式は $\kappa^{10}$ である。
+従っていずれも $Q=0$ に限られ、二次元の $E$ からの単射と矛盾する。
+\end{proof}
+
+\begin{proof}[接線と尖点の場合]
+sourceと水平尖点三次曲線を
+\[
+ C=x_0x_2-x_1^2,\qquad L=x_0,\qquad
+ [x_0:x_1:x_2]=[t^2:st:s^2],
+\]
+\[
+ F=y_0^3-y_1^2y_2,\qquad
+ u_C(s,t)=(st^2,t^3,s^3)^t
+\]
+と取る。$C$ 上の留数写像は滑らかな部分の座標でアフィン一次式であり、
+$(C,L)$ を保つsource変換
+$(a,b)\mapsto(\rho a+\sigma,\rho^2b+2\rho\sigma a+\sigma^2)$
+によって表示の $u_C$ に規格化できる。
+$L$ の留数形式は接点 $C\cap L$ だけに二位の極を持つため、
+$X=x_1,Y=x_2$ とすると
+\[
+ u_L=u(\kappa Y+\lambda X,X),\qquad
+ u(p,q)=(pq^2,q^3,p^3)^t,\qquad \kappa\ne0,\ \lambda\in\CC
+\]
+である。これは $L$ の正規化上の座標 $Y/X$ における全アフィン一次式を含む。
+
+式\eqref{eq:product-integral-cubic-quadratic-column}を満たす全二次列は
+\[
+ Q=\begin{pmatrix}
+ \alpha x_0x_2+\beta x_0x_1+z_0C\\
+ \alpha x_0x_1+\beta x_0^2+z_1C\\
+ \alpha x_2^2+\beta x_1x_2+z_2C
+ \end{pmatrix},\qquad
+ Q|_L=\begin{pmatrix}
+ -z_0X^2\\-z_1X^2\\\alpha Y^2+\beta XY-z_2X^2
+ \end{pmatrix}
+\]
+となる。$A=\kappa Y+\lambda X$ と置くと、接線行は
+$g(A,X)=(3A^2X,-2A^3,-X^3)$ である。
+条件 $g(A,X)Q|_L=0$ を $X^2$ で割り、
+$Y^3,Y^2X,YX^2,X^3$ の係数を比較した行列は
+\[
+ \begin{pmatrix}
+ 0&0&0&2\kappa^3&0\\
+ -1&0&-3\kappa^2&6\kappa^2\lambda&0\\
+ 0&-1&-6\kappa\lambda&6\kappa\lambda^2&0\\
+ 0&0&-3\lambda^2&2\lambda^3&1
+ \end{pmatrix}.
+\]
+第 $1,2,4,5$ 列の小行列式は $2\kappa^3$ であり、
+全ての $\lambda$ と非零 $\kappa$ に対して階数四である。
+核は
+\[
+ (\alpha,\beta,z_0,z_1,z_2)
+ =\mu(-3\kappa^2,-6\kappa\lambda,1,0,3\lambda^2),
+ \qquad \mu\in\CC
+\]
+の一次元となる。これは $\lambda=0$ も含む全解である。
+再び二次元の $E$ からこの一次元空間への単射は存在せず、矛盾する。
+以上で両場合を排除した。
+\end{proof}
+
+\begin{corollary}[被約既約水平残余の全帰属]
+\label{cor:product-integral-residual-exhaustive}
+第一純粋曲線が滑らかな二次曲線と割線または接線からなる
+一般階数四のPoisson構造を考える。
+水平残余三次曲線が被約既約なら、射影モノドロミーは自明であり、構造は
+\[
+ \mathcal S\cup\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x\cup\mathcal J
+\]
+に属する。水平残余が滑らかな場合は $\mathcal S$ に属する。
+\end{corollary}
+\begin{proof}
+水平残余が滑らかなら
+命題\ref{prop:product-conic-line-smooth-residual-exclusion}により
+混合接続は零であり、両主張が成立する。
+以下では特異な被約既約水平残余を考え、まず射影モノドロミーの自明性を示す。
+水平モノドロミーは三次双ベクトルそのものを保つので、
+曲線上の留数一形式も保つ。
+
+節点型では、正規化の滑らかな部分の座標を $z=s/t$ とすると
+留数形式は $c\,dz/z$、$c\ne0$ である。
+節点の逆像の二点を保つ正規化の自己同型は
+$z\mapsto\eta z$ または $z\mapsto\eta/z$ だが、
+後者は留数形式の符号を変えるので除かれる。
+射影変換は三次埋込みの線型系
+$\langle s^3+t^3,s^2t,st^2\rangle$ を保つ必要があり、
+$s\mapsto\eta s$ を代入すると $\eta^3=1$ を得る。
+従って非恒等な射影モノドロミーがあれば、その三つの固有値は
+$1,\eta^2,\eta$ とでき、その平方も単純スペクトルを持つ。
+系\ref{cor:product-tangent-conic-simple-square-monodromy}と
+命題\ref{prop:product-secant-conic-monodromy-comparison}により、
+接続は $\Omega=P\,d\log f$ となり $C$ に対数的である。
+補題\ref{lem:product-conic-log-integral-residual}は $\Omega=0$ を与え、
+非恒等モノドロミーと矛盾する。
+
+尖点型では滑らかな部分の座標 $z=s/t$ において留数形式は $c\,dz$ である。
+これを保ち尖点の逆像を固定する正規化の自己同型は $z\mapsto z+\eta$ である。
+しかし三次埋込みの線型系 $\langle1,z,z^3\rangle$ を保つには、
+$(z+\eta)^3$ の $z^2$ 係数が零、すなわち $3\eta=0$ でなければならない。
+標数零なので $\eta=0$ となる。
+曲線上で恒等となる平面射影変換は、非退化な既約平面曲線を点ごとに固定するため恒等である。
+これで節点・尖点のいずれも射影モノドロミーは自明と分かった。
+
+混合接続が零なら分離成分 $\mathcal S$ に入る。
+非零なら定理\ref{thm:product-integral-residual-degree-four}の有限次数表を用いる。
+次数二の $\det N=C^2L^2$ と次数四は
+定理\ref{thm:product-integral-constant-point-exhaustive}により、
+それぞれ $\mathcal H_x$ と $\mathcal V_x\cup\mathcal B_x$ に属する。
+次数二の $\det N=C^3$ は
+命題\ref{prop:product-integral-degree-two-single-conic-exclusion}で排除される。
+次数三の一次水平点は
+定理\ref{thm:product-integral-linear-point-fullrank-membership}と
+定理\ref{thm:product-integral-pencil-point-exhaustive}により $\mathcal J$ に属し、
+残る次数三の入力は前定理で排除された。
+\end{proof}
+
+\begin{remark}[検証範囲]
+\nolinkurl{check_product_integral_cubic_point.py} は
+節点・尖点の正規化と原始接線行、二次列の全五係数表示、
+二つの向きに対する $\pm\kappa^{10}$ と尖点型の $2\kappa^3$、
+後者の全パラメーター核、および三次埋込みの線型系の二つの係数条件を
+記号計算で検証する。
+一般値への特殊化も $\lambda$ による除算も用いていない。
+定数核の二次元性、二次列への単射、大域的な規格化と因数分解は本文の証明である。
+本結果は原始次数の追加仮定を置かず、既証の有限次数還元と合わせて用いる。
+他の可約または非被約な水平残余の尽性は、この系の主張には含まない。
+\end{remark}

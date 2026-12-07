@@ -234,7 +234,7 @@ $\chi_{k/(2t),-h/(8t^2)}$ となる。
 
 全六十四係数の行対消去、二つの全十六係数アフィン拡張、
 二つの座標同定と変形の六係数は
-\texttt{check\_product\_order\_two\_moving\_rankone.py}で厳密に再現する。
+\nolinkurl{check_product_order_two_moving_rankone.py}で厳密に再現する。
 \end{proof}
 
 \begin{proposition}[二重水平直線の明示有限入力]
@@ -256,9 +256,11 @@ $\deg m=1$ では定数target変換と $(C,L)$ の自己同型により
 有限個の明示的な多項式係数比較問題へ還元できる。
 この必要入力の列挙だけでは $r\in\frac12+\mathbb Z$ の有限化や全帰属は従わない。
 定理\ref{thm:product-order-two-double-constant-row-exhaustive}で $m$ 定数の四次数組を全帰属するため、
-この時点の必要入力は $m$ が一次である後二つの次数組となる。
+その後の帰属の証明に必要な入力は $m$ が一次である後二つの次数組となる。
 さらに定理\ref{thm:product-order-two-constant-simple-row}が $(0,1)$ を全帰属するので、
-現在未解決なのは $(\deg\ell,\deg m)=(1,1)$ だけである。
+最後の入力は $(\deg\ell,\deg m)=(1,1)$ である。
+これは定理\ref{thm:product-order-two-both-linear-exhaustive}で $r=1/2$ の一つの軌道に尽くされ、
+全て $\mathcal C$ に帰属する。
 \end{proposition}
 \begin{proof}
 次数の六通りは最初の補題による。

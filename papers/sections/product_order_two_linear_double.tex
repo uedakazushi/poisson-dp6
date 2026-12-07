@@ -8,7 +8,7 @@
 まずその成分を構成し、次に、単純な水平直線が定数である場合を
 この成分も含めて尽くす。
 本節の計算は
-\texttt{computations/check\_product\_order\_two\_linear\_double.py}
+\nolinkurl{computations/check_product_order_two_linear_double.py}
 で再生成できる。両方の原始行が一次で動く場合の尽性は本節では主張しない。
 
 \begin{theorem}[二重双一次因子の十五次元成分]
@@ -288,14 +288,16 @@ $W$ 族のパラメーター $(2k,-2h)$ に一致する。
 以上で全場合を尽くした。
 \end{proof}
 
-\begin{corollary}[位数二・接線二重線の残る入力]
+\begin{corollary}[位数二・接線二重線の両一次行への還元]
 \label{cor:product-order-two-both-linear-remainder}
-位数二半単純モノドロミーを持つ接線sourceで、認定済み四十六成分への帰属が
-未決定である非対数的な二重線残余は、
+位数二半単純モノドロミーを持つ接線sourceの非対数的な二重線残余について、
+定数の重複行と単純行の全帰属を除くと、全帰属を示すための入力は
 \[
  \deg\ell=\deg m=1
 \]
-の場合に限る。$m$ の四標準行と半整数指数を持つこの入力の全解は、なお未完である。
+の場合に限る。$m$ の四標準行と半整数指数を持つこの入力も、
+定理\ref{thm:product-order-two-both-linear-exhaustive}により $r=1/2$ の一つの軌道へ還元され、
+全て $\mathcal C$ に属する。
 \end{corollary}
 \begin{proof}
 命題\ref{prop:product-order-two-double-line-finite-input}と

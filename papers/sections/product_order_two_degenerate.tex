@@ -266,12 +266,12 @@ $(c,d)\mapsto(d/c,1/c)$ で $h_x+h_y$ に移るので、再び既証の切片分
 一次射影の定数核型からは、既知成分の境界だけでなく、さらに二つの成分が得られる。
 以下で $\partial_{ab}=\partial_a\wedge\partial_b$、
 $\partial_{cd}=\partial_c\wedge\partial_d$ と略記し、
-\[
+\begin{gather*}
  f=ab-1,\quad H=a\partial_a-b\partial_b,\quad
- E=a^2\partial_a+(ab-2)\partial_b,\quad F=\partial_b,
- \quad K=3c\partial_c+d\partial_d,
+ E=a^2\partial_a+(ab-2)\partial_b,\quad F=\partial_b,\\
+ K=3c\partial_c+d\partial_d,
  \quad P=c\partial_d,\quad Q=\partial_d
-\]
+\end{gather*}
 と置く。
 \begin{theorem}[非Lie支持の二成分]
 \label{thm:product-nonlie-support-components}
@@ -329,7 +329,7 @@ $[\operatorname{diag}(1,-1,-1)]$ である。
 \]
 であり、前命題の定数核型を具体的に実現する。
 
-\texttt{check\_product\_order\_two\_degenerate.py} は、全 $t$ における
+\nolinkurl{check_product_order_two_degenerate.py} は、全 $t$ における
 Jacobi恒等式、上のゲージ表示と残余係数を厳密計算で確認する。
 さらに $\chi_1$ と交換点における全Jacobi微分 $J$ と、実際の
 $G\times\CC^*$ 軌道の微分 $D$ に対し、整数上の $JD=0$ および

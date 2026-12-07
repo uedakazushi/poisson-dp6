@@ -56,7 +56,7 @@ $B$ についても同様である。
  =\CC(2V_0+3V_1,1)
 \]
 となる。この比較は十行九列の整数行列の核計算であり、
-\texttt{check\_product\_net.py} は節点型の九次小行列式 $53$、
+\nolinkurl{check_product_net.py} は節点型の九次小行列式 $53$、
 尖点型の八次小行列式 $36$ を mod $101$ で再生成し、
 尖点型の表示した核ベクトルも整数上で検証する。
 尖点型では $Z_x$ を $2a\partial_a+3b\partial_b$ と規格化できるが、
@@ -157,7 +157,7 @@ $f_i=x^{\mathsf t}M_i y$ とし、
 \]
 と取る。$J$ をこの点での全Jacobi方程式の微分行列、
 $D$ を三つの $f_i$ の二十七係数による微分行列とする。
-\texttt{check\_product\_net.py} は $JD=0$ を整数上で検証し、
+\nolinkurl{check_product_net.py} は $JD=0$ を整数上で検証し、
 mod $101$ でそれぞれ $69,98$ となる六十五次・十九次小行列式を再生成する。
 従って標数零で正確に
 \[
@@ -267,7 +267,7 @@ netから得られることは定理\ref{thm:product-stable-ranktwo-net-exhausti
 純粋成分は $A=\partial_a\wedge\partial_b$、
 $B=c^3\partial_c\wedge\partial_d$ であり、双方の零三次曲線は三重直線である。
 一方、線型写像 $H^0(T_X)\to H^0(\wedge^3T_X)$、$Z\mapsto Z\wedge\pi$ は単射である。
-\texttt{check\_product\_tangent\_reduction.py} は、その十六次小行列式 $2$ を
+\nolinkurl{check_product_tangent_reduction.py} は、その十六次小行列式 $2$ を
 mod $101$ で再生成する。同じ計算は混合行列式 $98$ と
 Jacobi恒等式および $\pi^2=0$ も検証する。
 従って $H^0(\mathcal F)=0$ であり、命題\ref{prop:product-bipure-semistable}により
@@ -370,7 +370,7 @@ netの基底変更は $\Gamma(f_0\wedge f_1\wedge f_2)$ を非零定数倍する
 全Jacobi微分 $J$ の有理数上の核は二十六次元で、従って $\operatorname{rank}J=58$ である。
 これに $\pi\wedge\pi$ の百係数の微分を加えた行列を $J_2$、
 三つの双一次形式の二十七係数によるnetの微分行列を $D$ と書く。
-\texttt{check\_ranktwo\_net\_boundary.py} は整数上で $J_2D=0$ を確認し、
+\nolinkurl{check_ranktwo_net_boundary.py} は整数上で $J_2D=0$ を確認し、
 $J_2$ の六十五次小行列式 $80$、$D$ の十九次小行列式 $85$ を mod $101$ で再生成する。
 従って $\operatorname{rank}J_2=65$、$\operatorname{rank}D=19$ であり、
 階数二以下Poisson概型の接空間次元は十九である。

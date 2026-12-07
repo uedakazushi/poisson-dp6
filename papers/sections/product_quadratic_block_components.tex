@@ -78,6 +78,8 @@ $\langle K_r,c\partial_d\rangle$ である。双方の導来直線は最小冪�
 
 既出成分との区別を整理する。異なる次元の成分とは一致しない。
 既出の十六次元成分との区別は次の閉条件による。
+\begingroup
+\setlength{\arraycolsep}{2pt}
 \[
 \begin{array}{c|l}
  \text{比較対象}&\text{区別する条件}\\\hline
@@ -92,6 +94,7 @@ $\langle K_r,c\partial_d\rangle$ である。双方の導来直線は最小冪�
  &\text{純粋曲線型の順序、または二次曲線側の導来直線の冪零型}
 \end{array}
 \]
+\endgroup
 最後の行を補足する。純粋曲線型の順序が同じ $\mathcal L$ 成分では、
 二次曲線側の二次元支持の導来直線は主冪零行列で張られ、階数二である。
 $\mathcal W$ では階数一で平方零である。
@@ -444,7 +447,7 @@ $T^2$ の固有値群が $1+2$ の場合、二次元ブロックでの $T$ の�
 原始ゲージが最初から一次であるという仮定は用いていない。
 次数制約は水平因子の重複度、正則なPfaffian、接続の単純極から証明した。
 
-\texttt{check\_product\_quadratic\_block\_components.py} は全パラメーターのJacobiとPfaffian、
+\nolinkurl{check_product_quadratic_block_components.py} は全パラメーターのJacobiとPfaffian、
 四成分の $68/16$ 証明書、十四次元軌道の上界を与える安定化子、
 最小冪零型と二つのトレース不変量を厳密に検証する。
 構成、成分認定および条件付き尽性の文献上の新規性は未確認である。
@@ -680,7 +683,7 @@ $1+2$ の二固有値群の場合、$T$ が半単純なら
 \end{proof}
 
 \begin{remark}[検証と適用範囲]
-\texttt{check\_product\_quadratic\_block\_components.py} は、
+\nolinkurl{check_product_quadratic_block_components.py} は、
 三つの一次行に関する全大域線型系、定数行の閉一形式、
 二次多項式の重み比較、標準形とSNCへの全変形を厳密に検証する。
 線型系の存在・一意性には有理数上の階数を用い、
@@ -855,7 +858,10 @@ $E(f)=0$ から $p=(h/q)f$ だけを得る。
 
 次に $Q$ が平方である場合を扱う。
 補題\ref{lem:product-jordan-block-degrees}の次数比較と同じく、
-$(d,\alpha,\beta)=(1,1,0),(0,1,1),(0,3,0)$ だけである。
+\[
+ (d,\alpha,\beta)=(1,1,0),(0,1,1),(0,3,0)
+\]
+だけである。
 $d=1$ では付値補題から $\det M_h=C$、$\deg M_h=1$ となり、
 式\eqref{eq:product-tangent-determinant-square}を得る。
 その $\mathcal D_x$ への帰属を次の実際の変形で示す：
@@ -969,6 +975,7 @@ $T^2$ の固有値が三つなら定数一次元ブロックへ分解し、既�
 非半単純な場合に「$T^2$ が非スカラー」と置き換えることはできない。
 表示した五型のうち非半単純な三型は、
 系\ref{cor:product-conic-line-finite-monodromy-reduction}で全帰属を得る。
-残る自明型と位数二半単純型、および他の可約・非被約・零の純粋成分を持つ
+位数二半単純型も同系で全帰属する。
+残る自明型、および他の可約・非被約・零の純粋成分を持つ
 階数四の尽性は未解決である。
 \end{remark}

@@ -93,8 +93,8 @@ $\nabla_y\Phi(K)=0$、全Jacobi条件に加え、両境界での留数固有値�
  -\dfrac{ah^2p^2-4ahp+3a-4hjp+4j-4kp}{4p}\\[2pt]
  aj-b&-a-j&ak+\dfrac{bh}2-\dfrac{3b}{2p}+\dfrac{j^2}p\\[2pt]
  ap&-p&-\dfrac{ahp-3a-2j}2
- \end{pmatrix},\qquad
- B_t=d\left\{\left(1-\frac{hd}2\right)^2-\frac{d^2}{4p^2}\right\}.
+ \end{pmatrix},\\
+ B_t&=d\left\{\left(1-\frac{hd}2\right)^2-\frac{d^2}{4p^2}\right\}.
 \end{align*}
 ここで $B_s,B_t$ はアフィン第二pureの係数である。
 \end{lemma}
@@ -119,7 +119,7 @@ $L$ では $(a,b)=(1/\tau,w/\tau)$ とし、
 を課せば、固有値は正確に $-1,0,1$ である。
 
 これらの全係数と全Jacobi係数が生成するイデアルを有理数上で計算する。
-\texttt{check\_product\_integral\_pencil\_point.py} は、
+\nolinkurl{check_product_integral_pencil_point.py} は、
 そのイデアルと上の表示のグラフを定めるイデアルの等号を検証する。
 基底変数を同checkerの $m_i$ とすると、割線型で
 \[
@@ -197,9 +197,11 @@ mod $101$ で $98$ となるので、
 \label{cor:product-integral-only-cubic-point-remainder}
 定理\ref{thm:product-integral-linear-point-fullrank-membership}と合わせ、
 次数三で $L$ の像が特異点となる行は全て $\mathcal J$ に属する。
-従って、自明モノドロミー・特異既約水平残余で既知成分への帰属が未確定なのは、
+従って、自明モノドロミー・特異既約水平残余の有限次数表のうち、
+ここまでの帰属と排除を用いた後の入力は、
 原始次数三、$\det N=C^3L^3$、両境界Smith型 $(0,1,2)$ で、
 $L$ の像が滑らかな点、水平特異点 $K$ の原始次数が三である一入力だけである。
 割線sourceでは節点冪指数は $\pm1$ に限られる。
-これは特異既約水平残余についての結論であり、他の水平曲線型の尽性は含まない。
+この一入力は定理\ref{thm:product-integral-cubic-point-exclusion}で排除される。
+他の水平曲線型の尽性はこの還元に含まない。
 \end{corollary}

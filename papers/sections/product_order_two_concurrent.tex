@@ -166,7 +166,9 @@ $f=b-a^2$ とし、混合接続を $\Omega=(V\,da-U\,db)/f$、
  -a/2&(-a^2+a)/2&0\\
  1/2&(a-1)/2&0\\
  2a+b/2+2&a^2+ab/2-2&1/2
- \end{pmatrix},\qquad
+ \end{pmatrix},
+\]
+\[
  V=\begin{pmatrix}
  a&-ab/2-a+b&a/2\\
  -1&-a+b/2+1&-1/2\\
@@ -208,19 +210,23 @@ $X,Y$ はそれぞれアフィン座標で
 この変数変換のJacobi行列を用いて、$\Pi(0,1)$ の六個の双ベクトル係数を
 変換すると式\eqref{eq:product-order-two-tangent-example-C}を得る。
 この六係数の有理恒等式と表示したPfaffianは
-\texttt{check\_product\_order\_two\_concurrent.py}で厳密に検証する。
+\nolinkurl{check_product_order_two_concurrent.py}で厳密に検証する。
 従って $\mathcal C$ への帰属とPoisson性が従う。
 一般点では $f\ne0$ で $\ell,R$ は独立な一次式なので、
 三つの直線 $\ell=0$, $R\pm2\sqrt{-f}\,\ell=0$ は相異なり共点である。
 \end{proof}
 
 \begin{remark}[検証と後続の尽性への接続]
-\texttt{check\_product\_order\_two\_concurrent.py} は、一般の $2\times2$ 行列とその
+\nolinkurl{check_product_order_two_concurrent.py} は、一般の $2\times2$ 行列とその
 接線微分、半整数指数の記号 $r$ を保持し、残余三次式、極係数、
 $dw=\omega_A/r$ の代数恒等式を厳密に検証する。
 有理完全微分の留数消滅と、大域有理枠への延長は本文の証明による。
 式\eqref{eq:product-order-two-tangent-example-C}は接線型の一つの軌道を同定する。
 接線型の共点三線の全帰属は定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で証明する。
 二重線と別線の場合には、命題\ref{prop:product-order-two-double-line-finite-input}の
-行次数による還元を得るが、非定数射影を持つ全解の帰属は未完である。
+行次数による還元を用いる。定数の重複行・単純行はそれぞれ
+定理\ref{thm:product-order-two-double-constant-row-exhaustive}と
+定理\ref{thm:product-order-two-constant-simple-row}、両一次行は
+定理\ref{thm:product-order-two-both-linear-exhaustive}で処理する。
+従って非定数射影を含む全帰属が系\ref{cor:product-order-two-tangent-exhaustive}で従う。
 \end{remark}
