@@ -1,0 +1,390 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.36. 二重直線の正則冪零境界における全係数切片。
+\subsection{二重直線の正則冪零境界と二つの正常族}
+\label{sec:product-doubleline-regular}
+
+第一純粋成分を $A=a$ とする。
+その同次三次式は $x_0^2x_1$ であり、
+単純な直線境界 $a=0$ に着目する。
+以下では第二純粋成分 $B(c,d)$ の十係数を全て残す。
+$E_{ij}$ の添字は $0,1,2$ とし、
+\[
+ N=E_{10}+E_{21},\qquad H=\operatorname{diag}(-1,0,1)
+\]
+と置く。全大域混合成分を
+\begin{equation}\label{eq:product-doubleline-regular-global}
+ \begin{split}
+ U&=M_2+aM_0+bM_4+a^2M_6+abM_7,\\
+ V&=M_3+bM_1+aM_5+abM_6+b^2M_7
+ \end{split}
+\end{equation}
+と表示する。$M_i$ は跡零三次行列である。
+
+\begin{lemma}[正則冪零境界の定数正常化]
+\label{lem:product-doubleline-regular-normalization}
+$U_0=U|_{a=0}$ と $V_0=V|_{a=0}$ は
+\[
+ [V_0,U_0]=U_0
+\]
+を満たし、$U_0(b)$ は全ての $b$ で冪零である。
+$U_0$ がある有限点で正則冪零なら、
+第一純粋成分 $a$ を保つsource平行移動と定数target共役により
+\[
+ M_2=N,\qquad M_3=H
+\]
+とできる。
+この正常化の後、$M_0$ の $-E_{02}$ 係数を $m_7$ とする。
+$m_7\ne0$ の場合は、定数の両因子変換と全体の非零尺度により
+さらに $m_7=-1$ とできる。
+\end{lemma}
+\begin{proof}
+全Jacobiのsource次数二、target次数一の部分は
+\[
+ [U,V]=a(U_a+V_b)-U
+\]
+である。$a=0$ に制限すると表示式を得る。
+$U_0^j$ と掛けて跡を取ると
+$\operatorname{tr}(U_0^k)=0$ が $k=1,2,3$ について従う。
+従って特性多項式は $T^3$ である。
+
+正則点を $b=0$ へ移し、$M_2=N$ とする。
+$[M_3,N]=N$ の跡零解は
+$H+\alpha N+\beta N^2$ で尽くされる。
+$N$ の中心化群
+$\exp(sN+tN^2)$ によって $\alpha,\beta$ を消せる。
+
+最後に
+\[
+ (a',b')=(\lambda a,\mu b),\qquad
+ T=\operatorname{diag}(1,\mu/\lambda,\mu^2/\lambda^2)
+\]
+をsource変換とtarget共役に用い、
+双ベクトル全体を $\mu^{-1}$ 倍する。
+第一純粋成分と $M_2=N,M_3=H$ は保たれ、
+\[
+ m_7\longmapsto \lambda^2\mu^{-3}m_7
+\]
+となる。複素数上では $m_7\ne0$ を $-1$ に規格化できる。
+sourceに依存するtarget変換は用いていない。
+\end{proof}
+
+\begin{proposition}[全係数切片の概型]
+\label{prop:product-doubleline-regular-chart}
+$M_2=N,M_3=H,m_7=-1$ を課した全Jacobi概型は
+\begin{equation}\label{eq:product-doubleline-regular-chart-ring}
+ \operatorname{Spec}
+ \frac{\CC[u,v,w]}{(x^2y,xy^2)},\qquad
+ x=u+3v,\quad y=4u-12v+9w^2
+\end{equation}
+と同型である。
+ここで $u$ は $M_0$ の
+$\operatorname{diag}(-1,2,-1)/3$ 係数、
+$v$ は $M_4$ の $E_{21}$ 係数、
+$w$ は $M_0$ の $-E_{01}$ 係数である。
+従って閉点は正確に $x=0$ と $y=0$ の二枝で覆われる。
+これは第一純粋成分を固定し定数正常化を課した切片の環であり、
+八十四変数の全Poisson概型の局所環という主張ではない。
+\end{proposition}
+\begin{proof}
+再現可能な全入力と、イデアルを保つ消去の規約を記す。
+跡零行列の基底を
+\[
+ \left(
+ \frac{\operatorname{diag}(-1,2,-1)}3,\
+ \frac{\operatorname{diag}(-1,-1,2)}3,\
+ E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}
+ \right)
+\]
+とし、$M_i=\sum_{j=0}^7m_{8i+j}T_j$ とする。
+第二純粋成分は全単項式
+$c^id^j$、$i+j\le3$ の線型結合とする。
+式\eqref{eq:product-doubleline-regular-global}から
+$\pi=a\partial_a\wedge\partial_b+
+\partial_a\wedge v_U+\partial_b\wedge v_V+
+B\partial_c\wedge\partial_d$
+を作り、その四つのJacobi多項式の
+$a,b,c,d$ 係数を全て取る。
+
+まず $M_2=N,M_3=H$ を代入する。
+残る五十八変数に対し、次数の大きい単項式を先に並べた
+係数行列を $\mathbb{Q}$ 上で行簡約し、
+行空間内の一次式を同時に解く。
+この操作を一次式がなくなるまで反復する。
+次に $m_7=-1$ を入れて同じ操作を行う。
+さらに、ある変数 $z$ の係数が非零有理定数となる式
+$cz+P=0$ があれば、$z=-P/c$ と多項式消去する。
+各段階は商環の同型であり、変数を分母にしていない。
+その結果は
+\[
+\begin{array}{c|r|r}
+ \text{段階}&\text{残存変数}&\text{係数式}\\ \hline
+ M_2=N,\ M_3=H\text{ の一次消去後}&32&95\\
+ m_7=-1\text{ の一次消去後}&20&70\\
+ \text{十七変数の多項式消去後}&3&35
+\end{array}
+\]
+であり、最後の三変数は上の $u,v,w$ である。
+最後のイデアルの簡約Gröbner基底は、
+非零有理数倍を除いて
+\[
+ x^2y,\qquad xy(8x-y)
+\]
+となる。これは $(x^2y,xy^2)$ に等しい。
+
+\nolinkurl{check_product_doubleline_regular.py} は、
+全開始式からこの商環同型を再生成し、
+最後の二イデアルのGröbner基底を厳密比較する。
+変数順序は記号名の辞書式順序、
+単項式の指数列 $\nu$ の順序は
+$(-|\nu|,-\nu_1,\ldots,-\nu_n)$ の辞書式順序である。
+多項式消去では、最も項演算数の少ない式から、
+同数なら添字の大きい変数を消す。
+これらは証明を再現するための規約であって、
+一般値への特殊化ではない。
+\end{proof}
+
+\begin{theorem}[正則冪零開切片の二正常族]
+\label{thm:product-doubleline-regular-open}
+補題\ref{lem:product-doubleline-regular-normalization}の
+正則冪零正常化において $m_7\ne0$ とする。
+この全ての閉点は、許された両因子変換と全体尺度によって、
+次の $\rho_r^\sigma$、$r\in\CC$、$\sigma\in\{-1,1\}$ のいずれかに移る。
+\[
+ \rho_r^\sigma=
+ a\partial_a\wedge\partial_b+
+ \partial_a\wedge v_{U_r^\sigma}+
+ \partial_b\wedge v_{V_r^\sigma}+
+ B_r^\sigma\partial_c\wedge\partial_d ,
+\]
+ここで
+\begin{equation}\label{eq:product-doubleline-regular-U}
+ U_r^\sigma=
+ \begin{pmatrix}
+ ar(2br-\sigma)&b-2(1-\sigma)a^2r^2&-a(2br-1)\\
+ 2(1+\sigma)a^2r^3+br+1&2\sigma ar&-b-2(1+\sigma)a^2r^2\\
+ ar^2(2br+1)&br+1-2(1-\sigma)a^2r^3&-ar(2br+\sigma)
+ \end{pmatrix},
+\end{equation}
+\begin{equation}\label{eq:product-doubleline-regular-VB}
+ \begin{split}
+ V_r^\sigma&=
+ \begin{pmatrix}
+ 2b^2r^2-1&-2(1-\sigma)abr^2&-2b(br-1)\\
+ 2(1+\sigma)ar^2(br+1)&0&-2(1+\sigma)abr^2\\
+ 2br^2(br+1)&-2(1-\sigma)ar^2(br+1)&1-2b^2r^2
+ \end{pmatrix},\\
+ B_r^\sigma&=-c\bigl((d-r)^2+(1-\sigma)rc^2\bigr).
+ \end{split}
+\end{equation}
+全パラメーターで大域Poisson構造であり、一般の点ごとの階数は四である。
+$\sigma=-1$ は式\eqref{eq:product-doubleline-regular-chart-ring}の $x=0$、
+$\sigma=1$ は $y=0$ に対応する。
+\end{theorem}
+\begin{proof}
+source変換 $(a,b)\mapsto(a,b+ha)$ と
+target変換 $T=\exp(hN)$ を同時に行う。
+第一純粋成分と定数正常化は保たれ、
+切片の二つの閉点枝それぞれで
+\[
+ w'=w+2h,\quad
+ u'=u-\frac92h(h+w),\quad
+ v'=v+\frac32h(h+w)
+\]
+となる。従って $x'=x,y'=y$ である。
+$h=-w/2$ とすれば $w'=0$ となり、
+二枝は $(u',v')=(-3r,r),(3r,r)$ に移る。
+
+前命題の多項式復元をこの二枝へ制限すると
+式\eqref{eq:product-doubleline-regular-U}、
+\eqref{eq:product-doubleline-regular-VB}を得る。
+同じcheckerは、source shearと定数target変換を
+全六係数で比較し、表示二族について全Jacobi係数の消滅と
+八十四大域基底への所属を検証する。
+従って必要条件だけでなく十分性も成立する。
+さらに $(a,b)=(0,0)$ でPfaffianは $c^2-2d$ となるので、
+全ての $r,\sigma$ で一般階数は四である。
+\end{proof}
+
+\begin{proposition}[二枝の共通点と三次接続成分]
+\label{prop:product-doubleline-regular-zero-membership}
+$\rho_0^-=\rho_0^+=:\rho_0$ は $\mathcal J$ に属する。
+その六係数は
+\begin{equation}\label{eq:product-doubleline-regular-zero}
+ \left(
+ a,\,
+ 1-bd-bc^2-acd,\,
+ c-bcd-ad^2,\,
+ c-2bcd,\,
+ 2d-2bd^2,\,
+ -cd^2
+ \right)
+\end{equation}
+である。
+\end{proposition}
+\begin{proof}
+六係数
+\[
+ \delta=
+ \bigl(b^2,\ c(ac+2b),\ acd+bd-2,\
+       -bc^2,\ -c(bd-2),\ -c^2d\bigr)
+\]
+を持つ大域双ベクトルを取る。
+全係数計算により $\rho_0+t\delta$ は全ての $t$ でPoissonである。
+$t=1$ の第一純粋式は $a+b^2$ であり、
+同次化すると滑らかな二次曲線と接線の和である。
+$(a,b)=(1,0)$ でPfaffianの水平三次式は
+\[
+ -2c^3+c^2-4c-2d
+\]
+となる。これは $d$ に関する一次式で係数が非零定数なので
+アフィンで既約であり、同次化しても余分な無限遠因子はない。
+平坦接続の正則域では水平三次式は射影同値に運ばれるので、
+水平残余は被約既約である。
+
+系\ref{cor:product-integral-residual-exhaustive}により、この点は
+$\mathcal S\cup\mathcal H_x\cup\mathcal V_x\cup
+\mathcal B_x\cup\mathcal J$ に入る。
+第二純粋部分は非零、混合階数は五なので、
+最後の $\mathcal J$ 以外は除かれる。
+全Jacobi微分の六十五次小行列式は mod $101$ で $6$ である。
+$\dim\mathcal J=19$ と合わせ、この点は全Poisson概型の滑らかな点で、
+通過成分は $\mathcal J$ だけとなる。
+従って既約な実Poisson pencilの像全体は $\mathcal J$ に属し、
+$t=0$ が結論を与える。
+\end{proof}
+
+\begin{proposition}[負符号族の二次曲線対成分への全帰属]
+\label{prop:product-doubleline-regular-minus-membership}
+全ての $r$ について $\rho_r^-\in\mathcal C$ である。
+特に $\rho_0\in\mathcal J\cap\mathcal C$ である。
+\end{proposition}
+\begin{proof}
+$\rho_1^-$ からの六係数方向
+\[
+ \delta_-=
+ \left(
+ \begin{array}{c}
+ ab-ab^2-2a^3\\
+ (4a^2d-4a^2+4abc-2ac-bd+b+1)/4\\
+ a(2bd-2b-d)\\
+ abd-ab-a+b^2c-bc\\
+ 2(b-1)(bd-b-1)\\
+ -c(d-2)
+ \end{array}
+ \right)
+\]
+を取る。全係数恒等式
+$[\rho_1^-,\delta_-]=[\delta_-,\delta_-]=0$
+により $\rho_1^-+t\delta_-$ は実Poisson pencilである。
+純粋成分は
+\[
+ A_t=a(1+tb-tb^2-2ta^2),\qquad
+ B_t=-c\bigl(2c^2+d^2+(t-2)d+1-2t\bigr).
+\]
+二つの二次因子の対称行列式はそれぞれ
+$t^2(t+4)/2$ と $-t(t+4)/2$ であり、
+$t=1$ ではいずれも滑らかな二次曲線と割線を与える。
+この点を四倍して整数化すると、混合行列の行列式は
+$73\bmod101$、全Jacobi微分の六十七次小行列式は
+$54\bmod101$ である。Pfaffianも非零である。
+
+定理\ref{thm:product-conic-line-pure-exhaustive}の全帰属を適用する。
+接空間次元が十七なので、次元十八以上の成分は通らない。
+混合階数八なので、全点で混合階数六以下となる成分も通らない。
+同定理の帰属先に残る
+$\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C$ のうち、
+前二者は両純粋三次が三一次式の積となる閉条件を満たすため、
+滑らかな二次因子によって除かれる。
+従って $t=1$ は $\mathcal C$ に属し、その次元十七と
+上の接空間計算により全概型で滑らかである。
+pencilの既約性から $\rho_1^-\in\mathcal C$ となる。
+
+さらに $\rho_1^-$ 自体でもJacobi微分の
+六十七次小行列式は $41\bmod101$ である。
+従ってこの点も唯一の成分 $\mathcal C$ を通る滑らかな点である。
+既約な $r$ 直線の像全体が同成分に入り、全 $r$ の帰属を得る。
+なお、$\rho_1^-$ での $G$ 軌道次元は十五、
+$r$ 方向と尺度を加えた実微分の階数は十六である。
+固定純粋成分の表示族を十七次元の新成分と数えてはいない。
+\end{proof}
+
+\begin{proposition}[閉じた $m_7=0$ 入力の三角化]
+\label{prop:product-doubleline-regular-closed-flag}
+正則冪零正常化の後で $m_7=0$ となる全閉点では、
+$U,V$ は同じ定数旗を保存する。
+上で固定した基底では両方とも下三角行列となる。
+その全解と成分帰属はまだ主張しない。
+\end{proposition}
+\begin{proof}
+三十二変数の段階で、$a=0$ における行列は
+\[
+ U_0=
+ \begin{pmatrix}
+ b(m_{47}-m_6)&-bm_7&0\\
+ 1+bm_{34}&b(m_4-2m_{47}+m_6)&bm_7\\
+ bm_{35}&1+bm_{37}&b(-m_4+m_{47})
+ \end{pmatrix}.
+\]
+$m_7=0$ なら下三角であり、冪零性により
+$m_4=m_6=m_{47}$ である。
+全Jacobiの係数行空間は
+$m_{47}(m_4-2m_{47})$ を含むため、
+閉点では $m_{47}=0$、従って $m_4=m_6=0$ となる。
+この四係数を零にして同じ有理数一次消去を行うと、
+十八変数三十八式となり、
+$U_{01},U_{02},U_{12},V_{01},V_{02},V_{12}$ は
+残りの式を使わず恒等的に零となる。
+この一次消去も同じcheckerで全係数から確認する。
+$m_{47}^2=0$ から $m_{47}=0$ を使ったのは閉点の主張であり、
+この段階の非被約構造を消去したとは主張しない。
+\end{proof}
+
+\begin{remark}[適用範囲]
+本節の全係数尽性は、正則冪零正常化後の $m_7\ne0$ 開部分についてのものである。
+正符号族 $\rho_r^+$ の全パラメーターの成分帰属は未完であり、
+$\rho_0\in\mathcal J$ だけから全族の $\mathcal J$ 帰属は結論しない。
+共通点は $\mathcal C$ にも属するため、そこで通過成分の一意性を使えないからである。
+$m_7=0$ の三角化後の全帰属、境界像が階数一の冪零だけからなる場合、
+および $U_0=0$ の対数枝は別の入力である。
+式\eqref{eq:product-doubleline-regular-chart-ring}の
+$(x^2y,xy^2)$ は二枝の交差に埋込み構造を持つが、
+第一純粋三次の変形を許した全Poisson概型の局所環にはそのまま移せない。
+\end{remark}
+
+
+\begin{remark}[再開用の厳密な計算入力]
+$\rho_0$ の全Jacobi微分の階数は六十四、$G$ 軌道は十五次元である。
+五つの横断方向を取った二次障害イデアルは
+\[
+ (z_4z_0,z_4z_2,z_4z_3)
+\]
+となる。これは二次障害の決定であり、
+その零集合を実際の局所枝や全局所環と同一視していない。
+
+また $\rho_1^+$ には実Poisson pencil $\rho_1^++t\delta_+$ があり、
+その二つの純粋式は
+\[
+ A_t=a+t(b^2-b/2-2a^2),\qquad
+ B_t=(d-1)\bigl(tc^2-c(d-1)-t(d+1)\bigr)
+\]
+である。$t=1$ の混合階数は八、
+全Jacobi微分は階数六十五であるが、
+Pfaffianは
+\[
+ -\frac12 LQ,\qquad
+ L=4ac+8a-4bc+bd-5b-1,
+\]
+\[
+ Q=(c-2a(d-1))^2
+   -2\bigl(b(d-1)-1\bigr)\bigl(b(d-1)-d\bigr)
+\]
+と分かれる。
+従って被約既約な水平残余の定理をこの点へ適用していない。
+成分帰属は未決である。
+五横断方向と $\delta_+$ の全八十四基底座標は
+\nolinkurl{check_product_doubleline_regular.py} の
+\texttt{research\_inputs} と
+\texttt{plus\_research\_direction} に固定してあり、
+\texttt{--research-inputs} で全Jacobiと二次障害を再生成する。
+探索pickleを必要としない。
+\end{remark}

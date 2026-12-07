@@ -1,0 +1,234 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.36. 三角形sourceの全対数型の成分帰属。
+
+\subsection{三角形sourceの全対数型の帰属}
+\label{sec:product-triangle-log-membership}
+
+定理\ref{thm:product-triangle-pure-finite-reduction}の全対数型を尽くす。
+第一純粋成分を $A=ab$ とし、第二因子の同次座標を
+$Y=(y_0,y_1,y_2)^t$ とする。第二純粋三次式を $F(Y)$ と書けば、
+全対数型の表示は
+\begin{equation}
+ \label{eq:product-triangle-log-form}
+ \pi=ab\,\partial_a\wedge\partial_b
+ +a\partial_a\wedge X_{M_0}
+ +b\partial_b\wedge X_{M_1}
+ +F(1,c,d)\partial_c\wedge\partial_d,
+ \qquad [M_0,M_1]=0.
+\end{equation}
+$M_i\in\mathfrak{sl}_3$ であり、残る条件は
+\begin{equation}
+ \label{eq:product-triangle-log-invariants}
+ D_{M_0}F=D_{M_1}F=0,\qquad
+ D_MF=\sum_{j=0}^2(MY)_j\frac{\partial F}{\partial y_j}
+\end{equation}
+である。実際、トレース零行列の射影場の発散と三次式のEuler恒等式から、
+$D_MF$ の $y_0=1$ への制限が第二純粋双ベクトルのLie微分に一致する。
+
+\begin{theorem}[全対数三角形型の成分帰属]
+\label{thm:product-triangle-log-exhaustive}
+第一純粋零曲線が三角形であり、それに対応する接続が三つの境界全てに沿って
+対数的な全Poisson構造は
+\[
+ \mathcal S\cup\mathcal Z_{TT}\cup\mathcal Z_{TC}
+\]
+に属する。ここで $T$ は三角形、$C$ は滑らかな二次曲線と割線の和であり、
+$\mathcal Z_{TC}$ の第一因子が三角形側である。
+第二純粋成分の非零性、行列の半単純性、Poisson一般階数に追加仮定はない。
+この結果は非対数型の尽性を主張しない。
+\end{theorem}
+
+以下の証明は可換行列対と不変三次式の同時変形を直接構成する。
+階数二構造の全帰属や、両純粋成分零の混合階数三分類には依存しない。
+帰属先の定義と成分性には定理\ref{thm:product-snc-closure}を用いる。
+
+\begin{lemma}[二次元可換空間と不変三次式]
+\label{lem:product-triangle-log-commuting-planes}
+二次元可換部分空間 $W\subset\mathfrak{sl}_3$ は、定数共役により次の五型に限る。
+第三列は $\{F\in\CC[Y]_3:D_MF=0\ (M\in W)\}$ である。
+ただし $N=E_{01}+E_{12}$、$H=\operatorname{diag}(1,1,-2)$ とする。
+\begin{equation}
+ \label{eq:product-triangle-log-five-planes}
+ \begin{array}{c|c|c}
+  \text{型}&W&\text{不変三次式空間}\\\hline
+  \mathrm T&\text{対角Cartan}&\CC y_0y_1y_2\\
+  \mathrm J&\langle H,E_{01}\rangle&\CC y_1^2y_2\\
+  \mathrm R&\langle N,N^2\rangle&\CC y_2^3\\
+  \mathrm I&\langle E_{01},E_{02}\rangle&\CC[y_1,y_2]_3\\
+  \mathrm K&\langle E_{10},E_{20}\rangle&\CC y_0^3
+ \end{array}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+正則行列 $M$ を含むなら、そのトレース零中心化代数は二次元であり、
+$W=\langle M,M^2-\operatorname{tr}(M^2)I/3\rangle$ である。
+$M$ のJordan形は、三つの相異なる固有値、固有値重複二の非自明Jordanブロック、
+正則冪零の三場合であり、それぞれ表の $\mathrm T,\mathrm J,\mathrm R$ を与える。
+
+正則元がない場合、非冪零元があれば固有空間分解が $(2,1)$ の半単純元である。
+これと可換な独立元の二次元固有空間への制限が非スカラーなら、
+一般線型結合が正則となる。スカラーならトレース条件から元は従属する。
+従って全元が冪零である。
+可換行列を同時に上三角化すると、全元は
+$xE_{01}+yE_{12}+zE_{02}$ の形を持つ。
+正則元がないことは $xy=0$ が $W$ 上で恒等的に成立することであり、
+$x$ または $y$ が恒等的に零となる。
+これが共通像の $\mathrm I$ と共通核の $\mathrm K$ である。
+
+不変空間は直接求められる。$\mathrm T$ では三指数が等しく、
+$\mathrm J$ では $H$ の重みから $F=y_2q(y_0,y_1)$、
+$D_{E_{01}}F=y_1\partial_{y_0}F=0$ から $q\in\CC y_1^2$ となる。
+$\mathrm R$ では $D_{N^2}F=y_2\partial_{y_0}F=0$ に続いて
+$D_NF=y_2\partial_{y_1}F=0$ を使う。
+残る二型も、それぞれ $\partial_{y_0}F=0$、
+$\partial_{y_1}F=\partial_{y_2}F=0$ から従う。
+\end{proof}
+
+\begin{lemma}[二次元可換対と三次式の同時Cartan変形]
+\label{lem:product-triangle-log-pair-deformations}
+式\eqref{eq:product-triangle-log-form}で
+$\dim\langle M_0,M_1\rangle=2$ なら、構造は $\mathcal Z_{TT}$ に属する。
+\end{lemma}
+
+\begin{proof}
+補題\ref{lem:product-triangle-log-commuting-planes}の基底を $(P,Q)$ とし、
+$M_i=\alpha_iP+\beta_iQ$ と書く。
+以下の変形ではこの四係数を全て固定し、$(P,Q,F)$ を同時に変形する。
+従って行列束の基底変更をsource座標変換として扱う必要はない。
+表の $\mathrm T$ は既にCartan表示である。
+
+$\mathrm J$ に対して
+\[
+ P_t=H,\qquad Q_t=E_{01}+t\operatorname{diag}(1,-1,0),\qquad
+ F_t=(2ty_0+y_1)y_1y_2
+\]
+とする。二行列は可換であり、$t\ne0$ ではCartanを張り、
+$F_t$ はその不変な三角形の式である。$t=0$ で表の基底と $y_1^2y_2$ に戻る。
+
+$\mathrm R$ に対して $D=\operatorname{diag}(1,0,-1)$ とし、
+\begin{equation}
+ \label{eq:product-triangle-log-regular-deformation}
+ \begin{split}
+ P_t&=N+tD,\qquad
+ Q_t=P_t^2-\operatorname{tr}(P_t^2)I/3,\\
+ F_t&=(2t^2y_0+2ty_1+y_2)(ty_1+y_2)y_2
+ \end{split}
+\end{equation}
+と置く。三つの一次因子は $P_t$ の固有値 $t,0,-t$ の左固有形式であり、
+係数行列の行列式は $2t^3$ である。
+両行列のトレースが零なので $F_t$ は両方に不変で、
+$t=0$ で $(N,N^2,y_2^3)$ へ戻る。
+両型の任意の純粋係数 $\kappa$ に対しては $\kappa F_t$ を用いる。
+
+$\mathrm I$ ではまず二変数三次式の三根が相異なる場合を扱う。
+二変数の定数線型変換とスカラーにより
+$F=\kappa y_1y_2(y_1-y_2)$ とできる。
+この線型変換は $W$ を保ち、上の四係数を失わない。
+\[
+ R_t=\begin{pmatrix}t&1&0\\0&0&1\\0&1&-1\end{pmatrix},\quad
+ H_1=\operatorname{diag}(1,0,-1),\quad
+ H_2=\operatorname{diag}(0,1,-1)
+\]
+とし、$A_t=tR_t^{-1}H_1R_t$、$B_t=tR_t^{-1}H_2R_t$ と置く。
+これらの行列成分は $t$ の多項式であり、
+\[
+ A_0=2E_{01}-E_{02},\qquad B_0=E_{01}-2E_{02}.
+\]
+従って $P_t=(2A_t-B_t)/3$、$Q_t=(A_t-2B_t)/3$ とすれば
+$(P_0,Q_0)=(E_{01},E_{02})$ となる。
+三次式は $F_t=\kappa\prod_{j=0}^2(R_tY)_j$ とする。
+$\det R_t=-t$ なので $t\ne0$ では所望のCartan・三角形表示である。
+三根の重複する二変数三次式と零式も、
+固定した可換対を保ったまま相異なる三根を持つ二変数三次式で近似できる。
+$\mathcal Z_{TT}$ の閉性により全ての $F$ を得る。
+
+$\mathrm K$ では
+\[
+ R_t=\begin{pmatrix}1&t&0\\1&0&t\\1&-t&-t\end{pmatrix},\qquad
+ P_t=tR_t^{-1}H_1R_t,\quad Q_t=tR_t^{-1}H_2R_t
+\]
+と置く。$\det R_t=3t^2$ であり、$P_t,Q_t$ は多項式行列で、
+$(P_0,Q_0)=(E_{10},E_{20})$ となる。
+$F_t=\kappa\prod_j(R_tY)_j$ は $\kappa y_0^3$ へ収束する。
+
+全ての場合、$t\ne0$ の点は二つの三角形に対応するCartan上の双ベクトルである。
+必要なら第二純粋係数をさらに任意に小さく変形すれば、
+Pfaffianはその係数に非自明に一次依存するため、SNC log symplectic点で近似できる。
+従って階数が落ちる特殊係数も $\mathcal Z_{TT}$ に属し、
+閉性から $t=0$ の全構造も同成分に属する。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:product-triangle-log-exhaustive}の証明]
+$W=\langle M_0,M_1\rangle$ と置く。
+$\dim W=0$ なら分離型 $\mathcal S$、$\dim W=2$ なら前補題である。
+残る $\dim W=1$ では、ある非零 $X\in\mathfrak{sl}_3$ に対し
+$M_0=rX,M_1=sX$ と書け、$(r,s)\ne(0,0)$ を全て保持する。
+
+まず $X$ が半単純とする。
+固有値を $\lambda_0,\lambda_1,\lambda_2$、和を零とすれば、
+不変三次単項式は $\sum_i n_i\lambda_i=0$、$\sum_i n_i=3$ を満たす。
+$(n_0,n_1,n_2)=(1,1,1)$ 以外の可能性は $(3,0,0)$ と $(2,1,0)$ の置換だけである。
+前者は一固有値が零、後者は残る固有値が重複する場合に相当する。
+従って全場合は次の三つである。
+\begin{enumerate}
+ \item 固有値が相異なり全て非零なら $F=\kappa y_0y_1y_2$ であり、
+ $\mathcal Z_{TT}$ に属する。
+ \item 重複固有値があれば $X$ は $H$ の非零倍へ共役であり、
+ $F=y_2q(y_0,y_1)$ である。
+ 二次式 $q$ を相異なる二根を持つものへ変形すれば三角形となり、
+ $X$ は変えずに $\mathcal Z_{TT}$ へ帰属する。
+ \item 一固有値が零なら $X$ は $\operatorname{diag}(0,1,-1)$ の非零倍へ共役で、
+ $F=y_0(\alpha y_0^2+\beta y_1y_2)$ である。
+ 一般の $(\alpha,\beta)$ では滑らかな二次曲線と割線であり、
+ 同じ $X$ を保つ変形により $\mathcal Z_{TC}$ に属する。
+\end{enumerate}
+零式を含む特殊係数も閉性で含まれる。
+
+$X$ が非半単純かつ非冪零なら、そのJordan形は
+$X=\lambda H+E_{01}$、$\lambda\ne0$ へ取れる。
+三次式空間上の半単純部分と冪零部分は可換なので、
+$D_X$ の核は $D_H$ と $D_{E_{01}}$ の共通核である。
+従って $F=\kappa y_1^2y_2$ である。
+対 $(rX,sX)$ を $\langle H,E_{01}\rangle$ 内の独立な可換対へ変形し、
+前補題と閉性から $\mathcal Z_{TT}$ に属する。
+最小冪零 $X=E_{01}$ の場合も、不変三次式は任意の二変数三次式
+$F(y_1,y_2)$ であり、共通像平面 $\langle E_{01},E_{02}\rangle$ 内で
+同じ変形を行えば $\mathcal Z_{TT}$ へ入る。
+
+最後に正則冪零 $X=N$ とする。
+$D_N=y_1\partial_{y_0}+y_2\partial_{y_1}$ の三次式上の核を係数比較すると
+\[
+ F=y_2\bigl(\alpha y_2^2+\beta Q\bigr),\qquad
+ Q=2y_0y_2-y_1^2
+\]
+を得る。$N_t=N+t\operatorname{diag}(1,0,-1)$、$\ell_t=y_2+ty_1$ と置き、
+\begin{equation}
+ \label{eq:product-triangle-log-nilpotent-secant}
+ M_{0,t}=rN_t,\qquad M_{1,t}=sN_t,\qquad
+ F_t=\ell_t\bigl(\alpha\ell_t^2+(\beta+t)Q\bigr)
+\end{equation}
+とする。$D_{N_t}\ell_t=D_{N_t}Q=0$ なので全てPoissonであり、元の構造へ戻る。
+二次形式 $\alpha\ell_t^2+(\beta+t)Q$ の対称行列の行列式は
+\[
+ - (\beta+t)^2(\alpha t^2-\beta-t).
+\]
+これは任意の固定 $(\alpha,\beta)$ について $t$ の零多項式ではない。
+$\ell_t=0$ への制限は
+$-(\beta+t)y_1(2ty_0+y_1)$ であるから、一般の $t\ne0$ では
+二次曲線は滑らかで直線と二点で横断的に交わる。
+従って一般元は $\mathcal Z_{TC}$ に属し、閉性より元の全構造も同成分に入る。
+これでJordan形の全場合を尽くした。
+\end{proof}
+
+\paragraph{検算と適用範囲.}
+\nolinkurl{computations/check_product_triangle_log_membership.py} は
+五つの可換二平面と一行列の全Jordan型に対する三次不変空間を、
+十個の三次単項式の全係数行列から検算する。
+半単純型の例外は三次単項式の全重みを列挙して確認する。
+四つのCartan同時変形、任意の順序付き対の四係数、
+正則冪零型の全 $(\alpha,\beta)$ の割線変形と二次形式の行列式を
+有理数係数の恒等式として確認する。
+これらは本文の全型分類と閉性の議論を支える厳密計算であり、形式証明ではない。
+三角形sourceの全分類に残るのは、
+定理\ref{thm:product-triangle-pure-finite-reduction}の少なくとも一境界で非対数的な型である。

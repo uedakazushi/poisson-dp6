@@ -1,0 +1,234 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.36. 純混合階数三の全正常族の共通閉包。
+
+\subsection{純混合階数三の共通閉包と全帰属}
+\label{sec:product-puremixed-degeneration}
+
+定理\ref{thm:product-puremixed-rankthree-normalforms}の八正常族は、
+一つの正常族の閉包に入る。本節ではその全パラメーターを保持した変形を与える。
+$\mathcal P_3^\circ$ を、$A=B=0$、混合階数三、一般Poisson階数四を満たす
+局所閉集合に被約構造を入れたものとする。
+そのうち左右支持がともに $\mathfrak s$ に共役である部分を
+$\mathcal S_{\mathrm{ss}}$ と書く。
+
+\begin{theorem}[純混合階数三の共通閉包]
+\label{thm:product-puremixed-three-common-closure}
+$\mathcal S_{\mathrm{ss}}$ は滑らかな十五次元既約多様体であり、
+\[
+ \overline{\mathcal P_3^\circ}
+ =\overline{\mathcal S_{\mathrm{ss}}}.
+\]
+従って $\mathcal P_3^\circ$ 自体も十五次元既約である。
+特に八正常族の全点は $\mathfrak s\mathfrak s$ 型のPoisson構造の極限となる。
+これは純混合階数三の部分集合の被約な幾何についての主張であり、
+全Poisson概型の成分性や、この部分概型の非被約構造の主張ではない。
+\end{theorem}
+
+\begin{proof}[中心が外積零二平面に入る場合]
+前節の $Z,P,Q,H,C$ を用いる。
+まず $\mathfrak n$ を含む各支持を
+\[
+ U_t=\langle Z,P,Q+tH\rangle
+\]
+に置き換える。$t=0$ では元の $\mathfrak n$ であり、
+$t\ne0$ では $g_t=I-Q/(3t)$ による共役が
+\[
+ \operatorname{Ad}_{g_t}(Q+tH)=tH,\qquad
+ \operatorname{Ad}_{g_t}Z=Z,\qquad
+ \operatorname{Ad}_{g_t}P=P+Z/(3t)
+\]
+を与えるので、$U_t$ は $\mathfrak a$ に共役である。
+全ての $t$ で中心は $\CC Z$、外積零二平面は $\langle Z,P\rangle$ である。
+従って順序付き基底 $(Z,P,Q+tH)$ に対して
+式\eqref{eq:product-puremixed-three-inside}の係数行列を保てば、
+式\eqref{eq:product-puremixed-three-linear}は恒等的に成立する。
+左右にこの操作を施すことにより、
+$\mathfrak n\mathfrak n,\mathfrak n\mathfrak a,\mathfrak a\mathfrak n$
+の全点は $\mathfrak a\mathfrak a$ 型の閉包に入る。
+特殊ファイバーのPfaffianが非零なので、一般ファイバーも一般Poisson階数四である。
+
+次に $\mathfrak a\mathfrak a$ の全点を変形する。
+$C'=\operatorname{diag}(1,-2,1)$、$T_t=Z+tC'$ と置き、
+\[
+ U_t=\langle T_t,P,H\rangle
+\]
+を順序付き基底 $(T_t,P,H)$ とともに用いる。
+中心は $\CC T_t$、外積零二平面は
+\[
+ W_t=\langle P,T_t+tH\rangle,
+ \qquad \operatorname{Ann}(W_t)=\CC(-t,0,1)
+\]
+である。$t\ne0$ では $g_t=I+Z/(3t)$ により $T_t$ は $tC'$ へ移り、
+$P,H$ は固定される。さらに座標 $0,1$ の交換により
+\[
+ (C',P,H)\longmapsto(C,E_{12},D-C)
+\]
+となるので、$U_t$ は $\mathfrak s$ に共役である。
+
+与えられた全係数 $\alpha,\beta,\gamma,\delta,\tau,\sigma$ に対して、
+$\tau\delta\sigma\ne0$ を仮定し、新しいパラメーター $k$ を用いて
+\begin{equation}
+ \label{eq:product-puremixed-aa-ss-deformation}
+ \begin{gathered}
+ t=\sigma k,\qquad s=\tau k,\\
+ M(k)=\begin{pmatrix}
+ \alpha&\beta&\tau\\
+ \gamma&\delta&\tau\gamma k\\
+ \sigma&\sigma\beta k&\sigma\tau k
+ \end{pmatrix}
+ \end{gathered}
+\end{equation}
+と置く。左右の順序付き支持を $(T_t,P,H)$ と $(T_s,P,H)$ に取る。
+直接計算により
+\[
+ M(k)(-s,0,1)^t\in\CC(1,0,0)^t,\qquad
+ M(k)^t(-t,0,1)^t\in\CC(1,0,0)^t
+\]
+であり、式\eqref{eq:product-puremixed-three-linear}から全 $k$ でJacobi条件が成立する。
+また
+\[
+ \det M(k)=-\sigma\tau(1-\alpha k)(\delta-\beta\gamma k).
+\]
+$k=0$ は与えられた $\mathfrak a\mathfrak a$ 型であり、
+一般の $k\ne0$ では左右支持が $\mathfrak s$ 型かつ混合階数三である。
+$k=0$ のPfaffianは非零なので、一般Poisson階数も四となる。
+従って全ての $\mathfrak a\mathfrak a$ 型が
+$\overline{\mathcal S_{\mathrm{ss}}}$ に入る。
+変形式はパラメーターを割らずに定義され、$\alpha,\beta,\gamma$ の特殊値も含む。
+\end{proof}
+
+\begin{proof}[中心が外積零二平面に入らない場合]
+$\mathfrak b$ の支持を、順序付き基底とともに
+\[
+ U_t=(H,Q,Z+tC)
+\]
+へ変形する。中心は $\CC(Z+tC)$、外積零二平面は $\langle H,Q\rangle$ なので、
+式\eqref{eq:product-puremixed-three-outside}の係数行列を変えずに
+左右の $\mathfrak b$ をこの族に置き換えると、全パラメーターでPoissonである。
+$t\ne0$ では $g_t=I-Z/(3t)$ による共役が
+\[
+ (H,Q,Z+tC)\longmapsto(H,Q,tC)
+\]
+を与える。さらに座標 $1,2$ を交換すると
+$(H,Q,C)\mapsto(-D,E_{12},C)$ なので、支持は $\mathfrak s$ 型になる。
+特殊ファイバーで混合階数三・一般Poisson階数四であることから、
+一般ファイバーも同じ階数を持つ。
+これにより $\mathfrak b\mathfrak b,\mathfrak b\mathfrak s,\mathfrak s\mathfrak b$
+の全点も $\overline{\mathcal S_{\mathrm{ss}}}$ に入る。
+\end{proof}
+
+\begin{proof}[十五次元性と既約性]
+$\mathfrak s$ の正規化群は三次元である。
+実際、その中心 $\CC C$ は特性部分空間なので、正規化群はこの直線を保つ。
+$C$ の固有値の重複度から、$C$ の共役が定数倍であるならその定数倍は一である。
+従って正規化群は $C$ の中心化群に入り、二次元固有空間上で
+$E_{12}$ の張る直線を保つBorel群となる。$\mathrm{PGL}_3$ 内での次元は三である。
+よって $\mathfrak s$ の支持軌道は滑らかな五次元既約多様体である。
+
+左右の支持を固定したJacobi解は、
+式\eqref{eq:product-puremixed-three-outside}の五次元線型空間のうち
+$\zeta(\alpha\delta-\beta\gamma)\ne0$ の開部分である。
+従って $\mathcal S_{\mathrm{ss}}$ は二つの支持軌道の積上の
+階数五のベクトル束の開部分と同型であり、滑らか・既約で次元十五である。
+同型の逆は、階数三の混合テンソルから左右の像を回収する写像である。
+
+前二段の変形と八正常族の尽性から
+$\mathcal P_3^\circ\subset\overline{\mathcal S_{\mathrm{ss}}}$ であり、
+逆の閉包包含も自明なので閉包は等しい。
+この閉包は $A=B=0$、混合階数三以下という閉条件を満たす。
+そのうち混合階数三・一般Poisson階数四の開部分は正確に
+$\mathcal P_3^\circ$ であるから、最後の主張も従う。
+\end{proof}
+
+\begin{corollary}[純混合階数三の全成分帰属]
+\label{cor:product-puremixed-three-membership}
+$A=B=0$、混合階数三、一般Poisson階数四の全Poisson構造は、
+定理\ref{thm:product-puremixed-ss-components}で構成する二つの成分の共通部分
+$\mathcal F_3\cap\mathcal F_4$ に属する。
+\end{corollary}
+\begin{proof}
+同定理により $\mathcal S_{\mathrm{ss}}\subset\mathcal F_3\cap\mathcal F_4$ であり、
+右辺は閉集合である。前定理を適用する。
+\end{proof}
+
+\begin{corollary}[混合階数三以下の一般階数四層の二成分]
+\label{cor:product-puremixed-lowrank-components}
+$\mathcal P_{\le3}^{(4)}$ を、$A=B=0$、混合階数三以下、
+一般Poisson階数四を満たす局所閉集合に被約構造を入れたものとする。
+左右の固定Cartan部分代数を $\mathfrak t_x,\mathfrak t_y\subset\mathfrak{sl}_3$ とし、
+純混合テンソルを大域双ベクトルと同一視する。
+この層の既約成分は正確に次の二つである。
+\[
+ \begin{aligned}
+ \mathcal C_2^{\mathrm{pm}}
+ &=\overline{G\cdot(\mathfrak t_x\otimes\mathfrak t_y)}
+       \cap\{\pi^2\ne0\},&\qquad \dim\mathcal C_2^{\mathrm{pm}}&=16,\\
+ \mathcal C_3^{\mathrm{pm}}
+ &=\overline{\mathcal S_{\mathrm{ss}}}
+       \cap\{\pi^2\ne0\},&\qquad \dim\mathcal C_3^{\mathrm{pm}}&=15.
+ \end{aligned}
+\]
+ここで閉包は全Poisson空間内で取る。
+第一の成分は正確に混合階数二の部分であり、
+第二の成分には混合階数三の部分が稠密である。
+これは被約局所閉層 $\mathcal P_{\le3}^{(4)}$ の成分分解であって、
+全Poisson概型の新しい既約成分を与える主張ではない。
+実際、$\mathcal C_2^{\mathrm{pm}}\subset\mathcal Z_{TT}$、
+$\mathcal C_3^{\mathrm{pm}}\subset\mathcal F_3\cap\mathcal F_4$ である。
+\end{corollary}
+
+\begin{proof}
+純混合テンソルの混合階数が一以下なら、双ベクトルは分解可能であり
+$\pi^2=0$ となる。従ってこの層に現れる混合階数は二または三だけである。
+階数二の場合には
+\[
+ \pi=X_1\wedge Y_1+X_2\wedge Y_2
+\]
+と書ける。$\pi^2\ne0$ から第一因子上の $X_1\wedge X_2$ と
+第二因子上の $Y_1\wedge Y_2$ はともに恒等的に零ではない。
+純混合Jacobi条件の二つのK\"unneth成分は、符号を除いて
+\[
+ [X_1,X_2]\otimes(Y_1\wedge Y_2)=0,\qquad
+ (X_1\wedge X_2)\otimes[Y_1,Y_2]=0
+\]
+である。従って左右の二次元支持はともに可換である。
+補題\ref{lem:product-abelian-cartan-limit}の証明にある順序付き可換対の変形を
+左右に施せば、純混合性と全係数を保ったままCartan支持のテンソルへ変形できる。
+よって混合階数二の全点が $\mathcal C_2^{\mathrm{pm}}$ に入る。
+逆に混合階数二以下という条件は閉であり、一般Poisson階数四では
+混合階数一以下は不可能だから、$\mathcal C_2^{\mathrm{pm}}$ は正確にこの部分である。
+
+Cartan部分代数の正規化群は次元二なので、その支持軌道は次元六である。
+左右の支持軌道を固定した上のテンソル空間は四次元であり、
+混合階数二の部分は可逆な $2\times2$ 係数行列の開集合である。
+この開集合ではテンソルから左右の支持を正則に回収できる。
+従ってCartan支持の層は、二つの六次元支持軌道の積上の
+階数四のベクトル束の開部分であり、既約で次元 $6+6+4=16$ となる。
+その閉包の一般Poisson階数四の開部分も既約十六次元である。
+Cartan上の純混合テンソルは $\mathcal Z_{TT}$ に含まれるので、第一の帰属も従う。
+
+混合階数三の全点については、
+定理\ref{thm:product-puremixed-three-common-closure}と
+系\ref{cor:product-puremixed-three-membership}により、
+$\mathcal C_3^{\mathrm{pm}}$ が十五次元既約で、
+混合階数三の全層を稠密に含み、$\mathcal F_3\cap\mathcal F_4$ に属する。
+従って
+\[
+ \mathcal P_{\le3}^{(4)}
+ =\mathcal C_2^{\mathrm{pm}}\cup\mathcal C_3^{\mathrm{pm}}
+\]
+である。両者はこの局所閉層の中で閉じている。
+$\mathcal C_3^{\mathrm{pm}}$ は混合階数三の点を持つので、
+混合階数二以下という閉条件を満たす $\mathcal C_2^{\mathrm{pm}}$ に含まれない。
+逆の包含は次元 $16>15$ により不可能である。
+よってこの二つが正確に既約成分である。
+\end{proof}
+
+\paragraph{再現と残る範囲。}
+\nolinkurl{computations/check_product_puremixed_degeneration.py} は、
+三つの支持共役、全八正常族のPoisson変形、
+式\eqref{eq:product-puremixed-aa-ss-deformation}の全係数Jacobi・行列式・特殊ファイバー、
+正規化代数の次元を有理数上の恒等式として確認する。
+本節により混合階数三の全帰属は完了する。
+混合階数四以上、$\overline{\mathcal S_{\mathrm{ss}}}$ 自体の境界特異点、
+および $\mathcal F_3\cap\mathcal F_4$ の全体の構造は別の未解決問題である。

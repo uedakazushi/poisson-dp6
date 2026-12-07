@@ -1,0 +1,271 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.36. 純混合SS型を通る二つの十七次元成分と全局所通常交叉。
+
+\subsection{純混合SS型を通る二つの三角形成分}
+\label{sec:product-puremixed-ss}
+
+定理\ref{thm:product-puremixed-rankthree-normalforms}の
+$\mathfrak s\mathfrak s$ 型を単に $\mathrm{SS}$ 型と呼ぶ。
+この型を通る二つの実際のPoisson族を構成する。
+双方が新しい十七次元成分であり、一般SS点における全Poisson概型は
+二つの滑らかな枝の通常交叉になる。
+これは二次障害だけの推測ではなく、実族の構成と全Jacobi微分を合わせた結論である。
+
+アフィン座標を $(a,b,c,d)$ とし、次の大域場および大域双ベクトルを置く。
+\begin{equation}
+ \label{eq:product-ss-directions}
+\begin{gathered}
+ E_x=a\partial_a+b\partial_b,\qquad
+ E_y=c\partial_c+d\partial_d,\\
+ \pi_0(\lambda,\kappa,\mu)
+ = (\lambda ac+\mu bd)\partial_a\wedge\partial_c
+      +\kappa E_x\wedge E_y,\\
+ \Delta_x=ab\partial_a\wedge\partial_b
+                +bc\partial_b\wedge\partial_c,\qquad
+ \Delta_y=cd\partial_c\wedge\partial_d
+                -ad\partial_a\wedge\partial_d,\\
+ \Theta=(bE_x)\wedge(dE_y).
+\end{gathered}
+\end{equation}
+例えば $bE_x=ab\partial_a+b^2\partial_b$ は第一因子の大域射影場である。
+六パラメーターの線型族を
+\begin{equation}
+ \label{eq:product-ss-universal-family}
+ \Pi(\lambda,\kappa,\mu,u,v,w)
+   =\pi_0(\lambda,\kappa,\mu)+u\Delta_x+v\Delta_y+w\Theta
+\end{equation}
+と定める。
+
+\begin{theorem}[二つの三角形成分とSS点の全局所環]
+\label{thm:product-puremixed-ss-components}
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、
+\begin{equation}
+ \label{eq:product-ss-two-components}
+ \mathcal F_3=\overline{G\cdot\{\Pi:w=0\}},\qquad
+ \mathcal F_4=\overline{G\cdot\{\Pi:u=v\}}
+\end{equation}
+と置く。次が成り立つ。
+\begin{enumerate}
+ \item $\mathcal F_3,\mathcal F_4$ は相異なる十七次元既約成分であり、
+ 全Poisson概型の一般点で滑らかである。
+ 一般混合階数はそれぞれ三、四であり、一般Poisson階数は共に四である。
+ 双方の一般純粋零曲線は三角形であり、二成分はそれぞれ因子交換で保たれる。
+ これらは既出の成分とも相異なる。
+ \item 全てのSS型は $\mathcal F_3\cap\mathcal F_4$ に属する。
+ \item
+ \begin{equation}
+  \label{eq:product-ss-crossing-point}
+  \pi_*:=\pi_0(2,3,5)
+  =(5ac+5bd)\partial_a\wedge\partial_c
+    +3ad\partial_a\wedge\partial_d
+    +3bc\partial_b\wedge\partial_c
+    +3bd\partial_b\wedge\partial_d
+ \end{equation}
+ では、全Poisson概型の完備局所環は
+ \begin{equation}
+  \label{eq:product-ss-full-node}
+  \widehat{\OO}_{\Pois,\pi_*}
+   \simeq\CC[[t_1,\ldots,t_{16},r,s]]/(rs)
+ \end{equation}
+ である。通過する既約成分は正確に $\mathcal F_3,\mathcal F_4$ であり、
+ それぞれはこの点で滑らかである。
+ 同じ結論はSS型のある非空Zariski開集合でも成立する。
+\end{enumerate}
+添字 $3,4$ は一般混合階数を表す。
+第三項は全ての特殊SS点の局所環まで一様に決定する主張ではない。
+\end{theorem}
+
+\begin{proof}[普遍方程式と二つの実族]
+式\eqref{eq:product-ss-universal-family}の六係数は
+\begin{equation}
+ \label{eq:product-ss-six-coefficients}
+\begin{aligned}
+ \Pi^{ab}&=uab,&\Pi^{cd}&=vcd,\\
+ \Pi^{ac}&=(\lambda+\kappa+wbd)ac+\mu bd,&
+ \Pi^{ad}&=(\kappa-v+wbd)ad,\\
+ \Pi^{bc}&=(\kappa+u+wbd)bc,&
+ \Pi^{bd}&=(\kappa+wbd)bd.
+\end{aligned}
+\end{equation}
+全て大域双ベクトルの線型結合である。
+三重添字を $(abc,abd,acd,bcd)$ の順に取ると、全Jacobi式は正確に
+\begin{equation}
+ \label{eq:product-ss-jacobi-product}
+ \operatorname{Jac}(\Pi)
+ =w(u-v)\bigl(ab^2cd,\ ab^2d^2,\ abcd^2,\ b^2cd^2\bigr).
+\end{equation}
+従って六次元線型空間へのPoisson概型の制限イデアルは
+$\bigl(w(u-v)\bigr)$ に等しく、二つの五次元線型族
+$w=0$ と $u=v$ は全てPoissonである。
+Pfaffianは
+\begin{equation}
+ \label{eq:product-ss-pfaffian}
+ \Phi=bd(\kappa+wbd)
+          \bigl((-\lambda+u-v)ac-\mu bd\bigr)
+\end{equation}
+であり、両族で恒等的に零ではない。
+
+混合支持の包含を具体的に記す。
+左右にそれぞれ $a\partial_a,b\partial_b,b\partial_a,bE_x$ と
+$c\partial_c,d\partial_d,d\partial_c,dE_y$ を取ると、混合係数行列は
+\[
+ \begin{pmatrix}
+  \lambda+\kappa&\kappa-v&0&0\\
+  \kappa+u&\kappa&0&0\\
+  0&0&\mu&0\\
+  0&0&0&w
+ \end{pmatrix}.
+\]
+$w=0$ の三次小行列式は
+$\mu\bigl(\kappa(\lambda-u+v)+uv\bigr)$、
+$u=v$ の四次行列式は $\mu w(\kappa\lambda+u^2)$ である。
+従って一般混合階数はそれぞれ三、四である。
+各族の一般点では $u,v\ne0$ なので、両純粋零曲線は三角形となる。
+
+因子交換はパラメーターを
+\[
+ (\lambda,\kappa,\mu,u,v,w)
+ \longmapsto(-\lambda,-\kappa,-\mu,v,u,-w)
+\]
+へ移す。これは双方の線型族を保つから、それぞれの掃引閉包も保つ。
+\end{proof}
+
+\begin{proof}[成分性と相異性]
+次の二点を用いる。
+\[
+ p_3=\Pi(2,3,5,7,11,0),\qquad
+ p_4=\Pi(2,3,5,7,7,13).
+\]
+全八十四係数についてのJacobi微分を $J$、
+対応する五つの線型パラメーターと十六の群作用方向を並べた微分を $D$ とする。
+全族がPoissonであることから整数恒等式 $JD=0$ が成り立ち、
+次の非零小行列式を得る。
+\[
+\begin{array}{c|c|r|r}
+ \text{点}&\text{行列}&\operatorname{rank}_{\mathbb Q}&
+ \text{非零小行列式 mod }101\\\hline
+ p_3&J&67&39\\
+ p_3&D&17&84\\
+ p_4&J&67&15\\
+ p_4&D&17&82
+\end{array}
+\]
+階数の下界と $JD=0$ が相補的なので、これらは有理数上の厳密階数でもある。
+それぞれの既約な掃引閉包は次元が少なくとも十七で、
+全Poisson接空間の次元は十七以下である。
+従って各点の全局所環は正則であり、掃引閉包は十七次元既約成分になる。
+
+両成分は一般混合階数が異なるので相異なる。
+既出の十七次元成分は
+$\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC}$、
+$\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C$、
+$\mathcal B_x,\mathcal B_y,\mathcal V_x,\mathcal V_y$ であり、
+一般混合階数は一、八、四のいずれかである。
+従って $\mathcal F_3$ はこれら全てと異なる。
+$\mathcal F_4$ については、一般混合階数が四の四成分だけをさらに区別すればよい。
+一方の純粋三次式が零または三つの一次式の積である条件は閉条件である。
+$\mathcal F_4$ では両純粋成分がこの条件を満たすが、
+$\mathcal B_x,\mathcal B_y,\mathcal V_x,\mathcal V_y$ の一般点では
+少なくとも一方が滑らかな二次曲線と直線の和になる。
+従ってこれらとも異なる。他の既出成分とは次元が異なる。
+\end{proof}
+
+\begin{proof}[全SS型の両成分への帰属]
+補題\ref{lem:product-puremixed-three-supports}の基底を用い、
+SS型の係数行列を
+\[
+ M=\begin{pmatrix}\alpha&\beta&0\\
+                     \gamma&\delta&0\\0&0&\zeta\end{pmatrix},
+ \qquad\zeta(\alpha\delta-\beta\gamma)\ne0
+\]
+とする。対応する双ベクトルは
+\[
+ (9\alpha ac+3\beta ad+3\gamma bc+\delta bd)
+       \partial_a\wedge\partial_c+9\zeta E_x\wedge E_y.
+\]
+$\alpha\ne0$ の開部分では、左右の射影変換
+\begin{equation}
+ \label{eq:product-ss-shear}
+ a'=a+\frac{\gamma}{3\alpha}b,\quad b'=b,
+ \qquad
+ c'=c+\frac{\beta}{3\alpha}d,\quad d'=d
+\end{equation}
+により、これは
+\[
+ \pi_0\left(9\alpha,9\zeta,
+                      \delta-\frac{\beta\gamma}{\alpha}\right)
+\]
+となる。両変換の同次行列式は一である。
+各 $\pi_0$ は二つの線型族の共通部分 $u=v=w=0$ にある。
+従って $\alpha\ne0$ の全SS型が
+$\mathcal F_3\cap\mathcal F_4$ に属する。
+$\alpha=0$ でも $\beta\gamma\ne0$ だから、他の係数を固定して
+$\alpha\to0$ とする非退化SS型の極限である。
+両成分の閉性により全SS型について結論を得る。
+\end{proof}
+
+\begin{proof}[全局所環が通常交叉であること]
+点 $\pi_*$ における全Jacobi微分を $J_*$ とする。
+三つの $\pi_0$ のパラメーター方向と群作用方向が張る空間を $T_0$ とすると
+$\dim T_0=15$ である。
+これに $\Delta_x,\Delta_y,\Theta$ を加えた微分行列を $D_*$ とし、
+$q=\operatorname{Jac}(\Delta_x+\Theta)
+ -\operatorname{Jac}(\Delta_x)-\operatorname{Jac}(\Theta)$ と置く。
+直接計算により、整数等式 $J_*D_*=0$ と次の証明書を得る。
+\[
+\begin{array}{c|r|r}
+ \text{行列}&\operatorname{rank}_{\mathbb Q}&
+ \text{非零小行列式 mod }101\\\hline
+ J_*&66&10\\
+ D_*&18&16\\
+ {[J_*\mid q]}&67&97
+\end{array}
+\]
+従って全接空間は十八次元であり、$q\notin\operatorname{im}J_*$ である。
+
+群と $(\lambda,\kappa,\mu)$ のパラメーター空間の中で、
+$T_0$ に同型に写る十五次元の形式的滑らかな切片を選ぶ。
+その変数を $t_1,\ldots,t_{15}$ とする。
+式\eqref{eq:product-ss-jacobi-product}により、これらの群・パラメーター方向と
+$u,v,w$ を合わせた実際のPoisson族は、形式的通常交叉
+\[
+ S=\CC[[t_1,\ldots,t_{15},u,v,w]]/\bigl(w(u-v)\bigr)
+\]
+から全Poisson概型への射を与える。
+この射の接写像は $D_*$ により十八次元同士の同型である。
+
+$R=\widehat{\OO}_{\Pois,\pi_*}$ とする。
+形式的陰関数定理によって、独立な六十六個のJacobi方程式で変数を消去し、
+\[
+ R=\CC[[z_1,\ldots,z_{18}]]/I,\qquad I\subset(z_1,\ldots,z_{18})^2
+\]
+と表示できる。上の実族は接空間同型を誘導する準同型 $R\to S$ を与え、
+形式的Nakayamaの補題によりこれは全射である。
+形式変数を取り直せば、合成
+$\CC[[z_1,\ldots,z_{18}]]\to S$ の核は
+$h=w(u-v)$ が生成し、$I\subset(h)$ となる。
+
+ここで $q\notin\operatorname{im}J_*$ なので、
+一次方向 $\Delta_x+\Theta$ は二次までPoisson変形へ持ち上がらない。
+従って消去後のイデアル $I$ は二次の初項を持つ元 $f$ を含む。
+$I\subset(h)$ より $f=hg$ と書け、$h$ と $f$ の次数は共に二だから $g$ は単元である。
+従って $I=(h)$ であり、$r=w,s=u-v$ と変数を取り直すと
+式\eqref{eq:product-ss-full-node}を得る。
+この議論は、二次の接錐から高次の方程式を無視したものではなく、
+実族による包含 $I\subset(h)$ を用いて全イデアルを決めている。
+
+二つの形式的枝 $w=0$ と $u=v$ は、構成した二成分に対応する。
+両成分は既に相異なると分かっているので、全局所環に他の成分は通らず、
+両枝とも滑らかな十七次元である。
+同じ証明は、表示した非零小行列式を保つパラメーターの非空開集合で成り立つ。
+式\eqref{eq:product-ss-shear}と群作用により、その像はSS型の稠密な構成可能集合を含み、
+従ってSS型のある非空Zariski開集合でも結論が成立する。
+\end{proof}
+
+\paragraph{厳密検算。}
+\nolinkurl{computations/check_product_puremixed_ss.py} は
+六全パラメーターのJacobi式・Pfaffian・混合係数行列・因子交換を再構成する。
+さらに二つの実族の成分認定、共通点の全Jacobi微分、非零二次障害、
+SS型の射影剪断による全六係数同定を有理数上で検算する。
+\texttt{--certificates} で小行列式の行・列添字も再生成できる。
+全局所環と全SS帰属の結論には、上記の形式局所環および閉性の証明も用いる。

@@ -173,7 +173,8 @@ def ss_obstruction():
     """Exact transverse quadratic obstruction at the displayed ss point.
 
     This computes the quadratic obstruction map, not the full local ring.
-    Higher-order equations and component membership remain undetermined.
+    The full local ring and membership are established separately in
+    check_product_puremixed_ss.py and the corresponding manuscript section.
     """
     bivector = pure_tensor(SUPPORTS['s'], SUPPORTS['s'], OUTSIDE)
     point = engine_bivector(bivector, POINT)
@@ -220,8 +221,8 @@ def ss_obstruction():
     print('ss transverse normal columns in the global84 basis:', dictionaries)
     print('ss: exact quadratic obstruction x1*(x0-x2); nonzero rank-67 minor '
           f'{certificate[3]} mod101; all other quadratic classes vanish')
-    print('This is the transverse quadratic obstruction, not the full local '
-          'ring or a component-membership certificate.')
+    print('This computes the transverse quadratic obstruction. See '
+          'check_product_puremixed_ss.py for the actual branches and full-local-ring certificates.')
 
 
 def main(with_tangent_spaces=False):

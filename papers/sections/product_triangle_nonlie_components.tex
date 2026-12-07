@@ -1,0 +1,149 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.36. 両純粋三角形と非Lie混合支持の二成分。
+
+\subsection{三角形の純粋成分と非Lie支持を持つ二成分}
+\label{sec:product-triangle-nonlie-components}
+
+三角形sourceの一つの境界に正則冪零な非対数項を許すと、
+全対数型の定理\ref{thm:product-triangle-log-exhaustive}とは異なる成分が現れる。
+アフィン座標 $(a,b,c,d)$、パラメーター $t\in\CC$ に対して
+\begin{equation}
+ \label{eq:product-triangle-nonlie-family}
+ \begin{split}
+ \pi_t={}&ab\,\partial_a\wedge\partial_b
+ +(2tac+d-c^2)\partial_a\wedge\partial_c
+ +(tad-cd)\partial_a\wedge\partial_d\\
+ &-bc\,\partial_b\wedge\partial_c
+ -2bd\,\partial_b\wedge\partial_d
+ -tcd\,\partial_c\wedge\partial_d
+ \end{split}
+\end{equation}
+と置く。$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、全体のスカラー倍も含む掃引閉包を
+\begin{equation}
+ \label{eq:product-triangle-nonlie-closures}
+ \mathcal Y_y^{\triangle}
+ =\overline{(G\times\CC^*)\cdot\{\pi_t:t\in\CC\}},
+ \qquad
+ \mathcal Y_x^{\triangle}
+ =\text{$\mathcal Y_y^{\triangle}$ の因子交換}
+\end{equation}
+と定める。添字は、一般点で非Lieとなる混合支持の因子を表す。
+
+\begin{theorem}[両純粋三角形と非Lie支持の二成分]
+\label{thm:product-triangle-nonlie-components}
+$\mathcal Y_x^{\triangle},\mathcal Y_y^{\triangle}$ は全Poisson概型の
+相異なる十六次元既約成分であり、既出の成分とも相異なる。
+一般混合階数は三、一般Poisson階数は四で、全概型の一般点は滑らかである。
+一般の両純粋零曲線は三角形であり、因子交換はこの二成分を交換する。
+$\mathcal Y_y^{\triangle}$ の一般左混合支持はLie部分代数であり、右混合支持はLie部分代数でない。
+\end{theorem}
+
+\begin{proof}[普遍族、大域性、支持]
+次のトレース零行列を置く。
+\[
+ H=\operatorname{diag}(-1,1,0),\qquad
+ D=\operatorname{diag}(1,0,-1),\qquad
+ N=E_{01}+E_{12}.
+\]
+式\eqref{eq:product-triangle-nonlie-family}の混合行列は
+\begin{equation}
+ \label{eq:product-triangle-nonlie-connection}
+ U=taH+N,\qquad V=bD.
+\end{equation}
+従って混合部分は三つの大域射影場の外積の和であり、純粋成分も大域的である。
+$[D,N]=N$、$[D,H]=0$ なので
+\[
+ ab(U_a+V_b)-bU-aV+[V,U]=0.
+\]
+第二純粋係数 $B=-tcd$ は $X_H,X_D$ に不変であり、
+\[
+ \mathcal L_{X_N}(B\partial_c\wedge\partial_d)
+ =-td(c^2+d)\partial_c\wedge\partial_d
+ =tX_H\wedge X_N.
+\]
+従って式\eqref{eq:product-triangle-cubic-eight}も成立し、全 $t$ でPoissonである。
+Pfaffianは
+\begin{equation}
+ \label{eq:product-triangle-nonlie-pfaffian}
+ \Phi_t=bd(2tac-c^2+2d)
+\end{equation}
+であり、全ての $t$ で恒等的に零ではない。
+また $a=0$ で $U=N\ne0$ なので、接続はこの境界で非対数的である。
+$b=0$ と第一因子の無限遠直線では対数的である。
+
+$t\ne0$ の左右の混合支持は
+\[
+ U_x=\langle a\partial_a,b\partial_b,\partial_a\rangle,
+ \qquad U_y=\langle H,D,N\rangle.
+\]
+それぞれ三次元であり、表示の三つの外積の係数は独立なので混合階数は三である。
+左支持は $[a\partial_a,\partial_a]=-\partial_a$、
+$[b\partial_b,a\partial_a]=[b\partial_b,\partial_a]=0$ によりLie部分代数である。
+一方
+\[
+ [H,N]=-2E_{01}+E_{12}\notin\langle H,D,N\rangle
+\]
+なので右支持はLie部分代数でない。
+$t\ne0$ では純粋同次式が $x_0x_1x_2$ と $-ty_0y_1y_2$ であり、双方とも三角形である。
+\end{proof}
+
+\begin{proof}[成分性と整数証明書]
+点 $\pi_3$ における全八十四係数のJacobi微分を $J$ とする。
+十六の群作用方向、パラメーター方向 $\partial_t\pi_t|_{t=3}$、
+全体のスカラー方向 $\pi_3$ の十八列を並べた行列を $D_{\mathrm{fam}}$ とすると、
+整数等式 $JD_{\mathrm{fam}}=0$ と次の証明書を得る。
+\[
+ \begin{array}{c|r|r}
+  \text{行列}&\operatorname{rank}_{\mathbb Q}&\text{非零小行列式 mod }101\\\hline
+  J&68&24\\
+  D_{\mathrm{fam}}&16&52
+ \end{array}
+\]
+実際の $G$ 軌道微分の階数は十四、スカラー方向を加えた階数は十五であり、
+パラメーター方向を加えると十六になる。
+全行列、小行列式の行・列、普遍Jacobi式は
+\nolinkurl{computations/check_product_triangle_nonlie_components.py}
+から再生成できる。
+
+群とパラメーター空間が既約なので掃引閉包は既約である。
+実族の微分から局所次元は十六以上、全Jacobi微分から接空間次元は十六以下となる。
+従って $\pi_3$ は全Poisson概型の滑らかな十六次元点であり、
+掃引閉包は十六次元既約成分である。因子交換にも同じ結論が従う。
+ここでは $G\times\CC^*$ の掃引を用いており、$G$ 軌道だけの閉包とは主張しない。
+\end{proof}
+
+\begin{proof}[成分の相異性]
+混合階数三の開集合上では左右の支持をGrassmann多様体への正則写像として回収できる。
+三次元支持がLie部分代数である条件は、括弧がその支持へ入るという閉条件である。
+従って $\mathcal Y_y^{\triangle}$ の混合階数三の全点で左支持はLie部分代数であり、
+因子交換した $\mathcal Y_x^{\triangle}$ では右支持がLie部分代数である。
+それぞれの一般点で他方は非Lieなので、二成分は相異なる。
+
+他の次元の既出成分、また一般混合階数が三と異なる十六次元成分とは一致しない。
+十六次元・一般混合階数三の既出成分のうち、
+一般Poisson階数二の共鳴成分は式\eqref{eq:product-triangle-nonlie-pfaffian}によって除かれる。
+$\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$、
+$\mathcal D_x^{\mathrm{res}},\mathcal D_y^{\mathrm{res}}$、
+$\mathcal T_x,\mathcal T_y,\mathcal U_x,\mathcal U_y$ は
+両混合支持がLie部分代数であるため、上記の閉条件により一致しない。
+これらの支持は、定理\ref{thm:product-conic-log-components}、
+式\eqref{eq:product-block-resonant-supports}、
+定理\ref{thm:product-translation-components}、
+定理\ref{thm:product-weighted-solvable-components}に記載されている。
+
+残る既出の非Lie支持成分 $\mathcal Y_x,\mathcal Y_y$ は
+定理\ref{thm:product-nonlie-support-components}のものである。
+三つの一次式の積または零である三次式の集合は閉である。
+新しい二成分では両純粋成分がこの閉条件を満たすが、
+既出の $\mathcal Y_x,\mathcal Y_y$ の一般点では一方の純粋零曲線が
+滑らかな二次曲線と割線の和である。
+従ってこれらとも相異なる。
+\end{proof}
+
+\begin{remark}
+この構成は三角形sourceの全非対数型の分類ではない。
+一境界の非対数項を $N$ に取った枝から得た明示族の成分性を証明したものであり、
+一般の冪零行列束や他の共鳴枝の全解・帰属は別に残る。
+また全ての特殊パラメーター $t$ での滑らかさや、
+これらの成分と他成分との交叉の全概型構造は本定理の主張に含めない。
+\end{remark}
