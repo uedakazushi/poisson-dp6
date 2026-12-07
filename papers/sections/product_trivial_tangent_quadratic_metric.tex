@@ -1,0 +1,150 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.34. 二次水平計量と一次接線の共通係数還元。
+
+\subsection{一次水平直線による二次形式の復元}
+\label{sec:product-trivial-tangent-quadratic-metric}
+
+本節以降では $f=b-a^2$、$C=(x_0x_2-x_1^2=0)$、$L=(x_0=0)$ とする。
+接線source、一般階数四、自明射影モノドロミー、
+滑らかな水平二次曲線とその接線、$C$ に非対数的な混合接続を考える。
+命題\ref{prop:product-trivial-tangent-residual-finite-input}のうち
+\[
+ e=2,\qquad d=1,\qquad u\in\{0,1,3\},\qquad r=u/3-1
+\]
+を扱う。$Y=(y_0,y_1,y_2)^t$ とし、原始一次行を $\ell$ とする。
+全六十四混合係数は、八個の任意のトレース零行列 $M_i$ を用いて
+\begin{equation}\label{eq:product-tangent-linear-row-global-fields}
+\begin{split}
+ U&=aM_0+M_2+bM_4+a^2M_6+abM_7,\\
+ V&=bM_1+M_3+aM_5+abM_6+b^2M_7
+\end{split}
+\end{equation}
+と書かれ、$\Omega=(V\,da-U\,db)/f$ である。
+第二純粋三次式を $B(Y)$、斉次Pfaffianを
+\[
+ \Phi=fB(Y)-\det(Y,UY,VY)
+\]
+とする。以下の消去は全大域混合係数と全十第二純粋係数を保持する。
+
+\begin{lemma}[一次水平行の四型]
+\label{lem:product-tangent-linear-row-cover}
+定数target変換、$(C,L)$ を保つsource変換と全体の非零定数倍により、
+$\ell$ は次の四型のいずれかにできる。
+\[
+ (1,a,b),\qquad(1,a,0),\qquad(1,b,0),\qquad(a,b,0).
+\]
+最後の三型はそれぞれ接点、$L\setminus C$、$C\setminus L$ に基点を持つ。
+\end{lemma}
+\begin{proof}
+係数階数一は原始性と正確な次数一に反する。
+係数階数三なら定数target変換で第一型となる。
+階数二の場合には斉次一次行の共通零点 $P$ がある。
+水平式は
+\begin{equation}\label{eq:product-tangent-linear-row-equations}
+ \ell V=f\ell_a+r f_a\ell,\qquad
+ \ell U=-f\ell_b-r f_b\ell.
+\end{equation}
+アフィンチャートで $P\notin C$ なら、この式を $P$ へ代入して
+$\ell_a=\ell_b=0$、従って $\ell=0$ という矛盾を得る。
+従って $P\in C\cup L$ である。
+変換
+\[
+ (a,b)\longmapsto
+ (\lambda a+\eta,\lambda^2b+2\lambda\eta a+\eta^2),\qquad\lambda\ne0
+\]
+は $C,L$ を保ち、$C\setminus L$ と $L\setminus C$ の各々に推移的に作用する。
+接点は固定点であるから、三つの基点型を得る。
+ここではsourceに依存するtargetゲージ変換は使用していない。
+\end{proof}
+
+\begin{lemma}[Pfaffian可除性の線型化と二次形式の復元]
+\label{lem:product-tangent-linear-row-reconstruction}
+$\ell$ と $r$ を固定して式\eqref{eq:product-tangent-linear-row-equations}を解いた後では、
+$\ell Y\mid\Phi$ は残る混合係数および $B$ の係数に関するアフィン線型条件である。
+これを満たせば $\Phi=(\ell Y)Y^tQY$ と書け、$Q$ はsource次数二以下の対称多項式行列となる。
+さらに全Jacobi条件を満たすとき
+\begin{equation}\label{eq:product-tangent-quadratic-differential-invariants}
+\begin{gathered}
+ dQ=\Omega^tQ+Q\Omega+(r+1)\frac{df}{f}Q,\\
+ \det Q=c_Q f^u,\qquad
+ \ell\operatorname{adj}(Q)\ell^t=c_H f^2,\qquad u=3(r+1)
+\end{gathered}
+\end{equation}
+である。ここで $c_Q,c_H$ は零も許す定数である。
+従って非退化性と接線条件は、例えば $(a,b)=(0,1)$ で判定できる。
+この復元だけから原始性や正確な次数二が従うわけではなく、各解で別に確認する。
+\end{lemma}
+\begin{proof}
+水平式の特解を $(U_0,V_0)$ とし、同次解を $(U_1,V_1)$ とする。
+同次解は $\ell U_1=\ell V_1=0$ を満たす。
+$\ell Y=0$ 上では $Y,U_1Y,V_1Y$ は同じ二次元空間 $\ker\ell$ に属するので、
+$\det(Y,U_1Y,V_1Y)=0$ である。従って $\Phi|_{\ell Y=0}$ の二次項は消え、
+残りは未知係数についてアフィン線型となる。
+原始性とGaussの補題から、函数体上の可除性は多項式環上の可除性を与える。
+斉次双次数 $(3,3)$ の $\Phi$ を双次数 $(1,1)$ の $\ell Y$ で割るので、
+商は双次数 $(2,2)$ となり、表示した $Q$ を得る。
+
+Jacobi条件による水平残余の式と
+$d\ell=\ell\Omega-r(df/f)\ell$ を用いると、最初の微分式を得る。
+$\operatorname{tr}\Omega=0$ から
+\[
+ d(\det Q)=3(r+1)\frac{df}{f}\det Q.
+\]
+$H=\ell\operatorname{adj}(Q)\ell^t$ と置くと、同様に
+$dH=2(df/f)H$ である。これらは逆行列を用いて非退化開集合で導いた後、
+多項式恒等式として退化行列にも成立する。
+従って $\det Q/f^u$ と $H/f^2$ は $\CC(a,b)$ の定数であり、結論を得る。
+\end{proof}
+
+\begin{proposition}[接点以外の基点の排除]
+\label{prop:product-tangent-linear-row-basepoint-exclusion}
+式\eqref{eq:product-tangent-linear-row-equations}と $\ell Y\mid\Phi$ を満たす
+$\ell=(1,b,0)$ または $(a,b,0)$ が存在すれば、$3r+1=0$ である。
+従って $u=0,1,3$ のいずれでもこの二型は存在しない。
+この結論には平坦性、接線条件、$Q$ の非退化性は不要である。
+\end{proposition}
+\begin{proof}
+行列添字は $0,1,2$ とする。$\ell=(1,b,0)$ では $Y=(-bv,v,w)^t$ と置く。
+水平式から $\ell UY=-fv$、$\ell VY=0$ なので、行列式の第一行に
+第二行の $b$ 倍を加えると
+\[
+ \frac{\Phi(-bv,v,w)}{f}
+ =B(-bv,v,w)-v^2(VY)_2+vw(VY)_1
+\]
+を得る。この右辺の $av^2w$ の係数は $[a](V_{11}-V_{22}-bV_{10})$ である。
+水平式と式\eqref{eq:product-tangent-linear-row-global-fields}から
+\[
+ [a]V_{00}=-2r,\quad [a^2]U_{01}=[ab]V_{01}=1,\quad
+ [a]V_{11}=-2r-1
+\]
+を得る。トレース零条件より $[a]V_{22}=4r+1$ であり、
+表示した係数は $-2(3r+1)$ となる。$B(-bv,v,w)$ は $a$ に依存しない。
+
+$\ell=(a,b,0)$ では $Y=(-bv/a,v,w)^t$、$M=aV-bU$ と置く。
+同じ行列式展開により
+\[
+ \frac{a^3\Phi(-bv/a,v,w)}{f}
+ =a^3B(-bv/a,v,w)-av^2(MY)_2+avw(MY)_1.
+\]
+右辺は多項式であり、その $abv^2w$ の係数は
+\[
+ -V_{10}(0,0)-U_{11}(0,0)+U_{22}(0,0).
+\]
+水平式の最低次数とトレース零条件から
+\[
+ V_{10}(0,0)=1,\quad U_{00}(0,0)=-r,\quad
+ U_{11}(0,0)=-r-1,\quad U_{22}(0,0)=2r+1
+\]
+を得るので、この係数は $3r+1$ である。
+純粋項 $a^3B(-bv/a,v,w)$ の対応する係数はsource次数三であり、寄与しない。
+どちらの可除性も表示係数の消滅を要求するが、$3r+1=u-2\ne0$ である。
+\end{proof}
+
+\begin{remark}[厳密有限計算の入力]
+残る $(1,a,b),(1,a,0)$ の水平式は、それぞれ十九、二十五の自由混合係数を持つ。
+可除性まで課すと、全第二純粋係数を含めて自由係数は十九、二十二となる。
+\nolinkurl{computations/check_product_trivial_tangent_quadratic_metric.py} は全六十四係数から
+この線型系、二次商、上記の普遍的微分恒等式と二つの障害係数を厳密に再生成する。
+後続三節のJacobiイデアルの計算では、有理数上の定数行操作によって得た一次式だけを先に消去する。
+パラメーターによる除算や一般値への特殊化を行わないため、特殊枝も保持される。
+\end{remark}

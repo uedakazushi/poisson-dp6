@@ -1,0 +1,196 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.34. 二次水平計量・一次直線・行列式付値一の全分類。
+
+\subsection{係数次数二・行列式付値一の水平二次形式}
+\label{sec:product-trivial-tangent-quadratic-one}
+
+$f=b-a^2$ とし、接線source、射影モノドロミー自明、
+水平残余が滑らかな二次曲線とその接線である非対数構造を考える。
+本節では、原始水平因子の次数と行列式付値が
+\[
+ (u,e,d)=(1,2,1),\qquad r=\frac u3-1=-\frac23
+\]
+である必要入力を尽くす。
+
+\begin{theorem}[付値一・係数次数二の全帰属]
+\label{thm:product-tangent-quadratic-one-exhaustive}
+上の入力の全構造は、補題\ref{lem:product-tangent-linear-row-cover}の
+定数座標変換によって、$\ell=(1,a,b)$ と次の一パラメーター族に帰着する。
+$k\in\CC^*$ として
+\begin{equation}\label{eq:product-tangent-quadratic-one-family}
+\begin{split}
+ U_k&=\begin{pmatrix}
+ -ak+2/3&-a^2k+a&a^2-abk\\
+ k&ak-1/3&bk\\
+ 0&0&-1/3
+ \end{pmatrix},\\
+ V_k&=\begin{pmatrix}
+ a/3-bk&-abk+b&ab-b^2k\\
+ 1&a/3&b\\
+ k&ak&-2a/3+bk
+ \end{pmatrix},\qquad B=0.
+\end{split}
+\end{equation}
+ここで $U_k,V_k$ はそれぞれ混合項のtarget射影ベクトル場を表し、
+第一純粋成分は $A=f$ である。
+全ての表示点は実際に指定された入力を実現し、$\mathcal H_x$ に属する。
+$\ell$ の係数階数が二である三型には、正確な次数 $e=2$ の解はない。
+この表示は全解を覆う正常族であり、パラメーター間の軌道同値の分類は主張しない。
+\end{theorem}
+
+\begin{proof}[全係数系と二つの残存行型]
+補題\ref{lem:product-tangent-linear-row-cover}により、$\ell$ は
+$(1,a,b),(1,a,0),(1,b,0),(a,b,0)$ の四型でよい。
+命題\ref{prop:product-tangent-linear-row-basepoint-exclusion}により後二型は排除される。
+その排除は水平式と $\Phi$ の $\ell$ 可除性だけから従い、
+平坦性や二次形式の一般位置は仮定しない。
+
+残る二型には、補題\ref{lem:product-tangent-linear-row-reconstruction}を適用する。
+まず全六十四混合係数と全十第二純粋係数について
+\[
+ \ell V=f\ell_a-\frac23 f_a\ell,\qquad
+ \ell U=-f\ell_b+\frac23 f_b\ell,\qquad \ell\mid\Phi
+\]
+を解き、$q=\Phi/\ell$ から $Q$ を復元する。
+この段階は定数係数の線型消去であり、残る自由係数は
+階数三型で十九、接点型 $(1,a,0)$ で二十二となる。
+Gaussの補題と斉次双次数から $q$ はsource次数二以下の多項式である。
+従って二次形式の未知係数を別に仮定する必要はなく、必要候補を失わない。
+
+有限イデアルの証明書の係数規約を明記する。
+source基底を
+\[
+ a\partial_a,\ b\partial_b,\ \partial_a,\ \partial_b,\
+ b\partial_a,\ a\partial_b,\
+ a^2\partial_a+ab\partial_b,\ ab\partial_a+b^2\partial_b
+\]
+の順に取り、targetのトレース零行列基底を
+\[
+ \tfrac13\operatorname{diag}(-1,2,-1),\
+ \tfrac13\operatorname{diag}(-1,-1,2),\
+ E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}
+\]
+とする。$m_{8i+j}$ を第 $i$ source場と第 $j$ target行列の係数とする。
+全Jacobi係数のイデアルについて、以下は有理数上の厳密なイデアル等号である。
+消去においてパラメーターによる除算は行わない。
+
+階数三型の十九自由係数の添字は
+\[
+ 20,29,33,34,36,38,39,41,43,45,46,47,54,55,57,58,60,62,63.
+\]
+全Jacobiイデアルは
+\begin{equation}\label{eq:product-tangent-quadratic-one-rankthree-ideal}
+ \left\langle
+ \begin{array}{c}
+ m_j\quad(j=20,29,33,34,38,39,43,46,47,57,58,60,62),\\
+ m_{41}+1,\ m_{55}+1,\
+ m_{36}-m_{63},\ m_{45}-m_{63},\ m_{54}-m_{63}
+ \end{array}\right\rangle
+\end{equation}
+となる。従って $k=m_{63}$ のみが残り、第二純粋成分は零、
+接続は式\eqref{eq:product-tangent-quadratic-one-family}そのものである。
+
+接点型では
+\[
+ x=m_{41},\quad \alpha=m_5,\quad \beta=m_{43},\quad
+ \gamma=m_{45},\quad \eta=m_{29}
+\]
+と置く。全イデアルの生成式は
+\begin{equation}\label{eq:product-tangent-quadratic-one-contact-ideal}
+\begin{gathered}
+ m_j=0\quad(j=3,11,18,20,46,47,49,51,53,54,55,61),\\
+ m_{13}=2(x+1)\alpha+\beta,\quad
+ m_{17}=(x-3)/4,\quad m_{19}=-x\alpha,\\
+ m_{21}=-(x+1)\gamma/4,\quad m_{27}=(x+3)\gamma/2,\\
+ (x+1)(x+3)=0,\quad \eta(x+3)=0,\quad
+ \eta(\beta-6\alpha)=0,\quad (x+1)(\beta-6\alpha)=0.
+\end{gathered}
+\end{equation}
+従って全解は $x=-1,\eta=0$ と $x=-3,\beta=6\alpha$ の二枝である。
+前者では
+\[
+ U=\begin{pmatrix}2/3&a&0\\0&-1/3&0\\\alpha&a\alpha&-1/3\end{pmatrix},\quad
+ V=\begin{pmatrix}a/3&b&0\\1&a/3&0\\a\beta+\gamma&a\gamma+b\beta&-2a/3\end{pmatrix},\quad B=0,
+\]
+\[
+ Q=\begin{pmatrix}
+ \alpha&(a\beta+\gamma)/2&-1/2\\
+ (a\beta+\gamma)/2&a\gamma+b\beta-b\alpha&-a/2\\
+ -1/2&-a/2&0
+ \end{pmatrix},\qquad \det Q=\frac{\alpha-\beta}{4}f.
+\]
+これは全パラメーターで次数一以下であり、原始次数 $e=2$ の入力ではない。
+二次に斉次化しても全係数に無限遠直線が共通因子として現れ、原始性を満たさない。
+後者では
+\[
+ U=\begin{pmatrix}2/3&a/2&0\\0&1/6&0\\3\alpha&a\alpha+\gamma/2&-5/6\end{pmatrix},\quad
+ V=\begin{pmatrix}4a/3&b&0\\0&a/3&0\\6a\alpha&a\gamma+2b\alpha+\eta&-5a/3\end{pmatrix},
+\]
+\[
+ B=\frac{c^2}{2}(\gamma c-2d+4\alpha),\qquad
+ \Phi=\frac\eta2(y_0+ay_1)y_1^2.
+\]
+従って $\det Q=0$ であり、滑らかな水平二次曲線を与えない。
+これで全四行型の尽性を得た。
+
+次に残る階数三族の入力条件を確認する。
+$y=(y_0,y_1,y_2)^t$、$h=y_0+ay_1+by_2$ と置くと
+\begin{equation}\label{eq:product-tangent-quadratic-one-metric}
+ \Phi=hq_k,\qquad
+ q_k=f y_2^2+h\bigl(ky_1+(2ak-1)y_2-k^2h\bigr).
+\end{equation}
+その対称行列 $Q_k$ は
+\[
+ \det Q_k=-\frac{k^2}{4}f,\qquad
+ \ell\operatorname{adj}(Q_k)\ell^t=0
+\]
+を満たすため、非退化性は正確に $k\ne0$ である。
+$Q_{00}=-k^2$ は非零定数、$Q_{22}$ の $b^2$ 係数は $-k^2$ なので、
+$Q_k$ は原始でsource次数が正確に二である。
+斉次化の共通因子も、定数係数と次数二項の両方があることから存在しない。
+$\ell$ は原始一次行であり、係数階数三である。
+Pfaffianは非零なので一般Poisson階数は四である。
+
+最後に大域性、自明モノドロミー、成分帰属を同時に確認する。
+\begin{equation}\label{eq:product-tangent-quadratic-one-determinant}
+ D_k=\begin{pmatrix}
+ -a&-b&b\\1&0&bk-a\\0&1&-ak
+ \end{pmatrix},\qquad \det D_k=f,\qquad R_k=\operatorname{adj}D_k.
+\end{equation}
+$M_0=M-\operatorname{tr}(M)I/3$ とすれば、全 $k$ について
+\[
+ U_k=(\partial_bD_k\operatorname{adj}D_k)_0,\qquad
+ V_k=-(\partial_aD_k\operatorname{adj}D_k)_0,
+ \qquad \det R_k=f^2.
+\]
+従って $A=\det D_k=f,B=0$ も含めた全六係数が、
+定理\ref{thm:product-determinantal-chart}の因子交換した行列式構成と一致し、
+全族は $\mathcal H_x$ に入る。$D_k$ の各成分は一次式なので、この同定は大域的である。
+さらに $z=R_ky$ と置けば
+\[
+ z_0=(a-bk)h+fy_1,\qquad z_1=akh+fy_2,\qquad z_2=h,
+\]
+\[
+ f q_k=z_1^2-z_1z_2+kz_0z_2,\qquad
+ dR_k=R_k\left(\Omega+\frac23I\,d\log f\right).
+\]
+従って $R_k$ は有理射影水平枠であり、
+\[
+ F_k=z_2(z_1^2-z_1z_2+kz_0z_2),\qquad
+ \frac{F_k(R_ky)}{\det R_k}=\frac{\Phi}{f}.
+\]
+$k\ne0$ なら二次因子は滑らかで、$z_2=0$ はその接線である。
+また $(V_k-2aU_k)_{10}|_{(a,b)=(0,0)}=1$ なので接続は $C$ に非対数的である。
+よって全表示点が所定の入力を実現し、証明が完了する。
+\end{proof}
+
+\begin{remark}[検算範囲]
+\nolinkurl{computations/check_product_trivial_tangent_quadratic_one.py} は、
+共通の全六十四混合係数・全十純粋係数系から始め、
+式\eqref{eq:product-tangent-quadratic-one-rankthree-ideal}と
+\eqref{eq:product-tangent-quadratic-one-contact-ideal}のイデアル等号、
+全特殊枝、Pfaffian、原始次数、水平式、水平枠、行列式構成の全六係数を検証する。
+係数行列の有理数行簡約で得た線型帰結を先に消去してからGr\"obner基底を計算するが、
+これは定数係数の厳密操作であり、一般パラメーターへの特殊化ではない。
+形式証明器は使用していない。
+\end{remark}

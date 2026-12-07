@@ -1,0 +1,173 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.34. 一次水平直線・二次水平形式の付値三入力の全排除。
+
+\subsection{一次水平直線と行列式付値三の不存在}
+\label{sec:product-trivial-tangent-quadratic-three}
+
+本節では $f=b-a^2$ とし、第一純粋成分が
+$f\partial_a\wedge\partial_b$、射影モノドロミーが自明、
+水平残余が滑らかな二次曲線とその接線である一般階数四の構造を考える。
+二次行列の原始次数を $e=2$、原始水平直線の次数を $d=1$ とする。
+残る三入力のうち、$\det Q=c_Qf^3$、$c_Q\ne0$ となる入力を扱う。
+
+\begin{theorem}[二次形式の付値三入力の不存在]
+\label{thm:product-tangent-quadratic-three-exhaustive}
+上の仮定を満たす $(u,e,d)=(3,2,1)$ の構造は存在しない。
+\end{theorem}
+
+\begin{proof}[全係数系と二つの残る行]
+$u=3$ では $r=u/3-1=0$ なので、水平行の方程式は
+\[
+ \ell V=f\ell_a,\qquad \ell U=-f\ell_b
+\]
+である。補題\ref{lem:product-tangent-linear-row-cover}により、
+定数source・target射影変換を用いて
+\[
+ \ell=(1,a,b),\quad (1,a,0),\quad (1,b,0),\quad (a,b,0)
+\]
+の四型で全入力を覆える。
+最後の二型は命題\ref{prop:product-tangent-linear-row-basepoint-exclusion}により存在しない。
+この排除は水平式とPfaffianの $\ell$ 可除性だけを用い、平坦性さえ必要としない。
+
+残る二型でも、初めに全六十四混合係数と第二純粋成分の全十係数を保持する。
+$Y=(y_0,y_1,y_2)^t$、$B_h$ を第二純粋係数の同次化として
+\[
+ \Phi_h=fB_h-\det(Y,UY,VY),\qquad
+ q=\frac{\Phi_h}{\ell Y},\qquad Q=\frac12\operatorname{Hess}_Y(q)
+\]
+と置く。補題\ref{lem:product-tangent-linear-row-reconstruction}により、
+$\ell Y\mid\Phi_h$ は水平式を解いた後では線型条件となり、
+商 $q$ はsource次数二以下の多項式である。
+非零定数 $\kappa$ は $Q$ に吸収する。
+従ってこの商を用いても候補は失われず、全Jacobi条件を課した後には
+\[
+ dQ=\Omega^tQ+Q\Omega+Q\frac{df}{f},\qquad
+ d\left(\frac{\det Q}{f^3}\right)=0
+\]
+となる。以下では、実際には接線条件を追加する前から $Q$ が退化することを示す。
+
+再現用の係数添字を固定する。
+\[
+ \begin{split}
+ (P_i,R_i)_{i=0}^7
+ &=((a,0),(0,b),(1,0),(0,1),(b,0),(0,a),(a^2,ab),(ab,b^2)),\\
+ (T_j)_{j=0}^7
+ &=\left(\tfrac13\operatorname{diag}(-1,2,-1),
+          \tfrac13\operatorname{diag}(-1,-1,2),
+          E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}\right),
+ \end{split}
+\]
+とし、$U=\sum_{i,j}m_{8i+j}P_iT_j$、
+$V=\sum_{i,j}m_{8i+j}R_iT_j$ と書く。
+以下の添字はこの全大域係数モデルに関するものである。
+\end{proof}
+
+\begin{proof}[階数三の行では二次形式が完全平方となる]
+$\ell=(1,a,b)$ の水平式と可除性を解くと、自由係数は
+\[
+\begin{gathered}
+ m_{20},m_{29},m_{33},m_{34},m_{36},m_{38},m_{39},m_{41},m_{43},\\
+ m_{45},m_{46},m_{47},m_{54},m_{55},m_{57},m_{58},m_{60},m_{62},m_{63}
+\end{gathered}
+\]
+の十九個となる。全Jacobi係数イデアルは、正確に次の式の生成するイデアルである。
+\begin{align*}
+ &m_{33}=m_{34}=m_{38}=m_{43}=m_{57}=m_{58}=m_{60}=m_{62}=0,\\
+ &m_{29}=m_{39}=\tfrac12,\qquad m_{41}=-1,\qquad m_{55}=1,\\
+ &m_{36}=m_{45}=m_{54}=m_{63},\\
+ &m_{20}=-2m_{47}m_{63},\qquad m_{46}=m_{47}m_{63},\qquad
+ 2m_{47}m_{63}^2+1=0.
+\end{align*}
+このイデアル等式は、有理数係数の行基本変形と辞書式Gr\"obner基底の照合で得られる。
+後述のcheckerは全Jacobi係数から両イデアルを再生成して一致を検証する。
+最後の式は $t=m_{63}\ne0$ を強制するので、
+\[
+ m_{47}=-\frac1{2t^2},\qquad m_{46}=-\frac1{2t},\qquad m_{20}=\frac1t
+\]
+と書いても例外点は失われない。
+この全解を二次商へ代入すると
+\begin{equation}\label{eq:product-tangent-quadratic-three-square}
+ q=-\frac{
+ \bigl(2t^2y_0+(2at^2+t)y_1+(2at+2bt^2+1)y_2\bigr)^2}{4t^2}
+\end{equation}
+となる。従って $Q$ の階数は一以下であり、非退化性に反する。
+\end{proof}
+
+\begin{proof}[接点を基点とする行でも二次形式が退化する]
+$\ell=(1,a,0)$ の水平式と可除性を解くと自由係数は二十二個となる。
+全Jacobi係数の有理数上の行基本変形と、得られた線型関係の逐次代入から
+\[
+ m_{20}=m_{49}=m_{51}=m_{55}=0,\qquad m_{18}=m_{54}
+\]
+を得る。これらの消去には定数の非零有理数だけを用いる。
+残る十七係数を
+\[
+ \begin{split}
+ &(p,h,j,\alpha,\beta,\gamma,\delta,\varepsilon,\zeta,
+        \eta,\vartheta,\nu,\xi,\lambda,\mu,\sigma,\tau)\\
+ &\hspace{5mm}=(m_{17},m_{54},m_{47},m_3,m_5,m_{11},m_{13},m_{19},m_{21},
+        m_{27},m_{29},m_{41},m_{43},m_{45},m_{46},m_{53},m_{61})
+ \end{split}
+\]
+と書けば、候補全体は
+\begin{equation}\label{eq:product-tangent-quadratic-three-contact-matrices}
+ \begin{split}
+ U&=\begin{pmatrix}
+ -ah&-a^2h+ap&0\\
+ h&ah-p&0\\
+ a\alpha+b\tau+\varepsilon&a^2\sigma+ab\tau+a\beta+\zeta&p
+ \end{pmatrix},\\
+ V&=\begin{pmatrix}
+ a(1-\nu)/2&-abh-a\mu+b&-aj\\
+ (\nu-1)/2&-a+bh+\mu&j\\
+ a\xi+b\gamma+\eta&ab\sigma+a\lambda+b^2\tau+b\delta+\vartheta&
+ a(\nu+1)/2-bh-\mu
+ \end{pmatrix},\\
+ B&=\zeta c^3+2pc^2d+(\varepsilon-\beta)c^2+(\sigma-\alpha)c
+ \end{split}
+\end{equation}
+となる。
+
+これらの行列と $B$ から得る全Jacobi係数のイデアルを $I$ とする。
+係数環は上の十七変数の多項式環である。
+通常のsource点 $(a,b)=(0,1)$ では $f=1$、$\ell=(1,0,0)$ である。
+二次商から得る対称行列 $Q_*=Q(0,1)$ の成分を $q_{ij}$ とすると、
+特にその下ブロックは
+\[
+ q_{11}=p(\tau+\delta+\vartheta)+(h+\mu)\zeta-\beta-\tau,
+ \qquad q_{12}=\frac{h+j\zeta}{2},\qquad q_{22}=pj.
+\]
+全Jacobi係数による厳密な剰余計算は
+\begin{equation}\label{eq:product-tangent-quadratic-three-cofactor-certificate}
+ \begin{split}
+ q_{11}q_{22}-q_{12}^2&\in I,\\
+ q_{02}q_{12}-q_{01}q_{22}&\in I,\\
+ q_{01}q_{12}-q_{02}q_{11}&\in I
+ \end{split}
+\end{equation}
+を与える。これは $\operatorname{adj}(Q_*)$ の第一行が零となるという証明書である。
+具体的には全Jacobi係数から有理数上で線型帰結を消去し、
+十七係数について得られる三十二本の辞書式Gr\"obner基底で、
+表示した三多項式の剰余がいずれも零となる。
+添字 $m_i$ を文字列順に並べた変数順序と全入力はcheckerに固定してある。
+この構成的な消去は、十七係数のイデアルに先の五線型関係を戻すと、
+二十二係数での元の全Jacobiイデアルに正確に一致することを保証する。
+さらに元の全Jacobi係数を逐一代入し、十七変数の基底による剰余が全て零であることも検証する。
+従って、あるパラメーター開集合だけの計算ではない。
+
+第一行による行列式展開から、式\eqref{eq:product-tangent-quadratic-three-cofactor-certificate}は
+$\det Q_*=0$ を与える。
+一方、必要条件 $\det Q=c_Qf^3$、$c_Q\ne0$ はこの点で $\det Q_*=c_Q\ne0$ を要求する。
+これは矛盾である。
+以上で四つの行型を全て排除した。
+\end{proof}
+
+\paragraph{検証の範囲.}
+再現は \nolinkurl{computations/check_product_trivial_tangent_quadratic_three.py}。
+共通の全六十四係数モデル、Pfaffian可除性の線型消去、
+全Jacobiイデアル、階数三の全解での完全平方恒等式、
+接点型の三余因子のイデアル所属を有理数上で検証する。
+四行による幾何的被覆と二次商の復元は前節の数学的証明を用いる。
+正確な原始次数や自明モノドロミーを追加しても候補集合は増えないため、
+これらの条件を計算の最後にさらに課す必要はない。
+本節は全入力の不存在を示すものであり、新しい成分の構成ではない。

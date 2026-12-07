@@ -1,0 +1,269 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.34. 接線source・一次水平直線・二次Qのu=0全分類。
+
+\subsection{一次水平直線と二次形式の定数行列式型}
+\label{sec:product-trivial-tangent-quadratic-zero}
+
+第一純粋係数を $f=b-a^2$ とし、一般階数四、
+射影モノドロミー自明、水平残余が滑らかな二次曲線とその接線である場合を考える。
+本節では命題\ref{prop:product-trivial-tangent-residual-finite-input}の必要入力のうち
+\[
+ (u,e,d)=(0,2,1)
+\]
+を解く。原始水平直線は一次、原始水平二次形式は正確に二次であり、
+アフィン表示で $\det Q$ は非零定数である。
+以下では $\Phi=(\ell Y)(Y^tQY)$ となるように二次形式の非零定数倍を吸収する。
+
+\begin{theorem}[二次形式の定数行列式型の全分類]
+\label{thm:product-tangent-quadratic-zero-exhaustive}
+上の仮定のもとで、定数のsource・target射影座標変換と
+双ベクトル全体の非零定数倍の後、全ての構造は
+$h\in\CC$ に依存する次の一族 $\pi_h$ に尽くされる。
+\begin{equation}\label{eq:product-tangent-quadratic-zero-family}
+\begin{gathered}
+ U_h=
+ \begin{pmatrix}
+ 1&a&-a^2+2ah+b\\
+ 0&0&2a-2h\\
+ 0&0&-1
+ \end{pmatrix},
+ \qquad
+ V_h=
+ \begin{pmatrix}
+ 0&-ah+b/2&-ab+2ah^2+bh\\
+ 2&a+h&4b-2h^2\\
+ 0&1/2&-a-h
+ \end{pmatrix},
+ \\[2mm]
+ B_h=\frac12d(4h^2d^2+4d-c^2),\qquad
+ \ell=(1,a,b),
+ \\
+ Q_h=
+ \begin{pmatrix}
+ 0&0&-2\\
+ 0&1/2&-a-h\\
+ -2&-a-h&2a^2-4ah-4b+2h^2
+ \end{pmatrix}.
+\end{gathered}
+\end{equation}
+ここで $U_h,V_h$ は混合係数の跡零行列表示である。
+逆に全ての $h\in\CC$ について、$\pi_h$ は上の仮定と正確な次数
+$(u,e,d)=(0,2,1)$ を満たす。
+全ての $\pi_h$ は $\mathcal J$ に属する。
+さらに $\pi_0$ では全Poisson概型が滑らかであり、通過成分は
+$\mathcal J$ 一つである。
+\end{theorem}
+
+\begin{proof}[全係数の消去とrank三の一次行]
+補題\ref{lem:product-tangent-linear-row-cover}により、一次行は
+\[
+ (1,a,b),\quad(1,a,0),\quad(1,b,0),\quad(a,b,0)
+\]
+の四つで尽くされる。
+最後の二つは命題\ref{prop:product-tangent-linear-row-basepoint-exclusion}により
+$u=0$ では存在しない。
+補題\ref{lem:product-tangent-linear-row-reconstruction}を残る二つに適用する。
+この手順は全六十四個の大域混合係数と、底に依存しない第二純粋三次式の
+全十係数を保持する。
+第一純粋係数 $f$ に対する平坦性も、以下で課す全四つのJacobi恒等式に含まれる。
+
+係数番号を明記する。sourceの場の係数対を
+\[
+ (a,0),(0,b),(1,0),(0,1),(b,0),(0,a),(a^2,ab),(ab,b^2)
+\]
+の順とし、targetの跡零行列基底を
+\[
+ \operatorname{diag}(-1,2,-1)/3,\quad
+ \operatorname{diag}(-1,-1,2)/3,\quad
+ E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}
+\]
+の順とする。そのテンソル積係数を $m_{8i+j}$ とする。
+一次行の水平式は
+\begin{equation}\label{eq:product-tangent-quadratic-zero-row}
+ \ell V=f\ell_a+2a\ell,\qquad
+ \ell U=-f\ell_b+\ell
+\end{equation}
+である。この線型系と $\ell Y\mid\Phi$ を解いた後の自由係数の添字集合は
+\begin{equation}\label{eq:product-tangent-quadratic-zero-free}
+\begin{aligned}
+ I_3={}&\{20,29,33,34,36,38,39,41,43,45,46,47,\\
+       &\hspace{17mm}54,55,57,58,60,62,63\},\\
+ I_2={}&\{3,5,11,13,17,18,19,20,21,27,29,41,43,45,\\
+       &\hspace{17mm}46,47,49,51,53,54,55,61\}.
+\end{aligned}
+\end{equation}
+それぞれ $\ell=(1,a,b)$ と $(1,a,0)$ に対応する。
+第二純粋式の全係数はこの段階で一意に復元される。
+
+rank三の場合、全Jacobiイデアルは次の十八個の式で正確に生成される。
+\begin{equation}\label{eq:product-tangent-quadratic-zero-rankthree-ideal}
+\begin{gathered}
+ m_j=0\quad
+ (j=33,34,36,38,43,45,54,57,58,60,62,63),\\
+ m_{20}+2m_{46}=0,\quad m_{29}-\tfrac12=0,\quad
+ m_{39}+1=0,\quad m_{41}+1=0,\\
+ m_{47}+2m_{46}^2=0,\qquad m_{55}-1=0.
+\end{gathered}
+\end{equation}
+従って $h=m_{46}$ だけが自由であり、全係数を戻すと
+式\eqref{eq:product-tangent-quadratic-zero-family}を得る。
+この計算では $h$ による除算を行っておらず、$h=0$ も含む。
+
+ここで述べた全イデアルの等号は
+\nolinkurl{computations/check_product_trivial_tangent_quadratic_zero.py}
+が有理数上のGr\"obner基底の一致として再生成する。
+計算では二次単項式を先に並べた係数行列を有理数上で行簡約し、
+その行空間に現れる一次式を逐次消去した後、Gr\"obner基底を取る。
+各消去のpivotは非零有理数なので、パラメーターの一般値への制限や
+特殊解の切り捨ては生じない。
+消去した関係を全て戻して元の自由係数環でイデアルを比較する。
+\end{proof}
+
+\begin{proof}[接点型の一次行の二分岐]
+$\ell=(1,a,0)$ とし、
+$\xi=m_{41}$、$\alpha=m_5$、$\gamma=m_{45}$、$\eta=m_{29}$ と置く。
+この場合の全Jacobiイデアルは、次の消去関係と二つの積の式で正確に生成される。
+\begin{equation}\label{eq:product-tangent-quadratic-zero-contact-ideal}
+\begin{gathered}
+ m_j=0\quad(j=3,11,18,20,46,47,49,51,53,54,55,61),\\
+ m_{13}=-\frac{\xi+1}{2}\alpha,\qquad
+ m_{17}=\frac{\xi-5}{4},\qquad
+ m_{19}=-\frac{3\xi+5}{2}\alpha,\\
+ m_{21}=\frac{1-\xi}{12}\gamma,\qquad
+ m_{27}=\frac{\xi+5}{6}\gamma,\qquad
+ m_{43}=-\frac{7\xi+15}{2}\alpha,\\
+ (\xi+3)(\xi+5)=0,\qquad(\xi+3)\eta=0.
+\end{gathered}
+\end{equation}
+従って消去後の係数環は
+\[
+ \CC[\xi,\alpha,\gamma,\eta]\big/
+ \bigl((\xi+3)(\xi+5),(\xi+3)\eta\bigr)
+\]
+であり、$\xi=-3$ と $\xi=-5,\eta=0$ の互いに交わらない二分岐に尽くされる。
+
+$\xi=-3$ の分岐では
+\[
+ Q=
+ \begin{pmatrix}
+ 2\alpha&a\alpha+\gamma/3&-1\\
+ a\alpha+\gamma/3&2a\gamma/3+\eta&-a\\
+ -1&-a&0
+ \end{pmatrix},\qquad \det Q=-\eta.
+\]
+この行列は全パラメーターで原始次数が一である。
+実際、定数成分 $-1$ と成分 $-a$ があり、一次斉次化の共通因子はない。
+従って正確に $e=2$ という仮定に反する。
+$\xi=-5,\eta=0$ の分岐では $Q=0$、従って $\Phi=0$ となり、
+一般階数四および残余二次曲線の非退化性に反する。
+これで接点型の全パラメーターを除いた。
+\end{proof}
+
+\begin{proof}[正常族の実現と有理水平枠]
+式\eqref{eq:product-tangent-quadratic-zero-family}の行列は全大域混合基底の
+線型結合として得られ、$B_h$ は底に依存しない三次以下の多項式である。
+全 $h$ について全四つのJacobi恒等式と
+\begin{equation}\label{eq:product-tangent-quadratic-zero-invariants}
+ \Phi_h=(y_0+ay_1+by_2)(Y^tQ_hY),\qquad
+ \det Q_h=-2,\qquad
+ \ell\operatorname{adj}(Q_h)\ell^t=0
+\end{equation}
+が成立する。
+$Q_h$ には非零定数成分と $a^2$ の係数が常に $2$ である成分がある。
+二次斉次化の共通因子があれば定数成分の斉次化 $-2x_0^2$ を割るが、
+$2x_1^2$ の項により $x_0$ は共通因子でない。
+従って $Q_h$ の原始次数は正確に二である。
+$\ell=(1,a,b)$ の一次斉次化も原始である。
+また $(V_h-2aU_h)_{10}=2$ なので、$C$ に沿う対数型ではない。
+
+モノドロミーと残余型は有理水平枠から直接確認できる。
+\begin{equation}\label{eq:product-tangent-quadratic-zero-frame}
+\begin{gathered}
+ N_h=
+ \begin{pmatrix}
+ 1&a&b\\
+ 2a&a^2+b&2a^3+(4a-2h)f\\
+ a^2&ab&a^4+(3a^2-2ah)f+2f^2
+ \end{pmatrix},
+ \qquad R_h=f^{-1}N_h,
+ \\
+ J=\begin{pmatrix}0&0&-1\\0&1/2&0\\-1&0&0\end{pmatrix}.
+\end{gathered}
+\end{equation}
+$N_h$ の最後の成分を展開すると
+$2b^2-a^2b-2ahb+2a^3h$ なので、行次数は $(1,3,3)$ である。
+直接の恒等式
+\[
+ \det N_h=2f^3,\qquad
+ dR_h=R_h\,\frac{V_h\,da-U_h\,db}{f},\qquad
+ Q_h=R_h^tJR_h
+\]
+が成立する。従って $\det R_h=2$ であり、$C\cup L$ の補集合上で
+$R_h$ は単価の有理水平枠を与える。
+射影モノドロミーは自明である。
+水平座標 $Z=R_hY$ では $\ell Y=fZ_0$、
+$Y^tQ_hY=Z_1^2/2-2Z_0Z_2$ となる。
+後者は滑らかな二次曲線であり、$Z_0=0$ との交わりは $Z_1^2=0$ である。
+従って水平残余は滑らかな二次曲線とその接線であり、
+$\Phi_h\ne0$ より一般階数は四である。
+\end{proof}
+
+\begin{proof}[$\mathcal J$ への帰属]
+まず $h=0$ の構造を平滑な純粋三次曲線を持つ構造へ実際に変形する。
+係数の順序を $(ab,ac,ad,bc,bd,cd)$ として、大域双ベクトル $\delta$ を
+\begin{align*}
+ \delta^{ab}&=ab^2,&
+ \delta^{ac}&=2a^2-2abc,&
+ \delta^{ad}&=-abd-a+bc/2,\\
+ \delta^{bc}&=2ab-2b^2c,&
+ \delta^{bd}&=-b^2d+b,&
+ \delta^{cd}&=-c
+\end{align*}
+で定める。その混合部分は
+\[
+ \begin{split}
+ &2(a^2\partial_a+ab\partial_b)\wedge\partial_c
+ +(ab\partial_a+b^2\partial_b)\wedge(-2c\partial_c-d\partial_d)\\
+ &\hspace{6mm}+(-a\partial_a+b\partial_b)\wedge\partial_d
+ +\tfrac12b\partial_a\wedge c\partial_d
+ \end{split}
+\]
+と書けるので、大域性は明らかである。
+全係数を展開すると $[\pi_0,\delta]=[\delta,\delta]=0$ であり、
+$\Pi_t=\pi_0+t\delta$ は全ての $t$ でPoisson構造を与える。
+第一純粋係数の同次化は
+\[
+ A_t=x_0^2x_2-x_0x_1^2+t x_1x_2^2
+\]
+である。$x_2=0$ 上でその勾配が消えるなら、最初の偏微分から $x_1=0$、
+最後の偏微分から $x_0=0$ となり、射影点を与えない。
+$x_2=1$ 上では最初の二偏微分から
+$x_0=x_1^2/2$、$t=x_1^3$ となり、最後の偏微分は $9x_1^4/4$ である。
+従って $t\ne0$ なら $A_t=0$ は滑らかである。
+
+全ての $t$ で
+\[
+ \Pi_t^{cd}(0,0,0,1)=2,\qquad
+ \Pi_t^{ad}(0,0,0,1)=-2,\qquad
+ \operatorname{Pf}(\Pi_t)(0,0,0,1)=-4.
+\]
+従って第二純粋成分と混合部分は非零、一般階数は四である。
+$t\ne0$ に定理\ref{thm:product-smooth-pure-exhaustive}を適用すると、
+それぞれ $\mathcal H_x$、$\mathcal S$、$\mathcal P_{\rm net}$ が除かれるので
+$\Pi_t\in\mathcal J$ となる。
+$\mathcal J$ の閉性から $\pi_0\in\mathcal J$ を得る。
+
+さらに $2\pi_0$ の全八十四変数に対するJacobi微分は、
+有理数上の階数が $65$ である。
+次数 $65$ の小行列式の一つは $\bmod 101$ で $45$ となる。
+検算コードはその行・列選択と小行列式、および有理数上の階数を再生成する。
+非零定数倍によって微分の階数は変わらないので、
+$\pi_0$ における全Poisson概型の接空間次元は $84-65=19$ である。
+$\dim\mathcal J=19$ と合わせると局所環は正則であり、
+$\pi_0$ を通る既約成分は $\mathcal J$ 一つである。
+
+最後に $h\mapsto\pi_h$ は $\mathbb A^1$ から全Poisson概型への多項式写像である。
+その像の閉包は既約で $\pi_0$ を含むため、唯一の通過成分 $\mathcal J$ に含まれる。
+よって全ての $h\in\CC$ について $\pi_h\in\mathcal J$ である。
+この議論は、全 $h$ が一つの自己同型軌道にあるという仮定を必要としない。
+\end{proof}
