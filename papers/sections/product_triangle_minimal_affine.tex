@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.41. 最小定数境界から生じる二つのBorel支持成分。
+% 2026-12-08 / v0.42. 最小定数境界から生じる二つのBorel支持成分。
 
 \subsection{最小定数境界と混合階数五の二成分}
 \label{sec:product-triangle-minimal-affine}
@@ -242,8 +242,9 @@ $f=g=j=0$ の場合、$p,q,r,x,y$ の各非零性が課すgrading条件は次の
 $r$ の第二分岐が $\mathcal B^\triangle$ の族を与え、
 $r,y$ の同時非零分岐 $(t,h,k)=(3,1,-1)$ が
 $\mathcal D^\triangle$ の族を与える。
-他の共鳴分岐の全帰属、重複固有値gradingの非対角中心化部分、
-および非半単純gradingは引き続き扱う必要がある。
+定理\ref{thm:product-triangle-minimal-diagonal-exhaustive}で、零係数と全共鳴を含む
+対角grading切片全体を帰属させる。重複固有値gradingの非対角中心化部分と
+非半単純gradingは残る。
 この表を成分の個数表とは解釈しない。
 \end{remark}
 
@@ -255,4 +256,4 @@ $\mathcal D^\triangle$ の族を与える。
 \texttt{--certificates} は小行列式の行・列を出力する。
 最小 $Q$ のgrading $A_0$ には非半単純な型もあり、
 一般の $P,R,H,B$ を上の二族だけで覆ったとは主張しない。
-全帰属には、零枝と共鳴枝を保持した残余方程式の解決が必要である。
+対角切片の全帰属は次節で示し、残る非対角・非半単純入力では全零枝を保持する。

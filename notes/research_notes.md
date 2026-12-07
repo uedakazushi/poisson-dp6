@@ -1,12 +1,12 @@
 # 研究ノート：次数6のdel Pezzo多様体のPoisson構造
 
-2026-12-08 / v0.41。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
+2026-12-08 / v0.42。研究の入口は [研究方針](../00_research_plan.md)。十分な証明は [主原稿](../papers/poisson-dp6.tex) に置き、ここでは再開に必要な構成、障害、文献比較、次の着手を整理する。
 
 ## 全模型の現在地と依存
 
-曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の八成分はnc-birat-3foldsの指定commitの原稿を入力とし、尽性・一般正則性の独立監査と印刷八小行列式の再現を終えた。P²×P²は少なくとも七十二成分。一般rank2は正確に八、既知の一般rank4は六十四で、N_x,N_y,N_x^(4),N_y^(4),N_x^ham,N_y^hamの六成分は一般横断二重点、他の六十六成分は一般点で滑らかである。全rank2点、一方pureが被約既約な全構造、および一方pureが滑らかな二次曲線＋直線となる全構造の帰属は証明済み。全体の尽性は未完で、未知成分は一般rank4・非SNC、両pureが各々「零または三一次式の積（重複可）」となる部分に限られる。
+曲面S6のPoisson概型はA7（prop:surface）。Fl(3)は被約台の五成分R,B,P−,P+,A、次元13,10,8,8,7の完全分類が完了した（thm:flag-complete）。三重積の八成分はnc-birat-3foldsの指定commitの原稿を入力とし、尽性・一般正則性の独立監査と印刷八小行列式の再現を終えた。P²×P²は少なくとも七十四成分。一般rank2は正確に八、既知の一般rank4は六十六で、N_x,N_y,N_x^(4),N_y^(4),N_x^ham,N_y^ham、N_x^dl,N_y^dlの八成分は一般横断二重点、他の六十六成分は一般点で滑らかである。全rank2点、一方pureが被約既約な全構造、および一方pureが滑らかな二次曲線＋直線となる全構造の帰属は証明済み。全体の尽性は未完で、未知成分は一般rank4・非SNC、両pureが各々「零または三一次式の積（重複可）」となる部分に限られる。
 
-二次曲線＋直線の純粋型は、割線・接線sourceを合わせ、階数・モノドロミー・水平残余の重複度の追加仮定なしに全帰属した。純粋三直線型では全一境界型・全定数二境界切片、二重直線の正則冪零正常化と最小共通核入力を全帰属した。最小定数境界から交換不変のB^△（17次元）とD^△（16次元）を認定し、対角gradingを18式へ還元した。共通像型は九正常族のうち八族を帰属し、最後の一族は因子交換後に単一軌道Ξ0へ帰着する。ω0の全通過三成分O_y^△/F3/B^△、被約完備局所環と交叉、全9変数表示と非零平方零元を決定した。純混合部分では少なくともM/P0_2/P0_4/P0_8の四成分があり、片側の所定aff1⊕aff1支持を持つmixed4は全帰属した。mixed5/6/7は実在し、mixed7では両支持が非Lieとなる。次はΞ0の帰属、最小Qの残余枝、一般境界・一般支持の尽性を扱う。七十二を総成分数の予想として固定しない。
+二次曲線＋直線の純粋型は、割線・接線sourceを合わせ追加仮定なしに全帰属した。純粋三直線型では全一境界型・全定数二境界切片、二重直線の正則冪零正常化と最小共通核・共通像入力を全帰属した。最小定数境界ではB^△（17次元）とD^△（16次元）を認定し、対角gradingの全18式の閉点帰属を完結した。零境界の最高次零・半単純留数も零行列を含め全帰属し、共点三直線／二重直線＋別線のN^dl二成分を得た。Ξ0は実Poisson曲線でB^△へ入り、局所次元17と二つの形式枝を持つ。ω0の全通過三成分・被約完備環と交叉・非零平方零元は保持する。純混合部分では少なくともM/P0_2/P0_4/P0_8の四成分があり、片側の所定aff1⊕aff1支持を持つmixed4は全帰属した。mixed5/6/7は実在し、mixed7では両支持が非Lieとなる。次は最小Qの非対角／非半単純枝、零境界の非半単純留数・最高次非零、一般境界・一般支持の尽性を扱う。七十四を総成分数の予想として固定しない。
 
 Fl(3)の尽性の外部入力はLPT2013 Theorem 1.1（半安定・Kfol=0の構造）、Lemma 2.5（閉形式の対数変形）、Theorem 1.2/3.2（安定の場合r(f)≤ρ−1）、Theorem 3.3（単連結Kähler上の多重ファイバー高々二つ）。各仮定は本文で検証した。Kuster2026 Theorem 5.7は先行する同じ三成分分類の主張として引用し、尽性の証明の入力にはしない。
 
@@ -69,7 +69,7 @@ Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](
 
 LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
-## 四次元積の全方程式と七十二成分
+## 四次元積の全方程式と七十四成分
 
 H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域は80⊕80。全160二次式は独立で、疎展開は2480項。`check_product.py --full-model` は標準Pythonだけで全式を生成する。基底・Schouten符号・ターゲット座標・証明書の生成法は本文 prop:product-certificates とコードに固定した。`--certificates` は必要な小行列式の行・列添字を再生成する。
 
@@ -103,6 +103,7 @@ H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域�
 | X（交換不変） |1|15|6|4|滑らか |
 | N_x^(4),N_y^(4) |2|15|4|4|横断二重点 |
 | N_x^ham,N_y^ham |2|19|2|4|横断二重点 |
+| N_x^dl,N_y^dl |2|17|2|4|横断二重点 |
 | 三角形・純混合SS型F3/F4 |2|17|3/4|4|滑らか |
 | 三角形・非Lie支持Y_x^△,Y_y^△ |2|16|3|4|滑らか |
 | 一境界・非Lie支持Y_x^(△,4),Y_y^(△,4) |2|16|4|4|滑らか |
@@ -117,7 +118,17 @@ H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3の8×8行列。Jacobi値域�
 | 最小定数境界B^△（交換不変） |1|17|5|4|滑らか |
 | 共鳴最小定数境界D^△（交換不変） |1|16|5|4|滑らか |
 
-全体については「少なくとも七十二成分」であり、全成分数とは断定しない。次元別の個数は22が二、20が三、19が八、18が四、17が十五、16が三十七、15が三であり、16次元以上は69成分である。SNC部分・全rank2・一方純粋曲線が被約既約または滑らかな二次曲線＋直線の部分では尽性を証明した。本文 cor:product-components、cor:product-eight-ranktwo-components、thm:product-integral-pure-exhaustive、thm:product-conic-line-pure-exhaustive。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。横断二重成分では、族の開集合上の普遍横断接方向と余剰方向の二次障害をともに用いる。有限体でのrankのみからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用であり、有理数入力は先に分母を払って整数化する。
+全体については「少なくとも七十四成分」であり、全成分数とは断定しない。次元別の個数は22が二、20が三、19が八、18が四、17が十七、16が三十七、15が三であり、16次元以上は71成分である。SNC部分・全rank2・一方純粋曲線が被約既約または滑らかな二次曲線＋直線の部分では尽性を証明した。本文 cor:product-components、cor:product-eight-ranktwo-components、thm:product-integral-pure-exhaustive、thm:product-conic-line-pure-exhaustive。群掃引の像の微分Dが実際にJacobi微分Jの核に入ることを整数で検算し、非零小行列式からrankJ+rankD=84を得た場合に一般滑らかさを証明する。横断二重成分では、族の開集合上の普遍横断接方向と余剰方向の二次障害をともに用いる。有限体でのrankのみからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用であり、有理数入力は先に分母を払って整数化する。
+
+### 共点三直線と二重直線の十七次元一般二重成分
+
+h_dl=〈c∂c,∂d,c∂d〉≅aff1⊕Cとする。族Π=P(a)∂ab+∂b∧(X+aY)+βc∂cd、degP≤3、X,Y∈h_dlは全十一次元でPoissonである。X,Yは可換でなくてよい。群掃引閉包N_x^dlと交換N_y^dlは各17次元、一般mixed2・rank4で、一般pureは相異なる共点三直線／二重直線＋別線。証明は [二重直線を持つ一般二重成分](../papers/sections/product_doubleline_hamiltonian.tex) の thm:product-doubleline-hamiltonian-components。
+
+滑らかな掃引部分は、sourceの中心p∈P²と第二pureの五次元軌道O_dlを底に持つ、K_p⊕(U_p⊗g_B)という階数10のベクトル束の混合階数2部分である。pは左支持の共通像から正則に回収できる。普遍横断方向はN^hamと同じF=PP''/2−(P')²/3、Z=(P−aP'/3)Y−(P'/3)Xによるε=−bF∂ab+∂a∧Z+b∂b∧(Z'/2+[X,Y])−X∧Y。第二pureが非定数でもX/Y/Z/[X,Y]がそれを保存するので[Π,ε]=0となる。局所射影枠でεを移せば十分で、大域G不変切断は不要である。
+
+代表P=a³+a+1、X=c∂c、Y=(c+1)∂d、β=1は六係数(a³+a+1,0,0,c,a(c+1),c)。一変数判別式−31、全Jacobi66・実族17・δ=6ε付加18・二次障害付加67、mod101小行列式50/4/24/37を持つ。普遍方向による残余イデアルI⊂(z²)と非零二次障害からI=(z²)、一般全完備環C[[t1,…,t17,z]]/(z²)を得る。再現は check_product_doubleline_hamiltonian.py --certificates。全二重直線型の尽性や特殊交叉は未確定。
+
+局所問題の再開に有用な特殊点は(a²−a,0,0,(1+2a)c,1+3a+5ac,c)。全Jacobi65、群尺度14、実族17となり、一般点より接空間が増える。この点を一般二重構造の証明点と取り違えない。一般点の証明に必要なのは上の判別式−31の点である。
 
 ### 共点三次とアフィンHamilton支持の十九次元成分
 
@@ -180,7 +191,7 @@ f=b−a²とし、pureをA=f、B=c²/2−4kd、混合場を u=(c/2+2ka, ac+3d/2+
 
 Pfaffianは(3/2)(ac+d+2kb)²で、同次式は(3/2)x0 y0(x1 y1+x0 y2+2kx2 y0)²となる。k≠0で双一次因子は滑らか。両pureは二次曲線＋接線、一般混合rankは6である。単純固有値への射影は P=(1,−4ka,4ka²−2kb)^t(1,0,0)、原始行はℓ=(1,0,0)、m=(2kb,a,1)、相対指数r=3/2である。射影は非定数で次数二となり、定数射影の分類では検出できない。
 
-ξ_1における全Jacobi微分69と実際のG軌道微分15の相補小行列式はmod101で33/80、整数上でJD=0である。これにより全概型で滑らかな十五次元点と成分性を認定する。次元十六以上の六十九成分とは次元で、十五次元のN_x^(4),N_y^(4)とは一般mixed6対4で区別する。混合rank6は係数行列全体をQQ上でも確認した。原稿は product_order_two_linear_double.tex、再現は `check_product_order_two_linear_double.py --certificates`。成分の追加と全体の尽性は別である。
+ξ_1における全Jacobi微分69と実際のG軌道微分15の相補小行列式はmod101で33/80、整数上でJD=0である。これにより全概型で滑らかな十五次元点と成分性を認定する。次元十六以上の七十一成分とは次元で、十五次元のN_x^(4),N_y^(4)とは一般mixed6対4で区別する。混合rank6は係数行列全体をQQ上でも確認した。原稿は product_order_two_linear_double.tex、再現は `check_product_order_two_linear_double.py --certificates`。成分の追加と全体の尽性は別である。
 
 P²×P²の標準アフィン開集合上のξ_1について、A=a,F=b−a²,T=c+4a,H=ac+d+2bが多項式座標系であり、括弧は{A,F}=F,{A,T}=T/2,{A,H}=3H/2,{F,T}=H、残り二つは零となる。三次元Heisenberg代数に重み1,1/2,3/2の導分を加えた四次元可解Lie代数の双対である。H≠0は一つのシンプレクティック葉、H=0のrank零部分概型は被約直線F=T=H=0。rank2葉の第一積分はT≠0でF/T²である（prop:product-double-flag-linear-model）。この多項式同型は因子ごとの射影同型ではないため、固定コンパクト化の成分分類を別の問題に置き換えない。Lie–Poisson一般構成はPym2018 Remark3.7で確認し、この具体的コンパクト化・成分認定との関係を区別する。
 
@@ -564,6 +575,8 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 対角作用についてはDonin–Gurevich, *Quantum orbits of R-matrix type*, Lett.Math.Phys.35(1995),263–276、DOI10.1007/BF00761298、arXiv:hep-th/9411034v1の§1式(2)、§2 Proposition2を確認。対称余随伴軌道のKKSとr行列のpencilは既知構成。Gurevich–Panyushev, Duke Math.J.73(1994),249–255の [MPI/93-38原稿](https://archive.mpim-bonn.mpg.de/3605/1/preprint_1993_38.pdf) §2式(7)、§3 Theorem1/Proposition3の対称性判定を確認した。Gekhtman–Shapiro–Vainshtein, Moscow Math.J.12(2012),293–312、arXiv:1101.0015v2 Proposition3.1と§5.2は非零修正項を持つr行列とSL3のCremmer–Gervais式を記す。これらの分類を全XのPoisson概型分類に読み替えない。
 
+Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlの一般Pfaffianは二重線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
+
 関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
 
 相対商の入力はBeauville, *Determinantal Hypersurfaces*, Michigan Math.J.48(2000),39–64、DOI10.1307/mmj/1030132707、arXiv:math/9910030v2。[著者版PDF](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)の§§1.5–1.6（最小分解の一意性）、Proposition3.1（次数g−1で切断を持たない直線束と線型行列式表示）、Proposition3.3とRemark3.4（商とY0係数をIにする正規化）を確認した。Picard群による行列式表示の分類は既知。本稿のPoisson成分との同定と混合rank7/8の層別は別途の成果として記すが、文献上の新規性は未確認。
@@ -587,7 +600,7 @@ tx_2(kx_1^2+rx_0x_1+tx_0^2).
 
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
-関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。七十二成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。七十四成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
 
 ### 三一次式の積または零の純粋成分を持つ階数四への着手
 
@@ -699,7 +712,7 @@ D(t)=\operatorname{diag}\bigl((t+1)/3,(t-2)/3,(1-2t)/3\bigr),
 
 二次障害の4錐のうち、Gamma2のD≠0部分は実際の三次初項D(z0−z6),D(z1−z8)で除かれる。残るGamma0/Gamma1/Gamma3は全点が実Poisson族へ持ち上がり、任意の素イデアルによる商の分数体での全場合分けと、最後の単元行列式−2(u−1)(u+v−2)から、被約完備環は滑らか13変数×三錐の和と決定される。三枝はO_y^△（16次元）、F3（17次元）、B^△（17次元）へ正確に対応する。横断局所型は順にA3、3×2階数一錐、2×2行列式錐×A1。被約成分の二者交叉は次元15,13,16、三重交叉は13で、16次元の交叉だけ行列式錐の特異点を持つ。
 
-全局所環にはD≠0,D²=0が成立する。恒等式2D²=D(D−E)+sD(alpha−u)−rD(beta−v)が平方零性を与え、二次障害錐Gamma2上の点が全二次障害を消す一方D=−1となることが非零性を与える。これは通過三成分の一般点での滑らかさと両立する特殊な非被約性であり、一般横断二重の六成分の数を増やさない。形式的切片と準素分解を混同しない。全準素分解・冪零層全体は未決。全証明、補正行列、実族、交叉は [全三枝と平方零元](../papers/sections/product_triangle_zero_lifting.tex)、二次入力は [二次障害](../papers/sections/product_triangle_zero_obstruction.tex)。再現は check_product_triangle_zero_lifting.py。
+全局所環にはD≠0,D²=0が成立する。恒等式2D²=D(D−E)+sD(alpha−u)−rD(beta−v)が平方零性を与え、二次障害錐Gamma2上の点が全二次障害を消す一方D=−1となることが非零性を与える。これは通過三成分の一般点での滑らかさと両立する特殊な非被約性であり、一般横断二重の八成分の数を増やさない。形式的切片と準素分解を混同しない。全準素分解・冪零層全体は未決。全証明、補正行列、実族、交叉は [全三枝と平方零元](../papers/sections/product_triangle_zero_lifting.tex)、二次入力は [二次障害](../papers/sections/product_triangle_zero_obstruction.tex)。再現は check_product_triangle_zero_lifting.py。
 
 #### 定数二境界切片と交換不変な共通核成分
 
@@ -718,11 +731,13 @@ K^△はσ=ω1+c∂b∧∂dのG×C*軌道閉包。16次元・mixed4・rank4・�
 
 S=0、Q=E01の片側アフィン切片に、全パラメーターPoisson族Phi_(t,s,r)とPsi_(r,v)を構成した。前者の群・尺度掃引閉包B^△は17次元、後者のPsi_(1,1)の群・尺度軌道閉包D^△は16次元。両者は一般mixed5・rank4・両pure三角形で、各々因子交換不変である。全六係数、交換式、成分性・相異性の証明は [最小定数境界](../papers/sections/product_triangle_minimal_affine.tex) の thm:product-triangle-minimal-affine-components。五つのsource場が全族のmixed≤5を与え、認証点でmixed5、全Jacobi/実微分は67/17・68/16、小行列式62/13・81/43。Dの純粋係数比1は既存P/Qの±1/2、±2と異なる。Bには共通像型の三角形変形Theta_hkも入る（prop:product-triangle-borel-image-bridge）。
 
-対角gradingに限った全P/R/B係数は、零・共鳴を保持した18式へ必要十分に還元した（prop:product-triangle-minimal-affine-diagonal）。元イデアルとの等号を有理数上のGröbner計算で確認した。t≠0,1の半単純gradingは全てこの表示で覆うが、t=0,1での非対角H、非半単純grading、残余枝の全帰属は残る。この二族だけで最小Q切片を尽くしたとは主張しない。gradingの共鳴と非半単純型、全零枝を保持した全帰属が次の課題。再現は check_product_triangle_minimal_affine.py --certificates。
+対角gradingに限った全P/R/B係数は、零・共鳴を保持した18式へ必要十分に還元される（prop:product-triangle-minimal-affine-diagonal）。その全閉点帰属も thm:product-triangle-minimal-diagonal-exhaustive で完結した。f/g/j非零の三局所化イデアルは定数二境界またはconic割線型へ入り、f=g=j=0の72通りの支持／grading選択から17の最大線型被覆を得る。qのみの交差枝はK_s、(t,h,k)=(5,0,−1)の(r,x)枝はQ_y^△、(3,0,−1)の(p,r)枝はP_y^△へ全六係数で同定する。残る三つの二係数枝と一つの四係数枝には実conic pencilを構成した。零係数は既約族の閉性で含め、17を成分数とは解釈しない。t=0,1の非対角Hと二つの非半単純gradingは残る。[全対角切片](../papers/sections/product_triangle_minimal_diagonal.tex)、再現は check_product_triangle_minimal_diagonal.py。
 
-#### 零境界の正則半単純アフィン切片
+非対角部分の再開入力として、t=0、H20≠0ではA0/Qを保つ共役によりH=κE02+E20、B=c(1−κd²)/2へ移る。全条件はP=r((2κ+1)E01/3+E21)、R=r(κ−1)(2diag(1,0,−1)−E02+4E20)/6、およびr(κ−1)(4κ−1)=0に必要十分であり、全イデアル等号を検証済み。r=0またはκ=1はR=0で既帰属。κ=1/4,r≠0はa↦a/rでr=1の一軌道へ還元するが、帰属は未確認。次はこの一軌道とH20=0の非対角部分を扱う。証明・再現は同節の prop:product-triangle-minimal-zero-centralizer-reduction と同checker。
 
-A=a、U0=0、M6=M7=0、D=M0が正則半単純なら、全閉点がS∪Z_TT∪Z_TCへ帰属する。平坦性は[D,C]=H、[D,H]=[D,P]=0となり、adDの半単純性からH=0、C/Pは同じCartanに属する。残余Jacobiのcd係数がPとDの比例を強制し、source剪断でPを消せる。Y=∂bをY_e=(1+eb)∂bへ変形すると、e≠0で三角形の全対数型となる。全十B係数を保持し、共鳴やB=0を捨てない。非正則留数・最高次非零の零入力全体は残る。証明は [零境界アフィン切片](../papers/sections/product_doubleline_log_affine.tex)、再現は check_product_doubleline_log_affine.py。
+#### 零境界の全半単純アフィン切片
+
+A=a、U0=0、M6=M7=0でD=M0半単純（零行列を含む）なら、全閉点は認定済み成分へ帰属する（thm:product-doubleline-log-all-semisimple）。平坦性[D,C]=H、[D,H]=[D,P]=0からH=0となる。正則ならC/PはCartan、残余JacobiでPとDが比例し、source剪断とY_e=(1+eb)∂bの実三角形変形によりS∪Z_TT∪Z_TCへ入る。非正則非零ではD=λc∂c、B=cq(d)、C/Pのd成分をf/gとしてfq′−qf′=0、qg′−gq′=λgへ還元する。g=0は同じ三角形変形、g≠0はqの判別式λ²≠0からBをρcdへ移し、g定数またはg∝d²という全一境界三角形型へ帰着する。D=0ではU=0,V=C+aP、L_CB=L_PB=0だが[C,P]=0は一般に不要。可換ならsource共通像二平面とpureを同時Cartan変形し、非可換の場合はBの曲線型で分ける。B=0、被約既約、滑らかな二次曲線＋直線は既存全帰属を用い、三角形／相異なる共点三線の安定化は可換、三重線はN^ham、二重線＋別線はN^dlに入る。全十B係数・零係数・共鳴を保持する。残るのは非半単純Dと最高次M6/M7非零である。[正則の場合](../papers/sections/product_doubleline_log_affine.tex)・[全半単純の場合](../papers/sections/product_doubleline_log_semisimple.tex)、再現は check_product_doubleline_log_affine.py と check_product_doubleline_log_semisimple.py。
 
 #### 正則定数境界を持つ片側アフィン切片
 
@@ -748,7 +763,15 @@ A=a,U0=E10+bE12の全混合・全第二pure係数を解き、境界を保つ変�
 
 八族の全帰属を決定した（thm:product-doubleline-image-memberships）。Oは双対対角CasimirとJordanian型項の和へ全係数同定し、冪単共役の実多項式縮約からK_veeへ入る。Kは三角形への二次Poisson変形で新B^△へ入り、K_(1,0)はK(h,1)の群変換と閉性で同じ成分へ入る。K_2は交換後の正則冪零開切片で、負符号族の被約共点三線と二重線の違いからJへ帰属する。K_(1/2)は実二次曲線変形、L/Nはrank≤2、K_−は接線付き二次曲線型で全帰属する。
 
-最後のK_(1,1)は因子交換後にXi_(u,v,r)=(-r,b+uc+d,vc+r,−c,−b−d,−c)となる。結合剪断でuを消し、全体尺度と二因子の対角変換により、r(v+u²/4)≠0の全点はXi0=(-1,b+d,c+1,−c,−b−d,−c)と同じG×C*軌道に入る。従って全Xi掃引閉包はこの15次元軌道閉包である。Xi0の全接空間は21次元（J63/群尺度15、minor53/8）。r=0は既にB^△へ帰属する。元のK_(1,1)は因子交換された軌道閉包であり、Xi0の帰属だけが未決。次はこの一点の全Jacobi核から実Poisson変形を構成するか、局所障害で既成分への帰属を決める。軌道閉包を新成分として数えない。証明と再現は [八族の帰属と一軌道への還元](../papers/sections/product_doubleline_image_membership.tex) と check_product_doubleline_image_membership.py。
+最後のK_(1,1)は因子交換後にXi_(u,v,r)=(-r,b+uc+d,vc+r,−c,−b−d,−c)となる。結合剪断でuを消し、r(v+u²/4)≠0の全点はXi0=(-1,b+d,c+1,−c,−b−d,−c)と同じG×C*軌道に入る。全Xi掃引閉包はこの15次元軌道閉包である。Xi0の全接空間21（J63/群尺度15、minor53/8）だけから成分を判定しない。下の実Poisson曲線でXi0∈B^△を証明したので、B^△の群尺度／交換不変性と閉性からK_(1,1)の全特殊値も同じ成分へ入る。九正常族の全閉点帰属は完了し、この軌道閉包を新成分とは数えない。[八族と一軌道への還元](../papers/sections/product_doubleline_image_membership.tex)・[最後の全係数退化](../papers/sections/product_doubleline_image_final.tex)。
+
+#### Xi0の実Poisson曲面・全局所次元・二形式枝
+
+実族Π_+(x,k,λ)の六係数は [局所次元と実変形](../papers/sections/product_doubleline_image_local.tex) に固定する。条件λk−λ−k=0によりパラメーター曲面はA¹_x×(A¹_k∖{1})。y=2λ−x(k+2)と置くとF=xk²+(x+y−2)k−2x−y=0で、原点のF_k=−2だからx,yは局所座標となる。Δ=(k−1)(k+2)としてΓ_k=Π_+(2k/Δ,k,k/(k−1))はk=0でXi0を通り、k≠0,1,−2ではB^△の標準三角形族へ二段の定数射影変換で全係数同定できる。発散する変換をk=0へ延ばす必要はなく、曲線そのものの正則性と成分の閉性で十分である。これが局所障害解析に依存しない帰属証明である。
+
+全Jacobi63の独立列を正規空間Wに取り、15群尺度方向と横断6方向を分離する。63正規方程式を形式的逆写像定理で消去するとC[[t1,…,t15,z0,…,z5]]/Iを得る。二次障害は横断dim≤3までしか与えないが、実方程式の二次項を消す定数行操作から真の三次初項を取り出すと、被約接錐はP0/P1/P+/P−の四つの二平面へ抑えられる。実二変数族の掃引がdim17を与え、上下界が一致する。四次初項は二次式の一次係数syzygyも使って抽出し、P1上に(z1³z2,z1²z2²,z1z2³)を与えるため、残余はP0/P+/P−と一直線Lだけとなる。これは接錐の上界であり等号や全枝の認定ではない。
+
+実族の切片座標は(z0,…,z5)=(y,x,x,y,0,−2x²)である。対称性(a,b,c,d)↦(a,−b,c,−d)と全体尺度−1で第二枝を得る。I_+=(z0−z3,z1−z2,z4,z5+2z2²)、I_−=(z0+z3,z1+z2,z4,z5−2z2²)はともにIを含む二次元滑らかな素イデアルで、局所dim上界から極小素イデアルとなる。I_++I_−は横断原点の極大イデアルなので、二枝の交叉は滑らか15次元。両枝は同じ大域既約成分B^△上にある。全形式枝・P0/Lの実現・全完備局所イデアルの有限生成式・冪零層は未決。再現は check_product_doubleline_image_local.py --degree 4 と check_product_doubleline_image_final.py。
 
 Oの基点には、第一pureをa−epsilon a³−2delta a²、第二pureをd²(c+delta)+rho d³へ変える三方向の互換Poisson変形もある。再生成は既存checkerのopen_boundary_deformation()。O基点のK_vee帰属だけではこの三変数変形全体の帰属を決めないため、その比較は補助的な未解決課題として保持する。
 
@@ -1084,8 +1107,8 @@ q=1,s=0の全閉点は十本、q=s=0は十二族と八鏡像、計二十族の�
 
 ## 確認状態・再現上の制約
 
-Python3.12.16 / SymPy1.14.0。今回の検証対象は triangle_minimal_affine、triangle_zero_lifting、doubleline_image_membership、doubleline_log_affine。B^△/D^△の67/17・68/16とmixed5、全パラメーター恒等式・因子交換、対角gradingの18式と元イデアルの等号を厳密確認した。ω0では62変数の厳密消去、9変数全表示、三次初項、被約三枝・全通過成分・交叉とD≠0,D²=0を本文の証明と併用して確認した。共通像八族の全帰属と最後のΞ0への正常化・63/15証明書、零境界の正則半単純アフィン切片も確認した。新しい証明は別担当による独立読解・checker再実行でも点検した。既存全成分の全計算を今回再実行したとは主張しない。七十二は成分数の下界であり、形式証明器は未使用、文献上の新規性は未確定である。
+Python3.12.16 / SymPy1.14.0。今回の検証対象は doubleline_hamiltonian、triangle_minimal_diagonal、doubleline_log_semisimple、doubleline_image_local、doubleline_image_final。N^dlの全十一次元族・普遍横断方向と66/17/18/67証明書、最小Qの全対角切片の閉点被覆・全係数同定・実conic変形、零を含む全半単純留数の必要十分式を厳密確認した。Ξ0では実二変数族とB^△への全パラメーター射影同定、局所次元17と二形式枝、真の三次／四次初項による上界を、原稿の証明と併用して確認した。新しい各証明は別担当による独立読解とchecker再実行でも点検した。既存全成分の全計算を今回再実行したとは主張しない。七十四は成分数の下界であり、形式証明器は未使用、文献上の新規性は未確定である。
 
-主原稿をLuaLaTeXで423頁に組版し、未定義参照・引用、欠字、Overfull、重複ラベルがないことを確認した。新節の主要頁を表示確認した。
+現行v0.42のLuaLaTeX組版と新節主要頁の表示確認は進行中である。
 
 通常環境のビルド手順はREADME。TeXとMarkdownの参照・ラベル・inputの静的検査、本文のLuaLaTeX組版、PDFの表示確認は別々の確認状態として扱う。旧会話・旧bundle・探索pickle・全試行ログは研究再開の前提ではない。

@@ -1,0 +1,108 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.42. 共通像の最後の軌道を結ぶ実Poisson曲線。
+\subsection{最後の共通像軌道の三角形成分への帰属}
+\label{sec:product-doubleline-image-final}
+
+第\ref{sec:product-doubleline-image-membership}節で残した
+\[
+ \Xi_0=(-1,b+d,c+1,-c,-b-d,-c)
+\]
+を、既に認定した十七次元成分 $\mathcal B^\triangle$ へ帰属させる。
+ここでは全Poisson接空間や初期障害の形から帰属を推測せず、
+実際の有理Poisson曲線と定数射影変換の全係数恒等式を用いる。
+
+\begin{theorem}[共通像の最後の正常族の帰属]
+\label{thm:product-doubleline-image-final-membership}
+代表点 $\Xi_0$ と、定理\ref{thm:product-doubleline-image-completion}の
+正常族 $\mathsf K_{1,1}$ の全ての点は $\mathcal B^\triangle$ に属する。
+従って同定理の独立な共通像境界入力の九正常族は、
+全て本稿で認定済みの成分の和に含まれる。
+特に $\Xi_0$ の十五次元群・尺度軌道閉包は新しい既約成分ではない。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:product-doubleline-image-plus-lift}の大域双ベクトルに対し
+$\lambda=(kx+2x+y)/2$ と置いて $\Pi(x,y,k)=\Pi_+(x,k,(y+x(k+2))/2)$ と書く。
+そのパラメーター曲面は
+\begin{equation}\label{eq:product-image-final-surface}
+ F=xk^2+(x+y-2)k-2x-y
+   =(k-1)\bigl(y+x(k+2)\bigr)-2k=0
+\end{equation}
+である。$k=1$ の点は存在せず、この曲面は
+$y=2k/(k-1)-x(k+2)$ により
+$\mathbb A^1_x\times(\mathbb A^1_k\setminus\{1\})$ と同型である。
+全ての点で $\Pi$ はPoissonであり、$\Pi(0,0,0)=\Xi_0$ である。
+ここで $\Delta=(k-1)(k+2)$ と置き、
+\begin{equation}\label{eq:product-image-final-curve}
+ \Gamma_k=\Pi\left(\frac{2k}{\Delta},0,k\right),
+ \qquad k\in\mathbb A^1\setminus\{1,-2\}
+\end{equation}
+を取る。式\eqref{eq:product-image-final-surface}へ代入すると恒等的に零となり、
+これは大域Poisson構造の実際の有理曲線である。
+特に $\Gamma_0=\Xi_0$ であり、$k=0$ に極はない。
+
+$k\ne0,1,-2$ とし、両因子の射影座標変更
+\begin{equation}\label{eq:product-image-final-normalizing-map}
+ \varphi_k(a,b,c,d)=
+ \left(k+2-4kb,\ -ka+kb-1,
+ \frac{2kc}{2k(c-d)+\Delta},
+ \frac{2k(c-d)-\Delta}{2k(c-d)+\Delta}\right)
+\end{equation}
+を用いる。sourceとtargetの同次行列式はそれぞれ
+$-4k^2$ と $-8k^2\Delta$ なので、これは $G=\mathrm{PGL}_3^2$ の元である。
+全六係数の恒等式は
+\begin{equation}\label{eq:product-image-final-triangle-normal}
+ \frac{\Delta}{4k^2}(\varphi_k)_*\Gamma_k
+ =\left(ab,-\frac{ac}{k},
+        \frac{k-1}{k}(ad+k+2),
+        -\frac{ad+8bc+k+2}{8k},bd,-\frac{cd}{k}\right)
+ =:\Omega_k
+\end{equation}
+である。
+
+既知の三角形族を式\eqref{eq:product-image-triangle-F}の
+$F_{t,s,r}$ と書き、さらに
+\[
+ g_k(a,b,c,d)=\left(-\frac{\Delta}{k}b,a,\frac dc,\frac1c\right)
+\]
+と置く。これも表示した開部分では $G$ の元であり、
+\begin{equation}\label{eq:product-image-final-standard-identity}
+ \Omega_k
+ =-(g_k)_*F_{(k+1)/k,\,(k-1)/k,\,(k+2)/(8k)}
+\end{equation}
+が全係数で成り立つ。
+従って $k\ne0,1,-2$ の全ての $\Gamma_k$ が
+$\mathcal B^\triangle$ に属する。
+この成分は閉じており、曲線\eqref{eq:product-image-final-curve}は
+$k=0$ で正則だから、$\Xi_0=\Gamma_0\in\mathcal B^\triangle$ となる。
+発散する $\varphi_k,g_k$ を $k=0$ へ延長する必要はない。
+
+命題\ref{prop:product-doubleline-image-final-orbit}により、変換後の
+$\Xi_{u,v,r}$ の全点は $\Xi_0$ の群・尺度軌道閉包に入る。
+$\mathcal B^\triangle$ は群・尺度および因子交換で不変なので、
+元の $\mathsf K_{1,1}$ の全点も同じ成分に入る。
+これは $r=0$ や $v+u^2/4=0$ を除外しない結論である。
+残る八正常族には定理\ref{thm:product-doubleline-image-memberships}を適用する。
+\end{proof}
+
+\begin{remark}[確認点と証明の依存範囲]
+$k=-1$ では式\eqref{eq:product-image-final-triangle-normal}は
+\[
+ \Omega_{-1}=\left(ab,ac,2ad+2,bc+\frac{ad+1}{8},bd,cd\right)
+\]
+となる。これは $F_{0,2,-1/8}$ の群・尺度変換であり、
+$8\Omega_{-1}$ の全八十四変数のJacobi微分には
+$97\pmod{101}$ の六十七次小行列式がある。
+正確な階数は六十七、混合階数は五であり、この点は
+$\mathcal B^\triangle$ 上の全概型の滑らかな点である。
+ただし上の帰属証明はこの一点の階数認証にも、
+$\Xi_0$ の局所環の既約分解にも依存しない。
+
+\nolinkurl{check_product_doubleline_image_final.py} は、
+実族 $\Pi$ の全Jacobi式が $F$ の倍数であることを独立に展開し、
+曲線の原点、式\eqref{eq:product-image-final-triangle-normal}と
+\eqref{eq:product-image-final-standard-identity}の全パラメーター恒等式、
+射影変換の可逆性、上の全Jacobi階数を正確計算で確認する。
+これは標本点からの補間や形式証明器による確認ではない。
+全局所環と通過する形式枝の尽性は、ここでの九正常族の成分帰属とは別の問題である。
+\end{remark}

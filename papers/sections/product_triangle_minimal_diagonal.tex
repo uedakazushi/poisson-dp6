@@ -1,0 +1,324 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.42. 最小定数境界の対角grading切片の全閉点帰属。
+
+\subsection{最小定数境界の対角grading切片を尽くす}
+\label{sec:product-triangle-minimal-diagonal}
+
+命題\ref{prop:product-triangle-minimal-affine-diagonal}の十八式を、
+零係数、共鳴値、および複数係数が同時に非零となる場合を含めて解く。
+この範囲では新しい成分を要せず、前節の
+$\mathcal B^\triangle,\mathcal D^\triangle$ と既出成分への帰属が完結する。
+
+$A_0=-D_t$、$H=\operatorname{diag}(h,k,-h-k)$、$Q=E_{01}$ とし、
+式\eqref{eq:product-triangle-minimal-affine-diagonal-normal}から得られる双ベクトルを
+$\Pi(t,h,k;p,q,r,x,y;f,g,j)$ と書く。
+本節でこの記号に数値を入れない変数は、任意の複素数を動くものとする。
+
+\begin{theorem}[最小定数境界の全対角grading切片]
+\label{thm:product-triangle-minimal-diagonal-exhaustive}
+式\eqref{eq:product-triangle-regular-affine-input}において
+\[
+ Q=E_{01},\qquad A_0=-D_t,\qquad
+ H=\operatorname{diag}(h,k,-h-k)
+\]
+とした全Poisson構造は、本稿で既に認定した既約成分の和に属する。
+$t,h,k$、$P,R$ および第二純粋係数の非消滅仮定は不要であり、
+$t=0,1$ の対角 $H$ も含む。
+特に、$t\ne0,1$ の半単純gradingを持つ最小定数境界の全切片が帰属する。
+
+これは閉点の帰属の主張である。
+$t=0,1$ の非対角中心化部分、非半単純grading、および固定切片の概型構造は、
+本定理だけでは決定しない。
+\end{theorem}
+
+\begin{proof}[立方補正を持つ場合]
+まず $f,g,j$ のうち二つが同時に非零となることはない。
+実際、十八式の $f(2t-1)=gt=j(t-2)=0$ が課す $t$ の値は相異なる。
+非零係数ごとの全残余条件は次の通りである。
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-cubic-strata}
+\begin{array}{c|l}
+ f\ne0&
+ t=\frac12,\ k=-h,\quad g=j=p=x=y=0,\quad
+ q=-2fr,\quad r(h-1)(h+1)=0\\[2pt]
+ g\ne0&
+ t=0,\ k=-2h,\quad f=j=q=x=y=0,\quad
+ p=-gr,\quad r(1-3h)=0\\[2pt]
+ j\ne0&
+ t=2,\ k=0,\quad f=g=p=q=x=y=0,\quad
+ r(h+1)(2h+1)=0 .
+\end{array}
+\end{equation}
+これらは各非零係数を逆元にした十八式のイデアルと等しい条件である。
+例えば $f\ne0$ なら $t=1/2$、$k=-h$ を代入し、
+$p(2h-1)=p(h-3/2)=0$ から $p=0$ を得る。
+同様に $x=y=0$、$q=-2fr$ を得て、残る条件は
+$r(h-1)(h+1)=0$ となる。他の二行も定数係数の消去で得られる。
+再現コードでは、補助変数 $z$ と式 $zf-1$、$zg-1$、$zj-1$ を各々加えた
+全イデアルの等号も確認する。
+
+$g\ne0$ の行では $R=0$ である。
+$f\ne0$ または $j\ne0$ で $r=0$ の場合も $R=0$ となる。
+これらは定理\ref{thm:product-triangle-constant-two-boundaries}により帰属する。
+残る $f\ne0,r\ne0$ では $h=\pm1$ であり、
+第二純粋係数は
+\[
+ B=d(hc+fd^2)
+\]
+である。同次化した括弧内 $hy_0y_1+fy_2^2$ は滑らかな二次曲線で、
+$y_2=0$ はその割線となる。
+$j\ne0,r\ne0$ では $h=-1,-1/2$ であり、
+\[
+ B=c(-hd+jc^2)
+\]
+も滑らかな二次曲線と割線の和である。
+従って定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+これで立方補正を持つ全閉点を扱った。
+\end{proof}
+
+\begin{proof}[立方補正が零の場合の完全な有限被覆]
+以下 $f=g=j=0$ とする。
+各係数が非零であるためのgrading条件は
+\[
+\begin{array}{c|l}
+ p&h=1-t/3,\quad k=-t/3\\
+ q&(h,k)=((1+t)/3,(1-2t)/3)
+       \quad\text{または}\quad ((1-2t)/3,(1+t)/3)\\
+ r&h+2k+1=0\quad\text{または}\quad 2h+k+1=0\\
+ x&h=(5-t)/6,\quad k=-(t+1)/6\\
+ y&h=(t+3)/6,\quad k=-t/3
+\end{array}
+\]
+である。例えば $q\ne0$ の条件は
+\[
+ (h+2k-1)(2h+k-1)=0,\qquad
+ 3h+3k+t-2=0,\qquad
+ (h-k+t)(2h+k-1)=0.
+\]
+第二式を使うと第三式は第一式の $-2$ 倍に等しいので、
+表示した二直線を正確に得る。
+他の四行は十八式から直ちに従う。
+
+各係数について零の場合と表示された非零の場合を選び、
+対応する線型条件を同時に課す。
+全 $2\cdot3\cdot3\cdot2\cdot2=72$ 通りから空集合を除き、
+他の族に含まれるものを除くと、次の十七族となる。
+表の「自由係数」にない $p,q,r,x,y$ は零とし、
+自由係数にも零を許す。
+したがって表の重なりと特殊値を除外していない。
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-cover}
+\begin{array}{c|c|c|c|l}
+ \text{族}&t&h&k&\text{自由係数}\\\hline
+ \mathsf T_0&t&h&k&\varnothing\\
+ \mathsf T_1&t&(t+3)/6&-t/3&y\\
+ \mathsf T_2&t&(5-t)/6&-(t+1)/6&x\\
+ \mathsf T_3&t&-2k-1&k&r\\
+ \mathsf T_4&3&1&-1&r,y\\
+ \mathsf T_5&3&1/3&-2/3&r,x\\
+ \mathsf T_6&t&-(k+1)/2&k&r\\
+ \mathsf T_7&5&0&-1&r,x\\
+ \mathsf T_8&t&(1+t)/3&(1-2t)/3&q\\
+ \mathsf T_9&2&1&-1&q,r\\
+ \mathsf T_{10}&t&(1-2t)/3&(1+t)/3&q\\
+ \mathsf T_{11}&-1&1&0&q,x\\
+ \mathsf T_{12}&2&-1&1&q,r\\
+ \mathsf T_{13}&t&1-t/3&-t/3&p\\
+ \mathsf T_{14}&2&1/3&-2/3&p,r\\
+ \mathsf T_{15}&3&0&-1&p,r\\
+ \mathsf T_{16}&1&2/3&-1/3&p,q,x,y
+\end{array}
+\end{equation}
+これは固定切片の全閉点の被覆であり、全Poisson概型の成分表ではない。
+線型条件の全組合せは有理数上の線型消去で再現できる。
+各表示族を十八式または全四Jacobi係数へ代入すると恒等的に零となるので、
+必要条件だけを列挙したものでもない。
+\end{proof}
+
+\begin{proof}[定数境界、一境界型、および既出二族]
+$\mathsf T_0,\mathsf T_3,\mathsf T_8,\mathsf T_9,
+\mathsf T_{13},\mathsf T_{14}$ では $R=0$ なので、
+再び定数二境界の尽性定理を適用する。
+
+$\mathsf T_1,\mathsf T_2$ では
+$B=(t-1)cd/2$ であり、$\Pi^{ac},\Pi^{bc}$ は $c$ で、
+$\Pi^{ad},\Pi^{bd}$ は $d$ で割れる。
+従って第二因子の $c=0,d=0$ の二境界で混合接続が対数的である。
+$t\ne1$ なら第二純粋零曲線は三角形なので、因子を交換した
+定理\ref{thm:product-triangle-one-boundary-complete}を適用できる。
+二族は既約な多項式族であり、既知成分の有限和は閉だから、
+$t=1$ の全点も帰属する。
+
+$\mathsf T_4$ は正確に $\Psi_{r,y}$ であり、
+$\mathsf T_6$ は $\sigma=(1+3k)/2$ と置いた
+$\Phi_{t,\sigma,r}$ である。
+定理\ref{thm:product-triangle-minimal-affine-components}により、
+それぞれ $\mathcal D^\triangle,\mathcal B^\triangle$ に属する。
+\end{proof}
+
+\begin{proof}[三つの明示的な成分同定]
+残る族の係数を正常化するため、射影変換
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-torus}
+ (a,b,c,d)\longmapsto(\lambda a,\mu b,\mu c,\nu d),
+ \qquad \lambda\mu\nu\ne0
+\end{equation}
+を使う。この変換は $t,h,k$ を保ち、
+\[
+ (p,q,r,x,y)\longmapsto
+ \left(\frac{\lambda p}{\mu},\frac{\lambda q}{\nu},
+       \frac{\lambda\nu r}{\mu},\frac{\lambda x}{\mu^2},
+       \frac{\lambda y}{\mu\nu}\right)
+\]
+と作用する。
+特に $\mathsf T_5,\mathsf T_7$ の $rx\ne0$、
+$\mathsf T_{11}$ の $qx\ne0$、
+$\mathsf T_{12}$ の $qr\ne0$、
+$\mathsf T_{15}$ の $pr\ne0$ では、表示された二係数を共に一とできる。
+例えば $(r,x)$ には $(\lambda,\mu,\nu)=(1/x,1,x/r)$、
+$(q,x)$ には $(1/x,1,q/x)$、
+$(q,r)$ には $(1,qr,q)$、
+$(p,r)$ には $(1/p,1,p/r)$ を取る。
+各族の係数空間は既約なので、正常化に使った非零条件の補集合は、
+帰属を示した後に閉包で含められる。
+
+まず $\mathsf T_{10}$ で $q\ne0$ なら
+$(\lambda,\mu,\nu)=(1/q,1,1)$ により $q=1$ とできる。
+$\pi_{10}(t)$ をその点とし、
+$T_t(a,b,c,d)=(b,a,c/t,d/t)$ と置くと、$t\ne0$ において
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-casimir}
+ -(T_t)_*\pi_{10}(t)
+ =-\frac t2\pi_{\mathrm s}+\frac t2r_{\mathrm s}
+                    +\left(1-\frac t2\right)h_{\mathrm s}.
+\end{equation}
+右辺は定理\ref{thm:product-same-casimir-component}の標準対角Casimir族である。
+従って $\mathsf T_{10}$ 全体が $\mathcal K_{\mathrm s}$ に属する。
+$q=0$ または $t=0$ は、二パラメーター多項式族と同成分の閉性で含まれる。
+
+次に $\pi_7=\mathsf T_7|_{r=x=1}$ とし、
+\[
+ T_Q(a,b,c,d)=(-b/a,\,1/a,\,-2d/c,\,2/c)
+\]
+と置く。
+式\eqref{eq:product-triangle-regular-affine-point}の $\chi$ に対して
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-Q}
+ (T_Q)_*\pi_7=\iota_*\chi
+\end{equation}
+が成立する。従って $\mathsf T_7$ 全体は
+$\mathcal Q_y^\triangle$ に属する。
+
+最後に $\pi_{15}=\mathsf T_{15}|_{p=r=1}$ とし、
+\[
+ T_P(a,b,c,d)=(1/b,\,a/b,\,2/c,\,4d/c),\qquad
+ \eta=\omega_{1/2}+(a+2c)\partial_b\wedge\partial_d
+\]
+と置くと
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-P}
+ (T_P)_*\pi_{15}=-2\iota_*\eta .
+\end{equation}
+$\eta$ は定理\ref{thm:product-triangle-mixed-five-components}の
+$\mathcal P_x^\triangle$ の稠密軌道に属する。
+実際、その定義点 $6\omega_{1/2}+(a+2c)\partial_b\wedge\partial_d$ を
+$1/6$ 倍し、$b\mapsto6b$ とすれば $\eta$ となる。
+従って $\mathsf T_{15}$ 全体が $\mathcal P_y^\triangle$ に属する。
+三つの同定はいずれも全六係数の有理式恒等式であり、
+混合支持や接空間階数だけによる帰属判定ではない。
+\end{proof}
+
+\begin{proof}[残る四族の二次曲線変形]
+$\pi_5,\pi_{11},\pi_{12}$ を、それぞれ
+$\mathsf T_5|_{r=x=1}$、$\mathsf T_{11}|_{q=x=1}$、
+$\mathsf T_{12}|_{q=r=1}$ とする。
+$\pi_{16}$ は $\mathsf T_{16}$ の全四係数を残したものとする。
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とすると、
+次の四つは全 $\varepsilon$ に対する大域Poisson直線である。
+\begin{equation}\label{eq:product-triangle-minimal-diagonal-pencils}
+\begin{array}{c|c|c}
+ \text{基点}&\pi+\varepsilon\delta\text{ の }\delta&
+                   \text{変形する純粋係数}\\\hline
+ \pi_5&(0,0,-abc,0,-b^2c,c^3)&B=cd+\varepsilon c^3\\
+ \pi_{11}&(1,1,c,0,2,0)&A=ab+\varepsilon\\
+ \pi_{12}&(1,2,0,d,0,0)&A=ab+\varepsilon\\
+ \pi_{16}&(1,0,0,0,0,0)&A=ab+\varepsilon
+\end{array}
+\end{equation}
+全四Jacobi係数は全パラメーターで恒等的に零となり、
+各係数は大域八十四次元空間に属する。
+最後の行では $t=1,H=-A_0$ なので、
+$\partial_a\wedge\partial_b$ との相互Schouten括弧が零となることからも
+全 $p,q,x,y$ に対する恒等式が分かる。
+
+$\varepsilon\ne0$ の最初の行では
+$B$ の同次式は $y_1(y_0y_2+\varepsilon y_1^2)$、
+他の三行では $A$ の同次式は
+$x_0(x_1x_2+\varepsilon x_0^2)$ である。
+いずれも滑らかな二次曲線と割線の和なので、
+定理\ref{thm:product-conic-line-pure-exhaustive}で既知成分に帰属する。
+その有限和の閉性により $\varepsilon=0$ も含まれる。
+先のトーラス正常化と係数空間の既約性から、係数零を含む四族全体が帰属する。
+以上で十七族および立方補正の全場合が尽くされ、定理が従う。
+\end{proof}
+
+\begin{proposition}[$t=0$ の非対角中心化部分の一つの厳密還元]
+\label{prop:product-triangle-minimal-zero-centralizer-reduction}
+$A_0=-D_0$、$Q=E_{01}$ を固定し、
+\[
+ H=\operatorname{diag}(h,k,-h-k)+uE_{02}+vE_{20},
+ \qquad v\ne0
+\]
+とする。この部分の全Poisson条件は、$A_0,Q$ を保つ定数target共役の後、
+次の表示と一式に必要十分である。
+\begin{equation}\label{eq:product-triangle-minimal-zero-centralizer}
+\begin{gathered}
+ H=\kappa E_{02}+E_{20},\qquad
+ B=\frac c2(1-\kappa d^2),\\
+ P=r\left(\frac{2\kappa+1}{3}E_{01}+E_{21}\right),\qquad
+ R=\frac{r(\kappa-1)}6
+       \left(2\operatorname{diag}(1,0,-1)-E_{02}+4E_{20}\right),\\
+ r(\kappa-1)(4\kappa-1)=0 .
+\end{gathered}
+\end{equation}
+$r=0$ または $\kappa=1$ の枝は $R=0$ なので既出成分に帰属する。
+この補足では、残る $\kappa=1/4,\ r\ne0$ の枝の成分帰属を主張しない。
+\end{proposition}
+\begin{proof}
+$B$ の全十係数を保って $L_{A_0}B=0$ と
+$L_QB=X_H\wedge X_Q$ を解くと
+\[
+ B=c\{v/2-(h+2k)d+gd^2\}
+\]
+を得る。$L_HB=0$ と $v\ne0$ から $k=0,\ u=-2g$ が従う。
+射影行列
+\[
+ T=\begin{pmatrix}1&0&-h/v\\0&1&0\\0&0&1/v\end{pmatrix}
+\]
+は $A_0,Q$ を保ち、$H$ を
+$(h^2+uv)E_{02}+E_{20}$ へ、$B$ を
+$c\{1-(h^2+uv)d^2\}/2$ へ移す。
+従って $\kappa=h^2+uv$ と置けばよい。
+
+この正常形で $P$ の全四中心化係数と $R$ の全八係数を残す。
+全行列式と全三次係数のイデアルは、表示した $P,R$ の係数式と
+$r(\kappa-1)(4\kappa-1)$ が生成するイデアルに等しい。
+これは $\mathbb Q$ 上の全イデアル等号であり、
+$r$、$\kappa-1$、$4\kappa-1$ による除算を用いない。
+従って零枝と二つの共鳴が全て残っている。
+\end{proof}
+
+\begin{remark}[次に調べる一軌道]
+式\eqref{eq:product-triangle-minimal-zero-centralizer}の
+$\kappa=1/4,\ r\ne0$ は source 変換 $a\mapsto a/r$ で $r=1$ にできる。
+この一軌道の帰属と、$v=0$ の非対角中心化部分を調べれば、
+$t=0$ の半単純gradingを進められる。
+上の全対角切片の尽性定理を、この未処理部分へ適用したとは解釈しない。
+\end{remark}
+
+\paragraph{再現と残る範囲。}
+\nolinkurl{computations/check_product_triangle_minimal_diagonal.py}
+は、全Jacobi係数と十八式のイデアルの一致、
+三つの立方補正層の局所化イデアル、
+全七十二通りからの十七線型族の生成、
+全族のJacobi恒等式と大域性、
+トーラス作用、三つの成分同定、四つの二次曲線変形を再現する。
+さらに命題\ref{prop:product-triangle-minimal-zero-centralizer-reduction}の
+全係数イデアルと正常化も再現する。
+零係数を除外した数値探索や、標本点の接空間次元からの帰属推測は用いない。
+本定理の後に最小定数境界で残るのは、
+$t=0,1$ における非対角 $H$ と非半単純な二つのgrading型である。

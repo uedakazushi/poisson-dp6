@@ -1,0 +1,134 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.42. 零留数を含む全半単純アフィン切片の帰属。
+\subsection{零境界アフィン切片の全半単純留数}
+\label{sec:product-doubleline-log-semisimple}
+
+前節の正則半単純性の仮定を外す。
+最高次係数が零という仮定 $M_6=M_7=0$ は保持する。
+このとき $A=a$、$U|_{a=0}=0$ の全構造は
+\[
+ U=aD,\qquad V=C+bH+aP
+\]
+と書ける。以下で既認定成分の有限和を $\mathcal P_{\mathrm{known}}$ と書く。
+この和には定理\ref{thm:product-doubleline-hamiltonian-components}の
+$\mathcal N_x^{\mathrm{dl}},\mathcal N_y^{\mathrm{dl}}$ も含める。
+
+\begin{theorem}[全半単純留数の成分帰属]
+\label{thm:product-doubleline-log-all-semisimple}
+$A=a$、$U|_{a=0}=0$、$M_6=M_7=0$ とし、$D=M_0$ が半単純であるとする。
+零行列、重複固有値、全ての共鳴を許す。
+この条件を満たす全てのPoisson構造は $\mathcal P_{\mathrm{known}}$ に属する。
+第二純粋成分が零の場合や、Poisson階数が落ちる場合も含む。
+\end{theorem}
+
+\begin{proof}[非零で非正則な半単純留数]
+全Jacobi条件のsource次数二部分は
+\[
+ [D,C]=H,\qquad [D,H]=[D,P]=0
+\]
+である。$D$ の半単純性より $H=0$ であり、$C,P$ は $D$ と可換である。
+正則な場合は定理\ref{thm:product-doubleline-log-affine-semisimple}で解決済みなので、
+$D\ne0$ が重複固有値を持つ場合を扱う。
+定数target共役により
+\[
+ v_D=\lambda c\partial_c,\qquad \lambda\ne0
+\]
+とできる。この中心化代数の全場は
+\begin{align*}
+ v_C&=c(\alpha+f_2d)\partial_c+f(d)\partial_d,\qquad
+ f=f_0+f_1d+f_2d^2,\\
+ v_P&=c(\beta+g_2d)\partial_c+g(d)\partial_d,\qquad
+ g=g_0+g_1d+g_2d^2
+\end{align*}
+である。残るJacobi条件の一つは $L_{v_D}B=0$ なので、
+第二純粋係数の全十係数を比較すると
+\[
+ B=cq(d),\qquad q=q_0+q_1d+q_2d^2
+\]
+となる。残りの必要十分条件は正確に
+\begin{equation}\label{eq:product-doubleline-log-resonance}
+ fq'-qf'=0,\qquad qg'-gq'=\lambda g
+\end{equation}
+である。
+
+$g=0$ なら $P=(\beta/\lambda)D$ である。
+source剪断で $P$ を消し、前節と同じ
+$\partial_b\mapsto(1+\varepsilon b)\partial_b$ の実Poisson変形を用いる。
+ここで $v_C$ の半単純性は不要であり、$v_D,v_C$ が可換で $B$ を保存することだけを使う。
+従ってこの枝は $\mathcal S\cup\mathcal Z_{TT}\cup\mathcal Z_{TC}$ に入る。
+
+$g\ne0$ とする。次数二以下の多項式を $\PP^1$ の射影場と同一視すると、
+第二式は $q\partial_d$ の随伴作用の非零固有値 $\lambda$ に対する固有ベクトル条件である。
+係数行列の行列式は
+\[
+ -\lambda\bigl(\lambda^2-(q_1^2-4q_0q_2)\bigr)
+\]
+なので、$q_1^2-4q_0q_2=\lambda^2\ne0$ となる。
+従って $D$ の中心化群内の定数共役により $q=\rho d$、$\rho\ne0$ とできる。
+第一式は $f=\eta d$ を与え、第二式の全解は次の二型である。
+\[
+\begin{array}{c|c|c}
+ \lambda&g&\text{全混合場が接する第二純粋三角形の二境界}\\\hline
+ -\rho&\kappa&c=0,\ y_0=0\\
+ \rho&\kappa d^2&c=0,\ d=0
+\end{array}
+\qquad(\kappa\ne0).
+\]
+第二純粋成分は $\rho cd$ である。
+因子交換後は三角形の高々一境界が非対数的な構造なので、
+定理\ref{thm:product-triangle-one-boundary-complete}が適用できる。
+これで非零半単純留数の全場合を尽くした。
+\end{proof}
+
+\begin{proof}[零留数]
+$D=0$ なら $H=0$ であり、全Jacobi条件は
+\begin{equation}\label{eq:product-doubleline-zero-residue}
+ U=0,\qquad V=C+aP,\qquad L_{v_C}B=L_{v_P}B=0
+\end{equation}
+となる。$[C,P]=0$ は一般には従わない。
+
+まず $[C,P]=0$ の場合を扱う。
+第一因子の二場 $\partial_b,a\partial_b$ は共通像型の可換二平面を張り、
+第一純粋成分 $a\partial_a\wedge\partial_b$ を保存する。
+補題\ref{lem:product-triangle-log-pair-deformations}の証明の
+$\mathrm I$ 型の同時Cartan変形の構成を、この第一因子へ適用する。
+二変数三次式に重根がある場合は、先に同じ二平面を保って相異なる三根へ変形し、
+最後に閉性を用いる。全ての変形で、二場は可換で第一純粋成分を保存する。
+第二因子の $v_C,v_P,B$ は固定し、二場の順序付き係数をそのまま保つ。
+$[C,P]=0$ と式\eqref{eq:product-doubleline-zero-residue}により、
+これは全パラメーターでPoisson変形となる。
+一般元は第一純粋曲線が三角形の全対数型なので、
+定理\ref{thm:product-triangle-log-exhaustive}と閉性から帰属が従う。
+
+任意の $B$ について、その曲線型で分ける。
+$B=0$ なら全Poisson階数は二以下なので
+系\ref{cor:product-all-ranktwo-membership}を用いる。
+被約既約三次式、または滑らかな二次曲線と直線の和なら、
+定理\ref{thm:product-integral-pure-exhaustive}、
+定理\ref{thm:product-conic-line-pure-exhaustive}を用いる。
+残る非零三次式は三直線の積である。
+
+三角形なら $B=\rho cd$、相異なる共点三直線なら $B=\rho c(c-1)$ と規格化できる。
+ここで $\rho\ne0$ であり、非零定数倍は安定化代数を変えない。
+それぞれのPoisson安定化代数は
+\[
+ \langle c\partial_c,d\partial_d\rangle,
+ \qquad \langle\partial_d,c\partial_d\rangle
+\]
+であり、どちらも可換である。従って上の可換の場合へ帰着する。
+三重直線なら $B$ を非零定数へ移せ、安定化代数は五次元のアフィンHamilton代数なので、
+式\eqref{eq:product-concurrent-hamiltonian-family}により
+$\mathcal N_x^{\mathrm{ham}}$ に属する。
+二重直線と別線なら $B=c$ とでき、安定化代数は
+$\mathfrak h_{\mathrm{dl}}=\langle c\partial_c,\partial_d,c\partial_d\rangle$ である。
+従って式\eqref{eq:product-doubleline-hamiltonian-family}の $P(a)=a$ の場合であり、
+$\mathcal N_x^{\mathrm{dl}}$ に属する。
+これで零留数の場合も全て尽くした。
+\end{proof}
+
+\paragraph{再現と残る範囲。}
+\nolinkurl{computations/check_product_doubleline_log_semisimple.py}
+は、重複固有値の中心化代数と全十係数からの不変三次式、
+式\eqref{eq:product-doubleline-log-resonance}、固有値行列式、
+二つの共鳴正常形、零留数の全Jacobi式と四曲線型の安定化代数を厳密検算する。
+非半単純な $D$、および $M_6,M_7$ の少なくとも一方が非零となる全零境界は残る。

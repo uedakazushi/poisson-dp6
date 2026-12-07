@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.41. 共通像型境界の全閉点正常形。
+% 2026-12-08 / v0.42. 共通像型境界の全閉点正常形。
 \subsection{共通像型境界の全補完と共鳴する特殊枝}
 \label{sec:product-doubleline-image-completion}
 
@@ -11,7 +11,8 @@
 この境界の\emph{全閉点}を有限個の正常族へ還元する。
 成分への帰属は正常形の尽性とは別の問題である。後続の
 定理\ref{thm:product-doubleline-image-memberships}で八族を帰属させ、
-命題\ref{prop:product-doubleline-image-final-orbit}で最後の一族を単一軌道へ還元する。
+命題\ref{prop:product-doubleline-image-final-orbit}で最後の一族を単一軌道へ還元し、
+定理\ref{thm:product-doubleline-image-final-membership}でその帰属も解決する。
 
 以下では
 \[
@@ -289,7 +290,7 @@ $-Y_2(2Y_1Y_2+uY_0^2)$ となる。二次因子は滑らかで $Y_2=0$ はその
 既認定成分の有限和は閉なので、$u=0$ への特殊化も同じ和に含まれる。
 \end{proof}
 
-\begin{remark}[残る帰属問題]
+\begin{remark}[正常族と既約成分の区別]
 正常族のパラメーター数は、その群掃引閉包の次元や全Poisson接空間の次元と異なる。
 特に $\mathsf K$ のPfaffianは
 \[
@@ -297,9 +298,9 @@ $-Y_2(2Y_1Y_2+uY_0^2)$ となる。二次因子は滑らかで $Y_2=0$ はその
 \]
 であり、一般には階数四である。
 定理\ref{thm:product-doubleline-image-memberships}では実Poisson変形と全係数同定により
-$\mathsf O,\mathsf K$ を含む八族を帰属させる。未帰属は
-$\mathsf K_{1,1}$ に限られ、その掃引閉包は
-命題\ref{prop:product-doubleline-image-final-orbit}の単一軌道へ帰着する。
+$\mathsf O,\mathsf K$ を含む八族を帰属させる。最後の
+$\mathsf K_{1,1}$ も、単一軌道への還元と実Poisson退化により
+定理\ref{thm:product-doubleline-image-final-membership}で $\mathcal B^\triangle$ へ帰属する。
 本節の九族を新成分の一覧として数えてはならない。
 \end{remark}
 

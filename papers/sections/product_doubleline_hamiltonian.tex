@@ -1,0 +1,168 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.42. 共点三直線と二重直線を持つ二つの一般二重成分。
+\subsection{共点三直線と二重直線を持つ一般二重成分}
+\label{sec:product-doubleline-hamiltonian}
+
+第二純粋成分 $c\partial_c\wedge\partial_d$ を保存する大域場は
+\[
+ \mathfrak h_{\mathrm{dl}}
+ =\langle c\partial_c,\ \partial_d,\ c\partial_d\rangle
+\]
+である。これは三次元の可解Lie代数であり、
+$\mathfrak{aff}_1\oplus\CC$ と同型である。
+三重直線を保存する五次元Hamilton代数を用いた
+定理\ref{thm:product-concurrent-hamiltonian-components}と同じ普遍接方向が、
+この場合にも一般横断二重構造を与える。
+
+\begin{theorem}[共点三直線・二重直線型の二成分]
+\label{thm:product-doubleline-hamiltonian-components}
+$\deg P\le3$、$\beta\in\CC$、$X,Y\in\mathfrak h_{\mathrm{dl}}$ とし、
+\begin{equation}\label{eq:product-doubleline-hamiltonian-family}
+ \Pi=P(a)\partial_a\wedge\partial_b
+      +\partial_b\wedge(X+aY)
+      +\beta c\partial_c\wedge\partial_d
+\end{equation}
+と置く。この十一次元線型族は全て大域Poisson構造である。
+その $G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ 掃引閉包を
+$\mathcal N_x^{\mathrm{dl}}$、因子交換したものを
+$\mathcal N_y^{\mathrm{dl}}$ とする。
+両者は全Poisson概型の相異なる十七次元被約既約成分であり、
+既出成分とも異なる。一般混合階数は二、一般Poisson階数は四である。
+一般第一純粋零曲線は相異なる共点三直線、第二純粋零曲線は二重直線と別線であり、
+交換成分ではこの順序が入れ替わる。
+
+両成分のある稠密開部分の各閉点 $\pi$ において、
+全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-doubleline-hamiltonian-double-ring}
+ \widehat{\OO}_{\Pois,\pi}
+ \simeq \CC[[t_1,\ldots,t_{17},z]]/(z^2)
+\end{equation}
+である。この主張は一般点での全局所環を決定するものであり、
+特殊点における他成分との交叉は含めない。
+\end{theorem}
+
+\begin{proof}[十七次元の滑らかな掃引族]
+$\partial_b,a\partial_b$ は可換で点ごとの外積が零であり、
+いずれも $P(a)\partial_a\wedge\partial_b$ を保存する。
+$X,Y$ は第二純粋成分を保存するので、
+式\eqref{eq:product-doubleline-hamiltonian-family}の全Jacobi条件が成立する。
+$[X,Y]=0$ は要求しない。
+Pfaffianは $\beta cP(a)$ であり、一般Poisson階数は四である。
+
+点 $p\in\PP_x^2$ に対応する可換放射二平面を $U_p$、
+その不変三次式の四次元空間を $K_p$ とする
+（補題\ref{lem:product-collinear-support}）。
+第二純粋成分が非零で、零因子が $2L+M$、$L\ne M$ である軌道を
+$\mathcal O_{\mathrm{dl}}$ と書く。
+これは五次元の滑らかな既約軌道である。
+実際、$c\partial_c\wedge\partial_d$ の無限小安定化代数は
+上の三次元代数であり、相異なる順序付き二直線と非零の純粋係数を
+動かすことで全軌道を得る。
+
+$B\in\mathcal O_{\mathrm{dl}}$ の安定化代数を $\mathfrak g_B$ とする。
+底 $\PP_x^2\times\mathcal O_{\mathrm{dl}}$ 上で
+\[
+ K_p\oplus(U_p\otimes\mathfrak g_B)
+\]
+は階数十のベクトル束となる。
+第二純粋成分を $B$ とする自然な写像により、その像はPoisson構造を与える。
+混合階数二の開部分では、左混合支持 $U_p$ から $p$ を、
+第二純粋成分から $B$ を正則に回収できる。
+前者は、定数階数の支持写像と、その行列空間の共通像を取る写像で与えられる。
+残る $A$ と混合テンソルもそのまま回収される。
+従ってこの開部分の像 $S$ は滑らかな十七次元局所閉部分多様体である。
+ここで $\dim\PP_x^2+\dim\mathcal O_{\mathrm{dl}}+10=2+5+10=17$ である。
+元の十一次元族で $\beta\ne0$ かつ混合階数二となる開部分は稠密なので、
+その群掃引の閉包は $\overline S=\mathcal N_x^{\mathrm{dl}}$ に一致する。
+三次二変数形式の判別式が非零の開部分では、第一純粋曲線は相異なる共点三直線である。
+\end{proof}
+
+\begin{proof}[普遍的な横断一次変形]
+プライムを $a$ 微分とし、
+\[
+ F=\frac{PP''}{2}-\frac{(P')^2}{3},\qquad
+ Z=\left(P-\frac{aP'}3\right)Y-\frac{P'}3X
+\]
+と置く。式\eqref{eq:product-concurrent-hamiltonian-normal}と同じ式
+\begin{equation}\label{eq:product-doubleline-hamiltonian-normal}
+ \epsilon=-bF\partial_a\wedge\partial_b
+     +\partial_a\wedge Z
+     +b\partial_b\wedge\left(\frac{Z'}2+[X,Y]\right)-X\wedge Y
+\end{equation}
+を用いる。$F$ と $Z$ の $a$ 次数は二以下であり、
+$h(a)\partial_a+(b/2)h'(a)\partial_b$ の射影的大域性から
+$\epsilon$ も大域双ベクトルである。
+
+第二純粋成分を除いた構造については、
+式\eqref{eq:product-extra-tangent}への同じ代入が
+$[\Pi-\beta c\partial_c\wedge\partial_d,\epsilon]=0$ を与える。
+さらに $X,Y,Z,[X,Y]$ は全て $\beta c\partial_c\wedge\partial_d$ を保存する。
+第二因子上の双ベクトル同士のSchouten括弧は次元から零なので、
+\[
+ [\Pi,\epsilon]=0
+\]
+が全十一次元族上で成立する。
+第二純粋成分が非定数であることは、この証明を妨げない。
+検証器はこの恒等式と全パラメーター係数の大域性を直接確認する。
+\end{proof}
+
+\begin{proof}[全Jacobi証明書と一般二重構造]
+次の点を取る。
+\begin{equation}\label{eq:product-doubleline-hamiltonian-point}
+ P=a^3+a+1,\qquad X=c\partial_c,\qquad
+ Y=(c+1)\partial_d,\qquad \beta=1.
+\end{equation}
+六係数表示では
+\[
+ \pi_*=(a^3+a+1,0,0,c,a(c+1),c)
+\]
+である。一変数多項式 $a^3+a+1$ の判別式は $-31$ であり、混合階数は二である。
+$J$ を全八十四方向のJacobi微分、$D$ を固定された十一次元族と
+十六群方向の微分とし、$\delta=6\epsilon|_{\pi_*}$ と置く。
+次の有理数上の厳密階数と整数小行列式を得る。
+\[
+\begin{array}{c|r|r}
+ \text{行列}&\text{有理数上の階数}&\text{小行列式}\bmod101\\\hline
+ J&66&50\\
+ D&17&4\\
+ {[D\mid\delta]}&18&24\\
+ {[J\mid\operatorname{Jac}(\delta)]}&67&37
+\end{array}
+\]
+整数上で $JD=0$ と $J\delta=0$ も成立する。
+従って $\delta$ は実族に横断する一次変形であり、その二次障害は非零である。
+
+これらの非零条件を保つ $S$ の開部分を取る。
+$S$ 上で局所的に $p,B$ の射影座標枠を選び、
+式\eqref{eq:product-doubleline-hamiltonian-normal}をその枠で移すことで
+局所的な普遍一次変形を得る。大域的に $G$ 不変な横断切断は必要ない。
+独立な六十六個のJacobi式が定める滑らかな十八次元空間を $M$ とすると、
+$S\subset M$ は滑らかな超曲面であり、局所的に $z=0$ と書ける。
+残る全Jacobi式のイデアル $I$ は $(z)$ に含まれる。
+普遍一次変形\eqref{eq:product-doubleline-hamiltonian-normal}は
+この開部分の全点で $S$ に横断するので、全接空間は十八次元となる。
+従って残余式の法線一次係数も $S$ 上で零であり、$I\subset(z^2)$ である。
+非零二次障害は、ある残余式が $z^2$ に単元を掛けたものとなることを意味する。
+よって $I=(z^2)$ であり、式\eqref{eq:product-doubleline-hamiltonian-double-ring}を得る。
+特に $\mathcal N_x^{\mathrm{dl}}$ は被約既約成分である。
+因子交換により $\mathcal N_y^{\mathrm{dl}}$ についても同じ結論を得る。
+\end{proof}
+
+\begin{proof}[既出成分および交換成分との相異性]
+既出の十七次元成分の一般混合階数は一、三、四、五、八である。
+本成分の全点は混合階数二以下であり、一般点では正確に二なので、
+これらと一致しない。異なる次元の成分とも一致しない。
+一方、$\mathcal N_x^{\mathrm{dl}}$ の第二純粋三次式は常に
+$\ell^2m$ または零の形であり、これは閉条件である。
+$\mathcal N_y^{\mathrm{dl}}$ の一般第二純粋式は相異なる三直線の積なので、
+二つの成分は相異なる。
+\end{proof}
+
+\paragraph{再現と適用範囲。}
+\nolinkurl{computations/check_product_doubleline_hamiltonian.py}
+は全十一次元族と普遍一次変形、全パラメーター係数の大域性、
+整数包含、上の四つの階数を再生成する。
+\texttt{--certificates} は小行列式の行・列を出力する。
+一般二重構造の証明では、単一点の余剰接方向に加え、
+滑らかな十七次元族全体の普遍横断方向を用いた。
+本定理は一方の純粋曲線が二重直線と別線である全構造の尽性を主張しない。
