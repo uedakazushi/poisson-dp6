@@ -1,0 +1,168 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\section{旗多様体上の明示的Poisson構造}
+\label{sec:flag}
+$x_i$と$y_i$を互いに双対な斉次座標とする。
+$X$上のベクトル場
+\[
+ \begin{split}
+ h_0&=(x_0\partial_{x_0}-x_2\partial_{x_2})
+      -(y_0\partial_{y_0}-y_2\partial_{y_2}),\\
+ h_1&=(x_1\partial_{x_1}-x_2\partial_{x_2})
+      -(y_1\partial_{y_1}-y_2\partial_{y_2})
+ \end{split}
+\]
+は対角Cartanの作用を表す。
+
+\begin{proposition}
+\label{prop:cartan}
+$h_0\wedge h_1$は$X$上のPoisson構造であり、
+incidence因子$F=\Fl(3)$をPoisson部分多様体として保ち、
+$F$に非零のPoisson構造を誘導する。
+\end{proposition}
+\begin{proof}
+両ベクトル場は同一トーラス作用から来るので$[h_0,h_1]=0$である。
+従って
+\[
+ [h_0\wedge h_1,h_0\wedge h_1]
+ =2h_0\wedge h_1\wedge[h_0,h_1]=0.
+\]
+また各$h_i$はincidence多項式
+$f=\sum x_jy_j$を不変にするので$F$に接している。
+従ってその外積も$\wedge^2T_F$に制限される。
+旗多様体上には対角トーラスの二次元自由軌道が存在するので、
+外積は恒等的に零ではない。
+\end{proof}
+
+\begin{remark}
+これはLie代数作用による既知のPoisson構成の基本例であり、
+旗多様体の全Poisson構造の分類ではない。
+一般の$r$-matrixから得る構造との厳密な比較が必要である。
+\end{remark}
+
+
+\subsection{断面空間と超平面切断}
+\begin{theorem}\label{thm:flagsections}
+$H=M|_F$とおくと
+\[
+ h^0(F,\wedge^2T_F)=28,\qquad
+ h^0(F,\wedge^3T_F)=27,\qquad
+ h^0(F,\wedge^2T_F(-H))=1.
+\]
+任意の滑らかな$S=(s=0)\in|H|$について、$S$に接する
+大域双ベクトルの空間は8次元であり、誘導双ベクトルへの写像は
+全射、核は一次元である。全ての$S$上のPoisson構造はpencilにより
+Poisson延長を持つ。ただし他の延長がPoissonかは別問題である。
+\end{theorem}
+\begin{proof}
+随伴公式で$-K_F=2H$。
+$\Omega_X^1(M)$はEuler列とKünnethにより全コホモロジーが消滅し、
+$\Omega_X^1$は$H^1=\CC^2$のみを持つ。
+制限列から$H^0(F,\Omega_X^1(M)|_F)=\CC^2$。
+捩れた余法線列
+$0\to\OO_F\to\Omega_X^1(M)|_F\to\Omega_F^1(H)\to0$
+と$H^1(\OO_F)=0$から$h^0(\Omega_F^1(H))=1$。
+同様に$\Omega_X^1(2M)$は大域断面36次元で高次消滅
+（各因子で$h^0(\Omega_{\PP^2}^1(2))=3$、$h^0(\OO(2))=6$）。
+$\Omega_X^1(M)$の消滅により制限後も36次元。
+余法線列の左端は$\OO_F(H)$で、その大域断面は8次元、
+$H^1(\OO_F(H))=0$なので$h^0(\Omega_F^1(2H))=28$。
+$h^0(\OO_F(2H))=36-9=27$は因子の制限列から従う。
+縮約同型$\wedge^2T_F=\Omega_F^1(2H)$で次元の主張を得る。
+
+三重積の場合と同じpencil構成は$-K_F=2H$および
+$H^1(\OO_F)=0$だけを用いるので、任意の
+$p\in H^0(S,-K_S)=H^0(F,H)/\CC s$にPoisson延長を与える。
+接性を課した双ベクトル空間から$H^0(S,-K_S)$への線形写像の核は
+$H^0(F,\wedge^2T_F(-H))$に$s$を掛けたもの。
+従ってその次元は1、全射性と$h^0(S,-K_S)=7$から
+接性空間の次元は8である。
+\end{proof}
+
+\begin{proposition}\label{prop:flagfiber}
+固定した滑らかな$S$上のPoisson構造$p$のPoisson延長は高々二つである。
+特に$p=0$のPoisson延長は零だけである。
+\end{proposition}
+\begin{proof}
+旗多様体$F=\PP(T^*\PP^2)$には標準接触形式
+$\theta\in H^0(F,\Omega_F^1(H))$がある。
+実際、余接束のtautological形式を射影化した接触直線束は
+随伴公式$-K_F=2H$と接触体積形式から$H$に等しい
+（Picard群は自由）。
+局所的に余接座標で$\theta=du+w\,dv$と書けるため
+$\theta\wedge d\theta$は至る所非零。
+前定理により$\theta$は一次元の断面空間を生成する。
+全ての双ベクトル延長に対応する一形式は
+$\omega=s\,dt-t\,ds+c s\theta$、$c\in\CC$と書ける。
+Frobenius式$\omega\wedge d\omega$は$c$の二次多項式で、
+定数項は零、二次係数は$s^2\theta\wedge d\theta$で非零。
+従って解は高々二つ。$p=0$なら$t=0$を選べ、
+Frobenius式は$c^2s^2\theta\wedge d\theta$なので$c=0$のみ。
+\end{proof}
+
+
+\subsection{滑らかな切断への延長の一意性と非被約ファイバー}
+\label{sec:flag-unique}
+\begin{theorem}\label{thm:flagunique}
+旗多様体の任意の滑らかな偏極超平面切断$S=(s=0)$に対し、
+Poisson構造の延長は集合として一意である。
+固定した$p\in H^0(S,-K_S)$上の延長ファイバーは、通常は被約一点であるが、
+$S$のトーラス不変な反標準双ベクトルの一次元空間上では二重点
+$\operatorname{Spec}\CC[\lambda]/(\lambda^2)$となる（零も含む）。
+\end{theorem}
+\begin{proof}
+$H^0(F,H)$は行列$A$を用いた$s_A=yAx$（scalar行列で割る）で表せる。
+$y x=y A x=0$の交叉が特異となる条件は、ある$\mu$について
+$(A-\mu)x=0,\ y(A-\mu)=0,\ yx=0$となることである。
+これは二つの双一次式の微分の線型従属条件である。
+$A$が相異なる三固有値を持つ場合は起こらない。
+重固有値のJordanブロックが非自明なら、そのブロックの固有ベクトルを
+$\ker(A-\mu)\cap\operatorname{im}(A-\mu)$から選べば左固有ベクトルと直交する。
+半単純で重固有値を持つ場合にも同じ固有空間内で直交する非零の左右固有ベクトルを選べる。
+ゆえに滑らかな場合に限って$A$は相異なる三固有値を持つ。
+対角化と定数の正規化後、密なアフィン座標
+\[
+ x=(1,a,b)^{\mathsf t},\quad y=(-b-ac,c,1)
+\]
+において$s=b+kac$、$k\ne0,1$と書ける。
+接触形式は$\theta=y\,dx=db+c\,da$である。
+$H^0(F,H)$の基底を
+\begin{equation}\label{eq:flag-basis}
+ (f_1,\ldots,f_8)=(b,ac,c,1,-ab-a^2c,a,-b^2-abc,bc)
+\end{equation}
+とする。これは九つの積$x_i y_j$から唯一の線型関係$yx=0$を除いたものである。
+
+命題\ref{prop:flagfiber}の形で延長候補を
+$\omega=s\,dt-t\,ds+\lambda s\theta$と書く。
+体積形式$da\wedge db\wedge dc=\theta\wedge d\theta$に対し、
+直接展開すると
+\[
+ \omega\wedge d\omega
+ =\lambda s\big((D-1)t+\lambda s\big)\,da\wedge db\wedge dc,
+ \qquad D=k a\partial_a+b\partial_b+(1-k)c\partial_c .
+\]
+実際、一次係数を$s$で割ると
+$\theta\wedge ds\wedge dt+(s\,dt-t\,ds)\wedge d\theta$となり、
+その体積係数が$(D-1)t$である。
+基底\eqref{eq:flag-basis}は$D$の固有基底で、その固有値は
+\[
+ 1,\ 1,\ 1-k,\ 0,\ 1+k,\ k,\ 2,\ 2-k
+\]
+である。$k\ne0,1$のため固有値1の空間はちょうど
+$\langle b,ac\rangle$であり、$(D-1)t$は残り六つの基底の張る空間に属する。
+一方$s$は固有値1なので、$\lambda\ne0$で
+$(D-1)t+\lambda s=0$となることはない。
+さらに固定した$t$について、係数イデアルは$\lambda$または$\lambda^2$である。
+具体的に$(D-1)t\ne0$なら独立な$s$と$(D-1)t$の係数から$\lambda=0$、
+$(D-1)t=0$なら$\lambda^2=0$である。
+密なチャートへの制限は大域断面に対して単射なので、これは概型としてのファイバー計算でもある。
+最後に$S$の対角トーラス作用は密な二次元軌道を持ち、
+$H^0(S,-K_S)$の不変部分は境界を零因子とする反標準断面の一次元空間である。
+この不変部分は$H^0(F,H)$の対角成分$\langle b,ac\rangle$を$\CC s$で割ったものに一致する。
+\end{proof}
+
+\begin{remark}
+この非被約ファイバーは固定した$S$への接性を課した制限写像に関するものであり、
+Poisson概型全体またはその成分が一般点で非被約であることを意味しない。
+\end{remark}

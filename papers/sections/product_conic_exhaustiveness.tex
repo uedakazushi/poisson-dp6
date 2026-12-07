@@ -1,0 +1,202 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\subsection{二次曲線と直線を持つ純粋型の全帰属}
+\begin{theorem}[自明モノドロミーの割線付き水平二次曲線の全帰属]
+\label{thm:product-trivial-secant-conic-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と直線の和であり、一般階数四、
+自明射影モノドロミー、滑らかな水平二次曲線と割線を持つPoisson構造は、
+本稿で認定した既約成分の和に属する。
+第一純粋曲線の直線が割線の場合と接線の場合の双方を含み、
+初期ゲージの次数に追加仮定は不要である。
+
+特に割線sourceで残されていた $(u,k,m,n)=(0,3,0,0)$ の十配分は、
+次の通り全て帰属または排除される。
+\[
+\begin{array}{c|c|c|c|c}
+ d&e&l&(d_0,d_+,d_-)&\text{結論}\\\hline
+ 0&2&0&(0,2,4)&\mathcal B_x\\
+ 0&2&0&(0,3,3)&\text{不存在}\\
+ 1&1&0&(1,1,4)&\mathcal V_x\\
+ 1&1&0&(1,2,3)&\mathcal J\\
+ 2&0&0&(2,0,4),(2,1,3),(2,2,2)&\text{因子交換後の対数型}\\
+ 1&2&1&(1,3,3)&\mathcal J\\
+ 2&1&1&(2,2,3)&\mathcal J\\
+ 3&0&3&(3,3,3)&\text{因子交換後の対数型}
+\end{array}
+\]
+定数二次形式の四配分については、既知成分の和への帰属を主張し、
+各配分の実現や最小の帰属先集合を主張するものではない。
+\end{theorem}
+\begin{proof}
+二次曲線に沿う対数型は既証の全分類で処理される。
+接線sourceには定理\ref{thm:product-trivial-tangent-source-secant-conic}を適用する。
+割線sourceの非対数型は、定理\ref{thm:product-trivial-conic-four-inputs}によって
+四つの整数入力へ還元される。
+正指数の二入力と零指数の付値二は、それぞれ
+定理\ref{thm:product-trivial-conic-positive-frames}と
+定理\ref{thm:product-trivial-conic-zero-ktwo}で尽くされる。
+
+残る付値三は命題\ref{prop:product-trivial-conic-zero-kthree-degrees}の十配分に限られる。
+定数直線の二配分は定理\ref{thm:product-trivial-conic-constant-line-exhaustive}、
+定数二次形式の四配分は定理\ref{thm:product-trivial-conic-constant-metric-exhaustive}、
+一次二次形式の三配分は定理\ref{thm:product-trivial-conic-linear-metric-exhaustive}、
+最後の一次直線・二次二次形式は定理\ref{thm:product-trivial-conic-linear-line-exhaustive}による。
+これで表の全場合を尽くした。
+\end{proof}
+
+\begin{theorem}[自明モノドロミーの二重水平線の全帰属]
+\label{thm:product-trivial-double-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と直線の和であり、一般階数四、
+射影モノドロミーが自明、水平残余が二重直線と別線である構造は、
+\[
+ \mathcal Z_{CT}\cup\mathcal W_{1,x}\cup\mathcal A_{MM}\cup\mathcal D_x
+\]
+に属する。第一純粋曲線の直線は割線でも接線でもよい。
+割線sourceでは全て $\mathcal Z_{CT}$ に属する。
+接線sourceの非対数型は、定数重複行の
+式\eqref{eq:product-trivial-double-constant-tangent}と、
+定数単純行の式\eqref{eq:product-trivial-double-constant-simple-family}に尽くされる。
+初期ゲージの次数に追加仮定はない。
+\end{theorem}
+\begin{proof}
+対数型には補題\ref{lem:product-trivial-double-log-normalform}、
+割線sourceには定理\ref{thm:product-trivial-double-secant-exhaustive}を適用する。
+接線sourceの非対数型は命題\ref{prop:product-trivial-double-finite-input}の六次数組に限られる。
+重複行が定数の四組は定理\ref{thm:product-trivial-double-constant-repeated-exhaustive}、
+単純行が定数で重複行が一次の組は
+定理\ref{thm:product-trivial-double-constant-simple}で帰属する。
+両行が一次の組は定理\ref{thm:product-trivial-double-both-linear-exclusion}で存在しない。
+これで全ての型を尽くした。
+\end{proof}
+
+\begin{corollary}[割線sourceの被約水平残余の全帰属]
+\label{cor:product-secant-reduced-residual-exhaustive}
+第一純粋零曲線が滑らかな二次曲線と割線であり、一般階数四、
+一般水平残余三次曲線が被約であるPoisson構造は、全て認定済み成分の和に属する。
+射影モノドロミーの自明性は仮定しない。
+\end{corollary}
+\begin{proof}
+非自明モノドロミーには系\ref{cor:product-conic-line-finite-monodromy-reduction}を適用する。
+自明モノドロミーで被約既約の残余には系\ref{cor:product-integral-residual-exhaustive}、
+相異なる三直線には系\ref{cor:product-trivial-reduced-lines-exhaustive}を適用する。
+残る被約型は滑らかな二次曲線と直線であり、割線は直前の定理、
+接線は定理\ref{thm:product-trivial-tangent-conic-residual-split}で処理される。
+\end{proof}
+
+\begin{theorem}[割線付き二次曲線を純粋成分に持つ全構造の帰属]
+\label{thm:product-secant-pure-exhaustive}
+$\PP^2\times\PP^2$ 上のPoisson構造の一方の純粋成分が非零であり、
+その零因子が滑らかな二次曲線とその割線の和であるとする。
+この構造は本稿で認定した既約成分の和に属する。
+Poisson階数、射影モノドロミー、水平残余の重複度、初期ゲージ次数に追加仮定はない。
+\end{theorem}
+\begin{proof}
+因子交換によって第一純粋成分を指定の型とする。
+一般階数二の場合には系\ref{cor:product-all-ranktwo-membership}を用いる。
+一般階数四では、非自明射影モノドロミーは
+系\ref{cor:product-conic-line-finite-monodromy-reduction}により全帰属する。
+自明型の被約水平残余には系\ref{cor:product-secant-reduced-residual-exhaustive}、
+二重線と別線には定理\ref{thm:product-trivial-double-secant-exhaustive}、
+三重線には定理\ref{thm:product-trivial-triple-line-exhaustive}を適用する。
+これで全ての非零水平三次式の型を尽くした。
+\end{proof}
+
+\begin{corollary}[未分類領域の自明射影モノドロミーへの還元]
+\label{cor:product-conic-line-finite-monodromy-reduction}
+第一純粋成分の零因子が滑らかな二次曲線とその割線または接線である
+一般階数四のPoisson構造を考える。
+二次曲線meridianの射影モノドロミー $[T]$ が自明でなければ、
+その構造は本稿で認定した既約成分のいずれかに属する。
+従って、この純粋曲線型で未分類の構造が存在するなら $[T]=[I]$ に限られる。
+水平残余三次式の重複度と初期ゲージ次数の追加仮定は不要である。
+\end{corollary}
+\begin{proof}
+$T^2$ に複数の異なる固有値があれば、
+系\ref{cor:product-conic-line-multiple-square-eigenvalues}を適用する。
+そうでなければ、射影Jordan型は $I$、$\operatorname{diag}(1,1,-1)$、
+$J_2(1)\oplus1$、$J_3(1)$、$J_2(1)\oplus(-1)$ の五つである。
+最後の三型は、それぞれ系\ref{cor:product-unipotent-J2-exhaustive}、
+定理\ref{thm:product-regular-unipotent-exhaustive}、
+定理\ref{thm:product-signed-jordan-exhaustive}で全帰属を得た。
+位数二型は、割線sourceでは定理\ref{thm:product-order-two-secant-exhaustive}、
+接線sourceでは系\ref{cor:product-order-two-tangent-exhaustive}によって尽くされる。
+従って自明型だけが残る。
+\end{proof}
+
+\begin{theorem}[割線型の位数二モノドロミーの全帰属]
+\label{thm:product-order-two-secant-exhaustive}
+第一純粋曲線が滑らかな二次曲線とその割線の和であり、
+一般階数四、射影モノドロミーが
+$[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
+本稿で認定した既約成分のいずれかに属する。
+水平残余三次式の重複度や、初期有理ゲージの次数に追加仮定は不要である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:product-order-two-residual-types}の五つの型を全て処理する。
+滑らかな二次曲線と割線の水平残余は
+系\ref{cor:product-order-two-smooth-secant-exhaustive}、
+非共点三直線は定理\ref{thm:product-order-two-triangle-exhaustive}による。
+相異なる共点三直線と二重直線・別線は
+定理\ref{thm:product-order-two-secant-concurrent-double-log}によってC-logである。
+三重直線は命題\ref{prop:product-order-two-triple-line-logarithmic}によってC-logである。
+対数型には既証の全分類を適用する。これで全ての場合を尽くした。
+\end{proof}
+
+\begin{theorem}[二次曲線と直線を純粋零曲線に持つ全構造の帰属]
+\label{thm:product-conic-line-pure-exhaustive}
+$\PP^2\times\PP^2$ 上のPoisson構造の少なくとも一方の純粋成分が非零であり、
+その零因子が滑らかな二次曲線と直線の和であるとする。
+この構造は本稿で認定した既約成分の和に属する。
+直線は割線でも接線でもよく、Poisson階数、射影モノドロミー、
+水平残余の重複度、初期ゲージ次数に追加仮定はない。
+\end{theorem}
+\begin{proof}
+因子交換によって第一純粋成分を指定の型とする。
+一般階数二以下は系\ref{cor:product-all-ranktwo-membership}によるので、一般階数四を考える。
+割線sourceは定理\ref{thm:product-secant-pure-exhaustive}で全帰属する。
+非自明射影モノドロミーは
+系\ref{cor:product-conic-line-finite-monodromy-reduction}、
+C-log型は既知の全分類で処理される。
+被約既約な水平残余は系\ref{cor:product-integral-residual-exhaustive}、
+被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
+三重線は定理\ref{thm:product-trivial-triple-line-exhaustive}、
+二重線と別線は定理\ref{thm:product-trivial-double-exhaustive}で全帰属済みである。
+接線sourceの割線付き二次残余には
+定理\ref{thm:product-trivial-secant-conic-exhaustive}を適用する。
+従って残余も接線付き二次曲線に限られる。
+その定数二次形式の場合は定理\ref{thm:product-trivial-tangent-constant-metric}で全帰属する。
+正次数の場合には命題\ref{prop:product-trivial-tangent-residual-finite-input}の十六入力がある。
+一次二次形式の六入力は
+定理\ref{thm:product-trivial-tangent-linear-metric-exhaustive}と
+定理\ref{thm:product-trivial-tangent-linear-determinant-exhaustive}で尽くされる。
+定数水平直線の残り七入力は
+定理\ref{thm:product-tangent-constant-line-odd}、
+定理\ref{thm:product-tangent-constant-line-zero}、
+定理\ref{thm:product-trivial-tangent-constant-line-four-exhaustive}で尽くされ、
+零付値の正常形も定理\ref{thm:product-rankfour-double-components}の成分に属する。
+従って $e+d\le3$ のもとで残るのは
+$(u,e,d)=(0,2,1),(1,2,1),(3,2,1)$ の三入力である。
+これらは定理\ref{thm:product-tangent-quadratic-zero-exhaustive}、
+\ref{thm:product-tangent-quadratic-one-exhaustive}、
+\ref{thm:product-tangent-quadratic-three-exhaustive}によって、
+それぞれ $\mathcal J$、$\mathcal H_x$、不存在となる。
+これで全ての場合を尽くした。
+\end{proof}
+
+\begin{corollary}[未分類構造の純粋三次式の制約]
+\label{cor:product-conic-line-refined-remainder}
+認定済み成分の和に属さないPoisson構造が存在するなら、
+その一般階数は四であり、両方の純粋三次式はそれぞれ
+零または三つの一次式の積である。一次因子の重複を許す。
+従って残る非零純粋零曲線の型は、三角形、相異なる共点三直線、
+二重直線と別線、三重直線の四つである。
+これは残る全入力の実現や、認定済み七十四成分の尽性を主張するものではない。
+\end{corollary}
+\begin{proof}
+階数二以下は系\ref{cor:product-all-ranktwo-membership}で既知成分へ入る。
+非零三次式が被約既約なら定理\ref{thm:product-integral-pure-exhaustive}を適用できる。
+可約三次式が既約二次因子を持てば、複素数体上ではその二次曲線は滑らかなので、
+直前の定理を適用できる。
+残る非零三次式は三つの一次因子の積であり、因子交換により両方に同じ結論を得る。
+\end{proof}

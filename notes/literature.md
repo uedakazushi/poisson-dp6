@@ -1,0 +1,61 @@
+# 先行研究・適用範囲・明示的な比較
+
+2026-12-08 / v0.43。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+
+[ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
+
+## 記録の読み方
+
+このノートの「確認済み」は、記載した版・定理・式を一次資料で確認した範囲を指す。本稿の成分性・尽性・局所概型の文献上の新規性を確定した意味ではない。再編に伴う新規の文献調査は行っていない。[参考文献](../papers/references.bib)と主原稿Introductionを併せて使う。外部研究の固定commitと三重積の独立監査範囲は[模型ノート](models_and_flag.md)に保持する。
+
+## Fl(3)の先行分類と明示反例
+
+Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](https://arxiv.org/abs/2503.14446v3), 2026-07-28, §5.2.1、Theorem 5.7（PDF p.26）はprimitive葉層のR,B,A三成分を記載する。Proposition 5.3はn≥3を仮定する一方、§5.2.1ではn=2へ引用される。続くLemma 5.8とPropositions 5.9–5.11は接する一次元葉層・群作用を仮定しており、安定な有理葉層の分岐を別に処理する必要がある。本稿はこの点を独立に解決した。先行する分類主張と今回の証明を区別し、分類自体の新規性は主張しない。
+
+**代数的可積分な二重対数型がpencilとは限らない。** 本文rem:flag-log-counterexampleの
+ω=4c da−2a dc=γ(3e2∧e5−e1∧e3)、f=a²/cはprimitive、Gaussian rank4、一般ファイバー類(2,1)、r(f)=2。従ってB\Rに属する。Kuster Example 5.6の交叉についての補足記述に対する反例であり、Theorem 5.7そのものの反例ではない。高次元版Proposition 5.4の論証でも、一般葉Zの射影ファイバーとの交叉が葉の一つだけとは限らない点に注意する。
+
+**affine型のnon-Kupka点。** p=([1:0:0],[0:0:1])ではX_A=X_N=0。そのためω_aff=ι_(X_A∧X_N)volは二次以上で消え、ω_aff(p)=dω_aff(p)=0。Example 5.6のnon-Kupka点が無いという文は文字通りには成り立たないが、これだけで成分性・剛性の結論を否定しない。本稿の成分性はJacobi微分21・軌道微分7で直接証明している。両明示例の検算は `check_foliation_examples.py`。
+
+LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
+
+## 四次元積の一次資料と適用範囲
+
+局所格子の入力はCompoint–Corel, *Stable flags, trivializations and regular connections*, Pacific J. Math.263(2)(2013),283–352、DOI10.2140/pjm.2013.263.283。[出版社PDF](https://msp.org/pjm/2013/263-2/pjm-v263-n2-p.pdf)の§4.2、Proposition52・Lemma54（pp.332–333）を確認した。対数格子と留数安定旗の対応、半単純部分と冪零部分それぞれへの安定性は既知入力である。本稿は必要な冪単対数の延長を有限商上のJordan分解から直接証明し、CとLのmeridianがT,T⁻²であることからP²上の一定中心化環へ還元する。そのPoisson分類への適用と全帰属は別の論証であり、新規性の網羅的確認は未了である。
+
+明示Weierstrass行列Mのu=0の場合は既知である。Ishitsuka, *An algorithm to obtain linear determinantal representations of smooth plane cubics over finite fields*, JSIAM Letters8(2016),69–72、DOI10.14495/jsiaml.8.69、[出版元PDF](https://www.jstage.jst.go.jp/article/jsiaml/8/0/8_69/_pdf)、Remark4（pp70–71）にGalinatの表示として掲載される。原式と巻頁・DOIを確認した。余核とηの符号は本稿の列ベクトル規約で直接決め、既知の行列式表示と今回の単純極接続・Jacobi恒等式・全帰属を区別する。
+
+特異既約曲線の線型行列式分解には、Beauville, *Determinantal Hypersurfaces*, Michigan Math. J.48(2000),39–64、[著者PDF](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)、Proposition1.11を用いる。この命題は一般ACM層に対するもので、特異曲線上の線束にも適用できる。非自明次数零線束のH⁰/H¹消滅と、曲線の場合のACM条件を確認した。Proposition3.1の滑らかさを外したと見なすのではない。
+
+直接使う一次資料はPym2018 Proposition 5.14 / Example 5.7、Okumura2020 Theorem 1.2の仮定、FKMM1999 §1.2と2015訂正。Pym・Okumuraの原文と適用範囲は確認済みである。Pymのmonopole例の次元表記は使わず、[モノポール構成](product_elliptic_and_casimir.md#bilinear-divisor)の簡約で四次元の式を直接導出する。Gotoの原論文の書誌はDOI 10.1090/conm/309/05342（2002、Contemporary Mathematics 309、69–84）で確認したが本文は未取得。
+
+関連するcompatible rational brackets：Faybusovich–Gekhtman, Physics Letters A272(4) (2000),236–244, DOI 10.1016/S0375-9601(00)00445-X、arXiv:nlin/0006045, Proposition3.1。k=0はAtiyah–Hitchin括弧。weighted k>0が固定s=0の簡約へ降りることや、今回の追加三方向との同一性は未確認。
+
+対角作用についてはDonin–Gurevich, *Quantum orbits of R-matrix type*, Lett.Math.Phys.35(1995),263–276、DOI10.1007/BF00761298、arXiv:hep-th/9411034v1の§1式(2)、§2 Proposition2を確認。対称余随伴軌道のKKSとr行列のpencilは既知構成。Gurevich–Panyushev, Duke Math.J.73(1994),249–255の [MPI/93-38原稿](https://archive.mpim-bonn.mpg.de/3605/1/preprint_1993_38.pdf) §2式(7)、§3 Theorem1/Proposition3の対称性判定を確認した。Gekhtman–Shapiro–Vainshtein, Moscow Math.J.12(2012),293–312、arXiv:1101.0015v2 Proposition3.1と§5.2は非零修正項を持つr行列とSL3のCremmer–Gervais式を記す。これらの分類を全XのPoisson概型分類に読み替えない。
+
+Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlの一般Pfaffianは二重線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
+
+関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
+
+相対商の入力はBeauville, *Determinantal Hypersurfaces*, Michigan Math.J.48(2000),39–64、DOI10.1307/mmj/1030132707、arXiv:math/9910030v2。[著者版PDF](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)の§§1.5–1.6（最小分解の一意性）、Proposition3.1（次数g−1で切断を持たない直線束と線型行列式表示）、Proposition3.3とRemark3.4（商とY0係数をIにする正規化）を確認した。Picard群による行列式表示の分類は既知。本稿のPoisson成分との同定と混合rank7/8の層別は別途の成果として記すが、文献上の新規性は未確認。
+
+三次接続の行列表示にはBuchweitz–Pavlov, *Moore matrices and Ulrich bundles on an elliptic curve*, Enseign.Math.(2)70(2024),1–24、DOI10.4171/LEM/1018、arXiv:1511.05502を用いる。[出版社版PDF](https://ems.press/content/serial-article-files/47567)のTheorem A=1.3、Remark1.4(b)、Theorem2.3、§§2.4–2.7を一次資料で確認した。Moore行列の全determinantal表示の被覆、次数9の三倍写像、kernel/cokernelの群法則と−2tの座標式は既知入力である。Poisson族Jの全パラメーター恒等式・成分認定・被約既約純粋成分の尽性は本文の追加論証であり、これらの文献上の新規性は未確認である。
+
+**鎖モジュライとの比較。** Hua–Polishchuk, *Bosonization of Feigin–Odesskii Poisson varieties*, [arXiv:2306.14719v1](https://arxiv.org/pdf/2306.14719)、§3.3、Lemma3.10・Corollary3.11（pp.14–16）を確認した。固定した線束の二矢印鎖 $s:L_0\to L_1$, $t:L_1\to L_2$ は、次数差が3,3なら二つの非零Homの射影化がP²×P²になる。しかし同論文の標準括弧はこの場合に零であり、Jではない。以下は原論文の式に対する本研究での直接計算である。$A_i=L_iL_{i-1}^{-1}$ とすると、cotangent/tangentの微分とPoisson chain mapは
+
+\[
+ d_C(\alpha,\beta)=(-s\alpha,s\alpha-t\beta,t\beta),\qquad
+ d_T(c_0,c_1,c_2)=(s(c_0-c_1),t(c_1-c_2)),
+\]
+\[
+ \phi^{-1}(\alpha,\beta)=(s\alpha,s\alpha,t\beta),\qquad
+ \phi^0(b_0,b_1,b_2)=(0,tb_1).
+\]
+
+大域的な写像 $h(b_0,b_1,b_2)=(b_1+b_2,b_1+b_2,b_2)$ は $h d_C=\phi^{-1}$、$d_T h=\phi^0$ を満たす。従ってchain mapは零ホモトピックで、古典的な双ベクトルは零である。この確認は式の代入と独立読解によるもので、計算コードや形式証明器の検証ではない。Corollary3.11の隣接矢印への写像の標的は積Poisson構造である。シフトした対象や高階数束による別の実現は、この排除には含まれない。
+
+同著者の *Shifted Poisson structures and moduli spaces of complexes*, [arXiv:1706.09965v3](https://arxiv.org/pdf/1706.09965)、§4 Theorem4.7と§5 Theorems5.1/5.2も確認した。前者はKronecker複体を通した非可換平面上のsheaf、後者は $\mathbb P\operatorname{Ext}^1(\xi,\mathcal O)$ とFeigin–Odesskii括弧を扱う。これらとJの同定には、具体的なモジュライ問題・安定条件・P²×P²との同型と混合括弧の照合が必要であり、未実施である。刊行版の書誌情報はここでは補わず、確認したarXiv版を `references.bib` に明記する。
+
+CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
+
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。七十四成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。

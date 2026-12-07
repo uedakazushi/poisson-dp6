@@ -1,6 +1,6 @@
 # poisson-dp6 作業指示
 
-2026-12-06 / v0.1。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は [00_research_plan.md](00_research_plan.md) を最初に読み、本ファイル、[notes/research_notes.md](notes/research_notes.md)、必要な論文と検証入力を確認する。
+2026-12-08 / v0.2。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は [00_research_plan.md](00_research_plan.md) と本ファイルを読み、今回扱う課題を選ぶ。[notes/research_notes.md](notes/research_notes.md)、[原稿案内](papers/README.md)、[計算案内](computations/README.md) から必要な主題だけを確認する。ノート・原稿の全通読や全計算の再実行を毎回の再開条件にしない。
 
 この公開repoの `main` が正本。主たる公表用LuaLaTeX原稿は必ず `papers/poisson-dp6.tex` に置く。本文の無い索引では代用しない。独立論文を追加するときは内容による名称と役割をREADME・方針に書く。他研究（特に共同研究nc-birat-3folds）の証明や著者情報を無条件に移管しない。共同研究と判定するにはcollaborator権限等を確認する。
 
@@ -13,6 +13,8 @@
 現行研究一式だけで再開できるよう研究方針、ノート、論文、必要最小限の検算コードと入力、再生成手順を維持する。旧ZIP・履歴文書・キャッシュ・中間出力・Git追跡PDFは置かない。日付・版・記法・文献・入力・ファイル名を整合させる。研究成果と再現可能性を軽量化のために損なわない。
 
 ## 保存・組版・hub更新
+
+READMEと研究方針は短い入口とし、全成分の表や詳細な証明を重複させない。数学的主張と証明は論文、具体入力・着想・障害・例は主題別ノート、実行コマンドと計算依存は計算案内を正本とする。成果は該当する論理単位へ統合し、本文末尾や概要へ経緯順に追記しない。論文の節を移すときは安定したTeXラベルを保持し、ソースへのリンクと案内も更新する。既存検証コードは相互importと証明依存を調べてから整理し、未参照に見えることだけで削除しない。
 
 GitHub管理開始済みのため、区切りごとに追加承諾なく `main` へ通常コミット/pushを行ってよい。長時間なら15–30分程度で区切る。並行変更を保持し、force pushやGitHub Actionsの追加・実行はしない。Libraryへの定常的二重保存・ZIP化は不要。push不能時の緊急保存と明示指示時にLibraryを利用できる。既存Libraryファイルは明示指示なく消さない。
 

@@ -1,0 +1,535 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\section{旗三様体のGaussian支持と成分構成}
+\label{sec:flag-components}
+Gaussian座標の低階数支持から始め、放物型と正則冪零affine型を構成する。
+
+\subsection{Gaussian座標とpencil既約成分}
+\label{sec:flaggauss}
+\begin{theorem}\label{thm:flaggauss}
+$W=H^0(F,H)$とおく。Gaussian写像
+\[
+ \gamma:\wedge^2W\longrightarrow H^0(F,\Omega_F^1(2H)),
+ \quad s\wedge t\longmapsto s\,dt-t\,ds
+\]
+は線型同型である。Poisson概型のJacobi二次式はこの座標において
+27本の線型独立な二次式となる。
+pencil族$\gamma(\{s\wedge t\})$は13次元の既約成分であり、
+その一般点でPoisson概型は滑らかである。
+\end{theorem}
+\begin{proof}
+基底\eqref{eq:flag-basis}を固定し、$g_{ij}=f_i\,df_j-f_j\,df_i$
+を$(i,j)$の辞書式順序で並べる。
+係数三成分を$(a,b,c)$の指数の辞書式昇順に展開し、
+現れる単項式を全列で合併して得た係数行列の階数は28である。
+この計算は付属の\nolinkurl{computations/check_flag.py}の整数係数生成と
+有理数行消去による（以下も同じ）。
+密チャート上の制限が単射で、定理\ref{thm:flagsections}より余域も28次元なので、
+$\gamma$は同型である。
+一形式の係数をベクトル$u$と書くとJacobi式は
+$u\cdot\operatorname{curl}u$である。
+その偏極$u\cdot\operatorname{curl}v+v\cdot\operatorname{curl}u$を
+$g_{ij}$の全ての非順序対（重複を含む）で展開した係数行列の階数は27である。
+大域的な余域$H^0(F,2H)$も27次元である。
+
+非零分解可能二形式の錐は$\Gr(2,8)$上のアフィン錐なので既約で次元13であり、
+その像はFrobenius条件を満たす。成分性を示すため
+\[
+ s=\sum_{i=1}^8 i f_i,\qquad
+ t=2f_1+f_2-f_3+3f_4+2f_6+4f_7-3f_8
+\]
+を取る。$w=\gamma(s\wedge t)$でのJacobi微分の列は
+$w\cdot\operatorname{curl}g_{ij}
++g_{ij}\cdot\operatorname{curl}w$である。
+上記係数順序の行列（添字は0から始める）について、
+行$0,\ldots,14$、列
+\[
+ 0,1,2,3,4,7,8,9,10,13,14,15,18,19,22
+\]
+の15次小行列式は$101$を法として35である。
+従って微分階数は15以上、接空間次元は13以下である。
+13次元の既約錐を含むことから等号であり、
+局所環は正則、錐は一意の通過成分である。
+従ってその錐は既約成分で、一般点で滑らかである。
+\end{proof}
+
+
+\subsection{Pl\"ucker還元と階数四の第二成分}
+\label{sec:flagrectangle}
+$W=H^0(F,H)$を定理\ref{thm:flaggauss}のGaussian座標に用いる。
+\begin{proposition}\label{prop:plucker}
+線型写像
+\[
+ L:\wedge^4W\longrightarrow H^0(F,2H),
+ \quad f_1\wedge f_2\wedge f_3\wedge f_4
+ \longmapsto\sum_{i=1}^4(-1)^{i-1}f_i\,df_1\wedge\cdots
+ \wedge\widehat{df_i}\wedge\cdots\wedge df_4
+\]
+を、$K_F+4H=2H$により定めると、Jacobi方程式は
+\[
+ L(\eta\wedge\eta)=0,\qquad \eta\in\wedge^2W
+\]
+である。$L$は全射で核は43次元である。
+階数四の$\eta$については、その支持四次元空間$E\subset W$
+が定める有理写像$\phi_E:F\dashrightarrow\PP(E^*)$
+の像の次元が高々二であることとPoisson条件が同値である。
+\end{proposition}
+\begin{proof}
+$\gamma(\eta)\wedge d\gamma(\eta)=L(\eta\wedge\eta)$は
+$\eta$の係数の展開から従う。局所自明化を変更しても交代式中で
+遷移関数の微分項が消える。Jacobi二次式は定理\ref{thm:flaggauss}
+により27本線型独立だから$L$は全射で、
+$\binom84-27=43$が核次元である。
+階数四なら$\eta^2$は$\wedge^4 E$の非零生成元である。
+$E$の基底$(g_0,g_1,g_2,g_3)$で$g_0\ne0$の開集合に制限すると
+$L(g_0\wedge\cdots\wedge g_3)=g_0^4
+d(g_1/g_0)\wedge d(g_2/g_0)\wedge d(g_3/g_0)$。
+標数零での微分の階数と超越次数の一致により、
+これが零であることは$\phi_E$の像が三次元でないことに同値である。
+\end{proof}
+
+\begin{theorem}[二つのpencilによる10次元成分]\label{thm:rectangle}
+$U\subset H^0(\PP^2,\OO(1))$と
+$V\subset H^0((\PP^2)^\vee,\OO(1))$を二次元部分空間とする。
+積と制限による$E=U\otimes V\subset W$は四次元である。
+\[
+ \mathcal B=\overline{\bigcup_{U,V}\gamma(\wedge^2(U\otimes V))}
+\]
+は$\Pois(F)$の10次元既約成分であり、一般点で滑らかである。
+一般元のGaussian座標での階数は四であり、
+13次元pencil成分と異なる。
+\end{theorem}
+\begin{proof}
+$W$は九次元の双一次式の空間をincidence式で割ったものである。
+incidence式の行列階数は三である一方、$U\otimes V$の各元の
+行列階数は高々二なので、制限はこの部分空間上単射である。
+$\phi_E$は両因子のpencilを組み合わせた
+$F\dashrightarrow\PP^1\times\PP^1$とSegre写像の合成だから、
+像の次元は高々二である。命題\ref{prop:plucker}により
+$\wedge^2E$の全元がPoissonとなる（階数二の場合はpencil）。
+したがって$\mathcal B$は二つの$\Gr(2,3)$の積上の
+階数六のベクトル束の像の閉包で、既約で次元は高々10である。
+
+次元の下界には次の点での支持空間の微分を用いる。
+$U=\langle x_0,x_1\rangle,\ V=\langle y_1,y_2\rangle$では
+$E=\langle c,1,ac,a\rangle$である。
+$U$の基底を$x_0+p x_2,x_1+q x_2$、
+$V$の基底を$y_1+r y_0,y_2+s y_0$と変形する。
+一次の支持空間変形は基底\eqref{eq:flag-basis}を用いて
+$W/E$への写像として
+\[
+ \begin{array}{c|c}
+ c &p f_8-r f_1\\
+ 1 &(p-s) f_1\\
+ ac&q f_8+r f_5\\
+ a&q f_1+s f_5
+ \end{array}
+\]
+で与えられる（$f_2=ac$は$E$内なので省略）。
+$f_1,f_5,f_8$は$W/E$で線型独立であり、この微分は単射である。
+階数四の$\eta\in\wedge^2E$からはその支持$E$を
+$\eta:W^*\to W$の像として正則に回復できる。
+従って階数四の開集合においてベクトル束から$\wedge^2 W$への
+写像の微分は上記点で単射であり、像の次元は10となる。
+
+最後に$h=(c,1,ac,a)$として
+\[
+ \eta=2h_1\wedge h_2+3h_1\wedge h_3+5h_1\wedge h_4
+ +7h_2\wedge h_3+11h_2\wedge h_4+13h_3\wedge h_4
+\]
+を選ぶ。Pfaffianは$2\cdot13-3\cdot11+5\cdot7=28$である。
+$w=\gamma(\eta)$でのJacobi微分の係数行列を
+定理\ref{thm:flaggauss}と同じ順序で作る。
+行
+$0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,20$、
+列
+$0,1,2,3,4,5,6,9,11,12,14,16,17,20,23,24,25,27$
+の小行列式は101を法として88である。
+付属コードによる整数係数計算と有理数行消去で
+階数18を確認した。従って接空間は10次元であり、
+10次元の既約族を含むことから局所環は正則で、
+$\mathcal B$は唯一の通過成分である。
+$\eta$は階数四だからpencil錐の外にある。
+\end{proof}
+
+\begin{remark}
+命題\ref{prop:plucker}は階数四の全分類を、
+$\Gr(4,W)$上の非優勢な線型射影の分類へ帰着する。
+具体的には$\PP(\ker L)\cap\Gr(4,W)$（Pl\"ucker埋込み）を調べる。
+この支持概型の尽性は定理\ref{thm:flag-support-four}で証明する。
+階数六・八については別の議論が必要である。
+\end{remark}
+
+
+\subsection{階数四の支持概型の完全分類}
+\label{sec:flag-support-four}
+\begin{theorem}\label{thm:flag-support-four}
+命題\ref{prop:plucker}の射影概型
+$Y=\Gr(4,W)\cap\PP(\ker L)$は滑らかで、
+積と制限による射
+\[
+ \Gr(2,3)\times\Gr(2,3)\longrightarrow Y,\qquad (U,V)\longmapsto U\otimes V
+\]
+は同型である。従ってGaussian階数四のPoisson構造は
+全て定理\ref{thm:rectangle}の成分$\mathcal B$に属する。
+Gaussian階数が高々四のPoisson構造は集合として
+pencil成分と$\mathcal B$の和で尽くされる。
+\end{theorem}
+\begin{proof}
+前節の添字$e_0,\ldots,e_7$を用い、
+$T$を対角トーラスとする。零重み空間$C=\langle e_0,e_1\rangle$、
+残りの六根空間は互いに異なる一次元重み空間である。
+従って$T$固定四次元部分空間は
+$C$の部分空間（次元0,1,2）と、根空間の直和からなる。
+以下の計算は整数係数行列式と有理数行消去だけで実行できる
+（付属の\nolinkurl{computations/check_support.py}）。
+
+$L(e_{i_1}\wedge\cdots\wedge e_{i_4})$を基底
+\eqref{eq:flag-basis}の多項式と三つの偏微分からなる
+四行四列の行列式で計算する。
+零重み空間との交叉が零の場合、六根の四元部分集合15個について
+全て非零である。交叉が二次元の場合は
+根の二元部分集合15個のうち
+$(2,4),(3,6),(5,7)$だけが$L=0$である。
+交叉が一次元の場合は、
+根の三元部分集合$I$20個について
+\[
+ u L(e_0\wedge e_I)+v L(e_1\wedge e_I)=0
+\]
+という二変数線型条件を調べる。非零解があるものは次の六つで、
+各解空間は一次元である。
+\[
+\begin{array}{c|c}
+ I &[u:v]\\ \hline
+ (2,3,5)&[0:1]\\
+ (2,3,7)&[1:0]\\
+ (2,6,7)&[1:1]\\
+ (3,4,5)&[1:1]\\
+ (4,5,6)&[1:0]\\
+ (4,6,7)&[0:1]
+\end{array}
+\]
+従って$Y$の$T$固定閉点は九個である。
+これらは両因子で二つずつの座標を選ぶ九通りの矩形
+$U\otimes V$の像にちょうど一致する。
+具体的には前節の行列単位表示で、二つの行と二つの列の
+四行列単位を$\operatorname{Mat}_3/\CC I$へ写したものと
+上の九空間の行簡約形を比較する。
+
+次に各固定点$E$での$Y$の接空間を計算する。
+順序付き基底$u_1,\ldots,u_4$と補空間の基底$v_1,\ldots,v_4$を選ぶ。
+Grassmannianの接空間$\operatorname{Hom}(E,W/E)$からの
+線型方程式の16列は
+\[
+ L(u_1\wedge\cdots\wedge u_{i-1}\wedge v_j
+       \wedge u_{i+1}\wedge\cdots\wedge u_4).
+\]
+各列を多項式の係数ベクトルとして並べた整数係数行列は、
+上記九点全てにおいて有理数上の階数12である。
+従って$\dim T_E Y=16-12=4$である。
+また九個の座標矩形で、積と制限による射の微分を
+各行方向と各列方向の二つずつの変形を用いて計算すると、
+いずれも階数4となる。
+
+矩形族の像$B_4\subset Y$は射影的で既約かつ四次元である
+（上記微分、または定理\ref{thm:rectangle}の証明）。
+各固定点で$B_4$を含むことと接空間次元4により、
+$Y$の局所環は正則で、$B_4$が唯一の通過既約成分である。
+任意の$Y$の既約成分は連結トーラス$T$で不変であり、
+射影的なので$T$固定点を含む。
+ここで用いる固定点存在は、射影表現内の任意の点を
+有限個の重みを区別する一径数部分群で極限を取ると
+一つの重み空間に入ることからも直接従う。
+従って他の既約成分はない。
+さらに$Y$の非正則locusが非空なら閉$T$不変部分集合となり、
+やはり固定点を含むが、九点は全て正則なので矛盾する。
+よって$Y$は滑らかであり、集合としてのみならず概型として
+矩形族の被約像に一致する。
+
+最後に矩形族からの射を$\rho$とする。
+その微分の階数低下locusは閉$T$不変である。
+九個の固定点では階数4なので固定点存在により
+階数低下locusは空である。滑らかな同次元多様体間の射$\rho$は
+従って\'etaleであり、射影性から有限\'etaleとなる。
+$Y$の任意の固定点の上の有限ファイバーは
+連結トーラスの作用により点ごとに固定される。
+九固定点の比較で各ファイバーに固定点は一個しかなく、
+\'etaleなのでそのファイバーは被約一点である。
+$Y$は連結であり、有限\'etale射の次数は1、従って$\rho$は同型である。
+最後の階数分類は命題\ref{prop:plucker}による。
+\end{proof}
+
+\begin{remark}
+この証明の尽性は階数四の支持概型に関するものであり、
+Gaussian階数六・八の全解やPoisson概型全体の非被約構造を決めるものではない。
+固定点を通過する成分を局所環で一意に決めることが、
+単なるトーラス固定点の列挙との本質的な違いである。
+\end{remark}
+
+
+\subsection{階数六の二つの放物型成分}
+\label{sec:flagparabolic}
+基底\eqref{eq:flag-basis}を添字$0,\ldots,7$に改めて
+$e_i=f_{i+1}$とする。$W$は$yMx$によって
+$\operatorname{Mat}_3/\CC I\simeq\mathfrak{sl}_3$と同一視される。
+この順で$e_i$に対応する行列単位の添字は
+\[
+ (2,2),(1,1),(1,0),(2,0),(0,1),(2,1),(0,2),(1,2)
+\]
+である（行列の添字も0から始める）。
+
+\begin{theorem}\label{thm:parabolic}
+$G=\operatorname{PGL}_3$とし、
+\[
+ T_-=\langle e_2\wedge e_3,\ e_1\wedge e_5,\ e_0\wedge e_7\rangle,
+ \qquad
+ T_+=\langle e_4\wedge e_6,\ e_0\wedge e_5,\ e_1\wedge e_7\rangle
+\]
+を$\wedge^2W$の三次元線型部分空間とする。
+$\mathcal P_\pm=\overline{G\cdot T_\pm}$は相異なる8次元の
+Poisson既約成分であり、一般点で滑らか、一般元のGaussian階数は6である。
+階数6の部分における支持空間はそれぞれ平面、直線を安定化する
+極大放物部分代数であり、双対性は二成分を交換する。
+\end{theorem}
+\begin{proof}
+$T_-$の三つの基底二形式は分解可能であり、互いの外積は
+それぞれ添字集合
+\[
+ \{1,2,3,5\},\qquad\{0,2,3,7\},\qquad\{0,1,5,7\}
+\]
+に対応する。これらに対して$L$が零となることは、
+命題\ref{prop:plucker}の四行行列式を基底の多項式で展開して確認できる。
+実際、最初の集合の四断面は$c,1,ac,a$からなる。
+第二と第三の集合についても計算は付属コードに含めた。
+よって$T_-$全体はPoissonである。転置（旗の双対性）で$T_+$へ移る。
+作用とJacobi写像の同変性により$\mathcal P_\pm$はPoisson概型の
+既約閉部分集合である。
+各三つの係数が非零なら、相異なる六つの基底ベクトルの外積の和なので階数6となる。
+
+成分性は次の有限計算で証明する。
+各$T_\pm$の表示順の三基底の係数を$(1,2,3)$とした点$\eta_\pm$で、
+Jacobi微分行列$J_\pm$および作用族$G\times T_\pm$の微分行列$D_\pm$を作る。
+後者の最初の8列は、行列単位$E_{ij}$（$i\ne j$、辞書式順）、
+次に$\operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1)$
+による随伴作用の微分、最後の3列は$T_\pm$の基底である。
+$D_\pm$の行は$\wedge^2W$の辞書式基底、
+$J_\pm$の行は定理\ref{thm:flaggauss}と同じ単項式順である。
+添字は0から始める。次の非零小行列式（法101）が得られる。
+\[
+\begin{array}{c|rr}
+ &J_\pm\ (20\times20)&D_\pm\ (8\times8)\\ \hline
+ -&52&14\\
+ +&66&84
+\end{array}
+\]
+$J_\pm$ の小行列式に用いる行・列の添字は次の通りである。
+\[
+\begin{array}{c|l}
+ J_-\text{ の行}&0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,25,26\\
+ J_-\text{ の列}&0,1,2,3,4,5,7,8,9,11,12,14,16,17,18,19,20,23,24,25\\
+ J_+\text{ の行}&0,2,3,4,5,6,8,9,10,11,12,13,14,15,17,18,20,25,26,28\\
+ J_+\text{ の列}&0,1,2,3,5,6,7,8,9,10,11,13,14,15,16,18,20,21,22,27
+\end{array}
+\]
+$D_-$の行は$0,1,2,6,7,8,10,13$、
+$D_+$の行は$0,2,3,4,7,11,12,23$、
+両者の列は$0,1,2,3,4,6,7,9$である。
+付属コードはこれらの行列を整数で構成し、有理数上で
+$\operatorname{rank}J_\pm=20,\operatorname{rank}D_\pm=8$も再現する。
+従って作用族の像は8次元以上であり、Poisson接空間は8次元以下である。
+等号が成立し、その点の局所環は正則、対応する$\mathcal P_\pm$は
+一意の通過成分である。
+
+最後に、階数6の$T_-$の元の支持は
+$\langle e_0,e_1,e_2,e_3,e_5,e_7\rangle$、
+$T_+$の元の支持は
+$\langle e_0,e_1,e_4,e_5,e_6,e_7\rangle$。
+行列表示ではそれぞれ第一座標を除いた平面と第一座標直線を安定化する
+放物部分代数である。二種類の放物部分代数の集合は
+それぞれ射影的な$\PP^2$型の$G$軌道であり、
+$\Gr(6,W)$内の相異なる閉集合である（直線の安定化群と
+平面の安定化群は内自己同型で共役でない）。
+階数6の開集合上の支持写像は正則であるため、
+$\mathcal P_\pm$の階数6の部分の支持はそれぞれの閉軌道内にある。
+従って二成分は異なる。既存二成分とも階数で区別される。
+\end{proof}
+
+
+
+\subsection{零因子を持つ全構造と放物型成分の幾何}
+\label{sec:flag-divisorial}
+\begin{theorem}\label{thm:flag-divisorial}
+非零のPoisson形式$\omega\in H^0(F,\Omega_F^1(2,2))$が
+余次元一の零点を持つなら、その最大零因子の類は$(0,2)$または$(2,0)$であり、
+それぞれ
+\[
+ \omega=q(y)(s(x)\,dt(x)-t(x)\,ds(x)),\qquad
+ \omega=q(x)(s(y)\,dt(y)-t(y)\,ds(y))
+\]
+と書ける。ここで$s,t$は独立な一次式、$q$は非零二次形式である。
+この二族はそれぞれ$\mathcal P_+,\mathcal P_-$と一致し、
+各被約成分はSegre多様体$\PP^2\times\PP^5$のアフィン錐に同型である。
+Gaussian階数は$2\operatorname{rank}(q)$であり、集合として
+$\mathcal P_+\cap\mathcal P_-=\{0\}$である。
+\end{theorem}
+\begin{proof}
+最大零因子を$D$、その類を$(a,b)$とする。
+両射影の一般の$\PP^1$ファイバーとの交点数から$a,b\ge0$である。
+$\omega$から$D$を除いた形式は$\Omega_F^1(p,q)$の零因子を持たない切断で、
+$(p,q)=(2-a,2-b)$である。
+$\Omega_F^1$のファイバーへの制限は$\OO(-2)\oplus\OO\oplus\OO$なので、
+$p<0$または$q<0$なら切断は零となる。
+$0\le p,q\le2$、$(p,q)\ne(2,2)$について、非零の大域切断があるものは
+\[
+\begin{array}{c|ccc}
+(p,q)&(2,0),(0,2)&(1,1)&(2,1),(1,2)\\\hline
+h^0(\Omega_F^1(p,q))&3&1&9
+\end{array}
+\]
+だけである。この表は相対余接列
+\[
+0\longrightarrow\pr_x^*\Omega_{\PP^2}^1(p)\otimes\OO_F(0,q)
+\longrightarrow\Omega_F^1(p,q)
+\longrightarrow\OO_F(p+1,q-2)\longrightarrow0
+\]
+から得られる。$q=0,1$では右端の大域切断が零である。
+$q=0$にはEuler列を、$q=1$には
+$\pr_{x*}\OO_F(0,1)=Q$、
+$0\to\OO(-1)\to\CC^3\otimes\OO\to Q\to0$
+を使い、$\Omega^1(p)$で捩った列とEuler列から上の数値を得る。
+残りは二つの射影の交換による。
+$(1,1)$の切断は接触形式の倍数なので非零なら可積分でない。
+
+$(2,1)$の全切断は一意な三次行列$B$を用いて
+\[
+ \omega_B=(x\times dx)^{\mathsf t}B y
+\]
+と表せる（この式では$y$を列ベクトルとする）。
+実際、上の計算により
+$H^0(\Omega_{\PP^2}^1(2))\otimes\CC^3\to H^0(\Omega_F^1(2,1))$
+は同型である。
+標準チャートで$v=By$と置くと
+\[
+ \omega_B=(-bv_0+v_2)\,da+(av_0-v_1)\,db,
+\]
+従って直接微分により
+\[
+ \omega_B\wedge d\omega_B
+ =\bigl(x^{\mathsf t}\operatorname{adj}(B)x\bigr)\,
+ da\wedge db\wedge dc.
+\]
+この恒等式は一般の九変数行列で
+\nolinkurl{computations/check_divisorial.py}でも検証する。
+従って可積分性は$\operatorname{adj}(B)$が歪対称であることと同値である。
+三次の歪対称行列の階数は0か2である一方、随伴行列の階数は0,1,3のいずれかなので、
+$\operatorname{adj}(B)=0$、すなわち$\operatorname{rank}B\le1$となる。
+非零なら$B=uv^{\mathsf t}$であり、
+$\omega_B=(v^{\mathsf t}y)u^{\mathsf t}(x\times dx)$は$(0,1)$の零因子を持つ。
+これは残余切断が零因子を持たないことに反する。
+$(1,2)$も双対な議論で排除される。
+従って残余切断の捩れは$(2,0)$または$(0,2)$のみで、
+これらの全非零切断は平面上の一次pencilの形式である。
+その零点は平面の一点、$F$への逆像は余次元二なので、表示した$q=0$が最大零因子となる。
+
+第一の族を考える。水平余接束への単射と積からの制限により
+\[
+ H^0(\PP^2_x,\Omega^1(2))\otimes H^0(\PP^2_y,\OO(2))
+ \lhook\joinrel\longrightarrow H^0(F,\Omega_F^1(2,2))
+\]
+は単射である。制限の核は
+$H^0(\Omega_{\PP^2}^1(1)\boxtimes\OO(1))=0$である。
+従って第一の族は$\CC^3\otimes\CC^6$の分解可能テンソル錐そのもので、
+閉既約八次元、射影化はSegre $\PP^2\times\PP^5$である。
+基底を用いると
+\[
+ \gamma(z_0e_4\wedge e_6+z_1e_0\wedge e_5+z_2e_1\wedge e_7)
+ =(z_0y_0^2-z_1y_2^2+z_2y_1^2)(x_1\,dx_2-x_2\,dx_1)
+\]
+であり、$G$不変性と定理\ref{thm:parabolic}の次元から第一の族は$\mathcal P_+$に等しい。
+第二の族は双対性で$\mathcal P_-$に等しい。
+
+最後に$q(y)=\sum Q_{ij}y_i y_j$、$Q$対称、と書けば
+\[
+ \eta=\sum_{i,j}Q_{ij}(s y_i)\wedge(t y_j),\qquad
+ \gamma(\eta)=q(y)(s\,dt-t\,ds).
+\]
+$\langle s,t\rangle\otimes H^0(\OO_y(1))\to W$は
+incidence式の行列階数が三であることから単射である。
+この六次元支持候補の順序付き基底$(s y_i,t y_i)$で反対称行列は
+$\left(\begin{smallmatrix}0&Q\\-Q&0\end{smallmatrix}\right)$なので、
+Gaussian階数は$2\operatorname{rank}Q$である。
+最大零因子の類$(0,2)$と$(2,0)$は異なるため、二族の非零元は一致しない。
+\end{proof}
+\begin{remark}
+ここで分類したのは複素閉点と被約成分である。
+例えば$(2,1)$のFrobeniusイデアルは
+$\operatorname{adj}(B)+\operatorname{adj}(B)^{\mathsf t}=0$の六式であるが、
+階数一行列$B=\operatorname{diag}(1,0,0)$で接空間次元は六となり、
+五次元の階数一行列多様体の接空間より大きい。
+同じ被約台を持つことをイデアルの一致と読み替えない。
+\end{remark}
+
+\subsection{正則冪零affine作用による七次元成分}
+\label{sec:flag-affine}
+\begin{theorem}\label{thm:flag-affine}
+$A=\operatorname{diag}(1,0,-1)$、$N=E_{01}+E_{12}$ と置く。
+$F$上の基本ベクトル場を$X_A,X_N$とすると、$X_A\wedge X_N$はPoissonである。
+Gaussian座標でその二倍に対応する元は
+\[
+ \eta_A=3e_0\wedge e_4+3e_0\wedge e_7+3e_1\wedge e_7
+          +e_2\wedge e_6-e_5\wedge e_6.
+\]
+$\mathcal A=\overline{\mathrm{PGL}_3\cdot\gamma(\eta_A)}$は
+$\Pois(F)$の七次元既約成分で、表示した軌道上で滑らかである。
+$\eta_A$のGaussian階数は六であり、支持の跡直交補空間は
+$\langle N,N^2\rangle$である。
+この成分は既知のpencil、二重pencilおよび二つの放物型成分と異なる。
+\end{theorem}
+\begin{proof}
+$[A,N]=N$なので$X_A,X_N$の括弧もその張る二次元空間に属する。
+従って$[X_A\wedge X_N,X_A\wedge X_N]=0$である。
+密チャート$x=(1,a,b)^t$, $y=(-b-ac,c,1)$では
+\[
+ X_A=(-a,-2b,-c),\qquad
+ X_N=(b-a^2,-ab,b+ac+c^2)
+\]
+と書ける。体積形式との縮約で
+$\gamma(\eta_A)=2\,\iota_{X_A\wedge X_N}(da\wedge db\wedge dc)$
+となることを、基底\eqref{eq:flag-basis}の多項式から直接確認する。
+$\eta_A$の反対称行列は階数六であり、跡形式のGram行列を$B$として
+$\eta_A B\,\operatorname{coord}(N)=\eta_A B\,\operatorname{coord}(N^2)=0$である。
+二つの行列は独立なので直交補空間はちょうど$\langle N,N^2\rangle$となる。
+
+成分性には定理\ref{thm:parabolic}と同じ順序で
+Jacobi微分行列$J_A$と随伴軌道微分行列$D_A$を用いる。
+前者は28列、後者は$\mathfrak{sl}_3$の8生成元に対応する8列である。
+付属の\nolinkurl{computations/check_affine.py}は有理数上で
+\[
+ \operatorname{rank}J_A=21,\qquad \operatorname{rank}D_A=7,
+ \qquad J_A D_A=0
+\]
+を検証する。さらに次の小行列式は101を法として非零である。
+$J_A$の行
+\[
+ 0,1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,18,22,23,24,26
+\]
+と列
+\[
+ 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20,23
+\]
+による21次小行列式は41、$D_A$の行
+$0,1,3,5,6,14,23$と列$0,1,2,4,5,6,7$による
+7次小行列式は85である。
+従って軌道の次元は七で、Poisson接空間も$28-21=7$次元である。
+局所環は正則であり、軌道の閉包が唯一の通過既約成分となる。
+作用で軌道上の全点に同じ結論が成立する。
+
+階数により$\mathcal R,\mathcal B$と区別できる。
+放物型の階数六支持の直交補は
+$\langle E_{01},E_{02}\rangle$またはその双対に共役であり、
+全ての行列の二乗が零となる。
+一方$N^2\ne0$なので$\langle N,N^2\rangle$はそれらと共役でない。
+放物型支持の軌道はGrassmannian内で閉であるから、
+$\eta_A$は放物型成分の境界の階数六部分にも属さない。
+\end{proof}

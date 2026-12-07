@@ -1,0 +1,97 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\section{旗三様体の非被約構造とトーラス固定部分}
+\label{sec:flag-scheme}
+被約台の分類と全概型の構造を分け、四次Pfaffianの非零冪零類を調べる。
+
+\subsection{三次共変式とPoisson概型の非被約性}
+\label{sec:flag-cubic-obstruction}
+$e_i$は既に定めた順序の跡零行列代表とし、$e^i$を跡形式の双対基底とする。
+$\eta=\sum_{i<j}p_{ij}e_i\wedge e_j$に対して
+\[
+ b(\eta)=\sum_{i<j}p_{ij}[e_i,e_j],\qquad
+ C(\eta)=\sum_{i<j}(-1)^{i+j-1}
+    \operatorname{Pf}(\eta_{\widehat i\widehat j})[e^i,e^j]
+\]
+と置く。添字は$0,\ldots,7$、$\eta_{\widehat i\widehat j}$は二つの行・列を除いた
+六次反対称行列である。
+この$C$は$\eta^3/3!$の体積双対を跡形式で$\wedge^2\mathfrak{sl}_3$へ移し、
+交換子を取った三次共変式である。$\operatorname{Ad}(PGL_3)$が体積を保つので、この構成は同変である。
+$P(\eta)=\operatorname{Pf}(\eta)$とし、Jacobi二次式の同次イデアルを
+$I\subset\CC[p_{ij}]$とする。
+
+\begin{theorem}\label{thm:flag-cubic-reduction}
+上述の基底・体積・Pfaffianの正規化について
+\[
+ 15P(\eta)+\operatorname{tr}\bigl(b(\eta)C(\eta)\bigr)\in I
+ \qquad\text{かつ}\qquad P\notin I
+\]
+が成り立つ。さらに
+\[
+ V(I,C)_{\mathrm{red}}
+ =\mathcal R\cup\mathcal B\cup\mathcal P_-\cup\mathcal P_+\cup\mathcal A.
+\]
+定理\ref{thm:flag-complete}と合わせると、$C$の八つの座標は全て$\sqrt I$に属する。
+特に$P\in\sqrt I\setminus I$である。
+\end{theorem}
+\begin{proof}
+最初の二つの主張は有理数上の有限線型代数で証明する。
+$L$の四行行列式を三変数多項式に展開し、27個の独立Jacobi二次式を選ぶ。
+各式は対角トーラスの重みベクトルである。
+各二次式に重みを相殺する二次単項式を掛けた600列を、
+現れる1397個の四次単項式の係数で並べると、階数は579である。
+$P$の列を加えると階数580となる。
+一方$15P+\operatorname{tr}(bC)$は元の600列の張る空間に属する。
+\nolinkurl{computations/check_cubic_obstruction.py}はこの行列を全て入力から生成し、
+有理数行消去によって264個の非零二次乗数の証明書を得て、
+その多項式の全係数を再照合する。
+$P$は重み零の四次式で、$I$は同次かつトーラス不変だから、
+重み零四次部分に入らないことは$P\notin I$を意味する。
+
+$\eta\in V(I,C)$なら恒等式により$P(\eta)=0$、従って階数は高々六である。
+階数四以下には定理\ref{thm:flag-support-four}を適用する。
+階数六なら$\eta^3$の双対は非零の分解可能二ベクトルで、
+支持の跡直交補空間$K$を張る。
+従って$C(\eta)=0$は$[K,K]=0$と同値であり、
+命題\ref{prop:flag-abelian-kernel}から残る三型で尽くされる。
+逆に五成分上で$C=0$である：階数四以下では$\eta^3=0$、
+放物型の一般点では$K$は可換な冪零根基、affine軌道では$K=\langle N,N^2\rangle$である。
+閉包にも消滅が延長されるので被約閉集合の等式が従う。
+定理\ref{thm:flag-complete}により全Poisson閉点上で$C=0$かつ$P=0$であり、
+Hilbertの零点定理によって最後の根基所属が従う。
+\end{proof}
+\begin{corollary}\label{cor:flag-nonreduced}
+$\Pois(F)$は各既約成分の一般点で滑らかであるが、全体として非被約である。
+四次Pfaffianの剰余類はその座標環の非零冪零元を与える。
+\end{corollary}
+\begin{proof}
+前定理により$P\in\sqrt I\setminus I$であるから、その剰余類は非零かつ冪零である。
+一般点の滑らかさは定理\ref{thm:flag-complete}による。
+ここでは冪零指数や冪零部分の全台を決定していない。
+\end{proof}
+
+\subsection{対角トーラス固定部分の全概型}
+\begin{proposition}\label{prop:torusfixed}
+対角トーラス$T\subset G$について、
+$\Pois(F)^T$は3個の二次元線型空間の被約和である。
+共通部分は一次元直線であり、固定部分にGaussian階数6以上の点はない。
+\end{proposition}
+\begin{proof}
+$W$の重みは零（重複度2）と6根である。
+従って$(\wedge^2W)^T$の元は一意的に
+\[
+ z_0 e_0\wedge e_1+z_1 e_2\wedge e_4+
+ z_2 e_3\wedge e_6+z_3 e_5\wedge e_7
+\]
+と書ける。Gaussian写像で移した一形式のFrobenius係数を展開すると、
+非零係数は$4z_1(z_2-z_3),8z_1z_2,4z_2(z_1+z_3)$
+である（順序を除く）。従って係数イデアルは
+$(z_1z_2,z_1z_3,z_2z_3)$であり、これは
+\[
+ (z_1,z_2)\cap(z_1,z_3)\cap(z_2,z_3)
+\]
+に等しい。各成分では高々二つの基底二形式が非零なので階数は高々4。
+\end{proof}
+この固定部分の計算は全成分の分類ではない。
+特にトーラス極限では階数が下がり得るので、階数8の解を排除しない。

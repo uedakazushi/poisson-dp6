@@ -1,0 +1,703 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\section{旗三様体の葉層と五成分の尽性}
+\label{sec:flag-exhaustiveness}
+接大域場を持つ分岐を処理し、残る安定な葉層を有理第一積分から分類する。
+
+\subsection{可換核を持つ階数六の構造の分類}
+
+$W\simeq\mathfrak{sl}_3$ の同一視と跡形式を用いる。
+$\eta\in\wedge^2W$ の Gaussian 階数が六であるとき、
+その支持を $E=\operatorname{im}(\eta:W^*\to W)$、
+二次元の直交補空間を $K=E^\perp\subset\mathfrak{sl}_3$ とする。
+本節では $[K,K]=0$ という条件を仮定して完全分類を行う。
+後の定理\ref{thm:flag-complete}により、Gaussian階数六のPoisson構造では
+この条件が自動的に満たされることが分かる。
+
+\begin{proposition}[可換核の下での階数六分類]\label{prop:flag-abelian-kernel}
+Gaussian 階数六の Poisson 構造で $[K,K]=0$ を満たすものは、
+次の三種類で尽くされる。
+\begin{enumerate}
+\item 二つの放物型の族：固定した一方の $\mathbf P^2$ の pencil に対し、
+他方の $\mathbf P^2$ 上の非退化二次形式を掛けて得る構造。
+\item $N=E_{01}+E_{12}$ として $K=\langle N,N^2\rangle$ を持つ型。
+この型の全体は定理\ref{thm:flag-affine}の単一の $\mathrm{PGL}_3$ 軌道であり、次元は七である。
+\end{enumerate}
+第一項の二つの型を別々に数え、合計三種類とする。
+\end{proposition}
+
+\begin{proof}
+まず可換な二次元部分空間 $K\subset\mathfrak{sl}_3$ を分類する。
+$K$ が正則元を含めば、その中心化代数と一致する。
+三次正方行列の Jordan 標準形により、共役を除いて次の三型である：
+\[
+ \langle\operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1)\rangle,
+ \quad\langle\operatorname{diag}(1,1,-2),E_{01}\rangle,
+ \quad\langle E_{01}+E_{12},E_{02}\rangle.
+\]
+正則元を含まない場合に非冪零元を含むとすれば、
+その元は、スカラー倍と共役を除いて $\operatorname{diag}(1,1,-2)$ である。
+これと可換な独立な元の二次ブロックが非スカラーならば、
+一般の線型結合が正則となる。二次ブロックがスカラーならば独立性に反する。
+したがって、この場合の $K$ の全元は冪零である。
+可換性による同時三角化の後、
+$K\subset\langle E_{01},E_{12},E_{02}\rangle$ とできる。
+$aE_{01}+bE_{12}+cE_{02}$ の正則性は $ab\ne0$ と同値なので、
+$K$ 上で $a$ または $b$ が恒等的に零である。
+二次元性から、残る型は
+\[
+ K_+=\langle E_{01},E_{02}\rangle,
+ \qquad K_-=\langle E_{10},E_{20}\rangle
+\]
+の二つである。
+
+各型で $E=K^\perp$ の基底 $h_0,\ldots,h_5$ を取り、
+\[
+ \eta=\sum_{0\le i<j\le5}z_{ij}h_i\wedge h_j
+\]
+と書く。以下では $z_0,\ldots,z_{14}$ は添字対 $(i,j)$ の辞書式順序を表す。
+対応する反対称六次行列の Pfaffian を $P$、
+$\gamma(\eta)\wedge d\gamma(\eta)$ の係数イデアルを $I$ とする。
+有理数上の有限多項式計算により、最初の二型では $P\in I$ である。
+したがって、これらの支持には階数六の解が存在しない。
+用いる多項式、基底、Gr\"obner 基底の剰余検査は
+\nolinkurl{computations/check_rank6_supports.py} にすべて明示する。
+
+$K_+$ については
+\[
+ E=\langle e_0,e_1,e_4,e_5,e_6,e_7\rangle
+\]
+をこの順序で取る。計算はまず
+\[
+Pz_i\in I\quad(i=3,4,5,6,9,14),\qquad
+P(z_0+z_{13}),\ P(z_1+z_{12}),\ P(z_7-z_{11})\in I
+\]
+を与える。従って $P\ne0$ の開集合ではこれらの六座標は零である。
+残る九変数の方程式は
+\begin{align*}
+ (z_0+z_{13})z_{10}-z_1z_7-z_{11}z_{12}&=0,\\
+ z_0z_{11}-(z_1+z_{12})z_8+z_{13}z_7&=0,\\
+ z_0z_{12}-z_1z_{13}+z_2(z_{11}-z_7)&=0.
+\end{align*}
+これらに $tP-1$ を加えたイデアルは、
+\[
+ z_0+z_{13}=z_1+z_{12}=z_7-z_{11}=0,\qquad tP-1=0
+\]
+で生成されるイデアルに等しい。
+このイデアル等式も有理数上の Gr\"obner 基底の一致で検証する。
+よって $P\ne0$ の解は六次元線型空間の開集合である。
+
+この線型空間は幾何的に簡単に記述できる。
+$x=(1,a,b)^t$、$y=(-b-ac,c,1)$、
+$\alpha=x_1\,dx_2-x_2\,dx_1=a\,db-b\,da$ とおくと
+\[
+ \gamma(\eta)=q(y)\alpha,
+\]
+ただし
+\[
+ q(y)=z_{10}y_0^2+z_8y_1^2-z_2y_2^2
+       +2z_{11}y_0y_1+2z_{12}y_0y_2+2z_{13}y_1y_2.
+\]
+さらに
+\[
+ P=-\det\begin{pmatrix}
+ z_{10}&z_{11}&z_{12}\\
+ z_{11}&z_8&z_{13}\\
+ z_{12}&z_{13}&-z_2
+ \end{pmatrix}.
+\]
+従って階数六の条件は $q$ の非退化性に等しい。
+転置が $K_+$ と $K_-$ を交換するので、他方の放物型も得られる。
+固定 pencil を保つ群の作用で $q$ を対角化できることを使う場合、
+$q$ が非退化で、pencil に対応する点での値が非零である稠密開集合に限定すれば十分である。
+平方完成でこの対角化が得られ、その閉包は六次元空間全体である。
+
+最後に $K=\langle N,N^2\rangle$ では
+\[
+ (h_0,\ldots,h_5)=(e_0,e_1,e_4,e_5-e_2,e_6,e_7)
+\]
+と取る。係数計算から
+\[
+ P\equiv3z_{12}(z_{12}z_8-z_{13}z_7+z_{14}z_6)\pmod I.
+\]
+従って階数六なら $z_{12}\ne0$ である。
+スカラー倍で $z_{12}=1$ に正規化し、
+$p=z_8-z_{13}z_7+z_{14}z_6$ を逆にしたイデアルを計算すると、
+すべての解は一意的に
+\begin{gather*}
+ z_0=z_2=z_5=z_6=z_9=z_{13}=0,\qquad
+ z_1=z_4=z_8=-3,\\
+ z_3=2u,\quad z_7=u,\quad z_{11}=3u,\quad
+ z_{10}=-2u^2-v,\quad z_{12}=1,\quad z_{14}=v
+\end{gather*}
+と書ける。ここで $(u,v)\in\mathbf A^2$ は任意で、$P=-9$ である。
+この解の網羅性は $tp-1$ を加えたイデアルの等式で確認しており、
+有理点の探索結果から複素点へ推測したものではない。
+
+$u=v=0$ の元を $\eta_0=-\eta_A$ とする。
+$g=I+sE_{01}+rE_{02}$ による共役は、
+$\eta_0$ を上式の $(u,v)=(-s,-4r)$ の元へ送る。
+また $\operatorname{diag}(t,1,t^{-1})$ は $\eta_0$ を $t\eta_0$ に送る。
+これにより固定支持上の階数六の全解が一つの正規化群軌道である。
+$K$ の正規化群は、三次元の上三角冪単群と、
+対角成分が等比数列となる一次元トーラスからなり、次元四である。
+従って支持の軌道は四次元、支持を固定した解は三次元で、
+全体は七次元の単一 $\mathrm{PGL}_3$ 軌道となる。
+\end{proof}
+
+\begin{remark}
+上の有限計算は四つの固定支持に関するイデアル等式を有理数上で確認し、
+転置で第五の支持を扱う。階数六を表す $P\ne0$ の局所化を明示しているため、
+各支持上の複素解をすべて扱う。一方、一般の二次元核の可換性、
+Gaussian 階数八の不存在、Poisson 概型全体の被約性はこの命題の帰結ではない。
+\end{remark}
+
+\subsection{非正則な大域ベクトル場に接する構造}
+
+\begin{proposition}\label{prop:flag-nonregular-tangent}
+非零な $A\in\mathfrak{sl}_3$ が非正則であり、
+対応する大域ベクトル場 $X_A$ と Poisson 構造の捩れ一形式 $\omega$ が
+$\iota_{X_A}\omega=0$ を満たすとする。
+このとき Gaussian 階数は高々六である。
+階数六ならば Gaussian 核は可換であり、
+二つの放物型または七次元の正則冪零affine型のいずれかに属する。
+特に、この条件を満たす構造は、既に構成した五成分の和集合に属する。
+\end{proposition}
+
+\begin{proof}
+非零な非正則元の Jordan 標準形は、スカラー倍と共役を除いて
+\[
+ A_s=\operatorname{diag}(1,1,-2),\qquad A_n=E_{01}
+\]
+の二つである。標準座標では、それぞれ
+\[
+ X_s=-3b\frac{\partial}{\partial b}-3c\frac{\partial}{\partial c},\qquad
+ X_n=-a^2\frac{\partial}{\partial a}-ab\frac{\partial}{\partial b}
+       +(b+ac)\frac{\partial}{\partial c}
+\]
+となる。
+$\omega=\sum_{i<j}\eta_{ij}\gamma(e_i\wedge e_j)$ と置いて
+$\iota_X\omega=0$ の係数を比較すると、いずれの場合も
+$\wedge^2W$ の十二次元線型部分空間が得られる。
+この部分空間上の Frobenius 係数イデアルを $I_X$ とする。
+$\eta$ の反対称八次行列の Pfaffian を $P_8$、
+添字集合 $J\subset\{0,\ldots,7\}$、$|J|=6$ に対応する
+六次 Pfaffian を $P_J$ と書く。
+
+有理数上の有限計算により、両方の場合に
+$P_8\in I_X$ を得る。
+従って Gaussian 階数八の解は存在しない。
+さらに、$X_s$ の場合には
+\[
+ J_s=\{(0,1,2,3,4,5),\ (0,1,2,4,6,7)\}
+\]
+に属さない二十六個の $J$ について $P_J\in I_{X_s}$ である。
+$X_n$ の場合には
+\begin{align*}
+ J_n&=\{(0,1,3,4,5,6),\ (0,1,4,5,6,7)\},\\
+ J_n'&=\{(0,3,4,5,6,7),\ (1,3,4,5,6,7)\}
+\end{align*}
+と置くと、$J\notin J_n\cup J_n'$ の二十四個について
+$P_J\in I_{X_n}$、$J\in J_n'$ について $P_J^2\in I_{X_n}$ である。
+線型核、係数多項式、各イデアル包含の厳密な剰余検査は
+\nolinkurl{computations/check_tangent_symmetries.py} に収録する。
+二乗に関する包含は複素閉点での消滅を与えるものであり、
+その二つの Pfaffian 自身がイデアルに属するとは主張しない。
+
+階数六ならば $\eta^3\in\wedge^6W$ は非零かつ分解可能であり、
+体積形式と跡形式で双対にした二ベクトルは $\wedge^2K$ を張る。
+非零重み基底の跡双対は
+\[
+ e^2=E_{01},\quad e^3=E_{02},\quad e^5=E_{12},\quad
+ e^6=E_{20},\quad e^7=E_{21}.
+\]
+従って半単純の場合、$\wedge^2K$ は
+\[
+ \lambda E_{20}\wedge E_{21}+\mu E_{02}\wedge E_{12}
+\]
+で生成される。分解可能性より $\lambda\mu=0$ なので、
+$K$ は二種類の冪零根基のいずれかである。
+最小冪零の場合には
+\[
+ K=\langle E_{01},uE_{21}+vE_{02}\rangle,
+ \qquad(u,v)\ne(0,0)
+\]
+となる。この空間は可換であり、
+$(uE_{21}+vE_{02})^2=uvE_{01}$ だから、
+$uv\ne0$ ならば正則冪零元の中心化代数、
+$uv=0$ ならば二種類の冪零根基のいずれかである。
+命題\ref{prop:flag-abelian-kernel}を適用すれば階数六の主張を得る。
+階数四以下には既に証明した完全分類を適用する。
+\end{proof}
+
+
+\subsection{接ベクトル場と安定な有理葉層への還元}
+\label{sec:flag-foliation-reduction}
+零因子を持たないPoisson形式をここでは\emph{primitive}と呼ぶ。
+その飽和葉層を$\mathcal F$とすると、$\det T\mathcal F=\OO_F$である。
+以下の安定性は$H=\OO_F(1,1)$に関する傾斜安定性を意味する。
+
+\begin{lemma}\label{lem:flag-semistability}
+primitiveなPoisson葉層の接層は半安定である。
+厳密に半安定なら、葉層に接する非零大域ベクトル場が存在する。
+\end{lemma}
+\begin{proof}
+接触分布は二つの射影の垂直接束の直和なので、
+\[
+ 0\longrightarrow\OO_F(2,-1)\oplus\OO_F(-1,2)
+ \longrightarrow T_F\longrightarrow\OO_F(1,1)\longrightarrow0.
+\]
+$c_1(\OO_F(a,b))H^2=3(a+b)$である。
+$a+b>0$を満たす直線束$L=\OO_F(a,b)$から$T_F$への非零写像を考える。
+右端への合成が零なら有効錐から$(a,b)=(2,-1),(-1,2)$の二つだけで、
+写像は対応する垂直接束への定数倍である。
+合成が非零なら$a,b\le1$なので候補は$(1,0),(0,1),(1,1)$だけであるが、
+これらに対して$H^0(T_F\otimes L^{-1})=0$である。
+例えば$L=\OO_F(1,0)$では積への接束・法線列を捩った大域切断写像が
+\[
+ H^0(T_{\PP^2}(-1))=\CC^3\longrightarrow H^0(\OO_F(0,1))=\CC^3,
+ \quad v\longmapsto y(v)
+\]
+という同型になる。他方の積接束の項は対応する射影ファイバー上で負の次数を持ち、
+切断を持たない。$(0,1)$は双対、$(1,1)$は両項とも同じ理由で切断を持たない。
+
+もし$T\mathcal F$が不安定なら、正傾斜の階数一部分層の二重双対から
+$T_F$への写像を余次元二を越えて延長できる。
+上の分類と$T\mathcal F\subset T_F$の飽和性により、いずれかの垂直接束を含む。
+可積分性から葉層は底の$\PP^2$上の葉層の引き戻しとなる。
+局所的には垂直座標$t$について$[\partial_t,V]\in\langle\partial_t,V\rangle$が
+底方向の直線を$t$から独立にすること、全体ではファイバーの連結性を用いる。
+射影は滑らかなので飽和引き戻しの法線直線束も底からの引き戻しであるが、
+$N_{\mathcal F}=\OO_F(2,2)$はその形でない。これは矛盾である。
+
+厳密に半安定な場合は傾斜零の階数一部分層がある。
+二重双対を$L=\OO_F(a,-a)$とすると、上の接触列から$-2\le a\le2$である。
+$a=\pm2$の写像は垂直接束への一次式倍となる。
+$a=1$では接束・法線列の大域切断の核は
+\[
+ H^0(T_F(-1,1))
+ =\ker(\CC^3\otimes\CC^3\longrightarrow\operatorname{Sym}^2\CC^3)
+ \simeq\wedge^2\CC^3.
+\]
+写像は対称積であり、この三次元空間も
+$\OO_F(2,-1)$への$(1,0)$一次式倍に等しい。$a=-1$は双対である。
+これらは$T_F$内で飽和すると正傾斜の垂直接束になるので、半安定性に反する。
+従って$a=0$、$\OO_F\to T\mathcal F$が非零大域ベクトル場を与える。
+\end{proof}
+
+\begin{lemma}\label{lem:flag-lie-action}
+二次元Lie部分代数$\langle A,B\rangle\subset\mathfrak{sl}_3$からの
+作用双ベクトル$X_A\wedge X_B$は
+$\mathcal R\cup\mathcal B\cup\mathcal A$に属する。
+\end{lemma}
+\begin{proof}
+作用写像$\alpha:\wedge^2\mathfrak{sl}_3\to H^0(\wedge^2T_F)$とGaussian同型を比較する。
+$T=\gamma^{-1}\alpha$は同型で、交換子写像
+$b:\wedge^2\mathfrak{sl}_3\to\mathfrak{sl}_3$の核上で$T=-\mathrm{id}$である。
+これは次の完全に明示的な係数検査で証明できる。
+\[
+ X_M=((Mx)_1-a(Mx)_0,\ (Mx)_2-b(Mx)_0,\ -(yM)_1+c(yM)_2)
+\]
+を全八基底行列について作り、28個の$X_{e_i}\times X_{e_j}$を
+28個の$\gamma(e_i\wedge e_j)$で展開して$T$を得る。
+\nolinkurl{computations/check_affine.py}は有理数上で
+\[
+ (T+I)(2T-I)=0,\quad \operatorname{rank}(T+I)=8,
+ \quad\operatorname{rank}b=8,\quad (T+I)(\ker b)=0
+\]
+を検証する。固有値は$-1,1/2$なので$T$は可逆であり、主張が従う。
+従って$[A,B]=0$ならGaussian逆像は$-A\wedge B$で、pencilに属する。
+
+非可換なら基底を取り直して$[A,N]=N$とできる。
+$\operatorname{tr}(N^k)=\operatorname{tr}([A,N^k])/k=0$から$N$は冪零である。
+正則冪零なら$N=E_{01}+E_{12}$と共役でき、
+$A=\operatorname{diag}(1,0,-1)+uN+vN^2$である。
+$uN$は外積に影響せず、$\exp((v/2)N^2)$による共役で$v$を消せるので、
+定理\ref{thm:flag-affine}の軌道に属する。
+階数一冪零なら$N=E_{01}$とし、$uN$を除いた$A$は
+\[
+ A=\begin{pmatrix}t+1&0&v\\0&t&0\\0&w&-2t-1\end{pmatrix}
+\]
+である。直接計算により作用双ベクトルのGaussian逆像は
+\[
+ \frac32(2t+1)e_0\wedge e_4+w e_4\wedge e_5
+       +v e_4\wedge e_6-\frac12e_5\wedge e_6.
+\]
+支持は四次元以下なので、定理\ref{thm:flag-support-four}を適用する。
+基底変更で生じる非零スカラー倍は各族の錐構造に吸収される。
+affine型についても$\operatorname{diag}(t,1,t^{-1})$の共役がそのスカラー倍を実現する。
+\end{proof}
+
+\begin{proposition}\label{prop:flag-tangent-exhaustive}
+非零大域ベクトル場に接するPoisson構造は、五成分
+$\mathcal R,\mathcal B,\mathcal P_-,\mathcal P_+,\mathcal A$の和に属する。
+\end{proposition}
+\begin{proof}
+零因子を持つ場合は定理\ref{thm:flag-divisorial}による。
+primitiveな場合を考え、接するベクトル場を$X_A$とする。
+$A$が非正則なら命題\ref{prop:flag-nonregular-tangent}を使う。
+$A$が正則なら、その不変旗は有限個なので$X_A$の零点は有限である。
+滑らかな三様体上の$X_A$の三成分は零点で正則列となり、Koszul列から
+\[
+ 0\longrightarrow K_F\longrightarrow\Omega_F^2
+ \longrightarrow\ker(\iota_{X_A}:\Omega_F^1\to\OO_F)\longrightarrow0
+\]
+を得る。$-K_F$で捩り、$H^1(\OO_F)=0$を用いれば、
+$\iota_{X_A}\omega=0$を満たす$\omega$はある大域ベクトル場$X_B$によって
+$\pi=X_A\wedge X_B$と書ける。
+これは\cite[Lemma 4.2]{LPT2013}の本状況における直接証明である。
+primitive性により$\OO_F^{\oplus2}\to T\mathcal F$は余次元一で同型である。
+飽和接層$T\mathcal F$は反射層なので、余次元二を越える延長により
+$T\mathcal F\simeq\OO_F^{\oplus2}$となる。
+可積分性から$[X_A,X_B]$はこの接層の大域切断、従って定数係数線型結合である。
+補題\ref{lem:flag-lie-action}を適用すればよい。
+\end{proof}
+
+\begin{proposition}[閉形式の分岐]\label{prop:flag-closed-form}
+primitiveなPoisson葉層が零因子のない閉有理一形式で定義されるなら、
+対応するPoisson構造は$\mathcal R\cup\mathcal B$に属する。
+\end{proposition}
+\begin{proof}
+$H^0(F,\Omega_F^1)=0$なので、\cite[Lemma 2.5]{LPT2013}により
+同じ法線直線束を持つ対数的一形式の族へ変形できる。
+ここで極因子の総類も保つことを確認する。
+元の閉形式を$\alpha=\beta+dg$と書き、$\beta$を対数形式、
+$g=P/Q$、$(Q)=\sum_i(r_i-1)D_i$とする。
+この分解は単連結性と、留数を除いた閉有理形式の完全性による。
+$\alpha$の極因子を$\sum_i r_iD_i$とし、$B$を$\sum_iD_i$の定義切断とすると、
+\[
+ \alpha_t=\beta+\frac1t\,d\log\frac{Q+tP}{Q},\qquad
+ B(Q+tP)\alpha_t\longrightarrow BQ\alpha
+\]
+は$\Omega_F^1(\sum_i r_iD_i)$の正則な切断族である。
+一般の$t\ne0$では$Q+tP$の零因子は被約で、留数は非零、
+primitive性も開条件により保たれる。
+従って一般変形の被約極因子の類は
+$\sum_iD_i+(Q+tP)=\sum_i r_iD_i=(2,2)$である。
+従って、その極因子の総類が$(2,2)$である対数形式を調べればよい。
+各極成分の類$(a_i,b_i)$は非零の有効類であり、非零留数$\lambda_i$は
+$\sum_i\lambda_i(a_i,b_i)=0$を満たす。
+$(2,2)$の有効分割を列挙し、全留数が非零という条件を課すと、
+可能な型は
+\[
+ (1,1)+(1,1),\qquad (1,0)+(0,1)+(1,1),\qquad
+ (1,0)+(1,0)+(0,1)+(0,1)
+\]
+だけである。例えば$(2,0)+(0,1)+(0,1)$では第一の留数が零となり、極にならない。
+二極の場合は$\lambda\,d\log(s/t)$、三極の場合は
+$\lambda\,d\log(x_\ell y_m/s)$であり、いずれも$H$のpencilに属する。
+四極の場合は
+$\lambda\,d\log(x_\ell/x_m)+\mu\,d\log(y_r/y_s)$であり、
+二重pencilの四次元支持に属する。
+$\mathcal R\cup\mathcal B$は閉であるから変形の極限も同じ和に属する。
+$F$は単連結なので、平坦直線束を係数とする場合もその直線束は自明である。
+\end{proof}
+
+\begin{theorem}[残る解の幾何的制約]\label{thm:flag-stable-reduction}
+もし五成分の和の外にPoisson構造が存在するなら、それはprimitiveであり、
+対応する葉層の接層は$H$安定である。
+さらに葉層は有理連結な代数的葉を持ち、既約な一般ファイバーを持つ
+有理第一積分$f:F\dashrightarrow\PP^1$で定義される。
+その可約ファイバーについて
+\[
+ \sum_{t\in\PP^1}
+ \bigl(\#\{f^{-1}(t)\text{の既約成分}\}-1\bigr)\le1.
+\]
+\end{theorem}
+\begin{proof}
+零因子を持つ場合は既に分類済みである。
+補題\ref{lem:flag-semistability}と命題\ref{prop:flag-tangent-exhaustive}から
+五成分外では接層が安定である。
+$K_{\mathcal F}=0$および$c_1(T_F)^2H=4H^3=24>0$なので、
+\cite[Theorem 1.1]{LPT2013}を適用できる。
+同定理の閉形式の分岐は命題\ref{prop:flag-closed-form}で分類済み、
+厳密に半安定な分岐も除かれているので、安定な有理連結葉層の分岐だけが残る。
+代数的葉の商とStein分解で一般ファイバーを既約とでき、
+$F$の有理連結性から商曲線は$\PP^1$である。
+最後の不等式は\cite[Theorem 1.2]{LPT2013}に$\rho(F)=2$を代入したものである。
+\end{proof}
+\begin{remark}
+この最後の分岐には、特殊ファイバーの部分的重複の検討が必要である。
+Picard数一の場合の\cite[Proposition 3.5]{LPT2013}と異なり、
+二成分の可約ファイバー一つが許され、その各成分の重複度は異なり得る。
+同論文Theorem 3.3の「全体が重複するファイバーは高々二つ」だけから、
+$d\log f$の零因子を全て除けるとは言えない。次節で二つの射影を用いてこの問題を解決する。
+\end{remark}
+
+\subsection{射影ファイバー上のガロア被覆と有理第一積分}
+\label{sec:flag-rational-pencils}
+
+以下では
+\[
+ F=\{(x,y)\in\PP^2\times(\PP^2)^*\mid yx=0\},
+ \qquad H=\OO_F(1,1)
+\]
+とし、二つの射影を $\pi_x,\pi_y$ と書く。
+零因子のない非零の可積分形式
+$\omega\in H^0(F,\Omega_F^1(2,2))$ の定める葉層を $\mathcal F$ とする。
+したがって $N_{\mathcal F}=\OO_F(2,2)$ である。
+本節のファイバーは有理写像の定義域におけるファイバーの
+$F$ 内での閉包を、その自然な因子重複度とともに考える。
+
+\begin{lemma}[二つの可換なモノドロミー作用]
+\label{lem:flag-ruling-galois}
+$\mathcal F$ が既約な一般ファイバーを持つ有理第一積分
+$f:F\dashrightarrow\PP^1$ で定義されるとする。
+二つの射影のそれぞれについて、一般ファイバー $\ell\simeq\PP^1$ への制限
+$f|_\ell:\PP^1\longrightarrow\PP^1$ は非定数なガロア被覆である。
+特に、各値の逆像における分岐指数は一様である。
+\end{lemma}
+\begin{proof}
+$\pi=\pi_x$ の場合を証明する。垂直接束は
+$T_{F/\PP^2}=\OO_F(-1,2)$ なので、$\omega$ の垂直方向への制限は
+\[
+ c_x\in H^0(F,\OO_F(3,0))
+       =H^0(\PP^2,\OO_{\PP^2}(3))
+\]
+である。この切断は零でない。実際、零なら一般射影ファイバーが葉層に接する。
+第一積分 $f$ は連結な射影ファイバー上で定数となり、
+底の有理関数を経由する。従って葉層は底の葉層の飽和引き戻しとなるが、
+滑らかな射影の下でその法線直線束は底からの引き戻しであり、
+$N_{\mathcal F}=\OO_F(2,2)$ に反する。
+
+$f$ の不定義集合は余次元二以上なので、その $\pi$ による像は
+$\PP^2$ の真の閉集合である。この像と $\{c_x=0\}$ を除き、必要ならさらに縮めて、
+連結な非空開集合 $B\subset\PP^2$ を取る。
+$Y=\pi^{-1}(B)$ 上で $f$ は正則であり、
+$\omega:T_{Y/B}\longrightarrow N_{\mathcal F}|_Y$ は同型である。
+従って $\omega$ 自身も $Y$ 上で零点を持たない。
+不定義点を除いたので、$f^*\OO_{\PP^1}(1)$は第一積分のpencilの直線束の制限である。
+従って各射影ファイバー上で $f$ は同じ正の次数 $d$ を持ち、
+\[
+ \Phi=(\pi,f):Y\longrightarrow B\times\PP^1
+\]
+は有限写像である。ここでは、$Y\to B$ が固有であることから
+$\Phi$ も固有であり、各ファイバーが有限なので有限性が従う。
+
+局所的に $\PP^1$ の座標 $z$ を選ぶと
+$d(z\circ f)=h\omega$ と書ける。$\omega$ が零点を持たないことから
+$h$ は正則関数である。$\omega$ の垂直制限は可逆なので、
+$\Phi$ の臨界点はちょうど $h=0$、すなわち $df=0$ の点である。
+この臨界集合の各既約成分上で $f$ は定数となる。
+従って有限集合 $S\subset\PP^1$ が存在して、$U=\PP^1\setminus S$ と置くと
+\[
+ E=Y\cap f^{-1}(U)\longrightarrow B\times U
+\]
+は次数 $d$ の有限エタール被覆となる。
+必要なら $S$ に有限個の値を追加し、$t_0\in U$ を一般ファイバーが既約となる値に取る。
+
+基点 $(b_0,t_0)$ の上の $d$ 点へのモノドロミーを考える。
+位相的基本群は
+\[
+ \pi_1(B\times U)=\pi_1(B)\times\pi_1(U)
+\]
+なので、二つの因子の像 $M_B,M_U\subset\mathfrak S_d$ は可換である。
+$\{b_0\}\times U$ の逆像は $\PP^1$ から有限集合を除いた曲線なので連結であり、
+$M_U$ は推移的である。他方、$B\times\{t_0\}$ の逆像は
+$f^{-1}(t_0)$ の非空開集合であるから、一般ファイバーの既約性によって連結であり、
+$M_B$ も推移的である。
+
+可換な二つの推移的置換群の作用は正則である。
+実際、$g\in M_U$ が一点 $a$ を固定すると、任意の点は $h(a)$、$h\in M_B$ と書け、
+$g(h(a))=h(g(a))=h(a)$ なので $g$ は全点を固定する。従って点固定部分群は自明である。
+したがって $M_U$ の位数は $d$ であり、$\ell\setminus f^{-1}(S)\to U$ は正則被覆である。
+正規化によって被覆変換を $\PP^1$ に延長すれば、$f|_\ell$ は ガロア被覆となる。
+ある値の周りの局所モノドロミーは正則群の一元による置換なので、
+その巡回置換の長さはすべて等しく、これが分岐指数の一様性を与える。
+$\pi_y$ についても同様である。
+\end{proof}
+
+\begin{corollary}[ファイバー成分の重複度]
+\label{cor:flag-ruling-uniform}
+上の仮定の下で、同じ $f$-ファイバーの二つの既約成分 $U,V$ の重複度を
+$m,n$ とし、その類を $(a,b),(c,d)$ とする。
+$b,d>0$ ならば $m=n$ であり、$a,c>0$ の場合も $m=n$ である。
+\end{corollary}
+\begin{proof}
+$b,d>0$ ならば $U,V$ はどちらも一般の $\pi_x$-ファイバーと交わる。
+$U,V$の交叉、特異点、底への射影の分岐の像を避けて一般の射影ファイバーを選ぶと、
+これらの交わりは互いに異なる滑らかな点で横断的であり、
+制限写像の分岐指数はそれぞれ $m,n$ である。
+補題\ref{lem:flag-ruling-galois}の一様性から $m=n$ を得る。
+もう一方は双対である。
+\end{proof}
+
+\begin{lemma}[射影からの不変因子の次数]
+\label{lem:flag-invariant-vertical-cubic}
+$\mathcal F$ に不変な既約因子 $U$ の類が $(a,0)$、$a>0$ ならば $a\le3$ である。
+類が $(0,b)$ の場合も $b\le3$ である。
+\end{lemma}
+\begin{proof}
+$H^0(F,\OO_F(a,0))=H^0(\PP^2,\OO_{\PP^2}(a))$ なので、
+$U$ は $\pi_x$ による次数 $a$ の平面曲線の引き戻しである。
+$U$ の一般点では $T_{F/\PP^2}\subset T_U=T\mathcal F$ だから、
+上の非零三次切断 $c_x$ は $U$ 上で消える。
+従って $a\le3$ である。双対の場合も同様である。
+\end{proof}
+
+\begin{proposition}[可約ファイバー数一以下の第一積分]
+\label{prop:flag-rational-stable-pencil}
+$\mathcal F$ が既約な一般ファイバーを持つ有理第一積分
+$f:F\dashrightarrow\PP^1$ で定義され、
+\[
+ r(f)=\sum_{t\in\PP^1}
+   \bigl(\#\{f^{-1}(t)\text{ の既約成分}\}-1\bigr)\le1
+\]
+を満たすとする。このとき一般ファイバーの類は $H$ であり、
+$f$ は $H^0(F,\OO_F(1,1))$ の二次元部分空間による pencil である。
+従って対応する Poisson 構造は $\mathcal R$ に属する。
+特に、$H$-安定で代数的可積分な primitive 葉層はこの結論を満たす。
+\end{proposition}
+\begin{proof}
+一般ファイバーの類を $D\in\operatorname{Pic}(F)=\mathbb Z^2$ とする。
+$f$ を共通因子を持たない $s_0,s_\infty\in H^0(F,\OO_F(D))$ により表示する。
+ファイバー $f^{-1}(t)=\sum_j m_{tj}D_{tj}$ に対して
+\[
+ R=\sum_{t,j}(m_{tj}-1)D_{tj}
+\]
+と置くと、局所式 $f-t=u^{m_{tj}}\cdot\text{unit}$ により
+$s_\infty ds_0-s_0ds_\infty$ の零因子はちょうど $R$ である。
+従って
+\begin{equation}\label{eq:flag-fiber-normal}
+ [N_{\mathcal F}]=2D-R=2H.
+\end{equation}
+以下では有効因子の類を非負整数の対として扱う。
+
+$F$ は $\PP^1$-束 $F\to\PP^2$ なので単連結であり、射影的ゆえ K\"ahler である。
+従って \cite[Theorem 3.3]{LPT2013} により、全成分の重複度の最大公約数が
+二以上であるファイバーは高々二つである。
+ここでいう多重ファイバーは、単に一部の成分が非被約である場合とは区別する。
+また、二つのファイバーが $pA,qB$ と書けるならば、
+一般ファイバーの既約性から $\gcd(p,q)=1$ である。
+実際、$g=\gcd(p,q)>1$ なら $p[A]=q[B]$ と Picard 群の無捩れ性から
+$(p/g)[A]=(q/g)[B]$ が従う。$f$ はある有理関数の $g$ 乗となり、
+その一般ファイバーが可約となってしまう。
+
+まず $r(f)=0$ とする。非被約ファイバーはすべて多重ファイバーなので、
+それらを $0,\infty$ の上に置く。足りない場合は通常のファイバーを選び、
+対応する重複度を一とする。$f^{-1}(0)=pA$、$f^{-1}(\infty)=qB$ と書くと、
+\eqref{eq:flag-fiber-normal}は $2H=A+B$ となる。
+$\gcd(p,q)=1$ と $pA=qB=D$ から、ある非負整数の対 $L$ に対して
+$A=qL$、$B=pL$ と書ける。よって $2H=(p+q)L$。
+両座標が二なので $p+q=2$、従って $p=q=1$、$D=H$ である。
+
+次に $r(f)=1$ とする。唯一の可約ファイバーは二成分を持ち、
+それを $mU+nV$ と書く。その他の非被約ファイバーは既約な多重ファイバー
+$p_iA_i$、$1\le i\le k$、$p_i\ge2$ であり、$k\le2$ である。
+$D=mU+nV=p_iA_i$ と \eqref{eq:flag-fiber-normal} から
+\begin{equation}\label{eq:flag-one-reducible-normal}
+ 2H=U+V+(1-k)D+\sum_{i=1}^k A_i.
+\end{equation}
+
+$k=0$ なら $2H=(m+1)U+(n+1)V$ である。
+各非零有効類の座標和は一以上、$m+1,n+1$ は二以上なので、
+両座標の総和四を比較すると $m=n=1$ であり、
+$U,V$ の座標和はともに一となる。
+従って $\{[U],[V]\}=\{(1,0),(0,1)\}$、$D=H$ を得る。
+
+$k=1$ なら $D=pA=mU+nV$、$2H=U+V+A$ である。
+$A$ の一方の座標が零なら、$D=mU+nV$ により $U,V$ の同じ座標も零となり、
+$2H=U+V+A$ に反する。従って $A\ge H$。
+座標和を比較すると $A=H$、$\{[U],[V]\}=\{(1,0),(0,1)\}$ が従い、
+$D=pH=mU+nV$ から $m=n=p$ となる。
+このとき $f$ は $H$ の pencil の $p$ 乗となり、一般ファイバーの既約性に反する。
+従って $k=1$ は起こらない。
+
+$k=2$ が残る。二つの既約多重ファイバーを $pA,qB$ とする。
+上で示したとおり $p,q\ge2$ は互いに素であり、
+\[
+ D=pA=qB=pqL,\qquad
+ c=1-\frac1p-\frac1q>0
+\]
+と書ける。\eqref{eq:flag-one-reducible-normal}は
+\begin{equation}\label{eq:flag-k2-normal}
+ 2H=U+V-cD
+\end{equation}
+となる。$D$ の一方の座標が零なら $U,V$ の同じ座標も零となり、
+\eqref{eq:flag-k2-normal}に反するので、$L$ の両座標は正である。
+また $\gcd(m,n)>1$ なら $mU+nV$ が第三の多重ファイバーとなるから、
+$\gcd(m,n)=1$ である。
+もし $m=n$ なら $m=n=1$ であり、$D=U+V$ なので
+\[
+ 2H=(1-c)D=(p+q)L
+\]
+となる。しかし $p+q\ge5$ と $L$ の両座標が正であることに反する。
+従って $m\ne n$ である。
+
+系\ref{cor:flag-ruling-uniform}により、$U,V$ の第一座標がともに正であることも、
+第二座標がともに正であることもできない。
+$U,V$ は非零有効類であり、$D=mU+nV$ の両座標は正なので、必要なら交換して
+\[
+ [U]=(a,0),\qquad [V]=(0,b),\qquad a,b>0
+\]
+と書ける。$U,V$ は $f$ のファイバー成分であるから $\mathcal F$ に不変であり、
+補題\ref{lem:flag-invariant-vertical-cubic}から $a,b\le3$ を得る。
+一方、\eqref{eq:flag-k2-normal}の二つの座標は
+\[
+ 2=a(1-cm),\qquad 2=b(1-cn)
+\]
+である。$c,m,n>0$ なので $a>2,b>2$。従って $a=b=3$ であり、
+上の二式は $m=n$ を与える。これは既に示した $m\ne n$ と矛盾する。
+従って $k=2$ も起こらない。
+
+以上よりすべての場合で $D=H$ となる。
+従って $f=[s_0:s_\infty]$ は $H$ の pencil であり、対応する形式は
+$s_\infty ds_0-s_0ds_\infty$ の定数倍である。
+安定な葉層への最後の主張は、$K_{\mathcal F}=0$ と $\rho(F)=2$ に対する
+\cite[Theorem 1.2]{LPT2013}の不等式 $r(f)\le1$ から従う。
+\end{proof}
+
+
+\begin{theorem}[旗三様体の被約Poisson成分の完全分類]
+\label{thm:flag-complete}
+複素数上の$F=\Fl(3)$について、
+\[
+ \Pois(F)_{\mathrm{red}}
+ =\mathcal R\cup\mathcal B\cup\mathcal P_-\cup\mathcal P_+\cup\mathcal A.
+\]
+これらはちょうど五つの相異なる既約成分であり、そのアフィン次元は
+それぞれ$13,10,8,8,7$、一般元のGaussian階数は$2,4,6,6,6$である。
+各成分の一般点で$\Pois(F)$は滑らかである。
+特にGaussian階数八のPoisson構造は存在せず、階数六の解の支持の跡直交補空間は必ず可換である。
+\end{theorem}
+\begin{proof}
+五つの閉族の既約性、成分性、次元、一般点の滑らかさと相異なることは
+定理\ref{thm:flaggauss}、定理\ref{thm:rectangle}、定理\ref{thm:parabolic}、
+定理\ref{thm:flag-affine}で証明済みである。
+零因子を持つ非零解は定理\ref{thm:flag-divisorial}によって$\mathcal P_-\cup\mathcal P_+$に属する。
+五成分の外にprimitiveな解があれば、定理\ref{thm:flag-stable-reduction}により
+$r(f)\le1$を満たす有理第一積分が存在する。
+しかし命題\ref{prop:flag-rational-stable-pencil}によればその解は$\mathcal R$に属し、矛盾する。
+従って五成分は全ての閉点を尽くし、被約概型の等式を得る。
+階数の主張は各族の表示と、行列階数の上界が閉条件であることから従う。
+階数六の支持の跡直交補空間はGrassmann多様体への正則な写像を与え、可換二平面の条件は閉である。
+$\mathcal P_\pm$の一般点では可換な冪零根基、$\mathcal A$の一般点では
+正則冪零元の中心化代数となるので、可換性は各族の階数六部分全体に延長される。
+\end{proof}
+
+\begin{remark}[代数的可積分性とpencil型の区別]
+\label{rem:flag-log-counterexample}
+命題\ref{prop:flag-rational-stable-pencil}の$r(f)\le1$という仮定は不可欠である。
+例えば
+\[
+ \omega=4y_1y_2(x_0\,dx_1-x_1\,dx_0)
+           -2x_0x_1(y_2\,dy_1-y_1\,dy_2)
+\]
+は$F$上のprimitiveな可積分形式であり、第一積分は
+$f=x_1^2y_2/(x_0^2y_1)$である。
+チャート$x=(1,a,b)$、$y=(-b-ac,c,1)$では
+\[
+ \omega=4c\,da-2a\,dc
+       =\gamma(3e_2\wedge e_5-e_1\wedge e_3),\qquad
+ df=\frac{a}{2c^2}\omega.
+\]
+垂直方向への二つの制限はともに非零で、それぞれ$(3,0),(0,3)$の切断である。
+零因子があればこの両切断の共通因子となるが、有効錐$\mathbb N^2$によりそのような因子はない。
+Gaussian階数は四なので$\mathcal B\setminus\mathcal R$に属する。
+一般ファイバーは既約で類が$(2,1)$、$0,\infty$上の二つのファイバーがともに二成分を持ち、
+$r(f)=2$である。
+これは\cite[Example 5.6]{Kuster2026}の、代数的可積分な二重対数型が常に二つの対数成分の交叉に属するという補足記述には反するが、
+同論文Theorem 5.7の三成分分類の反例ではない。
+局所式、階数、第一積分との比例は\nolinkurl{computations/check_foliation_examples.py}で有理数上検算できる。
+\end{remark}

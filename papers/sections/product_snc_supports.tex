@@ -1,0 +1,450 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\subsection{単純正規交叉を持つ log symplectic 構造}
+
+$X=\PP^2_x\times\PP^2_y$ とし、超平面類を $H_x,H_y$ と書く。
+本節では $\pi^2\ne0$ であり、退化因子
+$D=\operatorname{div}(\pi^2)$ が被約な単純正規交叉因子である場合を扱う。
+この条件を SNC log symplectic と呼ぶ。
+平面の被約な SNC 三次曲線には、次の三型がある。
+\[
+ E:\ \text{滑らかな三次曲線},\qquad
+ C:\ \text{滑らかな二次曲線と横断的な直線},\qquad
+ T:\ \text{一般位置の三直線}.
+\]
+ここで $T$ の三直線は一点で交わらない。
+
+\begin{proposition}[退化因子の分離]
+\label{prop:product-snc-divisor}
+SNC log symplectic 構造の退化因子は、一意的に
+\[
+ D=p_x^{-1}(D_x)+p_y^{-1}(D_y)
+\]
+と書ける。$D_x,D_y\subset\PP^2$ はともに上の $E,C,T$ のいずれかの型を持つ
+SNC 三次曲線である。
+\end{proposition}
+\begin{proof}
+$D=\sum_iD_i$ を既約分解し、$[D_i]=a_iH_x+b_iH_y$ と書く。
+有効錐から $a_i,b_i$ は非負整数である。
+\cite[Proposition 5.14]{Pym2018} の一般的な公式は
+\[
+ \operatorname{ch}(T_X)-\operatorname{ch}(\Omega_X^1)
+ =2\sum_i\sinh[D_i]
+\]
+である。この公式の仮定は退化因子が SNC であることであり、Picard 数一や
+因子の次元三以上という仮定はない。
+実際、対数余接束の留数完全列と、その双対の $K$ 群での関係から
+\begin{align*}
+ \operatorname{ch}(\Omega_X^1(\log D))
+  &=\operatorname{ch}(\Omega_X^1)+\sum_i(1-e^{-[D_i]}),\\
+ \operatorname{ch}(T_X(-\log D))
+  &=\operatorname{ch}(T_X)-\sum_i(e^{[D_i]}-1)
+\end{align*}
+を得る。log symplectic 形式による両対数束の同型から上の公式が従う。
+
+$H^*(X,\mathbb Q)=\mathbb Q[H_x,H_y]/(H_x^3,H_y^3)$ であり、Euler 列から
+\[
+ \operatorname{ch}(T_X)-\operatorname{ch}(\Omega_X^1)
+ =3(e^{H_x}-e^{-H_x})+3(e^{H_y}-e^{-H_y})=6H_x+6H_y.
+\]
+従って $H_x^2H_y,H_xH_y^2$ の係数を比較すると
+\[
+ \sum_i a_i^2b_i=0,\qquad \sum_i a_ib_i^2=0
+\]
+となる。非負性から $a_ib_i=0$ が各 $i$ で成り立つ。
+したがって全成分は一方の射影からの引き戻しである。
+$D\sim-K_X=3H_x+3H_y$ なので、二つの底の因子はそれぞれ三次曲線となる。
+積の局所座標で調べれば、$D$ が SNC であることは $D_x,D_y$ がそれぞれ SNC
+であることと同値である。平面三次曲線の次数の分割から三型の列挙を得る。
+\end{proof}
+
+\begin{lemma}[平面三次曲線の対数ベクトル場]
+\label{lem:plane-snc-logfields}
+SNC 三次曲線 $D\subset\PP^2$ に対して
+$\mathfrak g_D=H^0(\PP^2,T_{\PP^2}(-\log D))$ と置くと、
+\[
+ \dim\mathfrak g_E=0,\qquad \dim\mathfrak g_C=1,\qquad
+ \dim\mathfrak g_T=2.
+\]
+これらの Lie 代数は可換であり、$D$ を零因子とする非零平面 Poisson 構造
+$\Pi_D$ を保存する。
+\end{lemma}
+\begin{proof}
+$\mathfrak g_D$ は対 $(\PP^2,D)$ の射影自己同型群の Lie 代数である。
+$E$ が滑らかな三次曲線なら、その正次数三の直線束
+$\OO_E(1)$ を保つ平行移動は有限個である。
+実際、$a\mapsto t_a^*\OO_E(1)\otimes\OO_E(-1)$ は、原点の選択後は
+符号を除いて $E$ の三倍写像である。
+楕円曲線の自己同型群の単位成分は平行移動群なので、偏極を保つ自己同型群は零次元である。
+また非零の射影ベクトル場が滑らかな三次曲線上で恒等的に零になることはない。
+従って $\mathfrak g_E=0$ である。
+
+$C$ の対は射影同値を除いて一意であり、
+同次座標で $D=\{x_1(x_0x_2-x_1^2)=0\}$ とできる。
+二次曲線上の直線との交点二つを保つ自己同型の単位成分は $\CC^*$ なので、
+対の自己同型 Lie 代数は一次元である。
+アフィン座標 $u=x_1/x_0,v=x_2/x_0$ では
+\[
+ \Pi_C=u(v-u^2)\partial_u\wedge\partial_v,
+ \qquad H_C=u\partial_u+2v\partial_v
+\]
+を取れ、$[H_C,\Pi_C]=0$ を直接確認できる。
+
+$T$ も射影同値を除いて一意で、$D=\{x_0x_1x_2=0\}$ とできる。
+自己同型群の単位成分は対角トーラスであり、
+\[
+ \Pi_T=uv\partial_u\wedge\partial_v,
+ \qquad H_1=u\partial_u,\quad H_2=v\partial_v
+\]
+がそれぞれ Poisson 構造と対数 Lie 代数の基底を与える。
+$[H_1,H_2]=[H_1,\Pi_T]=[H_2,\Pi_T]=0$ である。
+\end{proof}
+
+\begin{proposition}[固定した SNC 退化因子に対する全表示]
+\label{prop:product-snc-fixed}
+命題\ref{prop:product-snc-divisor}の $D_x,D_y$ を固定し、
+それぞれを零因子とする非零平面 Poisson 構造 $\Pi_x,\Pi_y$ を選ぶ。
+退化因子が $p_x^{-1}(D_x)+p_y^{-1}(D_y)$ と等しい全ての Poisson 構造は
+\[
+ \pi=a\Pi_x+b\Pi_y+R,
+ \qquad R\in\mathfrak g_{D_x}\otimes\mathfrak g_{D_y}
+\]
+のうち、対数接束上で非退化なものに一致する。
+この表示の全ての双ベクトルは Jacobi 恒等式を満たす。
+$D_x,D_y$ がともに $T$ 型でない場合、非退化条件は $ab\ne0$ である。
+ともに $T$ 型の場合、上の基底によって $R$ を $2\times2$ 行列と同一視すれば、
+条件は $ab-\det R\ne0$ である。
+\end{proposition}
+\begin{proof}
+Poisson 構造は退化因子の各被約既約成分に接する。
+SNC 座標における各係数の可除性から、$\pi$ は
+$\wedge^2T_X(-\log D)$ の大域切断である。
+また $D$ の重複度がすべて一であることから、対数接束上の Pfaffian は消えない。
+積の対数接束は
+\[
+ T_X(-\log D)
+ =p_x^*T_{\PP^2}(-\log D_x)\oplus p_y^*T_{\PP^2}(-\log D_y)
+\]
+と分解する。各平面の対数接束の行列式は
+$\OO_{\PP^2}(3-D_i)=\OO_{\PP^2}$ なので、K\"unneth 分解が上の全表示を与える。
+補題\ref{lem:plane-snc-logfields}により、全ての混合方向が互いに可換で、
+かつ二つの純粋 Poisson 構造を保存する。従って全表示で Jacobi 恒等式が成立する。
+
+少なくとも一方の対数 Lie 代数の次元が一以下なら $R$ は行列階数一以下なので $R^2=0$。
+従って $\pi^2/2=ab\Pi_x\wedge\Pi_y$ であり、条件は $ab\ne0$。
+ともに $T$ 型では $\Pi_x=H_1\wedge H_2$、$\Pi_y=K_1\wedge K_2$ と規格化すると
+\[
+ \pi^2/2=(ab-\det R)H_1\wedge H_2\wedge K_1\wedge K_2
+\]
+となる。
+\end{proof}
+
+\begin{theorem}[SNC 軌跡の閉包]
+\label{thm:product-snc-closure}
+$X$ 上の SNC log symplectic 構造の軌跡の Zariski 閉包は、次の五つの相異なる
+既約閉集合の和であり、これらがその閉包の既約成分を尽くす。
+さらに各集合は全 Poisson 概型の既約成分でもあり、一般点は滑らかである。
+\[
+ \begin{array}{c|c|c}
+ \text{族}&\text{アフィン次元}&\text{一般混合行列階数}\\\hline
+ \mathcal S=\{A+B\}&20&0\\
+ \mathcal Z_{CC}&17&1\\
+ \mathcal Z_{CT}&17&1\\
+ \mathcal Z_{TC}&17&1\\
+ \mathcal Z_{TT}&18&2
+ \end{array}
+\]
+ここで $\mathcal Z_{ij}$ は、前命題の $D_x,D_y$ がそれぞれ $i,j$ 型である族の閉包である。
+SNC 以外の Poisson 構造もこの五成分で尽くされるという主張ではない。
+\end{theorem}
+\begin{proof}
+少なくとも一方の曲線が $E$ 型なら混合部分は零である。
+両方が滑らかな三次曲線となる分離族は $20$ 次元線型空間 $\mathcal S$ の稠密開集合である。
+従って SNC 軌跡の閉包は表示した五族の閉包で覆われる。
+
+$C$ 型の曲線のパラメーター空間は $\mathrm{PGL}_3$ の軌道で、
+次元は $8-1=7$。$T$ 型も一軌道で、次元は $8-2=6$ である。
+各固定曲線対における対数双ベクトルの次元は
+$2+(\dim\mathfrak g_{D_x})(\dim\mathfrak g_{D_y})$ であり、非退化条件は非空開条件である。
+退化因子から曲線対が一意的に回収できるので、パラメーター空間の次元がそのまま族の次元となる。
+従って次元は順に
+\[
+ 7+7+2+1=17,\qquad 7+6+2+2=17,\qquad
+ 6+7+2+2=17,\qquad 6+6+2+4=18
+\]
+である。軌道と定階数の対数切断束の既約性から各族の閉包も既約である。
+
+最後に非包含性を示す。$\pi^2\ne0$ の開集合では、$[\pi^2]$ は
+$\PP H^0(\OO_X(3,3))$ への正則写像を与える。
+五族の像は Segre 埋込みされた
+$\PP H^0(\OO_{\PP^2}(3))\times\PP H^0(\OO_{\PP^2}(3))$ 内にあり、
+そこから二つの曲線を正則に回収できる。
+三直線の積である三次式の軌跡は、三つの双対射影平面の積からの積写像の像なので閉である。
+したがって $\mathcal Z_{TT}$ の閉包で非退化な点の両曲線は三直線の積であり、
+$\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC}$ の一般点を含まない。
+三つの $17$ 次元族も、この同じ閉条件と、どちらの曲線が真の二次曲線を含むかによって相異なる。
+同次元の既約閉集合なので相互に包含しない。
+$\mathcal Z_{TT}$ は次元からこれらに含まれない。
+また $\mathcal S$ は混合部分零という閉条件を満たすが、他の四族は一般点で混合部分が非零である。
+逆向きの包含は次元から不可能である。従って五つが閉包の既約成分を尽くす。
+全 Poisson 概型の成分性と一般点の滑らかさは、
+分離族について定理\ref{thm:separable}、残る四族について次の命題による。
+\end{proof}
+
+
+\begin{proposition}[大域基底と接空間の整数証明書]
+\label{prop:product-certificates}
+定理\ref{thm:product-snc-closure}の四つの混合族は、全 Poisson 概型の
+既約成分であり、一般点は滑らかである。
+\end{proposition}
+\begin{proof}
+以後の有限計算でも用いる基底を固定する。
+第一因子の座標を $(a,b)$ とし、
+\[
+\begin{aligned}
+ V_0&=a\partial_a,&V_1&=b\partial_b,&V_2&=\partial_a,&V_3&=\partial_b,\\
+ V_4&=b\partial_a,&V_5&=a\partial_b,&
+ V_6&=a(a\partial_a+b\partial_b),&
+ V_7&=b(a\partial_a+b\partial_b)
+\end{aligned}
+\]
+とする。第二因子の $(c,d)$ に対する同じ順序の基底を $W_j$ とする。
+双ベクトルの基底は、$a^ib^j\partial_a\wedge\partial_b$ の十個、
+$V_i\wedge W_j$ の六十四個、$c^id^j\partial_c\wedge\partial_d$ の十個の順である。
+三次以下の単項式は $(i,j)$ の辞書式順序とし、$i+j\le3$ を課す。
+三ベクトルの基底は最初の十個と $W_j$ の外積八十個、
+$V_i$ と最後の十個の外積八十個の順である。
+この基底で Jacobi 写像 $\operatorname{Jac}(\pi)=[\pi,\pi]/2$ の
+微分 $J$ は $160\times84$ 整数行列となる。
+
+$T$ 型では $(V_0,V_1,W_0,W_1)$ の全六外積の係数を
+$(2,3,5,7,11,13)$ とした点を取る。Pfaffian は $28abcd$ である。
+$C\times C$ 型では
+\[
+ 2a(b-a^2)\partial_a\wedge\partial_b
+ +3c(d-c^2)\partial_c\wedge\partial_d
+ +5(V_0+2V_1)\wedge(W_0+2W_1)
+\]
+を取る。$T\times C$ 型では純粋第一項を
+$2ab\partial_a\wedge\partial_b$、混合項を
+$(5V_0+7V_1)\wedge(W_0+2W_1)$ に置き換える。
+各正規形の係数方向と $\mathrm{PGL}_3^2$ の十六軌道方向を並べた行列を $D$ とすると、
+整数等式 $JD=0$ と次の非零小行列式が得られる。
+\[
+\begin{array}{c|rr|rr}
+ &\operatorname{rank}J&\operatorname{rank}D&
+  J\text{ の小行列式 mod }101&D\text{ の小行列式 mod }101\\\hline
+ T\times T&66&18&79&71\\
+ C\times C&67&17&62&38\\
+ T\times C&67&17&97&41
+\end{array}
+\]
+$C\times T$ は因子交換で従う。
+小行列式が mod $101$ で非零であることは有理数上の階数の下界を与え、
+$JD=0$ と両階数の和が $84$ であることは上界も与える。
+従って表の階数は有理数上で厳密に成立する。
+族の次元と接空間次元が一致するので各点の局所環は正則であり、成分性を得る。
+
+\nolinkurl{computations/check_product.py} は全基底と全行列を生成し、
+\texttt{--certificates} で小行列式の行・列添字も出力する。
+\texttt{--full-model} は全 $160$ 個の Jacobi 係数二次式を構成し、
+それらの全 $2480$ 非零項を再生成する。
+さらに純粋第一因子変数と混合変数の積への係数行列、
+混合変数と純粋第二因子変数の積への係数行列がそれぞれ階数八十であることを
+非零小行列式で検証する。両者の単項式は重ならないので、全百六十式は一次独立である。
+\end{proof}
+
+\subsection{混合階数二の支持と線形Jacobi方程式}
+\label{sec:product-rank2-supports}
+
+$X=\PP^2_x\times\PP^2_y$ とし、双ベクトルを
+\[
+ \pi=A+R+B,\qquad
+ R=u_1\wedge v_1+u_2\wedge v_2
+\]
+と書く。ここで $A,B$ は各因子の三次形式に対応する双ベクトルであり、
+$u_1,u_2$ および $v_1,v_2$ はそれぞれ一次独立な大域ベクトル場とする。
+$U=\langle u_1,u_2\rangle$, $V=\langle v_1,v_2\rangle$,
+$w_U=u_1\wedge u_2$, $w_V=v_1\wedge v_2$ と置く。
+外積 $w_U,w_V$ は三次形式であり、抽象的な $\wedge^2U,\wedge^2V$ の
+非零元と混同しない。
+
+\begin{proposition}[階数二の正確な判定]
+\label{prop:product-rank2-exact}
+$\pi$ がPoissonであるための必要十分条件は
+\begin{align}
+ \sum_{i=1}^2 (L_{u_i}A)\otimes v_i
+   &=w_U\otimes[v_1,v_2],\label{eq:rank2-left}\\
+ \sum_{i=1}^2 u_i\otimes (L_{v_i}B)
+   &=-[u_1,u_2]\otimes w_V.\label{eq:rank2-right}
+\end{align}
+特に $w_U\ne0$ かつ $w_V\ne0$ なら $U,V$ はともにLie部分代数である。
+$[u_1,u_2]=a_1u_1+a_2u_2$, $[v_1,v_2]=b_1v_1+b_2v_2$ のとき、
+条件は
+\[
+ L_{u_i}A=b_iw_U,\qquad L_{v_i}B=-a_iw_V\quad(i=1,2)
+\]
+という二つの独立な線形問題になる。
+\end{proposition}
+
+\begin{proof}
+$[\pi,\pi]/2$ の $(2,1)$ 成分は
+$-\sum_i(L_{u_i}A)\otimes v_i+w_U\otimes[v_1,v_2]$、
+$(1,2)$ 成分は
+$\sum_i u_i\otimes L_{v_i}B+[u_1,u_2]\otimes w_V$ である。
+第一式を第二因子の $H^0(T)/V$ に、第二式を第一因子の $H^0(T)/U$ に写せば
+Lie部分代数性が従う。逆も同じ二式から直ちに従う。
+\end{proof}
+
+\begin{lemma}[外積が零となる支持の全分類]
+\label{lem:product-collinear-support}
+$\dim U=2$ とする。$\wedge^2U\to H^0(\wedge^2T_{\PP^2})$ が零であることと、
+ある一意な $p\in\PP^2$ に対して
+\[
+ U\subset\mathfrak h_p
+ :=\{\phi(p\otimes\alpha):\alpha\in(\CC^3)^*\}
+ \subset H^0(T_{\PP^2})
+\]
+となることは同値である。ここで $\phi(M)$ は行列 $M$ の誘導する射影ベクトル場で、
+行列のスカラー部分は無視する。
+これらの二平面のパラメータ空間は $\PP^2_p\times\PP^2_\ell$ である。
+対角 $p=\ell$ は
+\[
+ U_p=\{\phi(p\otimes\alpha):\alpha(p)=0\}
+\]
+という可換二平面であり、補集合は全て二次元affine Lie代数である。
+したがって外積が零の二平面自身は必ずLie部分代数である。
+\end{lemma}
+
+\begin{proof}
+評価像 $U\otimes\OO\to T_{\PP^2}$ の飽和を $L$ とすると、
+$L$ は階数一の反射的層、従って $\OO(d)$ である。
+$h^0(L)\ge2$ だから $d\ge1$ であり、Euler列から
+$H^0(T(-d))=0$ ($d\ge2$) なので $d=1$ である。
+$H^0(T(-1))\simeq\CC^3$ より包含 $\OO(1)\to T$ は点 $p$ に対応し、
+その大域切断像が $\mathfrak h_p$ である。
+$p$ は飽和から一意に回復する。
+二平面は $(\CC^3)^*$ の二平面、すなわちその零化点 $\ell$ に対応する。
+行列括弧は
+$[p\alpha,p\beta]=\alpha(p)p\beta-\beta(p)p\alpha$ であり、
+射影ベクトル場の括弧はその負号である。この式から最後の主張が従う。
+\end{proof}
+
+\begin{remark}[符号規約]
+通常のベクトル場括弧に対し
+$[\phi(M),\phi(N)]=-\phi([M,N])$ である。
+三次形式 $F$ 上の $L_{\phi(M)}$ は、$\operatorname{tr}M=0$ のとき
+\[
+ D_MF=\sum_i(Mx)_i\frac{\partial F}{\partial x_i}
+\]
+である。以下の全ての表はこの規約を用いる。
+\end{remark}
+
+外積零の場合も命題\ref{prop:product-rank2-exact}が完全な判定である。
+例えば $w_U=0$ なら $A$ は $U$ の不変三次形式でなければならない。
+$U=U_p$ が可換なら $B$ は $V$ の不変三次形式であり、$V$ のLie性は不要である。
+$U$ がaffine型で $[u_1,u_2]=u_2$ なら
+\[
+ A=0,\qquad L_{v_1}B=0,\qquad L_{v_2}B=-v_1\wedge v_2.
+\]
+$U_p$ の不変三次形式は $p$ からの二変数三次形式の四次元空間であり、
+affine型の不変三次形式は零である。
+実際 $p=e_0$ で可換型は $\langle E_{01},E_{02}\rangle$、
+affine型は $\langle-\operatorname{diag}(2/3,-1/3,-1/3),E_{01}\rangle$ と書ける。
+前者の不変条件は $\partial_{x_0}F=0$、後者ではこれと非零の対角重みが両立しない。
+両支持の外積が零なら、条件は $A\in H^0(\OO(3))^U$,
+$B\in H^0(\OO(3))^V$ だけになる。
+
+この例外は実在する。$U=\langle\phi(E_{01}),\phi(E_{02})\rangle$ とすれば、
+任意の $R\in U\otimes\mathfrak{sl}_3$ は $A=B=0$ としてPoissonである。
+例えば $V=\langle\phi(E_{01}),\phi(E_{12})\rangle$ はLie部分代数ではない。
+
+\paragraph{非零外積を持つLie支持の線形解。}
+以下は支持を固定した際の全解を有限個の型と一つの一変数族へ整理する。
+$u_i=\phi(M_i)$, $w=\det(x,M_1x,M_2x)$ とし、
+\[
+ D_{M_1}F=b_1w,\qquad D_{M_2}F=b_2w
+\tag{$*$}
+\]
+を解く。各表で $K$ は同時不変三次形式の空間である。
+表の $F_0$ に $K$ の任意の元を加えたものが全解であり、記した制約以外はない。
+
+可換で $w\ne0$ の場合は次の四型で尽くされる。
+\[
+\begin{array}{c|c|c|c}
+(M_1,M_2)&\text{制約}&F_0&K\\ \hline
+\text{Cartan基底}&b_1=b_2=0&0&\CC w\\
+(\operatorname{diag}(1,1,-2),E_{01})&b_1=0&-3b_2x_0x_1x_2&\CC w\\
+(E_{01}+E_{12},E_{02})&\text{なし}&
+ -b_1x_1x_2^2+b_2(-x_0x_2^2+\tfrac12x_1^2x_2)&\CC w\\
+(E_{01},E_{21})&\text{なし}&
+ -b_1x_0x_1^2-b_2x_1^2x_2&\CC w
+\end{array}
+\]
+正則元を含む可換二平面はその中心化代数であり、そのJordan型が最初の三行を与える。
+正則元を含まない場合、非零の半単純部分があればその二重固有空間上の
+非スカラー作用との一般線型結合が正則となるので、全元は階数一冪零である。
+階数一行列の二次元線型空間は共通像または共通核を持つ。
+共通像型は既に外積零の場合に扱った。共通核型が最後の行である。
+表自体は三次単項式への作用から得られる。
+特に両支持が可換で外積非零の場合は $A\in\CC w_U$, $B\in\CC w_V$ となる。
+これらはCartan支持の族の閉包に属する。各正則中心化代数は正則半単純中心化代数の極限であり、
+二つの冪零根基も
+$\langle E_{01}+tE_{12},E_{02}\rangle$ とその転置からその閉包に入るためである。
+この最後の主張では極限支持の外積が非零であることを使っている。
+
+非可換の場合は $[u_1,u_2]=u_2$ と規格化し、$M_1=-H$, $M_2=N$ と書く。
+従って行列括弧では $[H,N]=N$ である。
+\[
+\begin{array}{c|c|c|c}
+(H,N)&\text{制約}&F_0&K\\ \hline
+(\operatorname{diag}(1,0,-1),E_{01}+E_{12})&\text{なし}&
+ b_1w+b_2(x_1^3-2x_0x_1x_2)&0\\
+(\operatorname{diag}(t+1,t,-2t-1),E_{01}),\ t\ne-1/3&\text{なし}&
+ b_1w+b_2(3t+1)x_0x_1x_2&K_t\\
+(\operatorname{diag}(1/3,-2/3,1/3)+E_{02},E_{01})&b_2=0&b_1w&\CC x_1x_2^2\\
+(\operatorname{diag}(2/3,-1/3,-1/3)+E_{21},E_{01})&\text{なし}&
+ b_1w-b_2x_0x_1^2&0
+\end{array}
+\]
+ここで
+\[
+ K_t=\begin{cases}
+  \CC x_1^3&t=0,\\
+  \CC x_2^3&t=-1/2,\\
+  \CC x_1x_2^2&t=-2/3,\\
+  0&\text{その他}
+ \end{cases}
+\]
+である。対角型の除外値 $t=-1/3$ は外積零のaffine型である。
+
+型の尽性は次の初等的な議論による。
+$[H,N]=N$ から $\operatorname{tr}(N^k)=0$ なので $N$ は冪零である。
+$N$ が正則なら $H=\operatorname{diag}(1,0,-1)+aN+bN^2$ で、
+基底変更と $N$ の中心化群により $a,b$ を除去できる。
+$N=E_{01}$ なら $H$ は $N$ の倍数を除いて
+\[
+ H=\begin{pmatrix}t+1&0&v\\0&t&0\\0&w&-2t-1\end{pmatrix}
+\]
+である。$v,w$ はそれぞれ $3t+2\ne0$, $3t+1\ne0$ のとき中心化群で除去できる。
+共鳴値の残る非零係数を一に規格化すると表の最後の二行になる。
+三次形式の表は $D_N$ の核と重みから得る。
+対角型では $D_N$ の核が二変数三次形式で、その単項式
+$x_1^{3-k}x_2^k$ の $H$ 重みは $3(1-k)t-k$ である。
+上側Jordan型では $D_NF=b_2w$ の原像が持つ
+$x_0x_1x_2$ 項の $D_H$ 像を不変項で消せず、ちょうど $b_2=0$ が必要となる。
+これで表の例外も尽くされる。
+
+\begin{remark}[この分類の範囲]
+上の表を二つの因子に適用すれば、外積非零の全ての混合階数二支持に対する
+純粋成分 $A,B$ の必要十分条件が得られる。
+第二因子には右辺 $(-a_1,-a_2)$ を用い、基底を変えるときは $R$ の反対側の基底も逆変換する。
+これは支持ごとの全解の記述であって、Poisson概型全体の既約成分の尽性を主張するものではない。
+外積零の側がある場合には、相手側をLie部分代数に限定してはならない。
+\end{remark}
+
+
+線形解表の各等式と解空間次元は
+\nolinkurl{check_product_supports.py} が有理数体または有理関数体上で検証する。
+一変数族の例外が尽くされることは、本文に示した四つの重みから従う。

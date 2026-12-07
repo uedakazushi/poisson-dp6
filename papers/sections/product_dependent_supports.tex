@@ -1,0 +1,140 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\subsection{点ごとに従属な支持と二十二次元の二重成分}
+\label{sec:product-double}
+
+$p\in\PP^2_x$ に対して
+\[
+ U_p=\{p\otimes\alpha\mid \alpha(p)=0\}\subset\mathfrak{sl}_3
+\]
+と置く。ここで $p$ は対応する一次元部分空間も表す。
+$U_p$ は二次元可換 Lie 代数で、その射影ベクトル場は点ごとに一次従属である。
+$U_p$ が保存する平面三次 Poisson 構造全体を $K_p$ と書く。
+
+\begin{theorem}[一般点で二重となる二成分]
+\label{thm:product-double}
+次の二つの集合は $\Pois(X)$ の相異なる二十二次元被約既約成分である。
+\[
+ \mathcal N_x=\{A+R\mid p\in\PP^2_x,\ A\in K_p,
+                 \ R\in U_p\otimes\mathfrak{sl}_{3,y}\},
+ \qquad \mathcal N_y=\text{因子を交換した族}.
+\]
+各一般元の混合テンソル階数は二、双ベクトルの点ごとの一般階数も二である。
+それぞれの一般の閉点 $\pi$ で、全 Poisson 概型の完備局所環は
+\[
+ \widehat{\OO}_{\Pois(X),\pi}
+ \simeq\CC[[t_1,\ldots,t_{22},z]]/(z^2)
+\]
+である。従って全概型は、この二つの成分の一般点で非被約である。
+\end{theorem}
+
+\begin{proof}
+$p=[1:0:0]$ とし、$x_2=1$ 上で $u=x_0/x_2,v=x_1/x_2$ と置く。
+このとき $U_p=\langle\partial_u,v\partial_u\rangle$ であり、
+不変三次双ベクトルは $q(v)\partial_u\wedge\partial_v$、$\deg q\le3$ である。
+従って $\dim K_p=4$。可換性と点ごとの一次従属性から
+$[R,R]=0$、不変性から $[A,R]=0$ となり、表示した全元は Poisson である。
+固定 $p$ のパラメーターは $4+16=20$ 次元、$p$ の変動は二次元である。
+この族は $\PP^2$ 上の階数二十のベクトル束からの像であり、
+対応する incidence 部分集合を $\PP^2\times H^0(\wedge^2T_X)$ 内に取ると閉である。
+第一射影因子の固有性から像も閉である。
+混合階数が二の開部分では、左支持から $U_p$ と $p$ を正則に回収できるので、
+この部分 $S\subset\mathcal N_x$ は滑らかな二十二次元多様体である。
+局所表示は
+\begin{equation}\label{eq:product-nil-form}
+ \Pi=\partial_u\wedge\bigl(q(v)\partial_v-Y(v)\bigr),
+ \qquad Y(v)=v\mathsf A+\mathsf B,
+\end{equation}
+ただし $\mathsf A,\mathsf B$ は第二因子の任意の大域ベクトル場である。
+この表示から点ごとの一般階数は二である。
+
+まず $S$ に横断的な一次 Poisson 変形を、族全体の上で構成する。
+プライムを $v$ 微分として
+\[
+ \mathsf C=[\mathsf A,\mathsf B],\quad
+ \alpha=q-\frac{vq'}3,\quad\beta=-\frac{q'}3,\quad
+ Z=\alpha\mathsf A+\beta\mathsf B,\quad
+ F=\frac{qq''}2-\frac{(q')^2}3
+\]
+と置く。次の大域双ベクトルが求める変形である。
+\begin{equation}\label{eq:product-extra-tangent}
+ \epsilon=uF\,\partial_u\wedge\partial_v
+ +u\partial_u\wedge\left(\frac{Z'}2-\mathsf C\right)
+ +\partial_v\wedge Z+\mathsf A\wedge\mathsf B.
+\end{equation}
+実際、$\deg q\le3$ なら $\deg\alpha,\deg\beta,\deg F\le2$。
+たとえば $q=q_3v^3+q_2v^2+q_1v+q_0$ のとき
+\[
+ F=(q_3q_1-q_2^2/3)v^2
+ +(3q_3q_0-q_2q_1/3)v+q_2q_0-q_1^2/3.
+\]
+任意の二次以下の $f(v)$ に対し
+$f(v)\partial_v+(u/2)f'(v)\partial_u$ は射影平面の大域ベクトル場なので、
+式\eqref{eq:product-extra-tangent}の全項は大域的である。
+
+$[\Pi,\epsilon]=0$ は任意の $q,\mathsf A,\mathsf B$ に関する恒等式である。
+その確認を記す。$U_0=Z'/2-\mathsf C$ とすると、
+$(u,v,\text{第二因子})$ 成分は
+\[
+ q(Z'+U_0)+(\alpha-v\beta)\mathsf C+FY-q'Z=0
+\]
+である。ここでは $\alpha-v\beta=q$ と
+$q'Z-FY=(3/2)qZ'$ を用いた。
+$(u,\text{第二因子},\text{第二因子})$ 成分は
+\[
+ -[Y,\mathsf A\wedge\mathsf B]-Y\wedge U_0+\mathsf A\wedge Z
+ =-\tfrac12Y\wedge Z'+\mathsf A\wedge Z=0.
+\]
+最後の等式は $\alpha'-v\beta'+2\beta=0$ による。
+残る成分は $u$ に依存しない係数の $u$ 微分なので零となる。
+一般には $\mathsf A\wedge\mathsf B\ne0$ であり、
+この純粋第二因子成分は $T_\Pi S$ の全元で零である。
+従って $\epsilon\notin T_\Pi S$ で、Jacobi 微分の階数は一般に六十一以下である。
+
+この上界と二次障害が鋭いことを、一つの整数点で検証する。
+命題\ref{prop:product-certificates}の基底で、第一因子を $(a,b)$、第二因子を $(c,d)$ とし
+\[
+ A_x=(a^3+b^3)\partial_a\wedge\partial_b,\quad
+ Y_1=W_0+3W_1,\quad Y_2=W_2+W_5+W_7,
+ \quad\Pi_0=A_x+V_6\wedge Y_1+V_7\wedge Y_2
+\]
+を取る。$u=1/b,v=a/b$ により式\eqref{eq:product-nil-form}で
+$q=v^3+1,\mathsf A=Y_1,\mathsf B=Y_2$ となる。
+Jacobi 微分を $J$、固定 $p$ の二十方向と群作用の十六方向を並べた行列を $D$ とする。
+整数等式 $JD=0,J\epsilon=0$ に加え、次の小行列式が非零である。
+\[
+\begin{array}{c|r|r}
+ \text{行列}&\text{小行列式の次数}&\text{値 mod }101\\\hline
+ J&61&69\\ D&22&2\\
+ {}[D\mid\epsilon]&23&10\\
+ {}[J\mid\operatorname{Jac}(\epsilon)]&62&35
+\end{array}
+\]
+ここで $\operatorname{Jac}(\rho)=[\rho,\rho]/2$ である。
+従って $\operatorname{rank}_{\mathbb Q}J=61$、$\dim\ker J=23$、
+$\operatorname{rank}D=22$ であり、
+$\operatorname{Jac}(\epsilon)\notin\operatorname{im}J$。
+全基底・行列・小行列式は \nolinkurl{check_product.py} の
+\texttt{check\_collinear\_double()} が外部入力なしに再構成する。
+
+最後に、この有限計算から一般点の局所環を求める。
+上記の非零条件を保つ $S$ の開集合を取る。
+独立な六十一個の Jacobi 方程式が定める滑らかな二十三次元空間を $M_0$ とし、
+$S$ の局所定義式を $z$ とする。
+残りの全方程式は $S$ 上で消えるので $(z)$ に属する。
+普遍式\eqref{eq:product-extra-tangent}により $S$ の各点で接空間は二十三次元であるから、
+それらの一次係数も $S$ 上で消え、全て $(z^2)$ に属する。
+一方、二次障害が非零であることは、消去後のある方程式の $z^2$ 係数が非零であることを意味する。
+その係数は単元なので残余イデアルはちょうど $(z^2)$ である。
+従って主張した完備局所環を得る。
+特に $\mathcal N_x$ は既約成分である。因子交換により $\mathcal N_y$ も同様であり、
+一般元のどちらの純粋成分が非零かにより両者は相異なる。
+\end{proof}
+
+\begin{remark}
+一点で法線方向の二次障害を見つけるだけでは一般非被約性は従わない。
+例えば $z(z+t^2)=0$ は被約でも、原点でそのような障害を持つ。
+上の証明では、族の開集合全体にわたる式\eqref{eq:product-extra-tangent}が
+残余イデアルを $(z^2)$ に含めるために不可欠である。
+\end{remark}

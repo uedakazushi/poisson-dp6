@@ -1,0 +1,150 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43. 先行研究の適用範囲と本稿との関係。
+
+\subsection{先行研究と適用範囲}
+\label{sec:introduction-literature}
+既知の構成、外部入力として用いる定理、本稿で証明する成分性・尽性・局所環を区別する。
+以下の比較は各節の証明中の引用と併せて用いる。
+
+\subsubsection{一般論・旗三様体と三重積}
+射影Poisson多様体の一般論と既知の分類の概観については
+Pym \cite{Pym2018} を参照する。
+Benedetti--Faenzi--Muniz \cite{BFM2023} は等質多様体上の捩れた一形式のFrobenius二次式と射影埋込みからの制限を研究している。本稿の旗三様体は同論文のTheorem Bの列挙するcominusculeの場合ではない。
+旗多様体に関係する特定のPoisson族とその葉については
+Lu--Mouquin \cite{LuMouquin2017} が研究している。
+それらはここで目標とする\emph{全}Poisson概型の既約成分分類と同義ではない。
+Loray--Pereira--Touzet \cite[Theorem 9.1]{LPT2013}のFano三様体上の
+全Poisson分類はPicard数一を仮定するため、$F$には直接適用できない。
+同論文のTheorem 1.1およびLemma 2.5の一般的構造結果を用い、残る解を安定な有理葉層へ帰着する。
+また飽和葉層の標準束が自明な場合と、Poisson形式に零因子がある場合を区別する。
+後者の全分類は本稿の定理\ref{thm:flag-divisorial}で行う。
+
+Kuster \cite[Theorem 5.7]{Kuster2026}は$F$上の標準束が自明な
+飽和葉層について、pencil、二重対数型、affine型の三成分を記載している。
+従って、これら三族の構成や三成分という主張自体を本稿の新規な発見とはしない。
+同論文の\S5.2.1では$n\ge3$を仮定するProposition 5.3を$n=2$の場合にも引用しており、
+続く接ベクトル場の議論だけから安定な代数的葉層の分岐は処理されない。
+本稿の尽性証明は同論文の分類定理に依存せず、
+\S\ref{sec:flag-rational-pencils}でこの分岐を独立に扱う。
+また代数的に可積分な二重対数型が常にpencil型になるわけではないことを
+注意\ref{rem:flag-log-counterexample}で明示する。
+本稿の独立な有限計算・零因子の分類・非被約性の文献上の新規性は、なお別途の確認を要する。
+
+既存の研究リポジトリ
+\url{https://github.com/uedakazushi/nc-birat-3folds}
+の\nolinkurl{monograph/classification_cube.tex}には、
+$(\PP^1)^3$について被約台の8成分（アフィン次元13が1、
+10が3、9が4）と各成分の一般点での被約性の証明が記載されている。
+本稿では固定 commit
+\nolinkurl{6887c8af698515785ae5da06bbb70f0abe75879b} の
+主定理 \texttt{cube:th:classification} を明示的入力として扱う。
+その固定三重積上の成分の尽性と一般点での正則性の証明を独立に読解し、
+有理数上の接空間計算および本文の八つの非零小行列式を再現した。
+後続の GIT 商・量子化の結果はこの監査に含めない。
+文献上の新規性と、三重積のJacobiイデアル全体の根基性は未確認である。
+
+\subsubsection{SNC変形、群作用と成分認定}
+四次元積の SNC log symplectic 部分については、
+Pym \cite[Proposition 5.14]{Pym2018} の Chern 指標公式が退化因子の分離を与える。
+Okumura \cite[Theorem 1.2]{Okumura2020} および Pym の Exercise 5.17 は
+各射影因子の次元が三以上の場合を扱い、$\PP^2\times\PP^2$ にそのまま適用できない。
+ここでは平面 SNC 三次曲線の三型と対数接束の大域切断を用いて五族を直接分類し、
+整数の接空間証明書によって全 Poisson 概型の成分性まで証明する。
+Matviichuk--Pym--Schedler \cite[Theorems 1.2--1.3]{MPS2021}は、
+正規交叉極因子を持つlog symplectic構造の形式変形を周期と平滑化層から記述し、
+共鳴する場合には単項式間の方程式を与える。
+同論文のTheorem 1.4は $\PP^4$ のSNC軌跡と交わる四十成分を扱う。
+本稿の $\PP^2\times\PP^2$ 上の最小境界の十八式・全閉点帰属との具体的な同定は未確認である。
+また定理\ref{thm:product-doubleline-hamiltonian-components}の一般Pfaffianは
+二重直線因子を持つため、その一般点に同論文の正規交叉極因子の仮定を直接適用しない。
+本稿の新たな成分性と全局所環の主張は、実族・全Jacobi式・普遍横断方向から証明する。
+またモノポールの初期構成は \cite[\S1.2]{FKMM1999} の
+$\mathrm{SL}_2$ の括弧に由来し、\cite[Example 5.7]{Pym2018} にも記載されている。
+本稿ではその点を含む四次元可換族と十九次元成分を別途記述する。
+対称余随伴軌道上のKKS括弧と $r$ 行列括弧のcompatible pencilは
+\cite{DoninGurevich1995,GurevichPanyushev1994} の既知構成であり、
+$r$ 行列の分類そのものと、射影積上での全変形に対する成分性を区別する。
+
+\subsubsection{ネット・安定葉層と基本群}
+有理写像のファイバーに接する葉層の構成と変形については、
+Cukierman--Pereira--Vainsencher \cite[Theorem~1.2, \S\S1.5, 4--5]{CukiermanPereiraVainsencher2009}
+が射影空間上の余次元 $q$, $1\le q\le r-2$ の葉層を扱っている。
+本稿の積多様体上のGaussian同型と成分認定は同定理の直接の適用ではない。
+特に階数四への変形も許す全Poisson概型のJacobi微分を計算して成分性を証明する。
+基本群に用いる既知入力は Nori \cite[p.~307; \S6, Proposition~6.5, Example~6.7]{Nori1983}
+の補集合の可換性定理である。次数三では、滑らか・節点・尖点の全てで
+補集合の基本群は $\mathbb Z/3$ となる。
+本稿ではこの既知入力を、単純極の平坦接続の残差行列、有限モノドロミーによる有理化、
+Smith指数による一次行列の強制と組み合わせてネット表示を導く。
+より一般に、定理\ref{thm:product-stable-reduced-net}は、一方の純粋零曲線が被約である安定分岐を全てネットに分類する。
+代数可積分性の既知入力は Druel \cite[Theorem~6.1, Proposition~8.4]{Druel2018Decomposition}であり、
+単連結性、安定性、非零の二次Chern数によって適用仮定を確認する。
+著者の訂正文\cite{Druel2018DecompositionErratum}も確認し、命題8.4は訂正後も有効である。
+この入力に、二次曲線と三直線の対数接続の分類、および残る一本の直線に沿う格子の定数性を組み合わせる。
+
+\subsubsection{行列式表示、楕円曲線と特異三次曲線}
+定理\ref{thm:product-relative-picard}と定理\ref{thm:product-determinantal-chart}では、
+任意の滑らかな三次形式上の行列式成分の全ファイバーを、
+正規化された線型行列式表示の空間と同定する。
+線型行列式表示と非有効な次数零直線束の対応、および行列表示の商は
+Beauville \cite[Propositions 3.1, 3.3; Remark 3.4]{Beauville2000} の既知定理である。
+本稿では混合八列を二行列の多項式として再構成し、この既知対応を
+Poisson成分へ適用するための同型を与える。
+これにより幾何商は $\operatorname{Pic}^0(E)\setminus\{\OO_E\}$ となり、
+一般の固定三次形式に対して、混合階数七の八軌道が非零三等分点に対応することまで決定する。
+さらに $\Omega_D=(dD\operatorname{adj}D)_0$ の変換則により第二因子の座標変更との自然性を証明し、
+滑らかな三次形式上の全ファイバーの滑らかさと幾何的既約性を得る。
+これは指定した行列式成分の内部の記述である。
+全Poisson構造の帰属は、後述の定理\ref{thm:product-smooth-pure-exhaustive}で
+他の成分も含めて決定する。
+滑らかな純粋零三次曲線を持つ階数四側では、
+Buchweitz--Pavlov \cite[Theorem~A (1.3), Remark~1.4(b), Theorem~2.3]{BuchweitzPavlov2024}
+の Moore 行列による全線型行列式表示と楕円曲線の群法則を用いる。
+この既知の行列表示そのものを本稿の成果とはしない。
+本稿では $N=\operatorname{adj}(M_t)M_{-2t}$ の単純極接続から
+Poisson 構造を構成し、有理関数体上の全 Jacobi 恒等式と整数の接空間証明書により
+十九次元の成分 $\mathcal J$ を認定する。
+さらに中心モノドロミー、次数付き格子、三次像の接触旗の次数計算、
+他方の純粋成分の一意性を組み合わせ、
+定理\ref{thm:product-smooth-pure-exhaustive}で滑らかな純粋成分を持つ全構造の尽性を得る。
+三次ゲージの分解で得る余核直線束の関係は
+$\eta^{-1},\eta^2$ であり、非自明な二等分点を排除する。
+次数の制限と他方の純粋成分の一意性は、特異点での格子の型を仮定せず、
+節点・尖点を持つ被約既約三次曲線にも拡張できる。
+特異な次数三ゲージでは、正規化上の旗の次数について
+$d+e=9+a-b-\ell\le9$ という導手補正式を証明する。
+残余三次式の極の消去から、像が二次曲線となる場合を次数の偶性で排除し、
+三次像の正規化間の射が同型であることを得る。
+さらに双対化一形式の比例が節点の二枝と尖点の一枝を識別し、
+この射を特異曲線自身の同型へ降下させる。
+特異曲線の線型表示には、Beauville \cite[Proposition~1.11]{Beauville2000}
+の一般 ACM 層に対する判定を用いる。
+ここでは同文献の滑らかな曲線を仮定した Proposition~3.1 を無条件に拡張しない。
+Weierstrass の線型表示には Ishitsuka \cite[Remark~4]{Ishitsuka2016}に掲載された
+Galinat の既知の表示が含まれる。この行列式表示自体と、
+本稿で確認する接続・Poisson 恒等式・成分帰属を区別する。
+一般化 Picard 群の全許容パラメーターを明示 Weierstrass 族と勾配族で覆い、
+定理\ref{thm:product-integral-pure-exhaustive}により、被約既約な純粋曲線を持つ全構造の帰属を決定する。
+また節点・尖点の四代表で全 Poisson 概型が滑らかな十九次元、
+固定純粋三次式上のファイバーが滑らかな九次元となることを厳密証明書で確認する。
+関連する楕円 Poisson 構成として、Hua--Polishchuk
+\cite[Theorems~4.7, 5.1, 5.2]{HuaPolishchuk2018}
+は複体モジュライと Feigin--Odesskii 括弧を比較し、
+\cite[Theorem~3.9, Lemma~3.10, Corollary~3.11]{HuaPolishchuk2023}
+は鎖モジュライとその合成写像の Poisson 構造を与える。
+本稿の三次接続成分をこれらの特定のモジュライ問題と同定したわけではなく、
+対象・安定条件・混合括弧の照合は残る。
+
+\subsubsection{対数格子と大域のモノドロミー還元}
+一般の重複残余には、対数格子と留数安定旗の既知の対応
+\cite[Proposition~52, Lemma~54]{CompointCorel2013}を用いる構造的な還元を与える。
+局所的な冪単対数の延長を補題\ref{lem:product-horizontal-nilpotent-extension}で直接証明し、
+命題\ref{prop:product-conic-line-constant-nilpotent}で大域定数性へ進む。
+主冪零中心化代数は可換なので $J_3$ 型は対数型となり、
+階数一中心化代数は捩れ一形式の二つの整数共鳴へ還元される。
+その全水平条件を解き、二重・三重直線も含む全 $J_2$ 型を既知の $\mathcal W$ 成分またはC-log型へ帰属させる。
+符号付きJordan型は別の局所階数二補題により対数性を証明する。
+局所の対数格子理論は既知の入力であり、
+大域自明束での中心化代数還元、Poisson条件の全解と成分帰属を本稿の具体的な結論として区別する。
+
+これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。

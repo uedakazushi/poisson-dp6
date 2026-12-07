@@ -1,0 +1,170 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.43.
+
+\begin{corollary}[少なくとも七十四の成分]
+\label{cor:product-components}
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の七十四の相異なる既約成分を持つ。
+\begin{longtable}{l|r|r|r}
+族&成分数&アフィン次元&一般混合階数\\\hline
+\endfirsthead
+族&成分数&アフィン次元&一般混合階数\\\hline
+\endhead
+$\mathcal S$&1&20&0\\
+$\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC}$&3&17&1\\
+$\mathcal Z_{TT}$&1&18&2\\
+$\mathcal G_x,\mathcal G_y$&2&18&4\\
+$\mathcal C_{\mathrm{conc}}$&1&18&8\\
+$\mathcal N_x,\mathcal N_y$&2&22&2\\
+$\mathcal N_x^{\mathrm{ham}},\mathcal N_y^{\mathrm{ham}}$&2&19&2\\
+$\mathcal N_x^{\mathrm{dl}},\mathcal N_y^{\mathrm{dl}}$&2&17&2\\
+$\mathcal E_{2,x},\mathcal E_{2,y}$&2&20&3\\
+$\mathcal E_{-1,x},\mathcal E_{-1,y}$&2&16&3\\
+$\mathcal M=\overline{G\cdot L}$&1&19&8\\
+$\mathcal K_{\mathrm s},\mathcal K_\vee$&2&17&8\\
+$\mathcal H_x,\mathcal H_y$&2&19&8\\
+$\mathcal R_\triangle$&1&19&4\\
+$\mathcal P_{\mathrm{net}}$&1&19&8\\
+$\mathcal C$&1&17&8\\
+$\mathcal L_{CT},\mathcal L_{TC}$&2&16&2\\
+$\mathcal J$&1&19&8\\
+$\mathcal A_{MP},\mathcal A_{PM}$&2&16&2\\
+$\mathcal A_{MM}$&1&16&2\\
+$\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$&2&16&3\\
+$\mathcal B_x,\mathcal B_y$&2&17&4\\
+$\mathcal D_x,\mathcal D_y$&2&16&4\\
+$\mathcal D_x^{\rm res},\mathcal D_y^{\rm res}$&2&16&3\\
+$\mathcal T_x,\mathcal T_y$&2&16&3\\
+$\mathcal U_x,\mathcal U_y$&2&16&3\\
+$\mathcal W_{1,x},\mathcal W_{1,y},\mathcal W_{2,x},\mathcal W_{2,y}$&4&16&2\\
+$\mathcal V_x,\mathcal V_y$&2&17&4\\
+$\mathcal Y_x,\mathcal Y_y$&2&16&3\\
+$\mathcal X$&1&15&6\\
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$&2&15&4\\
+$\mathcal F_3$&1&17&3\\
+$\mathcal F_4$&1&17&4\\
+$\mathcal Y_x^{\triangle},\mathcal Y_y^{\triangle}$&2&16&3\\
+$\mathcal Y_x^{\triangle,4},\mathcal Y_y^{\triangle,4}$&2&16&4\\
+$\mathcal L_x^\triangle,\mathcal L_y^\triangle$&2&16&4\\
+$\mathcal O_x^\triangle,\mathcal O_y^\triangle$&2&16&3\\
+$\mathcal K^\triangle$&1&16&4\\
+$\mathcal P_x^\triangle,\mathcal P_y^\triangle$&2&16&5\\
+$\mathcal Q_x^\triangle,\mathcal Q_y^\triangle$&2&16&5\\
+$\mathcal I_x,\mathcal I_y$&2&17&4\\
+$\mathcal B^\triangle$&1&17&5\\
+$\mathcal D^\triangle$&1&16&5
+\end{longtable}
+$\mathcal N_x,\mathcal N_y,\mathcal N_x^{\mathrm{ham}},\mathcal N_y^{\mathrm{ham}},
+\mathcal N_x^{\mathrm{dl}},\mathcal N_y^{\mathrm{dl}},
+\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ の一般点で全概型は二重構造を持ち、
+他の六十六成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},
+\mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、
+残る六十六成分で四である。
+\end{corollary}
+\begin{proof}
+各成分性と一般点の局所構造は上の諸定理で証明した。
+SNC 五成分の非包含性は定理\ref{thm:product-snc-closure}による。
+異なる次元の成分は一致しない。
+同次元の二十二次元成分と共鳴成分は、非零となる純粋成分の因子で区別できる。
+分離二十次元成分は混合部分が恒等的に零なので、共鳴二十次元成分と異なる。
+新しい十七次元二成分の相異性は定理\ref{thm:product-same-casimir-component}の
+退化因子の閉条件による。十九次元二成分 $\mathcal H_x,\mathcal H_y$ は純粋成分の零条件によって
+相互に、および $\mathcal M$ と区別される。
+$\mathcal R_\triangle$ では両純粋成分が一般に非零なので、これらの十九次元成分とも異なる。
+$\mathcal P_{\mathrm{net}}$ も両純粋成分が一般に非零であり、
+それらの零曲線が滑らかなので三角形型の $\mathcal R_\triangle$ と異なる。
+定理\ref{thm:product-conic-component}と定理\ref{thm:product-conic-triangle-components}が
+三成分の構成と相異性を与える。
+三次接続成分 $\mathcal J$ の成分性と相異性は
+定理\ref{thm:product-cubic-connection-component}による。
+定理\ref{thm:product-concurrent-hamiltonian-components}の
+$\mathcal N_x^{\mathrm{ham}},\mathcal N_y^{\mathrm{ham}}$ は、
+一般混合階数二により他の十九次元成分と異なり、
+三重直線となる純粋成分の因子により互いに区別される。
+定理\ref{thm:product-affine-secant-components}と
+定理\ref{thm:product-conic-log-components}の四成分は全て十六次元である。
+$\mathcal A_{MP},\mathcal A_{PM}$ は純粋三次式の型により
+$\mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal L_{CT},\mathcal L_{TC}$ と異なる。
+$\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三なので、
+混合階数が高々二の $\mathcal A,\mathcal L$ と異なり、
+両純粋成分が非零なので $\mathcal E_{-1,x},\mathcal E_{-1,y}$ とも異なる。
+各対の内部の相異性は混合支持のLie代数による。
+定理\ref{thm:product-borel-secant-components}の $\mathcal B_x,\mathcal B_y$ は十七次元であり、
+一般混合階数四により一般混合階数一または八の他の十七次元成分と異なる。
+この二成分の相異性は、左右の可解支持の導来商上の固有値の重複による。
+定理\ref{thm:product-block-components}は、二次行列式ブロックからの
+四つの十六次元成分と既出成分との相異性を与える。
+定理\ref{thm:product-translation-components}と定理\ref{thm:product-weighted-solvable-components}は、
+両混合支持が共通完全旗を保つ四つの十六次元成分を加える。
+混合階数、純粋三次式の型、共通完全旗と因子次数の閉条件によって、これらも全て異なる。
+定理\ref{thm:product-quadratic-block-components}は、混合階数二・最小冪零支持を持つ
+四つの十六次元成分を加える。支持のトレース比が次数一と二を区別する。
+定理\ref{thm:product-triangle-four-components}の二つの十七次元成分は、
+片側の純粋三次式が三直線の積であることと混合階数四の閉条件で他から区別される。
+定理\ref{thm:product-minimal-minimal-component}の交換不変な十六次元成分は、
+両導来直線の最小冪零性と両純粋曲線の既約二次因子によって他から区別される。
+定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
+二成分の間は、三角形となる純粋曲線の因子によって区別される。
+定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
+十六次元以上の七十一成分とは次元によって区別される。
+定理\ref{thm:product-rankfour-double-components}の
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
+一般混合階数四によって $\mathcal X$ と異なる。
+この二成分の相異性は、一方の純粋三次式が零または非被約である閉条件による。
+定理\ref{thm:product-puremixed-ss-components}の十七次元成分
+$\mathcal F_3,\mathcal F_4$ は一般混合階数三、四で区別される。
+既存の十七次元成分とは、混合階数と両純粋三次式が三一次式の積となる閉条件により区別される。
+定理\ref{thm:product-triangle-nonlie-components}の
+$\mathcal Y_x^{\triangle},\mathcal Y_y^{\triangle}$ は、
+混合支持のLie閉性と、両純粋三次式が三一次式の積となる閉条件で
+他の十六次元成分から区別される。
+定理\ref{thm:product-triangle-one-boundary-components}の四つの十六次元成分は、
+一般混合階数四、支持のLie閉性、導来二平面の共通像・共通核、
+および両純粋三次式の三一次因子への分解という閉条件で区別される。
+定理\ref{thm:product-doubleline-triangular-components}の十八次元成分
+$\mathcal G_x,\mathcal G_y$ は、非被約となる純粋成分の側によって互いに異なり、
+一般混合階数四によって $\mathcal Z_{TT}$ とも異なる。
+定理\ref{thm:product-triangle-minimal-components}の十六次元成分
+$\mathcal O_x^\triangle,\mathcal O_y^\triangle$ は、
+非Lie支持の側とそのLie包絡の次元四という閉条件により、
+一般包絡が五次元となる $\mathcal Y^\triangle$ 対からも区別される。
+定理\ref{thm:product-triangle-common-kernel-component}の $\mathcal K^\triangle$ は、
+両側の導来二平面が共通核を持つことにより、既存の十六次元・混合階数四成分と異なる。
+定理\ref{thm:product-triangle-mixed-five-components}の
+$\mathcal P_x^\triangle,\mathcal P_y^\triangle$ は一般混合階数五によりそれ以前の十六次元成分と異なり、
+三角形の純粋係数比によって互いにも異なる。
+定理\ref{thm:product-doubleline-minimal-components}の $\mathcal I_x,\mathcal I_y$ は、
+非被約な純粋零因子を持つ側によって互いに異なり、
+$\mathcal N^{\mathrm{dl}}$ 対とは一般混合階数によって、
+残る十七次元成分とは一般の両純粋三次式が被約かどうかによって異なる。
+定理\ref{thm:product-triangle-regular-affine-components}の
+$\mathcal Q_x^\triangle,\mathcal Q_y^\triangle$ は、三境界の法線行列の階数と
+純粋係数比により $\mathcal P^\triangle$ の対とも異なる。
+定理\ref{thm:product-common-kernel-concurrent-component}の
+$\mathcal C_{\mathrm{conc}}$ は、一般混合階数八により他の十八次元成分と異なる。
+定理\ref{thm:product-triangle-minimal-affine-components}の
+$\mathcal B^\triangle,\mathcal D^\triangle$ は一般混合階数五を持つ。
+前者は既出の十七次元成分と混合階数で異なり、後者は既出の十六次元・混合階数五成分と
+三角形純粋係数比で異なる。両者はそれぞれ因子交換で不変である。
+定理\ref{thm:product-doubleline-hamiltonian-components}の
+$\mathcal N_x^{\mathrm{dl}},\mathcal N_y^{\mathrm{dl}}$ は一般混合階数二によって
+他の十七次元成分と異なり、二重直線となる純粋因子の側によって互いに異なる。
+これで七十四成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+\end{proof}
+\begin{remark}
+この七十四成分が全成分を尽くすことは未証明である。
+二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
+指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
+共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は
+それぞれの明示した範囲を処理するが、一般の可約・非被約・零の純粋成分を全て覆うものではない。
+双対Casimir点は少なくとも $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ に属するが、
+全通過成分と局所既約分解は未決である。
+系\ref{cor:product-all-ranktwo-membership}で全階数二構造の既成分への帰属を得た。
+特に系\ref{cor:product-eight-ranktwo-components}により、全Poisson概型の一般階数二成分は八つで尽くされる。
+定理\ref{thm:product-integral-pure-exhaustive}は、少なくとも一方の純粋零三次曲線が
+被約既約である全場合も既成分へ帰属させる。滑らか・節点・尖点を含む。
+二次曲線と直線の純粋型は、割線・接線の双方を
+定理\ref{thm:product-conic-line-pure-exhaustive}によって尽くした。
+従って未知成分が存在するなら、その一般元は階数四、非SNCであり、
+両方の純粋三次式はそれぞれ零または三つの一次式の積である。
+\end{remark}
