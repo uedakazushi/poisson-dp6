@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-08 / v0.43。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
+2026-12-08 / v0.44。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
 
 ## 現在の分類範囲
 
@@ -8,15 +8,15 @@ P²×P²では少なくとも七十四の被約既約成分を認定したが、
 
 ## 最初に再開する具体入力
 
-1. **最小定数Qの未帰属一軌道。** A=ab、S=0、Q=E01、t=0、H20≠0 の全係数還元で残る κ=1/4、r=1 を解く。[三直線・非被約pureのノート](product_line_boundaries.md#minimal-q)に行列代表、残余条件、原稿ラベルと再生成関数を置いた。Xi0と、A0・Hがともに対角となる最小Q切片は帰属済みであり、再探索しない。
-2. **二重直線の未完入力。** A=a の零境界では非半単純Dと最高次M6/M7非零、最小境界では定数E10と一次bE10が残る。[完了範囲と次の入力](product_line_boundaries.md#doubleline-next)から、どの係数を保持するかを選ぶ。共通核・共通像・正則冪零正常化は全帰属済み。
-3. **固定pure零の一般支持。** [括弧像・外積核の必要十分条件](product_pure_zero.md#general-support)を使い、所定のaff1⊕aff1以外のmixed4、および実在するmixed5/6/7を扱う。P0内の成分分類と全Poisson概型の成分分類を区別する。
+1. **二重直線の最小留数。** 最高次零の零境界では、全半単純留数・非零半単純部を持つ非半単純留数・正則冪零留数が帰属済み。[D=∂dの三恒等式とν≠0の七パラメーター族](product_line_boundaries.md#doubleline-minimal-residue)を最初に解く。ν=0でF=B+Qが重根・零の枝、最高次非零、定数E10・一次bE10の最小境界は別に残る。
+2. **三角形の両側交差係数。** A=ab、U=aA0+P+bR、V=bH+Q+aSでR,Sがともに非零の部分を解く。[具体入力](product_line_boundaries.md#triangle-next)から全六行列・六三次式へ進む。S=0またはR=0の全切片は、最小Qの非対角・非半単純gradingも含めて帰属済みなので再探索しない。
+3. **固定pure零の一般支持。** [必要十分条件と新しい余次元一障害](product_pure_zero.md#general-support)を使う。mixed6の不足括弧像は最大放物型だけ、mixed7の跡直交元は最小冪零でない。残る全テンソルとmixed4/5を扱い、P0内の成分分類と全Poisson概型の成分分類を区別する。
 
 ## 主題別ノート
 
 | 主題 | 保持する知識・用途 |
 |---|---|
-| [三直線・非被約pureの境界](product_line_boundaries.md) | 最小Qの具体入力、三角形の有限接続系、全一境界・定数二境界、二重直線の開閉切片と未完分岐 |
+| [三直線・非被約pureの境界](product_line_boundaries.md) | 三角形の両側交差入力、最小Qの全gradingと片側アフィン尽性、二重直線の開閉切片と未完分岐 |
 | [純混合部分概型と一般支持](product_pure_zero.md) | P0の四成分、mixed3の八正常族と共通閉包、一般支持条件、中間混合階数の実例 |
 | [局所概型と特殊点](product_local_geometry.md) | Xi0の二形式枝と残余上界、ω0の三枝と平方零元、Casimir障害、一般二重構造、通常交叉・tacnode |
 | [階数二・ネット・代数的障害](product_rank_two.md) | 全rank2の構造還元、非被約pureの安定ネット、790次元の二次関係の差、共変量から接場を作れない反例 |
@@ -31,6 +31,6 @@ P²×P²では少なくとも七十四の被約既約成分を認定したが、
 
 成分の一般滑らかさには、実際の族の微分Dと全Jacobi微分Jについて整数恒等式JD=0と相補的階数を用いる。有限体の階数だけからQQでの上界を推測しない。`check_product.rank_certificate` は整数行列専用なので、有理数入力は分母を払う。一般二重構造では、族の開集合上の普遍横断方向と非零二次障害をともに使う。
 
-現在保持する主要確認は、doubleline_hamiltonian、triangle_minimal_diagonal、doubleline_log_semisimple、doubleline_image_local、doubleline_image_final の全係数恒等式・必要な厳密階数・原稿の独立読解である。Xi0の帰属は実Poisson曲線の全係数同定で証明され、局所次元17と二形式枝の確認はそれとは独立である。既存全成分の全計算を一括で再実行したとの主張ではない。使用環境の確認値はPython3.12.16 / SymPy1.14.0。形式証明器は未使用で、文献上の新規性の網羅的確認は未完である。
+本版の triangle_minimal_resonant、doubleline_log_general、puremixed_large_support は全計算と独立読解・再実行を完了した。さらに保持する主要確認は、doubleline_hamiltonian、triangle_minimal_diagonal、doubleline_log_semisimple、doubleline_image_local、doubleline_image_final の全係数恒等式・必要な厳密階数・原稿の独立読解である。Xi0の帰属は実Poisson曲線の全係数同定で証明され、局所次元17と二形式枝の確認はそれとは独立である。既存全成分の全計算を一括で再実行したとの主張ではない。使用環境の確認値はPython3.12.16 / SymPy1.14.0。形式証明器は未使用で、文献上の新規性の網羅的確認は未完である。
 
 コード実行、証明読解、参照の静的検査、LuaLaTeX組版、PDF表示確認は別々の確認状態として扱う。個別の再現対象と依存関係は[計算索引](../computations/README.md)を使う。旧会話・旧bundle・探索pickle・全試行ログを再開の前提にしない。

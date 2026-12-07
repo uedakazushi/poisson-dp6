@@ -1,0 +1,369 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.44. 零境界の全Jordan還元と非最小二型の帰属。
+\subsection{零境界の非半単純留数と最小冪零型への還元}
+\label{sec:product-doubleline-log-general}
+
+第一純粋係数 $A=a$、零境界 $U|_{a=0}=0$、
+最高次係数 $M_6=M_7=0$ という前節と同じ範囲を扱う。
+半単純留数は零留数を含めて
+定理\ref{thm:product-doubleline-log-all-semisimple}で帰属済みである。
+本節では非半単純留数の全Jordan型について必要十分式を求め、
+非零半単純部を持つ型および正則冪零型の全閉点を既知成分へ帰属させる。
+最小冪零型は全係数の方程式まで還元するが、全帰属は主張しない。
+
+行列 $M\in\mathfrak{sl}_3$ の射影場を $v_M$ と書く。
+本稿の規約では $[v_M,v_N]=-v_{[M,N]}$ である。
+二つのtarget場 $v,w$ に対して $v\wedge w$ は
+$\partial_c\wedge\partial_d$ の係数を表し、
+\[
+ \mathcal L_v B=v(B)-B\operatorname{div}(v)
+\]
+と置く。以下のパラメーターと閉点は全て複素数上で考える。
+
+\begin{proposition}[全係数のJacobi式と三つのJordan型]
+\label{prop:product-doubleline-log-general-reduction}
+上の範囲で、混合係数は
+\begin{equation}\label{eq:product-doubleline-log-general-ansatz}
+ U=aD,\qquad V=C+bH+aP
+\end{equation}
+と書ける。ここで $C,D,H,P\in\mathfrak{sl}_3$ は定数行列であり、
+第二純粋係数 $B$ は次数三以下の全二変数多項式である。
+Poisson条件は、次の式と同値である。
+\begin{align}
+ [D,C]&=H,&[D,H]&=0,&[D,P]&=0,
+ \label{eq:product-doubleline-log-general-flat}\\
+ \mathcal L_{v_D}B&=0,&\mathcal L_{v_H}B&=0,
+ \label{eq:product-doubleline-log-general-invariant}\\
+ \mathcal L_{v_C}B+v_C\wedge v_H&=0,&
+ \mathcal L_{v_P}B+(v_D-v_H)\wedge v_P&=0.
+ \label{eq:product-doubleline-log-general-pure}
+\end{align}
+定数の両因子射影変換と全体の非零定数倍を許せば、
+非半単純な $D$ は次の三型に尽くされる。
+\begin{equation}\label{eq:product-doubleline-log-general-Jordan}
+ \begin{array}{c|c|c}
+  \text{型}&D&v_D\\\hline
+  \text{非零半単純部}&\operatorname{diag}(-1,2,-1)/3+E_{20}
+       &c\partial_c+\partial_d\\
+  \text{正則冪零}&E_{10}+E_{21}&\partial_c+c\partial_d\\
+  \text{最小冪零}&E_{20}&\partial_d
+ \end{array}
+\end{equation}
+これは閉点の正常化であり、Jordan型を固定した部分概型の
+被約性や全局所環についての主張ではない。
+\end{proposition}
+
+\begin{proof}
+零境界と最高次零の仮定により $U=aD$ である。
+source二方向を含むJacobi式を $a,b$ の係数で比較すると
+$V=C+bH+aP$ および式\eqref{eq:product-doubleline-log-general-flat}を得る。
+この表示を代入したsource二方向のJacobi係数は、行列表示で
+\[
+ a\bigl(H-[D,C]\bigr)-ab[D,H]-a^2[D,P]
+\]
+に対応する二つの場成分である。
+残る二つのJacobi係数は
+\[
+ a\mathcal L_{v_D}B,
+ \qquad
+ \mathcal L_{v_C}B+v_C\wedge v_H
+ +b\mathcal L_{v_H}B
+ +a\bigl(\mathcal L_{v_P}B+(v_D-v_H)\wedge v_P\bigr)
+\]
+となる。従って必要性と十分性を共に得る。
+
+$D=S+N$ をJordan分解とする。
+$\operatorname{ad}S$ と $\operatorname{ad}N$ は可換な半単純作用素と冪零作用素である。
+式 $(\operatorname{ad}D)^2C=0$ を $\operatorname{ad}S$ の重み空間に分解すると、
+非零重み上では $\operatorname{ad}D$ が可逆なので
+\[
+ [S,C]=0,\qquad [N,[N,C]]=0
+\]
+を得る。同様に $[S,P]=[N,P]=0$ である。
+純粋三次式の有限次元表現でも $\mathcal L_{v_D}B=0$ から
+$\mathcal L_{v_S}B=\mathcal L_{v_N}B=0$ が従う。
+
+$S\ne0,N\ne0$ なら $S$ は二重固有値を持ち、
+$N$ はその二次元固有空間内の非零冪零行列である。
+その射影場は $\lambda c\partial_c+\partial_d$、$\lambda\ne0$ とできる。
+source変換 $b'=\lambda b$ と全体の $\lambda^{-1}$ 倍は
+$A=a$ を保ち $D$ を $D/\lambda$ にする。
+さらにtargetの $d$ を定数倍して表の第一型を得る。
+$S=0$ では、$N\ne0$ の二つのJordan分割が後二型を与える。
+\end{proof}
+
+\begin{lemma}[source shearと一境界への変形]
+\label{lem:product-doubleline-log-general-shear}
+式\eqref{eq:product-doubleline-log-general-ansatz}に対する変換
+$b'=b-ta$ は
+\begin{equation}\label{eq:product-doubleline-log-general-shear}
+ P\longmapsto P-t(D-H)
+\end{equation}
+を与え、$A,D,C,H,B$ は変えない。
+特に $P=t(D-H)$ なら $P$ を消せる。
+
+$H=0$、$P=tD$ の場合には、この変換後の点は
+\begin{equation}\label{eq:product-doubleline-log-general-commuting-bridge}
+ A_\epsilon=a(1+\epsilon b),\quad
+ U_\epsilon=aD,\quad
+ V_\epsilon=(1+\epsilon b)C,\quad B_\epsilon=B
+\end{equation}
+という大域Poisson族を持ち、既知成分の和に属する。
+\end{lemma}
+\begin{proof}
+座標変換のJacobianと $b=b'+ta$ を代入すると
+$V'=C+b'H+a(P-t(D-H))$ となる。
+$H=0$ では $[D,C]=0$ と $\mathcal L_{v_D}B=\mathcal L_{v_C}B=0$ が成立し、
+式\eqref{eq:product-doubleline-log-general-commuting-bridge}のJacobi係数は全て零である。
+各source場は射影的大域場なので全体も大域的である。
+$\epsilon\ne0$ では第一純粋曲線は三角形であり、左混合支持を張る
+$a\partial_a,(1+\epsilon b)\partial_b$ はその全境界を保存する。
+定理\ref{thm:product-triangle-one-boundary-complete}を適用できる。
+既知成分は有限個の閉集合なので、その和は $\epsilon=0$ の極限も含む。
+\end{proof}
+
+\begin{theorem}[非零半単純部を持つ全非半単純留数の帰属]
+\label{thm:product-doubleline-log-mixed-Jordan}
+表\eqref{eq:product-doubleline-log-general-Jordan}の第一型では、全解は
+\begin{equation}\label{eq:product-doubleline-log-mixed-normal}
+ \begin{split}
+ v_C&=u c\partial_c+(vd+w)\partial_d,\qquad
+ v_H=-v\partial_d,\\
+ v_P&=p c\partial_c+q\partial_d,\qquad B=\beta c,\\
+ v(\beta+u)&=0,\qquad q=(v+1)p
+ \end{split}
+\end{equation}
+で尽くされる。これらの全閉点は既知成分のいずれかに属する。
+$\beta,u,v,w,p$ の零値は除外しない。
+\end{theorem}
+\begin{proof}
+式 $(\operatorname{ad}D)^2C=0$ の解空間は三次元、
+$[D,P]=0$ の解空間は二次元であり、表示の $C,P$ はそれぞれの全基底を与える。
+純粋三次式の全十係数に対する $\mathcal L_{v_D}B=0$ の核は
+$\CC c$ である。
+残る式\eqref{eq:product-doubleline-log-general-invariant}、
+\eqref{eq:product-doubleline-log-general-pure}を代入すると、最後の二式と同値になる。
+従って不変純粋係数や共鳴値を除外していない。
+
+常に $P=p(D-H)$ なので、補題\ref{lem:product-doubleline-log-general-shear}で消す。
+$v=0$ の枝は同補題の可換変形により帰属する。
+残る枝では $\beta=-u$ である。この枝全体に対し
+\begin{equation}\label{eq:product-doubleline-log-mixed-bridge}
+ \begin{split}
+ A_\epsilon&=a(1+\epsilon b),\qquad
+ v_{U_\epsilon}=a\bigl(c\partial_c+(1-\epsilon d)\partial_d\bigr),\\
+ v_{V_\epsilon}&=u c(1+\epsilon b)\partial_c
+       +\bigl(vd+w+bv(\epsilon d-1)\bigr)\partial_d,\\
+ B_\epsilon&=-u c(1-\epsilon d)
+ \end{split}
+\end{equation}
+と置く。全パラメーターについて大域Poissonであり、$\epsilon=0$ で目的点を得る。
+直接検算するには
+\[
+ D_\epsilon:c\partial_c+(1-\epsilon d)\partial_d,\quad
+ C:u c\partial_c+(vd+w)\partial_d,\quad
+ K_\epsilon:\epsilon u c\partial_c+v(\epsilon d-1)\partial_d
+\]
+と置けばよい。
+行列として $[D_\epsilon,C]=K_\epsilon-\epsilon C$、
+$[D_\epsilon,K_\epsilon]=0$ であり、
+$\mathcal L_{v_{D_\epsilon}}B_\epsilon=
+ \mathcal L_{v_{K_\epsilon}}B_\epsilon=0$、
+$\mathcal L_{v_C}B_\epsilon+v_C\wedge v_{K_\epsilon}=0$ となる。
+これらは全Jacobi式そのものである。
+
+$\epsilon\ne0$ ではsource三角形のうち $a=0$ と無限遠直線が、
+左支持 $a\partial_a,\partial_b,b\partial_b$ によって保存される。
+従って非対数境界は高々一本である。
+第二純粋成分が零の場合も含め、
+定理\ref{thm:product-triangle-one-boundary-complete}と閉性から帰属を得る。
+\end{proof}
+
+\begin{theorem}[正則冪零留数の全帰属]
+\label{thm:product-doubleline-log-regular-nilpotent}
+表\eqref{eq:product-doubleline-log-general-Jordan}の正則冪零型では、全解は
+\begin{equation}\label{eq:product-doubleline-log-regular-normal}
+ \begin{split}
+ v_C&=(u+hc)\partial_c+(r+vc+2hd)\partial_d,\\
+ v_H&=-h(\partial_c+c\partial_d)+(u-v)\partial_d,\\
+ v_P&=p(\partial_c+c\partial_d)+q\partial_d,\qquad
+ B=\beta+\gamma(c^2-2d)
+ \end{split}
+\end{equation}
+および次の四式で尽くされる。
+\begin{equation}\label{eq:product-doubleline-log-regular-equations}
+ \begin{gathered}
+ \gamma(u-v)=0,\qquad h(\gamma+h)=0,\\
+ -3\beta h-2\gamma r+hr+u(u-v)=0,\\
+ (1+h-2\gamma)q+(u-v)p=0.
+ \end{gathered}
+\end{equation}
+これらの全閉点は既知成分のいずれかに属する。
+\end{theorem}
+\begin{proof}
+$(\operatorname{ad}D)^2$ の核は四次元、
+$\operatorname{ad}D$ の核は二次元であり、表示の $C,P$ が全基底を与える。
+第二純粋全十係数に対する不変部分は
+$\langle1,c^2-2d\rangle$ である。
+これらを全Jacobi式へ代入すると、残余係数の生成イデアルは
+式\eqref{eq:product-doubleline-log-regular-equations}の生成イデアルに一致する。
+
+$\gamma\ne0$ では第二純粋曲線は
+\[
+ y_0\bigl(\beta y_0^2+\gamma y_1^2-2\gamma y_0y_2\bigr)=0
+\]
+である。括弧内の対称行列の行列式は $-\gamma^3$ なので、滑らかな二次曲線と接線の和である。
+従って定理\ref{thm:product-conic-line-pure-exhaustive}で全て帰属する。
+四式の他の係数や共鳴条件を割る必要はない。
+
+$\gamma=0$ の閉点では第二式から $h=0$ である。
+残る式は $u(u-v)=0$、$q=-(u-v)p$ となる。
+$u=v$ の枝では $H=0,P=pD$ なので
+補題\ref{lem:product-doubleline-log-general-shear}を使う。
+$u=0$ の枝では $P=p(D-H)$ を同補題で消した後、六係数は
+\[
+ (a,\ a,\ ac,\ 0,\ r+v(c-b),\ \beta)
+\]
+となる。この全族に対して次の大域Poisson変形を用いる。
+\begin{equation}\label{eq:product-doubleline-log-regular-bridge}
+ \begin{split}
+ A_\epsilon&=a(1+\epsilon b),\qquad
+ v_{U_\epsilon}=a\bigl((1+\epsilon c)\partial_c+c\partial_d\bigr),\\
+ v_{V_\epsilon}&=\bigl(r+vc+b(\epsilon r-v)\bigr)\partial_d,
+ \qquad B_\epsilon=\beta(1+\epsilon c).
+ \end{split}
+\end{equation}
+$D_\epsilon:(1+\epsilon c)\partial_c+c\partial_d$、
+$C:(r+vc)\partial_d$、$K_\epsilon:(\epsilon r-v)\partial_d$ は
+$[D_\epsilon,C]=K_\epsilon-\epsilon C$、
+$[D_\epsilon,K_\epsilon]=0$ を満たす。
+純粋適合式も全て恒等的に成立する。
+左混合支持は再び $\langle a\partial_a,\partial_b,b\partial_b\rangle$ に含まれるので、
+$\epsilon\ne0$ の全点は一境界定理の範囲に入る。
+閉性から $\epsilon=0$ でも帰属する。
+\end{proof}
+
+\begin{proposition}[最小冪零型の全方程式]
+\label{prop:product-doubleline-log-minimal-equations}
+表\eqref{eq:product-doubleline-log-general-Jordan}の最小冪零型で、
+\begin{equation}\label{eq:product-doubleline-log-minimal-polynomials}
+ \begin{gathered}
+ Q=q_0+q_1c+q_2c^2,\quad R=r_0+r_1c,\quad L=\ell+q_2c,\\
+ T=t_0+t_1c,\quad W=w_0+w_1c,\quad
+ B=\beta_0+\beta_1c+\beta_2c^2+\beta_3c^3
+ \end{gathered}
+\end{equation}
+と置く。全解は
+\begin{equation}\label{eq:product-doubleline-log-minimal-normal}
+ \begin{split}
+ v_D&=\partial_d,\qquad
+ v_C=(Q+\nu d)\partial_c+(R+Ld)\partial_d,\\
+ v_H&=-\nu\partial_c-L\partial_d,\qquad
+ v_P=T\partial_c+W\partial_d
+ \end{split}
+\end{equation}
+および次の三つの一変数多項式恒等式で尽くされる。プライムは $c$ 微分である。
+\begin{equation}\label{eq:product-doubleline-log-minimal-equations}
+ \begin{gathered}
+ \nu B'=0,\\
+ QB'-(Q'+L)B-QL+\nu R=0,\\
+ TB'-T'B+\nu W-(1+L)T=0.
+ \end{gathered}
+\end{equation}
+Pfaffianは
+\begin{equation}\label{eq:product-doubleline-log-minimal-pfaffian}
+ \operatorname{Pf}(\pi)=a\bigl(B+Q+\nu(d-b)+aT\bigr)
+\end{equation}
+である。
+
+$\nu\ne0$ の全閉点は、$\beta=\beta_0$ と置いて
+\begin{equation}\label{eq:product-doubleline-log-minimal-transverse}
+ \begin{gathered}
+ B=\beta,\qquad q_2=0,\qquad L=\ell,\\
+ R=\frac{\beta(q_1+\ell)+\ell q_0}{\nu}
+       +\frac{\ell q_1}{\nu}c,\\
+ W=\frac{\beta t_1+(1+\ell)t_0}{\nu}
+       +\frac{(1+\ell)t_1}{\nu}c
+ \end{gathered}
+\end{equation}
+で尽くされる。$\nu\ne0$、$\beta,\ell,q_0,q_1,t_0,t_1$ は自由である。
+\end{proposition}
+\begin{proof}
+$\ker(\operatorname{ad}D)^2$ は七次元、
+$\ker\operatorname{ad}D$ は四次元である。
+表示の $C,P$ はそれぞれの全解であり、$H=[D,C]$ も表示の通りである。
+$\mathcal L_{\partial_d}B=0$ によって第二純粋全十係数から上の四係数だけが残る。
+式\eqref{eq:product-doubleline-log-general-invariant}の残る一式は $-\nu B'=0$ である。
+二つの純粋適合式の左辺は、それぞれ
+\[
+ QB'-(Q'+L)B-QL+\nu R+\nu dB',\qquad
+ TB'-T'B+\nu W-(1+L)T
+\]
+となる。従って三恒等式は必要十分である。
+六係数は
+\[
+ \bigl(a,0,a,\ Q+\nu(d-b)+aT,\ R+L(d-b)+aW,\ B\bigr)
+\]
+であり、これからPfaffianを得る。
+
+$\nu\ne0$ なら第一式により $B=\beta$ である。
+第二式の $c^3$ 係数は $-q_2^2$ なので、閉点では $q_2=0$ となる。
+残る第二式と第三式を $R,W$ について解けば
+式\eqref{eq:product-doubleline-log-minimal-transverse}を得る。
+これは $\nu$ 以外の係数を割らず、零純粋成分や共鳴値も保持する。
+\end{proof}
+
+\begin{proposition}[最小型で直ちに帰属する範囲]
+\label{prop:product-doubleline-log-minimal-membership}
+命題\ref{prop:product-doubleline-log-minimal-equations}の全解について、次が成立する。
+\begin{enumerate}
+ \item 一般Poisson階数が二以下であることは
+ $\nu=0,T=0,B+Q=0$ と同値である。この全範囲は
+ 系\ref{cor:product-all-ranktwo-membership}で帰属する。
+ \item $\nu=0,Q=L=T=0$ の全範囲は $\mathcal N_y^{\mathrm{dl}}$ に含まれる。
+ \item $F=B+Q$ の二変数三次同次化が三つの相異なる一次因子を持つなら、
+ 第二項の条件が強制される。従ってその全範囲も帰属する。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項は式\eqref{eq:product-doubleline-log-minimal-pfaffian}の $b,a$ の係数比較から従う。
+第二項では混合項を
+\[
+ \partial_d\wedge\bigl(-a\partial_a-(r_0+aw_0)\partial_b\bigr)
+ +c\partial_d\wedge\bigl(-(r_1+aw_1)\partial_b\bigr)
+\]
+と書ける。括弧内の二場はいずれも
+$a\partial_a\wedge\partial_b$ の安定化代数
+$\langle a\partial_a,\partial_b,a\partial_b\rangle$ に属する。
+従って因子交換後に式\eqref{eq:product-doubleline-hamiltonian-family}そのものとなる。
+
+第三項で $\nu\ne0$ なら前命題により $F$ は次数一以下であり、
+三次同次化は無限遠に重根を持つので矛盾する。
+従って $\nu=0$ である。第二恒等式は
+\begin{equation}\label{eq:product-doubleline-log-minimal-binary-cubic}
+ QF'=(Q'+L)F=(q_1+\ell+3q_2c)F
+\end{equation}
+となる。これは $\PP^1$ 上の射影場 $Q(c)\partial_c$ が
+二変数三次式の零因子を保存する条件である。
+相異なる三点を固定する射影場は零なので $Q=0$、さらに $L=0$ となる。
+ここで $B=F$ の次数は二または三である。
+最後の恒等式は $TB'-T'B=T$ となり、次数最高項からまず $t_1=0$、
+次に $t_0=0$ が従う。従って $T=0$ である。
+\end{proof}
+
+\paragraph{残る範囲と検証状態.}
+以上により、零境界かつ $M_6=M_7=0$ の未帰属点は、
+最小冪零型の式\eqref{eq:product-doubleline-log-minimal-equations}へ限定される。
+特に残る候補は、$\nu\ne0$ の七パラメーター表示、または
+$\nu=0$ で $B+Q$ の二変数三次式が非被約あるいは零となる範囲にある。
+ここから既帰属の階数二範囲および上の $\mathcal N_y^{\mathrm{dl}}$ 範囲を除いてよい。
+この残部の全帰属、新成分の不存在、固定切片の被約性は本節では主張しない。
+また、$M_6$ または $M_7$ が非零の零境界は本節の対象外である。
+
+\nolinkurl{check_product_doubleline_log_general.py} は
+全Jacobi恒等式、各線型核の全次元と基底、各型の残余イデアル、
+二つの非可換変形と可換変形の全パラメーターJacobi、
+全係数の八十四基底への所属、最小型の三恒等式とPfaffianを
+有理数上で厳密に検証する。
+Jordan分類、三角形への帰属、二変数三次式の安定化に用いた議論は上の証明による。
+全既存計算の再実行や形式証明器による確認ではない。

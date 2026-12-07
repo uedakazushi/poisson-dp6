@@ -1,35 +1,28 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-08 / v0.43。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-08 / v0.44。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
-<a id="minimal-q"></a>
+<a id="triangle-next"></a>
 
-## 最初に再開する入力：最小Qの未帰属一軌道
+## 次の三角形入力：両側の交差係数が非零
 
-**状態：正常化と全係数条件は証明済み、以下の一軌道の成分帰属は未確認。** 第一pureを A=ab とし、片側アフィン入力を
-
-\[
- U=aA_0+P+bR,\qquad V=bH+Q,\qquad Q=E_{01}
-\]
-
-と書く。最小Qの非対角中心化部分 t=0、H20≠0 の未決代表は κ=1/4、r=1 である。既証の表示へ代入すれば
+**状態：S=0またはR=0の片側アフィン切片は全帰属済み。** 第一pureを A=ab とし、無限遠境界が対数的な一般入力を
 
 \[
-\begin{gathered}
- A_0=\operatorname{diag}(-1,2,-1)/3,\quad
- H=E_{02}/4+E_{20},\quad P=E_{01}/2+E_{21},\\
- R=-\operatorname{diag}(1,0,-1)/4+E_{02}/8-E_{20}/2,
- \qquad B=\frac c2\left(1-\frac{d^2}{4}\right)
-\end{gathered}
+ U=aA_0+P+bR,\qquad V=bH+Q+aS
 \]
 
-となる。行列場と六係数の変換規約は[最小定数境界](../papers/sections/product_triangle_minimal_affine.tex)、全係数還元は[全対角切片と非対角の還元](../papers/sections/product_triangle_minimal_diagonal.tex)の `prop:product-triangle-minimal-zero-centralizer-reduction` にある。
+と書く。次は **R,Sがともに非零** の部分を、順序付き四係数(P,R,Q,S)を保って解く。最初にP=Q=0も許し、R,Sが比例・独立可換・非可換のどれに属するかを調べる。平坦性には
 
-再開時は `computations/check_product_triangle_minimal_diagonal.py` の `resonant_zero_centralizer()` でこの入力と残余イデアルを再生成する。次の達成点は、全係数の射影同定、実際の大域Poisson変形と閉性、または実族と全Jacobi微分による新成分認定のいずれかで、この一軌道の帰属を決めることである。支持型や一点の接空間だけで帰属を推定しない。
+\[
+[S,A_0]=S,\qquad[H,R]=R,\qquad[H,A_0]+[S,R]=0
+\]
 
-非対角部分の再開入力として、t=0、H20≠0ではA0/Qを保つ共役によりH=κE02+E20、B=c(1−κd²)/2へ移る。全条件はP=r((2κ+1)E01/3+E21)、R=r(κ−1)(2diag(1,0,−1)−E02+4E20)/6、およびr(κ−1)(4κ−1)=0に必要十分であり、全イデアル等号を検証済み。r=0またはκ=1はR=0で既帰属。κ=1/4,r≠0はa↦a/rでr=1の一軌道へ還元するが、帰属は未確認。次はこの一軌道とH20=0の非対角部分を扱う。証明・再現は同節の prop:product-triangle-minimal-zero-centralizer-reduction と同checker。
+が含まれるので、R,Sは冪零である。ただしこの三式だけでPoisson条件を代用しない。全六行列・六三次式は[定数二境界の原稿](../papers/sections/product_triangle_two_boundaries.tex)末尾にあり、`check_product_triangle_two_boundaries.py` が全Jacobiとの一致を再生成する。先に行列条件を解き、全十係数Bへの線型条件を残す。境界対の抽象GL2基底変更でsource変換にない同一視をしない。
+
+帰属判定には全係数の射影同定、実際の大域Poisson変形と閉性、または実族と全Jacobi微分を用いる。支持型や一点の接空間だけでは帰属を推定しない。無限遠も非対数的な一般三境界は、この切片の外に残る。
 
 <a id="doubleline-next"></a>
 
@@ -37,9 +30,9 @@
 
 | 対象 | 完了した範囲 | 次に保持すべき入力 |
 |---|---|---|
-| 三角形 A=ab | 全対数、全一境界、定数二境界 R=S=0、S=0かつQ正則、Q最小でA0/Hが共に対角の全切片 | 最小Qの t=0,1 の非対角Hと二つの非半単純grading、その後 R,S が共に非零の順序付き四係数 |
+| 三角形 A=ab | 全対数、全一境界、定数二境界、S=0またはR=0の全片側アフィン切片。最小Qの全gradingを含む | R,Sがともに非零の順序付き四係数、さらに無限遠も非対数的な一般三境界 |
 | 二重直線 A=a | 正則冪零正常化の開閉切片、独立共通核・共通像の全補完 | 定数最小 E10、一次最小 bE10、零境界の残部 |
-| 零境界 U0=0 | 最高次 M6=M7=0、D半単純。D=0、零pure、全共鳴を含む | 非半単純Dと最高次 M6/M7 非零 |
+| 零境界 U0=0 | 最高次 M6=M7=0で、全半単純D、非零半単純部を持つ非半単純D、正則冪零Dを全帰属 | 最小冪零Dの三多項式系の残部、最高次 M6/M7 非零 |
 | 共点・三重直線 | 一般二重成分N^ham/N^dlと利用可能な帰属 | この純粋型全体の尽性。rank2で用いた外積条件をrank4へ流用しない |
 
 Xi0の共通像帰属は完了している。残る局所枝・冪零層は[局所構造ノート](product_local_geometry.md#xi0)、一般純混合支持は[純混合ノート](product_pure_zero.md#general-support)へ分ける。以下は境界型を選んで再開するための既存表示・障害・証明の入口である。
@@ -97,17 +90,34 @@ B=−cd+rc/2−vcd²/2+ℓc³となる。残余イデアルは
 (r(x−1),r(h−1/3),v(x+1/3),v(h−1),rv,ℓ(x−1),ℓ(h−1),ℓr,ℓv)。
 対角枝は全F4、r,v枝はK^△、三次追加枝は二次曲線型の有限閉和へ帰属する。これは全閉点の被覆で、切片の全局所環や全Poissonの交叉構造をこのイデアルだけから同一視しない。
 
-K^△はσ=ω1+c∂b∧∂dのG×C*軌道閉包。16次元・mixed4・rank4・一般点滑らかで、両支持の導来二平面が共通核型である。全Jacobi68・群尺度16、minor92/4を認証した。T(a,b;c,d)=(b/a,1/a;1/d,c/d)に対してT_*(−ι_*σ)=σなので交換不変。一般二境界入力U=aA0+P+bR、V=bH+Q+aSの六行列・六三次式は同じ節に明示したが、R=S=0に加え、下記のS=0・Q正則の全切片も帰属済み。残る入力はS=0・Q最小と、R,Sが共に非零の系である。証明・再現は [定数二境界](../papers/sections/product_triangle_two_boundaries.tex) と check_product_triangle_two_boundaries.py。
+K^△はσ=ω1+c∂b∧∂dのG×C*軌道閉包。16次元・mixed4・rank4・一般点滑らかで、両支持の導来二平面が共通核型である。全Jacobi68・群尺度16、minor92/4を認証した。T(a,b;c,d)=(b/a,1/a;1/d,c/d)に対してT_*(−ι_*σ)=σなので交換不変。一般二境界入力U=aA0+P+bR、V=bH+Q+aSの六行列・六三次式は同じ節に明示する。R=S=0に加え、S=0またはR=0の全切片も帰属済み。残るアフィン入力はR,Sがともに非零の系である。証明・再現は [定数二境界](../papers/sections/product_triangle_two_boundaries.tex) と check_product_triangle_two_boundaries.py。
 
 ## 最小定数境界の二つの成分
 
 S=0、Q=E01の片側アフィン切片に、全パラメーターPoisson族Phi_(t,s,r)とPsi_(r,v)を構成した。前者の群・尺度掃引閉包B^△は17次元、後者のPsi_(1,1)の群・尺度軌道閉包D^△は16次元。両者は一般mixed5・rank4・両pure三角形で、各々因子交換不変である。全六係数、交換式、成分性・相異性の証明は [最小定数境界](../papers/sections/product_triangle_minimal_affine.tex) の thm:product-triangle-minimal-affine-components。五つのsource場が全族のmixed≤5を与え、認証点でmixed5、全Jacobi/実微分は67/17・68/16、小行列式62/13・81/43。Dの純粋係数比1は既存P/Qの±1/2、±2と異なる。Bには共通像型の三角形変形Theta_hkも入る（prop:product-triangle-borel-image-bridge）。
 
-A0/Hが共に対角の場合の全P/R/B係数は、零・共鳴を保持した18式へ必要十分に還元される（prop:product-triangle-minimal-affine-diagonal）。その全閉点帰属も thm:product-triangle-minimal-diagonal-exhaustive で完結した。f/g/j非零の三局所化イデアルは定数二境界またはconic割線型へ入り、f=g=j=0の72通りの支持／grading選択から17の最大線型被覆を得る。qのみの交差枝はK_s、(t,h,k)=(5,0,−1)の(r,x)枝はQ_y^△、(3,0,−1)の(p,r)枝はP_y^△へ全六係数で同定する。残る三つの二係数枝と一つの四係数枝には実conic pencilを構成した。零係数は既約族の閉性で含め、17を成分数とは解釈しない。t=0,1の非対角Hと二つの非半単純gradingは残る。[全対角切片](../papers/sections/product_triangle_minimal_diagonal.tex)、再現は check_product_triangle_minimal_diagonal.py。
+A0/Hが共に対角の場合の全P/R/B係数は、零・共鳴を保持した18式へ必要十分に還元される（prop:product-triangle-minimal-affine-diagonal）。その全閉点帰属も thm:product-triangle-minimal-diagonal-exhaustive で完結した。f/g/j非零の三局所化イデアルは定数二境界またはconic割線型へ入り、f=g=j=0の72通りの支持／grading選択から17の最大線型被覆を得る。qのみの交差枝はK_s、(t,h,k)=(5,0,−1)の(r,x)枝はQ_y^△、(3,0,−1)の(p,r)枝はP_y^△へ全六係数で同定する。残る三つの二係数枝と一つの四係数枝には実conic pencilを構成した。零係数は既約族の閉性で含め、17を成分数とは解釈しない。t=0,1の非対角Hと二つの非半単純gradingは次の全帰属定理で処理した。[全対角切片](../papers/sections/product_triangle_minimal_diagonal.tex)、再現は check_product_triangle_minimal_diagonal.py。
+
+<a id="minimal-q"></a>
+
+## 最小Qの全gradingと片側アフィン全切片
+
+**最小Qに関する残部は解決済み。** Q=E01を保つ共役でA0は−D_t、−D_0−E02、−D_1−E21の三型となり、全P/R/B係数を保って全閉点を既知成分へ帰属させた（thm:product-triangle-minimal-affine-exhaustive）。t=0の非対角中心化部分はH20が零かどうか、t=1ではH12の非零性と固有値差で分ける。非半単純な第二型の九式ではq²=y²=0が従うので閉点はq=y=0だが、係数イデアルが根基的とは主張しない。残る四閉点族のうち二族は定数二境界、二族は全係数Poisson変形で対角切片へ入る。
+
+t=0,H20≠0ではH=κE02+E20、B=c(1−κd²)/2、残余条件r(κ−1)(4κ−1)=0という必要十分表示を使う。κ=1/4の族Π_rは、r≠0で
+
+\[
+\varphi_r(a,b,c,d)=\left(b,\frac{2a}{r},\frac{2c}{d-2},-\frac{d+2}{d-2}\right),
+\qquad-(\varphi_r)_*\Pi_r=\omega_{1/2}+\delta_{1/2}
+\]
+
+と全六係数で一致する。従ってP_x^△の稠密G×C*軌道であり、r=0も閉性で同成分に入る。行列代表・逆変換は原稿の lem:product-triangle-minimal-exceptional-orbit に置く。
+
+Q=0は全一境界、Q正則は既証の正則切片へ帰着する。[Q,A0]=Qにより非零Qは正則または最小冪零で尽くされるので、**S=0の片側アフィン切片全体が帰属した**。source交換と全尺度−1によりR=0側も含む（cor:product-triangle-one-affine-exhaustive）。三角形全体、両側交差係数が非零の入力、固定切片の全概型構造はこの結論に含まれない。十分な証明は[共鳴・非半単純型の尽性](../papers/sections/product_triangle_minimal_resonant.tex)、全係数イデアル・三普遍変形・射影同定の再現は `check_product_triangle_minimal_resonant.py`。
 
 ## 正則定数境界を持つ片側アフィン切片
 
-A=ab,U=aA0+P+bR,V=bH+Q、Q正則冪零の全補完は、全gradingを共役で処理してA0=diag(−1,0,1),Q=N=E01+E12,H=diag(h,k,−h−k),P=qN²,R=rE01+tE12,B=(2h+k)cd−(h+k)c³となる。残余idealは(k(h+k),r(h−k−1),t(h+1),t(k−1),q(2h+k−1)−r+t)である。q=0の2直線、q≠0の5軌道という完全な閉点分類を与え、全帰属する。全係数消去と枝の証明は [片側アフィン境界](../papers/sections/product_triangle_affine_boundaries.tex)、再現は check_product_triangle_affine_boundaries.py。S=0でQ最小の入力はこの結果に含まれない。
+A=ab,U=aA0+P+bR,V=bH+Q、Q正則冪零の全補完は、全gradingを共役で処理してA0=diag(−1,0,1),Q=N=E01+E12,H=diag(h,k,−h−k),P=qN²,R=rE01+tE12,B=(2h+k)cd−(h+k)c³となる。残余idealは(k(h+k),r(h−k−1),t(h+1),t(k−1),q(2h+k−1)−r+t)である。q=0の2直線、q≠0の5軌道という完全な閉点分類を与え、全帰属する。全係数消去と枝の証明は [片側アフィン境界](../papers/sections/product_triangle_affine_boundaries.tex)、再現は check_product_triangle_affine_boundaries.py。S=0でQ最小の入力は上の別定理で全帰属している。
 
 Q_x^△の代表はχ=(2ab,2ac+bc²−2cd,4ad+bcd−2d²,−2bc−2c²+2d,−bd−2cd,cd)。全Jacobi68・G尺度16、mixed5、minor39/98。三source境界の法線行列の一般階数は{0,1,2}でP_xの{0,1,1}と異なる。交換Q_yと反対側Pはpure係数比を符号まで取って区別する。残る四軌道のうちζ=(ab,ac+2bd−cd,2ad−d²,2bc−c²+d,bd−cd,−cd)にはζ+ε(−1/2,−1,b−c/2,0,0,0)という大域Poisson直線があり、一般点のpureが二次曲線＋割線となる。既存有限和の閉性で特殊点も帰属する。
 
@@ -180,4 +190,42 @@ A=B=1の全64混合Jacobiは160式であり、1138単項式の係数行列はQQ�
 
 ## 零境界の全半単純アフィン切片
 
-A=a、U0=0、M6=M7=0でD=M0半単純（零行列を含む）なら、全閉点は認定済み成分へ帰属する（thm:product-doubleline-log-all-semisimple）。平坦性[D,C]=H、[D,H]=[D,P]=0からH=0となる。正則ならC/PはCartan、残余JacobiでPとDが比例し、source剪断とY_e=(1+eb)∂bの実三角形変形によりS∪Z_TT∪Z_TCへ入る。非正則非零ではD=λc∂c、B=cq(d)、C/Pのd成分をf/gとしてfq′−qf′=0、qg′−gq′=λgへ還元する。g=0は同じ三角形変形、g≠0はqの判別式λ²≠0からBをρcdへ移し、g定数またはg∝d²という全一境界三角形型へ帰着する。D=0ではU=0,V=C+aP、L_CB=L_PB=0だが[C,P]=0は一般に不要。可換ならsource共通像二平面とpureを同時Cartan変形し、非可換の場合はBの曲線型で分ける。B=0、被約既約、滑らかな二次曲線＋直線は既存全帰属を用い、三角形／相異なる共点三線の安定化は可換、三重線はN^ham、二重線＋別線はN^dlに入る。全十B係数・零係数・共鳴を保持する。残るのは非半単純Dと最高次M6/M7非零である。[正則の場合](../papers/sections/product_doubleline_log_affine.tex)・[全半単純の場合](../papers/sections/product_doubleline_log_semisimple.tex)、再現は check_product_doubleline_log_affine.py と check_product_doubleline_log_semisimple.py。
+A=a、U0=0、M6=M7=0でD=M0半単純（零行列を含む）なら、全閉点は認定済み成分へ帰属する（thm:product-doubleline-log-all-semisimple）。平坦性[D,C]=H、[D,H]=[D,P]=0からH=0となる。正則ならC/PはCartan、残余JacobiでPとDが比例し、source剪断とY_e=(1+eb)∂bの実三角形変形によりS∪Z_TT∪Z_TCへ入る。非正則非零ではD=λc∂c、B=cq(d)、C/Pのd成分をf/gとしてfq′−qf′=0、qg′−gq′=λgへ還元する。g=0は同じ三角形変形、g≠0はqの判別式λ²≠0からBをρcdへ移し、g定数またはg∝d²という全一境界三角形型へ帰着する。D=0ではU=0,V=C+aP、L_CB=L_PB=0だが[C,P]=0は一般に不要。可換ならsource共通像二平面とpureを同時Cartan変形し、非可換の場合はBの曲線型で分ける。B=0、被約既約、滑らかな二次曲線＋直線は既存全帰属を用い、三角形／相異なる共点三線の安定化は可換、三重線はN^ham、二重線＋別線はN^dlに入る。全十B係数・零係数・共鳴を保持する。非半単純Dのうち二型も下記の定理で全帰属し、最高次零の残部は最小冪零型へ縮まった。最高次M6/M7非零は別に残る。[正則の場合](../papers/sections/product_doubleline_log_affine.tex)・[全半単純の場合](../papers/sections/product_doubleline_log_semisimple.tex)、再現は check_product_doubleline_log_affine.py と check_product_doubleline_log_semisimple.py。
+
+
+<a id="doubleline-minimal-residue"></a>
+
+## 零境界の全Jordan還元と次の最小留数入力
+
+A=a、U0=0、M6=M7=0ではU=aD,V=C+bH+aPであり、平坦性は[D,C]=H,[D,H]=[D,P]=0。全半単純留数に加えて、非零半単純部を持つ非半単純型と正則冪零型も全帰属した。前者はD=c∂c+∂d、後者はD=∂c+c∂dへ正常化できる。source剪断b↦b−paでP=p(D−H)を消し、残る非可換枝にAε=a(1+εb)という実際の三角形Poisson変形を構成した。ε≠0では二つの境界が対数的なので、全一境界定理と閉性が帰属を与える。全式と十分な証明は[全Jordan還元](../papers/sections/product_doubleline_log_general.tex)の thm:product-doubleline-log-mixed-Jordan / thm:product-doubleline-log-regular-nilpotent、再現は `check_product_doubleline_log_general.py`。
+
+**最高次零の未帰属点はD=∂dに限られる。** 次の記号を使う。
+
+\[
+\begin{gathered}
+Q=q_0+q_1c+q_2c^2,\quad R=r_0+r_1c,\quad L=\ell+q_2c,\\
+T=t_0+t_1c,\quad W=w_0+w_1c,\quad B=\sum_{i=0}^3\beta_i c^i.
+\end{gathered}
+\]
+
+全解はC=(Q+νd)∂c+(R+Ld)∂d、H=−ν∂c−L∂d、P=T∂c+W∂dと、次の三恒等式に必要十分である（prop:product-doubleline-log-minimal-equations）。
+
+\[
+\nu B'=0,\qquad
+QB'-(Q'+L)B-QL+\nu R=0,\qquad
+TB'-T'B+\nu W-(1+L)T=0.
+\]
+
+六係数は(a,0,a,Q+ν(d−b)+aT,R+L(d−b)+aW,B)、Pfaffianはa(B+Q+ν(d−b)+aT)。従ってν=0,T=0,B+Q=0という全rank≤2範囲は既帰属である。ν=0,Q=L=T=0は全N_y^dlへ帰属する。またF=B+Qの二変数三次同次化が三つの相異なる一次因子を持つ場合は、P¹上の三点の安定化からQ=L=T=0が強制される。ここで被約性を調べるのは**BだけでなくF=B+Q**である。
+
+最初の具体入力はν≠0の全七パラメーター族である。自由係数はν≠0,β,ℓ,q0,q1,t0,t1で、
+
+\[
+\begin{gathered}
+B=\beta,\quad Q=q_0+q_1c,\quad L=\ell,\quad T=t_0+t_1c,\\
+R=\frac{\beta(q_1+\ell)+\ell Q}{\nu},\qquad
+W=\frac{\beta t_1+(1+\ell)T}{\nu}.
+\end{gathered}
+\]
+
+これは全パラメーターでPoissonであり、ν以外で割らない。全係数射影同定または三角形・二次曲線型への実変形をまず試し、帰属が見えなければ実族と全Jacobi微分を比較する。ν=0でFが重根または零の枝も別に残る。固定切片の冪零構造や全局所環はこの閉点還元と区別する。

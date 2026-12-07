@@ -1,0 +1,289 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.44. 純混合支持の余次元一障害と六・七次元支持への適用。
+\subsection{純混合支持の余次元一障害}
+\label{sec:product-puremixed-large-support}
+
+本節では両純粋係数を零に固定する。
+命題\ref{prop:product-puremixed-support-jacobi}の括弧像・外積核条件から、
+任意の混合階数で使える余次元一の必要条件を導く。
+これを六次元支持の全ての不足括弧像に適用し、
+不足像を持つ支持を二つの最大放物型へ絞る。
+七次元支持についても最小冪零直交元を排除する。
+これらは支持の必要条件であり、混合階数六・七の全テンソルの帰属や、
+固定純粋零部分概型 $\mathcal P_0$ の尽性は主張しない。
+
+以下 $\mathfrak g=\mathfrak{sl}_3$ とし、
+$[L,L]$ は線型部分空間 $L\subset\mathfrak g$ の全括弧の線型包を表す。
+$L$ がLie部分代数であることは仮定しない。
+
+\begin{lemma}[点ごとに共線な射影場の次元]
+\label{lem:product-puremixed-collinear-dimension}
+$W\subset H^0(\PP^2,T_{\PP^2})$ が
+$\omega(\bigwedge^2W)=0$ を満たすなら、$\dim W\le3$ である。
+\end{lemma}
+\begin{proof}
+$W=0$ の場合は明らかである。
+評価像の飽和を $L\subset T_{\PP^2}$ とすると、$L$ は階数一である。
+滑らかな曲面上の局所自由層の飽和階数一部分層なので反射的、従って
+$L\simeq\OO(k)$ である。
+包含 $\OO(k)\to T_{\PP^2}$ は非零であり、Euler列と
+$H^1(\PP^2,\OO(m))=0$ から $k\ge2$ では存在しない。
+従って $k\le1$ であり、
+$W\subset H^0(\OO(k))$ より $\dim W\le3$ となる。
+これは補題\ref{lem:product-collinear-support}で用いた飽和の議論の次元版である。
+\end{proof}
+
+\begin{proposition}[余次元一の括弧像障害]
+\label{prop:product-puremixed-hyperplane-bracket}
+純混合Poissonテンソルの一方の支持を $S\subset\mathfrak g$ とする。
+任意の余次元一部分空間 $H\subset S$ に対して
+\begin{equation}\label{eq:product-puremixed-hyperplane-bracket}
+ \dim[S,S]-\dim[H,H]\le2
+\end{equation}
+が成立する。左右いずれの支持にも適用できる。
+\end{proposition}
+\begin{proof}
+混合階数を $r=\dim S=\dim T$ とし、対応する同型を
+$F:S^*\to T$ と書く。
+$H=\ker\ell$、$0\ne\ell\in S^*$ と置き、
+$q=\dim[S,S]$、$d=\dim[H,H]$ とする。
+括弧写像の双対の像を $I=\operatorname{im}b_S^*$ と書けば、
+制限 $\bigwedge^2S^*\to\bigwedge^2H^*$ の核は
+$\ell\wedge S^*$ であり、
+\[
+ L:=I\cap(\ell\wedge S^*)
+   =b_S^*\bigl([H,H]^\perp\bigr),\qquad \dim L=q-d.
+\]
+最後の次元は、右辺の写像の定義域が $8-d$ 次元、
+その核 $[S,S]^\perp$ が $8-q$ 次元であることから従う。
+ここで $\perp$ は $\mathfrak g^*$ 内の零化空間を意味する。
+
+$X=F\ell\ne0$ とする。
+必要十分条件\eqref{eq:product-puremixed-support-jacobi}により
+\[
+ (\bigwedge^2F)(L)\subset (X\wedge T)\cap K_T.
+\]
+従って
+\[
+ W:=\{Y\in T:X\wedge Y\in(\bigwedge^2F)(L)\}
+\]
+は $q-d+1$ 次元であり、全ての $Y\in W$ について
+$\phi(X)\wedge\phi(Y)=0$ である。
+$\phi(X)$ が非零となる稠密開集合で $W$ の全場は同じ一次元分布に入るため、
+$\omega_T(\bigwedge^2W)=0$ が恒等的に成立する。
+前補題より $q-d+1\le3$ であり、結論を得る。
+\end{proof}
+
+\subsubsection{六次元の不足括弧像を持つ支持の有限正常形}
+
+$E_{ij}$ の添字を $0,1,2$ とし、次の行列と順序付き中心化基底を使う。
+\[
+ \begin{gathered}
+ D_0=\operatorname{diag}(1,-1,0),\qquad
+ H_0=\operatorname{diag}(1,1,-2),\\
+ e_1=E_{02},\quad e_2=E_{12},\quad
+ f_1=E_{20},\quad f_2=E_{21},\\
+ C_{\mathrm s}=\langle D_0,H_0,E_{01},E_{10}\rangle
+                 =\mathfrak z_{\mathfrak g}(H_0),\qquad
+ C_{\mathrm n}=\langle H_0,E_{01},E_{02},E_{21}\rangle
+                 =\mathfrak z_{\mathfrak g}(E_{01}).
+ \end{gathered}
+\]
+最大放物型を
+\[
+ \mathfrak p_{\mathrm{line}}=C_{\mathrm s}+\langle e_1,e_2\rangle,
+ \qquad
+ \mathfrak p_{\mathrm{point}}=C_{\mathrm s}+\langle f_1,f_2\rangle
+\]
+とする。列ベクトルの標準基底を $\varepsilon_0,\varepsilon_1,\varepsilon_2$ とすると、
+前者は直線 $\PP\langle\varepsilon_0,\varepsilon_1\rangle$ を、
+後者は点 $[\varepsilon_2]$ を保つ。
+
+\begin{lemma}[六次元支持の不足像の正常形]
+\label{lem:product-puremixed-six-deficient-normalforms}
+$\dim S=6$、$[S,S]\ne\mathfrak g$ とする。
+定数射影共役により、$S$ は二つの最大放物型、または次表の八型のいずれかになる。
+表の第二列の二平面を $L$ とし、上四行では $S=C_{\mathrm s}+L$、
+下四行では $S=C_{\mathrm n}+L$ とする。
+\begin{equation}\label{eq:product-puremixed-six-deficient-normalforms}
+\begin{array}{c|c|c}
+ \text{型}&L&\operatorname{rank}\omega_S\\\hline
+ s_1&\langle e_1,f_2\rangle&8\\
+ s_2&\langle e_1+f_1,e_2\rangle&9\\
+ s_3&\langle e_1+f_1,f_2\rangle&8\\
+ s_4&\langle e_1+f_1,e_2+f_2\rangle&10\\\hline
+ n_1&\langle D_0,E_{12}+E_{20}\rangle&8\\
+ n_2&\langle E_{10},E_{12}\rangle&8\\
+ n_3&\langle E_{10},E_{20}\rangle&9\\
+ n_4&\langle E_{10},E_{12}+E_{20}\rangle&10
+\end{array}
+\end{equation}
+二つの放物型では $\dim[S,S]=5$、
+表の八型では $\dim[S,S]=7$ である。
+特に六次元部分空間の括弧像次元は $5,7,8$ のいずれかである。
+放物型の外積階数は、直線型が六、点型が七である。
+\end{lemma}
+\begin{proof}[正常化の完全性]
+非零の跡直交元 $Z\in[S,S]^\perp$ を取る。
+命題\ref{prop:product-puremixed-large-support-bracket}によれば、
+$Z$ は共役と非零尺度を除いて $H_0$ または $E_{01}$ であり、
+$S$ はその四次元中心化代数を含む。
+商の四次元symplectic空間で $S$ の像はLagrangian二平面である。
+
+まず $Z=H_0$ とする。
+商は $V\oplus V^*$、$V=\langle e_1,e_2\rangle$、
+$V^*=\langle f_1,f_2\rangle$ と同一視でき、Kirillov形式は標準対合の
+非零定数倍である。中心化群はこの商に $\operatorname{GL}(V)$ として作用する。
+Lagrangian平面の $V$ への射影が同型なら、それは対称写像
+$V\to V^*$ のグラフである。その階数零、一、二から
+\[
+ \langle e_1,e_2\rangle,\quad
+ \langle e_1+f_1,e_2\rangle,\quad
+ \langle e_1+f_1,e_2+f_2\rangle
+\]
+を得る。$V^*$ への射影が同型の場合も双対に処理する。
+どちらの射影も同型でなければ、両方の階数は一であり、
+Lagrangian条件は二つの像直線が互いの零化直線であることを意味する。
+従ってこの場合は $\langle e_1,f_2\rangle$ である。
+重複を除いた六表示は、二つの放物型と $s_1,\ldots,s_4$ になる。
+対称形式の階数による正常化は複素数上の合同変換であり、
+退化階数零、一も含んでいる。
+
+次に $Z=E_{01}$ とする。
+商の基底を $D_0,E_{10},E_{12},E_{20}$ と取る。
+Kirillov形式の非零対合は
+\[
+ \Omega_Z(D_0,E_{10})=-2,\qquad
+ \Omega_Z(E_{12},E_{20})=1
+\]
+とその反対称な成分だけである。
+$U=\langle D_0,E_{12},E_{20}\rangle$ は $\CC D_0$ の直交空間である。
+Lagrangian平面が $U$ に入れば $D_0$ を含み、
+\[
+ L=\langle D_0,\alpha E_{12}+\beta E_{20}\rangle,
+ \qquad (\alpha,\beta)\ne(0,0)
+\]
+となる。
+
+$L\not\subset U$ なら、$E_{10}$ 係数一のベクトルを $L$ から取る。
+中心化群の元
+\[
+ g=(I+wE_{01})(I+uE_{02})(I+vE_{21})
+\]
+は商上で
+\begin{equation}\label{eq:product-puremixed-nilpotent-normalization}
+ \operatorname{Ad}_g(E_{10})
+ \equiv E_{10}+(w+uv/2)D_0-uE_{12}+vE_{20}\pmod{C_{\mathrm n}}
+\end{equation}
+を満たす。
+右辺の三係数は任意であるから、$L$ は $E_{10}$ を含むように規格化できる。
+もう一つのベクトルから $E_{10}$ 成分を引き、Lagrangian条件を使うと
+\[
+ L=\langle E_{10},\alpha E_{12}+\beta E_{20}\rangle
+\]
+となる。
+両場合とも中心化群の対角元 $\operatorname{diag}(t,t,t^{-2})$ が
+$E_{12},E_{20}$ に重み $3,-3$ で作用するので、
+$\alpha=0$、$\beta=0$、$\alpha\beta\ne0$ の三型で尽くす。
+最初の場合の $\langle D_0,E_{12}\rangle$ は点 $[\varepsilon_0]$ の安定化代数、
+$\langle D_0,E_{20}\rangle$ は直線 $x_1=0$ の安定化代数を与える。
+残る四表示が $n_1,\ldots,n_4$ である。
+これで零係数を含む全Lagrangian平面を覆った。
+\end{proof}
+
+\begin{proof}[括弧像と外積の階数]
+二つの放物型の導来代数は
+$\mathfrak{sl}_2$ と二次元の冪零根基の和なので五次元である。
+表の各行では、十五個の括弧を行列成分で比較すると
+\[
+ [S,S]=H_0^\perp\quad(s_i),\qquad
+ [S,S]=E_{01}^\perp\quad(n_i)
+\]
+となる。右辺は七次元である。
+外積階数は、$x=(x_0,x_1,x_2)^{\mathsf t}$ に対する十五個の三次式
+$\det(x,Xx,Yx)$ の線型包の次元であり、表の値を得る。
+これらは固定された整数行列についての有限線型代数である。
+後述の再現コードは全十型を有理数上で検証し、
+次の証明で使う五平面の括弧像も三つの明示行列の線型包と照合する。
+\end{proof}
+
+\begin{theorem}[混合階数六における不足括弧像の排除]
+\label{thm:product-puremixed-six-deficient-support}
+混合階数六の純混合Poissonテンソルの一方の支持を $S$ とする。
+$[S,S]\ne\mathfrak{sl}_3$ なら、$S$ は点または直線の安定化代数であり、
+\[
+ \dim[S,S]=5.
+\]
+従って各支持は、括弧像が全 $\mathfrak{sl}_3$ となる非Lie型、
+または六次元最大放物型のいずれかである。
+とくに括弧像が七次元となる六次元支持は、純混合Poisson構造には現れない。
+\end{theorem}
+\begin{proof}
+前補題の八つの非放物型について、次の五平面を取る。
+\begin{align*}
+ H_{s_1}&=\langle D_0,H_0,E_{01},E_{02},E_{21}\rangle,\\
+ H_{s_2}&=\langle D_0,H_0,E_{10},E_{02}+E_{20},E_{12}\rangle,\\
+ H_{s_3}&=\langle D_0,H_0,E_{01},E_{02}+E_{20},E_{21}\rangle,\\
+ H_{s_4}&=\langle D_0,H_0,E_{01}+E_{10},E_{02}+E_{20},E_{12}+E_{21}\rangle,\\
+ H_{n_1}&=\langle H_0,E_{01},E_{02},E_{21},D_0\rangle,\\
+ H_{n_2}&=\langle H_0,E_{01},E_{02},E_{10},E_{12}\rangle,\\
+ H_{n_3}&=\langle H_0,E_{01},E_{21},E_{10},E_{20}\rangle,\\
+ H_{n_4}&=\langle H_0,E_{01},E_{02}+E_{21},E_{10},E_{12}+E_{20}\rangle.
+\end{align*}
+各 $H_i$ は対応する $S_i$ の余次元一部分空間であり、
+全括弧の線型包は次の通りである。
+\[
+\begin{array}{c|c}
+ i&[H_i,H_i]\ \text{の基底}\\\hline
+ s_1, n_1&E_{01},\ E_{02},\ E_{21}\\
+ s_2&E_{10},\ E_{02}-E_{20},\ E_{12}\\
+ s_3&E_{01},\ E_{02}-E_{20},\ E_{21}\\
+ s_4&E_{01}-E_{10},\ E_{02}-E_{20},\ E_{12}-E_{21}\\
+ n_2&D_0,\ E_{02},\ E_{12}\\
+ n_3&D_0,\ E_{21},\ E_{20}\\
+ n_4&D_0,\ E_{02}-E_{21},\ E_{12}-E_{20}
+\end{array}
+\]
+これは $[E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{li}E_{kj}$ から直接従う。
+従って八型全てで
+\[
+ \dim[S_i,S_i]-\dim[H_i,H_i]=7-3=4>2
+\]
+となり、命題\ref{prop:product-puremixed-hyperplane-bracket}に反する。
+残る二型は最大放物型である。
+さらに六次元支持がLie部分代数なら括弧像は六次元以下なので、
+前補題と合わせて最後の二者択一も従う。
+\end{proof}
+
+\begin{corollary}[混合階数七の最小冪零直交元の排除]
+\label{cor:product-puremixed-seven-not-minimal}
+混合階数七の純混合Poissonテンソルについて、一方の支持を
+跡形式により $S=Z^\perp$、$0\ne Z\in\mathfrak{sl}_3$ と書く。
+このとき $Z$ は最小冪零ではない。すなわち $Z^2\ne0$ である。
+同じ結論が他方の支持にも成立する。
+\end{corollary}
+\begin{proof}
+最小冪零なら共役と尺度により $Z=E_{01}$ とできる。
+このとき $S=\{X:X_{10}=0\}$ は点 $[\varepsilon_0]$ の六次元安定化代数
+$\mathfrak p$ を含む。
+命題\ref{prop:product-puremixed-large-support-bracket}から
+$[S,S]=\mathfrak g$、一方 $\dim[\mathfrak p,\mathfrak p]=5$ である。
+従って余次元一の差は $8-5=3$ となり、必要条件に反する。
+非零の三次跡零行列について $Z^2=0$ はJordan型 $(2,1)$ と同値である。
+\end{proof}
+
+\begin{remark}[再現と残る入力]
+\nolinkurl{check_product_puremixed_large_support.py} は、
+全十型の次元・括弧像・外積階数、上の八五平面の括弧像の等号、
+式\eqref{eq:product-puremixed-nilpotent-normalization}の全変数恒等式を検証する。
+七次元の禁止型の $8-5$ も直接確認する。
+既知の混合階数七の点 $\pi_{M_*}+\pi_{M_2}$ は排除されず、
+その左右の直交元には $Z^3=-I$ となる代表がある。
+
+六次元で全括弧像を持つ非Lie支持、二つの最大放物型を支持とする全テンソル、
+および七次元で最小冪零以外の直交元を持つ全テンソルの帰属は残る。
+本節の必要条件だけからそれらの不存在や成分数を結論しない。
+主張の証明は上の線型代数・飽和・正常化によるもので、
+有限計算は表示された全代表と恒等式を独立に再現する。
+この支持障害と正常形還元の文献上の新規性は未確認である。
+\end{remark}

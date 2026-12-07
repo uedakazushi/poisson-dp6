@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.42. 最小定数境界から生じる二つのBorel支持成分。
+% 2026-12-08 / v0.44. 最小定数境界から生じる二つのBorel支持成分。
 
 \subsection{最小定数境界と混合階数五の二成分}
 \label{sec:product-triangle-minimal-affine}
@@ -9,7 +9,9 @@
 定数境界 $Q$ が最小冪零である場合を調べる。
 この切片には、十七次元の二パラメーター成分と、
 十六次元の稠密軌道成分が現れる。
-本節の結論は二つの成分の認証であり、最小 $Q$ の全切片の尽性ではない。
+本節では二つの成分を認証し、対角切片の全係数系を与える。
+最小 $Q$ の全切片の閉点帰属は
+定理\ref{thm:product-triangle-minimal-affine-exhaustive}で完成する。
 
 六係数の順序を $(ab,ac,ad,bc,bd,cd)$ として
 \begin{align}
@@ -244,7 +246,7 @@ $r,y$ の同時非零分岐 $(t,h,k)=(3,1,-1)$ が
 $\mathcal D^\triangle$ の族を与える。
 定理\ref{thm:product-triangle-minimal-diagonal-exhaustive}で、零係数と全共鳴を含む
 対角grading切片全体を帰属させる。重複固有値gradingの非対角中心化部分と
-非半単純gradingは残る。
+非半単純gradingは定理\ref{thm:product-triangle-minimal-affine-exhaustive}で扱う。
 この表を成分の個数表とは解釈しない。
 \end{remark}
 
@@ -256,4 +258,4 @@ $\mathcal D^\triangle$ の族を与える。
 \texttt{--certificates} は小行列式の行・列を出力する。
 最小 $Q$ のgrading $A_0$ には非半単純な型もあり、
 一般の $P,R,H,B$ を上の二族だけで覆ったとは主張しない。
-対角切片の全帰属は次節で示し、残る非対角・非半単純入力では全零枝を保持する。
+対角切片の全帰属は次節で示し、さらに非対角・非半単純入力も全零枝を保持して尽くす。

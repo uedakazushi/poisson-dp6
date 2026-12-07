@@ -1,12 +1,12 @@
 # 四次元積：純混合部分概型と一般支持
 
-2026-12-08 / v0.43。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
+2026-12-08 / v0.44。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 ## 次に使う入力
 
-P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。mixed≤3の一般rank4層と、片側が所定のembedded aff1⊕aff1であるmixed4は帰属済み。次は[括弧像・外積核の必要十分条件](#general-support)から別の支持型を扱う。mixed5/6/7の実例があるので、その層を空として除かない。一方だけpure零のco-Higgs再記述と、両pure零の全支持問題も区別する。
+P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。mixed≤3の一般rank4層と、片側が所定のembedded aff1⊕aff1であるmixed4は帰属済み。次は[括弧像・外積核の必要十分条件](#general-support)と余次元一の括弧像障害から、残る支持型を扱う。mixed6の括弧像が不足する側は最大放物型に限られ、mixed7では最小冪零の跡直交元は排除されている。mixed5/6/7の実例があるので、その層を空として除かない。一方だけpure零のco-Higgs再記述と、両pure零の全支持問題も区別する。
 
 ## 三一次式の積または零の純粋成分を持つ階数四への着手
 
@@ -89,3 +89,20 @@ P0=V(A,B)は全Poisson概型内の64混合変数の閉部分概型であり、�
 高次元支持には追加の制約がある。[S,S]を括弧の線型包とすると、dim S≥7では[S,S]=sl3である。跡形式の直交元Zが非零ならSはΩ_Z(X,Y)=tr(Z[X,Y])に関して等方的となるが、非零Zの中心化次元は2または4なので等方次元は高々6となるためである。dim S=6で括弧像が不足する場合、Zはdiag(1,1,−2)またはE01へ共役・尺度変換でき、Sはその四次元中心化代数を含み、商は四次元symplectic空間のLagrangian二平面となる。これは固定Zに対して必要十分である（prop:product-puremixed-large-support-bracket）。
 
 **中間混合階数は実在する。** 同表現Casimir族Ψ_(t,u)=tπ_s+u(r_s−h_s)は両pure零・全パラメーターPoissonで、混合行列式は−(t−u)³(t+u)³(3t²+u²)。非零のt=±uではmixed5、3t²+u²=0ではmixed7、他の非零点ではmixed8となる。u≠0ではPf=2u(a−c)(ad−bc)((t+u)b+(u−t)d)が非零なので一般Poisson階数4である。Mの四パラメーター族の混合行列式はh⁵(hy²+xz²)であり、π_M*とπ_M*+π_M2はそれぞれ有理係数mixed6/7、原点でPf=1となる。mixed6の初期点は左支持がLie、右支持が非Lieであり、mixed7では両支持が必ず非Lieとなる。既知成分内の実例であって、各階数層全体の帰属ではない。全証明・再現は [一般純混合支持](../papers/sections/product_puremixed_support_reduction.tex) と check_product_puremixed_support_reduction.py。
+
+
+## 余次元一の括弧像障害とmixed6/7の絞り込み
+
+両pure零の実際の混合支持Sについて、任意の余次元一部分空間H⊂Sには
+
+\[
+\dim[S,S]-\dim[H,H]\le2
+\]
+
+という必要条件がある（prop:product-puremixed-hyperplane-bracket）。[S,S]は全括弧の線型包で、S自体がLieであることは仮定しない。括弧双対の像のうちHへ制限して零となる二形式は共通因子を持つ。Jacobi条件がこれを他方の外積核へ移すので、その次元が3以上なら4次元以上の共線な射影場空間ができるが、P²ではその次元は高々3である。この議論ではS,Tがテンソルの実際の支持であり、F:S*→Tが同型であることが必要である。
+
+**mixed6で括弧像が不足する支持は、点または直線の安定化代数に限られる。** Kirillov形式の等方性から得る四次元中心化代数とLagrangian二平面を、半単純型・最小冪零型でそれぞれ六表示へ正常化する。重複する最大放物二型を除いた八型では、[S,S]の次元7に対し[H,H]の次元3となる明示的五平面Hがある。差4は上の不等式に反する。従って純混合mixed6の各支持は、六次元最大放物型（括弧像5次元）または括弧像がsl3全体の非Lie支持である。全代表と五平面の基底は原稿の thm:product-puremixed-six-deficient-support に置く。
+
+mixed7の支持を跡形式でS=Z⊥と書くと、**Z²≠0** が必要である（cor:product-puremixed-seven-not-minimal）。最小冪零ZではSが最大放物六平面を含み、括弧像の差が8−5=3となるためである。既知のM内のmixed7例は左右ともZ³=−Iとなる代表を持ち、この障害では除かれない。
+
+次は最大放物支持を固定した全係数テンソル、mixed6の全括弧像非Lie型、およびmixed7の残るZのJordan型を扱う。これらの必要条件は各層全体の帰属やP0の成分尽性ではない。証明は[純混合の大支持](../papers/sections/product_puremixed_large_support.tex)、全十型・八五平面・冪零中心化群の普遍恒等式・既知mixed7例の再現は `check_product_puremixed_large_support.py`。この障害の文献上の新規性は未確認である。

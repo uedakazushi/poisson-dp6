@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-08 / v0.43。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-08 / v0.44。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 目的に応じた読む順
 
@@ -11,9 +11,9 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 研究全体の到達点と未完部分 | 主原稿の `sec:introduction-results`、`sec:open` | [認定済み成分の総括](chapters/product_components.tex)、`cor:product-components`。七十四成分の認定と全体の尽性は区別する |
 | 大域方程式と成分性の認定 | 主原稿の `sec:product` | [SNC・混合支持・一般二重成分](chapters/product_supports.tex)、[共鳴・Casimir](chapters/product_resonance.tex) |
 | 階数二構造・接葉層・ネット | [階数二の還元とネット](chapters/product_ranktwo.tex) | [階数二の尽性と被約既約純粋型](chapters/product_integral_pure.tex)、`cor:product-eight-ranktwo-components` |
-| 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | `cor:product-puremixed-three-membership`、`thm:product-puremixed-one-sided-affine-support`。固定部分概型の成分と全概型の成分は別の対象 |
+| 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | `cor:product-puremixed-three-membership`、`thm:product-puremixed-one-sided-affine-support`、`prop:product-puremixed-hyperplane-bracket`。mixed6/7の必要条件と全帰属を区別する |
 | 二次曲線と直線を持つ純粋型 | [成分と対数接続](chapters/product_conic_components.tex) | [モノドロミー還元](chapters/product_monodromy.tex)から下表の残余型別の節へ進み、[尽性の総括](sections/product_conic_exhaustiveness.tex)の `thm:product-conic-line-pure-exhaustive` に戻る |
-| 三角形・二重直線の残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線境界](chapters/product_doubleline_boundaries.tex) | 全対角切片は `thm:product-triangle-minimal-diagonal-exhaustive`、零を含む全半単純留数は `thm:product-doubleline-log-all-semisimple`。それぞれの仮定と未完部分を定理文で確認する |
+| 三角形・二重直線の残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線境界](chapters/product_doubleline_boundaries.tex) | 三角形の全片側切片は `cor:product-triangle-one-affine-exhaustive`。二重直線の最高次零残部は `prop:product-doubleline-log-minimal-equations`。全最小Q、非最小Jordan留数は帰属済み |
 | 一般二重構造と特殊点の局所環 | [一般二重成分](chapters/product_supports.tex) | [局所構造の入口](#局所構造を読む入口)を参照。接錐の上界・実枝・被約完備環・全局所環を区別する |
 | 楕円曲線・相対モジュライ | [三次形式上の行列式構成](chapters/product_elliptic.tex) | `thm:product-determinantal-chart`、[三次接続と特異純粋曲線](chapters/product_integral_pure.tex) |
 | 曲面切断と旗三様体 | 主原稿の `sec:cube`、[旗の幾何と延長](chapters/flag_geometry.tex) | [成分構成](chapters/flag_components.tex) → [全五成分の尽性](chapters/flag_exhaustiveness.tex) → [非被約構造](chapters/flag_scheme.tex) |
@@ -26,7 +26,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 主題 | 統括ソース | 主な内容・証明入口 |
 |---|---|---|
 | SNC・支持・二重成分 | [product_supports.tex](chapters/product_supports.tex) | [SNCと混合階数二支持](sections/product_snc_supports.tex)、[従属支持](sections/product_dependent_supports.tex)、Hamilton場と二重直線の一般二重成分 |
-| 純混合 | [product_puremixed.tex](chapters/product_puremixed.tex) | rank3全帰属、SS型、固定pure零成分、一般支持と中間階数 |
+| 純混合 | [product_puremixed.tex](chapters/product_puremixed.tex) | rank3全帰属、SS型、固定pure零成分、一般支持、余次元一障害によるmixed6/7の絞り込み |
 | 共鳴・Casimir | [product_resonance.tex](chapters/product_resonance.tex) | [共鳴・双一次零因子・モノポールと障害](sections/product_resonance_casimir.tex)、二つの対角作用 |
 | 行列式・相対モジュライ | [product_elliptic.tex](chapters/product_elliptic.tex) | 楕円成分、Picard群、座標変更の自然性 |
 | rank2・ネット | [product_ranktwo.tex](chapters/product_ranktwo.tex) | 一方pure零、双pure、安定葉層、被約・非被約ネット |
@@ -38,8 +38,8 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 位数二型 | [product_order_two.tex](chapters/product_order_two.tex) | 定数・移動する水平直線、射影、全位数二分岐 |
 | 自明型の二重水平線 | [product_trivial_double.tex](chapters/product_trivial_double.tex) | 完全微分、全整数共鳴、定数行・両一次行 |
 | 接線付き二次残余・純粋型の尽性 | [product_tangent_residual.tex](chapters/product_tangent_residual.tex) | 二次形式の次数・付値別分類、[全二次曲線型の総括](sections/product_conic_exhaustiveness.tex) |
-| 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、正則・最小アフィン切片 |
-| 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 正則冪零、最小共通核・共通像の全補完、Ξ0、零境界の全半単純切片 |
+| 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む片側アフィン全切片 |
+| 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 正則冪零、最小共通核・共通像の全補完、Ξ0、零境界の全Jordan還元と最小留数残部 |
 | 成分の一覧と相異性 | [product_components.tex](chapters/product_components.tex) | [成分表と相異性の証明](sections/product_component_catalogue.tex)、`cor:product-components` |
 | 旗の幾何・延長 | [flag_geometry.tex](chapters/flag_geometry.tex) | Cartan構造、断面空間、滑らかな曲面切断への延長 |
 | 旗の成分構成 | [flag_components.tex](chapters/flag_components.tex) | Gaussian低階数支持、放物型、正則冪零affine型 |
@@ -77,6 +77,6 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-v0.43はLuaLaTeXで439頁に組版し、節・小節の176項目を持つ目次とPDFしおり、概要・導入・主題の切替え・成分一覧の表示を確認した。未定義参照・引用、欠字、はみ出し、重複ラベルはない。既存の旧字体命令 `\rm` に関するクラス警告は1件残る。定理・命題・補題・系・定義・注意・問題・証明の978環境は、整理前と内容・順序が一致し、既存977ラベルと引用キーを保持した。
+v0.44はLuaLaTeXで452頁に組版し、節・小節の179項目を持つ目次とPDFしおりを生成した。概要、および新しい純混合正常形表・例外軌道の同定・最小留数の残部の頁を表示確認した。未定義参照・引用、欠字、はみ出し、重複ラベルはない。既存の旧字体命令 `\rm` に関するクラス警告は1件残る。
 
-全137入力ソースがSyncTeXに記録され、新しい三角形境界の統括ソースからPDFへ、PDFから同ソースへ戻る例をコマンドで確認した。VS CodeのUI操作は行っていない。これは原稿構成と組版の確認であり、全数学的証明の再検証ではない。数学的検証の範囲は [計算案内](../computations/README.md) を参照する。
+全140入力ソースがSyncTeXに記録され、1052ラベルと全引用・入力リンクを静的に照合した。VS CodeのUI操作は行っていない。三つの新主題は独立の証明読解と厳密計算を実行したが、全既存定理・全コードの再検証ではない。確認範囲と再現コマンドは[計算案内](../computations/README.md)に記す。

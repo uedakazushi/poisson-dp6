@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.42. 最小定数境界の対角grading切片の全閉点帰属。
+% 2026-12-08 / v0.44. 最小定数境界の対角grading切片の全閉点帰属。
 
 \subsection{最小定数境界の対角grading切片を尽くす}
 \label{sec:product-triangle-minimal-diagonal}
@@ -276,7 +276,9 @@ $A_0=-D_0$、$Q=E_{01}$ を固定し、
 \end{gathered}
 \end{equation}
 $r=0$ または $\kappa=1$ の枝は $R=0$ なので既出成分に帰属する。
-この補足では、残る $\kappa=1/4,\ r\ne0$ の枝の成分帰属を主張しない。
+残る $\kappa=1/4,\ r\ne0$ の枝は、
+補題\ref{lem:product-triangle-minimal-exceptional-orbit}で
+$\mathcal P_x^\triangle$ の稠密軌道へ同定する。
 \end{proposition}
 \begin{proof}
 $B$ の全十係数を保って $L_{A_0}B=0$ と
@@ -302,12 +304,12 @@ $r$、$\kappa-1$、$4\kappa-1$ による除算を用いない。
 従って零枝と二つの共鳴が全て残っている。
 \end{proof}
 
-\begin{remark}[次に調べる一軌道]
+\begin{remark}[一軌道への還元と帰属先]
 式\eqref{eq:product-triangle-minimal-zero-centralizer}の
 $\kappa=1/4,\ r\ne0$ は source 変換 $a\mapsto a/r$ で $r=1$ にできる。
-この一軌道の帰属と、$v=0$ の非対角中心化部分を調べれば、
-$t=0$ の半単純gradingを進められる。
-上の全対角切片の尽性定理を、この未処理部分へ適用したとは解釈しない。
+この一軌道の全六係数による射影同定と、$v=0$ の非対角中心化部分の帰属は
+次節で証明する。対角切片の定理を非対角入力へ直接適用せず、
+許される共役と実際のPoisson変形を明示する。
 \end{remark}
 
 \paragraph{再現と残る範囲。}
@@ -320,5 +322,5 @@ $t=0$ の半単純gradingを進められる。
 さらに命題\ref{prop:product-triangle-minimal-zero-centralizer-reduction}の
 全係数イデアルと正常化も再現する。
 零係数を除外した数値探索や、標本点の接空間次元からの帰属推測は用いない。
-本定理の後に最小定数境界で残るのは、
-$t=0,1$ における非対角 $H$ と非半単純な二つのgrading型である。
+$t=0,1$ における非対角 $H$ と非半単純な二つのgrading型は、
+定理\ref{thm:product-triangle-minimal-affine-exhaustive}で尽くされる。

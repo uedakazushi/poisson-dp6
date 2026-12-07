@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-08 / v0.43。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-08 / v0.44。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と現在地
 
@@ -14,11 +14,11 @@
 
 | 優先 | 入力・最初の作業 | 達成基準と再開先 |
 |---|---|---|
-| 1 | 三角形の S=0,Q最小：まず t=0,H20≠0 から残った κ=1/4,r=1 の一軌道を帰属させる。その後 t=0,1 の残る非対角Hと二つの非半単純gradingを、既存の六行列・六三次式へ代入する | 全係数同定または実Poisson変形で帰属を証明する。未帰属なら全Jacobiと実族の次元を調べる。[直線境界ノート](notes/product_line_boundaries.md)、原稿 `prop:product-triangle-minimal-zero-centralizer-reduction` |
-| 2 | 二重直線：零境界の非半単純D、最高次M6/M7非零、最小境界E10・bE10の全補完を解く | 既知の零・共通核・共通像・正則冪零の帰属範囲を再利用し、残る入力の閉点を覆う。[直線境界ノート](notes/product_line_boundaries.md)、原稿 `thm:product-doubleline-log-all-semisimple` |
-| 3 | P0の一般支持：混合階数4以上の支持対S,Tに、括弧像・外積核の必要十分条件を適用する | 片側aff1⊕aff1以外の埋込み型を分類する。mixed5/6/7の実例と非Lie支持を保持する。[純混合ノート](notes/product_pure_zero.md)、原稿 `prop:product-puremixed-support-jacobi` |
+| 1 | 二重直線の最小留数D=∂d：まずν≠0の自由七パラメーター族を全係数で同定・変形する。次にν=0でF=B+Qが重根または零の枝を扱う | 最高次零の零境界残部を尽くす。[明示入力](notes/product_line_boundaries.md#doubleline-minimal-residue)、原稿 `prop:product-doubleline-log-minimal-equations`、checkerの `minimal_nilpotent()` |
+| 2 | 三角形のR,S同時非零：無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解を既知成分へ帰属させるか、実族と全Jacobi微分で新成分を認定する。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
+| 3 | P0の一般支持：mixed6では最大放物支持を固定した全テンソルと括弧像が全sl3の非Lie型を扱う。mixed7では最小冪零以外の跡直交元をJordan型で分ける | 余次元一の括弧像差≤2を使って支持対を絞り、全Jacobi条件と帰属を調べる。mixed4/5の残部も保持する。[純混合ノート](notes/product_pure_zero.md#general-support)、原稿 `prop:product-puremixed-hyperplane-bracket` |
 
-三角形のR,S同時非零、共点・三重直線型の尽性は優先1・2の次に進める。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使い、一般二重構造には普遍横断方向と非零二次障害を合わせる。有限体の階数だけから有理数上の上界を推測しない。
+三角形の片側アフィン切片が完了し、二重直線の最高次零の残部が最小留数へ絞られたため、明示された七パラメーター族を優先する。二重直線の最高次非零・最小境界E10/bE10、三角形の一般三境界、共点・三重直線型の尽性は、この有限入力から広げる。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使い、一般二重構造には普遍横断方向と非零二次障害を合わせる。有限体の階数だけから有理数上の上界を推測しない。
 
 局所環は分類を助ける特殊点から調べる。ω0の全三枝・被約完備環・非零平方零元、Ξ0の局所次元17・同じB^△上の少なくとも二形式枝は確定済み。ω0の全準素分解、Ξ0の残る枝と冪零層、Casimir全局所環は未完。Ξ0の接錐上界の残余平面・直線は実枝として数えない。[局所構造ノート](notes/product_local_geometry.md) を参照する。
 
@@ -32,9 +32,9 @@
 | 全rank2 | 一般rank2の8成分の尽性。全rank2点の既知成分への帰属 | [rank2ノート](notes/product_rank_two.md)、`cor:product-eight-ranktwo-components` |
 | 一方pureが被約既約 | 滑らか・節点・尖点を含め全帰属。Hの全滑らか三次ファイバーとJの構成 | [楕円・Casimirノート](notes/product_elliptic_and_casimir.md)、`thm:product-integral-pure-exhaustive` |
 | 二次曲線＋直線pure | 割線・接線、全モノドロミー・水平残余を含め全帰属 | [二次曲線ノート](notes/product_conic_reduction.md)、`thm:product-conic-line-pure-exhaustive` |
-| 三角形境界 | 全一境界、全定数二境界、S=0でQ正則、Q最小の全対角grading切片を帰属 | [直線境界ノート](notes/product_line_boundaries.md) |
-| 二重直線境界 | 正則冪零正常化、最小共通核・共通像の全補完、最高次零の全半単純留数（零を含む）を帰属 | [直線境界ノート](notes/product_line_boundaries.md) |
-| P0と特殊点 | P0は少なくとも4成分。所定の片側aff1⊕aff1支持の全mixed4を帰属。通常交叉、tacnode、ω0・Ξ0の上記構造 | [純混合](notes/product_pure_zero.md)・[局所構造](notes/product_local_geometry.md) |
+| 三角形境界 | 全一境界、全定数二境界、S=0またはR=0の全片側アフィン切片を帰属。最小Qの全gradingを含む | [直線境界ノート](notes/product_line_boundaries.md) |
+| 二重直線境界 | 正則冪零正常化、最小共通核・共通像の全補完を帰属。最高次零の零境界は最小冪零留数の三恒等式へ還元し、他の全留数を帰属 | [直線境界ノート](notes/product_line_boundaries.md) |
+| P0と特殊点 | P0は少なくとも4成分。所定の片側aff1⊕aff1のmixed4を帰属。mixed6の不足括弧像は最大放物型、mixed7の跡直交元は非最小冪零。特殊点の局所構造は上記 | [純混合](notes/product_pure_zero.md)・[局所構造](notes/product_local_geometry.md) |
 | 他の次数6模型 | 曲面S6はA7。Fl(3)は被約5成分13,10,8,8,7で全体は非被約。三重積は指定外部版の8成分を監査 | [模型・旗ノート](notes/models_and_flag.md) |
 
 ## 4. 正本の役割・依存・確認状態
@@ -46,9 +46,9 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式まで監査済みで、GIT・量子化は範囲外。未公表他研究の結果を無条件に使わず、必要な版・仮定を模型ノートで確認する。
 
-数学的検証の現行範囲は計算案内に記す。N^dl、最小Q対角切片、全半単純留数、Ξ0の局所解析と最終帰属には、厳密有限計算と独立の証明読解・再実行がある。全既存計算の一括再実行や形式証明器による確認は行っていない。全体の尽性と文献上の新規性は未確定。本版は研究内容を再開しやすくする構成整理であり、新たな数学的結果の追加ではない。
+本版では、最小Qの全grading、二重直線の全Jordan還元と非最小二型の帰属、純混合支持の余次元一障害を原稿へ統合した。三つの新checkerについて厳密有理数計算・全パラメーター恒等式を実行し、担当を分けた独立の証明読解と再実行も完了した。有限計算は正常化・幾何的閉性・飽和層の議論を置き換えない。既存のN^dl、対角最小Q、全半単純留数、Ξ0の確認状態を引き継ぎ、全既存計算の一括再実行や形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
 
-構成確認では、978個の定理・証明等環境の内容と順序、既存977ラベル・全133数学コードの保持を照合した。134コマンドの被覆・CLI・import依存・文書リンクを静的監査済み。補助共変量切片の一検証だけを再実行し、他の数学検証は保持する確認状態と区別した。LuaLaTeXで439頁を組版し、未定義参照・引用、欠字、はみ出し、重複ラベルはない。主要頁を表示確認し、新しい分割ソースの一例でSyncTeXの往復を確認した。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。詳細は [原稿案内](papers/README.md)。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
+検証入口の全136checker・137コマンド・18群について、構文・CLI・import依存・文書リンクを静的監査した。組版と数学的検証の詳しい状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
 
 ## 一般の研究運営原則と保存許可（研究固有方針とは別）
 

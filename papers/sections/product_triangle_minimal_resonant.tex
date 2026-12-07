@@ -1,0 +1,315 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.44. 最小定数境界の全gradingと片側アフィン切片の閉点帰属。
+
+\subsection{最小定数境界の全gradingと片側アフィン切片の尽性}
+\label{sec:product-triangle-minimal-resonant}
+
+式\eqref{eq:product-triangle-regular-affine-input}の
+$Q=E_{01}$ に対する残る共鳴・非半単純gradingを扱う。
+定理\ref{thm:product-triangle-minimal-diagonal-exhaustive}の対角切片を再利用し、
+零係数と共鳴値を保持して全閉点を帰属させる。
+本節は新しい成分数を加える結果ではない。
+
+$D_t$ は式\eqref{eq:product-triangle-minimal-gradings}の行列とする。
+$[Q,A_0]=Q$ の全gradingの正常化
+\eqref{eq:product-triangle-minimal-H-list}を $-A_0$ に適用すると、
+$Q$ を保つ定数共役により
+\begin{equation}\label{eq:product-triangle-minimal-affine-all-gradings}
+ A_0=-D_t,\qquad -D_0-E_{02},\qquad -D_1-E_{21}
+\end{equation}
+の三型で尽くされる。
+$t\ne0,1$ では $[A_0,H]=0$ が $H$ の対角性を強制するので、
+既に帰属済みである。以下の係数比較では、常に
+\[
+ P=z\operatorname{diag}(1,1,-2)+pE_{01}+qE_{02}+rE_{21}
+\]
+という $[Q,P]=0$ の全四係数、$R$ の全八係数、$B$ の全十係数から始める。
+用いる残余方程式は
+\begin{equation}\label{eq:product-triangle-minimal-resonant-system}
+\begin{gathered}
+ [H,P]+[Q,R]=P,\qquad [H,R]=R,\\
+ L_{A_0}B=L_HB=0,\qquad L_QB=X_H\wedge X_Q,\\
+ L_PB-X_{A_0}\wedge X_P+X_Q\wedge X_R=0,\\
+ L_RB-X_{A_0-H}\wedge X_R=0.
+\end{gathered}
+\end{equation}
+これらと既に課した三つの交換子条件は、全Jacobi条件と必要十分である。
+
+\begin{proposition}[半単純gradingの残る非対角部分]
+\label{prop:product-triangle-minimal-semisimple-resonances}
+$A_0=-D_0$ かつ $H_{20}=0$ の全切片、および $A_0=-D_1$ の全切片は、
+認定済み成分の有限和に属する。
+第二純粋成分、$P,R$ の非零性、$H$ の半単純性は仮定しない。
+\end{proposition}
+
+\begin{proof}[$t=0$ の上三角部分]
+中心化条件から
+\[
+ H=\operatorname{diag}(h,k,-h-k)+uE_{02}
+\]
+である。$u=0$ は対角切片である。
+$2h+k\ne0$ なら
+$T=I+uE_{02}/(2h+k)$ が $A_0,Q$ を保ち、$H$ を対角にする。
+従って $u\ne0,\ 2h+k=0$ だけを考えればよい。
+$T=\operatorname{diag}(1,1,u)$ により $u=1$ とできるので
+\[
+ H=h\operatorname{diag}(1,-2,1)+E_{02}.
+\]
+$L_{A_0}B=0$ と $L_QB=X_H\wedge X_Q$ の全係数比較は
+$B=c(3hd+gd^2)$ を与える。
+このとき $L_HB=3hc d^2$ だから $h=0$ である。
+$\operatorname{ad}(E_{02})$ は冪零なので、
+$[H,R]=R$ は $R=0$、続いて $[H,P]=P$ は $P=0$ を与える。
+従って残る全族は
+\[
+ H=E_{02},\qquad P=R=0,\qquad B=gcd^2
+\]
+であり、定理\ref{thm:product-triangle-constant-two-boundaries}により帰属する。
+\end{proof}
+
+\begin{proof}[$t=1$ の全中心化部分]
+中心化条件は
+\[
+ H=\operatorname{diag}(h,k,-h-k)+uE_{12}+vE_{21}
+\]
+を与える。全第二純粋式について先行する二式を解くと、正確に
+\begin{equation}\label{eq:product-triangle-minimal-one-full-pure}
+ B=vc^2-(h+2k)cd-ud^2
+\end{equation}
+となる。
+
+$u\ne0$ では
+\[
+ T=\begin{pmatrix}1&0&0\\0&1&0\\0&k+h/2&u\end{pmatrix},
+ \qquad \kappa=uv+\frac{(h+2k)^2}{4}
+\]
+が $A_0,Q$ を保ち、全六係数を変換すると
+\[
+ H=\operatorname{diag}(h,-h/2,-h/2)+E_{12}+\kappa E_{21},
+ \qquad B=\kappa c^2-d^2
+\]
+となる。この表示における式\eqref{eq:product-triangle-minimal-resonant-system}の
+全係数イデアルは、$P,R$ の全係数が生成するイデアルに等しい。
+従って $P=R=0$ であり、全定数二境界の定理が適用できる。
+このイデアル等号は全 $h,\kappa$ をパラメーターとして成立し、
+固有値差や $\kappa$ で除算していない。
+
+$u=0$ では、$v=0$ は対角切片である。
+$h+2k\ne0$ なら $I-vE_{21}/(h+2k)$ が $H$ を対角化し、$A_0,Q$ を保つ。
+残る $v\ne0,\ h+2k=0$ は $\operatorname{diag}(1,1,1/v)$ により
+\[
+ H=\operatorname{diag}(h,-h/2,-h/2)+E_{21},\qquad B=c^2
+\]
+へ移る。このとき全係数イデアルは
+\begin{equation}\label{eq:product-triangle-minimal-one-lower}
+ P=rE_{21},\qquad R=-rE_{20},\qquad r(3h+2)=0
+\end{equation}
+に必要十分である。
+$r=0$ は全定数二境界に属する。
+$r\ne0$ では $h=-2/3$ であり、次の全 $e,r$ に対する大域Poisson族を使う。
+\begin{equation}\label{eq:product-triangle-minimal-one-lower-deformation}
+\begin{gathered}
+ A_0=-D_1,\qquad
+ H_e=\operatorname{diag}(-2/3+e,\,1/3-2e,\,1/3+e)+E_{21},\\
+ P_e=rE_{21},\qquad R_e=(3e-1)rE_{20},\qquad B_e=c^2+3ecd.
+\end{gathered}
+\end{equation}
+全Jacobi式は恒等的に零であり、$e=0$ が所要の族である。
+$e\ne0$ では $T_e=I+E_{21}/(3e)$ が $A_0,Q,P_e,R_e$ を保ち、
+$H_e$ を対角化し、第二純粋式を $3ecd$ に移す。
+従って定理\ref{thm:product-triangle-minimal-diagonal-exhaustive}により帰属し、
+有限和の閉性から $e=0$ も帰属する。
+\end{proof}
+
+\begin{lemma}[残った共鳴軌道の混合階数五成分への同定]
+\label{lem:product-triangle-minimal-exceptional-orbit}
+次の族を $\Pi_r$ と書く。
+\begin{equation}\label{eq:product-triangle-minimal-exceptional-orbit}
+\begin{gathered}
+ A_0=-D_0,\qquad Q=E_{01},\qquad H=E_{02}/4+E_{20},\\
+ P=r(Q/2+E_{21}),\qquad
+ R=-\frac r8\left(2\operatorname{diag}(1,0,-1)-E_{02}+4E_{20}\right),\\
+ B=\frac c2\left(1-\frac{d^2}{4}\right).
+\end{gathered}
+\end{equation}
+全 $r\in\CC$ で $\Pi_r\in\mathcal P_x^\triangle$ であり、
+$r\ne0$ では同成分の稠密な $G\times\CC^*$ 軌道に属する。
+\end{lemma}
+\begin{proof}
+$r\ne0$ において定数射影変換
+\[
+ \varphi_r(a,b,c,d)
+ =\left(b,\frac{2a}{r},\frac{2c}{d-2},-\frac{d+2}{d-2}\right)
+\]
+を使う。二因子の斉次行列の行列式は $-2/r$ と八であり、
+逆写像は
+\[
+ (a,b,c,d)\longmapsto
+ \left(\frac{rb}{2},a,-\frac{2c}{d+1},\frac{2(d-1)}{d+1}\right)
+\]
+である。全六係数を変換すると
+\begin{equation}\label{eq:product-triangle-minimal-exceptional-identity}
+ - (\varphi_r)_*\Pi_r
+ =\omega_{1/2}+\delta_{1/2}
+ =\frac16\eta_{1/2,6}
+\end{equation}
+となる。右辺の記号は式\eqref{eq:product-triangle-resonant-pencils}に従う。
+定理\ref{thm:product-triangle-mixed-five-components}と非零の横断係数の正常化により、
+右辺は $\mathcal P_x^\triangle$ の稠密軌道の点である。
+$\Pi_r$ 自身は $r=0$ でも正則な多項式族なので、閉性から零値も含まれる。
+\end{proof}
+
+\begin{proposition}[二つの非半単純gradingの全係数還元]
+\label{prop:product-triangle-minimal-jordan-completion}
+式\eqref{eq:product-triangle-minimal-affine-all-gradings}の二つの非半単純型について、
+次の全係数表示が成り立ち、全閉点は認定済み成分へ帰属する。
+\begin{enumerate}
+ \item $A_0=-D_0-E_{02}$ では
+ \[
+  H=uE_{02},\qquad P=R=0,\qquad B=gcd^2
+ \]
+ で尽くされる。$u,g$ は任意である。
+ \item $A_0=-D_1-E_{21}$ では
+ \begin{equation}\label{eq:product-triangle-minimal-jordan-normal}
+ \begin{gathered}
+  H=h\operatorname{diag}(-2,1,1)+uE_{21},\qquad B=uc^2,\\
+  P=pQ+qE_{02}+rE_{21},\qquad
+  R=xQ+yE_{02}-rE_{20}
+ \end{gathered}
+ \end{equation}
+ と、$\alpha=3h+1$ に対する次の九式に必要十分である。
+ \begin{equation}\label{eq:product-triangle-minimal-jordan-nine}
+ \begin{gathered}
+  \alpha p+uq=0,\quad \alpha q=0,\quad (u+1)p=(u+1)q=0,\\
+  \alpha x+uy=0,\quad \alpha y=0,\quad (2u+1)x=(2u+1)y=0,\\
+  (3h-1)r=0.
+ \end{gathered}
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[全係数イデアルと閉点被覆]
+二つの全中心化空間はそれぞれ
+\[
+ h\operatorname{diag}(1,-2,1)+uE_{02},\qquad
+ h\operatorname{diag}(-2,1,1)+uE_{21}
+\]
+である。前者を全 $P,R,B$ とともに
+\eqref{eq:product-triangle-minimal-resonant-system}へ代入すると、
+係数イデアルは $h=0,P=R=0,B=gcd^2$ の係数イデアルに等しい。
+従って全定数二境界の帰属定理を適用できる。
+
+後者では全 $B$ の条件が $B=uc^2$ を与え、残る行列・三次式の係数比較で
+\eqref{eq:product-triangle-minimal-jordan-normal}と九式を得る。
+いずれのイデアル等号もパラメーターの非零性を仮定しない。
+閉点において $q\ne0$ なら $\alpha=0,u=-1$ となるが、
+$\alpha p+uq=0$ と矛盾する。従って $q=0$ である。
+同様に $y\ne0$ は $\alpha=0,u=-1/2$ と $\alpha x+uy=0$ に矛盾し、$y=0$ である。
+九式は閉点では
+\[
+ p(3h+1)=p(u+1)=0,\qquad r(3h-1)=0,\qquad
+ x(3h+1)=x(2u+1)=0
+\]
+へ帰着する。
+二つ以上の $p,r,x$ が非零となることは、対応する $h,u$ の条件から不可能である。
+全閉点を覆う族は次の四つである。自由係数の零値も含む。
+\[
+\begin{array}{c|c|c|c|c|c}
+ \text{族}&h&u&p&r&x\\\hline
+ 0&\text{任意}&\text{任意}&0&0&0\\
+ p&-1/3&-1&\text{任意}&0&0\\
+ r&1/3&\text{任意}&0&\text{任意}&0\\
+ x&-1/3&-1/2&0&0&\text{任意}
+\end{array}
+\]
+この表は閉点の被覆であって、九式のイデアルが根基的であるという主張ではない。
+最初の二族は $R=0$ なので全定数二境界に属する。
+\end{proof}
+
+\begin{proof}[交差係数のある二族の実変形]
+全 $e$ に対して
+\begin{equation}\label{eq:product-triangle-minimal-jordan-deformation-base}
+\begin{gathered}
+ A_e=-D_{1+e}-E_{21},\qquad
+ H_e=\operatorname{diag}(-2h_e+eu,\,h_e,\,h_e-eu)+uE_{21},\\
+ B_e=u(c^2-ecd)
+\end{gathered}
+\end{equation}
+と置く。$r$ 族と $x$ 族に対して、それぞれ
+\begin{equation}\label{eq:product-triangle-minimal-jordan-deformation-parameters}
+\begin{array}{c|c|c|c|c}
+ &h_e&u&P_e&R_e\\\hline
+ r\text{族}&(1+2eu)/3&\text{任意}&rE_{21}&-r(1+eu)E_{20}\\
+ x\text{族}&-1/3-e/6&-1/2&0&xQ
+\end{array}
+\end{equation}
+を使う。全パラメーターの全Jacobi式は恒等的に零で、$e=0$ が所要の二族を与える。
+$e\ne0$ では $T_e=I-E_{21}/e$ による定数target共役が $Q,P_e,R_e$ を保ち、
+\[
+ A_e\longmapsto-D_{1+e},\qquad
+ H_e\longmapsto\operatorname{diag}(-2h_e+eu,h_e,h_e-eu),\qquad
+ B_e\longmapsto-eucd
+\]
+となる。従って両族とも全対角切片へ移り、既帰属である。
+実際のPoisson族は $e=0$ で正則なので、既知成分の有限和の閉性により
+全特殊値も含めて帰属する。$T_e$ を $e=0$ に延長する必要はない。
+\end{proof}
+
+\begin{theorem}[最小定数境界を持つ全片側アフィン切片]
+\label{thm:product-triangle-minimal-affine-exhaustive}
+式\eqref{eq:product-triangle-regular-affine-input}において $Q$ が非零最小冪零である
+全Poisson構造は、認定済み成分の有限和に属する。
+gradingの半単純性、固有値の非共鳴、$P,R,B$ の非零性には追加仮定を置かない。
+\end{theorem}
+\begin{proof}
+定数target共役により $Q=E_{01}$ とし、
+\eqref{eq:product-triangle-minimal-affine-all-gradings}の三型へ移す。
+$A_0=-D_t$ の $t\ne0,1$ と、$H$ が対角の場合は
+定理\ref{thm:product-triangle-minimal-diagonal-exhaustive}による。
+$t=0,H_{20}=0$ と $t=1$ は
+命題\ref{prop:product-triangle-minimal-semisimple-resonances}で処理した。
+$t=0,H_{20}\ne0$ では
+命題\ref{prop:product-triangle-minimal-zero-centralizer-reduction}により、
+全閉点は $r(\kappa-1)(4\kappa-1)=0$ の切片へ移る。
+$r=0$ または $\kappa=1$ なら $R=0$ で全定数二境界に属し、
+$\kappa=1/4$ は補題\ref{lem:product-triangle-minimal-exceptional-orbit}で帰属した。
+非半単純な二型は命題\ref{prop:product-triangle-minimal-jordan-completion}による。
+これで全gradingと全零枝を尽くす。
+\end{proof}
+
+\begin{corollary}[交差係数が片側だけの全アフィン二境界切片]
+\label{cor:product-triangle-one-affine-exhaustive}
+第一純粋係数を $A=ab$ とし、
+\[
+ U=aA_0+P+bR,\qquad V=bH+Q+aS
+\]
+と書ける大域Poisson構造を考える。
+$R=0$ または $S=0$ なら、その全点は認定済み成分の有限和に属する。
+この条件は、二行列の積が零という条件ではなく、少なくとも一方の行列自体が零という条件である。
+第二純粋三次式、Poisson階数、混合階数に追加仮定はない。
+\end{corollary}
+\begin{proof}
+まず $S=0$ とする。
+$Q=0$ なら高々一境界が非対数的なので、
+定理\ref{thm:product-triangle-one-boundary-complete}を適用する。
+$Q\ne0$ なら $[Q,A_0]=Q$ から
+$[A_0,Q^j]=-jQ^j$ であり、$j=2,3$ について跡を取ると
+$\operatorname{tr}(Q^2)=\operatorname{tr}(Q^3)=0$ を得る。
+跡零三次行列 $Q$ は冪零であり、非零なので正則型または最小型である。
+前者は定理\ref{thm:product-triangle-one-cross-regular-exhaustive}、
+後者は直前の定理による。
+$R=0$ の場合はsourceの $a,b$ を交換し全体を $-1$ 倍すると、
+第一純粋係数を $ab$ に戻しつつ $S=0$ の切片へ移る。
+認定済み成分の有限和はこの作用で保たれるので、同じ結論を得る。
+\end{proof}
+
+\paragraph{再現と残る範囲。}
+\nolinkurl{computations/check_product_triangle_minimal_resonant.py}は、
+全中心化空間と $A_0,Q$ を保つ共役、全 $P,R,B$ の係数イデアルと
+全四Jacobi式の係数イデアルとの等号、非半単純型の九式と四閉点族、
+三つの普遍Poisson変形の大域性と全六係数の対角化、
+例外軌道の射影同定を厳密有理数計算で確認する。
+全対角切片および $t=0,H_{20}\ne0$ の還元は、既存の対応命題とcheckerを入力とする。
+本節で全三角形型を尽くしたとは主張しない。
+上のアフィン入力で $R,S$ がともに非零の場合、より一般の複数非対数境界、
+固定切片の全冪零構造と成分の全交叉は別の問題である。
