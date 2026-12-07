@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.37. 両純粋成分を零に固定した部分概型の三成分。
+% 2026-12-07 / v0.38. 純混合部分概型の三成分とアフィン直和支持の全帰属。
 \subsection{純混合部分概型の三成分とSS・Casimir点}
 \label{sec:product-puremixed-components}
 
@@ -121,6 +121,167 @@ $\pi_C$ で一致する。群軌道は局所閉で、同じ九次元の成分に
 接空間同型を持つ滑らかな九次元形式概型の同型である。
 \end{proof}
 
+\begin{theorem}[二つのアフィンLie代数を支持とする全純混合構造]
+\label{thm:product-puremixed-affine-support}
+第一因子の大域射影場を
+\[
+ H_x=a\partial_a,\quad P_x=b\partial_a,\quad
+ K_x=a\partial_a+b\partial_b,\quad
+ Q_x=b(a\partial_a+b\partial_b)
+\]
+とし、第二因子にも $(a,b)$ を $(c,d)$ に置き換えた場を取る。
+\begin{equation}\label{eq:product-puremixed-affine-support}
+ \begin{split}
+ \mathfrak d_x&=\langle H_x,P_x,K_x,Q_x\rangle
+   =\mathfrak a_x\oplus\mathfrak b_x,\\
+ \mathfrak a_x&=\langle H_x,P_x\rangle,\qquad
+ \mathfrak b_x=\langle K_x,Q_x\rangle,\\
+ \mathfrak d_y&=\mathfrak a_y\oplus\mathfrak b_y
+ \end{split}
+\end{equation}
+と置く。両支持がそれぞれ $\mathfrak d_x,\mathfrak d_y$ に
+射影共役である混合階数四の純混合Poisson構造は、
+全て $\mathcal P^0_4$ に属する。
+
+より具体的に、支持を表示の $\mathfrak d_x,\mathfrak d_y$ に固定し、
+基底を $(H,P,K,Q)$ の順に取ると、
+混合階数四の全Poisson係数行列は正確に
+\begin{equation}\label{eq:product-puremixed-affine-blocks}
+ R=\begin{pmatrix}C&0\\0&D\end{pmatrix}
+ \quad\text{または}\quad
+ R=\begin{pmatrix}0&C\\D&0\end{pmatrix},
+ \qquad C,D\in\mathrm{GL}_2(\CC)
+\end{equation}
+である。
+第一の型で $C,D$ を全二次正方行列に延長した
+八次元線型空間を $\mathcal B$ とすると、
+\[
+ \mathcal P^0_4=\overline{G\cdot\mathcal B}
+\]
+が成り立つ。
+ここでの仮定は、表示した大域射影場の部分空間への内共役である。
+抽象Lie代数の同型だけを仮定するものでも、
+全ての混合階数四の支持を分類するものでもない。
+\end{theorem}
+
+\begin{proof}[支持の二つの共線二平面]
+場のLie括弧は
+\[
+ [H_x,P_x]=-P_x,\qquad [K_x,Q_x]=Q_x,\qquad
+ [\mathfrak a_x,\mathfrak b_x]=0
+\]
+であり、各直和因子は二次元アフィンLie代数である。
+それぞれの二平面の場は点ごとに共線である。
+外積写像を
+\[
+ \omega_x:\wedge^2\mathfrak d_x
+     \longrightarrow H^0(\PP^2,\wedge^2T_{\PP^2})
+\]
+と書く。基底対を $(HP,HK,HQ,PK,PQ,KQ)$ の順に並べると、
+外積の $\partial_a\wedge\partial_b$ 係数は
+\[
+ 0,\quad ab,\quad ab^2,\quad b^2,\quad b^3,\quad0
+\]
+である。従って
+\begin{equation}\label{eq:product-puremixed-affine-wedge-kernel}
+ \ker\omega_x
+ =\wedge^2\mathfrak a_x\oplus\wedge^2\mathfrak b_x
+ =\langle H_x\wedge P_x,\ K_x\wedge Q_x\rangle .
+\end{equation}
+この二次元空間の射影化における分解可能な二形式は、
+正確に二つの表示基底の直線である。実際、
+\[
+ (uH_x\wedge P_x+vK_x\wedge Q_x)^2
+ =2uv\,H_x\wedge P_x\wedge K_x\wedge Q_x
+\]
+なので、分解可能性は $uv=0$ と同値である。
+第二因子についても同じことが成り立つ。
+\end{proof}
+
+\begin{proof}[全階数四行列の必要十分条件]
+純混合テンソルを
+\[
+ \pi=H_x\wedge Y_1+P_x\wedge Y_2
+             +K_x\wedge Y_3+Q_x\wedge Y_4,
+ \qquad Y_i\in\mathfrak d_y
+\]
+と書く。混合階数四により $Y_1,\ldots,Y_4$ は線型独立である。
+Jacobi式のうち
+$H^0(T_{\PP^2})\otimes H^0(\wedge^2T_{\PP^2})$
+に値を取る成分と、上の括弧関係から
+\[
+ Y_1\wedge Y_2=0,\qquad Y_3\wedge Y_4=0
+\]
+を得る。ここで零は大域双ベクトルとしての零を意味する。
+従って
+$Y_1\wedge Y_2,Y_3\wedge Y_4\in\wedge^2\mathfrak d_y$ は
+外積写像の核にある非零の分解可能元である。
+式\eqref{eq:product-puremixed-affine-wedge-kernel}により、
+$\langle Y_1,Y_2\rangle$ と $\langle Y_3,Y_4\rangle$ は
+$\mathfrak a_y,\mathfrak b_y$ のいずれかに等しい。
+四元の独立性から同じ二平面にはならないため、
+二平面の順序だけが選択肢として残る。
+これが式\eqref{eq:product-puremixed-affine-blocks}の必要性である。
+
+逆に各ブロックの内部では左右の場がそれぞれ点ごとに共線なので、
+その全Jacobi式は零である。
+二つのブロックの間では左右とも場が可換なので交差項も零になる。
+従って両表示型の任意の $C,D$ はPoissonである。
+$C,D$ が可逆なら混合階数は四である。
+この十分性は $C,D$ が退化している場合にも成立する。
+\end{proof}
+
+\begin{proof}[定数射影変換による全帰属]
+第二因子の同次座標の $0,1$ 交換は
+\[
+ (H_y,P_y,K_y,Q_y)\longmapsto(-K_y,-Q_y,-H_y,-P_y)
+\]
+となるので、反対角型は対角型へ移る。
+対角型の係数を
+\[
+ C=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix},
+ \qquad
+ D=\begin{pmatrix}\varepsilon&\zeta\\\eta&\theta\end{pmatrix}
+\]
+とし、まず $\alpha\varepsilon\ne0$ とする。
+左右の射影変換により、二つのアフィン因子に独立に
+\[
+ H\longmapsto H+tP,\quad P\longmapsto P,\qquad
+ K\longmapsto K+zQ,\quad Q\longmapsto Q
+\]
+を作用させられる。
+これは基底の抽象的な変更ではなく、跡零行列で
+$P=E_{12},Q=-E_{02}$ とした定数行列
+$I-tP+zQ$ による射影共役である。
+両冪零行列は可換で積が零なので、この行列の行列式は一である。
+sourceとtargetにそれぞれ
+\[
+ (t,z)=(-\gamma/\alpha,-\eta/\varepsilon),\qquad
+ (t,z)=(-\beta/\alpha,-\zeta/\varepsilon)
+\]
+を用いると、係数行列は
+\[
+ \operatorname{diag}\left(
+ \alpha,\ \delta-\frac{\beta\gamma}{\alpha},\
+ \varepsilon,\ \theta-\frac{\zeta\eta}{\varepsilon}
+ \right)
+\]
+となる。
+対応する純混合テンソルは正確に
+\[
+ \Pi\left(
+ \alpha,\varepsilon,\delta-\frac{\beta\gamma}{\alpha},
+ 0,0,\theta-\frac{\zeta\eta}{\varepsilon}
+ \right)
+\]
+であり、$\mathcal P^0_4$ に属する。
+この同定は定数の両因子変換による全六係数の恒等式である。
+$\alpha\varepsilon\ne0$ は八次元線型空間 $\mathcal B$ の稠密開集合なので、
+閉性により退化ブロックも含む $\mathcal B$ 全体が $\mathcal P^0_4$ に入る。
+逆に $\mathcal P^0_4$ を定義する四パラメーター族は $\mathcal B$ に含まれる。
+双方の $G$ 掃引の閉包を取ると表示の等号を得る。
+\end{proof}
+
 \begin{remark}[全概型と固定pure部分概型]
 一般SS点の全Poisson局所環は
 $\CC[[t_1,\ldots,t_{16},r,s]]/(rs)$ であるが、
@@ -135,6 +296,9 @@ $\CC[[t_1,\ldots,t_{16},r,s]]/(rs)$ であるが、
 \paragraph{再現。}
 \nolinkurl{computations/check_product_puremixed_components.py}
 が全表示族のJacobi、純混合性、Pfaffian、全四組の相補証明書を再生成する。
+さらに二つのアフィンLie代数の直和支持について、
+全十六係数のJacobiイデアル、外積核、二つの八次元線型族、
+および定数射影交換・剪断による全六係数同定を検証する。
 \texttt{--certificates} は小行列式の行・列を表示する。
 混合階数四以上の全帰属、三つの表示成分の全境界、
 および $\mathcal P_0$ 全体の尽性は別の課題である。

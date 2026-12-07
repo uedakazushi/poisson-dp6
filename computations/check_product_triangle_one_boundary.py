@@ -1,8 +1,8 @@
-"""One nonlogarithmic triangle boundary: pencil rank two and regular rank one.
+"""One nonlogarithmic triangle boundary and minimal nilpotent components.
 
-2026-12-07 / v0.37. Exact QQ identities, complete finite coefficient ideals,
-and four new 16-dimensional components. The minimal rank-one pencil is not
-claimed exhaustive here. No computational assertion uses a generic division.
+2026-12-07 / v0.38. Exact QQ identities, complete finite coefficient ideals,
+four mixed-rank-four and two mixed-rank-three 16-dimensional components.
+No computational assertion uses a generic division.
 """
 from argparse import ArgumentParser
 
@@ -12,6 +12,7 @@ from sympy.polys.matrices import DomainMatrix
 import check_product as engine
 import check_product_puremixed_rankthree as shared
 import check_product_order_two_pencil_tangent as base
+import check_product_puremixed_ss as ss
 
 a, b, c, d = shared.COORDS
 x = s.symbols('x')
@@ -173,10 +174,117 @@ def component_certificates(show):
     print('Four components: universal Jacobi/Pf, global84, mixed4, JD=0, G14/scale15/family16, support invariants PASS')
 
 
+def minimal_family():
+    H = s.diag(third, -2*third, third)
+    return bivector(s.diag(x, 0, -x), H, E(0, 1)+E(2, 1),
+                    s.zeros(3), -x*c*d)
+
+
+def push(pi, forward, inverse):
+    jac = s.Matrix(forward).jacobian((a, b, c, d))
+    transformed = jac*pi*jac.T
+    substitution = dict(zip((a, b, c, d), inverse))
+    return transformed.applyfunc(
+        lambda value: s.cancel(value.subs(substitution, simultaneous=True)))
+
+
+def minimal_semisimple_system():
+    H = s.diag(third, -2*third, third)
+    y, z, h, w, k, ell = s.symbols('y z h w k ell')
+    A = s.Matrix([[x, 0, z], [0, y, 0], [w, 0, -x-y]])
+    B = c*(k+ell*d+h*d*d)
+    assert A*H == H*A
+    unknowns = s.symbols('central0:8')
+    general = sum((coefficient*matrix for coefficient, matrix
+                   in zip(unknowns, base.target)), s.zeros(3))
+    centralizer = s.linear_eq_to_matrix(list(general*H-H*general), unknowns)[0]
+    assert len(centralizer.nullspace()) == 4
+    full = s.linear_eq_to_matrix(coefficients([lie(H, base.B)]), base.bs)[0]
+    assert len(full.nullspace()) == 3
+    assert all(lie(H, monomial) == 0 for monomial in (c, c*d, c*d*d))
+    expected = [2*k-w, ell+x+2*y, h*(2*x+y)+z*(x+2*y),
+                w*(2*h+z), w*y]
+    variables = (k, ell, h, x, y, z, w)
+    assert s.groebner(remaining(A, H, E(0, 1), s.zeros(3), B),
+                     *variables, domain=s.QQ) == s.groebner(
+                         expected, *variables, domain=s.QQ)
+    # The w != 0 branch extends to this polynomial three-parameter family.
+    M = A.subs({y: 0, z: -2*h})
+    pi = bivector(M, H, E(0, 1), s.zeros(3),
+                  c*(w/2-x*d+h*d*d))
+    assert all(q == 0 for q in base.jacobi(pi))
+    assert s.expand(pfaffian(pi)-b*c*(-2*a*d*d*h+2*a*d*x-a*w+2*c*d)/2) == 0
+    assert (M*M).extract((0, 2), (0, 2)) == (x*x-2*h*w)*s.eye(2)
+    # In the w=0 irreducible branch, this constant projective shear
+    # diagonalizes A on the explicitly stated open set 2*x+y != 0.
+    shear = z/(2*x+y)
+    T = s.eye(3)+shear*E(0, 2)
+    assert (T*A.subs(w, 0)*T.inv()).applyfunc(s.cancel) == s.diag(x, y, -x-y)
+    assert T*H*T.inv() == H and T*E(0, 1)*T.inv() == E(0, 1)
+    transformed_B = c*(-(x+2*y)*d+(h+shear*(x+2*y))*d*d)
+    assert s.cancel((2*x+y)*(transformed_B+(x+2*y)*c*d)-c*d*d*expected[2]) == 0
+    # Exact all-parameter identification of the diagonal branch with F3.
+    grade = s.symbols('grade')
+    Hdiag = s.diag(grade+1, grade, -2*grade-1)
+    diagonal_pi = bivector(s.diag(x, y, -x-y), Hdiag, E(0, 1),
+                          s.zeros(3), -(x+2*y)*c*d)
+    moved = push(diagonal_pi, (a/b, 1/b, 1/d, c/d),
+                 (a/b, 1/b, d/c, 1/c))
+    expected_pi = ss.family().subs({
+        ss.lam: 2*x+y-1, ss.kappa: -3*grade-1, ss.mu: 1,
+        ss.u: -1, ss.v: -x-2*y, ss.w: 0}, simultaneous=True)
+    assert all(s.expand(value) == 0 for value in moved-expected_pi)
+    print('Minimal semisimple resonance: full coefficient ideal, two branches, F3 identification PASS')
+
+
+def lie_generated_dimension(support):
+    vec = lambda matrix: s.Matrix(9, 1, list(matrix))
+    basis = list(support)
+    while True:
+        matrix = s.Matrix.hstack(*(vec(m) for m in basis))
+        old_rank = matrix.rank()
+        for i, left in enumerate(list(basis)):
+            for right in list(basis)[i+1:]:
+                bracket = left*right-right*left
+                candidate = matrix.row_join(vec(bracket))
+                if candidate.rank() > matrix.rank():
+                    matrix = candidate
+                    basis.append(bracket)
+        if matrix.rank() == old_rank:
+            return old_rank
+
+
+def minimal_component_certificates(show):
+    pi = minimal_family()
+    assert all(q == 0 for q in base.jacobi(pi))
+    assert s.expand(pfaffian(pi)-b*c*(a*d*x+c*d-c)) == 0
+    point = shared.engine_bivector(3*pi, {x: 2})
+    direction = shared.engine_bivector(3*pi.diff(x), {})
+    assert len(engine.coordinates(point)) == 84 and not engine.jacobi(point)
+    assert s.Matrix(8, 8, engine.coordinates(point)[10:74]).rank() == 3
+    jac = s.Matrix(engine.derivative_matrix(point))
+    tangent = s.Matrix(engine.parameter_matrix(point, [direction, point]))
+    assert jac*tangent == s.zeros(160, 18)
+    certificate('minimal nonlie full Jacobi', jac, 68, 23, show)
+    certificate('minimal nonlie actual family+G+scale', tangent, 16, 56, show)
+    assert exact_rank(engine.parameter_matrix(point, [])) == 14
+    assert exact_rank(engine.parameter_matrix(point, [point])) == 15
+    H = s.diag(third, -2*third, third)
+    A = s.diag(1, 0, -1)
+    assert lie_generated_dimension([H, A, E(0, 1)+E(2, 1)]) == 4
+    assert lie_generated_dimension([H, A, E(0, 1)+E(1, 2)]) == 5
+    assert lie_generated_dimension(
+        [s.diag(-third, 2*third, -third),
+         s.diag(-third, -third, 2*third), E(1, 0)]) == 3
+    print('Two minimal nonlie components: universal Jacobi/Pf, QQ68/16, mixed3, Lie closures 3/4 versus old 5 PASS')
+
+
 def main(show=False):
     normal_forms()
     full_coefficient_systems()
     component_certificates(show)
+    minimal_semisimple_system()
+    minimal_component_certificates(show)
     print('One nonlogarithmic boundary, rank-two pencils and regular rank-one pencils: PASS')
 
 

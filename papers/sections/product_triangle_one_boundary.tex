@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.37. 一境界非対数の二次元行列束と四つの新成分。
+% 2026-12-07 / v0.38. 一境界非対数の行列束と混合階数三・四の六成分。
 
 \subsection{三角形の一境界非対数型と混合階数四の四成分}
 \label{sec:product-triangle-one-boundary}
@@ -262,5 +262,205 @@ $L_PB=X_{A_0}\wedge X_P$ が表示の三係数を一意に定める。
 新成分について全Jacobi微分と実族微分の厳密有理数階数、整数 $JD=0$、
 非零小行列式を再生成し、\texttt{--certificates} で行・列の添字も表示する。
 ここで得た尽性は、一境界非対数型のうち二次元行列束または正則冪零方向を持つ範囲である。
-最小冪零行列一つが張る一次元境界空間、二境界以上が非対数的な場合、
-および新成分の境界・交叉の全局所概型は未決である。
+最小冪零行列一つが張る一次元境界空間は後続の議論で扱う。
+二境界以上が非対数的な場合、および新成分の境界・交叉の全局所概型は別に残る。
+
+\subsection{最小冪零境界からの非Lie支持二成分}
+\label{sec:product-triangle-minimal-components}
+
+最小冪零行列が張る一次元の境界空間でも、正則冪零の境界とは異なる
+成分が現れる。次の行列を固定する。
+\[
+ H_{\rm m}=\operatorname{diag}\left(\tfrac13,-\tfrac23,\tfrac13\right),
+ \qquad A_{\rm m}=\operatorname{diag}(1,0,-1),
+ \qquad P_{\rm m}=E_{01}+E_{21}.
+\]
+$P_{\rm m}$ は階数一かつ平方零である。
+$U=taA_{\rm m}+P_{\rm m}$、$V=bH_{\rm m}$、
+$B=-tcd$ から得る族を
+\begin{equation}
+ \label{eq:product-triangle-minimal-family}
+ \omega_t=
+ \bigl(ab,\,-c(at+c),\,-2atd-cd+c,\,-bc,\,0,\,-tcd\bigr),
+ \qquad t\in\CC
+\end{equation}
+と書く。六係数の順序は式\eqref{eq:product-triangle-one-boundary-six}と同じである。
+\begin{equation}
+ \label{eq:product-triangle-minimal-closures}
+ \mathcal O_y^\triangle
+ =\overline{(G\times\CC^*)\cdot\{\omega_t:t\in\CC\}},
+ \qquad
+ \mathcal O_x^\triangle=\iota(\mathcal O_y^\triangle)
+\end{equation}
+と置く。添字は一般点で非Lieとなる支持の側を表す。
+
+\begin{theorem}[最小冪零境界の二成分]
+\label{thm:product-triangle-minimal-components}
+$\mathcal O_x^\triangle,\mathcal O_y^\triangle$ は
+全Poisson概型の相異なる十六次元既約成分であり、既出の全成分とも異なる。
+一般混合階数は三、一般Poisson階数は四であり、一般点は全概型で滑らかである。
+一般の両純粋零曲線は三角形となる。
+一般非Lie支持が生成するLie部分代数は四次元である。
+\end{theorem}
+
+\begin{proof}[全族と成分性]
+$[H_{\rm m},P_{\rm m}]=P_{\rm m}$、
+$[H_{\rm m},A_{\rm m}]=0$ である。
+式\eqref{eq:product-triangle-one-boundary-equations}を代入すると
+全 $t$ で成立するため、$\omega_t$ は大域Poisson構造である。
+直接の全六係数計算も同じ恒等式を与える。
+Pfaffianは
+\begin{equation}
+ \label{eq:product-triangle-minimal-pfaffian}
+ \Phi_{\omega_t}=bc(atd+cd-c)
+\end{equation}
+であり、全 $t$ で恒等的に零ではない。
+$t\ne0$ では混合階数三で、左右の支持は
+\[
+ \langle a\partial_a,b\partial_b,\partial_a\rangle,\qquad
+ \langle H_{\rm m},A_{\rm m},E_{01}+E_{21}\rangle
+\]
+である。左支持はLie部分代数である。
+右支持のLie包絡は正確に
+\[
+ \mathfrak t+\langle E_{01},E_{21}\rangle
+\]
+である。実際 $[A_{\rm m},E_{01}+E_{21}]=E_{01}-E_{21}$ であり、
+$E_{01},E_{21}$ は互いに可換なので包絡は四次元で閉じる。
+元の三次元支持は非Lieである。
+また純粋同次式は $x_0x_1x_2$ と $-ty_0y_1y_2$ である。
+
+整数点 $3\omega_2$ における全Jacobi微分 $J$ と、
+十六群方向、実パラメーター方向、尺度方向を並べた $D$ について
+\[
+ \begin{array}{c|cc}
+  \text{行列}&\operatorname{rank}_{\mathbb Q}
+   &\det(\text{小行列式})\bmod101\\\hline
+  J&68&23\\D&16&56
+ \end{array}
+\]
+および整数等式 $JD=0$ を得る。
+群軌道方向だけの階数は十四、尺度を加えた階数は十五である。
+したがって既約な実族の掃引閉包の次元の下界十六と、
+全Poisson接空間次元十六が一致する。
+局所環は正則となり、掃引閉包は十六次元成分である。
+因子交換についても同様である。
+\end{proof}
+
+\begin{proof}[相異性]
+混合階数三の開集合上で支持を正則に回収できる。
+Lie閉性により、非Lie支持の側が異なる
+$\mathcal O_x^\triangle,\mathcal O_y^\triangle$ は相異なる。
+他の次元、一般混合階数が三以外、または一般Poisson階数二の成分とも異なる。
+既出の十六次元・混合階数三・Poisson階数四の成分のうち、
+$\mathcal Q,\mathcal D^{\rm res},\mathcal T,\mathcal U$ は両支持がLieである。
+$\mathcal Y_x,\mathcal Y_y$ の一般点では一方の純粋三次式に
+既約な二次因子があるため、両純粋三次式が三一次式の積または零である
+閉条件によっても区別できる。
+
+残る $\mathcal Y_x^\triangle,\mathcal Y_y^\triangle$ との区別には
+Lie包絡の次元を用いる。
+三次元部分空間 $W$ に対し
+\[
+ W^{(1)}=W+[W,W],\qquad
+ W^{(2)}=W^{(1)}+[W^{(1)},W^{(1)}]
+\]
+と置くと、生成Lie代数の次元が四以下である条件は
+$\dim W^{(2)}\le4$ と同値である。
+実際、$\dim W^{(1)}=3$ なら既にLieであり、
+$\dim W^{(1)}=4$ なら表示条件がそのLie閉性を与える。
+この条件は局所的な基底から作る有限個の括弧語の行列式で表されるため閉である。
+
+今回の非Lie支持はこの閉条件を満たす。
+一方、$\mathcal Y_y^\triangle$ の一般右支持は
+二つの独立な対角行列と $E_{01}+E_{12}$ を含む。
+そのLie包絡は $\mathfrak t+\langle E_{01},E_{12},E_{02}\rangle$ で五次元である。
+非Lie支持の側が同じ場合も、したがって一致しない。
+因子交換した場合も同様で、全相異性が従う。
+\end{proof}
+
+\begin{proposition}[最小冪零の半単純共鳴切片]
+\label{prop:product-triangle-minimal-zero-resonance}
+式\eqref{eq:product-triangle-one-boundary-UV}で
+$H=H_{\rm m}$、$P=E_{01}$、$Q=0$ とする。
+この切片の全Poisson閉点は $\mathcal F_3\cup\mathcal O_y^\triangle$ に属する。
+\end{proposition}
+\begin{proof}
+$[H,A_0]=0$ と $L_HB=0$ の全解は
+\[
+ A_0=\begin{pmatrix}x&0&z\\0&y&0\\w&0&-x-y\end{pmatrix},
+ \qquad B=c(k+\ell d+hd^2)
+\]
+である。前者は四次元の中心化部分代数、
+後者は全十係数から得る三次元不変部分空間である。
+残る全係数イデアルは、有理数上で正確に
+\begin{equation}
+ \label{eq:product-triangle-minimal-zero-ideal}
+ \bigl(2k-w,\ \ell+x+2y,\
+ h(2x+y)+z(x+2y),\ w(2h+z),\ wy\bigr)
+\end{equation}
+である。これは全係数のGr\"obner基底の等号で確認する。
+
+$w\ne0$ なら $y=0,z=-2h$ となり、全パラメーターへ延長した族
+\begin{equation}
+ \label{eq:product-triangle-minimal-three-family}
+ A_0=\begin{pmatrix}x&0&-2h\\0&0&0\\w&0&-x\end{pmatrix},
+ \qquad
+ B=c\left(\frac w2-xd+hd^2\right)
+\end{equation}
+に入る。この族は既約な三次元アフィン空間である。
+$w(x^2-2hw)\ne0$ の稠密開部分で
+$t^2=x^2-2hw$ と置く。
+$H_{\rm m}$ の二次元固有空間 $\langle e_0,e_2\rangle$ 上で
+$A_0$ の固有値は $t,-t$ であり、$w\ne0$ により $e_0$ は
+どちらの固有直線にも属さない。
+この二次元空間の基底を選び、各固有ベクトルの尺度を調整すると、
+$H_{\rm m}$ を保ったまま
+\[
+ A_0\longmapsto tA_{\rm m},\qquad
+ P\longmapsto E_{01}+E_{21}
+\]
+とできる。この操作は定数のtarget射影変換である。
+$t\ne0$ の下で残るLie微分式は $B=-tcd$ を一意に与えるため、
+変換後は $\omega_t$ となる。
+従って族全体が閉性により $\mathcal O_y^\triangle$ へ入る。
+
+$w=0$ の枝は
+$h(2x+y)+z(x+2y)=0$ という既約二次超曲面である。
+実際 $(x,y)\mapsto(2x+y,x+2y)$ は可逆であり、
+この二次式は二組の変数間の階数二の双一次形式である。
+$2x+y\ne0$ の稠密開部分では
+\[
+ T=I+\frac{z}{2x+y}E_{02}
+\]
+による定数共役が $H_{\rm m},P$ を保ち、$A_0$ を
+$\operatorname{diag}(x,y,-x-y)$ へ移す。
+第二純粋係数の $cd^2$ 項も上の方程式により消え、
+$B=-(x+2y)cd$ となる。
+
+ここで、より一般の対角族
+$A_0=\operatorname{diag}(x,y,-x-y)$、
+$H=\operatorname{diag}(g+1,g,-2g-1)$、
+$P=E_{01},Q=0,B=-(x+2y)cd$ は、定数射影変換
+\begin{equation}
+ \label{eq:product-triangle-minimal-diagonal-F3}
+ (a,b)\longmapsto(a/b,1/b),\qquad
+ (c,d)\longmapsto(1/d,c/d)
+\end{equation}
+により正確に
+\[
+ \Pi(2x+y-1,\,-3g-1,\,1,\,-1,\,-x-2y,\,0)
+\]
+へ移る。全六係数の同定であり、$\mathcal F_3$ に属する。
+特に $g=-2/3$ を取り、既約な $w=0$ 枝の閉性を使えば
+その全点が $\mathcal F_3$ に属する。
+\end{proof}
+
+\paragraph{再現と範囲。}
+\nolinkurl{computations/check_product_triangle_one_boundary.py}
+は $\omega_t$ の普遍Jacobi、Pfaffian、大域八十四基底、
+成分認定の有理数階数と整数証明書、
+Lie包絡の次元三・四・五、
+式\eqref{eq:product-triangle-minimal-zero-ideal}の全イデアル、
+および式\eqref{eq:product-triangle-minimal-diagonal-F3}の全係数同定を再生成する。
+最小冪零境界の全grading行列の正常化と他の共鳴値は次節で扱う。

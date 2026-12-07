@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.37. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.38. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.37（研究草稿）}
+\date{2026年12月7日 \quad v0.38（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -35,7 +35,7 @@
 全成分の一般点は滑らかであるが、四次PfaffianはJacobiイデアルの根基に属し、
 イデアル自体には属さないため、全概型は非被約である。
 四次元積 $X=\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を使い、
-少なくとも六十の被約既約成分を構成して成分性を証明する。
+少なくとも六十二の被約既約成分を構成して成分性を証明する。
 単純正規交叉退化因子を持つ一般階数四の部分は、次元 $20,18,17,17,17$ の五成分で尽くされる。
 さらに二十二次元の二成分について、一般点の完備局所環を
 $\CC[[t_1,\ldots,t_{22},z]]/(z^2)$ と決定する。
@@ -51,12 +51,18 @@ $\CC[[t_1,\ldots,t_{16},r,s]]/(rs)$ となる。
 三角形の非対数境界からは、片側混合支持がLie部分代数でない
 十六次元成分 $\mathcal Y_x^{\triangle},\mathcal Y_y^{\triangle}$ を構成する。
 一境界非対数型の二次元行列束からは、一般混合階数四の十六次元成分を四つ構成する。
+最小冪零の一次元境界からも、非Lie支持のLie包絡が四次元となる
+十六次元成分 $\mathcal O_x^\triangle,\mathcal O_y^\triangle$ を構成する。
+非半単純なgradingを含め、三角形の高々一境界だけが非対数的な全構造を帰属させる。
 二重直線の正則冪零切片の全閉点を二つの開正常族と五つの閉正常族へ還元し、
 二重直線・共点三直線型の十八次元成分 $\mathcal G_x,\mathcal G_y$ を構成する。
-認定した成分のうち六つに沿って全概型は一般に非被約で、他の五十四成分の一般点は滑らかである。
+五正常族の全帰属も決定し、正則冪零正常化の全閉点を既知成分へ帰属させる。
+認定した成分のうち六つに沿って全概型は一般に非被約で、他の五十六成分の一般点は滑らかである。
 両純粋成分を零に固定した部分概型では、次元十六、十六、九の三成分を認定する。
 一般SS点ではこの部分概型は滑らか十六次元であり、
 双対Casimir点の両純粋成分を零に保つ局所変形は群作用と尺度で尽くされる。
+さらに二つのアフィンLie代数の直和として埋め込まれた四次元支持について、
+純混合階数四の全解を二つの二次正方ブロックへ分類し、同じ十六次元成分へ帰属させる。
 共鳴から二十次元二成分と十六次元二成分を得て、
 既知のモノポール構成を含む十九次元成分では一般混合テンソル階数が八となる。
 双次数 $(1,1)$ の因子上で消える全構造を余因子行列の八つの二次式で記述し、
@@ -449,7 +455,7 @@ $\mathcal A_{MM},\mathcal B_x,\mathcal H_x$ へ帰属させる。
 定理\ref{thm:product-order-two-constant-simple-row}は単純行が定数の分岐も尽くす。
 その中の構造 $\xi$ は、全Jacobi微分の階数六十九と実際の軌道微分の階数十五を持つ。
 定理\ref{thm:product-double-flag-component}が、その軌道閉包を十五次元成分 $\mathcal X$ と認定する。
-十六次元以上の五十七成分との相異性は次元から従う。
+十六次元以上の五十九成分との相異性は次元から従う。
 定理\ref{thm:product-rankfour-double-components}は、混合階数四の十五次元成分
 $\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ を構成する。
 軌道次元十五に対して接空間は十六次元であり、唯一の軌道外方向に非零の二次障害がある。
@@ -476,10 +482,26 @@ Jacobi微分とその二次障害の階数 $64,65$ から一般完備局所環�
 非Lie支持の側と、Lie支持の導来二平面が共通像・共通核のどちらを持つかで区別する。
 定理\ref{thm:product-doubleline-triangular-components}の十八次元成分
 $\mathcal G_x,\mathcal G_y$ は、非被約三次式となる純粋成分の側によって区別される。
-これらを合わせて成分数の下界は六十となる。
+定理\ref{thm:product-triangle-minimal-components}は、
+最小冪零の一次元境界から十六次元成分
+$\mathcal O_x^\triangle,\mathcal O_y^\triangle$ を構成する。
+非Lie支持のLie包絡が四次元であることにより、
+包絡が五次元となる $\mathcal Y_x^\triangle,\mathcal Y_y^\triangle$ と区別する。
+これらを合わせて成分数の下界は六十二となる。
+定理\ref{thm:product-triangle-one-boundary-complete}は、
+全gradingの定数正常化と非半単純二型の実Poisson変形を用い、
+三角形の全一境界型を帰属させる。
+命題\ref{prop:product-doubleline-triangular-fourth-membership}と
+命題\ref{prop:product-doubleline-triangular-fifth-membership}は、
+全パラメーターの二次・三次Poisson変形を用い、
+正則冪零閉切片の第四・第五正常族をそれぞれ
+$\mathcal B_x,\mathcal C$ へ帰属させる。
 定理\ref{thm:product-puremixed-three-components}は、両純粋成分を零に固定した
 部分概型の三成分と、一般SS点・双対Casimir点での滑らかさを与える。
 これは全Poisson概型の成分数とは別の結果である。
+定理\ref{thm:product-puremixed-affine-support}は、
+表示した四次元の射影場支持に対する全純混合階数四の解を、
+外積核の二つの分解可能点を用いて分類する。
 命題\ref{prop:product-double-flag-linear-model}は、代表 $\xi$ を定義する $\PP^2\times\PP^2$ の $\mathbb A^4$ チャートを
 四次元可解Lie代数の線型Lie--Poisson構造へ多項式座標変換で同定する。
 定理\ref{thm:product-order-two-both-linear-exhaustive}は、両原始行が一次の最後の分岐を
@@ -540,7 +562,7 @@ $\mathcal H_x$ に入り、それぞれの不要な直線次数は存在しな�
 定理\ref{thm:product-triangle-log-exhaustive}は全対数型を
 $\mathcal S\cup\mathcal Z_{TT}\cup\mathcal Z_{TC}$ へ帰属させる。
 可換行列対と不変三次式の同時変形により、非半単純な行列と零純粋成分も含める。
-三角形型に残るのは、少なくとも一境界で非対数的な係数系である。
+三角形型に残るのは、少なくとも二境界で非対数的な係数系である。
 二重直線と別線の純粋型では、定理\ref{thm:product-doubleline-regular-open}が
 正則冪零境界の一つの開切片を二正常族へ尽くす。
 固定純粋成分の切片環は $\CC[u,v,w]/(x^2y,xy^2)$ であり、
@@ -2286,7 +2308,7 @@ $(z_1z_2,z_1z_3,z_2z_3)$であり、これは
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の六十成分が全てかを判定する。
+系\ref{cor:product-components}の六十二成分が全てかを判定する。
 SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
 全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
 さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
@@ -2353,11 +2375,14 @@ $\mathcal F_3\cap\mathcal F_4$ へ帰属済みであり、
 この部分の被約閉包は十五次元既約である。
 三角形の全対数型も帰属済みである。
 純混合部分概型では一般混合階数二、四、八の三成分を認定したが、その尽性は未決である。
-三角形の一境界非対数型は、境界空間が二次元または正則冪零元を含む範囲を尽くした。
-残るのは最小冪零の一次元境界空間と複数の非対数境界の整合条件である。
+三角形の高々一境界だけが非対数的な全構造は帰属済みであり、
+残るのは複数の非対数境界の整合条件である。
 二重直線の正則冪零開切片は全て $\mathcal C\cup\mathcal J$ へ帰属し、
-閉切片は五正常族で尽くした。その第五族の全帰属、
-および正則冪零境界を持たない二重直線型が残る。
+閉切片は五正常族で尽くし、第四・第五族も実二次・三次Poisson変形により
+それぞれ全て $\mathcal B_x,\mathcal C$ へ帰属させた。
+正則冪零境界を持たない二重直線型が残る。
+純混合階数四では、定理\ref{thm:product-puremixed-affine-support}の
+埋め込まれた二つのアフィン支持の全帰属を得たが、一般支持の分類は未完である。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
 三角形、共点三直線、二重直線と別の直線、三重直線、

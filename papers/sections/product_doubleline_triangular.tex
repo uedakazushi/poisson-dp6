@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.37. 正則冪零閉切片の五正常族と十八次元二成分。
+% 2026-12-07 / v0.38. 正則冪零閉切片の五正常族と十八次元二成分。
 \subsection{二重直線の三角閉切片と十八次元二成分}
 \label{sec:product-doubleline-triangular}
 
@@ -68,8 +68,8 @@ $M_2=N,M_3=H,m_7=0$ を満たす全てのPoisson閉点は、
 後述の新しい十八次元成分 $\mathcal G_x$ となる。
 第一、第二族はそれぞれ
 $\mathcal Y_y^\triangle$、$\mathcal L_{TC}$ に属する。
-第四族は既出の成分の和に属する。
-第五族の全成分帰属は、この定理では決定しない。
+第四族は全て $\mathcal B_x$ に属する。
+第五族は全て $\mathcal C$ に属する。
 \end{theorem}
 
 \begin{proof}[全係数消去と三つの重み分岐]
@@ -192,11 +192,10 @@ $m_{34}^2=0$ 等から $m_{34}=0$ とした箇所は閉点の議論であり、
 ここから元の切片の被約性や全Poisson局所環を結論しない。
 \end{proof}
 
-\begin{proposition}[二つの重み族と二次曲線型の帰属]
+\begin{proposition}[二つの重み族の帰属]
 \label{prop:product-doubleline-triangular-weight-membership}
 定理\ref{thm:product-doubleline-triangular-closed}の第一、第二族は
 それぞれ $\mathcal Y_y^\triangle$、$\mathcal L_{TC}$ に属する。
-第四族の全点も既出成分の有限和に属する。
 \end{proposition}
 \begin{proof}
 第一族について、$\varepsilon\in\CC$ に対する実Poisson変形
@@ -228,19 +227,206 @@ $\rho_{-k,\varepsilon,-1}$ の因子交換に正確に一致する。
 従って第二族は $\mathcal L_{TC}$ に属する。
 checkerは両変形の全Jacobi恒等式と全六係数の同定を検証する。
 
-第四族の第二純粋係数は
+\end{proof}
+
+\begin{proposition}[第四正常族の全帰属]
+\label{prop:product-doubleline-triangular-fourth-membership}
+第四族\eqref{eq:product-doubleline-triangular-three-conic}の全ての点は
+$\mathcal B_x$ に属する。
+\end{proposition}
+\begin{proof}
+定数の射影変換
 \[
- B=-\zeta c^2+\kappa hc+2(\zeta-\kappa)d-\kappa h^2/4.
+ (a,b;c,d)\longmapsto(a,b+za;c+z,d+zc+z^2/2)
 \]
-$\zeta(\zeta-\kappa)\ne0$ では、その同次三次式は
-滑らかな二次曲線と接線の積である。
-実際、二次形式の行列式は
-$\zeta(\zeta-\kappa)^2\ne0$ であり、直線 $y_0=0$ への制限は
-$-\zeta y_1^2$ となる。
-従って定理\ref{thm:product-conic-line-pure-exhaustive}により、
-この稠密開部分は既出成分の有限和へ入る。
-有限個の成分の和は閉じているから第四族全体も入る。
-ここではその和のうちの一成分への個別同定を必要としない。
+は第四族の $(\kappa,\zeta,h)$ を $(\kappa,\zeta,h+2z)$ へ移す。
+従って $z=-h/2$ によって $h=0$ とできる。
+さらに $\kappa\ne0$ ではsourceを $(a,b)\mapsto(\kappa a,\kappa b)$、
+全体の尺度を $1/\kappa$ として、$k=\zeta/\kappa$ に対する正常形
+\[
+ q_k=(a,1+(k-1)a,(1+ka)c+b,c-(k-1)b,2d-kbc,-kc^2+2(k-1)d)
+\]
+を得る。六係数の順序は $(ab,ac,ad,bc,bd,cd)$ である。
+いずれの変換も全六係数で成立し、target変換はsourceに依存しない。
+
+次の多項式二次変形を用いる。
+\begin{equation}\label{eq:product-doubleline-fourth-quadratic-deformation}
+ \Xi_{k,t}=q_k+tE_k+t^2F_k,\qquad(k,t)\in\CC^2,
+\end{equation}
+ここで
+\begin{align*}
+ E_k={}&\bigl(-2kb((k-1)a+1),\ 2((k-1)b-c),\ 2d,\\
+ &\hspace{28mm}-2(kc^2-(k-1)d),\ -2kcd,\ 0\bigr),\\
+ F_k={}&\bigl(0,\ 4d(k-1)(ak(k-1)+k+1),\ 0,\\
+ &\hspace{13mm}-4kd(k-1)((k-1)b-c),\ 4kd^2(k-1),\ 4kd^2(k-1)^2\bigr).
+\end{align*}
+大域八十四基底への展開と全Jacobi恒等式は $\mathbb Q[k,t]$ 上で成立する。
+特に $k=0,1$ においても大域Poisson変形である。
+混合部分の左支持は全パラメーターで
+\[
+ \mathfrak b=\langle a\partial_a-b\partial_b,\ b\partial_a,
+                  \partial_a,\partial_b\rangle
+\]
+に含まれるので、族の全点およびその $G\times\CC^*$ 掃引で混合階数は四以下となる。
+この支持の主張は、$(ac,ad)$ 係数の $a$ 係数と
+$(bc,bd)$ 係数の $b$ 係数が互いに負であること、および残りの表示から直接分かる。
+
+認証点 $(k,t)=(2,1/2)$ の純粋係数は
+\[
+ A=a-2ab-2b,\qquad B=-2c^2+2d^2+2d.
+\]
+対応する同次三次式は
+\[
+ x_0(x_0x_1-2x_1x_2-2x_0x_2),\qquad
+ y_0(-2y_1^2+2y_0y_2+2y_2^2).
+\]
+二次因子の対称行列式は $1,2$ であり、直線 $x_0=0,y_0=0$ への
+制限は $-2x_1x_2,-2y_1^2+2y_2^2$ となる。
+従って両方が滑らかな二次曲線と割線の和である。
+全Jacobi微分 $J$ と、十六群方向、$k,t$ 方向および尺度方向からなる
+実パラメーター微分 $D$ は
+\[
+ \operatorname{rank}_{\mathbb Q}J=67,\qquad
+ \operatorname{rank}_{\mathbb Q}D=17,\qquad JD=0
+\]
+を満たす。非零小行列式は $100,52\bmod101$ であり、
+混合行列の階数四を与える小行列式は $98\bmod101$ である。
+これらは再現コードが有理数上の正確な階数と併せて検証する。
+よって認証点は全Poisson概型の滑らかな十七次元点である。
+族の $G\times\CC^*$ 掃引の閉包は既約であり、実微分の階数十七によって
+この点を通る唯一の十七次元既約成分そのものとなる。
+従って当該成分の全点は混合階数四以下である。
+
+定理\ref{thm:product-conic-line-pure-exhaustive}を認証点に適用する。
+十七次元の既出成分のうち、一般混合階数八の
+$\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C$ は今の成分にはなれない。
+混合階数一以下の三成分も除かれる。
+$\mathcal V_x,\mathcal V_y,\mathcal F_3,\mathcal F_4$ では少なくとも一方の
+純粋三次式が三一次式の積となる閉条件を満たすので、認証点を含まない。
+従って候補は $\mathcal B_x,\mathcal B_y$ に限られる。
+一般混合階数は四であるため、上記掃引の一般点で左支持は $\mathfrak b$ の共役である。
+その行列表示は
+\[
+ \langle\operatorname{diag}(0,1,-1),E_{12},E_{20},E_{10}\rangle.
+\]
+導来代数は三次元Heisenberg代数であり、その中心で割った二次元商上の
+対角生成元の固有値は $(2,-1)$ である。
+一方 $\mathcal B_y$ の一般左支持ではこの二固有値が重なる
+（定理\ref{thm:product-borel-secant-components}の証明）。
+従って掃引閉包は $\mathcal B_x$ である。
+この比較は成分の一般点で行っており、境界点に対して一般混合階数を使っていない。
+
+$t=0$ によって全 $k$ の $q_k$ が $\mathcal B_x$ に属する。
+定数変換を戻せば $\kappa\ne0$ の第四族全体が帰属する。
+元の族は $(\kappa,\zeta,h)\in\CC^3$ の多項式像であり、
+$\kappa\ne0$ は稠密なので、$\mathcal B_x$ の閉性から
+$\kappa=0$ も含む全パラメーターへの主張を得る。
+ここで使った変形は全Poisson空間内の変形であり、第一純粋成分を $a$ に固定した切片内に
+とどまるという主張ではない。
+\end{proof}
+
+\begin{proposition}[第五正常族の全帰属]
+\label{prop:product-doubleline-triangular-fifth-membership}
+第五族
+\[
+ \theta_{\alpha,\beta,\gamma}
+ :=\tau(0,\alpha,0,0,\beta,\gamma,\beta-4\alpha)
+\]
+の全ての点は $\mathcal C$ に属する。
+従って正則冪零正常化の $m_7=0$ の全閉点は、
+本稿で認定した成分の和へ帰属する。
+\end{proposition}
+\begin{proof}
+まず $\alpha\ne0$ の稠密開部分を正常化する。
+定数 $z$ に対するsourceとtargetの射影変換
+\[
+ (a,b;c,d)\longmapsto
+ (a,b+za;c+z,d+zc+z^2/2)
+\]
+は $\theta_{\alpha,\beta,\gamma}$ を
+$\theta_{\alpha,\beta,\gamma+3\alpha z}$ へ移す。
+target側は $\exp(zN)$ の作用である。
+従って $z=-\gamma/(3\alpha)$ とすると $\gamma=0$ となる。
+さらにsourceを $(a,b)\mapsto(\alpha a,\alpha b)$ とし、
+双ベクトル全体を $1/\alpha$ 倍すると
+\[
+ \theta_k:=\theta_{1,k,0},\qquad k=\beta/\alpha
+\]
+を得る。これらは全六係数の恒等式であり、
+source依存のtarget変換を使っていない。
+
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とすると
+\[
+ \theta_k=(a,1,c+a,c+ka,2d+2b+(k-4)ac,-c)
+\]
+である。以下の二パラメーターの多項式族を考える。
+\begin{equation}\label{eq:product-doubleline-fifth-cubic-deformation}
+ \Theta_{k,t}=\theta_k+t\Delta_k+t^2Q_k+t^3R_k,
+ \qquad (k,t)\in\CC^2.
+\end{equation}
+$\ell_k=k^2-4k+8$ と置き、係数を次のように定める。
+\begin{align*}
+ \Delta_k^{ab}&=-k(k-4)a^3+2(k-2)ab,\\
+ \Delta_k^{ac}&=-6ac-(k-2)(c^2+d),\\
+ \Delta_k^{ad}&=-(k-2)cd,\\
+ \Delta_k^{bc}&=-(k-2)\bigl((k-4)ac^2+kad+2cd\bigr),\\
+ \Delta_k^{bd}&=-(k-2)\bigl((k-4)acd+2d^2\bigr),\\
+ \Delta_k^{cd}&=(k-4)c^3,
+\end{align*}
+および
+\begin{align*}
+ Q_k^{ab}&=4ab^2,\\
+ Q_k^{ac}&=-4(k-4)a^2c^2-4ka^2d-4abc-\ell_k acd-4bc^2-4bd,\\
+ Q_k^{ad}&=-d\bigl(4(k-4)a^2c+8ab+\ell_k ad+4bc\bigr),\\
+ Q_k^{bc}&=-2b\bigl(2(k-4)ac^2+2kad+2bc+\ell_k cd\bigr),\\
+ Q_k^{bd}&=-2bd\bigl(2(k-4)ac+4b+\ell_k d\bigr),\\
+ Q_k^{cd}&=k(k-4)cd^2,\\
+ R_k&=-8(k-2)(0,abcd,abd^2,b^2cd,b^2d^2,0).
+\end{align*}
+各係数は大域八十四基底の多項式結合であり、
+全 $k,t$ について $[\Theta_{k,t},\Theta_{k,t}]=0$ である。
+この恒等式は $\mathbb Q[k,t]$ 上で係数ごとに確認でき、
+再現コードも全次数を展開して検証する。
+特に $k=0,4$ などの特殊値も除いていない。
+
+その純粋成分は
+\begin{align*}
+ A_{k,t}&=a\bigl(1-k(k-4)ta^2+2(k-2)tb+4t^2b^2\bigr),\\
+ B_{k,t}&=c\bigl(-1+(k-4)tc^2+k(k-4)t^2d^2\bigr).
+\end{align*}
+認証点 $(k,t)=(1,1)$ では
+\[
+ A_{1,1}=a(1+3a^2-2b+4b^2),\qquad
+ B_{1,1}=-c(1+3c^2+3d^2).
+\]
+二次因子の同次対称行列式は $9,-9$ であり、
+いずれも滑らかな二次曲線である。
+直線 $a=0,c=0$ への二次式の制限の判別式はいずれも $-12$ なので割線となる。
+
+この整数点で全Jacobi微分 $J$ と、
+十六群方向、$k,t$ の実パラメーター方向、尺度方向からなる行列 $D$ は
+\[
+ \operatorname{rank}_{\mathbb Q}J=67,\qquad
+ \operatorname{rank}_{\mathbb Q}D=17,\qquad JD=0
+\]
+を満たす。非零小行列式はそれぞれ $16,69\bmod101$ である。
+混合 $8\times8$ 行列の行列式は $98304$ であり、混合階数は八となる。
+特にこの点は全Poisson概型の滑らかな十七次元点である。
+
+定理\ref{thm:product-conic-line-pure-exhaustive}により、
+この点は既知成分の和に属する。
+接空間次元十七と混合階数八によって帰属先を絞ると、
+$\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C$ だけが残る。
+前二者では両純粋三次式が三一次式の積となる閉条件を満たすため、
+滑らかな二次因子を持つこの点は属さない。
+従って認証点は $\mathcal C$ の滑らかな点であり、通過成分は唯一である。
+
+$\CC^2$ は既約であり、式\eqref{eq:product-doubleline-fifth-cubic-deformation}
+の像の閉包も既約である。唯一の通過成分が $\mathcal C$ となる点を含むため、
+像全体が $\mathcal C$ に入る。
+$t=0$ により全ての $\theta_k$ が帰属し、
+上の正常化から全ての $\alpha\ne0$ の第五族が帰属する。
+最後に $\mathcal C$ の閉性を用いて $\alpha=0$ も含めた全族を得る。
 \end{proof}
 
 \begin{theorem}[二重直線・共点三直線型の二成分]
@@ -315,11 +501,12 @@ $\mathcal G_x$ と $\mathcal G_y$ は異なる。
 その他の既出成分とは次元が異なるので、両成分は全てと相異なる。
 \end{proof}
 
-\begin{remark}[残る帰属問題]
+\begin{remark}[閉切片での結論と適用範囲]
 定理\ref{thm:product-doubleline-triangular-closed}は、
 正則冪零正常化における $m_7=0$ の全閉点を覆う。
-第五族\eqref{eq:product-doubleline-triangular-three-double}の全帰属と、
-第四族の個別成分への同定は、五族の尽性および
-新二成分の認定と区別して残る。
+五族の全点の既知成分への帰属は完了した。
+第四、第五族の個別帰属はそれぞれ命題\ref{prop:product-doubleline-triangular-fourth-membership}、
+\ref{prop:product-doubleline-triangular-fifth-membership}による。
+閉切片の非被約概型構造は別の課題として残る。
 境界が階数一冪零である場合や全対数型も、この正則冪零の仮定からは結論しない。
 \end{remark}
