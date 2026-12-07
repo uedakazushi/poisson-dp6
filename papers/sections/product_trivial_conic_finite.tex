@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.28. 二次曲線残余の留数の明示的有限化。
+% 2026-12-07 / v0.29. 二次曲線残余の留数の明示的有限化。
 
 \subsection{接線枠の留数と四つの有限入力}
 \label{sec:product-trivial-conic-finite}
@@ -66,6 +66,7 @@ $d+e\in\{2,3\}$、$2u\le3e$、$0\le l\le3(d+e-2)$ と
 命題\ref{prop:product-trivial-secant-conic-frame}の因子恒等式である。
 留数についての構成可能性による有限性は、これで明示的な必要候補に置き換わる。
 四型全ての実現、全係数枠の分類、成分帰属を主張するものではない。
+$m>0$ の二型の全解と帰属は、定理\ref{thm:product-trivial-conic-positive-frames}で与える。
 \end{theorem}
 \begin{proof}
 前補題と $m\in\{0,1,2\}$、$n\in\mathbb Z$ により、まず
@@ -213,7 +214,9 @@ $F$ を保存する跡零行列はちょうど $\CC\operatorname{diag}(0,1,-1)$ 
 \end{proof}
 
 \begin{remark}[残る範囲と検証]
-四入力定理の非対数的な枠を実際に解く必要が残るのは割線sourceである。
+四入力定理の非対数的な枠は割線sourceだけを考えればよい。
+さらに正の $m$ の二型は定理\ref{thm:product-trivial-conic-positive-frames}で全帰属するので、
+未解決入力は系\ref{cor:product-trivial-conic-two-inputs}の $m=n=0$ の二型に限られる。
 接線sourceで水平残余が滑らかな二次曲線と\emph{接線}の和の場合は、上の全帰属定理に含まれない。
 \texttt{check\_product\_trivial\_conic\_finite.py} は六つの留数候補、
 境界次数による二つの正の $m$ の絞り込み、局所極係数、四つの対数一形式、

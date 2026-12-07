@@ -1,0 +1,305 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.29. 定数単純水平直線の尽性と十五次元成分。
+
+\subsection{二重双一次因子の十五次元成分と定数単純直線の尽性}
+\label{sec:product-order-two-linear-double}
+
+接線sourceの二重水平直線には、これまでの四十五成分と次元の異なる成分が現れる。
+まずその成分を構成し、次に、単純な水平直線が定数である場合を
+この成分も含めて尽くす。
+本節の計算は
+\texttt{computations/check\_product\_order\_two\_linear\_double.py}
+で再生成できる。両方の原始行が一次で動く場合の尽性は本節では主張しない。
+
+\begin{theorem}[二重双一次因子の十五次元成分]
+\label{thm:product-double-flag-component}
+$f=b-a^2$ とし、$k\in\CC$ に対して
+\begin{equation}\label{eq:product-double-flag-family}
+\begin{aligned}
+ \xi_k={}&f\partial_a\wedge\partial_b
+ +(c^2/2-4kd)\partial_c\wedge\partial_d
+ +\partial_a\wedge u_k+\partial_b\wedge v_k,\\
+ u_k={}&(c/2+2ka)\partial_c+(ac+3d/2+kb)\partial_d,\\
+ v_k={}&(2ac+d+6kb)\partial_c+(bc+2ad)\partial_d
+\end{aligned}
+\end{equation}
+と定める。これは全ての $k$ で大域Poisson構造である。
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ と置くと
+\[
+ \mathcal X=\overline{G\cdot\xi_1}
+\]
+は全Poisson概型の十五次元既約成分であり、$G\cdot\xi_1$ 上で全概型は滑らかである。
+この成分はスカラー倍と二因子の交換で保たれる。
+$G$ における $\xi_1$ の全安定化群は加法群 $\mathbb G_a$ であり、
+稠密開軌道は $G/\mathbb G_a$、有理商の次元は零である。
+$k\ne0$ の全点はこの一つの $G$ 軌道に属し、従って $\xi_0\in\mathcal X$ でもある。
+
+一般元の点ごとの階数は四、混合行列階数は六であり、両純粋零曲線は滑らかな二次曲線と接線の和である。
+退化因子は二つの引戻し直線と二重の滑らかな双一次因子からなる。
+この成分は、先に認定した四十五成分のいずれとも異なる。
+\end{theorem}
+
+\begin{proof}
+各混合係数は大域射影ベクトル場の積である。
+固定した八十四基底への係数復元と全Jacobi式を有理数上で直接検証すると、
+\[
+ \operatorname{Pf}(\xi_k)=\frac32(ac+d+2kb)^2
+\]
+を得る。斉次座標でのPfaffianは
+\begin{equation}\label{eq:product-double-flag-homogeneous-pfaffian}
+ \frac32x_0y_0(x_1y_1+x_0y_2+2kx_2y_0)^2
+\end{equation}
+である。$k\ne0$ では括弧内の双一次形式の行列は可逆なので、その零因子は滑らかである。
+純粋三次式は $x_0(x_0x_2-x_1^2)$ と
+$y_0(y_1^2/2-4ky_0y_2)$ であり、それぞれの直線は二次曲線に接する。
+
+型と水平射影を明示するため、
+\[
+ M=\begin{pmatrix}b&a\\a&1\end{pmatrix},\quad
+ h=\binom{-4ka}{4ka^2-2kb},\quad z=\binom cd,
+ \quad\Gamma=M^{-1}dM-\frac32I_2d\log f
+\]
+と置く。アフィン接続は正確に
+\[
+ \Omega_{\rm aff}(z)=\Gamma(z-h)-dh
+\]
+である。従って射影モノドロミーは位数二半単純型であり、単純固有値への射影は
+\begin{equation}\label{eq:product-double-flag-projector}
+ P=(1,-4ka,4ka^2-2kb)^t(1,0,0)
+\end{equation}
+である。これは $k\ne0$ で次数二となる。
+原始行は $\ell=(1,0,0)$ と $m=(2kb,a,1)$ であり、
+$\Phi=(3/2)\ell m^2$、相対指数は $r=3/2$ である。
+接ベクトル場 $\partial_a+2a\partial_b$ に沿う $\Gamma$ の分子は
+$C$ 上で $\left(\begin{smallmatrix}a&1\\-a^2&-a\end{smallmatrix}\right)$ となり、
+接続は $C$ に非対数的である。
+
+点 $\xi_1$ における全Jacobi微分を $J$、群作用とスカラー倍の微分を $D$ とする。
+両行列をそれぞれ全成分の分母の最小公倍数で整数化する。
+付属checkerは $JD=0$ を整数上で確認し、mod $101$ で非零の
+$J$ の六十九次小行列式と $D$ の十五次小行列式を再生成する。
+その値はそれぞれ $33,80$ である。混合行列の階数は六であり、
+同じコードが係数行列全体から確認する。
+従って
+\[
+ 15\le\dim_{\xi_1}\overline{(G\times\CC^*)\cdot\xi_1}
+ \le\dim T_{\xi_1}\Pois(\PP^2\times\PP^2)
+ \le84-69=15.
+\]
+これにより全Poisson概型の滑らかさと、軌道閉包の成分性が従う。
+これは非零小行列式と実際の族の微分による証明であり、形式証明器による検証を主張しない。
+
+$(c,d)\mapsto(c/k,d/k)$ は $\xi_k$ を $\xi_1$ に移す。
+また
+\[
+ (a,b,c,d)\mapsto(\lambda a,\lambda^2b,\lambda c,\lambda^2d)
+\]
+は $\xi_1$ を $\lambda\xi_1$ に押し出すので、スカラー倍も $G$ 軌道に吸収される。
+二因子を交換する変換
+\[
+ F(a,b,c,d)=(c/4,d/2,4a,2b)
+\]
+については $F_*\xi_1=-\xi_1$ であり、交換不変性を得る。
+これらは全六成分の有理恒等式として検証する。
+
+最後に全安定化群を求める。
+純粋零曲線の自己同型は、滑らかな二次曲線とその接点を保つので、各因子で
+\[
+ \begin{aligned}
+ (a,b)&\longmapsto(ua+s,u^2b+2usa+s^2),\\
+ (c,d)&\longmapsto(vc+t,v^2d+vtc/4+t^2/8)
+ \end{aligned}
+\]
+という全形を持つ。ここで $u,v\ne0$ である。
+第一・第二純粋双ベクトルの押し出し係数は、それぞれ $u,v$ 倍になるので、
+$\xi_1$ を保つには $u=v=1$ が必要である。
+このとき $\partial_a\wedge\partial_c$ 係数は
+$c/2+2a-t/2-2s$ に移るため、$t=-4s$ が必要である。
+逆に全ての $s$ に対し
+\[
+ (a,b,c,d)\longmapsto
+ (a+s,b+2sa+s^2,c-4s,d-sc+2s^2)
+\]
+は $\xi_1$ を保つ。この恒等式も全六係数について検証する。
+従って全安定化群はこの加法群に等しく、無限小安定化だけからの結論ではない。
+
+先に認定した四十五成分は全て十六次元以上なので、十五次元の $\mathcal X$ とは異なる。
+\end{proof}
+
+\begin{proposition}[十五次元成分の線型Lie--Poisson模型]
+\label{prop:product-double-flag-linear-model}
+$\xi_1$ のアフィン開集合 $x_0y_0\ne0$ で
+\[
+ A=a,\qquad F=b-a^2,\qquad T=c+4a,\qquad H=ac+d+2b
+\]
+と置くと、これは多項式座標系であり、括弧は
+\begin{equation}\label{eq:product-double-flag-linear-model}
+ \{A,F\}=F,\quad \{A,T\}=T/2,\quad
+ \{A,H\}=3H/2,\quad \{F,T\}=H,\quad
+ \{F,H\}=\{T,H\}=0
+\end{equation}
+となる。従ってこの開集合は、三次元Heisenberg代数に重み
+$1,1/2,3/2$ の導分を加えた四次元可解Lie代数の双対である。
+そのLie--Poisson構造は一般点で非退化である。
+
+このアフィン開集合の中で、$H\ne0$ は一つの四次元シンプレクティック葉であり、
+$H=0$ 上の階数零部分概型は被約な直線 $F=T=H=0$ である。
+残る階数二の葉は、$T\ne0$ では
+\[
+ H=0,\qquad F/T^2=\lambda\quad(\lambda\in\CC)
+\]
+であり、$T=0$ では $H=T=0,\ F\ne0$ という一つの葉である。
+ここで葉の記述はこのアフィン開集合内でのものである。
+\end{proposition}
+\begin{proof}
+逆変換は
+\[
+ a=A,\quad b=F+A^2,\quad c=T-4A,\quad
+ d=H-AT+2A^2-2F
+\]
+であり、Jacobi行列式は一である。
+式\eqref{eq:product-double-flag-family}へ代入すると
+式\eqref{eq:product-double-flag-linear-model}を得る。
+Lie--Poisson構成そのものは標準的である
+（\cite[Remark~3.7]{Pym2018}）。ここでの主張は、具体的なコンパクト化
+$\xi_1$ とこの線型括弧の多項式同型である。
+括弧行列のPfaffianは $3H^2/2$ なので、$H\ne0$ 上で非退化であり、
+この開集合は連結である。
+$H=0$ への制限は
+\[
+ \partial_A\wedge\left(F\partial_F+\frac T2\partial_T\right)
+\]
+だから、階数零のイデアルは正確に $(F,T,H)$ となる。
+$T\ne0$ では $F/T^2$ が完全な第一積分で、その各ファイバーは
+$\mathbb A^1\times\mathbb G_m$ と同型で連結である。
+$T=0,F\ne0$ の場合も同様である。
+この多項式変換は二因子の射影変換ではないので、
+固定コンパクト化上の成分数や先の $G$ 軌道の主張を変更するものではない。
+\end{proof}
+
+\begin{theorem}[定数単純水平直線の全帰属]
+\label{thm:product-order-two-constant-simple-row}
+第一純粋曲線を滑らかな二次曲線と接線の和とし、一般階数四、
+位数二半単純射影モノドロミー、二次曲線に非対数的とする。
+水平残余が二重直線と別線であり、その単純因子の原始行 $\ell$ が定数なら、
+構造は
+\[
+ \mathcal D_x\ \cup\ \mathcal W_{1,x}\ \cup\
+ \mathcal B_y\ \cup\ \mathcal Y_x\ \cup\ \mathcal X
+\]
+に属する。単純固有値への射影が非定数の場合の相対指数は
+$r=1/2,3/2$ のいずれかである。
+特に次数対 $(\deg\ell,\deg m)=(0,1)$ は全て分類済み成分へ帰属する。
+\end{theorem}
+
+\begin{proof}
+\emph{全アフィン接続への還元。}
+$\ell=y_0$ とする。
+原始行のスカラー式\eqref{eq:product-rankone-scalar-rows}から混合場はアフィンであり、
+線型部分の接続 $\Gamma$ は
+\[
+ \operatorname{tr}\Gamma=(1-2r)d\log f
+\]
+を満たす。単純固有値への射影は $C$ の一般点で正則なので、
+そのアフィン中心も同点で正則である。
+従って元の接続が $C$ に非対数的であることと、$\Gamma$ が非対数的であることは同値である。
+
+水平残余 $S=\lambda\ell m^2/f$ の最高target次数を取る。
+$m$ は $\ell$ と異なるため、そのアフィン線型部分は非零であり、最高次部分は
+非零の平方二次式である。混合項の線型部分と第二純粋成分の二次部分は、
+同じ非対数的接続と平方残余を持つ階数四構造を与える。
+命題\ref{prop:product-order-two-double-line-constant-projector}の平方ブロックの分類を適用する。
+$s=-r\in\frac12+\mathbb Z$ と書くと、定数アフィンtarget変換と
+$(C,L)$ を保つsource変換の後、線型部分は次の二型である：
+\begin{equation}\label{eq:product-simple-row-two-blocks}
+\begin{array}{c|c|c|c}
+ &U_1&V_1&B_2\\\hline
+ D&\begin{pmatrix}-s-1&0\\a&-s\end{pmatrix}
+  &\begin{pmatrix}-(2s+1)a&1\\b&-(2s+1)a\end{pmatrix}
+  &-(s+1)c^2\\[3pt]
+ W&\begin{pmatrix}-s&0\\0&-s-1\end{pmatrix}
+  &\begin{pmatrix}-2sa&0\\1&-2(s+1)a\end{pmatrix}&0
+\end{array}
+\end{equation}
+ここで混合場は $u_1=U_1z,v_1=V_1z$ である。
+$W$ の非零非対角係数は定数target対角変換で一に規格化した。
+
+\emph{半整数指数の有限化。}
+二方向の平行移動に、それぞれ全ての大域場の八係数を加える。
+一方向の表示は
+\[
+ p=x_2+ax_0+bx_4+a^2x_6+abx_7,\qquad
+ q=x_3+bx_1+ax_5+abx_6+b^2x_7
+\]
+であり、第二方向にも独立な八係数を用いる。
+平坦性の十六係数はこの十六変数について線型である。
+付属checkerで指定した十四次小行列式は、それぞれ
+\begin{align*}
+ D:\quad&-64s^2(s-1)^4(s+1)^4(2s-1)(2s+1)(2s+3),\\
+ W:\quad&-8s^3(s-1)^4(2s+1)^3(2s+3)^3
+\end{align*}
+である。
+両型とも $\det U_1=s(s+1)$ で半整数域では非零である。
+従って定数中心の移動は常に独立な二方向の解を与えるので、これらの式が非零なら全解は
+定数target平行移動だけである。
+$D$ 型の余分な零点 $s=1/2$ でも係数行列の階数は十四である。
+従って半整数域で非定数中心が残り得るのは
+\[
+ s=-1/2,-3/2
+\]
+だけである。この議論では指数を一般値に固定していない。
+定数中心の全場合は命題\ref{prop:product-order-two-double-line-constant-projector}に帰属する。
+
+\emph{四つの全例外。}
+上記の四場合に $B=B_2+h_0+h_1c+h_2d$ を加え、
+平坦性の線型全解に残る全Jacobi条件を課す。
+定数target平行移動の後、全解は次の四族である。
+\begin{equation}\label{eq:product-simple-row-exceptional-table}
+\begin{aligned}
+ D,\ s=-1/2:\quad&u=(-c/2,ac+d/2),\quad v=(d,bc),\\
+ &B=-c^2/2+h,\quad\Phi=(ac+d)^2/2+hf;\\[3pt]
+ D,\ s=-3/2:\quad&u=u_k,\quad v=v_k,\\
+ &B=c^2/2-4kd,\quad\Phi=3(ac+d+2kb)^2/2;\\[3pt]
+ W,\ s=-1/2:\quad&u=(c/2+ak,-d/2),\quad v=(ac+2bk,-ad+c+2ak),\\
+ &B=kd+h,\quad\Phi=-(c+2ak)^2/2+hf;\\[3pt]
+ W,\ s=-3/2:\quad&u=(3c/2,(d+ak)/2),\quad v=(3ac,ad+c+bk),\\
+ &B=3kc/2,\quad\Phi=-3c^2/2.
+\end{aligned}
+\end{equation}
+この一覧は候補の直接確認だけでなく、全十六平行移動係数を残した線型全解、
+残余イデアルの等号、表示への実際の定数平行移動を用いて得る。
+付属checkerはこれらを全て有理数上で検証する。
+第一・第三族で二重直線となる条件は $h=0$ である。
+第一族は定数射影で $\mathcal D_x$ に属する。
+第二族は定理\ref{thm:product-double-flag-component}で全て $\mathcal X$ に属する。
+
+第三族を $(c,d)\mapsto(c,-2d)$ で押すと、
+定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}の証明にある
+$W$ 族のパラメーター $(2k,-2h)$ に一致する。
+同所の実際のPoisson変形は $h=0$ を含めて定義されているため、全て $\mathcal B_y$ に属する。
+第四族は二重因子が定数の既証場合である。
+より具体的には、$k\ne0$ で $(c,d)\mapsto(c,2d/k)$ とすると
+\[
+ u=(3c/2,d/2+a),\quad v=(3ac,ad+2b+2c/k),\quad B=3c
+\]
+となり、定理\ref{thm:product-order-two-double-constant-row-exhaustive}の
+第三族を同所のtarget座標変換で押したものに一致する。
+従って $\mathcal Y_x$ に属し、$k=0$ も閉包から従う。
+以上で全場合を尽くした。
+\end{proof}
+
+\begin{corollary}[位数二・接線二重線の残る入力]
+\label{cor:product-order-two-both-linear-remainder}
+位数二半単純モノドロミーを持つ接線sourceで、認定済み四十六成分への帰属が
+未決定である非対数的な二重線残余は、
+\[
+ \deg\ell=\deg m=1
+\]
+の場合に限る。$m$ の四標準行と半整数指数を持つこの入力の全解は、なお未完である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:product-order-two-double-line-finite-input}と
+系\ref{cor:product-order-two-double-linear-row-remainder}を用いる。
+$m$ が定数なら定理\ref{thm:product-order-two-double-constant-row-exhaustive}、
+$\ell$ が定数なら直前の定理を適用する。
+\end{proof}

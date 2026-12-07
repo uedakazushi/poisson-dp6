@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.28. 四次元積の現在の成分分類と変形論。
+% 2026-12-07 / v0.29. 四次元積の現在の成分分類と変形論。
 
 \subsection{単純正規交叉を持つ log symplectic 構造}
 
@@ -555,8 +555,8 @@ Jacobi 微分を $J$、固定 $p$ の二十方向と群作用の十六方向を�
 \begin{array}{c|r|r}
  \text{行列}&\text{小行列式の次数}&\text{値 mod }101\\\hline
  J&61&69\\ D&22&2\\
- [D\mid\epsilon]&23&10\\
- [J\mid\operatorname{Jac}(\epsilon)]&62&35
+ {}[D\mid\epsilon]&23&10\\
+ {}[J\mid\operatorname{Jac}(\epsilon)]&62&35
 \end{array}
 \]
 ここで $\operatorname{Jac}(\rho)=[\rho,\rho]/2$ である。
@@ -1077,8 +1077,10 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_trivial_nonreduced}
 \input{sections/product_trivial_conic_residual}
 \input{sections/product_trivial_conic_finite}
+\input{sections/product_trivial_conic_frames}
 \input{sections/product_integral_residual_degrees}
 \input{sections/product_integral_low_degree}
+\input{sections/product_integral_pencil_point}
 \input{sections/product_integral_constant_point}
 \input{sections/product_order_two_finite}
 \input{sections/product_order_two_degenerate}
@@ -1088,6 +1090,7 @@ $\kappa$ の別の選択との差は $\ker J$ に属するので、
 \input{sections/product_order_two_nonreduced}
 \input{sections/product_order_two_moving_rankone}
 \input{sections/product_order_two_double_moving}
+\input{sections/product_order_two_linear_double}
 
 \begin{corollary}[未分類領域の有限射影モノドロミーへの還元]
 \label{cor:product-conic-line-finite-monodromy-reduction}
@@ -1143,7 +1146,7 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 \item 直線が接線なら、射影モノドロミーは自明、または位数二である。
  位数二の場合の水平残余は二重直線と別の直線であり、
  単純固有値への水平階数一射影は非定数である。
- さらに原始重複行 $m$ は一次、単純行 $\ell$ は一次以下である。
+ さらに原始重複行 $m$ と単純行 $\ell$ はともに一次である。
  自明な場合の水平残余は、滑らかな二次曲線とその接線、尖点を持つ被約既約三次曲線、
  または二重直線と別の直線に限られる。
 \end{enumerate}
@@ -1162,6 +1165,8 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 命題\ref{prop:product-order-two-double-line-constant-projector}により帰属する。
 重複行が定数の場合も定理\ref{thm:product-order-two-double-constant-row-exhaustive}で帰属するので、
 系\ref{cor:product-order-two-double-linear-row-remainder}の二つの次数組だけが残る。
+このうち単純行が定数の場合は
+定理\ref{thm:product-order-two-constant-simple-row}で、新成分 $\mathcal X$ を含めて尽くされた。
 自明モノドロミーでは、滑らかな三次残余は
 命題\ref{prop:product-conic-line-smooth-residual-exclusion}、
 被約三直線は系\ref{cor:product-trivial-reduced-lines-exhaustive}、
@@ -1176,7 +1181,7 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 因子交換は全ての構成と分類条件を交換する。
 \end{proof}
 
-\begin{corollary}[特異既約水平残余の未分類入力は次数三だけである]
+\begin{corollary}[特異既約水平残余の未分類入力は一型に限られる]
 \label{cor:product-integral-residual-cubic-remainder}
 第一純粋曲線が滑らかな二次曲線 $C$ と直線 $L$ の和で、一般階数四、
 射影モノドロミーが自明、水平残余が特異被約既約三次曲線 $\Gamma$ であるとする。
@@ -1185,8 +1190,8 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
  \deg N=3,\qquad \det N=C^3L^3
 \]
 を満たし、$C,L$ の両方のSmith指数は $(0,1,2)$ である。
-残る入力は $N(L)$ が $\Gamma$ の滑らかな部分を動く場合と特異点である場合の二つであり、
-水平特異点の原始表示 $K$ の次数はそれぞれ三、一である。
+$N(L)$ は $\Gamma$ の滑らかな部分を非定数に動き、
+水平特異点の原始表示 $K$ の次数は三である。
 割線sourceと節点残余では、正規化への写像の冪指数は $m=\pm1$ に限られる。
 接線sourceと尖点残余では、その写像は次数一である。
 \end{corollary}
@@ -1198,14 +1203,19 @@ $[\operatorname{diag}(1,1,-1)]$ であるPoisson構造は、
 もう一つの次数二入力と次数四の二入力は $K$ が定数であり、
 定理\ref{thm:product-integral-constant-point-exhaustive}により
 $\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x$ に属する。
-従って次数三の二入力だけが残る。
+これで次数三の二入力へ還元される。
+そのうち $L$ の像が特異点である入力では $K$ が一次となる。
+原始な一次列の係数階数は二または三であり、
+定理\ref{thm:product-integral-linear-point-fullrank-membership}と
+定理\ref{thm:product-integral-pencil-point-exhaustive}により全て $\mathcal J$ に属する。
+従って $L$ の像が滑らかな部分を動く一型だけが残る。
 節点の $m=\pm2$ は命題\ref{prop:product-integral-degree-three-power-two-exclusion}で排除した。
 尖点の次数一は系\ref{cor:product-integral-residual-map-degrees}による。
 \end{proof}
 
-\begin{corollary}[少なくとも四十五の成分]
+\begin{corollary}[少なくとも四十六の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十五の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十六の相異なる既約成分を持つ。
 \[
 \begin{array}{c|c|c|c}
 \text{族}&\text{成分数}&\text{アフィン次元}&\text{一般混合階数}\\\hline
@@ -1233,11 +1243,12 @@ $\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の四十五の
 \mathcal U_x,\mathcal U_y&2&16&3\\
 \mathcal W_{1,x},\mathcal W_{1,y},\mathcal W_{2,x},\mathcal W_{2,y}&4&16&2\\
 \mathcal V_x,\mathcal V_y&2&17&4\\
-\mathcal Y_x,\mathcal Y_y&2&16&3
+\mathcal Y_x,\mathcal Y_y&2&16&3\\
+\mathcal X&1&15&6
 \end{array}
 \]
-$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の四十三成分の一般点は滑らかである。
-一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る三十七成分で四である。
+$\mathcal N_x,\mathcal N_y$ の一般点で全概型は二重構造を持ち、他の四十四成分の一般点は滑らかである。
+一般の点ごとの階数は $\mathcal N,\mathcal E,\mathcal R_\triangle,\mathcal P_{\mathrm{net}}$ の八成分で二、残る三十八成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -1279,10 +1290,12 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 両導来直線の最小冪零性と両純粋曲線の既約二次因子によって他から区別される。
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
-これで四十五成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
+他の四十五成分はいずれも十六次元以上なので、それらと相異なる。
+これで四十六成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この四十五成分が全成分を尽くすことは未証明である。
+この四十六成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は

@@ -1,4 +1,4 @@
-% 2026-12-07 / v0.28. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-07 / v0.29. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月7日 \quad v0.28（研究草稿）}
+\date{2026年12月7日 \quad v0.29（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -35,7 +35,7 @@
 全成分の一般点は滑らかであるが、四次PfaffianはJacobiイデアルの根基に属し、
 イデアル自体には属さないため、全概型は非被約である。
 四次元積 $X=\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を使い、
-少なくとも四十五の被約既約成分を構成して成分性を証明する。
+少なくとも四十六の被約既約成分を構成して成分性を証明する。
 単純正規交叉退化因子を持つ一般階数四の部分は、次元 $20,18,17,17,17$ の五成分で尽くされる。
 さらに二十二次元の二成分について、一般点の完備局所環を
 $\CC[[t_1,\ldots,t_{22},z]]/(z^2)$ と決定する。
@@ -118,18 +118,24 @@ $J_2(1)\oplus1$ と $J_3(1)$ の全階数四構造を、重複水平因子も含
 この位数二型の二重線残余では、定数重複行を持つ全構造も尽くす。
 非定数射影を持つ定数重複行の型を三つの半整数指数へ絞り、
 全アフィン拡張と割線sourceへの変形で帰属を示す。
-未分類入力には、重複行が一次、単純行が一次以下という制約が残る。
+さらに単純行が定数の場合を尽くし、二重双一次因子を持つ十五次元成分 $\mathcal X$ を得る。
+この成分は因子交換で不変、一般混合階数は六で、群の稠密軌道を持つ。
+一般点で全Poisson概型は滑らかであり、両純粋零曲線は二次曲線と接線の和である。
+この位数二型の未分類入力では、重複行と単純行がともに一次である。
 自明モノドロミーの三重水平線は全て既知の対数成分へ帰属させ、
 割線sourceで水平残余が滑らかな二次曲線と接線なら分離型であることを示す。
 滑らかな二次曲線と割線の自明残余には、次数和九以下の原始接線枠を与える。
 その原始行の留数と二境界の次数を比較し、非対数入力を四つの明示的な型へ絞る。
+正の指数を持つ二型は全アフィン拡張と行列式表示により帰属させ、零指数の二入力を残す。
 接線sourceのこの残余型は全て対数的であり、既知成分へ帰属することも示す。
 特異既約水平残余については、留数一形式の極から割線・尖点および接線・節点の組合せを排除する。
 節点・尖点残余の非零接続を原始展開次数二から四へ還元した上で、
 次数二・四の全入力を帰属または排除する。
-従って未知候補は次数三の二つのSmith入力だけであり、節点残余の冪指数は $\pm1$ に限る。
-一次水平特異点の三係数が独立な場合には、全Jacobi条件を解いて二つの必要正常族も得る。
-次数三の全帰属と、残る接線枠・移動重複行の全解は未完である。
+次数三の一次水平点も、係数階数三と二の全正常形を解き、Weierstrass族からの退化で
+三次接続成分 $\mathcal J$ へ全帰属する。
+従ってこの水平残余型の未知候補は、原始展開次数と水平特異点の次数がともに三で、
+両境界の像が滑らかな部分を動く一入力に限られる。節点残余の冪指数は $\pm1$ である。
+この入力の全帰属と、残る接線枠・一次行対の全解は未完である。
 従って未知の成分は、一般階数四かつ非SNCで、両純粋三次式がそれぞれ可約・非被約または零である場合に限られる。
 曲面のPoisson概型は七次元アフィン空間であり、三重積の八成分分類は既存原稿を入力として独立監査する。
 三重積および旗三様体の滑らかな次数6曲面切断への一意延長と、後者の特殊二重点も扱う。
@@ -374,15 +380,25 @@ $\mathcal D_x^{\mathrm{res}}\cup\mathcal B_y\cup\mathcal C$ である。
 次数二・四入力を全て $\mathcal H_x\cup\mathcal V_x\cup\mathcal B_x$ へ帰属させる。
 整数共鳴を含む全放射拡張を残してJacobi条件を解き、接線型の全拡張を定階数核束により変形する。
 さらに横断方向が移動接線に属する条件から、残る次数二入力と次数三の冪指数二を排除する。
-系\ref{cor:product-integral-residual-cubic-remainder}が未知候補を次数三の二入力、
-節点の冪指数を $\pm1$ へ絞る。
+さらに節点の冪指数は $\pm1$ に限られる。
 命題\ref{prop:product-integral-linear-point-fullrank}は、一次水平点の係数階数三の場合の
-全混合係数とJacobiイデアルを解き、二つの必要正常族を与えるが、その成分帰属は未証明である。
+全混合係数とJacobiイデアルを解く。
+定理\ref{thm:product-integral-linear-point-fullrank-membership}と
+定理\ref{thm:product-integral-pencil-point-exhaustive}は、係数階数三と二の全族を
+$\mathcal J$ へ帰属させる。Weierstrass族の明示退化で滑らかな通過点を作り、
+全係数族の既約性を使うことが要点である。
+系\ref{cor:product-integral-residual-cubic-remainder}により、未知は水平点も次数三となる一入力だけとなる。
 また定理\ref{thm:product-trivial-conic-four-inputs}は接線枠の留数を四入力へ明示化し、
 定理\ref{thm:product-trivial-tangent-source-secant-conic}は接線sourceの場合を全帰属する。
+定理\ref{thm:product-trivial-conic-positive-frames}は正の指数を持つ二型の全枠を
+$\mathcal A_{MM},\mathcal B_x,\mathcal H_x$ へ帰属させる。
 定理\ref{thm:product-order-two-double-constant-row-exhaustive}は、位数二二重線の定数重複行を
 無制限の半整数から三指数へ絞って尽くす。
-残る四入力の全行列枠や、次数三の全展開行列と一次重複行の全帰属はまだ主張しない。
+定理\ref{thm:product-order-two-constant-simple-row}は単純行が定数の分岐も尽くす。
+その中の構造 $\xi$ は、全Jacobi微分の階数六十九と実際の軌道微分の階数十五を持つ。
+定理\ref{thm:product-double-flag-component}が、その軌道閉包を十五次元成分 $\mathcal X$ と認定する。
+他の四十五成分との相異性は次元から従い、成分数の下界は四十六となる。
+零指数の二接線枠、次数三の残る展開行列、単純・重複行がともに一次の分岐は未解決である。
 
 これらの成分定理、尽性定理と概型構造の文献上の新規性は未確認である。
 
@@ -2119,7 +2135,7 @@ $(z_1z_2,z_1z_3,z_2z_3)$であり、これは
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の四十五成分が全てかを判定する。
+系\ref{cor:product-components}の四十六成分が全てかを判定する。
 SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
 全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
 さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
@@ -2155,7 +2171,9 @@ $I$ と $\operatorname{diag}(1,1,-1)$ だけである。
 定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされたので、
 この位数二型には二重線と別線および非定数水平射影の場合だけが残る。
 定理\ref{thm:product-order-two-double-constant-row-exhaustive}は重複行が定数の場合も尽くした。
-従って残る行次数組は $(\deg\ell,\deg m)=(0,1),(1,1)$ である。
+単純行が定数の場合も定理\ref{thm:product-order-two-constant-simple-row}で尽くし、
+十五次元の $\mathcal X$ を新たに認定した。
+従って残る行次数組は $(\deg\ell,\deg m)=(1,1)$ だけである。
 命題\ref{prop:product-order-two-double-line-finite-input}の四つの一次行の標準入力について、
 半整数指数の制限と全Jacobi条件を解く必要がある。
 自明型では全被約三直線と三重線が解決済みであり、
@@ -2164,13 +2182,13 @@ $I$ と $\operatorname{diag}(1,1,-1)$ だけである。
 接線sourceでは滑らかな二次曲線とその接線、尖点三次、二重線と別線に限られる。
 接線sourceの割線付き二次残余は定理\ref{thm:product-trivial-tangent-source-secant-conic}で処理した。
 割線sourceの割線付き二次残余は次数和九以下の接線枠へ還元され、
-定理\ref{thm:product-trivial-conic-four-inputs}の四つの明示入力だけが残る。
-この四入力の全行列枠と成分帰属は未解決である。
+定理\ref{thm:product-trivial-conic-positive-frames}で正指数の二入力を処理したので、
+系\ref{cor:product-trivial-conic-two-inputs}の零指数の二入力だけが残る。
+この二入力の全行列枠と成分帰属は未解決である。
 節点・尖点残余の次数二・四入力は帰属または排除され、
-系\ref{cor:product-integral-residual-cubic-remainder}の次数三の二入力だけが残る。
-一次水平特異点 $K$ の係数階数三の場合は
-命題\ref{prop:product-integral-linear-point-fullrank}の二正常族の成分帰属から進める。
-係数階数二の一次 $K$ と、次数三の $K$ を持つもう一方の入力も未解決である。
+一次水平特異点の全構造も $\mathcal J$ に帰属した。
+従って系\ref{cor:product-integral-residual-cubic-remainder}の、$N,K$ がともに次数三で
+$L$ の像も滑らかな部分を動く一入力だけが残る。
 接続の行列表示だけから第二純粋成分の適合や既知成分への帰属を結論しない。
 接線sourceの接線付き二次残余、自明型の二重線、他の共鳴対称性切片も残る核心である。
 既約純粋三次の次数三以下というゲージ上界は、

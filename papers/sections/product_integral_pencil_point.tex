@@ -1,0 +1,205 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.29. 一次水平特異点の係数階数二の全帰属。
+
+\subsection{一次水平特異点が直線を動く場合}
+\label{sec:product-integral-pencil-point}
+
+定理\ref{thm:product-integral-residual-degree-four}の次数三のうち、
+$L$ が水平三次曲線の特異点 $u_*$ へ写る場合を考える。
+従って $\det N=C^3L^3$、両境界のSmith型は $(0,1,2)$、
+原始水平点 $K$ は一次である。
+前節の係数階数三と合わせ、以下でこの一次水平点の行を尽くす。
+
+\begin{theorem}[一次水平点の係数階数二の全帰属]
+\label{thm:product-integral-pencil-point-exhaustive}
+上記の仮定の下で、$K$ の三成分の一次係数行列が階数二なら、
+Poisson構造は $\mathcal J$ に属する。
+さらに $K$ の基点は $C\cap L$ にあり、
+sourceとtargetの定数射影座標変更により $K=(1,a,0)^t$ とできる。
+全構造は後述する二つの $\mathbb G_m\times\mathbb A^3$ 正常族のいずれかに入る。
+正常族の全点は大域Poissonで $\mathcal J$ に属するが、
+逆向きに全点の水平残余が特異既約、または指定した原始次数であるとは主張しない。
+\end{theorem}
+
+\begin{proof}[基点と有限入力]
+系\ref{cor:product-integral-residual-horizontal-point}の付値公式は、同次式として
+\[
+ \operatorname{adj}(N)u_*=CL^3K
+\]
+を与える。非零定数を規格化し、$N$ を掛ければ
+\begin{equation}\label{eq:product-integral-pencil-basepoint}
+ NK=C^2u_*
+\end{equation}
+となる。階数二の一次列 $K$ は一意の基点を持ち、この等式から基点は $C$ 上にある。
+$(C,L)$ の自己同型群は、割線型では $C\cap L$ とその補集合、
+接線型でも接点とその補集合に推移的に作用する。
+従って、定数target変換も用いれば、必要入力は
+\[
+\begin{array}{c|c}
+ f=ab-1 &(1,a,0),\ (a-1,b-1,0)\\
+ f=b-a^2 &(1,a,0),\ (a,b,0)
+\end{array}
+\]
+だけである。従来の六入力に含まれていた $(1,a-b,0)$ と $(1,b,0)$ は、
+それぞれ基点が $C$ の外にあるので式\eqref{eq:product-integral-pencil-basepoint}で除かれる。
+
+$\Omega=(Vda-Udb)/f$ とし、大域混合場の全六十四係数を使う。
+水平条件は
+\begin{equation}\label{eq:product-integral-pencil-horizontal}
+ VK=f_aK-fK_a,\qquad UK=fK_b-f_bK.
+\end{equation}
+第二pureの同次三次式を $B(y)$ とし、
+\[
+ \Phi=fB-\det(y,Uy,Vy)
+\]
+と置く。必要条件 $\nabla_y\Phi(K)=0$ を加える。
+水平条件の全解は各入力で二十五自由係数であり、
+水平条件の後では特異点条件も、その係数と $B$ の全十係数に関して線型である。
+基点が $C\setminus L$ にある二入力では、三十五変数のこの線型系の係数行列の階数は九、
+拡大係数行列の階数は十となる。従って解は存在しない。
+付属checkerは前述の六入力を全て計算し、除いた四入力の不整合も独立に確認する。
+これで $K=(1,a,0)^t$ の二入力だけが残る。
+\end{proof}
+
+\begin{lemma}[両境界留数を課した二つの全正常族]
+\label{lem:product-integral-pencil-normalforms}
+$K=(1,a,0)^t$ とし、式\eqref{eq:product-integral-pencil-horizontal}、
+$\nabla_y\Phi(K)=0$、全Jacobi条件に加え、両境界での留数固有値が $-1,0,1$ であるとする。
+全解は次の表示で尽くされる。$p\in\CC^*$、$h,j,k\in\CC$ は自由である。
+
+割線型では
+\begin{align*}
+ U_s&=\begin{pmatrix}
+ a&-2&-aj+2h\\
+ 0&-a&ah+1/p\\
+ 0&0&0
+ \end{pmatrix},\\
+ V_s&=\begin{pmatrix}
+ ajp+b&-jp&-aj^2p-2bj+2hjp+k\\
+ ahp+1&-hp&ak-bh+h^2p-j\\
+ ap&-p&-ajp-b+hp
+ \end{pmatrix},\qquad
+ B_s=d(c-hd)(1-jd).
+\end{align*}
+接線型では
+\begin{align*}
+ U_t&=\begin{pmatrix}
+ -1&0&(hp+3)/(2p)\\
+ -2a&1&ah-j/p\\
+ 0&0&0
+ \end{pmatrix},\\
+ V_t&=\begin{pmatrix}
+ \dfrac{a(hp-1)}2&-\dfrac{hp+3}2&
+ -\dfrac{ah^2p^2-4ahp+3a-4hjp+4j-4kp}{4p}\\[2pt]
+ aj-b&-a-j&ak+\dfrac{bh}2-\dfrac{3b}{2p}+\dfrac{j^2}p\\[2pt]
+ ap&-p&-\dfrac{ahp-3a-2j}2
+ \end{pmatrix},\qquad
+ B_t=d\left\{\left(1-\frac{hd}2\right)^2-\frac{d^2}{4p^2}\right\}.
+\end{align*}
+ここで $B_s,B_t$ はアフィン第二pureの係数である。
+\end{lemma}
+\begin{proof}
+まず留数条件が現在の次数三入力に対して必要であることを確認する。
+$C$ では原始水平行列のSmith指数 $0,1,2$ から、跡を除くと固有値 $-1,0,1$ を得る。
+$L$ ではアフィン表示が $N_h/L^3$ である一方、
+$\det(N_h/L^3)=C^3/L^6$ である。
+従って同じSmith指数から $3$ を引き、跡の補正で $2$ を加えるので、やはり $-1,0,1$ となる。
+接線方向の非対数極を除く仮定は使わない。
+
+前証明の全線型条件を解くと、両型とも二十六自由係数が残る。
+$C$ の留数は $-U/f_b$ をそれぞれ $b=1/a,b=a^2$ へ制限して得られる。
+$L$ では $(a,b)=(1/\tau,w/\tau)$ とし、
+\[
+ R_L=\left.\frac{wU-V}{\tau f}\right|_{\tau=0}
+\]
+を用いる。跡は既に零なので、両境界について
+\[
+ \operatorname{tr}(R^2)=2,\qquad\det R=0
+\]
+を課せば、固有値は正確に $-1,0,1$ である。
+
+これらの全係数と全Jacobi係数が生成するイデアルを有理数上で計算する。
+\texttt{check\_product\_integral\_pencil\_point.py} は、
+そのイデアルと上の表示のグラフを定めるイデアルの等号を検証する。
+基底変数を同checkerの $m_i$ とすると、割線型で
+\[
+ m_{20}m_{43}=1,
+\]
+接線型で
+\[
+ (m_{23}+m_4/2)m_{43}=-3/2
+\]
+がイデアルに含まれる。従って $p=m_{43}$ は全解で非零であり、
+$p$ による除算で特殊な解を落とさない。
+残る自由座標は割線型で $(p,h,j,k)=(m_{43},m_4,m_7,m_{44})$、
+接線型で $(m_{43},m_4,m_{42},m_{44})$ である。
+逆向きの全Jacobi恒等式、水平条件、特異点条件、境界留数条件も全パラメーターで検算する。
+これは留数条件の必要性と組み合わせた有限係数証明であり、
+単に整数留数から自明モノドロミーを推論しているのではない。
+\end{proof}
+
+\begin{proof}[定理の成分帰属]
+上の二つの正常族は、いずれも既約な $\mathbb G_m\times\mathbb A^3$ を基底に持つ。
+各族の一点が全Poisson概型の滑らかな点として $\mathcal J$ に属することを示せば、
+通過成分の一意性により全族が $\mathcal J$ に含まれる。
+
+まず割線型の $p=1,h=j=0$ の全 $k$ を扱う。
+命題\ref{prop:product-integral-linear-point-fullrank}の割線型正常形において、
+そのパラメーターを $p_3=-\varepsilon$、$h_3=2-\varepsilon k$ とし、
+target変換 $\operatorname{diag}(1,1,\varepsilon)$ で押す。
+$\varepsilon\ne0$ の全点は、定理\ref{thm:product-integral-linear-point-fullrank-membership}により $\mathcal J$ に属する。
+変換後の全六係数は $\varepsilon$ の多項式であり、第二pureは $cd-\varepsilon$、
+$\varepsilon=0$ で上の割線型 $(p,h,j,k)=(1,0,0,k)$ に一致する。
+従ってこの全曲線が $\mathcal J$ に含まれる。
+$k=0$ の点の四倍を整数基底で表したとき、全Jacobi微分の六十五次小行列式の一つは
+mod $101$ で $85$ となる。$\dim\mathcal J=19$ と合わせ、
+全接空間の次元は $84-65=19$ であり、この点は全概型で滑らか、通過成分は一意である。
+よって割線型の全四パラメーター族が $\mathcal J$ に属する。
+
+次に接線型を割線型から変形する。
+割線型正常形のパラメーターを
+\[
+ (p,h,j,k)=(-1,0,0,2+2\kappa\varepsilon)
+\]
+とし、source座標とtarget同次座標を
+\[
+ (A,B)=\bigl(1+2\varepsilon(a+\varepsilon b),\,
+                 1+2\varepsilon(-a+\varepsilon b)\bigr),\qquad
+ M_\varepsilon=
+ \begin{pmatrix}1&0&-1/2\\1&2\varepsilon&1/2\\0&0&1\end{pmatrix}
+\]
+で変える。これらによる引き戻しの $2\varepsilon$ 倍を取る。
+$\varepsilon\ne0$ では実際の射影変換と非零スカラー倍であるから $\mathcal J$ に属する。
+sourceへの代入後の割線型行列を $U_s',V_s'$ と書くと、変形後の行列は
+\[
+ \widetilde U_\varepsilon=
+ \frac12 M_\varepsilon^{-1}(U_s'-V_s')M_\varepsilon,\qquad
+ \widetilde V_\varepsilon=
+ \frac1{2\varepsilon}M_\varepsilon^{-1}(U_s'+V_s')M_\varepsilon
+\]
+である。全ての分母は除去でき、全係数は $\varepsilon$ の多項式となる。
+両pureはそれぞれ
+\[
+ (b+\varepsilon^2b^2-a^2)\partial_{ab},\qquad
+ d(1-d/2)(1+2\varepsilon c+d/2)\partial_{cd}
+\]
+である。$\varepsilon=0$ の全六係数は、接線型正常形の
+$(p,h,j,k)=(-1,0,0,\kappa)$ に一致する。
+付属checkerは全パラメーターJacobiとこの一致も検算する。
+よって接線型のこの全曲線も $\mathcal J$ に含まれる。
+$\kappa=0$ の点の四倍では、全Jacobi微分の六十五次小行列式の一つが
+mod $101$ で $98$ となるので、
+同じ滑らかさと既約性の議論から接線型の全四パラメーター族が $\mathcal J$ に入る。
+これで定理を証明した。
+\end{proof}
+
+\begin{corollary}[特異既約水平残余の残る原始入力]
+\label{cor:product-integral-only-cubic-point-remainder}
+定理\ref{thm:product-integral-linear-point-fullrank-membership}と合わせ、
+次数三で $L$ の像が特異点となる行は全て $\mathcal J$ に属する。
+従って、自明モノドロミー・特異既約水平残余で既知成分への帰属が未確定なのは、
+原始次数三、$\det N=C^3L^3$、両境界Smith型 $(0,1,2)$ で、
+$L$ の像が滑らかな点、水平特異点 $K$ の原始次数が三である一入力だけである。
+割線sourceでは節点冪指数は $\pm1$ に限られる。
+これは特異既約水平残余についての結論であり、他の水平曲線型の尽性は含まない。
+\end{corollary}

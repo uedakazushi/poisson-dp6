@@ -1,0 +1,181 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.29. 自明二次曲線残余の正のmの全帰属。
+
+\subsection{正の指数を持つ二つの接線枠の全解}
+\label{sec:product-trivial-conic-frames}
+
+第一純粋成分を $f\partial_a\wedge\partial_b$、$f=ab-1$ とする。
+射影モノドロミーは自明、水平残余は滑らかな二次曲線と割線の和、
+接続は $C$ に沿って非対数的とする。
+定理\ref{thm:product-trivial-conic-four-inputs}の四入力のうち、
+ここでは $m=1,2$ の二つを全て解く。
+
+\begin{theorem}[正の$m$の全正常形と帰属]
+\label{thm:product-trivial-conic-positive-frames}
+上の仮定のもとで $m>0$ とする。
+定数射影座標変更と全体の非零スカラー倍により、構造は次のいずれかに入る。
+\begin{enumerate}
+\item $m=1$ では $j\in\{1,2\}$、$th\ne0$ に対する
+\begin{equation}\label{eq:product-trivial-conic-mone-normalform}
+ \pi_{j,t,h}=f\partial_a\wedge\partial_b
+ +(jcd+h)\partial_c\wedge\partial_d
+ -h_x\wedge h_y+jta^{j-1}\partial_b\wedge\partial_c,
+ \qquad h_x=a\partial_a-b\partial_b,\quad h_y=c\partial_c-d\partial_d.
+\end{equation}
+$j=1$ の全族は $\mathcal A_{MM}$、$j=2$ の全族は $\mathcal B_x$ に属する。
+\item $m=2$ では $k l\ne0$ に対する、第二純粋成分が零の族
+\begin{equation}\label{eq:product-trivial-conic-mtwo-normalform}
+ \begin{split}
+ \pi_{k,l}={}&f\partial_a\wedge\partial_b
+ +\partial_a\wedge\bigl((ac+d-a^2k-bl)\partial_c+lf\partial_d\bigr)\\
+ &+\partial_b\wedge\bigl(-kf\partial_c+(-c-bd+ak+b^2l)\partial_d\bigr).
+ \end{split}
+\end{equation}
+全て $\mathcal H_x$ に属する。
+\end{enumerate}
+表示した全構造は実際に上の仮定を満たす。
+パラメーター表示から軌道の重複を除くことは主張しない。
+\end{theorem}
+
+\begin{proof}
+\emph{$m=1$ の枠と単純極条件。}
+この入力の原始行次数は $(0,2,0)$ であり、$r=(0,0,-1)$、$\det R=f$ である。
+二つの定数行は独立なので、定数target座標を選んで
+\[
+ \ell=y_0,\quad\tau_-=y_2,\qquad
+ R=\begin{pmatrix}1&0&0\\p&f&g\\0&0&1\end{pmatrix},
+ \qquad\deg p,\deg g\le2
+\]
+とできる。定数の行列式因子は行の規格化に吸収した。
+接続の $(1,2)$ 成分は
+\[
+ \frac{f\,dg+g\,df}{f^2}
+\]
+である。$C$ の一般点で法線方向の二重極が消えるためには $C\mid g$ が必要で、
+次数から $g=\eta f$、$\eta\in\CC$ となる。
+定数target剪断 $c\mapsto c+\eta d$ により $g=0$ にできる。
+その後の混合係数と水平残余は
+\[
+ u=(-ac-p_b,ad),\quad v=(bc+p_a,-bd),\qquad
+ S=\kappa cd+h+\frac{\kappa p}{f}d,\quad\kappa h\ne0.
+\]
+これらの混合項は $p$ が二次以下である限り大域的である。
+
+\emph{第二純粋成分の底独立性。}
+$H=a\partial_a-b\partial_b$ と書くと、
+\[
+ B=S+\frac{\det(u,v)}f
+   =\kappa cd+h+\frac{\kappa p-H(p)}f d.
+\]
+従ってある定数 $\nu$ について
+\begin{equation}\label{eq:product-trivial-conic-mone-weight}
+ \kappa p-H(p)=\nu f
+\end{equation}
+となる。$c\mapsto c+\nu/\kappa$ により
+$p$ を $p-(\nu/\kappa)f$、$\nu$ を零にできる。
+この後 $p=0$ なら $\tau_+=fy_1$ は原始的でなくなるので、$p\ne0$ である。
+二次以下の多項式に対する $H$ の非零固有値と固有空間は
+\[
+ 1:\CC a,\quad-1:\CC b,\quad2:\CC a^2,\quad-2:\CC b^2.
+\]
+よって $p=ta^j,\kappa=j$、または $p=tb^j,\kappa=-j$、$j=1,2$、$t\ne0$ だけである。
+後者はsource交換 $(a,b)\mapsto(b,a)$ と全体の $-1$ 倍で前者へ移る。
+これが式\eqref{eq:product-trivial-conic-mone-normalform}を与える。
+これは固有値の全場合分けであり、一般的な $\kappa$ に限定した計算ではない。
+
+\emph{$m=1$ の帰属。}
+両因子の座標を交換し、全体を $-1$ 倍すると、表示した族は
+\[
+ f\partial_{ab}+(jcd+h)\partial_{cd}
+       +h_x\wedge h_y-jtb^{j-1}\partial_a\wedge\partial_d
+\]
+になる。$j=1$ では式\eqref{eq:product-minimal-minimal-family}の
+$\mu_{-t,h}\in\mathcal A_{MM}$ である。
+$j=2$ では $s=-2t$ と置き、さらに
+\[
+ (c,d)\longmapsto(sc/h,d/s)
+\]
+と変換すると、式\eqref{eq:product-borel-secant-boundary}の $\beta_0\in\mathcal B_x$ に正確に等しい。
+ここで除算した $s,h$ はともに仮定から非零である。
+
+\emph{$m=2$ の一次線型部。}
+この入力は $\ell=y_0$、行次数 $(0,2,2)$、$r=(0,-1,-1)$、$\det R=f$ である。
+前定理の証明により、$L$ 上で二つの次数二の行は $\ell$ に比例する。
+従ってその $y_1,y_2$ 係数は $L$ で割れ、アフィン表示では
+\[
+ R=\begin{pmatrix}1&0\\p&M\end{pmatrix},\qquad
+ \deg p\le2,\quad\deg M\le1,\quad\det M=f
+\]
+となる。二つの相対指数は等しいので、$M$ の定数左変換は接続を変えない。
+命題\ref{prop:product-block-degree-one}の一次行列式表示の分類と定数target線型変換により
+\[
+ M=\begin{pmatrix}a&1\\1&b\end{pmatrix}
+\]
+とできる。アフィン線型接続は
+\[
+ \Gamma=M^{-1}dM-I_2d\log f
+\]
+であり、混合場の線型部分は $u_1=(ac+d,0)$、$v_1=(0,-c-bd)$ である。
+全混合場はアフィン、$S$ はtarget次数二以下なので、$B$ も二次以下である。
+
+\emph{全アフィン拡張。}
+二方向の平行移動を、それぞれsourceの全八射影場の係数で表す。
+平坦性の全係数を比較すると、四つの任意定数 $s_1,s_3,k,l$ により
+\[
+ \begin{split}
+ u&=(ac+d-a^2k-bl-as_3-s_1,\ lf),\\
+ v&=(-kf,\ -c-bd+ak+b^2l+bs_1+s_3)
+ \end{split}
+\]
+だけとなる。定数平行移動 $(c,d)\mapsto(c-s_3,d-s_1)$ により
+式\eqref{eq:product-trivial-conic-mtwo-normalform}の混合項になる。
+この時点で $k,l$ を零でないとは仮定していない。
+この全混合族は $B=0$ でPoissonである。
+任意の二次以下の $B$ を加えた全Jacobi条件は正確に $B=0$ を要求する。
+実際、最高次部分は命題\ref{prop:product-block-jacobi}の $r=-1$ の比較により零である。
+残る一次係数を $B_1=\alpha c+\beta d$ とすると、
+$L_uB_1$ の $d$ 係数 $\alpha-a\beta$ から $\alpha=\beta=0$ となる。
+定数項 $B_0$ も $L_uB_0=-aB_0$ により零である。
+checkerは全十六平行移動係数と全六純粋係数を保持して、同じ全解とイデアル等号を検証する。
+
+\emph{$m=2$ の行列式表示と残余型。}
+一次同次行列とそのアフィン表示を
+\[
+ D_h=\begin{pmatrix}L&0&0\\kx_1&x_2&-L\\lx_2&-L&x_1\end{pmatrix},\qquad
+ D=\begin{pmatrix}1&0&0\\ka&b&-1\\lb&-1&a\end{pmatrix}
+\]
+とする。$\det D_h=LC$ であり、直接計算により接続は
+$\Omega=-(dD\,D^{-1})_0$ である。
+従って定理\ref{thm:product-determinantal-chart}の $\Phi_x(D_h)$ に等しく、
+全 $k,l$ で $\mathcal H_x$ に属する。
+有理水平行列は $N=\operatorname{adj}D$、水平三次式は
+\[
+ F(z)=z_0(z_1z_2-klz_0^2)
+\]
+である。実際 $S=F(Ny)/\det N$ となる。
+従って水平残余が滑らかな二次曲線と割線である条件は正確に $kl\ne0$ である。
+アフィンPfaffianの二次式を $q$、その対称行列を $Q$ とすると、別の直接確認は
+\[
+ \det Q=\frac{kl}{4}f^4,\qquad
+ \ell\operatorname{adj}(Q)\ell^t=-\frac14f^2
+\]
+である。これにより指定した付値型も一致する。
+$m=1$ の枠の表示と $m=2$ の $N$ はともに有理的なので、射影モノドロミーは自明である。
+両正常形の非対数性と一般階数四は、表示された接続と非零Pfaffianから直ちに確認できる。
+\end{proof}
+
+\begin{corollary}[残る自明割線二次曲線残余の二入力]
+\label{cor:product-trivial-conic-two-inputs}
+割線source・自明モノドロミー・滑らかな水平二次曲線と割線を持つ未知候補は、
+接線枠の $(u,k,m,n)=(0,3,0,0)$ または $(1,2,0,0)$ に限られる。
+両者の全枠分類・成分帰属は本節では決定しない。
+\end{corollary}
+
+\begin{remark}[検証範囲]
+\texttt{check\_product\_trivial\_conic\_frames.py} は枠の接続、全重み条件、
+二つの正常形の全Jacobi係数、全十六アフィン拡張と全六純粋係数のイデアル等号、
+$\mathcal A_{MM},\mathcal B_x$ への全六係数の座標同値、
+$\mathcal H_x$ の一次行列式・随伴行列・水平三次式を厳密検証する。
+初期ゲージ次数を制約せず二入力へ還元する部分は、既証の原始枠定理と本文の証明による。
+形式証明器は使用しておらず、文献上の新規性は未確定である。
+\end{remark}

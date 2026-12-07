@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.28. 特異既約水平残余の随伴点と原始展開次数。
+% 2026-12-07 / v0.29. 特異既約水平残余の随伴点と原始展開次数。
 
 \subsection{特異既約水平残余に対する次数四の還元}
 \label{sec:product-integral-residual-degrees}
@@ -218,7 +218,11 @@ $\det D=CL$、$\operatorname{adj}D=N$ となり、接続の式も従う。
 定理\ref{thm:product-integral-constant-point-exhaustive}は第二純粋成分まで含めて
 定数水平点の次数二・四入力を全帰属し、
 命題\ref{prop:product-integral-degree-two-single-conic-exclusion}は残る次数二入力を排除する。
-従って現在の未知候補は系\ref{cor:product-integral-residual-cubic-remainder}の次数三の二入力である。
+一次水平点の係数階数三と二も、それぞれ
+定理\ref{thm:product-integral-linear-point-fullrank-membership}と
+定理\ref{thm:product-integral-pencil-point-exhaustive}で $\mathcal J$ へ帰属する。
+従って現在の未知候補は系\ref{cor:product-integral-residual-cubic-remainder}の
+次数三・$L$ の像が滑らかな部分を動く一入力である。
 表自体はその還元に必要な境界データを保持する。
 \texttt{check\_product\_integral\_residual\_degrees.py} は一般の局所随伴恒等式、
 節点・尖点の射影の非分岐性を表す非零式、次数不等式からの全整数入力、
