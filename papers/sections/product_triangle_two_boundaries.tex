@@ -1,0 +1,316 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.39. 定数二境界切片の全帰属と共通核成分。
+
+\subsection{三角形の定数二境界切片と共通核成分}
+\label{sec:product-triangle-two-boundaries}
+
+第一純粋係数を $ab$ とする。
+本節では式\eqref{eq:product-triangle-UV}において
+$M_4=M_5=M_6=M_7=0$ となる全切片を扱う。
+すなわち第二因子の行列 $A_0,H,P,Q\in\mathfrak{sl}_3$ を用いて
+\begin{equation}\label{eq:product-triangle-constant-two-boundaries}
+ U=aA_0+P,\qquad V=bH+Q
+\end{equation}
+と書く。この仮定は無限遠境界が対数的であることに加えて、
+残る二境界の非対数係数がそれぞれ定数であることを要求する。
+$M_4,M_5$ が非零である一般の二境界型の尽性は主張しない。
+順序付き対 $(P,Q)$ の基底を抽象的な $\mathrm{GL}_2$ 作用で変更することはしない。
+
+\paragraph{必要十分方程式.}
+全十係数の第二純粋三次式を $B$ と書くと、Poisson条件は
+\begin{equation}\label{eq:product-triangle-constant-two-system}
+\begin{gathered}
+ [P,Q]=0,\qquad [Q,A_0]=Q,\qquad [H,P]=P,\qquad [H,A_0]=0,\\
+ L_{A_0}B=L_HB=0,\qquad
+ L_PB=X_{A_0}\wedge X_P,\qquad L_QB=X_H\wedge X_Q
+\end{gathered}
+\end{equation}
+に必要十分である。
+これは式\eqref{eq:product-triangle-flat-ten},
+\eqref{eq:product-triangle-cubic-eight}への直接代入で得られる。
+特に $P,Q$ は可換な冪零行列である。
+
+\begin{theorem}[共通核を持つ新しい三角形成分]
+\label{thm:product-triangle-common-kernel-component}
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ として
+\begin{equation}\label{eq:product-triangle-common-kernel-point}
+ \sigma=(ab,-ac-c^2,-2ad-cd+c,-bc,c,-cd)
+       =\omega_1+c\,\partial_b\wedge\partial_d
+\end{equation}
+と置く。
+\[
+ \mathcal K^\triangle
+   =\overline{(G\times\CC^*)\cdot\sigma}
+\]
+は十六次元の被約既約成分であり、全Poisson概型の一般点で滑らかである。
+一般混合階数は四、一般Poisson階数は四で、両純粋零曲線は三角形である。
+両側の混合支持の導来二平面は共通核を持つ。
+この成分は因子交換で不変であり、これまでの全成分と異なる。
+\end{theorem}
+\begin{proof}
+表示\eqref{eq:product-triangle-constant-two-boundaries}では
+\[
+ A_0=\operatorname{diag}(1,0,-1),\qquad
+ H=\operatorname{diag}(\tfrac13,-\tfrac23,\tfrac13),\qquad
+ P=E_{01}+E_{21},\quad Q=E_{21},\quad B=-cd
+\]
+であり、式\eqref{eq:product-triangle-constant-two-system}を満たす。
+Pfaffianは
+\[
+ \operatorname{Pf}(\sigma)=c\bigl((a+c)(bd+c)-bc\bigr)\ne0
+\]
+である。整数点 $\sigma$ における全Jacobi微分 $J$ と
+十六群方向および尺度方向の行列 $D$ は
+\[
+ \operatorname{rank}_{\mathbb Q}J=68,\qquad
+ \operatorname{rank}_{\mathbb Q}D=16,\qquad JD=0
+\]
+を満たす。非零小行列式はそれぞれ $92,4\bmod101$ であり、
+$G$ 軌道だけの次元は十五である。
+従って軌道閉包は十六次元既約成分であり、その軌道上で全概型は滑らかである。
+
+対角Cartan部分代数を $\mathfrak t$ とすると、左右の支持は
+\[
+ \mathfrak t+\langle E_{10},E_{20}\rangle,\qquad
+ \mathfrak t+\langle E_{01},E_{21}\rangle
+\]
+である。それぞれの導来二平面は可換で、像の和と共通核は共に二次元である。
+同じ十六次元・一般混合階数四の既存成分のうち、
+$\mathcal D_x,\mathcal D_y$ は一般純粋曲線に既約二次因子を持つので異なる。
+$\mathcal Y_x^{\triangle,4},\mathcal Y_y^{\triangle,4}$ では片側支持が非Lieであり、
+$\mathcal L_x^\triangle,\mathcal L_y^\triangle$ では片側導来二平面が共通像を持つ。
+従ってこれらとも異なり、残る既存成分とは次元または一般混合階数で区別される。
+
+最後に定数射影変換
+\[
+ T(a,b;c,d)=(b/a,1/a;1/d,c/d)
+\]
+について、全六係数の恒等式 $T_*(-\iota_*\sigma)=\sigma$ が成立する。
+尺度を含む軌道閉包なので因子交換不変性が従う。
+再現コードは大域八十四座標、全Jacobi式、全六係数の変換と
+上記の有理数上の階数・小行列式を独立に生成する。
+\end{proof}
+
+\begin{theorem}[定数二境界切片の全帰属]
+\label{thm:product-triangle-constant-two-boundaries}
+式\eqref{eq:product-triangle-constant-two-boundaries}を満たす全Poisson構造は、
+$\mathcal K^\triangle$ と既出成分の和に属する。
+第二純粋成分の非零性、Poisson階数、混合階数、
+行列の半単純性の追加仮定は不要である。
+\end{theorem}
+
+証明を、順序付き可換冪零対の全場合に分ける。
+$P=0$ または $Q=0$ なら高々一境界だけが非対数的なので、
+定理\ref{thm:product-triangle-one-boundary-complete}を適用できる。
+以下では両者非零とする。
+sourceの交換と全体尺度 $-1$ により
+\[
+ (A_0,H,P,Q,B)\longmapsto(-H,-A_0,-Q,-P,-B)
+\]
+となるので、必要なら $P,Q$ の役割を交換できる。
+
+\paragraph{正則冪零元を持つ場合.}
+$P=N=E_{01}+E_{12}$ とすると、可換性より
+$Q=\alpha N+\beta N^2$ である。
+$N$ の中心化群で $H$ を $H_{\rm r}=\operatorname{diag}(1,0,-1)$ へ移せる。
+この共役は $Q$ も保つ。
+$[H,A_0]=0$ より $A_0$ は対角である。
+$\alpha\beta\ne0$ なら $N$ の二つの単純根に重み $-1$ を要求する一方で、
+その和である $N^2$ にも重み $-1$ を要求するため矛盾する。
+$\alpha\ne0,\beta=0$ なら $A_0=-H_{\rm r}$ となり、
+二つの $L_NB$ 条件は $X_{H_{\rm r}}\wedge X_N=0$ を要求するが成立しない。
+
+残る $\alpha=0,\beta\ne0$ はsourceの $b$ 方向の尺度で $Q=N^2$ とできる。
+このとき
+\[
+ A_0=\operatorname{diag}(x,-2x-1,x+1)
+\]
+であり、全十係数の $B$ を解いたイデアルは正確に
+\begin{equation}\label{eq:product-triangle-two-regular-ideal}
+ B=-cd+(x+1)c^3,\qquad (x+1)(2x+1)=0
+\end{equation}
+である。$x=-1/2$ では第二純粋曲線は滑らかな二次曲線と割線なので、
+定理\ref{thm:product-conic-line-pure-exhaustive}により帰属する。
+$x=-1$ の点には
+\begin{equation}\label{eq:product-triangle-two-regular-pencil}
+ \begin{gathered}
+ A_{\rm pure}=ab+\varepsilon,\qquad
+ U=a\operatorname{diag}(-1,1,0)+N,\\
+ V=bH_{\rm r}+N^2+\varepsilon E_{21},\qquad B=-cd
+ \end{gathered}
+\end{equation}
+という全 $\varepsilon$ のPoisson変形がある。
+$\varepsilon=1$ の点では $J,D$ の階数は $67,17$、小行列式は
+$77,93\bmod101$ であり、左支持は族全体で
+$\langle a\partial_a,b\partial_b,\partial_a,\partial_b\rangle$ に含まれる。
+従ってその群・尺度掃引閉包は混合階数四以下の十七次元成分である。
+第二純粋三次式が三一次式の積となる閉条件は、変形とその全掃引閉包を通じて成立する。
+認証点に二次曲線型の尽性を適用し、
+第一純粋曲線が二次曲線と割線、第二が三角形であることから、
+この成分は $\mathcal V_x$ に限られる。
+実際、一般混合階数八または一の成分は除かれ、
+$\mathcal B_x,\mathcal B_y$ では第二純粋曲線も一般に既約二次因子を持ち、
+$\mathcal V_y,\mathcal F_3,\mathcal F_4$ は第一純粋三次式が三一次式の積となる閉条件を持つ。
+これで $\varepsilon=0$ の点も帰属する。
+
+\paragraph{独立な共通像型.}
+正則冪零元を持たず $P,Q$ が独立なら、
+可換な階数一行列の和も階数一であり、共通像または共通核を持つ。
+共通像型では、順序付き対そのものを定数target共役で
+$P=E_{01},Q=E_{02}$ とできる。
+初めの二つのgrading条件の全解は
+\[
+ A_0=\begin{pmatrix}x&p&q\\0&-1-2x&r\\0&0&1+x\end{pmatrix},\qquad
+ H=\begin{pmatrix}h&u&v\\0&h-1&0\\0&w&1-2h\end{pmatrix}
+\]
+である。全残余方程式のイデアルは
+\begin{equation}\label{eq:product-triangle-two-image-ideal}
+\begin{gathered}
+ h=-x,\quad r=w=0,\quad p=(3x+1)u,\quad v=(3x+1)q,\\
+ B=(3x+2)cd+(p+u)c^2d-(q+v)cd^2
+\end{gathered}
+\end{equation}
+と等しい。共役 $I+uE_{01}-qE_{02}$ は $P,Q$ を保って
+両行列を対角化し、$B$ を $(3x+2)cd$ へ移す。
+ここではパラメーターによる除算をしていない。
+
+この一パラメーター族は全て $\mathcal L_y^\triangle$ に入る。
+一般の第二純粋係数は非零の $cd$ であり、第二因子の $c=0,d=0$ の
+二境界で全混合場が接するので、因子交換後に全一境界型の尽性を適用できる。
+$x=1$ で全Jacobi・実族微分の階数は $68,16$、小行列式は $7,24\bmod101$ である。
+従ってこの掃引閉包自身が十六次元成分であり、
+混合階数四、両純粋三角形、左右導来二平面が共通核・共通像という条件により
+$\mathcal L_y^\triangle$ と同定される。
+閉性により $3x+2=0$ も含む。
+
+\paragraph{独立な共通核型.}
+この場合も順序付き対を定数target共役で
+$P=E_{01},Q=E_{21}$ とできる。
+全grading条件から
+\[
+ A_0=\begin{pmatrix}x&p&0\\0&(1-x)/2&0\\r&z&(-1-x)/2\end{pmatrix},\qquad
+ H=\begin{pmatrix}h&u&v\\0&h-1&0\\0&q&1-2h\end{pmatrix}
+\]
+を得る。可換条件の対角成分は $rv=0$ である。
+$P,Q$ を同時に保つ共役
+\[
+ T=I+(u+vz)P+(ru-z)Q
+\]
+は、$rv=0$ のもとで $H_{01}=(A_0)_{21}=0$ を実現する。
+変数による除算は不要であり、残る可換条件は $p=q=0$ を与える。
+従って全解を
+\begin{equation}\label{eq:product-triangle-two-kernel-normal}
+\begin{gathered}
+ A_0=\operatorname{diag}(x,(1-x)/2,(-1-x)/2)+rE_{20},\\
+ H=\operatorname{diag}(h,h-1,1-2h)+vE_{02},\\
+ B=-cd+rc/2-vcd^2/2+\ell c^3
+\end{gathered}
+\end{equation}
+と表示できる。全十係数を保持した残余イデアルは正確に
+\begin{equation}\label{eq:product-triangle-two-kernel-ideal}
+ \bigl(r(x-1),r(h-\tfrac13),v(x+\tfrac13),v(h-1),rv,
+       \ell(x-1),\ell(h-1),\ell r,\ell v\bigr)
+\end{equation}
+である。従って全閉点は次の四枝で尽くされる。
+\[
+\begin{array}{c|c|c}
+ \text{枝}&\text{自由パラメーターと制約}&\text{帰属}\\\hline
+ \text{対角}&r=v=\ell=0;\ x,h\in\CC&\mathcal F_4\\
+ r\text{枝}&x=1,h=1/3,v=\ell=0;\ r\in\CC&\mathcal K^\triangle\\
+ v\text{枝}&x=-1/3,h=1,r=\ell=0;\ v\in\CC&\mathcal K^\triangle\\
+ \text{三次追加}&x=h=1,r=v=0;\ \ell\in\CC&\text{既出成分の和}
+\end{array}
+\]
+これは閉点の被覆であり、四枝の交わりの全局所環をこの表から結論しない。
+
+対角枝は定数射影変換
+\[
+ (a,b;c,d)\longmapsto(a/b,1/b;1/d,c/d)
+\]
+により全六係数で
+\[
+ \Pi\bigl((3x-1)/2,2-3h,1,-1,-1,1\bigr)
+\]
+と一致するので、全点が $\mathcal F_4$ に入る。
+$r\ne0$ の枝はtargetの $d$ 尺度とsourceの $b$ 尺度によって $r=2$ とできる。
+その点を $(a,b;c,d)\mapsto(a,-b;c,1-d)$ で移すと $\sigma$ に一致する。
+従って閉性により全 $r$ が $\mathcal K^\triangle$ に入る。
+定数射影変換 $(a,b;c,d)\mapsto(-b,-a;c/d,1/d)$ と全体尺度 $-1$ により、
+$v$ 枝は全六係数で $r=-v$ の枝に一致する。
+最後の枝では $\ell\ne0$ の第二純粋三次式
+$c(-d+\ell c^2)$ が滑らかな二次曲線と割線を与える。
+既知成分の有限和の閉性により、$\ell=0$ も含め全枝が帰属する。
+
+\paragraph{比例する最小冪零対.}
+残る場合はsourceの尺度により $P=Q=E_{01}$ とできる。
+式\eqref{eq:product-triangle-constant-two-system}から
+\[
+ [H-A_0,P]=2P,\qquad X_{H-A_0}\wedge X_P=0
+\]
+を得る。$G_0=(H-A_0)/2$ と置くと、最小冪零gradingの全形は
+\[
+ G_0=D(t)+uE_{01}+vE_{02}+zE_{21}
+\]
+であり、$D(t)=\operatorname{diag}((t+1)/3,(t-2)/3,(1-2t)/3)$ である。
+その外積係数は
+\[
+ X_{G_0}\wedge X_P=c^2\bigl((1-t)d+zc\bigr)
+\]
+なので、$t=1,z=0$ となる。
+$P$ を保つ共役 $I+uE_{01}+vE_{02}$ によって
+\[
+ G_0=H_{\rm i}:=\operatorname{diag}(2/3,-1/3,-1/3)
+\]
+とできる。$C=A_0+H$ は $H_{\rm i}$ と $P$ の双方と可換なので
+\[
+ C=\operatorname{diag}(x,x,-2x)+wE_{21},\quad
+ A_0=C/2-H_{\rm i},\quad H=C/2+H_{\rm i}
+\]
+となる。全第二純粋係数は一意に
+\begin{equation}\label{eq:product-triangle-two-proportional}
+ B=wc^2/2-3xcd/2
+\end{equation}
+と決まる。
+$x\ne0$ なら $P,H_{\rm i}$ の中心化群で $w$ を消せる。
+その一般点では第二因子の二境界が対数的であり、
+全一境界型の尽性に帰着する。
+$x=4,w=0$ の点を六倍した整数点では
+$J,D$ の階数は $68,16$、小行列式は $61,41\bmod101$ である。
+混合階数三、両純粋三角形、第一支持だけが非LieでそのLie包絡が四次元となるので、
+掃引閉包は $\mathcal O_x^\triangle$ と同定される。
+全 $(x,w)$ の像の既約性と閉性により $x=0$ も含む。
+
+以上で可換冪零対の全場合を尽くし、
+定理\ref{thm:product-triangle-constant-two-boundaries}を証明した。
+各イデアル等号は全十係数の一般 $B$ から
+\nolinkurl{check_product_triangle_two_boundaries.py} が
+$\mathbb Q$ 上のGr\"obner基底で再生成する。
+一般パラメーター上の解だけを全特殊値へ延長する推測は用いない。
+
+\begin{remark}[無限遠だけ対数的な一般入力]
+$M_6=M_7=0$ のみを課し、$R=M_4,S=M_5$ と置くと、
+\[
+ U=aA_0+P+bR,\qquad V=bH+Q+aS
+\]
+の平坦性は
+\[
+\begin{gathered}
+ [Q,P]=0,\quad[Q,A_0]+[S,P]=Q,\quad[H,P]+[Q,R]=P,\\
+ [S,A_0]=S,\quad[H,R]=R,\quad[H,A_0]+[S,R]=0
+\end{gathered}
+\]
+に必要十分である。第二純粋部分には
+\[
+\begin{gathered}
+ L_{A_0}B=X_R\wedge X_S,\quad L_HB=-X_R\wedge X_S,\\
+ L_PB=X_{A_0}\wedge X_P-X_Q\wedge X_R,\quad
+ L_QB=X_H\wedge X_Q-X_P\wedge X_S,\\
+ L_RB=(X_{A_0}-X_H)\wedge X_R,\quad
+ L_SB=(X_H-X_{A_0})\wedge X_S
+\end{gathered}
+\]
+を同時に課す。再現コードは全四十八混合係数と全十第二純粋係数を保持し、
+この六行列・六三次式と全Jacobi式の恒等的一致を検証する。
+本節の全帰属はこの系の $R=S=0$ 切片を尽くす。
+一般の順序付き四係数 $(P,R,Q,S)$ とその零枝を保持した全解は別の課題である。
+\end{remark}

@@ -1,0 +1,302 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.39. 一般純混合支持の制約と中間混合階数。
+\subsection{一般の純混合支持と中間混合階数}
+\label{sec:product-puremixed-support-reduction}
+
+純混合構造の分類では、支持がLie部分代数になることを先に仮定できない。
+本節では任意の支持に対する必要十分条件を記し、混合階数六、七の
+括弧像を制限する。続いて既存の四次元アフィン直和支持の帰属定理を
+片側だけの仮定へ拡張する。
+また、既知の全Poisson成分 $\mathcal M$ も固定純粋零部分概型の成分であることと、
+混合階数五、六、七の一般Poisson階数四の点が実際に存在することを整理する。
+全ての混合階数四以上の支持を尽くす分類は主張しない。
+
+\begin{proposition}[支持対に対するJacobi条件]
+\label{prop:product-puremixed-support-jacobi}
+$\mathfrak g=\mathfrak{sl}_3$ とし、混合階数 $r$ の純混合テンソルの
+左右の支持を $S,T\subset\mathfrak g$ とする。
+対応する同型とその転置を
+\[
+ F:S^*\longrightarrow T,\qquad F^{\mathsf t}:T^*\longrightarrow S
+\]
+と書く。括弧写像と射影場の外積写像を
+\[
+ b_S:\bigwedge^2S\longrightarrow\mathfrak g,\qquad
+ \omega_S:\bigwedge^2S\longrightarrow
+ H^0(\PP^2,\bigwedge^2T_{\PP^2}),\qquad K_S=\ker\omega_S
+\]
+と置き、$T$ 側にも同じ記号を使う。
+このテンソルがPoissonであるための必要十分条件は
+\begin{equation}\label{eq:product-puremixed-support-jacobi}
+ (\bigwedge^2F)(\operatorname{im}b_S^*)\subset K_T,
+ \qquad
+ (\bigwedge^2F^{\mathsf t})(\operatorname{im}b_T^*)\subset K_S
+\end{equation}
+である。ここで $b_S^*:\mathfrak g^*\to\bigwedge^2S^*$ であり、
+$S$ 自身のLie閉性は仮定していない。特に
+\begin{equation}\label{eq:product-puremixed-support-rank-bound}
+ \operatorname{rank}b_S+\operatorname{rank}\omega_T\le\binom r2,
+ \qquad
+ \operatorname{rank}b_T+\operatorname{rank}\omega_S\le\binom r2
+\end{equation}
+が必要である。
+\end{proposition}
+\begin{proof}
+$S$ の基底を $X_1,\ldots,X_r$ とし、
+$Y_i=F(X_i^*)$ とすれば $\pi=\sum_i\phi(X_i)\wedge\phi(Y_i)$ である。
+Schouten括弧の二直和成分は、共通の非零定数と符号を除いて
+\[
+ \sum_{i<j}[X_i,X_j]\otimes\omega_T(Y_i\wedge Y_j),\qquad
+ \sum_{i<j}\omega_S(X_i\wedge X_j)\otimes[Y_i,Y_j]
+\]
+である。
+第一式が零であることを任意の $\xi\in\mathfrak g^*$ で評価すれば
+第一の包含を得る。第二式も左右を交換すれば同様である。
+これで必要十分性が従う。
+$\bigwedge^2F$ と $\bigwedge^2F^{\mathsf t}$ は同型なので、
+包含の次元を比較すると式\eqref{eq:product-puremixed-support-rank-bound}を得る。
+\end{proof}
+
+\begin{proposition}[高次元支持の括弧像]
+\label{prop:product-puremixed-large-support-bracket}
+$S\subset\mathfrak{sl}_3$ を線型部分空間とし、
+$[S,S]$ はその全括弧の\emph{線型包}を表すものとする。
+\begin{enumerate}
+ \item $\dim S\ge7$ なら $[S,S]=\mathfrak{sl}_3$ である。
+ 特に七次元の支持はLie部分代数ではない。
+ \item $\dim S=6$ とし、$0\ne Z\in[S,S]^\perp$ を
+ 跡対称形式 $\langle X,Y\rangle=\operatorname{tr}(XY)$ による直交元とする。
+ このとき $Z$ は非正則であり、その中心化代数は四次元で
+ \[
+  \mathfrak z_{\mathfrak g}(Z)\subset S.
+ \]
+ 商 $\mathfrak g/\mathfrak z_{\mathfrak g}(Z)$ 上の非退化交代形式
+ $\Omega_Z(\overline X,\overline Y)=\operatorname{tr}(Z[X,Y])$ に対し、
+ $S/\mathfrak z_{\mathfrak g}(Z)$ はLagrangian二平面である。
+ $Z$ は共役と非零尺度を除いて
+ $\operatorname{diag}(1,1,-2)$ または $E_{01}$ の二型に限られる。
+\end{enumerate}
+第二項の中心化代数とLagrangian逆像の条件は、固定した非零 $Z$ に対して
+$Z\in[S,S]^\perp$ となるための必要十分条件でもある。
+これらはPoisson条件を仮定しない線型部分空間についての主張である。
+\end{proposition}
+\begin{proof}
+非零 $Z\in\mathfrak g$ に対して
+\[
+ \Omega_Z(X,Y)=\operatorname{tr}(Z[X,Y])
+              =\operatorname{tr}([Z,X]Y)
+\]
+と置く。跡形式の非退化性により、その根基は
+$\mathfrak z_{\mathfrak g}(Z)$ であり、交代形式の階数は
+$8-\dim\mathfrak z_{\mathfrak g}(Z)$ である。
+$\mathfrak{sl}_3$ の非零元の中心化次元は二または四である。
+これは三次行列のJordan標準形から直ちに分かり、
+四次元となるのは固有空間分解 $(2,1)$ の半単純元とJordan型 $(2,1)$ の冪零元だけである。
+
+$Z\in[S,S]^\perp$ は $S$ が $\Omega_Z$ に関して等方的であることと同値である。
+根基の次元を $c$ とすると、八次元空間における等方部分空間の次元は
+\[
+ \dim S\le c+\frac{8-c}{2}=4+\frac c2\le6
+\]
+に制限される。
+従って $\dim S\ge7$ なら非零の直交元は存在せず、
+跡形式の非退化性から $[S,S]=\mathfrak g$ となる。
+
+$\dim S=6$ の場合、非零の直交元が存在すれば必ず $c=4$ である。
+等方次元の上界に等号が成立するため、$S$ は根基全体を含み、
+根基で割った四次元symplectic空間では二次元Lagrangianとなる。
+逆にこの条件を満たす逆像は $\Omega_Z$ に関して等方的である。
+Jordan型の上の記述から最後の二正常形も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:product-puremixed-rankseven-nonlie}
+混合階数七の純混合Poisson構造が存在するとき、その左右の支持は共に非Lieであり、
+左右の全括弧の線型包は共に $\mathfrak{sl}_3$ となる。
+従って高混合階数の分類をLie支持だけに限定することはできない。
+この階数の実例は命題\ref{prop:product-puremixed-intermediate-ranks}で与える。
+\end{corollary}
+
+\begin{lemma}[可換な二つの共線二平面]
+\label{lem:product-puremixed-commuting-collinear-planes}
+$L,M\subset\mathfrak g$ を、射影場の外積がそれぞれ恒等的に零となる二平面とする。
+$\dim(L+M)=4$ かつ $[L,M]=0$ なら、定数射影共役によって
+\[
+ L=\langle H,P\rangle,\qquad M=\langle K,Q\rangle
+\]
+とできる。右辺は式\eqref{eq:product-puremixed-affine-support}の二つの
+埋込みアフィンLie代数である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:product-collinear-support}より、一意な点 $p,q\in\PP^2$ と
+共変ベクトルの二平面 $U,V\subset(\CC^3)^*$ を用いて
+\[
+ L=\{\phi(p\alpha):\alpha\in U\},\qquad
+ M=\{\phi(q\beta):\beta\in V\}
+\]
+と書ける。$p=q$ なら和は三次元空間 $\mathfrak h_p$ に入るので、
+$\dim(L+M)=4$ に矛盾する。従って $p,q$ は線型独立に取れる。
+行列のスカラー部分を除いても括弧は変わらず、
+\[
+ [p\alpha,q\beta]=p\alpha(q)\beta-q\beta(p)\alpha
+\]
+である。射影場としての可換性はこの跡零行列が零であることと同値である。
+像 $\CC p,\CC q$ が異なるので、任意の非零 $\alpha\in U,\beta\in V$ に対して
+$\alpha(q)=\beta(p)=0$ となる。
+次元から $U=q^\perp,V=p^\perp$ である。
+定数変換で $p=e_1,q=e_0$ とすれば、
+$L$ は $E_{11},E_{12}$ の射影像、$M$ は $E_{00},E_{02}$ の射影像である。
+それぞれ跡零化すると、表示された $\langle H,P\rangle$ と
+$\langle K,Q\rangle$ に等しい。
+\end{proof}
+
+\begin{theorem}[片側アフィン直和支持からの全帰属]
+\label{thm:product-puremixed-one-sided-affine-support}
+混合階数四の純混合Poisson構造について、左右の支持の\emph{少なくとも一方}が
+式\eqref{eq:product-puremixed-affine-support}の埋込み
+$\mathfrak d\cong\mathfrak{aff}_1\oplus\mathfrak{aff}_1$ に定数射影共役であるとする。
+このとき他方の支持も同じ埋込み型に定数射影共役であり、構造全体は
+$\mathcal P^0_4$ に属する。
+抽象Lie代数の同型だけを仮定する主張ではない。
+\end{theorem}
+\begin{proof}
+第一支持を $(H,P,K,Q)$ に固定し、
+\[
+ \pi=H\wedge Y_1+P\wedge Y_2+K\wedge Y_3+Q\wedge Y_4
+\]
+と書く。$Y_i$ はこの段階では第二因子の任意の大域射影場である。
+混合階数四より、これらは線型独立である。
+$[H,P]=-P,[K,Q]=Q$ と他の括弧の消滅から、Jacobi条件の第一成分は
+\[
+ \omega_T(Y_1\wedge Y_2)=\omega_T(Y_3\wedge Y_4)=0
+\]
+を与える。一方、第一支持の四つの交差外積の係数は
+$ab,ab^2,b^2,b^3$ であり、線型独立である。
+従ってもう一方のJacobi成分から
+\[
+ [Y_1,Y_3]=[Y_1,Y_4]=[Y_2,Y_3]=[Y_2,Y_4]=0
+\]
+を得る。
+二平面 $\langle Y_1,Y_2\rangle,\langle Y_3,Y_4\rangle$ に
+補題\ref{lem:product-puremixed-commuting-collinear-planes}を適用すると、
+第二支持も表示された埋込み型である。
+定理\ref{thm:product-puremixed-affine-support}によって全帰属が従う。
+左右を交換した場合も同じである。
+再現コードは第二支持の全三十二係数を保持し、
+全Jacobi式と上記六条件の係数イデアルが一致することも検証する。
+\end{proof}
+
+\begin{proposition}[固定純粋零部分概型の第四の既知成分]
+\label{prop:product-puremixed-monopole-component}
+定理\ref{thm:product-monopole}の十九次元成分 $\mathcal M$ は
+$\mathcal P_0$ の既約成分でもある。
+従って $\mathcal P_0$ は少なくとも
+\[
+ \mathcal P^0_2,\quad\mathcal P^0_4,\quad\mathcal P^0_8,\quad\mathcal M
+\]
+という四つの相異なる既約成分を持つ。
+その次元は順に十六、十六、九、十九、一般混合階数は二、四、八、八であり、
+各成分の一般点で $\mathcal P_0$ は滑らかである。
+この四成分による尽性は主張しない。
+\end{proposition}
+\begin{proof}
+$\mathcal M$ を構成する四次元線型族
+$L=\langle\pi_{M_*},\pi_{M_0},\pi_{M_1},\pi_{M_2}\rangle$ の全元は
+両純粋成分が零である。両因子の射影変換もこの条件を保つので、
+その掃引閉包 $\mathcal M$ は $\mathcal P_0$ に含まれる。
+全Poisson空間の既約成分である閉集合が、その中間の閉部分空間の中で
+より大きな既約集合に含まれることはない。
+従って $\mathcal M$ は $\mathcal P_0$ の既約成分である。
+
+固定純粋零の接空間についても直接認証できる。
+$\pi_{M_*}$ において、全Jacobi微分の混合六十四列を $J_0$、
+四つの $L$ 方向と十六群方向からなる実微分の混合六十四行を $D_0$ とすると
+\[
+ \operatorname{rank}_{\mathbb Q}J_0=45,\qquad
+ \operatorname{rank}_{\mathbb Q}D_0=19,\qquad J_0D_0=0.
+\]
+非零小行列式はそれぞれ $82,95\bmod101$ である。
+階数の和は六十四なので、$\mathcal P_0$ はこの点で十九次元の滑らかな概型である。
+前の三成分との相異性は次元から従う。
+既知の全Poisson成分を固定純粋零部分概型にも位置づけた結果であり、
+全Poisson空間の成分数を増やすものではない。
+\end{proof}
+
+\begin{proposition}[混合階数五、六、七の純混合実例]
+\label{prop:product-puremixed-intermediate-ranks}
+$A=B=0$、一般Poisson階数四という条件の下で、混合階数五、六、七は全て実現する。
+さらに\S\ref{sec:product-casimir-standard}の同表現の三つの双ベクトルを用いた
+純混合Poisson族
+\begin{equation}\label{eq:product-puremixed-same-casimir-pencil}
+ \Psi_{t,u}=t\pi_{\mathrm s}+u(r_{\mathrm s}-h_{\mathrm s}),
+ \qquad(t,u)\in\CC^2
+\end{equation}
+は $\mathcal K_{\mathrm s}$ に含まれ、その混合階数は正確に次の表で与えられる。
+\[
+\begin{array}{c|c}
+ \text{条件}&\text{混合階数}\\\hline
+ (t,u)=(0,0)&0\\
+ t=u\ne0\ \text{または}\ t=-u\ne0&5\\
+ 3t^2+u^2=0,\ (t,u)\ne(0,0)&7\\
+ (t^2-u^2)(3t^2+u^2)\ne0&8
+\end{array}
+\]
+$u\ne0$ なら点ごとの一般階数は四である。
+混合階数六の有理係数の点は $\pi_{M_*}$、
+混合階数七の有理係数の点は $\pi_{M_*}+\pi_{M_2}$ でも得られ、
+両者とも $\mathcal M$ に属して一般Poisson階数四である。
+\end{proposition}
+\begin{proof}
+同表現Casimir族の純粋係数は $A=(u+v)ab,B=(u+v)cd$ なので、
+$v=-u$ とすれば式\eqref{eq:product-puremixed-same-casimir-pencil}は純混合になる。
+三つの元の相互Schouten括弧は全て零であるから、全 $(t,u)$ でPoissonである。
+既存の八基底の最初の二つのCartan方向に関する係数行列は
+\[
+ C(t,u)=\begin{pmatrix}2t&t-u\\t+u&2t\end{pmatrix}.
+\]
+残る六行六列は、非零候補が各行・各列に一つずつの置換型行列であり、
+その六係数は符号を除いて $t-u$ が三個、$t+u$ が三個である。
+従って混合行列 $R(t,u)$ について
+\begin{equation}\label{eq:product-puremixed-same-casimir-determinant}
+ \det R(t,u)=-(t-u)^3(t+u)^3(3t^2+u^2).
+\end{equation}
+$t=\pm u\ne0$ では六次ブロックの階数が三、$C$ の階数が二である。
+$3t^2+u^2=0$ かつ $(t,u)\ne(0,0)$ では六次ブロックが可逆、
+$C$ の階数が一である。その他の非零点では両方が可逆であり、表が従う。
+Pfaffianは既存の普遍式に $v=-u$ を入れた
+\[
+ \operatorname{Pf}\Psi_{t,u}
+ =2u(a-c)(ad-bc)\bigl((t+u)b+(u-t)d\bigr)
+\]
+である。$u\ne0$ なら右辺は零多項式ではない。
+特に表の混合階数五、七の全ての非零点が一般Poisson階数四を持つ。
+
+最後に四次元モノポール族を
+$h\pi_{M_*}+x\pi_{M_0}+y\pi_{M_1}+z\pi_{M_2}$ と書くと、
+その混合行列式は
+\[
+ h^5(hy^2+xz^2)
+\]
+である。$(h,x,y,z)=(1,0,0,0),(1,0,0,1)$ の混合階数はそれぞれ六、七となる。
+これらの点ではアフィン原点でのPfaffianが一である。
+混合階数六の $\pi_{M_*}$ の左支持は
+$\langle a\partial_a,b\partial_b,\partial_a,\partial_b,b\partial_a,a\partial_b\rangle$
+というアフィンLie代数であるが、右支持は
+\[
+ \langle c\partial_d,\ dE,\ d\partial_c+\partial_d,\ \partial_c,\ cE,\ E\rangle,
+ \qquad E=c\partial_c+d\partial_d
+\]
+であり、Lie部分代数ではない。
+実際、$[\partial_c,cE]=2c\partial_c+d\partial_d$ はこの六次元空間に入らない。
+従って混合階数六でも両側のLie閉性を仮定することはできない。
+全パラメーターの恒等式、表示した階数、固定純粋零の相補証明書は
+\nolinkurl{check_product_puremixed_support_reduction.py} が厳密に再生成する。
+\end{proof}
+
+\begin{remark}
+本節の階数五、六、七の点は既知の全Poisson成分内の点であり、
+これらの階数を持つ全純混合構造の帰属を決めたものではない。
+とくに階数七では非Lie支持が不可避である。
+今後の一般支持の分類では式\eqref{eq:product-puremixed-support-jacobi}を維持し、
+六次元の場合は命題\ref{prop:product-puremixed-large-support-bracket}の
+二つのKirillov正常形とLagrangian逆像を、括弧像が不足する場合の入力として使える。
+\end{remark}

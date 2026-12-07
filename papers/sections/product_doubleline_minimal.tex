@@ -1,0 +1,141 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.39. 最小冪零境界の有限入力と十七次元二成分。
+\subsection{二重直線の最小冪零境界と十七次元二成分}
+\label{sec:product-doubleline-minimal}
+
+第一純粋係数を $A=a$ とし、全混合成分を
+式\eqref{eq:product-doubleline-regular-global}の $U,V$ で表す。
+単純境界 $a=0$ 上の行列束 $U_0=M_2+bM_4$ に正則冪零が現れる場合は、
+前二節で全帰属を得た。ここでは残る境界束の有限入力と、
+その一つから生じる二成分を扱う。
+
+\begin{proposition}[正則冪零を含まない境界束の五入力]
+\label{prop:product-doubleline-minimal-five-inputs}
+$U_0(b)$ がどの有限点でも正則冪零でないとする。
+定数のtarget共役と、第一純粋係数 $a$ を保つsourceの $b$ 平行移動の後、
+$U_0$ は次のいずれかに等しい。
+\[
+ 0,\qquad E_{10},\qquad bE_{10},\qquad
+ E_{10}+bE_{12},\qquad E_{10}+bE_{20}.
+\]
+最後の二入力はそれぞれ共通像型、共通核型である。
+この命題は境界束の必要な正常形を尽くすものであり、
+各入力に対する全 $U,V,B$ の補完や成分帰属を結論するものではない。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:product-doubleline-regular-normalization}により
+$U_0(b)$ は全て冪零である。
+仮定からその階数は一以下であり、全二次小行列式と $U_0(b)^2$ は恒等的に零となる。
+これらの係数と最高次係数を取ると、
+$L=\langle M_2,M_4\rangle$ の全元が階数一以下の平方零行列である。
+$\dim L=0$ は零入力となる。
+$\dim L=1$ なら $U_0=(u+vb)N$ と書ける。
+$v=0$ では $N$ の定数共役で $E_{10}$ とし、
+$v\ne0$ では $b$ の平行移動で定数項を消して $bE_{10}$ とする。
+
+$\dim L=2$ とする。独立な階数一行列を $u\otimes\phi,v\otimes\psi$ と書く。
+像 $u,v$ と行 $\phi,\psi$ がそれぞれ独立なら、その一般線型結合の階数は二となる。
+従って像が共通、または核が共通である。
+共通像型では全行が共通像を消し、その二次元空間の順序付き基底を
+$(e_0^*,e_2^*)$ に、共通像を $e_1$ に取れば $(M_2,M_4)=(E_{10},E_{12})$ となる。
+共通核型では共通行を $e_0^*$ に、その核内の順序付き像を $(e_1,e_2)$ に取れば
+$(M_2,M_4)=(E_{10},E_{20})$ となる。
+これらの選択は全て定数の射影座標変更である。
+\end{proof}
+
+$H_0=\operatorname{diag}(-2,1,1)/3$ と置く。
+六パラメーター $\mathbf t=(\alpha,\lambda,p,q,r,s)\in\CC^6$ に対し
+\begin{equation}\label{eq:product-doubleline-minimal-family}
+\begin{split}
+ U_{\mathbf t}&=E_{10}+(b+\alpha a)E_{20}+a(2\lambda-1)E_{21},\\
+ V_{\mathbf t}&=H_0+pE_{10}
+ +\bigl(a(2s-qp+p^2+p\alpha)+bq+r\bigr)E_{20}\\
+ &\hspace{20mm}+a\bigl(-q+p(2\lambda-1)-\alpha\bigr)E_{21},\\
+ B_{\mathbf t}&=s-\lambda c^2-(p+\alpha)c
+\end{split}
+\end{equation}
+とし、これらと第一純粋係数 $a$ から作る双ベクトルを $\varpi_{\mathbf t}$ とする。
+全てのパラメーターで $U_{\mathbf t}|_{a=0}=E_{10}+bE_{20}$ である。
+
+\begin{theorem}[最小冪零境界からの十七次元二成分]
+\label{thm:product-doubleline-minimal-components}
+全ての $\varpi_{\mathbf t}$ は大域Poisson構造である。
+\[
+ \mathcal I_x=\overline{(G\times\CC^*)\cdot
+                 \{\varpi_{\mathbf t}:\mathbf t\in\CC^6\}},
+ \qquad \mathcal I_y=\iota(\mathcal I_x)
+\]
+は、全Poisson概型の被約部分の相異なる十七次元既約成分である。
+一般混合階数は四、一般Poisson階数は四であり、全概型の一般点は滑らかである。
+$\mathcal I_x$ の一般第一純粋零因子は二重直線と別線の和、
+一般第二純粋零因子は相異なる共点三直線の和であり、$\mathcal I_y$ では左右が逆になる。
+これらは既出の成分のいずれとも異なる。
+\end{theorem}
+\begin{proof}
+表示の各target場は $E_{10},E_{20},E_{21},H_0$ の定数線型結合であり、
+source場も射影平面の大域場である。
+全六係数を八十四基底へ展開し、四つのJacobi多項式を展開すると恒等的に零となる。
+これは $\mathbb Q[\alpha,\lambda,p,q,r,s]$ 上の係数恒等式であり、
+\nolinkurl{check_product_doubleline_minimal.py} が特殊化をせず検証する。
+右混合支持は常に上記四次元空間に含まれるので混合階数は四以下である。
+Pfaffianは
+\[
+ \frac12\varpi_{\mathbf t}^{\wedge2}
+ =\bigl[-d+(\lambda-1)ac^2+(\alpha-p+q)ac
+       +b(c+p-q)-a(s+p^2-pq)-r\bigr]
+       \partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d.
+\]
+$d$ の係数が $-1$ なので、各パラメーターで一般Poisson階数は四である。
+
+認証点 $\mathbf t_*=(0,2,0,0,0,2)$ の六係数は
+\[
+ \varpi_*=(a,1,b+3ac,c,d+4a,2-2c^2).
+\]
+全八十四変数のJacobi微分を $J$ とし、$D$ を六パラメーターの実微分、
+尺度方向、および十六群方向から作る。
+$\varpi_*$ とその因子交換で、有理数上の正確な階数と整数上の $JD=0$ は
+\[
+ \operatorname{rank}J=67,\qquad \operatorname{rank}D=17,\qquad JD=0
+\]
+となる。非零小行列式の証明書は
+\[
+\begin{array}{c|cc}
+ &J\text{ の六十七次小行列式}&D\text{ の十七次小行列式}\\\hline
+ \varpi_*&10&15\\
+ \iota(\varpi_*)&28&83
+\end{array}\qquad(\bmod101).
+\]
+$\varpi_*$ の混合行列には $3\bmod101$ の四次小行列式があり、階数は四である。
+従ってこの点の全Poisson接空間次元は十七で、実族の局所次元も十七以上である。
+局所環は正則であり、既約な掃引像の閉包は唯一の通過成分そのものになる。
+因子交換側も同様である。
+ここでは第一純粋成分を固定したJacobi微分を使っていない。
+
+第一純粋同次式は $x_0^2x_1$ であり、第二純粋同次式は
+\[
+ y_0\bigl(sy_0^2-(p+\alpha)y_0y_1-\lambda y_1^2\bigr).
+\]
+$\lambda\bigl((p+\alpha)^2+4\lambda s\bigr)\ne0$ の稠密開集合で
+後者は相異なる共点三直線の積となる。
+従って $\mathcal I_x$ の全点では第一純粋三次式が零または非被約となる閉条件を満たすが、
+一般第二純粋三次式は被約である。
+$\mathcal I_y$ はこの条件の左右を逆にするので両成分は相異なる。
+
+既出の十七次元成分
+$\mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC},
+\mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C,
+\mathcal B_x,\mathcal B_y,\mathcal V_x,\mathcal V_y,
+\mathcal F_3,\mathcal F_4$ はいずれも一般点で両純粋三次式が被約である。
+従って今の二成分とは異なる。
+二重直線・共点三直線型の $\mathcal G_x,\mathcal G_y$ を含む
+他の既出成分とは次元が異なる。
+\end{proof}
+
+\begin{remark}[確定範囲]
+式\eqref{eq:product-doubleline-minimal-family}は、共通核境界入力を満たす
+閉じた六パラメーター族を与える。
+同入力の全補完、共通像入力、一次元入力、および $U_0=0$ 入力の全帰属は
+この定理からは結論しない。
+特に $U_0=0$ は単純境界 $a=0$ で対数的という条件であり、
+二重境界 $x_0=0$ を含む全境界での対数性とは区別する。
+\end{remark}

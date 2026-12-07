@@ -1,0 +1,182 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.39. 混合階数五の二成分と最小境界の全通常交叉。
+\subsection{混合階数五の三角形成分と最小境界の通常交叉}
+\label{sec:product-triangle-resonant-crossings}
+
+最小境界の族 $\omega_t$ の特殊点では、別の実Poisson族が交わる。
+二つの横断方向を全係数で積分することにより、
+混合階数五の成分を構成し、全Poisson概型の局所環も決定する。
+六係数の順序は式\eqref{eq:product-triangle-minimal-family}と同じである。
+次の双ベクトルを置く。
+\begin{equation}\label{eq:product-triangle-resonant-pencils}
+ \begin{gathered}
+ \delta_{1/2}=(a+2c)\partial_b\wedge\partial_d,
+ \qquad \delta_1=c\partial_b\wedge\partial_d,\\
+ p_r=6\omega_r,\qquad
+ \eta_{r,q}=p_r+q\delta_r\quad(r=1/2,1).
+ \end{gathered}
+\end{equation}
+全 $q\in\CC$ で両族は大域Poissonである。
+またsourceの定数変換 $b\mapsto\lambda b$ は
+$\eta_{r,q}$ を $\eta_{r,\lambda q}$ へ移す。
+従って各族の $q\ne0$ の点は一つの $G$ 軌道に属する。
+
+\begin{theorem}[混合階数五の二つの三角形成分]
+\label{thm:product-triangle-mixed-five-components}
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ として
+\begin{equation}\label{eq:product-triangle-mixed-five-components}
+ \mathcal P_x^\triangle
+   =\overline{(G\times\CC^*)\cdot\eta_{1/2,1}},\qquad
+ \mathcal P_y^\triangle=\operatorname{swap}(\mathcal P_x^\triangle)
+\end{equation}
+と置く。両者は全Poisson概型の相異なる十六次元既約成分である。
+一般混合階数は五、一般Poisson階数は四であり、一般点は滑らかである。
+各成分は $G\times\CC^*$ の稠密開軌道を持ち、
+一般の両純粋零曲線は三角形となる。
+これらは既出の全成分とも異なる。
+\end{theorem}
+
+\begin{proof}
+全 $q$ でのJacobi恒等式は、後述する式\eqref{eq:product-triangle-node-jacobi}
+の $u=0$ からも従う。
+第一の族のPfaffianは
+\[
+ 3c\bigl(a^2q+6abd+4acq+12bcd-12bc+4c^2q\bigr)
+\]
+であり、$q=1$、$(a,b,c,d)=(0,0,1,0)$ で値十二を取る。
+点 $\eta_{1/2,1}$ における全Jacobi微分 $J$ と、
+十六群方向および尺度方向の実微分 $D$ について
+\[
+ \operatorname{rank}_{\mathbb Q}J=68,\qquad
+ \operatorname{rank}_{\mathbb Q}D=16,\qquad JD=0
+\]
+を得る。非零小行列式はそれぞれ $86,81\bmod101$ である。
+群方向だけの階数は十五である。
+従って掃引軌道の次元十六と全接空間次元十六が一致し、
+この点の全局所環は正則で、軌道閉包は十六次元既約成分となる。
+軌道は局所閉なので、その閉包の稠密開部分をなす。
+
+混合行列は、第一因子の基底添字 $0,1,2,3,5$ と
+第二因子の基底添字 $0,1,3,5,6$ の五次正方ブロックに入り、
+階数五を与える小行列式は $28\bmod101$ である。
+従って一般混合階数は五である。
+既出の十六次元成分は一般混合階数が五ではないため区別される。
+他次元の成分とも異なる。
+
+最後に因子交換の二成分を区別する。
+代表の純粋係数は $(6ab,-3cd)$、交換した代表では $(-3ab,6cd)$ である。
+三角形を保つ射影変換は、同次座標の対角変換と置換の積である。
+対角変換は三角形のPoisson係数を保ち、置換は符号だけを変える。
+従って両代表が同じ $G\times\CC^*$ 軌道に属すれば、
+ある $\lambda\ne0$ と $\varepsilon_x,\varepsilon_y\in\{1,-1\}$ に対し
+\[
+ 6=-3\lambda\varepsilon_x,\qquad
+ -3=6\lambda\varepsilon_y
+\]
+となる。しかしこれは $4\varepsilon_y=\varepsilon_x$ を要求し、不可能である。
+もし二成分が等しければ、その中の二つの稠密開軌道は交わって等しくなるため矛盾する。
+これで相異性が従う。
+\end{proof}
+
+\begin{theorem}[最小境界の二つの全通常交叉]
+\label{thm:product-triangle-minimal-nodes}
+$r=1/2,1$ のそれぞれについて、全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-triangle-minimal-full-node}
+ \widehat{\OO}_{\Pois,p_r}
+ \simeq\CC[[t_1,\ldots,t_{15},u,v]]/(uv)
+\end{equation}
+である。通過成分は正確に
+\[
+ \begin{array}{c|c}
+ p_{1/2}&\mathcal O_y^\triangle,\ \mathcal P_x^\triangle\\
+ p_1&\mathcal O_y^\triangle,\ \mathcal K^\triangle
+ \end{array}
+\]
+の二つである。ここで $\mathcal K^\triangle$ は
+定理\ref{thm:product-triangle-common-kernel-component}の成分である。
+各枝はこの点で滑らか十六次元、交叉は滑らか十五次元となる。
+同じ結論はこれらの $G\times\CC^*$ 軌道上、および因子交換した点で成り立つ。
+特に $\omega_{1/2},\omega_1$ でも同じ完備局所環を得る。
+\end{theorem}
+
+\begin{proof}[実際の通常交叉族と全接空間]
+次の二つの二パラメーター族を取る。
+\begin{equation}\label{eq:product-triangle-actual-node-families}
+ \Psi^{(r)}_{u,v}=6\omega_{r+u}+v\delta_r,
+ \qquad r=1/2,1.
+\end{equation}
+各係数は大域八十四基底の多項式結合である。
+四つのJacobi係数を $(abc,abd,acd,bcd)$ の順に並べると、正確に
+\begin{equation}\label{eq:product-triangle-node-jacobi}
+ \begin{split}
+ \operatorname{Jac}(\Psi^{(1/2)}_{u,v})
+   &=12uv\,(0,a(a+c),0,-c(a+c)),\\
+ \operatorname{Jac}(\Psi^{(1)}_{u,v})
+   &=6uv\,(0,ac,0,-c^2)
+ \end{split}
+\end{equation}
+となる。従ってどちらも $uv=0$ 上の実Poisson族である。
+
+$J_r$ を $p_r$ における全Jacobi微分、$D_r^0$ を群・尺度の微分、
+$D_r$ をさらに $u,v$ の二方向を加えた微分とする。
+二方向の混合Jacobi項を $q_r$ とすると、整数上で $J_rD_r=0$ であり、
+有理数上の階数と非零小行列式は次のようになる。
+\[
+ \begin{array}{c|c|r|r}
+ r&\text{行列}&\operatorname{rank}_{\mathbb Q}
+  &\text{小行列式 mod }101\\\hline
+ 1/2&J_r&67&80\\
+ 1/2&D_r&17&75\\
+ 1/2&D_r^0&15&41\\
+ 1/2&[J_r\mid q_r]&68&51\\\hline
+ 1&J_r&67&61\\
+ 1&D_r&17&77\\
+ 1&D_r^0&15&97\\
+ 1&[J_r\mid q_r]&68&38
+ \end{array}
+\]
+従って全接空間は十七次元であり、$q_r\notin\operatorname{im}J_r$ である。
+群と尺度から $D_r^0$ に同型に写る十五次元の形式的滑らかな切片を選ぶ。
+これと式\eqref{eq:product-triangle-actual-node-families}を合わせると
+\[
+ S=\CC[[t_1,\ldots,t_{15},u,v]]/(uv)
+\]
+から全Poisson概型への射が得られ、その接写像は同型となる。
+\end{proof}
+
+\begin{proof}[全局所環と二枝の同定]
+形式的陰関数定理で六十七個の独立なJacobi方程式を消去すると、
+全完備局所環は
+\[
+ R=\CC[[z_1,\ldots,z_{17}]]/I,\qquad I\subset(z_1,\ldots,z_{17})^2
+\]
+と書ける。上の実族の接写像は同型なので、形式的座標を取り直せば
+$R\to S$ は同じ十七変数の冪級数環からの商写像となり、$I\subset(uv)$ を得る。
+$q_r\notin\operatorname{im}J_r$ は、消去後のイデアル $I$ に非零の二次初項を持つ
+元があることを意味する。$I\subset(uv)$ と合わせると、その元は
+$uv$ と単元の積である。よって $I=(uv)$ となり、全局所環の表示を得る。
+
+$v=0$ の枝は $\omega_{r+u}$ の群・尺度掃引なので
+$\mathcal O_y^\triangle$ に含まれる。
+$u=0,r=1/2$ の枝は $\eta_{1/2,q}$ の掃引なので
+$\mathcal P_x^\triangle$ に含まれる。
+$u=0,r=1$ では、$q\ne0$ に対して全体を $1/6$ 倍し、
+sourceを $b\mapsto6b/q$ とすると
+\[
+ \omega_1+c\partial_b\wedge\partial_d
+\]
+となる。従って定理\ref{thm:product-triangle-common-kernel-component}により
+この枝は $\mathcal K^\triangle$ に含まれる。
+各枝の次元は十六であり、表示した成分も十六次元で相異なるため、
+これらが正確に二つの通過成分となる。
+交叉は $(u,v)$ で定義され、十五次元の形式的滑らかな空間である。
+全Poisson空間の自己同型である群・尺度・因子交換により残りの主張が従う。
+\end{proof}
+
+\paragraph{再現と範囲。}
+\nolinkurl{computations/check_product_triangle_resonant_crossings.py}
+は全 $u,v,q$ の恒等式、大域性、定数射影正常化、混合階数、
+全Jacobi微分と実微分の有理数上の階数・非零小行列式、
+および混合二次障害がJacobi像の外にあることを再現する。
+\texttt{--certificates} で各小行列式の行・列も出力する。
+$\omega_0$ の接空間跳躍や全局所環はこの二つの通常交叉定理には含まれない。
