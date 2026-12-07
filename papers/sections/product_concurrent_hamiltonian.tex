@@ -1,0 +1,176 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.35. 共点三直線と三重直線を持つ十九次元の一般二重成分。
+
+\subsection{アフィンHamilton場から得る十九次元の二重成分}
+\label{sec:product-concurrent-hamiltonian}
+
+可換な放射支持の構成に非零の第二純粋成分を加えると、
+一般階数四を持つ別の二重成分が現れる。
+第一因子の座標を $(a,b)$、第二因子の座標を $(c,d)$ とする。
+\[
+ \mathfrak h_{\mathrm{ham}}
+ =\left\{(u_0+u_2c+u_3d)\partial_c
+ +(u_1+u_4c-u_2d)\partial_d:u_i\in\CC\right\}
+\]
+は $\partial_c\wedge\partial_d$ を保存する五次元のアフィンHamilton場のLie代数である。
+全ての場は $\PP^2$ の大域場であり、このLie代数は
+$\mathfrak{sl}_2\ltimes\CC^2$ と同型である。
+
+\begin{theorem}[共点三直線・Hamilton支持の二成分]
+\label{thm:product-concurrent-hamiltonian-components}
+$\deg P\le3$、$\beta\in\CC$、$X,Y\in\mathfrak h_{\mathrm{ham}}$ として
+\begin{equation}\label{eq:product-concurrent-hamiltonian-family}
+ \Pi=P(a)\partial_a\wedge\partial_b
+ +\partial_b\wedge(X+aY)+\beta\partial_c\wedge\partial_d
+\end{equation}
+と置く。この十五次元線型族は全てPoisson構造である。
+その $G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ 掃引の閉包を
+$\mathcal N_x^{\mathrm{ham}}$ とし、因子交換したものを
+$\mathcal N_y^{\mathrm{ham}}$ とする。
+両者は全Poisson概型の相異なる十九次元既約成分であり、
+既出の成分とも相異なる。一般混合階数は二、一般Poisson階数は四である。
+
+$\mathcal N_x^{\mathrm{ham}}$ の一般第一純粋零曲線は相異なる共点三直線、
+第二純粋零曲線は三重直線であり、$\mathcal N_y^{\mathrm{ham}}$ ではこれらが交換される。
+各成分のある稠密開集合の各閉点 $\pi$ で、全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-concurrent-hamiltonian-double-ring}
+ \widehat{\OO}_{\Pois,\pi}
+ \simeq\CC[[t_1,\ldots,t_{19},z]]/(z^2)
+\end{equation}
+である。
+\end{theorem}
+
+\begin{proof}[大域性と滑らかな十九次元の族]
+$\partial_b,a\partial_b$ は点ごとの外積が零である可換大域場であり、
+どちらも $P(a)\partial_a\wedge\partial_b$ を保存する。
+$X,Y$ は第二純粋成分を保存するので、全Jacobi条件が成立する。
+ここでは $[X,Y]=0$ は要求しない。
+アフィンPfaffianは $\beta P(a)$ であり、$\beta P\ne0$ なら一般階数四である。
+
+像の幾何を記す。$p\in\PP^2_x$ に対し、
+補題\ref{lem:product-collinear-support}の可換放射二平面を $U_p$、
+その不変純粋三次式の四次元空間を $K_p$ とする。
+第二因子の直線 $L$ に対し、三重直線を定める純粋成分の一次元空間を $T_L$、
+その非零元を保存する五次元Lie代数を $\mathfrak g_L$ とする。
+この定義は $T_L$ の生成元の定数倍に依存しない。
+上の族は基底 $\PP^2_x\times(\PP^2_y)^\vee$ 上の階数十五のベクトル束
+\[
+ E_{p,L}=K_p\oplus T_L\oplus(U_p\otimes\mathfrak g_L)
+\]
+の像である。これは基底と全大域双ベクトル空間との積の閉部分集合として実現され、
+基底が固有なので像は閉かつ既約である。
+
+第二純粋成分が非零で混合階数二となる開部分では、
+三乗のVeronese埋め込みの逆から $L$ を、左混合支持 $U_p$ から $p$ を正則に回収できる。
+残りの係数 $A,B,R$ はそのまま回収される。
+従ってこの開部分 $S$ は上のベクトル束の開部分と同型であり、
+滑らかな十九次元多様体である。
+一般には $P$ の斉次化は三つの相異なる一次因子を持ち、
+それらの直線は $p$ で交わる。右純粋零曲線は $3L$ である。
+\end{proof}
+
+\begin{proof}[普遍一次変形と一般の横断性]
+プライムを $a$ 微分とし、
+\[
+ F=\frac{PP''}{2}-\frac{(P')^2}{3},\qquad
+ Z=\left(P-\frac{aP'}3\right)Y-\frac{P'}3X
+\]
+と置く。次の大域双ベクトルを考える。
+\begin{equation}\label{eq:product-concurrent-hamiltonian-normal}
+ \epsilon=-bF\,\partial_a\wedge\partial_b
+ +\partial_a\wedge Z
+ +b\partial_b\wedge\left(\frac{Z'}2+[X,Y]\right)-X\wedge Y.
+\end{equation}
+$\deg P\le3$ なので $\deg F\le2$、$Z$ の $a$ 次数も二以下である。
+任意の二次以下の $h(a)$ に対して
+$h(a)\partial_a+(b/2)h'(a)\partial_b$ が大域射影場であることから、
+式\eqref{eq:product-concurrent-hamiltonian-normal}の大域性が従う。
+
+式\eqref{eq:product-extra-tangent}で
+$u=b,v=a,q=-P,\mathsf A=-Y,\mathsf B=-X$ と置くと、
+同式は正確に式\eqref{eq:product-concurrent-hamiltonian-normal}になる。
+従って第二純粋成分を除いた構造とのSchouten括弧は零である。
+さらに $X,Y,Z,[X,Y]$ は全て $\beta\partial_c\wedge\partial_d$ を保存し、
+第二因子上の二つの双ベクトルのSchouten括弧は次元から零なので、
+\[
+ [\Pi,\epsilon]=0
+\]
+が全十五パラメーターについて成立する。
+
+$\beta\ne0$ のとき、三重直線の錐の接空間はこのアフィン座標で
+$\langle1,c,d\rangle\partial_c\wedge\partial_d$ である。
+一方、$\epsilon$ の第二純粋成分 $-X\wedge Y$ は一般に非零の二次項を持つ。
+従って $S$ の稠密開集合で $\epsilon\notin T_\Pi S$ であり、
+全Poisson接空間の次元は少なくとも二十である。
+この一次変形の全族上の存在が、後述の一般非被約性に必要となる。
+\end{proof}
+
+\begin{proof}[整数証明書と全局所環]
+次の整数点を取る。
+\begin{equation}\label{eq:product-concurrent-hamiltonian-point}
+\begin{gathered}
+ P=a(a-1),\qquad\beta=1,\\
+ X=d\partial_c+2c\partial_d,\qquad
+ Y=(c+d+1)\partial_c+(c-d)\partial_d.
+\end{gathered}
+\end{equation}
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とすると、この点は
+\[
+ \pi_*=(a(a-1),0,0,d+a(c+d+1),2c+a(c-d),1)
+\]
+である。$-X\wedge Y=(2c^2+cd+d^2+2c)\partial_c\wedge\partial_d$ なので、
+上記の横断性はこの点でも成立する。
+
+全八十四係数に関するJacobi微分を $J$、
+固定した $p,L$ の十五方向と群作用の十六方向からなる微分を $D$ とする。
+整数ベクトル $\delta=3\epsilon|_{\pi_*}$ を用いると、整数等式
+$JD=0$、$J\delta=0$ と、次の厳密な有理数上の階数および小行列式を得る。
+\[
+\begin{array}{c|r|r}
+ \text{行列}&\operatorname{rank}_{\mathbb Q}&\text{非零小行列式 mod }101\\\hline
+ J&64&13\\
+ D&19&4\\
+ {[D\mid\delta]}&20&89\\
+ {[J\mid\operatorname{Jac}(\delta)]}&65&9
+\end{array}
+\]
+ここで $\operatorname{Jac}(\delta)=[\delta,\delta]/2$ である。
+全基底と各小行列式の行・列選択は
+\nolinkurl{computations/check_product_concurrent_hamiltonian.py}
+が外部入力なしに再生成する。同コードは全十五パラメーターのJacobi恒等式と
+$[\Pi,\epsilon]=0$ も記号のまま検算する。
+従って $\dim T_{\pi_*}\Pois=20$ であり、
+$\operatorname{Jac}(\delta)\notin\operatorname{im}J$ である。
+
+これらの非零条件を保つ $S$ の開集合を取る。
+独立な六十四個のJacobi方程式が定める滑らかな二十次元空間を $M$ とすれば、
+$S\subset M$ は滑らかな超曲面であり、局所定義式を $z$ と書ける。
+残る全方程式は $S$ 上で消えるので $(z)$ に属する。
+一方、全族上の横断一次変形により $S$ の各点で全Poisson接空間は二十次元である。
+従って残る各方程式の $z$ の一次係数も $S$ 上で消え、残余イデアルは $(z^2)$ に含まれる。
+非零二次障害は、ある残余方程式の $z^2$ 係数が単元であることを意味する。
+従って残余イデアルはちょうど $(z^2)$ であり、
+式\eqref{eq:product-concurrent-hamiltonian-double-ring}を得る。
+特に $\mathcal N_x^{\mathrm{ham}}$ は全Poisson概型の被約台の既約成分である。
+因子交換によって $\mathcal N_y^{\mathrm{ham}}$ についても同じ結論を得る。
+\end{proof}
+
+\begin{proof}[成分の相異性]
+$\mathcal N_y^{\mathrm{ham}}$ の第一純粋成分は常に一次式の三乗または零であるが、
+$\mathcal N_x^{\mathrm{ham}}$ の一般第一純粋成分は相異なる共点三直線である。
+従って二成分は相異なる。
+既出の十九次元成分は
+$\mathcal M,\mathcal H_x,\mathcal H_y,\mathcal R_\triangle,\mathcal P_{\mathrm{net}},\mathcal J$
+であり、一般混合階数は四または八である。
+新しい二成分は全点で混合階数二以下なので、これらと一致しない。
+他の既出成分とは次元が異なる。
+\end{proof}
+
+\begin{remark}
+この定理は相異なる共点三直線を純粋成分に持つ全構造の尽性を主張しない。
+新成分の一般点は非零の両純粋成分と一般階数四を持ち、
+一般階数二の $\mathcal N_x,\mathcal N_y$、および十五次元の
+$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ とは別である。
+一点の接空間と二次障害だけで一般二重構造を結論したのではなく、
+滑らかな族と普遍的な横断一次変形の双方を用いている。
+\end{remark}

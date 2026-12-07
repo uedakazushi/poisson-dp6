@@ -1,0 +1,264 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.35. 三角形純粋成分の全係数系と境界還元。
+
+\subsection{三角形純粋成分の全係数系と境界の冪零行列束}
+\label{sec:product-triangle-pure-reduction}
+
+第一純粋三次式が三つの非共点直線の積である場合を扱う。
+第一因子の射影変換と双ベクトル全体の非零スカラー倍により、
+アフィン座標 $(a,b)$ で $A=ab$ とする。
+もとの係数が $\lambda ab$ なら全双ベクトルを $\lambda$ で割るのであり、
+第二純粋成分との係数比をさらに規格化することはしない。
+本節の結果は全係数を保持する必要十分方程式系と、
+その境界条件による有限個の正常族への還元である。
+非対数型の方程式系の全解および各族の成分帰属は未完である。
+
+$E_{ij}$ の添字を $0,1,2$ とし、$M\in\mathfrak{sl}_3$ に対して
+$Y=(1,c,d)^t$、$MY=(w_0,w_1,w_2)^t$ と置く。
+対応する第二因子の射影ベクトル場を
+\[
+ X_M=(w_1-cw_0)\partial_c+(w_2-dw_0)\partial_d
+\]
+とする。この規約では $[X_M,X_N]=X_{[N,M]}$ である。
+第一因子の大域ベクトル場の順序付き基底を
+\begin{equation}
+ \label{eq:product-triangle-source-basis}
+ \begin{split}
+ (S_0,\ldots,S_7)=(&a\partial_a,b\partial_b,\partial_a,\partial_b,
+ b\partial_a,a\partial_b,\\
+ &a^2\partial_a+ab\partial_b,
+ ab\partial_a+b^2\partial_b)
+ \end{split}
+\end{equation}
+とする。八つの任意のトレース零行列 $M_0,\ldots,M_7$ により
+全64個の混合係数を表し、
+\begin{equation}
+ \label{eq:product-triangle-UV}
+ \begin{split}
+ U&=aM_0+M_2+bM_4+a^2M_6+abM_7,\\
+ V&=bM_1+M_3+aM_5+abM_6+b^2M_7
+ \end{split}
+\end{equation}
+と置く。第二純粋成分 $B=B(c,d)\partial_c\wedge\partial_d$ は
+次数三以下の任意の多項式、すなわち十係数を持つ。
+以下ではその係数多項式も $B$ と書く。
+
+\begin{theorem}[三角形純粋成分の全係数還元]
+\label{thm:product-triangle-pure-finite-reduction}
+$A=ab$ を持つ大域双ベクトルについて、次が成り立つ。
+\begin{enumerate}
+ \item Poisson条件は、式\eqref{eq:product-triangle-flat-ten}の十個の
+ トレース零行列方程式と、式\eqref{eq:product-triangle-cubic-eight}の
+ 八個の第二因子の三次式方程式に必要十分である。
+ これは64個の混合係数と十個の第二純粋係数に対する
+ $80+80$ 個のスカラー生成式であり、独立性は主張しない。
+ \item 三つの第一境界に対する順序付き行列対
+ $(M_2,M_4)$、$(M_3,M_5)$、$(M_6,M_7)$ は、それぞれ
+ 全ての線型結合が冪零である二次元以下の空間を張る。
+ 非零の場合、その空間は補題\ref{lem:product-triangle-nilpotent-pencil}
+ の二つの一次元型または五つの二次元型に限られる。
+ \item 全ての第一境界に沿って接続が対数的であることは
+ $M_2=\cdots=M_7=0$ と同値である。
+ この場合のPoisson条件は
+ \begin{equation}
+  \label{eq:product-triangle-log-system}
+  [M_0,M_1]=0,\qquad
+  \mathcal L_{X_{M_0}}B=\mathcal L_{X_{M_1}}B=0
+ \end{equation}
+ に必要十分である。
+\end{enumerate}
+これらの還元は一般階数四の開条件を課す前にも成立する。
+一般階数四は、得られた六係数のPfaffianが恒等的に零でない条件として課す。
+\end{theorem}
+
+\paragraph{全Jacobi方程式.}
+$[i,j]=[M_i,M_j]$ と略記する。
+接続 $\Omega=(V\,da-U\,db)/(ab)$ の平坦性の分子は
+\[
+ \mathcal F=ab(U_a+V_b)-bU-aV+[V,U].
+\]
+$\mathcal F=\sum a^ib^jF_{ij}$ の非零になり得る係数は次の十個だけである。
+\begin{equation}
+ \label{eq:product-triangle-flat-ten}
+ \begin{aligned}
+ F_{00}&=[3,2],&
+ F_{10}&=[3,0]+[5,2]-M_3,\\
+ F_{01}&=[1,2]+[3,4]-M_2,&
+ F_{20}&=[3,6]+[5,0]-M_5,\\
+ F_{02}&=[1,4]+[7,2]-M_4,&
+ F_{11}&=[1,0]+[3,7]+[5,4]+[6,2],\\
+ F_{30}&=[5,6],&F_{03}&=[7,4],\\
+ F_{21}&=[1,6]+[5,7]+[6,0]+M_6,&
+ F_{12}&=[1,7]+[6,4]+[7,0]+M_7.
+ \end{aligned}
+ \qquad(F_{ij}=0)
+\end{equation}
+第一因子の二方向を含む二つのJacobi式は $X_{\mathcal F}=0$ である。
+$\mathfrak{sl}_3$ から射影ベクトル場への写像は単射なので、これは上式と同値である。
+
+$W_{ij}=X_{M_i}\wedge X_{M_j}$、
+$L_iB=\mathcal L_{X_{M_i}}(B\partial_c\wedge\partial_d)$ とし、
+いずれも係数三次式と同一視する。残る二つのJacobi式は
+次の八つの三次式が全て零となる条件に同値である。
+\begin{equation}
+ \label{eq:product-triangle-cubic-eight}
+ \begin{aligned}
+ T_0&=L_0B+2W_{26}+W_{37}-W_{45},\\
+ T_1&=L_1B+W_{26}+2W_{37}+W_{45},\\
+ T_2&=L_2B-W_{02}+W_{34},&
+ T_3&=L_3B-W_{13}+W_{25},\\
+ T_4&=L_4B-W_{04}+W_{14}+W_{27},&
+ T_5&=L_5B+W_{05}-W_{15}+W_{36},\\
+ T_6&=L_6B+W_{06}+W_{57},&
+ T_7&=L_7B+W_{17}+W_{46}.
+ \end{aligned}
+ \qquad(T_k=0)
+\end{equation}
+実際、$[S_i,S_j]=\sum_kc_{ij}^kS_k$ と置けば
+$T_k=L_kB+\sum_{i<j}c_{ij}^kW_{ij}$ である。
+残るJacobi式の対は、第一因子のベクトル場
+$\sum_kT_kS_k$ の二係数であるから、基底の独立性より必要十分である。
+これで定理の第一項を示した。
+
+\paragraph{三境界の必要条件.}
+$t\ne0$ に対して次の行列を置く。
+\begin{equation}
+ \label{eq:product-triangle-boundary-pencils}
+ \begin{array}{c|c|c|c}
+  \text{境界}&P(t)&K(t)&[K(t),P(t)]\\ \hline
+  a=0&M_2+tM_4&M_1+t^{-1}M_3+tM_7&P(t)\\
+  b=0&M_3+tM_5&M_0+t^{-1}M_2+tM_6&-P(t)\\
+  x_0=0&M_6+tM_7&M_1-M_0+t^{-1}M_5-tM_4&-P(t)
+ \end{array}
+\end{equation}
+最初の二行は $\mathcal F$ を対応する境界へ制限して得る。
+第三行では $u=1/a,v=b/a$ とすると第一純粋係数は $-uv$、混合行列は
+\[
+ U'=-u^2U,\qquad V'=uV-uvU.
+\]
+$u=0$ 上で $U'=-M_6-vM_7$、
+$V'=v(M_1-M_0)+M_5-v^2M_4$ となる。
+あるいは第三行の等式の差は
+\[
+ [K,P]+P=F_{21}+tF_{12}+t^{-1}F_{30}+t^2F_{03}
+\]
+と直接計算できる。
+
+$[K,P]=\varepsilon P$、$\varepsilon=\pm1$ なら
+$[K,P^j]=j\varepsilon P^j$ より
+$\operatorname{tr}(P^j)=0$ が $j=1,2,3$ について成立する。
+従って $P$ は冪零である。
+この性質は $t$ の多項式恒等式なので、$t=0$ と無限遠方向にも延長し、
+対応する二行列の全線型結合が冪零である。
+これは平坦性の必要条件であり、三つの境界条件だけから
+平坦性またはPoisson条件を逆に結論するものではない。
+
+\begin{lemma}[三次元表現における冪零行列束]
+\label{lem:product-triangle-nilpotent-pencil}
+$W\subset\mathfrak{sl}_3$ は次元二以下で、その全元が冪零とする。
+次元一なら $W$ は $\langle E_{01}\rangle$ または
+$\langle N\rangle$ に共役である。ただし $N=E_{01}+E_{12}$ とする。
+次元二なら、共役により次の五つの空間のいずれかとなる。
+\begin{equation}
+ \label{eq:product-triangle-five-nilpencils}
+ \begin{gathered}
+ \langle E_{01},E_{12}\rangle,\qquad
+ \langle N,E_{02}\rangle,\qquad
+ \langle E_{01},E_{02}\rangle,\\
+ \langle E_{02},E_{12}\rangle,\qquad
+ \langle N,E_{10}-E_{21}\rangle.
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+次元一の主張は冪零Jordan形である。
+次元二の場合、まず階数二の元を含まないとする。
+全非零元が階数一であり、独立な二つの階数一行列とその和の階数が一なら、
+両行列は共通像または共通核を持つ。
+実際、二つの像と二つの行汎関数がともに独立なら和の階数は二になる。
+共通像の場合、$W=v\otimes H$ と書け、冪零性は $H(v)=0$ を与える。
+共通核の場合も双対の議論を適用できる。
+これが第三、第四の空間である。
+
+次に正則冪零元を $N$ に共役し、$W=\langle N,D\rangle$ とする。
+$\operatorname{tr}(ND)=\operatorname{tr}(N^2D)=0$ より
+\[
+ D=\begin{pmatrix}p&q&r\\s&t&w\\0&-s&-p-t\end{pmatrix}.
+\]
+行列束の冪零性はさらに
+\begin{equation}
+ \label{eq:product-triangle-nilpencil-identities}
+ p^2+pt+t^2+s(q-w)=0,\qquad
+ s(2p+t)=0,\qquad \det D=0
+\end{equation}
+を与える。第二式は $\operatorname{tr}(ND^2)=0$ である。
+$s=0$ なら第一式と $\det D=-pt(p+t)=0$ から $p=t=0$ となる。
+従って $D=qE_{01}+wE_{12}+rE_{02}$ である。
+$q\ne w$ なら $D-wN$ を用い、$N$ と可換な
+$\exp(xN)$ による共役で $E_{02}$ 成分を消して第一の空間を得る。
+$q=w$ なら独立性から $r\ne0$ であり第二の空間である。
+
+$s\ne0$ なら $t=-2p$ である。
+$\exp(xN)D\exp(-xN)$ の対角成分は
+$(p+xs,t-2xs,-p-t+xs)$ だから $x=-p/s$ として全てを零にできる。
+共役後も上の形と式\eqref{eq:product-triangle-nilpencil-identities}を保つ。
+第一式より $q=w$、行列式より $r=0$ となるので、
+$D-qN$ の非零スカラー倍は $E_{10}-E_{21}$ である。
+これが第五の空間であり、全場合を尽くす。
+各表示の全線型結合が冪零であることは直接計算できる。
+\end{proof}
+
+\begin{remark}[基底変更とsource座標変換の区別]
+\label{rem:product-triangle-pencil-coefficients}
+補題は行列対ではなく、それが張る空間を分類している。
+例えば $\langle M_2,M_4\rangle$ が二次元なら、表示された基底 $(P,Q)$ に対し
+\[
+ M_2=\alpha P+\beta Q,\qquad
+ M_4=\gamma P+\delta Q,\qquad
+ \alpha\delta-\beta\gamma\ne0
+\]
+という四係数を残す必要がある。
+ここでの $\mathrm{GL}_2$ による基底変更は、三角形を保つsource射影変換とは
+一般には異なる。一次元型でも $M_2=\alpha P,M_4=\beta P$ の
+$(\alpha,\beta)\ne(0,0)$ を保持する。
+非対数型では三境界のいずれかの対が非零なので、三角形の座標置換により
+その境界を $a=0$ としてから、二つの一次元族と五つの二次元族に還元できる。
+これは有限個の係数付き正常族であって、有限個のPoisson構造の分類ではない。
+\end{remark}
+
+\paragraph{全対数型の必要十分還元.}
+接続が $a=0$ で対数的であるためには、接方向成分の極が消える必要があり、
+$U|_{a=0}=M_2+bM_4=0$、すなわち $M_2=M_4=0$ となる。
+同様に $b=0$ では $M_3=M_5=0$、無限遠では $M_6=M_7=0$ である。
+逆も上の座標表示から成立する。このとき
+\[
+ U=aM_0,\qquad V=bM_1,\qquad
+ \Omega=M_1\,d\log a-M_0\,d\log b.
+\]
+式\eqref{eq:product-triangle-flat-ten}は $[M_1,M_0]=0$ のみを残し、
+式\eqref{eq:product-triangle-cubic-eight}は $L_0B=L_1B=0$ のみを残す。
+これが定理の第三項の必要性と十分性を同時に証明する。
+
+例えば二行列が同時対角化可能なら
+$X_{M_i}=\alpha_i c\partial_c+\beta_i d\partial_d$ と書ける。
+$B=\sum_{p+q\le3}b_{pq}c^pd^q$ に対する条件は、全ての $(p,q)$ と $i=0,1$ で
+\begin{equation}
+ \label{eq:product-triangle-diagonal-weights}
+ ((p-1)\alpha_i+(q-1)\beta_i)b_{pq}=0
+\end{equation}
+である。二つの重みが独立なら $B=\kappa cd$ のみが残る。
+一般の可換二行列には同時対角化できないものもあり、
+本節はそれらを式\eqref{eq:product-triangle-log-system}から除外しない。
+また第一純粋成分が三角形であるだけでは、全退化因子の単純正規交差性は従わない。
+従ってSNCの場合の成分帰属を、第一純粋成分の形だけから適用することはできない。
+
+\paragraph{検算と残る課題.}
+\nolinkurl{computations/check_product_triangle_pure_reduction.py} は
+64個の混合係数と十個の第二純粋係数を独立な記号として、
+四つの全Jacobi式と上の十行列・八三次式の恒等的な一致を有理数上で確認する。
+三境界の交換子恒等式、無限遠座標変換、冪零行列束の五表示と正常化恒等式、
+全対数型および対角型の係数条件も確認する。
+幾何学的な尽性は上の証明によるものであり、形式証明器による検証ではない。
+残る核心は、非対数正常族の全係数理想を特殊枝を失わず解くことと、
+得られる族および一般の対数型の既存成分への帰属を示すことである。

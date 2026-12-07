@@ -1,0 +1,263 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.35. 両純粋成分が零の場合の混合階数三の全正常族。
+
+\subsection{両純粋成分が零の場合の混合階数三}
+\label{sec:product-puremixed-rankthree}
+
+本節では $A=B=0$ とする。
+混合テンソルの階数と、双ベクトルの点ごとの一般階数を区別する。
+後者が二である場合は命題\ref{prop:product-puremixed-ranktwo}で帰属済みである。
+ここでは混合階数が三、点ごとの一般階数が四である全構造を
+四種類の支持と八つの正常族に還元する。
+この結果は正常族の既存成分への帰属や、混合階数四以上の尽性を主張しない。
+
+$\mathfrak g=\mathfrak{sl}_3$ とし、$E_{ij}$ の添字を $0,1,2$ とする。
+行列から射影ベクトル場への写像を $\phi$ と書き、
+$\pi=\sum m_{ij}\phi(X_i)\wedge\phi(Y_j)$ の左右の場は
+それぞれ第一・第二因子へ持ち上げる。
+行列括弧とベクトル場括弧の負号は、以下の零条件に影響しない。
+
+\begin{lemma}[三次元支持のLie閉性]
+\label{lem:product-puremixed-three-lie}
+$A=B=0$、$\operatorname{rank}R=3$、$\pi^2\ne0$ とする。
+左右の混合支持 $U,V\subset\mathfrak g$ はLie部分代数であり、
+\[
+ \dim[U,U]=\dim[V,V]=1.
+\]
+各支持 $U$ には、射影ベクトル場の外積が恒等的に零となる
+一意な二平面 $W_U$ があり、$\dim Z(U)=1$ である。
+\end{lemma}
+
+\begin{proof}
+まず三次元部分空間 $U$ に対して
+\[
+ w_U:\bigwedge^2U\longrightarrow
+ H^0(\PP^2,\bigwedge^2T_{\PP^2}),\qquad
+ b_U:\bigwedge^2U\longrightarrow\mathfrak g
+\]
+をそれぞれ射影ベクトル場の外積と行列括弧とする。
+$\pi^2\ne0$ なので、$U,V$ の評価像は共に一般点で二次元である。
+$\dim\ker w_U\ge2$ なら、三次元空間の二つの独立な二重外積を
+$X\wedge Y,X\wedge Z$ と書ける。
+その外積が零であることから、一般点で $X,Y,Z$ の評価は全て共線となり矛盾する。
+従って $\dim\ker w_U\le1$ であり、$V$ でも同様である。
+
+$\mathfrak{sl}_3$ に三次元可換部分代数は存在しない。
+実際、正則行列の中心化代数は二次元である。
+正則元を含まない可換部分空間に非冪零元があれば、それは半単純であり、
+その固有空間分解は $(1,2)$ 型である。
+独立な可換元の二次元固有空間上の制限が非スカラーなら、
+一般線型結合が正則になり、スカラーなら元は従属する。
+従って残る場合は全ての元が冪零である。
+非零元を $E_{01}$ に取ると、その中心化代数は
+\begin{equation}
+ \label{eq:product-puremixed-three-centralizer}
+ \left\{
+ \begin{pmatrix}h&z&p\\0&h&0\\0&q&-2h\end{pmatrix}
+ :h,z,p,q\in\CC\right\}.
+\end{equation}
+全て冪零であることから $h=0$ であり、
+$[E_{02},E_{21}]=E_{01}$ より、その中の可換部分空間は高々二次元である。
+
+テンソル $R$ を同型 $R:V^*\to U$ とみなす。
+純混合Jacobi条件の二成分は
+\begin{equation}
+ \label{eq:product-puremixed-three-jacobi}
+ w_U\circ\bigwedge^2R\circ b_V^*=0,
+ \qquad
+ w_V\circ\bigwedge^2R^t\circ b_U^*=0
+\end{equation}
+と同値である。
+$b_U,b_V$ は共に非零であり、$\bigwedge^2R$ は同型なので、
+\[
+ \dim\ker w_U=\dim\ker w_V
+ =\operatorname{rank}b_U=\operatorname{rank}b_V=1.
+\]
+三次元空間の非零二重外積は分解可能だから、
+$\ker w_U=\bigwedge^2W_U$ となる二平面 $W_U$ は一意である。
+
+補題\ref{lem:product-collinear-support}により、$W_U$ は
+二次元affine代数、または共通像を持つ可換二平面である。
+前者なら $[W_U,W_U]\ne0$ が一次元の $\operatorname{im}b_U$ 全体を張るので
+$[U,U]\subset W_U\subset U$ である。
+後者では $W_U=\langle E_{01},E_{02}\rangle$ としてよい。
+$U=W_U+\CC X$ と書くと $[X,W_U]$ の次元は高々一だから、
+ある非零 $N\in W_U$ が $X$ と可換である。
+$W_U$ を保つ射影変換により $N=E_{01}$ とし、
+式\eqref{eq:product-puremixed-three-centralizer}を用いると
+\[
+ [E_{02},X]=qE_{01}-3hE_{02}\in W_U.
+\]
+従ってこの場合も $[U,U]\subset U$ である。$V$ でも同様に従う。
+最後に、三次元Lie代数で括弧像が一次元なら、
+括弧は非零の交代二形式とその像の生成元の積であり、
+交代二形式の根基、すなわち中心は一次元である。
+\end{proof}
+
+次の行列を固定する。
+\begin{equation}
+ \label{eq:product-puremixed-three-matrices}
+ \begin{gathered}
+ Z=E_{01},\quad P=E_{02},\quad Q=E_{21},\\
+ H=\operatorname{diag}(1,1,-2),\quad
+ D=\operatorname{diag}(-1,2,-1),\quad
+ C=\operatorname{diag}(-2,1,1).
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}[四つの支持]
+\label{lem:product-puremixed-three-supports}
+補題\ref{lem:product-puremixed-three-lie}の支持は、定数射影変換により
+次のいずれかに限る。第二列は以下で用いる順序付き基底である。
+\[
+\begin{array}{c|c|c|c|c}
+ \text{支持}&\text{順序付き基底}&W_U&Z(U)&[U,U]\\\hline
+ \mathfrak n&(Z,P,Q)&\langle Z,P\rangle&\CC Z&\CC Z\\
+ \mathfrak a&(Z,P,H)&\langle Z,P\rangle&\CC Z&\CC P\\
+ \mathfrak b&(H,Q,Z)&\langle H,Q\rangle&\CC Z&\CC Q\\
+ \mathfrak s&(D,E_{12},C)&\langle D,E_{12}\rangle&\CC C&\CC E_{12}
+\end{array}
+\]
+特に $Z(U)\subset W_U$ となるのは $\mathfrak n,\mathfrak a$ であり、
+$\mathfrak b,\mathfrak s$ では $Z(U)\not\subset W_U$ である。
+\end{lemma}
+
+\begin{proof}
+中心の非零生成元を $T$ とする。
+$U\subset\mathfrak z_{\mathfrak g}(T)$ で $\dim U=3$ だから $T$ は非正則である。
+$\mathfrak{sl}_3$ の非零非正則元は、スカラー倍と共役を除き、
+半単純元 $C$ または最小冪零元 $Z$ である。
+実際、重複固有値に非自明な二次Jordanブロックを持つ非冪零元と、
+三次Jordanブロックを持つ冪零元は共に正則である。
+
+$T=C$ のとき、その中心化代数を中心 $\CC C$ で割ると
+二次元固有空間上の $\mathfrak{sl}_2$ となる。
+$U/\CC C$ はその二次元部分代数であり、Borel部分代数に共役である。
+ここで二次元可換部分代数は存在せず、導来元 $E$ に対して
+$[L,E]=E$ と取ると $\operatorname{tr}(E^2)=0$ なので $E$ は冪零である。
+従って二次元部分代数は $\CC E$ の正規化代数に等しい。
+これにより $U=\mathfrak s$ を得る。
+
+$T=Z$ のとき、式\eqref{eq:product-puremixed-three-centralizer}は
+\[
+ \mathfrak z_{\mathfrak g}(Z)=\langle Z,H,P,Q\rangle,
+ \quad [H,P]=3P,\quad[H,Q]=-3Q,\quad[P,Q]=Z
+\]
+を与える。中心で割った代数では $P,Q$ は可換である。
+二平面 $U/\CC Z$ が $\langle P,Q\rangle$ に含まれれば、それに等しく
+$U=\mathfrak n$ となる。
+そうでなければ $H+pP+qQ$ と $rP+sQ$ を基底に取れる。
+閉性により $3rP-3sQ$ は $rP+sQ$ に比例するから $rs=0$ である。
+従って第二元は $P$ または $Q$ に取れる。
+前者では基底変更で $pP$ を除き、$\exp(tQ)$ の共役で $qQ$ を除く。
+後者も $\exp(tP)$ を用いて同様に処理する。
+これで $\mathfrak a,\mathfrak b$ を得る。
+表の外積零二平面と中心・導来代数は直接計算で得られ、
+補題\ref{lem:product-puremixed-three-lie}の一意性とも一致する。
+\end{proof}
+
+\begin{theorem}[純混合階数三の八正常族]
+\label{thm:product-puremixed-rankthree-normalforms}
+$A=B=0$、$\operatorname{rank}R=3$、$\pi^2\ne0$ とする。
+左右に独立な定数射影変換を施すと、左右支持とその順序付き基底は
+補題\ref{lem:product-puremixed-three-supports}の表に従い、
+$\pi=\sum m_{ij}\phi(X_i)\wedge\phi(Y_j)$ の係数行列は次のいずれかになる。
+\begin{enumerate}
+ \item $U,V\in\{\mathfrak n,\mathfrak a\}$ の四組に対して
+ \begin{equation}
+  \label{eq:product-puremixed-three-inside}
+  M=\begin{pmatrix}
+   \alpha&\beta&\tau\\
+   \gamma&\delta&0\\
+   \sigma&0&0
+  \end{pmatrix},\qquad \tau\delta\sigma\ne0.
+ \end{equation}
+ \item $U,V\in\{\mathfrak b,\mathfrak s\}$ の四組に対して
+ \begin{equation}
+  \label{eq:product-puremixed-three-outside}
+  M=\begin{pmatrix}
+   \alpha&\beta&0\\
+   \gamma&\delta&0\\
+   0&0&\zeta
+  \end{pmatrix},\qquad \zeta(\alpha\delta-\beta\gamma)\ne0.
+ \end{equation}
+\end{enumerate}
+逆に、これらの全パラメーターは大域Poisson構造を与え、
+混合階数は三、点ごとの一般階数は四である。
+これは正常族による被覆であり、同じ族内のパラメーターの
+$G$ 同値を一意化する主張ではない。
+\end{theorem}
+
+\begin{proof}
+各支持の中心を $\CC Z_U$、外積零二平面の零化子を
+$\CC n_U=\operatorname{Ann}(W_U)\subset U^*$ と書く。
+括弧 $b_V$ は階数一で、その交代二形式の根基は $\CC Z_V$ である。
+従って $\operatorname{im}b_V^*=\bigwedge^2\operatorname{Ann}(Z_V)$ であり、
+式\eqref{eq:product-puremixed-three-jacobi}は
+\begin{equation}
+ \label{eq:product-puremixed-three-linear}
+ R^tn_U\in\CC Z_V,\qquad Rn_V\in\CC Z_U
+\end{equation}
+と同値である。ここでは $R$ が同型なので両比例係数は非零である。
+実際、第一のJacobi式は
+$R(\operatorname{Ann}Z_V)=W_U$ であり、その零化子を取ったものが第一式となる。
+
+$R^tn_U=sZ_V$、$Rn_V=tZ_U$ とすると
+\[
+ s\,n_V(Z_V)=n_U(Rn_V)=t\,n_U(Z_U).
+\]
+従って中心が外積零二平面に入るか否かは左右で一致する。
+表の順序付き基底では $n_U,n_V$ は共に第三座標汎関数である。
+中心が第一基底元の直線である場合、
+式\eqref{eq:product-puremixed-three-linear}は
+$M$ の第三行・第三列の、それぞれ第一成分以外を零にする。
+これが式\eqref{eq:product-puremixed-three-inside}であり、
+$\det M=-\tau\delta\sigma$ である。
+中心が第三基底元の直線である場合には、同じ条件が
+式\eqref{eq:product-puremixed-three-outside}を与える。
+これで必要性とJacobi条件の十分性が従う。
+
+一般階数四も全パラメーターで確認する。
+アフィン座標を $x=(1,a,b)$、$y=(1,c,d)$ とし、
+$\pi^2/2=\Phi\,\partial_a\wedge\partial_b\wedge\partial_c\wedge\partial_d$
+と書くと、直接外積により次を得る。
+\begin{equation}
+ \label{eq:product-puremixed-three-pfaffians}
+\begin{aligned}
+ \Phi_{\mathfrak n\mathfrak n}&=a^3c^3\tau\sigma,\\
+ \Phi_{\mathfrak n\mathfrak a}&=-3a^3c^2d\tau\sigma,\\
+ \Phi_{\mathfrak a\mathfrak n}&=-3a^2bc^3\tau\sigma,\\
+ \Phi_{\mathfrak a\mathfrak a}&=9a^2bc^2d\tau\sigma,\\
+ \Phi_{\mathfrak b\mathfrak b}
+ &=-a^2c^2\zeta(ac\delta-3ad\gamma-3bc\beta+9bd\alpha),\\
+ \Phi_{\mathfrak b\mathfrak s}
+ &=3a^2d\zeta(-3ac\gamma-ad\delta+9bc\alpha+3bd\beta),\\
+ \Phi_{\mathfrak s\mathfrak b}
+ &=3bc^2\zeta(-3ac\beta+9ad\alpha-bc\delta+3bd\gamma),\\
+ \Phi_{\mathfrak s\mathfrak s}
+ &=-9bd\zeta(9ac\alpha+3ad\beta+3bc\gamma+bd\delta).
+\end{aligned}
+\end{equation}
+第一群では $\tau\sigma\ne0$、第二群では $\zeta\ne0$ かつ
+二次の括弧内の係数が全て零ではないので、$\Phi$ は恒等的に零とならない。
+大域性は各係数が大域射影ベクトル場の外積であることから従う。
+\end{proof}
+
+\paragraph{検算と残る範囲。}
+\nolinkurl{computations/check_product_puremixed_rankthree.py} は
+四支持の中心・括弧像・外積核、二種類の係数行列、
+八正常族の全Jacobi式と式\eqref{eq:product-puremixed-three-pfaffians}を
+有理数係数の恒等式として再構成する。
+非退化な整数代表を全八十四大域係数へ戻し、混合階数も検算する。
+任意の \texttt{--tangent-spaces} は全Jacobi微分と正常族・群作用の微分を計算するが、
+その階数だけから成分性を結論しない。
+
+一般階数四・混合階数二の純混合構造では、二つのJacobi式から
+左右の支持は二次元可換部分代数になる。
+それぞれの順序付き可換基底をCartanへ変形する
+補題\ref{lem:product-abelian-cartan-limit}の証明を用いると、
+純混合テンソルも同時にCartanテンソルへ変形するので
+$\mathcal Z_{TT}$ に属する。
+本節の八正常族については既存成分への全帰属をまだ主張しない。
+また一般階数四・混合階数四以上は本節の三次元外積核の議論の範囲外であり、
+既存のCasimir・修正Yang--Baxter構成やモノポール成分だけで尽くされるとは限らない。
