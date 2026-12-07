@@ -1,0 +1,363 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.32. 接線source・接線二次曲線残余の局所型と有限入力。
+\subsection{接線sourceの接線付き二次曲線残余}
+\label{sec:product-trivial-tangent-residual}
+
+本節では $A=f\partial_a\wedge\partial_b$、$f=b-a^2$、
+$C=x_0x_2-x_1^2$、$L=x_0$ とする。
+一般階数四、射影モノドロミー自明、水平残余が滑らかな二次曲線とその接線である場合を扱う。
+割線sourceの定理\ref{thm:product-trivial-tangent-conic-residual-split}では
+完全微分と非零留数の不適合を用いたが、今回は $\omega_A=-da$ 自身が完全微分である。
+そのため同じ排除は使えない。
+以下は定数水平二次形式の全帰属と、残る非定数の場合の有限入力、および具体点一つの成分同定であり、
+この残余型全体の尽性はまだ結論しない。
+
+\begin{proposition}[非対数境界の四つの二次形式付値]
+\label{prop:product-trivial-tangent-residual-valuations}
+上の仮定のもとで、混合接続が $C$ に対数的なら構造は分離型である。
+$C$ に非対数的なら、原始因子を用いて
+\[
+ \Phi=\kappa L^\alpha\ell q,\qquad
+ q=y^tQy,\qquad \deg_x\ell=d,\quad\deg_xQ=e,\qquad
+ \alpha+d+e=3
+\]
+と書ける。特にPfaffianは垂直因子としての $C$ を持たない。
+ある非零定数 $c_Q$ に対して
+\[
+ \det Q=c_QC^uL^{3e-2u},\qquad
+ \ell\operatorname{adj}(Q)\ell^t=0
+\]
+であり、$u\in\{0,1,3,4\}$ である。
+境界像と Smith 型の全可能性は次の表に含まれる。
+\[
+ \begin{array}{c|c|c|c}
+ \text{水平三次式上の像}&\text{Smith型}&u&\text{必要な次数条件}\\\hline
+ \text{二次曲線の滑らかな点}&(0,1,2)&0&d+e\le3\\
+ \text{二次曲線の滑らかな点}&(0,1,1)&1&e\ge1,\ d+e\le3\\
+ \text{直線の滑らかな点}&(0,1,1)&4&(d,e)=(0,3)\\
+ \text{接点}&(0,1,2)&3&e\ge2,\ d+e\le3\\
+ \text{接点}&(0,2,3)&4&(d,e)=(0,3)
+ \end{array}
+\]
+これは必要条件であり、各行の実現を主張するものではない。
+\end{proposition}
+\begin{proof}
+$C$ に対数的なら補題\ref{lem:product-trivial-log-semisimple}により
+$\Omega=M\,d\log f$、$M$ は半単純、$S=B$、$D_MB=0$ である。
+接線付き二次曲線の三次式を保存する Lie 代数は、
+定理\ref{thm:product-trivial-tangent-conic-residual-split}の証明で求めた
+主冪零行列の一次元空間である。従って $M=0$ である。
+
+非対数の場合、水平座標で三次式を
+$F=z_2(2z_0z_2-z_1^2)$ の非零定数倍とする。
+境界の関数体上で、補題\ref{lem:product-simple-pole-graded-lattice}により、
+正則可逆右因子と共通スカラー冪を除いて
+\[
+ N=G(s)\operatorname{diag}(1,t^p,t^q),\quad
+ 0\le p\le q,\quad P=\operatorname{diag}(0,p,q)
+\]
+と書ける。$t=0$ が境界である。
+$G^{-1}G_s=(k_{ij})$ とし、接線方向の非対数極係数を $Q_{\mathrm{pole}}$ とする。
+その許される成分は $k_{10}$（$p=1$）、$k_{20}$（$q=1$）、
+$k_{21}$（$q-p=1$）であり、極照合の右辺は
+\[
+ \beta(P,Q_{\mathrm{pole}})
+ =p k_{20}y_0^2y_1+p k_{21}y_0y_1^2-q k_{10}y_0^2y_2.
+\]
+
+$p=0$ の非対数候補は $q=1$ だけであり、この式は零となる。
+従って水平残余 $S$ は正則で、$G$ の最初の二列の張る平面は $F$ の固定直線成分となる。
+その微分も同じ平面に含まれるため $k_{20}=k_{21}=0$ となり、非対数性に反する。
+$p\ge1$ では、上の相異なる三単項式から
+$Q_{\mathrm{pole}}\ne0$ なら $\beta(P,Q_{\mathrm{pole}})\ne0$ である。
+従って $S$ の極は正確に一位であり、$\Phi=fS$ は $C$ で一般に非零である。
+これが垂直 $C$ 因子の不存在を与える。
+
+滑らかな二次曲線上の像では、既証の局所重み比較により
+$(p,q)=(1,1),(1,2)$ だけが残る。
+$(1,3)$ は、その点の接線が三次式の直線成分となることを要求するが、
+像の点は接点ではないので不可能である。
+この比較と以下の直線・接点での場合分けは、
+定理\ref{thm:product-trivial-tangent-conic-residual-split}の局所証明と同じである。
+
+二次形式 $2z_0z_2-z_1^2$ を $N$ で引き戻した係数の最小付値を $v$ とする。
+原始二次形式の行列式の付値は
+\begin{equation}\label{eq:product-tangent-quadratic-local-valuation}
+ u=2(p+q)-3v
+\end{equation}
+である。二次曲線の滑らかな像で $(p,q)=(1,1)$ なら $v=1$、
+$(p,q)=(1,2)$ なら接線旗により $v=2$ なので、順に $u=1,0$ を得る。
+
+直線成分の滑らかな像では $(p,q)=(1,q)$、$q\ge1$ であり、
+二次曲線の式は像で非零だから $v=0$ である。
+従って $u=2+2q$ となる。
+接点の像では最初の列を定数の接点に取れ、非対数性には
+$q=p+1$、$k_{21}\ne0$ が必要である。
+接錐は $2z_2^2$ であり、極照合から第二列の $z_2$ 成分は非零である。
+従って二次曲線式の最小付値は $v=p$、式\eqref{eq:product-tangent-quadratic-local-valuation}から
+$u=p+2$ を得る。
+
+原始 $\Phi$ のsource次数は三なので $d+e\le3$ である。
+二次形式は補集合上で非退化であり、その行列式は $C,L$ の外に零を持たない。
+従って表示した行列式と $0\le2u\le3e\le9$ を得る。
+これを上の局所式に適用すると、直線像では $q=1,u=4$、
+接点像では $p=1,2$、$u=3,4$ だけが残り、表を得る。
+接線条件は非退化二次形式に対する通常の双対二次式の方程式である。
+\end{proof}
+
+\begin{proposition}[次数に依存しない有限係数系]
+\label{prop:product-trivial-tangent-residual-finite-input}
+前命題の非対数型を $L=1$ 上で考え、$r=u/3-1$ と置く。
+その水平因子は正確に
+\begin{equation}\label{eq:product-tangent-residual-horizontal-equations}
+ \begin{split}
+ d\ell&=\ell\Omega-r\ell\,d\log f,\\
+ dQ&=\Omega^tQ+Q\Omega+\frac u3Q\,d\log f
+ \end{split}
+\end{equation}
+を満たす。
+従って $d,e\le3$、前命題の有限個の $u$、全六十四混合係数を用いて、
+原始行と原始対称行列を有限多項式系として求められる。
+新たな未制限の整数留数を導入する必要はない。
+\end{proposition}
+\begin{proof}
+$q$ の水平性から
+$\Omega^tQ+Q\Omega-dQ=\gamma Q$ と書ける。
+$Q^{-1}$ を掛けて跡を取ると、$\operatorname{tr}\Omega=0$ と $\det Q=c_Q f^u$ より
+$3\gamma=-d\log\det Q=-u\,d\log f$ である。
+一方 $S=\kappa f^{-1}\ell q$ の正確な水平性から、
+$\ell\Omega-d\ell=(u/3-1)\ell\,d\log f$ となる。
+これで式\eqref{eq:product-tangent-residual-horizontal-equations}を得る。
+
+具体的に $\Omega=(V\,da-U\,db)/f$ と書けば、
+\begin{align*}
+ \ell V&=f\ell_a+r f_a\ell,&
+ \ell U&=-f\ell_b-r f_b\ell,\\
+ V^tQ+QV&=fQ_a-\frac u3 f_aQ,&
+ U^tQ+QU&=-fQ_b+\frac u3 f_bQ
+\end{align*}
+は、$\ell,Q$ を固定したときの全混合係数に関する線型式である。
+これに $\det Q=c_Q f^u$、$\ell\operatorname{adj}(Q)\ell^t=0$、平坦性
+\[
+ f(U_a+V_b)-f_aU-f_bV+[V,U]=0
+\]
+および、sourceに依存しない三次式 $B$ を用いた
+\begin{equation}\label{eq:product-tangent-residual-pfaffian-input}
+ fB-\beta(U,V)=\kappa\ell q
+\end{equation}
+を課せばよい。全て有限個の係数方程式である。
+逆にこれらの式は、平坦性と $S=\kappa\ell q/f$ の水平性を与えるため、
+全 Jacobi 条件を満たす。
+非退化性・原始性・指定次数・境界での非対数性はそれぞれ保持する。
+この有限多項式系だけから射影モノドロミーの自明性を無条件に主張するものではないが、
+本節の全候補はその解集合に含まれる。
+初期有理ゲージの次数上限は一切用いていない。
+\end{proof}
+
+\begin{theorem}[定数水平二次形式の全帰属]
+\label{thm:product-trivial-tangent-constant-metric}
+本節の仮定のもとで $e=0$ なら、構造は既知成分の和に属する。
+第二純粋成分が零の場合は、定数target射影変換の後、正確に
+\begin{equation}\label{eq:product-tangent-zero-pure-orthogonal}
+ \pi_0=(b-a^2)\partial_a\wedge\partial_b
+ -(\partial_a+2a\partial_b)\wedge(c\partial_c+2d\partial_d)
+ +\partial_b\wedge(\partial_c+c\partial_d)
+\end{equation}
+となる。
+\end{theorem}
+\begin{proof}
+対数型は既に分離型なので、非対数型を考える。
+$e=0$ なら $u=0$、$Q$ は定数非退化行列であり、
+式\eqref{eq:product-tangent-residual-horizontal-equations}から
+混合部分の第二因子の支持は $\mathfrak{so}(Q)$ に含まれる。
+補題\ref{lem:product-orthogonal-support-zero-pure}の外積同型と
+Pfaffianの $q$ 因子から、第二純粋成分は $B=qb$、$b$ は定数係数の一次形式となる。
+$b\ne0$ なら因子交換後の接続は $q$ に対数的であり、
+定理\ref{thm:product-trivial-conic-constant-metric-exhaustive}の証明と同じく、
+割線型・接線型の既証対数分類へ帰着する。
+
+以下 $B=0$ とする。同補題の証明により、混合部分は
+$X\wedge Z+Y\wedge W$ と書け、$[X,Y]=0$、
+第二因子の支持は $\mathfrak{so}_3$ の二次元部分代数である。
+定数target座標により
+\[
+ Z=-(c\partial_c+2d\partial_d),\qquad
+ W=\partial_c+c\partial_d,\qquad [Z,W]=W,
+ \qquad Z\wedge W=(2d-c^2)\partial_c\wedge\partial_d
+\]
+とできる。この外積は固定二次曲線と固定接線の三次式である。
+従って原始水平直線も定数、すなわち $d=0$ である。
+前命題の垂直 $C$ 因子の不存在と $\alpha=3$ より、
+$X\wedge Y=\lambda\partial_a\wedge\partial_b$、$\lambda\ne0$ である。
+可換性から $X,Y$ の発散は零であり、
+命題\ref{prop:product-rank2-exact}は
+\[
+ X(f)=0,\qquad Y(f)=\lambda
+\]
+を与える。従って $\iota_X(da\wedge db)=df$、すなわち
+$X=\partial_a+2a\partial_b$ である。
+
+$Y=g\partial_a+(2ag+\lambda)\partial_b$ と書くと、可換性は $X(g)=0$ を与える。
+$(a,f)$ はアフィン平面の多項式座標なので $g\in\CC[f]$ である。
+射影場 $Y$ の係数次数は二以下だから、$2ag$ の次数を比較して $g$ は定数と分かる。
+$Y=\mu X+\lambda\partial_b$ の $\mu$ は $Z\mapsto Z+\mu W$ という
+定数targetの冪単変換で除け、$\lambda\ne0$ はtargetの対角変換で一へ規格化できる。
+これが式\eqref{eq:product-tangent-zero-pure-orthogonal}である。
+
+この正常形の帰属には実際の Poisson 変形を用いる。
+\[
+ E_x=\partial_a+2a\partial_b,\qquad H_x=a\partial_a+2b\partial_b,
+ \qquad q=2d-c^2
+\]
+と置いて
+\begin{equation}\label{eq:product-tangent-zero-pure-deformation}
+ \pi_t=(1+ta)f\partial_a\wedge\partial_b
+       +2tcq\partial_c\wedge\partial_d
+       +(E_x+tH_x)\wedge Z+\partial_b\wedge W
+\end{equation}
+とする。$[E_x+tH_x,\partial_b]=-2t\partial_b$、$[Z,W]=W$ と
+命題\ref{prop:product-rank2-exact}の四つの式から、全ての $t$ で Poisson である。
+そのPfaffianは
+\[
+ \operatorname{Pf}(\pi_t)=(1+ta)q(2tcf-1)
+\]
+であり、$\pi_t|_{t=0}=\pi_0$ である。
+$t\ne0$ では第二純粋曲線は $q$ と割線 $c=0$ であり、
+混合場 $Z,W$ は $q$ に接する。
+従って因子交換後に既証の二次曲線対数型分類を適用できる。
+既知成分の有限和は閉じているので、特殊値 $t=0$ も同じ和に属する。
+
+正常形の指定された残余と自明モノドロミーは、例えば
+\[
+ N=\begin{pmatrix}
+ 1&0&0\\ a&f&0\\ a^2/2&af&f^2
+ \end{pmatrix},\qquad \det N=f^3,
+ \qquad F(z)=-z_0(2z_0z_2-z_1^2)
+\]
+による $\Omega=(N^{-1}dN)_0$、$S=F(Ny)/\det N$ から直接確認できる。
+\end{proof}
+
+\begin{remark}[残る有限入力と検証範囲]
+定数 $Q$ を除いた未処理の必要次数は、次の十六組に含まれる。
+\[
+ \begin{array}{c|c|c}
+ u&e&d\\\hline
+ 0,1&1&0,1,2\\
+ 0,1&2&0,1\\
+ 0,1&3&0\\
+ 3&2&0,1\\
+ 3&3&0\\
+ 4&3&0
+ \end{array}
+\]
+各組で必要な平坦性、水平式、接線条件、第二純粋係数の底独立性は
+式\eqref{eq:product-tangent-residual-horizontal-equations}と
+\eqref{eq:product-tangent-residual-pfaffian-input}に明記した。
+この十六組の実現・全解・全帰属は未完であり、表は成分数を意味しない。
+
+\nolinkurl{computations/check_product_trivial_tangent_residual.py} は
+局所の最小重みと行列式付値、有限次数の全列挙、跡からの二つの水平式、
+零純粋成分での全大域場の線型解、正常形の枠、
+変形\eqref{eq:product-tangent-zero-pure-deformation}の全 Jacobi 式とPfaffianを厳密に検算する。
+任意次数のゲージからの局所還元と成分への帰属は本文の証明による。
+形式証明器は用いていない。
+\end{remark}
+
+\begin{proposition}[一次水平二次形式を持つ $\mathcal V_x$ の境界点]
+\label{prop:product-tangent-degree-one-V-boundary}
+次の大域双ベクトルを考える。
+\begin{align}
+ \pi_{\mathrm{ex}}={}&(b-a^2)\partial_a\wedge\partial_b
+ -c(1+ac)\partial_a\wedge\partial_c
+ -d(2+ac)\partial_a\wedge\partial_d\notag\\
+ &+(1-bc^2)\partial_b\wedge\partial_c
+ -(c+3ad+bcd)\partial_b\wedge\partial_d
+ -c^2d\partial_c\wedge\partial_d.
+ \label{eq:product-tangent-degree-one-example}
+\end{align}
+これは本節の非対数型の仮定を満たす Poisson 構造であり、原始水平因子は
+\[
+ \ell=(1,a,0),\qquad
+ Q=\begin{pmatrix}0&0&1\\0&1&a\\1&a&0\end{pmatrix},\qquad
+ (u,e,d)=(0,1,1)
+\]
+と取れる。特に
+\[
+ \operatorname{Pf}(\pi_{\mathrm{ex}})
+ =-(1+ac)(c^2+2d+2acd).
+\]
+この点は既知成分 $\mathcal V_x$ に属し、全 Poisson 概型の滑らかな十七次元点である。
+従って、この点を通る既約成分は $\mathcal V_x$ 一つである。
+\end{proposition}
+\begin{proof}
+混合部分は大域射影場の外積
+\begin{align*}
+ &-(a\partial_a+b\partial_b)\wedge(c^2\partial_c+cd\partial_d)
+ -\partial_a\wedge(c\partial_c+2d\partial_d)\\
+ &\hspace{20mm}+\partial_b\wedge(\partial_c-c\partial_d)
+ -3a\partial_b\wedge d\partial_d
+\end{align*}
+であり、純粋係数もそれぞれ三次式のアフィン表示なので大域性が従う。
+その跡零行列表示は
+\[
+ U=\begin{pmatrix}1&a&0\\0&0&0\\0&0&-1\end{pmatrix},\qquad
+ V=\begin{pmatrix}a&b&0\\1&a&0\\0&-1&-2a\end{pmatrix}
+\]
+である。$f=b-a^2$ と置き、
+\[
+ N=\begin{pmatrix}
+ 1&a&0\\ a&b&0\\ -a^2/2&a^3/2-ab&f^2
+ \end{pmatrix},\qquad
+ F(z)=-z_0(2z_0z_2+z_1^2)
+\]
+とすると、直接の行列積により
+\[
+ \det N=f^3,\qquad
+ \Omega=(V\,da-U\,db)/f=(N^{-1}dN)_0,\qquad
+ \frac{F(Ny)}{\det N}=-\frac{(\ell y)(y^tQy)}f
+\]
+を得る。従って射影モノドロミーは自明で、水平残余は滑らかな二次曲線とその接線である。
+$\det Q=-1$ と $\ell\operatorname{adj}(Q)\ell^t=0$ も成立する。
+また $(V-2aU)|_{b=a^2}$ の $(1,0)$ 成分は一なので、接続は $C$ に非対数的である。
+表示した Pfaffian は六係数から直接得られる。
+
+成分帰属のため、大域双ベクトル
+\[
+ \delta=b^2\partial_a\wedge\partial_b
+ +(a\partial_a+b\partial_b)\wedge\partial_c
+ -\partial_a\wedge\partial_d
+ -3b\partial_a\wedge d\partial_d
+ +d\partial_c\wedge\partial_d
+\]
+を用いて、$\pi_t=\pi_{\mathrm{ex}}+t^2\delta$ と置く。
+$t\ne0$ では各因子の射影変換
+\begin{equation}\label{eq:product-tangent-degree-one-V-change}
+ A=1+2t(a+tb),\qquad B=1+2t(-a+tb),\qquad
+ C=\frac{c-t}{c+t},\qquad D=-\frac{2d}{t(c+t)}
+\end{equation}
+を施し、全体を $1/(2t)$ 倍する。
+二つの同次変換行列の行列式はそれぞれ $8t^3$ と $-4$ なので、$t\ne0$ でともに可逆である。
+係数の順序を $(AB,AC,AD,BC,BD,CD)$ とすると、変換後の六係数は正確に
+\[
+ \bigl(AB-1,\ -AC+C^2,\ -2AD+CD+2,\ -BC+1,\ BD+2C,\ -CD\bigr)
+\]
+となる。これは式\eqref{eq:product-triangle-four-family}の $\nu_2$ である。
+従って $t\ne0$ では $\pi_t$ は Poisson で $\mathcal V_x$ に属する。
+$\pi_t$ は $t$ に多項式的に依存するため、Jacobi 恒等式は $t=0$ でも成立し、
+$\mathcal V_x$ の閉性から $\pi_{\mathrm{ex}}\in\mathcal V_x$ を得る。
+
+\nolinkurl{computations/check_product_trivial_tangent_residual.py} の
+\texttt{--tangent-spaces} は、この点の全八十四変数の Jacobi 微分について
+有理数上の階数が正確に $67$ であることを検証する。
+次数 $67$ の小行列式は mod $101$ で $48$ であり、独立な有理数上の行列計算も同じ階数を与える。
+従って接空間次元は $84-67=17$ である。
+一方、定理\ref{thm:product-triangle-four-components}により $\dim\mathcal V_x=17$ であるから、
+この点の局所次元と接空間次元が一致し、局所環は正則である。
+これが滑らか性と唯一の通過成分を与える。
+\end{proof}
+
+この命題は十六の必要次数配分のうち一つの具体点を同定するものであり、
+その配分の全解や全帰属を尽くすものではない。
+検算コードに含まれる第二の一次水平二次形式の例については、成分帰属は未確認である。
+同コードの通常実行は、上の有理枠と全 Jacobi 式、変形の大域性、
+式\eqref{eq:product-tangent-degree-one-V-change}の逆変換および全六係数の一致を検証する。

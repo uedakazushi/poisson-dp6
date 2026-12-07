@@ -1,6 +1,6 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-07 / v0.31（P²×P²は少なくとも四十六成分、自明な割線付き水平二次曲線の十配分を尽くし、割線sourceの被約水平残余を全帰属）
+2026-12-07 / v0.32（P²×P²は少なくとも四十六成分、割線付き二次曲線pureを全帰属、二重水平線を両sourceで尽くし、接線二次残余を十六必要入力へ還元）
 
 **再開：** [研究方針](00_research_plan.md) → [AGENTS.md](AGENTS.md) → [研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)。
 
@@ -8,7 +8,7 @@
 
 **第一純粋曲線が滑らかな二次曲線＋直線の場合、全ての非自明な射影モノドロミーを処理した。** 割線・接線sourceの双方を含み、水平残余の重複度や初期ゲージ次数を仮定しない。位数二の定数単純行から十五次元成分Xを認定し、最後の両一次行は既存成分Cへ全帰属した。また、水平残余が被約既約なら、滑らか・節点・尖点を全てS∪H_x∪V_x∪B_x∪Jへ帰属させた。
 
-この純粋曲線型では、**割線sourceの被約水平残余全体も既知成分へ帰属した。** 自明モノドロミーで残っていた(u,k,m,n)=(0,3,0,0)の十配分を、定数直線・定数二次形式・一次二次形式・最後の(1,3,3)枠に分けて全て処理した。未知の水平残余は自明型に限られ、割線sourceでは二重線＋別線、接線sourceでは滑らかな二次曲線＋接線または二重線＋別線である。全体の未知成分があれば一般rank4・非SNCで、両pureがそれぞれ可約・非被約・零の範囲にある。全rank2、SNC五成分、Hの滑らか三次ファイバー、局所二重構造・通常交叉・tacnode、および他の次数6模型の成果は保持する。
+**一方の純粋零曲線が滑らかな二次曲線＋割線である全Poisson構造を、認定済み成分へ帰属した。** 階数、モノドロミー、水平残余の重複度、初期ゲージ次数に追加仮定はない（thm:product-secant-pure-exhaustive）。自明な二重線残余の完全微分の留数障害と、既証の被約残余・三重線・全rank2の結果を合わせた結論である。接線sourceの自明二重線も、全整数共鳴と原始行の全六次数型を尽くした。この純粋曲線型に残る未知点は、接線source・自明モノドロミー・接線付き水平二次曲線で、原始Qが非定数の十六必要入力だけである。全体の未知成分があれば一般rank4・非SNCで、両pureはそれぞれ接線付き二次曲線、三直線、二重線＋別線、三重線、または零である。全rank2、SNC五成分、Hの滑らか三次ファイバー、局所二重構造・通常交叉・tacnode、および他の次数6模型の成果は保持する。
 
 ## P²×P²：少なくとも四十六の既約成分
 
@@ -73,9 +73,15 @@ Cは滑らかな二次曲線と割線、Tは三角形。Sと最初の四つの�
 
 **接線sourceの位数二を全帰属：** Φ=λℓm²の定数原始行の全分岐に加え、degℓ=degm=1も全てCへ帰属した（thm:product-order-two-both-linear-exhaustive）。f=b−a²に沿う非対数極係数Qは、Q=−(λ/r)(ℓ_C^t×m_C^t)m_Cである。ℓの三標準行と最高次数から得る五入力を全64混合係数で解き、半整数rを1/2に制限する。唯一のG×C*軌道をΠ(1,−1)の射影変換と全六係数で同定した。これで全水平残余型を通じて接線sourceの位数二も尽くす（cor:product-order-two-tangent-exhaustive）。
 
-**二次曲線型で残る範囲：** 割線・接線sourceとも射影モノドロミーは自明に限る。割線sourceでは被約水平残余を全て処理したため、未知は二重線＋別線だけである。接線sourceでは滑らかな二次曲線＋接線または二重線＋別線が残る（cor:product-secant-reduced-residual-exhaustive、cor:product-conic-line-refined-remainder）。全体の尽性と46が総数であることは未証明。
+**二次曲線型で残る範囲：** 割線付き二次曲線pureは全帰属済み（thm:product-secant-pure-exhaustive）。接線sourceで残るのは自明モノドロミーの滑らかな二次曲線＋接線残余だけで、定数Qも全帰属した。非定数Qの十六必要入力の全解・全帰属は未完である（cor:product-conic-line-refined-remainder）。全体の尽性と46が総数であることは未証明。
 
-**自明型の水平三直線と三重線：** 被約な三直線は共点・非共点を合わせてS∪H_x∪Z_CT∪D_x∪W_1,x∪W_2,xへ全帰属した（cor:product-trivial-reduced-lines-exhaustive）。三重線は局所の三乗極と混合極の単項式の不一致からC-logとなり、Ω=diag(0,n,−n)dlog f、n∈Z、B=κ∂cd、κ≠0という全正常形を得た。割線・接線sourceとも全てZ_CCへ入る（thm:product-trivial-triple-line-exhaustive）。二重線＋別線の尽性はこの定理に含まない。
+**自明型の二重水平線を全帰属：** 三次元Smith格子の全整数指数を極係数と比較し、非対数型ではdw=ω_A/r、r∈Z\{0}とΦ=λℓm²、degℓ+2degm≤3を得る。割線sourceでは完全微分の留数零とω_Aの非零留数が矛盾し、対数正常形だけとなって全Z_CTへ入る。接線sourceの定数重複行は全整数を保持したアフィン消去からW_1,x/A_MMへ、定数単純行は両source各八代表の全64混合係数からD_xへ入る。両一次行は、C上に基点を持つ第四代表も含め全て不存在。r=1の重複固有値とr=−1の純粋定数項は保持している（thm:product-trivial-double-exhaustive）。
+
+**接線付き水平二次曲線の有限入力：** 接線sourceの非対数型ではΦ=κL^αℓq、detQ=cC^uL^(3e−2u)、u=0,1,3,4、d+e+α=3となる。水平スカラー係数は跡からu/3とu/3−1に決まり、自由整数は不要。e=0は全帰属し、B=0の唯一正常形も実際のPoisson変形で既知成分へ入る。残る16組はu=0,1について(e,d)=(1,0..2),(2,0..1),(3,0)、u=3について(2,0..1),(3,0)、u=4について(3,0)。必要入力の列挙であり、全実現や全帰属を主張しない（prop:product-trivial-tangent-residual-finite-input）。
+
+**自明型の水平三直線と三重線：** 被約な三直線は共点・非共点を合わせてS∪H_x∪Z_CT∪D_x∪W_1,x∪W_2,xへ全帰属した（cor:product-trivial-reduced-lines-exhaustive）。三重線は局所の三乗極と混合極の単項式の不一致からC-logとなり、Ω=diag(0,n,−n)dlog f、n∈Z、B=κ∂cd、κ≠0という全正常形を得た。割線・接線sourceとも全てZ_CCへ入る（thm:product-trivial-triple-line-exhaustive）。二重線＋別線は thm:product-trivial-double-exhaustive で別に尽くす。
+
+**一次水平二次形式の具体点：** 接線source・自明型で(u,e,d)=(0,1,1)の具体点を、実際のPoisson変形と射影座標変換によりV_xへ帰属させた。全Jacobi微分のQQ階数67とdimV_x=17から、全概型の滑らかな17次元点で通過成分はV_xだけである（prop:product-tangent-degree-one-V-boundary）。別の(0,1,2)族は全パラメータでJacobiと有理水平枠を確認したが、帰属は未確認。h=0で接空間19・実G軌道16・mixed6となることを厳密計算した。この二例で十六入力の全解を尽くしたとは主張しない。
 
 **自明型の滑らかな二次曲線残余：** 割線sourceで水平残余が二次曲線＋接線ならS、接線sourceで二次曲線＋割線ならZ_CCへ全帰属する。割線sourceの二次曲線＋割線残余も、原始接線枠の行次数和≤9から四入力へ絞り、全て尽くした（thm:product-trivial-secant-conic-exhaustive）。正指数二型はA_MM/B_x/H_x、零指数k2はH_x∪T_x∪D_y^resへ入る。最後の零指数k3では、定数ℓの(0,2,4)はB_xの一軌道、(0,3,3)は不存在。定数Qの四配分は直交支持から因子交換後のC-log分類へ入る。一次Qの三配分(1,1,4),(1,2,3),(2,2,3)は、それぞれV_x,J,J。最後の(1,3,3)は、接線比の対数微分・C*の単元・一次行列式の全比較によって半単純切片のJ型へ全帰属する。十配分全ての実現を主張するものではなく、各配分の帰属と不存在を区別する。
 
@@ -180,6 +186,12 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product_trivial_monodromy.py` | 自明共点三線のH_x同定・W交叉族・有理水平座標、三角形原始行の留数線型性、CL行列式の余因子表示と第二pureの一意性。SymPy使用 |
 | `python computations/check_product_trivial_conic_residual.py` | 接線二次曲線残余の完全微分と安定化代数、両sourceの有界接線枠恒等式、五付値型、固定枠のアフィン線型性。留数の明示的絞り込みは下記finite checker。SymPy使用 |
 | `python computations/check_product_trivial_nonreduced.py` | 任意Smith指数の三乗極の矛盾、三重線の全整数正常形、両sourceのZ_CCへの普遍Poisson変形。SymPy使用 |
+| `python computations/check_product_trivial_double_residue.py` | 全Smith指数の二重線極、完全微分の三恒等式、対数正常形とZ_CTへのPoisson変形。SymPy使用 |
+| `python computations/check_product_trivial_double_constant_repeated.py` | 定数重複行の全整数共鳴・アフィン拡張・全Jacobiイデアル、W_1,x/A_MMへの変形と六係数同定。SymPy使用 |
+| `python computations/check_product_trivial_double_constant_simple.py` | 定数単純行の両source各八代表、全64混合係数、全平坦性/Pfaffianイデアル、D_xへの同定。SymPy使用 |
+| `python computations/check_product_trivial_double_both_linear.py` | 両一次行の四代表、r=1を含む極恒等式、基点付き代表の全二分岐と単位イデアル。SymPy使用 |
+| `python computations/check_product_trivial_tangent_residual.py` | 接線二次残余の付値・16必要入力、水平式、定数QのB=0正常形、一次Qの二例の全Jacobiと枠、第一例からV_xへの全六係数の同定。SymPy使用 |
+| `python computations/check_product_trivial_tangent_residual.py --tangent-spaces` | 同じ二例の全Jacobi微分67/65・実G軌道15/16・mixed4/6の厳密QQ階数、非零mod101小行列式、第二例のh方向。第二例の帰属は未確認。SymPy使用 |
 | `python computations/check_product_order_two_moving_rankone.py` | 共点三線の階数一平方と次数排除、全64係数・全16平行移動係数のイデアル等号、C/B_yへの全六係数同定、二重線の必要次数入力。pencil_tangent checkerの大域基底とconic_componentの族を参照。SymPy使用 |
 | `python computations/check_product_integral_residual_degrees.py` | 特異点の随伴ベクトルの局所恒等式、全整数次数・六Smith型、水平点の重み。全解と帰属・不存在は下記のconstant_point、linear_membership、pencil_point、cubic_pointと本文で処理。SymPy使用 |
 | `python computations/check_product_trivial_conic_finite.py` | C留数の六整数候補、C/L次数から四入力への絞り込み、両成分・両節点の対数微分、接線sourceの全正常形とZ_CCへの変形。SymPy使用 |
@@ -230,12 +242,12 @@ Python 3.12.16 + SymPy 1.14.0で、ルートから各スクリプトを実行す
 | `python computations/check_product_relative_quotient.py` | 次数3の作用と八列の同時共役、線型行列式表示、零三次曲線との射影Poisson同型。SymPyを使用 |
 | `python computations/check_cube_certificates.py /path/to/nc-birat-3folds` | HEAD=6887c8af698515785ae5da06bbb70f0abe75879bを確認し、印刷8小行列式を再現 |
 
-Python3.12.16 / SymPy1.14.0。今回の五checkerは symmetric_pencil、trivial_conic_constant_line、trivial_conic_constant_metric、trivial_conic_moving_data、trivial_conic_linear_line で、全項目PASSを確認した。定数合同による全一次二次形式の正常化、定数直線の全16平行移動係数・全6第二pure係数と全共鳴、直交支持の恒等式、一次二次形式の全64混合係数・全平坦性/Jacobiイデアル、最後の一次行列系を厳密検算した。新しい証明は作成担当とは別に独立読解し、係数計算も再実行した。二つのJ族への全六係数同定、普遍Poisson変形、2ρ0での全Jacobi65次minor=62 mod101を確認した。任意次数の初期ゲージからの還元、留数一形式による単元の強制、既知成分の次元を使う一意通過成分の議論は本文の数学的証明であり、有限標本の観察ではない。既存の四十六成分の認定、全rank2、被約既約pure、局所環等は保持するが、その全計算を今回再実行したわけではない。形式証明器は未使用で、文献上の新規性は未確定である。
+Python3.12.16 / SymPy1.14.0。今回の五checkerは trivial_double_residue、trivial_double_constant_repeated、trivial_double_constant_simple、trivial_double_both_linear、trivial_tangent_residual で、全項目PASSを確認した。任意Smith指数の極係数と完全微分の三恒等式、定数重複行の全整数共鳴と全アフィン拡張、定数単純行の両source各八代表、両一次行の四代表と全整合イデアル、接線二次残余の付値・有限入力・第二pure零正常形を厳密検算した。一次Qの二つの具体例は全パラメータでJacobi・大域性・有理枠を確認し、第一例のV_xへの明示変形と全六係数同定も検算した。--tangent-spacesも実行し、二例の全Jacobi/軌道の厳密QQ階数と非零小行列式を再生成した。第一例の滑らか性は既知dimV_xとの比較による証明、第二例の帰属は未確認である。新しい証明は作成担当とは別に独立読解し、五checkerを別実行した。既知成分への帰属は全六係数の同定または実際のPoisson変形と閉性による。任意次数の初期ゲージからの還元、完全微分の留数障害、全整数の尽性、定数座標による正常化は本文の数学的証明であり、有限標本の観察ではない。既存四十六成分の認定、全rank2、被約既約pure、局所環等は保持するが、その全計算を今回再実行したわけではない。形式証明器は未使用で、文献上の新規性は未確定である。
 
 階数二分類を支える既存の厳密検証も保持する。一般アフィン純粋成分の57×24系の一様minor4κ⁸、二つの19×16系のrank10、28×16系のminor−2と全解、残る非線形条件とGaussian像の一致を検証済みである。被約・三重直線・二重直線の全分岐、座標変更での定数項、零パラメータと相対方向を複数の担当が独立読解し、全安定分岐の尽性と一般階数二八成分の系を確認した。Druel原本と訂正文、Noriの一次資料、既存成分の証明書も保持する。以前の実行を今回の再実行とは混同しない。
 
 `check_product_semisimple_zero.py --certificates`, `check_product_semisimple_open.py --certificates`, `check_product_quadratic_block_components.py --certificates`, `check_product_triangle_four_components.py --certificates`, `check_product_block_connections.py --certificates`, `check_product_translation_components.py --certificates`, `check_product_weighted_solvable_components.py --certificates`, `check_product_borel_secant_components.py --certificates`, `check_product_affine_secant_components.py --certificates`, `check_product_conic_log_components.py --certificates`, `check_product.py --certificates`, `check_product_casimir_components.py --certificates`, `check_product_elliptic.py --certificates`, `check_product_triangle_ranktwo.py --certificates`, `check_product_bipure.py --certificates`, `check_product_net.py --certificates`, `check_product_conic_component.py --certificates`, `check_product_conic_triangle.py --certificates`, `check_ranktwo_net_boundary.py --certificates`, `check_product_tripleline_kernel.py --certificates`, `check_product_double_line_net.py --certificates`, `check_product_doubleline_dependent.py --certificates`, `check_product_doubleline_zero_highest.py --certificates` は小行列式の行・列を出力する。cube入力の元コードも同じ固定commitで `python /path/to/nc-birat-3folds/computations/check_jacobi.py` を実行する。入力原稿の証明と独立監査範囲は研究ノートを参照。低階数支持、接ベクトル場への還元、有限étale被覆によるflagの尽性、四次元積のSNC・一般二重・支持・切片・成分認定を独立に論理点検した。証明と計算を形式証明器で検証したわけではない。文献上の新規性の全確認は未了。
 
-組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。この実行環境で不足していたLuaTeX-ja等を補完し、LuaLaTeX・latexmkで292頁の本文PDFとSyncTeXを再生成した。未解決参照・引用、欠落文字、Overfull警告は零。新定理・対称行列束の補題・普遍行列式・全帰属表を含む主要七頁（204、208、210、211、214、215、266頁）の画像表示と、全頁の文字が用紙内に収まることを確認した。全頁の目視やVS Code UIの操作を行ったとはしない。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
+組版はTeX Live（LuaLaTeX、LuaTeX-ja）、latexmk、BibTeXを用い、`latexmk papers/poisson-dp6.tex`。PDFとSyncTeXの出力は `build/`、生成物をGit追跡しない。2026-12-07に主原稿全体をLuaLaTeXで308頁へ組版し、未定義参照・引用、欠落文字、Overfull警告がないことを確認した。主要10頁を表示確認し、全頁の抽出文字のページ外逸脱も零だった。ラベル・参照・引用・環境とinputの静的整合を確認。VS Codeでは既存LaTeX Workshopレシピを使用する。
 
 正本はこのrepoのmain。通常コミットで保存後、[research-hub](https://github.com/uedakazushi/research-hub)の当該項目を更新する。GitHub Actionsは追加・実行しない。

@@ -1,0 +1,290 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.32. 自明モノドロミー・定数重複水平行の全帰属。
+
+\subsection{定数の重複水平直線と全整数共鳴}
+\label{sec:product-trivial-double-constant-repeated}
+
+第一純粋成分を $f\partial_a\wedge\partial_b$、
+$f=ab-1$ または $f=b-a^2$ とする。
+一般階数四、射影モノドロミー自明、水平残余が二重直線と別の直線であり、
+重複因子の原始行 $m$ が定数である場合を扱う。
+単純因子の次数や、初期有理展開行列の次数には仮定を置かない。
+
+\begin{theorem}[定数重複行の全正常形]
+\label{thm:product-trivial-double-constant-repeated-exhaustive}
+上の仮定の下で、定数target射影変換により $m=y_0$ とする。
+その後の定数targetアフィン変換により、構造は次のいずれかとなる。
+\begin{enumerate}
+\item 両sourceに共通する対数型は
+\begin{equation}\label{eq:product-trivial-double-constant-log}
+ \pi_{n,\kappa}^{\log}
+ =f\partial_a\wedge\partial_b+\kappa c\partial_c\wedge\partial_d
+ -n(f_b\partial_a-f_a\partial_b)\wedge(c\partial_c),
+ \qquad n\in\mathbb Z,\quad\kappa\ne0.
+\end{equation}
+全て $\mathcal Z_{CT}$ に属する。割線sourceではこれが全てである。
+\item 接線sourceの非対数型は、$r\in\mathbb Z\setminus\{0\}$、
+$w\ne0$、$(r+1)h=0$ に対する
+\begin{equation}\label{eq:product-trivial-double-constant-tangent}
+ \begin{split}
+ \pi_{r,w,h}={}&(b-a^2)\partial_a\wedge\partial_b
+       +h\partial_c\wedge\partial_d\\
+ &+\partial_a\wedge(-rc\partial_c-d\partial_d)
+ +\partial_b\wedge\bigl(-2rac\partial_c+(-2ad+w)\partial_d\bigr).
+ \end{split}
+\end{equation}
+この族のPfaffianは $h(b-a^2)+rw c$ である。
+$h=0$ の全族は $\mathcal W_{1,x}$ に属し、
+$r=-1$ の全族は $\mathcal A_{MM}$ に属する。
+従って定数重複行を持つ全構造は
+$\mathcal Z_{CT}\cup\mathcal W_{1,x}\cup\mathcal A_{MM}$ に帰属する。
+\end{enumerate}
+逆に、表示した全パラメーターは指定されたsource、一般階数四、
+自明射影モノドロミー、定数重複行を持つ二重線と別線の水平残余を与える。
+これは全表示による尽性であり、軌道の重複を除いたパラメーター化ではない。
+\end{theorem}
+
+\begin{lemma}[線型接続の非対数性の排除]
+\label{lem:product-trivial-double-constant-linear-log}
+本節の仮定の下で $m=y_0$ とする。
+混合場はtargetアフィン場であり、その二次元の線型接続 $\Gamma$ は
+第一二次曲線 $C$ に沿って対数的である。
+\end{lemma}
+\begin{proof}
+水平な直線 $y_0=0$ を保つ射影場はアフィン場なので、
+$z=(c,d)^t$ に対して
+\[
+ u=U_1z+u_0,\qquad v=V_1z+v_0,\qquad
+ \Gamma=(V_1\,da-U_1\,db)/f
+\]
+と書ける。水平鉛直成分 $S$ はtarget次数一以下である。
+従って第二純粋係数 $B$ は二次以下であり、最高次数の恒等式は
+\begin{equation}\label{eq:product-trivial-double-leading-zero}
+ fB_2=\det(U_1z,V_1z).
+\end{equation}
+線型部分の平坦性と、全アフィン接続の自明モノドロミーから、
+$\Gamma$ は平坦で、その線型モノドロミーも恒等である。
+
+$\Gamma$ が $C$ に非対数的と仮定する。
+補題\ref{lem:product-ranktwo-connection-nonlog}の局所計算により、
+横断変数 $t$、曲線方向 $s$ と正則基底を選べば、
+留数と接線方向の極係数は
+\[
+ P_0=\operatorname{diag}(\rho+1,\rho),\qquad Q_0=E_{12}
+\]
+となる。正則なsource依存の線型基底変更は、全双ベクトルの正則性、
+target次数、式\eqref{eq:product-trivial-double-leading-zero}を保つ。
+第一純粋係数は $a(s,t)t$、$a(s,0)\ne0$ と書ける。
+この式の混合行列式の $t=0$ での係数は、非零スカラーを除いて
+\[
+ \det(P_0z,Q_0z)=-\rho z_2^2
+\]
+である。従って $\rho=0$ が必要である。
+
+同補題の共鳴障害の消滅とFuchs正常化から、
+線型水平行列 $M$ は $C$ の一般点で正則で、Smith指数 $(0,1)$ を持つ。
+全射影モノドロミーが自明で、直線 $y_0=0$ が固定されているので、
+有理水平枠をアフィン表示
+\[
+ N=\begin{pmatrix}1&0\\p&M\end{pmatrix}
+\]
+で取れる。平行移動接続を $\gamma$ とすれば $dp=M\gamma$ である。
+$M$ は正則、$\gamma$ は高々単純極なので $dp$ も高々単純極である。
+有理関数 $p$ に極があれば、その法線微分には二位以上の極が生じる。
+従って $p$ も正則であり、$N$ のSmith指数は $(0,0,1)$ となる。
+
+このSmith型では、次数付き局所枠
+$N=G(s)\operatorname{diag}(1,1,t)H(s,t)$ において
+$\beta(\operatorname{diag}(0,0,1),Q_0)=0$ である。
+式\eqref{eq:product-integral-residual-pole-match}により、水平三次式 $F$ の
+$\langle Ge_0,Ge_1\rangle$ への制限は零となる。
+従ってこの二次元平面は、二つの固定された直線成分のどちらかの平面である。
+その微分も同じ平面に入るので $k_{20}=k_{21}=0$ となり、
+接線方向の極は消える。正則右因子 $H$ はこの対数性を変えない。
+これは $\Gamma$ の非対数性に反する。
+\end{proof}
+
+\begin{proof}[全整数を保持したアフィン係数の分類]
+前補題とC-log正常形の平坦性を二次元線型部分に適用する。
+モノドロミーが恒等なので定数留数は半単純で整数固有値を持つ。
+関係 $[M,N]=-N/2$、$[M,P]=-P/2$ と整数固有値差から $N=P=0$ である
+（補題\ref{lem:product-trivial-log-semisimple}と同じ議論）。
+従って定数target線型変換により
+\[
+ \Gamma=\operatorname{diag}(\lambda_1,\lambda_2)d\log f,
+ \qquad \lambda_1,\lambda_2\in\mathbb Z
+\]
+とできる。式\eqref{eq:product-trivial-double-leading-zero}から $B_2=0$ であり、
+$B=h_0+h_1c+h_2d$ として全ての純粋係数を保持する。
+
+固有値 $\lambda$ の方向の平行移動は、大域source場の全八係数で
+\[
+ P=x_2+ax_0+bx_4+a^2x_6+abx_7,\qquad
+ Q=x_3+bx_1+ax_5+abx_6+b^2x_7
+\]
+と書ける。平坦性は正確に
+\begin{equation}\label{eq:product-trivial-double-translation-flat}
+ f(P_a+Q_b)-(1-\lambda)(f_aP+f_bQ)=0
+\end{equation}
+である。
+割線型での全係数条件は
+\[
+ \begin{gathered}
+ x_0+x_1=0,\quad (2\lambda+1)x_6=(2\lambda+1)x_7=0,\\
+ (\lambda-1)x_4=(\lambda-1)x_5=0,\quad
+ (\lambda-1)x_2=3x_7,\quad(\lambda-1)x_3=3x_6.
+ \end{gathered}
+\]
+接線型では次の全条件となる：
+\[
+ \begin{gathered}
+ x_7=0,\quad(2\lambda+1)x_6=0,\quad
+ 2(1-\lambda)x_4+(\lambda+2)x_6=0,\\
+ x_0+\lambda x_1=0,\quad(2\lambda+1)(\lambda-1)x_1=0,\\
+ (1-\lambda)(2x_2-x_5)=0,\quad(\lambda-1)x_3=0.
+ \end{gathered}
+\]
+これらは $\lambda$ を変数として生成した係数イデアルの等号であり、
+一般値での計算ではない。
+
+整数 $\lambda\ne1$ では、解はある定数 $k$ に対する
+$(P,Q)=k(f_b,-f_a)$ だけである。
+$\lambda\ne0$ なら定数target平行移動で消せる。
+$\lambda=0$ ならこの項は $-k\,d\log f$ という平行移動接続であり、
+自明モノドロミーは $k=0$ を要求する。
+従って、両固有値が一でない場合は全接続がC-logである。
+
+一方の固有値が一の場合、他方を $r$ として、その方向を $c$ とする。
+$r\ne1$ なら前段で $c$ 方向の平行移動を消せる。
+両固有値が一の場合も同じ規格化ができることを確認する。
+式\eqref{eq:product-trivial-double-translation-flat}は $P_a+Q_b=0$ なので、
+全平行移動は二次以下の多項式列 $p$ により
+$u_0=-p_b,v_0=p_a$ と書け、水平座標は $z'=fz+p$ である。
+水平三次式を $y_0^2(\alpha z'_1+\beta z'_2+\gamma y_0)$、
+$(\alpha,\beta)\ne(0,0)$ と書けば
+\[
+ \Phi=\alpha c+\beta d+
+ \frac{\alpha p_1+\beta p_2+\gamma}{f}.
+\]
+正則性と次数から最後の商は定数である。
+従って定数targetアフィン変換により $\Phi$ は $c$ の非零定数倍となり、
+$c$ 方向の $p$ は定数、すなわちその平行移動接続は零となる。
+これで $r=1$ の重複共鳴も同じ次の計算に含まれる。
+
+割線型では定数平行移動の後に
+\[
+ u=(-rac,-ad+p+qb),\qquad
+ v=(rbc,bd+w+za)
+\]
+である。$r\ne0$ に対する全Jacobi条件は正確に
+\[
+ h_1=h_2=p=q=w=z=0,\qquad(r+1)h_0=0.
+\]
+残る非零Pfaffianは $r=-1,h_0\ne0$ の三重線型だけであり、本節では除かれる。
+$r=0$ では一般階数四は $h_2\ne0$ を要求し、全Jacobi式が
+$h_0=h_1=p=q=w=z=0$ を与えるのでC-logに戻る。
+よって割線型の非対数解は存在しない。
+
+接線型では
+\[
+ u=(-rc,-d+ta+p+qb),\qquad
+ v=(-2rac,-2ad-tb+w+za)
+\]
+と書ける。$r\ne0$ の全Jacobi条件は
+\[
+ h_1=h_2=q=t=0,\qquad z=2p,\qquad(r+1)h_0=0
+\]
+に正確に等しい。$d\mapsto d-p$ により式\eqref{eq:product-trivial-double-constant-tangent}を得る。
+$r=0$ では、一般階数四から $h_2\ne0$ であり、全条件は
+\[
+ h_1=q=t=w=0,\qquad z=2p,\qquad h_0=-h_2p
+\]
+となる。同じ平行移動の後にC-logとなる。
+
+最後に全接続がC-logの場合を整理する。
+補題\ref{lem:product-trivial-log-semisimple}により $S=B$ である。
+重複行が $y_0$、単純行が別線なので、定数アフィン変換により $B=\kappa c$ とできる。
+これを保つ半単純アフィン場は、定数アフィン共役により
+$n c\partial_c$、$n\in\mathbb Z$ となる。
+従って式\eqref{eq:product-trivial-double-constant-log}を得る。
+\end{proof}
+
+\begin{proof}[実現と既知成分への帰属]
+式\eqref{eq:product-trivial-double-constant-tangent}では
+\[
+ N=\begin{pmatrix}1&0&0\\0&f^r&0\\wa&0&f\end{pmatrix}
+\]
+が有理アフィン水平枠であり、$r\in\mathbb Z$ なら自明モノドロミーを与える。
+$h=0$ では水平三次式は $rw z_0^2z_1$、
+$r=-1$ では $z_0^2(hz_0-wz_1)$ である。
+$w\ne0$ は一般階数四と二つの直線の相異性のために必要十分である。
+接線方向の平行移動項 $w\,da/f$ が非零なので、全接続はC非対数である。
+対数型の実現は同じく $N=\operatorname{diag}(1,f^n,1)$ と
+水平三次式 $\kappa z_0^2z_1$ から分かる。
+
+対数型の第二純粋係数を $c(\kappa+\varepsilon d)$ に変える。
+接線sourceではさらに $f_\delta=b+\delta b^2-a^2$ とし、
+混合項のsource場を $(f_\delta)_b\partial_a-(f_\delta)_a\partial_b$ に変える。
+これは全パラメーターでPoissonである。
+一般の $\varepsilon,\delta$ では二次曲線・三角形のSNC表示となり、
+定理\ref{thm:product-snc-closure}から $\mathcal Z_{CT}$ に属する。
+閉性により対数型の全点も同成分に属する。
+
+$h=0$ の非対数族にtarget変換 $(c,d)\mapsto(1/c,d/c)$ を施す。
+$R=-r$、$K_R=Rc\partial_c+(R+1)d\partial_d$ と置くと、全六係数は
+\[
+ \bar\pi=f\partial_a\wedge\partial_b
+ -(\partial_a+2a\partial_b)\wedge K_R
+ +w\partial_b\wedge c\partial_d
+\]
+となる。ここで整数 $R$ に対する帰属を非整数の定理から推論せず、
+式\eqref{eq:product-tangent-W-boundary}の実際の変形をそのまま使う。
+$f_t=b+t^2b^2-a^2$、
+$H_t=(1+2t^2b)\partial_a+2a\partial_b$ として
+\[
+ \bar\pi_t=f_t\partial_a\wedge\partial_b+2Rtcd\partial_c\wedge\partial_d
+ -H_t\wedge K_R+w(\partial_b-t\partial_a)\wedge c\partial_d
+\]
+は全ての $R,w,t$ でPoissonである。
+$tw\ne0$ の変換
+\[
+ (a',b',c',d')=
+ (1+2t(a+tb),1+2t(-a+tb),c,d/(2wt))
+\]
+による押し出しを $1/(2t)$ 倍すると、正確に $\eta_{1,R}$ となる。
+従って $\bar\pi_0$、従って元の全 $h=0$ 族は $\mathcal W_{1,x}$ に入る。
+
+$r=-1$ の例外的な純粋定数項も含めて帰属させる。
+\[
+ g_t=(1+ta)b-a^2,\qquad
+ E_t=(1+ta)\partial_a+(2a-tb)\partial_b,
+ \qquad h_y=c\partial_c-d\partial_d
+\]
+とし、次の全多項式族を用いる：
+\begin{equation}\label{eq:product-trivial-double-constant-AMM-deformation}
+ \Pi_t=g_t\partial_a\wedge\partial_b
+ +(h-tcd)\partial_c\wedge\partial_d
+ +E_t\wedge h_y+w\partial_b\wedge\partial_d.
+\end{equation}
+全Jacobi式は零で、$t=0$ が $\pi_{-1,w,h}$ である。
+$t\ne0$ において
+\[
+ (a',b',c',d')=(1-ta+t^2b,1+ta,c,d)
+\]
+による押し出しの $-1/t$ 倍は、全六係数について
+式\eqref{eq:product-minimal-minimal-family}の
+$\mu_{-wt,-h/t}$ に一致する。
+定理\ref{thm:product-minimal-minimal-component}と閉性から
+$\pi_{-1,w,h}\in\mathcal A_{MM}$ である。
+以上の変形は全整数と $h=0$ を含む例外値を保持する。
+\end{proof}
+
+\begin{remark}[検証と依存]
+\nolinkurl{computations/check_product_trivial_double_constant_repeated.py} は
+局所二次行列式の係数、全八係数の平坦性イデアル、二方向の全整数共鳴分岐、
+残る全Jacobiイデアル、正常形、実際のPoisson変形と二つの全六係数同定を検算する。
+線型接続の対数性、自明モノドロミーによる零固有値の平行移動の排除、
+重複固有値一の水平座標による還元、および閉包による帰属は本文の証明による。
+位数二の半整数結果を整数の一般値へ置き換えて用いた箇所はない。
+形式証明器は使用していない。
+\end{remark}

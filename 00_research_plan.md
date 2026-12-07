@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-07 / v0.31。入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は本書 → [AGENTS.md](AGENTS.md) → 必要な[研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)の順に読む。**正本は `uedakazushi/poisson-dp6/main`** であり、旧会話・旧bundleは再開の前提にしない。
+2026-12-07 / v0.32。入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は本書 → [AGENTS.md](AGENTS.md) → 必要な[研究ノート](notes/research_notes.md)・[日本語LuaLaTeX主原稿](papers/poisson-dp6.tex)の順に読む。**正本は `uedakazushi/poisson-dp6/main`** であり、旧会話・旧bundleは再開の前提にしない。
 
 ## 研究固有の目標と達成基準
 
@@ -26,7 +26,10 @@
 | 最小・最小支持A_MM | 交換不変な16次元成分。代表は (ab−1)∂ab+(cd+1)∂cd+h_x∧h_y+∂a∧∂d。mixed2、一般rank4、全概型の一般点で滑らか | thm:product-minimal-minimal-component |
 | 全階数二 | 安定な双pure分岐は全曲線型でネット。一方pure零・厳密半安定も全帰属。一般rank2はN二つ、E四つ、R_△、P_netの正確に八成分 | cor:product-all-ranktwo-membership、cor:product-eight-ranktwo-components |
 | 一方pureが被約既約 | 滑らか・節点・尖点の全構造がS/P_net/対応するH/Jへ入る。次数三分岐では両pureは同型な被約既約三次 | thm:product-integral-pure-exhaustive |
-| 二次曲線＋直線の未分類範囲 | 全非自明モノドロミーに加え、割線sourceの被約水平残余全体を全帰属。未知は自明型で、割線sourceでは二重線＋別線、接線sourceでは二次曲線＋接線または二重線＋別線。初期ゲージ次数の仮定なし | cor:product-secant-reduced-residual-exhaustive、cor:product-conic-line-refined-remainder |
+| 割線付き二次曲線の純粋型 | 一方のpureが滑らかな二次曲線＋割線である全構造を帰属。階数・モノドロミー・水平残余の重複度・ゲージ次数の追加仮定なし | thm:product-secant-pure-exhaustive |
+| 自明型の二重水平線 | 両sourceで全帰属。割線型は完全微分の非零留数障害からZ_CT。接線非対数型は定数重複行がW_1,x/A_MM、定数単純行がD_x、両一次行は不存在 | thm:product-trivial-double-exhaustive |
+| 接線sourceの接線付き二次残余 | 定数Qは全帰属。B=0も唯一正常形とPoisson変形で処理。非定数Qはu=0,1,3,4、次数三以下の十六必要入力へ還元 | prop:product-trivial-tangent-residual-finite-input、thm:product-trivial-tangent-constant-metric |
+| 二次曲線＋直線の未分類範囲 | 接線source・自明モノドロミー・接線付き水平二次曲線の非定数Qだけ。十六必要入力の全解・全帰属は未完で、各入力の実現も主張しない | cor:product-conic-line-refined-remainder |
 | 位数二の接線型の二重線入力 | 定数原始行の全分岐に加え、両一次行も全帰属。非対数極係数Qの恒等式と全64混合係数の消去でr=1/2の一軌道に限り、全六係数の射影同定でCへ帰属 | lem:product-double-linear-pole-coefficient、thm:product-order-two-both-linear-exhaustive |
 | 冪単対数と全J2/J3 | 水平log(T_u)は大域的な定数冪零行列。J3全体はZ_CC。J2⊕1はC-logまたはW1/W2で尽くし、接線非対数型は二重・三重水平線も含めW1∩W2。符号付きJ2⊕(−1)はZ_CT∪L_CT | prop:product-conic-line-constant-nilpotent、thm:product-regular-unipotent-exhaustive、cor:product-unipotent-J2-exhaustive、thm:product-signed-jordan-exhaustive |
 | α1半単純切片 | A=ab−1、[h_x+h_y,π]=0の全閉点を、七開型・十片辺零族・二十両辺零族で覆い、二十の既知成分へ全帰属 | cor:product-semisimple-slice-exhaustive |
@@ -38,15 +41,15 @@
 
 ## 残る核心と優先順位
 
-未知成分があれば、その一般点は **rank4・非SNC、両pureがそれぞれ可約・非被約・零** である。全rank2・被約既約pure・C-log・α1全切片に加え、二次曲線＋直線の全非自明モノドロミーと被約既約水平残余を処理した。割線sourceの被約水平残余全体も尽くした。有限モノドロミーからY_x/Y_yとXが現れるため、既成分への帰属と新成分の検出を併行する。完全分類という目標を維持し、四十六を総数の予想として固定しない。付値三の十配分が全て解決したため、優先対象を自明型の水平二重線と接線sourceの接線付き二次曲線へ移す。
+未知成分があれば一般rank4・非SNCであり、両pureはそれぞれ接線付き二次曲線、三直線、二重線＋別線、三重線、または零である。全rank2、被約既約pure、割線付き二次曲線pure、C-log、α1全切片は帰属済み。二次曲線＋直線の純粋型では、接線source・自明型・接線付き水平二次曲線の非定数Qだけが残る。二重線残余の全整数共鳴と全原始行を尽くしたため、優先対象をこの有限入力へ移す。完全分類という目標を維持し、四十六を総数の予想として固定しない。
 
-1. **自明型の水平二重線と別線を解く。** 割線sourceで残る水平残余はこの型だけであり、接線sourceにも同じ型が残る。Φ=λℓm²の二原始行の水平式とC/LのSmith旗を出発点とし、位数二型で用いた半整数を整数共鳴へ置き換える際には全整数を保持する。まず重複行mが定数の場合と単純行ℓが定数の場合を分け、全affine拡張と第二pureの大域性を解く。両行が動く場合は、原始次数の上界を証明してから有限化する。既存の三重線・全非自明モノドロミー・被約水平残余は再探索しない。
+1. **接線sourceの接線付き二次曲線残余を解く。** 原始水平因子をΦ=κL^αℓq、q=y^tQyとし、detQ=cC^uL^(3e−2u)、ℓ adj(Q)ℓ^t=0を課す。定数Qは処理済み。残る十六必要入力は、u=0,1で(e,d)=(1,0..2),(2,0..1),(3,0)、u=3で(2,0..1),(3,0)、u=4で(3,0)。r=u/3−1を用いた水平式が全64混合係数について線型であり、新たな自由整数はない。e=1,u=0ではd=1の具体点をV_xへ帰属させ、全概型での滑らかさも証明した。d=2の具体族は全Jacobiと有理枠を確認し、h=0の接空間19・軌道16・mixed6を得たが、帰属は未確認である。この族の帰属と、定数行列式の対称行列束の全正常化を先に進める。候補五入力の被覆はまだ証明していない。e=1,u=1ではdetQ=cfの一次対称表示を定数合同で規格化する。その後、全平坦性と第二pureの底独立性を解き、既知成分の退化または全Jacobi微分で帰属・新成分性を判断する。十六は成分数でも全実現の主張でもない。
 
-2. **接線source・自明型の滑らかな二次曲線＋接線残余を解く。** 二次曲線・直線・接点の残余一形式を、sourceの完全微分と比較する。割線sourceでは分離型Sとなる既証の留数障害は、接線sourceへそのまま移らない。次に原始接線枠または接点の水平旗を取り、整数共鳴を保持した大域係数系へ還元する。解決済みの割線付き二次残余と混同しない。
+2. **残る純粋曲線型と共鳴切片。** α=±2,±1/2、α=0の対称性切片、対称性を持たない一般点、三角形・共点三直線・二重直線＋別線・三重直線・pure零を区別する。α1全切片の三十零辺族、割線付き二次曲線pure、二次曲線sourceの全非自明モノドロミーと二重線残余は再探索不要。有限体の順位下界だけを成分認定に使わず、実族の微分と全Jacobi微分の相補性を確認する。
 
-3. **残る純粋曲線型と共鳴切片。** α=±2,±1/2、α=0の対称性切片、対称性を持たない一般点、三角形・共点三直線・二重直線＋別線・三重直線・pure零を区別する。α1全切片の三十零辺族は再探索不要。有限体の順位下界だけを成分認定に使わず、実族の微分と全Jacobi微分の相補性を確認する。
-4. **分類を支える境界と相対概型。** H/Jの特異三次ファイバー、可約三次への退化、Casimir全通過成分を調べる。双対CasimirにはK_vee/H_x/H_yが通るが全分解は未決。Mの一般Pfaffianには純粋因子が残らないため、初期点の因子だけで非包含性を主張しない。Dの通常交叉とτのtacnodeは全局所環まで確定済みである。
-5. **公表に向けた一次文献比較。** 全モデルの新規性、Fl(3)の冪零指数・成分交叉、量子化と商は主分類の進展に応じて扱う。既存構成の再発見と本稿の成分性・尽性・局所概型の結果を分ける。
+3. **分類を支える境界と相対概型。** H/Jの特異三次ファイバー、可約三次への退化、Casimir全通過成分を調べる。双対CasimirにはK_vee/H_x/H_yが通るが全分解は未決。Mの一般Pfaffianには純粋因子が残らないため、初期点の因子だけで非包含性を主張しない。Dの通常交叉とτのtacnodeは全局所環まで確定済みである。
+
+4. **公表に向けた一次文献比較。** 全モデルの新規性、Fl(3)の冪零指数・成分交叉、量子化と商は主分類の進展に応じて扱う。既存構成の再発見と本稿の成分性・尽性・局所概型の結果を分ける。
 
 ## 先行研究・依存関係
 
@@ -56,9 +59,9 @@
 
 ## 確認状態・再現・保存先
 
-Python3.12.16 / SymPy1.14.0。今回の五checkerは symmetric_pencil、trivial_conic_constant_line、trivial_conic_constant_metric、trivial_conic_moving_data、trivial_conic_linear_line で、全項目PASSを確認した。定数合同による全一次二次形式の正常化、定数直線の全16平行移動係数・全6第二pure係数と全共鳴、直交支持の恒等式、一次二次形式の全64混合係数・全平坦性/Jacobiイデアル、最後の一次行列系を厳密検算した。新しい証明は作成担当とは別に独立読解し、係数計算も再実行した。二つのJ族への全六係数同定、普遍Poisson変形、2ρ0での全Jacobi65次minor=62 mod101を確認した。任意次数の初期ゲージからの還元、留数一形式による単元の強制、既知成分の次元を使う一意通過成分の議論は本文の数学的証明であり、有限標本の観察ではない。既存の四十六成分の認定、全rank2、被約既約pure、局所環等は保持するが、その全計算を今回再実行したわけではない。形式証明器は未使用で、文献上の新規性は未確定である。 コマンドと依存はREADMEに集約する。
+Python3.12.16 / SymPy1.14.0。今回の五checkerは trivial_double_residue、trivial_double_constant_repeated、trivial_double_constant_simple、trivial_double_both_linear、trivial_tangent_residual で、全項目PASSを確認した。任意Smith指数の極係数と完全微分の三恒等式、定数重複行の全整数共鳴と全アフィン拡張、定数単純行の両source各八代表、両一次行の四代表と全整合イデアル、接線二次残余の付値・有限入力・第二pure零正常形を厳密検算した。一次Qの二つの具体例は全パラメータでJacobi・大域性・有理枠を確認し、第一例のV_xへの明示変形と全六係数同定も検算した。--tangent-spacesも実行し、二例の全Jacobi/軌道の厳密QQ階数と非零小行列式を再生成した。第一例の滑らか性は既知dimV_xとの比較による証明、第二例の帰属は未確認である。新しい証明は作成担当とは別に独立読解し、五checkerを別実行した。既知成分への帰属は全六係数の同定または実際のPoisson変形と閉性による。任意次数の初期ゲージからの還元、完全微分の留数障害、全整数の尽性、定数座標による正常化は本文の数学的証明であり、有限標本の観察ではない。既存四十六成分の認定、全rank2、被約既約pure、局所環等は保持するが、その全計算を今回再実行したわけではない。形式証明器は未使用で、文献上の新規性は未確定である。 コマンドと依存はREADMEに集約する。
 
-通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。この実行環境で不足していたLuaTeX-ja等を補完し、LuaLaTeX・latexmkで292頁の本文PDFとSyncTeXを再生成した。未解決参照・引用、欠落文字、Overfull警告は零。新定理・対称行列束の補題・普遍行列式・全帰属表を含む主要七頁（204、208、210、211、214、215、266頁）の画像表示と、全頁の文字が用紙内に収まることを確認した。全頁の目視やVS Code UIの操作を行ったとはしない。ソースの静的整合確認と組版成功を混同しない。著者欄は空。2026-12-07のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
+通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、出力PDFとSyncTeXは `build/` に置く。既存VS Code LaTeX Workshop設定を維持する。2026-12-07に主原稿全体をLuaLaTeXで308頁へ組版し、未定義参照・引用、欠落文字、Overfull警告がないことを確認した。主要10頁を表示確認し、全頁の抽出文字のページ外逸脱も零だった。ソースの静的整合確認と組版成功を混同しない。著者欄は空。2026-12-07のcollaborator照会ではshinnosukeokawaは公開repoのreadのみであり、共同編集権限の根拠とはしない。権限・著者情報は変更しない。
 
 ## 一般の研究運営原則と保存許可（研究固有方針とは別）
 

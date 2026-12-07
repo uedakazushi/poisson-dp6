@@ -1,0 +1,160 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.32. 自明二重線残余：定数単純行と動く重複行。
+
+\subsection{自明二重線残余の定数単純行}
+\label{sec:product-trivial-double-constant-simple}
+
+本節では第一純粋成分を $f\partial_{ab}$ とし、割線sourceでは $f=ab-1$、
+接線sourceでは $f=b-a^2$ とする。
+射影モノドロミーは自明、一般Poisson階数は四、
+水平残余は二重直線と相異なる単純直線の和である。
+単純因子の原始行 $\ell$ は定数、重複因子の原始行 $m$ は非定数と仮定する。
+位数二の場合と異なり、モノドロミー固有値で区別される射影を用いない。
+
+\begin{theorem}[定数単純行と動く重複行の全解]
+\label{thm:product-trivial-double-constant-simple}
+上記の仮定の下で、割線sourceには解が存在しない。
+接線sourceでは、定数射影座標変更と全体の非零スカラー倍を除いて、
+全ての解は $r\in\mathbb Z\setminus\{0\}$ に対する次の族に尽くされる：
+\begin{equation}\label{eq:product-trivial-double-constant-simple-family}
+ \begin{split}
+ \rho_r={}&(b-a^2)\partial_{ab}+(1-r)d^2\partial_{cd}\\
+ &+\partial_a\wedge\bigl((rc+ad)\partial_c+(r-1)d\partial_d\bigr)\\
+ &+\partial_b\wedge\bigl(((2r-1)ac+bd)\partial_c
+                 +(c+(2r-1)ad)\partial_d\bigr).
+ \end{split}
+\end{equation}
+全て $\mathcal D_x$ に属する。表示された各構造は射影モノドロミー自明で、
+$C$ に非対数的であり、
+\[
+ \Phi_r=-r(c+ad)^2,
+ \qquad \ell=(1,0,0),\quad m=(0,1,a)
+\]
+を持つ。整数の正負と共鳴値 $r=1$ は全て含まれる。
+異なる整数間の軌道の重複を除くことは主張しない。
+\end{theorem}
+
+\begin{proof}[原始行と有限代表への還元]
+定数target変換で $\ell=y_0$ とする。
+斉次Pfaffianを原始因子へ分解して
+\[
+ \Phi=cC^\beta L^\alpha\ell m^2,\qquad
+ 2\deg m+2\beta+\alpha=3
+\]
+と書ける。$m$ は非定数なので $\deg m=1$、$\beta=0$、$\alpha=1$ である。
+従ってアフィン表示では $\Phi=\lambda m^2$、$\lambda\ne0$ であり、
+この次数評価には射影の存在やその次数を仮定していない。
+
+平坦接続を $\Omega=(V\,da-U\,db)/f$ とする。
+二因子の誘導スカラー形式は、原始行に対する閉じた単純極形式である。
+三角形の原始行と同じ議論により、それぞれ定数倍の $d\log f$ となる。
+$S=\Phi/f$ の水平性から二つの係数の和は重複度込みで $-1$ であり、
+自明射影モノドロミーからその差は整数である。
+従ってある $r\in\mathbb Z$ について
+\begin{equation}\label{eq:product-trivial-double-constant-simple-rows}
+ \ell\Omega=\frac{2r-1}{3}\ell\,d\log f,
+ \qquad
+ m\Omega-dm=-\frac{1+r}{3}m\,d\log f
+\end{equation}
+となる。この段階では $r=0$ を除かない。
+
+$m=(p,q,s)$ と書く。三成分は一次以下であり、二つの水平因子が
+$U=\PP^2\setminus(C\cup L)$ の各点で相異なることから、$(q,s)$ は $U$ 上で同時には零でない。
+$q,s$ が比例する場合、その共通の非定数一次因子の零直線は
+$C\cup L$ に含まれなければならない。
+アフィン表示ではその因子は定数なので、定数target線型変換により $(q,s)=(1,0)$ とできる。
+定数target平行移動で $p$ の定数項を除き、sourceの尺度変更と交換を用いる。
+残る非定数 $p$ は割線型で $a$ または $a+b$、接線型で $a$ または $b$ となる。
+
+$q,s$ が独立なら、その斉次一次式の共通零点は $C\cup L$ に属する。
+$(C,L)$ を保つsource群の、この境界上の三軌道は
+$C\setminus L$、$L\setminus C$、$C\cap L$ である。
+割線型の二交点はsource交換で移り合う。
+これに定数targetの $\mathrm{GL}_2$ 変換を合わせ、$(q,s)$ を下表の三対へ規格化する。
+target平行移動は $p$ に $q,s$ の任意の定数線型結合を加える。
+一次形式空間の残る一次元の係数は、targetの同時尺度変更により零または一へ規格化できる。
+従って全代表は、各sourceにつき次の八つである。
+\begin{equation}\label{eq:product-trivial-double-simple-eight-rows}
+\begin{array}{c|c|c}
+ &\text{割線sourceの }m&\text{接線sourceの }m\\\hline
+ A_0&(0,1,a)&(0,1,a)\\
+ A_1&(b,1,a)&(b,1,a)\\
+ B_0&(0,1,a+b)&(0,1,b)\\
+ B_1&(a-b,1,a+b)&(a,1,b)\\
+ C_0&(0,a-1,b-1)&(0,a,b)\\
+ C_1&(1,a-1,b-1)&(1,a,b)\\
+ D_0&(a,1,0)&(a,1,0)\\
+ D_1&(a+b,1,0)&(b,1,0)
+\end{array}
+\end{equation}
+特に $C_0$ の原始行は二次曲線上に共通零点を持つが、この代表も保持している。
+\end{proof}
+
+\begin{proof}[全係数の消去]
+全八source射影場それぞれに任意の跡零 $3\times3$ 行列を掛け、
+$U,V$ の全六十四係数を用いる。
+式\eqref{eq:product-trivial-double-constant-simple-rows}は、その六十四係数と $r$ の線型系である。
+$B_0,B_1$ は両sourceで線型系自体が不整合となる。
+$D_0,D_1$ は $r=1/2$ を要求し、自明モノドロミーの整数条件と両立しない。
+残る四代表では自由係数は $r$ を含めて四つ以下であり、
+$C_1$ はこの線型系だけで $r=0$ を要求する。
+
+$\ell$ の保存により混合場はtargetのアフィン場である。
+$\Phi$ もtarget次数二なので、許される第二純粋係数 $B$ は二次以下である。
+一般の六係数の $B$ を残し、
+\begin{equation}\label{eq:product-trivial-double-simple-finite-equations}
+ \begin{split}
+ &f(U_a+V_b)-f_aU-f_bV+VU-UV=0,\\
+ &fB-\det(y,Uy,Vy)=\lambda(my)^2,\qquad \lambda\ne0,\qquad y=(1,c,d)^t
+ \end{split}
+\end{equation}
+を全ての多項式係数について課す。
+\nolinkurl{check_product_trivial_double_constant_simple.py} は
+$z\lambda-1=0$ を加えて非零性を保持し、残余イデアルを有理数上で厳密に計算する。
+
+割線sourceの四代表、および接線sourceの $C_0,C_1$ では、イデアルは単位イデアルである。
+接線sourceの $A_1$ では唯一の解が $r=3/2$ を要求するため、整数条件で除外される。
+接線sourceの $A_0$ では、三つの残る混合係数を $t_1,t_2,t_3$ とすると、
+残余イデアルは正確に
+\[
+ \left(z\lambda-1,\ t_1,t_2,t_3,\ \lambda+r,
+       B-(1-r)d^2\right)
+\]
+である。最後の表示は $B$ の全六係数の等式を意味する。
+従って $r\ne0$ と式\eqref{eq:product-trivial-double-constant-simple-family}だけを得る。
+この計算は整数を有限範囲で試したものではなく、$r$ を変数とする全イデアルの計算である。
+
+平坦性と水平残余の一致はPoisson条件を与える。
+さらにcheckerは、得られた全一パラメーター族の四つのJacobi恒等式を
+直接展開して全て零であることも確認する。
+これで特殊な整数や行の二次曲線上の共通零点を落とさずに尽くした。
+\end{proof}
+
+\begin{proof}[自明性・非対数性・成分帰属]
+表示された混合場の線型部分を $U_1,V_1$ とし、
+\[
+ M=\begin{pmatrix}a&b\\1&a\end{pmatrix},\qquad \det M=-f
+\]
+と置く。アフィン接続は正確に
+\[
+ \Gamma=M^{-1}dM-rI_2\,d\log f
+       =(f^{-r}M)^{-1}d(f^{-r}M)
+\]
+である。$r\in\mathbb Z$ なら $f^{-r}M$ は有理行列であるから、
+三次元へ定数の第一座標を加えた射影接続のモノドロミーは自明である。
+一方、二次曲線上の接線方向の極係数は
+\[
+ (V_1-2aU_1)|_{b=a^2}
+ =\begin{pmatrix}-a&-a^2\\1&a\end{pmatrix}\ne0
+\]
+であり、全ての $r$ で非対数的である。
+$\Phi_r=-r(c+ad)^2$ と $r\ne0$ により一般階数は四で、水平残余型も指定通りである。
+
+target座標 $c,d$ を交換すると、式\eqref{eq:product-trivial-double-constant-simple-family}は
+式\eqref{eq:product-tangent-determinant-square}の一次行列式族で、同所のパラメーターを $s=-r$ としたものに等しい。
+この既存族の $\mathcal D_x$ への帰属は、同式の証明にある
+$M_\varepsilon$ を用いた実際のPoisson変形で得られる。
+その表示は $s$ に関して多項式的であり、既に帰属が証明された稠密なパラメーター集合を含む。
+$\mathcal D_x$ は閉集合なので、帰属は全ての複素 $s$、従って本節の全整数 $r$ に延長する。
+checkerはこの族とのtarget交換による全六係数の恒等式も検証する。
+\end{proof}

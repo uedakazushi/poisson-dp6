@@ -1,0 +1,206 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-07 / v0.32. 自明型の二重水平線、完全微分と次数に依存しない還元。
+
+\subsection{自明モノドロミーの二重水平線と完全微分}
+\label{sec:product-trivial-double-residue}
+
+水平残余が二重直線と別の直線である場合を扱う。
+自明モノドロミーでは、異なるモノドロミー固有値への正則射影は使えない。
+ここでは三次元の次数付き格子と残余三次式を直接比較する。
+
+\begin{lemma}[二重水平線の整数指数と完全微分]
+\label{lem:product-trivial-double-exact-residue}
+第一純粋曲線を滑らかな二次曲線 $C$ と割線または接線の和とする。
+一般階数四、射影モノドロミーが自明、水平残余が二重直線と別線であると仮定する。
+接続が $C$ に非対数的なら、ある整数 $r\ne0$ と
+非定数有理関数 $w\in\CC(C)$ が存在して
+\begin{equation}\label{eq:product-trivial-double-exact-residue}
+ dw=\frac1r\omega_A
+\end{equation}
+を満たす。ここで $\omega_A$ は第一純粋双ベクトルの逆の留数である。
+さらに、Pfaffianは垂直因子としての $C$ を持たない。
+\end{lemma}
+\begin{proof}
+水平座標で残余三次式を $C_0=z_2z_0^2$ とする。
+自明射影モノドロミーの有理展開行列を取り、
+補題\ref{lem:product-simple-pole-graded-lattice}の一般点での議論を用いる。
+$K=\CC(C)$、$t=f$ とし、正則可逆な右因子と共通スカラー冪を除けば
+\[
+ N=G(s)\operatorname{diag}(1,t^p,t^q),\qquad
+ G=(u,v,z)\in\operatorname{GL}_3(K),\qquad 0\le p\le q
+\]
+と書ける。右因子を除く座標変更は全双ベクトルの正則性と非対数性を保つ。
+$P=\operatorname{diag}(0,p,q)$、$G^{-1}G'=(k_{ij})$ とする。
+接線方向の非対数極係数 $Q_0$ に許される成分は
+$k_{10}$（$p=1$）、$k_{20}$（$q=1$）、$k_{21}$（$q-p=1$）であり、
+より大きい指数差に対応する成分は零である。
+\begin{equation}\label{eq:product-trivial-double-beta}
+ \beta(P,Q_0)
+ =p k_{20}y_0^2y_1+p k_{21}y_0y_1^2-q k_{10}y_0^2y_2.
+\end{equation}
+$A=a_0(s)t\partial_s\wedge\partial_t+O(t^2)$ と書けば、
+$S=C_0(Ny)/\det N$ の単純極係数は
+式\eqref{eq:product-integral-residual-pole-match}により $a_0\beta(P,Q_0)$ である。
+
+まず $p=0$ の場合、非対数項があり得るのは $q=1$ だけであり、
+式\eqref{eq:product-trivial-double-beta}は零となる。
+従って $S$ は正則であり、平面 $\langle u,v\rangle$ は
+$C_0$ のいずれか一つの固定直線成分の線型平面に含まれる。
+両者は二次元なので等しく、その微分も同じ平面に入る。
+ゆえに $k_{20}=k_{21}=0$ となり、非対数性に反する。
+以後 $p\ge1$ である。このとき $Q_0\ne0$ なら
+式\eqref{eq:product-trivial-double-beta}も非零であり、$S$ の極は正確に一位である。
+従って $\Phi=fS$ は $C$ で一般に非零である。
+
+最低重みの $C_0(Ny)$ は一次式と一次式の平方との積である。
+$(p,q)=(1,2)$ で $k_{10}k_{21}\ne0$ なら、
+\[
+ \beta=y_0(k_{21}y_1^2-2k_{10}y_0y_2)
+\]
+の二次因子は階数三であり、この因子型にはならない。
+従って両係数が同時に非零となる場合はない。
+これと指数差の条件により、以下の三つの場合で尽くされる。
+
+\emph{$(p,q)=(1,1)$ の場合。}
+$u=(u_0,u_1,0)^t$、$u_0\ne0$ であり、
+$v_2,z_2$ は少なくとも一方が非零である。
+極係数の一致は
+\[
+ \frac{u_0^2v_2}{\det G}=a_0k_{20},\qquad
+ \frac{u_0^2z_2}{\det G}=-a_0k_{10}
+\]
+となる。$z_2\ne0$ としてよい。
+$\det(u,u',z)=k_{10}\det G$
+と $u_2=u_2'=0$ を用いると
+\[
+ \left(\frac{u_1}{u_0}\right)'
+ =\frac{k_{10}\det G}{u_0^2z_2}=-\frac1{a_0}.
+\]
+従って $w=u_1/u_0$、$r=1$ が求めるものである。
+
+\emph{$p=1<q$、$k_{10}\ne0$ の場合。}
+上の因子型の比較から $k_{21}=0$ であり、最低重み項は
+$u_0^2z_2y_0^2y_2$ である。従って
+$u_2=v_2=0$、$u_0z_2\ne0$ となる。
+$D=u_0v_1-u_1v_0$ と置けば $\det G=z_2D$ であり、極係数の一致は
+\[
+ \frac{u_0^2}{D}=-a_0qk_{10}
+\]
+である。$u'=k_{00}u+k_{10}v$ より
+$\det(u,u')$ の最初の二座標での値は $k_{10}D$ である。
+従って $w=u_1/u_0$、$r=q$ とすれば
+$w'=-1/(a_0r)$ を得る。
+
+\emph{$q=p+1$、$k_{21}\ne0$ の場合。}
+この場合 $k_{10}=k_{20}=0$ であり、$[u]$ は定数である。
+最低重み項は $u_2v_0^2y_0y_1^2$ だから、$u_0=0$、$u_2v_0\ne0$ である。
+$C_0$ を保つ定数変換 $z_1\mapsto z_1-\gamma z_2$ により
+$u=(0,0,h)^t$ とできる。$D=v_0z_1-v_1z_0$ と置けば
+$\det G=hD$ であり、極係数の一致は
+\[
+ \frac{v_0^2}{D}=a_0p k_{21}.
+\]
+最初の二座標への射影を取ると
+$v'=k_{11}v+k_{21}z$ であるため、
+\[
+ \left(\frac{v_1}{v_0}\right)'
+ =\frac{k_{21}D}{v_0^2}=\frac1{a_0p}.
+\]
+従って $w=v_1/v_0$、$r=-p$ が求めるものである。
+
+三場合とも $\omega_A=-ds/a_0$ なので
+式\eqref{eq:product-trivial-double-exact-residue}を得る。
+$G$ は $K$ 上に取ったので $w$ は $C$ 上の有理関数であり、
+右辺が非零だから非定数である。
+以上は全ての整数 $0\le p\le q$ を扱い、ゲージ次数の上界を用いない。
+\end{proof}
+
+\begin{proposition}[非対数型の二原始行と有限次数入力]
+\label{prop:product-trivial-double-finite-input}
+前補題の非対数型は、原始多項式行 $\ell,m$ と定数 $\lambda\ne0$ によって
+\begin{equation}\label{eq:product-trivial-double-polynomial-rows}
+ \Phi=\lambda\ell m^2,\qquad
+ \ell\Omega-d\ell=\frac{2r-1}{3}\ell\,d\log f,
+ \qquad m\Omega-dm=-\frac{1+r}{3}m\,d\log f,
+ \qquad r\in\mathbb Z\setminus\{0\}
+\end{equation}
+と書ける。二行は $\mathbb A^2\setminus C$ の各点で独立であり、
+\[
+ (\deg\ell,\deg m)\in
+ \{(0,0),(1,0),(2,0),(3,0),(0,1),(1,1)\}.
+\]
+接線source $f=b-a^2$ では、前補題の旗写像は $w=-a/r+w_0$ である。
+\end{proposition}
+\begin{proof}
+二つの水平直線を原始多項式行で表す。
+補集合では水平自明化が正則可逆なので両行は各点で独立である。
+原始因子分解 $\Phi=h\ell m^2$ において、$h$ の素因子は $f$ に限られる。
+前補題が $\Phi\bmod f\ne0$ を示したため、$h=\lambda$ は非零定数である。
+Pfaffianのsource次数は三以下なので $\deg\ell+2\deg m\le3$ となる。
+
+原始行の誘導スカラー形式は閉じており、境界の外に極を持たず、
+$C,L$ の一般点では高々単純極である。
+原始行の斉次表示を用いれば、$\PP^2$ 上に正則一形式がないことから、
+$L=1$ 上では $C$ 留数と $d\log f$ の積となる。
+前補題の三場合で、重複行と単純行の最低指数の差はそれぞれ $r=1,q,-p$ である。
+共通指数を除いた三指数は $(0,1,r)$ であるため、跡を引くと
+表示した二つのスカラー留数を得る。
+最後に接線sourceでは $\omega_A=-da$ なので完全微分の式を積分すればよい。
+\end{proof}
+
+\begin{lemma}[自明型の対数的二重線の全正常形]
+\label{lem:product-trivial-double-log-normalform}
+第一純粋曲線が滑らかな二次曲線と割線または接線であり、
+一般階数四、射影モノドロミーが自明、水平残余が二重線と別線であるとする。
+$C$ に対数的なら、定数target変換と全体の非零定数倍によって
+\begin{equation}\label{eq:product-trivial-double-log-normalform}
+ \pi_{n,\kappa}
+ =f\partial_a\wedge\partial_b
+ +n(f_b\partial_a-f_a\partial_b)\wedge d\partial_d
+ +\kappa d\partial_c\wedge\partial_d,
+ \quad n\in\mathbb Z,\quad\kappa\ne0
+\end{equation}
+と書ける。ここで $f=ab-1$ または $f=b-a^2$ である。
+これらは全て $\mathcal Z_{CT}$ に属する。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:product-trivial-log-semisimple}により
+$\Omega=M\,d\log f$、$M$ は半単純、$D_MB=0$、$S=B$ である。
+$B=\kappa y_2y_0^2$ と取れば、二つの共変直線は $M$ の固有直線であり、
+その固有値を $\mu,\lambda$ とすると $2\mu+\lambda=0$ である。
+跡零条件から残る固有値も $\mu$ となる。
+半単純性と自明射影モノドロミーにより
+$M=\operatorname{diag}(n/3,n/3,-2n/3)$、$n\in\mathbb Z$ とできる。
+その射影場は $-n d\partial_d$ なので表示を得る。
+
+帰属には実際のPoisson変形を使う。
+第二純粋係数を $d(\kappa+\varepsilon c)$ とし、接線sourceなら
+第一純粋係数を $f_\tau=b-a^2+\tau b^2$ に変え、混合項も $f_\tau$ のHamiltonian場にする。
+全パラメーターでJacobi恒等式が成り立つ。
+一般の $\varepsilon,\tau$ では第一純粋曲線は二次曲線と割線、
+第二純粋曲線は非共点三直線であり、Pfaffianは両者の積である。
+従ってSNC分類の $\mathcal Z_{CT}$ に属し、閉性により元の点も同じ成分に入る。
+$n=0$ は混合係数も変形すれば同じ閉包に入る。
+\end{proof}
+
+\begin{theorem}[割線sourceの自明二重線残余の全帰属]
+\label{thm:product-trivial-double-secant-exhaustive}
+第一純粋曲線が滑らかな二次曲線とその割線であり、一般階数四、
+射影モノドロミーが自明、水平残余が二重直線と別線である構造は、
+全て式\eqref{eq:product-trivial-double-log-normalform}に尽くされ、
+$\mathcal Z_{CT}$ に属する。
+\end{theorem}
+\begin{proof}
+割線型では $C\simeq\PP^1$ 上で $\omega_A=-da/a$ である。
+有理関数の完全微分は全ての点で留数零だが、$-da/a$ は二点で非零留数を持つ。
+従って補題\ref{lem:product-trivial-double-exact-residue}の非対数型は存在しない。
+前補題の対数型の全正常形と帰属を適用すればよい。
+\end{proof}
+
+\begin{remark}[検証範囲]
+\nolinkurl{check_product_trivial_double_residue.py} は任意指数の極係数、
+二つの非零連鎖係数を持つ二次形式の行列式、三つの完全微分の恒等式、
+対数正常形の安定化行列、全JacobiとSNCへの変形を厳密に検算する。
+整数指数の尽性、関数体上での枠、完全微分の留数消滅は本文の証明による。
+形式証明器は用いず、新規性は未確定である。
+\end{remark}
