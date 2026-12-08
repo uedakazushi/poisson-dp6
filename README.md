@@ -1,6 +1,6 @@
 # Poisson structures on degree-six del Pezzo varieties
 
-2026-12-08 / v0.49。日本語LuaLaTeXの研究草稿と、その証明・計算を再開するための現行資料です。正本はこのリポジトリの `main`。
+2026-12-08 / v0.50。日本語LuaLaTeXの研究草稿と、その証明・計算を再開するための現行資料です。正本はこのリポジトリの `main`。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読み、今回扱う課題を選んでください。** 主題ごとの証明・研究ノート・検証へ進める構成です。
 
@@ -30,6 +30,8 @@ P²×P²では全rank2、一方のpureが被約既約、または滑らかな二
 **二重直線の零境界 `A=a, U|a=0=0` は、最高次係数を全て残したまま全閉点の帰属を完了しました。** 正則Pの全表では、Aの主枝・追加枝がF4、Aの共鳴枝がO_x^dc、Bの主部がT_dl^(3)、s=2追加部がO_x^dc,(2)、Cの主部がB^triangle、μ=−1追加部がR_ccへ入ります。水平最小Pへの還元を逆向きに使わず、循環のない証明で零境界全体を覆います。[全帰属の証明](papers/sections/product_doubleline_highest_membership.tex)を参照してください。
 
 今回認定した四成分は、**16次元・一般横断環 `C[[z]]/(z³)` の交換不変成分T_dl^(3)**、**16次元・一般二重の開軌道対O_x/y^dc,(2)**、**17次元・一般点滑らか・両pure共点三直線の交換不変成分R_cc**です。長さ三のT_dl^(3)は、既存Q_x/y^(3)の `C[[z,w]]/(z,w)^2` と埋込み次元・Gorenstein性が異なります。証明と全パラメーターの再現資産は[三次横断障害](papers/sections/product_doubleline_highest_cubic.tex)・[追加枝の成分](papers/sections/product_doubleline_highest_exceptional.tex)にまとめました。
+
+R_ccには全パラメーターで同値な対称三変数表示Σ_(u,v,k)があり、因子交換は(u,v,k)↦(v,u,−k)となります。稠密開集合では磁気項を持つ余接束の括弧として表せます。C主部の全パラメーターを保つ射影退化と、B主部の自由係数を移す明示剪断も現行の証明・検証器へ統合しています。
 
 次は**非零の最小境界 `U|a=0=E10` または `bE10` の全補完**を扱います。[具体入力](notes/product_line_boundaries.md#doubleline-minimal-boundary)には全48混合係数と第二pureの全10係数を保持した表示を置きました。三角形のR,S同時非零、P0の両側非Lie支持も[研究方針](00_research_plan.md)に保持しています。
 

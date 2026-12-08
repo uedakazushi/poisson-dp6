@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-08 / v0.49。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-08 / v0.50。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と現在地
 
@@ -18,7 +18,7 @@
 | 2 | 三角形のR,S同時非零：無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解を既知成分へ帰属させるか、実族と全Jacobi微分で新成分を認定する。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
 | 3 | P0の一般支持：mixed6では両側の括弧像が全sl3となる非Lie型を扱う。mixed7では最小冪零以外の跡直交元をJordan型で分ける | 最大放物支持を持つ全mixed6はMへ帰属済み。余次元一障害と外積核で残る支持対を絞る。mixed4/5の残部も保持する。[純混合ノート](notes/product_pure_zero.md#general-support)、原稿 `thm:product-puremixed-parabolic-membership` |
 
-二重直線の零境界は最高次係数を含め全帰属した。最高次束の相互積零・四入力への還元、Pの全正常化、正則Pの有限表と全例外枝を合わせた結論であり、最高次を零に固定した切片だけの主張ではない。A0はF4からの実射影退化、C主部はB^triangleからの実退化で帰属する。B主部から交換不変16次元三重成分T_dl^(3)、Bのs=2追加枝から一般二重の16次元開軌道対O_x/y^dc,(2)、Cのμ=−1追加枝から交換不変17次元滑らか成分R_ccを得た。これで最優先課題を非零最小境界の全補完へ移す。
+二重直線の零境界は最高次係数を含め全帰属した。最高次束の相互積零・四入力への還元、Pの全正常化、正則Pの有限表と全例外枝を合わせた結論であり、最高次を零に固定した切片だけの主張ではない。A0はF4からの実射影退化、C主部はB^triangleからの実退化で帰属する。B主部から交換不変16次元三重成分T_dl^(3)、Bのs=2追加枝から一般二重の16次元開軌道対O_x/y^dc,(2)、Cのμ=−1追加枝から交換不変17次元滑らか成分R_ccを得た。R_ccの対称族Σ_(u,v,k)と磁気余接束表示、C主部の全パラメーター射影退化、B主部の自由係数を移す剪断を、同じ成分の再利用可能な表示として保持する。これで最優先課題を非零最小境界の全補完へ移す。
 
 三角形の一般三境界、共点・三重直線型の尽性も残る。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使う。非被約局所環には族全体に沿う横断変形と余核障害を合わせ、固定点での補正の失敗を真の障害と混同しない。全体の尽性は未完であり、96を総数と予想しない。
 

@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.49. 正則Pの二つの追加枝。
+% 2026-12-08 / v0.50. 正則Pの二つの追加枝と対称余接束表示。
 \subsection{追加枝の二重開軌道と共点三直線成分}
 \label{sec:product-doubleline-highest-exceptional}
 
@@ -90,7 +90,9 @@ mod $101$ で $99,2,33,32,72$ である。
  R=\CC[[s_1,\ldots,s_{16},\zeta]]/I
 \]
 となる。軌道を $\zeta=0$ に取る。
-$\delta$ を群作用で軌道上へ輸送すれば、全ての点で軌道に横断する核を与える。
+軌道写像の微分が同型となる局所的な十六次元群切片を選び、
+$\delta$ をその作用で形式的に輸送する。
+これは軌道に沿って横断する普遍的な核方向を与える。
 従って残式は $\zeta=0$ 上で、定数項だけでなく $\zeta$ の一次係数も恒等的に零であり、
 $I\subset(\zeta^2)$ である。
 非零二次障害により、ある残式の $\zeta^2$ 係数は原点で非零となる。
@@ -107,7 +109,7 @@ $\mathcal T_{\mathrm{dl}}^{(3)}$ は長さによって異なり、
 他次元の既約成分とも一致しない。
 \end{proof}
 
-% 2026-12-08 / v0.49. 共点三直線対の十七次元成分とC追加枝の全帰属。
+% 2026-12-08 / v0.50. 共点三直線対の十七次元成分とC追加枝の全帰属。
 \subsection{共点三直線対と混合階数四の十七次元成分}
 \label{sec:product-concurrent-concurrent-component}
 
@@ -216,6 +218,60 @@ $\mathcal C^{\mathrm{tr}}$ 対は一方が全体で一次式の三乗または�
 閉包と交換の対合性から成分全体の交換不変性が従う。
 \end{proof}
 
+\begin{remark}[対称正常形と開集合上の余接束表示]
+\label{rem:product-concurrent-concurrent-cotangent}
+同じ成分には、より対称的な全三パラメーター表示
+\begin{equation}\label{eq:product-concurrent-concurrent-symmetric}
+ \Sigma_{u,v,k}
+ =\bigl(a^2+u,0,ac+1,-ac-1,ad-bc+k,c^2+v\bigr)
+\end{equation}
+がある。実際、全パラメーターで合法な両因子射影自己同型
+\[
+ \Psi_{Z,W}(a,b,c,d)
+ =\left(\frac1a,\frac ba+1,c,d-Z-\frac W2c\right)
+\]
+により、全六係数の恒等式
+\begin{equation}\label{eq:product-concurrent-concurrent-symmetric-change}
+ -(\Psi_{Z,W})_*\Pi_{e,F,Z,W}=\Sigma_{e,-F,W/2}
+\end{equation}
+を得る。従って $\Sigma$ の群・尺度掃引閉包も
+$\mathcal R_{\mathrm{cc}}$ である。この表示では
+$\iota_*\Sigma_{u,v,k}=\Sigma_{v,u,-k}$ と交換対称性が直接見える。
+混合部分は
+\[
+ \partial_a\wedge\partial_d
+ +\partial_b\wedge(-\partial_c+k\partial_d)
+ +(a\partial_a-b\partial_b)\wedge c\partial_d
+ +a\partial_b\wedge(-c\partial_c+d\partial_d).
+\]
+両側の四場は全ての $k$ でそれぞれ独立だから、
+$\Sigma$、従って元の全 $\Pi$ 族も混合階数は常に四である。
+
+底座標を $(a,c)$ とし、
+\[
+ M=\begin{pmatrix}a^2+u&ac+1\\ac+1&c^2+v\end{pmatrix},\qquad
+ \Delta=\det M=va^2-2ac+uc^2+uv-1
+\]
+と置く。$\Delta\ne0$ では
+\[
+ \binom b d=M\binom{\xi_1}{\xi_2}
+\]
+は可逆な変数変換である。入力括弧を
+\[
+ \{a,\xi_1\}=\{c,\xi_2\}=1,\qquad
+ \{\xi_1,\xi_2\}=k/\Delta
+\]
+とし、他の基本括弧を零と定めると、その押出しは正確に
+$\Sigma_{u,v,k}$ となる。特に $\{b,d\}=ad-bc+k$ である。
+$k=0$ では通常の余接束の標準括弧であり、一般の $k$ では
+底上の有理二形式による磁気項を加えた括弧である。
+底の次元が二なのでその閉性は自動的で、入力括弧も直接Jacobi式を満たす。
+変数順序 $(a,c,\xi_1,\xi_2)\to(a,b,c,d)$ のJacobian行列式は
+$-\Delta$、$\operatorname{Pf}(\Sigma)=\Delta$ である。
+この表示はJacobi式と非退化開集合を説明するものであり、
+成分性や文献上の新規性の証明を代用するものではない。
+\end{remark}
+
 \begin{corollary}[$\mu=-1$ の追加枝の全帰属]
 \label{cor:product-doubleline-regular-p-C-exceptional-membership}
 表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathsf C$ において
@@ -256,5 +312,6 @@ $x_0\ne0,y_1\ne0$ の局所座標 $u=x_1/x_0$, $v=y_0/y_1$ では、
 \end{remark}
 
 対応する検証コードは普遍Jacobi式、大域性、全族の混合階数上界、Pfaffian、
-認証点の厳密階数と小行列式、交換写像、元の全追加枝からの六係数変換を確認する。
+認証点の厳密階数と小行列式、交換写像、元の全追加枝からの六係数変換、
+対称正常形と磁気項付き余接束表示の全括弧を確認する。
 \texttt{--certificates} で証明書の行・列添字も再生成できる。

@@ -1,7 +1,9 @@
 """Remaining regular-P families: exact component membership.
 
-2026-12-08 / v0.49. Python 3 + SymPy. A0 is assigned to F4 and
+2026-12-08 / v0.50. Python 3 + SymPy. A0 is assigned to F4 and
 C main to B^triangle, with the exceptional parameter values retained.
+The C family also has a division-free normalization and a projective
+contraction retaining both parameters of its normalized main branch.
 """
 import argparse
 import sympy as s
@@ -161,6 +163,63 @@ def projective_coordinates(M, x, y):
     return [homogeneous[1]/homogeneous[0], homogeneous[2]/homogeneous[0]]
 
 
+def c_normalized(mu, chi, W):
+    return g.six([a, 0, a*(a+c), a-mu*c,
+                  W*c-d+(1-mu)*b*c+a*(b+c), chi+mu*c*c])
+
+
+def uniform_c_membership():
+    mu, y, rr, f, tau, chi, z, w, W, eps = s.symbols(
+        'mu y rr f tau chi z w W eps')
+    first = 2*mu*rr-(1-mu)*y
+    second = 2*(mu+1)*f-y*(y+rr)
+    base.zero([y-2*mu*(rr+y/2)+first])
+    base.zero([first.subs({y: 2*mu*tau, rr: (1-mu)*tau}, simultaneous=True)])
+    base.zero([second.subs({y: 2*mu*tau, rr: (1-mu)*tau}, simultaneous=True)
+               -2*(mu+1)*(f-mu*tau*tau)])
+    initial = r.bivector(c_model(mu, 2*mu*tau, chi+mu*tau*tau,
+                                (1-mu)*tau, z, w))
+    shifted = move(initial, [a, b, c+tau, d+tau*c+tau*tau/2],
+                   [a, b, c-tau, d-tau*c+tau*tau/2])
+    zz = z-w*tau-tau*tau/2
+    shifted = move(shifted, [a, b, c, d-zz], [a, b, c, d+zz])
+    base.zero(shifted-c_normalized(mu, chi, w+(1-mu)*tau))
+    base.zero(base.jacobi(c_normalized(mu, 0, W)))
+    base.zero(base.jacobi(c_normalized(-1, chi, W)))
+
+    # Both parameters of the normalized main branch are retained.
+    tt, ss, rr = mu-2*W*eps, 1-mu, -1
+    phi = g.six([a*b, a*c, tt*a*d+rr*c-ss*rr*b,
+                 ss*b*c-c*c, b*d-c*d, (1-ss)*c*d])
+    S = s.Matrix([[1, 0, 0], [0, eps, 1], [0, -eps, 1]])
+    T = s.Matrix([[1, 0, eps], [0, 1, 0], [1, 0, -eps]])
+    base.zero([S.det()-2*eps, T.det()+2*eps])
+    forward = s.Matrix(projective_coordinates(S, a, b)
+                       +projective_coordinates(T, c, d))
+    base.zero(forward-s.Matrix([b+eps*a, b-eps*a,
+                               c/(1+eps*d), (1-eps*d)/(1+eps*d)]))
+    inverse_jac = forward.jacobian(base.coords).inv()
+    curve = (2*eps*inverse_jac
+             *phi.subs(dict(zip(base.coords, forward)), simultaneous=True)
+             *inverse_jac.T).applyfunc(s.cancel)
+    for ij in engine.PAIRS:
+        s.Poly(curve[ij], a, b, c, d, mu, W, eps, domain=s.QQ)
+    base.zero(base.jacobi(curve))
+    g.globality(curve, (mu, W, eps))
+    central = g.six([b*b, c*(mu*b+c),
+                    -mu*a+(mu-1)*b*d+W*b+c*d,
+                    0, -b+c, -mu*c])
+    base.zero(curve.subs(eps, 0)-central)
+    translated = move(central, [a+1/mu, b, -c, d],
+                      [a-1/mu, b, -c, d])
+    desired = move(c_normalized(mu, 0, W), [b/a, 1/a, 1/c, d/c],
+                   [1/b, a/b, 1/c, d/c])
+    base.zero(translated-desired)
+    print('C uniform membership: division-free two-branch normalization, '
+          'all-parameter B^triangle contraction, polynomial extension, '
+          'global Jacobi, and exact central identification: PASS', flush=True)
+
+
 def exact_bridge():
     e = s.symbols('e')
     S = s.Matrix([[0, 1, 0], [1, -e/3, e], [1, e/3, -e]])
@@ -208,6 +267,7 @@ def main():
     complete_P_normalization()
     a0_membership()
     primary_branch()
+    uniform_c_membership()
     point = exact_bridge()
     central_regularity(point, args.certificates)
 

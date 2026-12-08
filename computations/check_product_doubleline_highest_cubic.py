@@ -1,9 +1,10 @@
-"""v0.49: regular-P B main family, a 16-dimensional curvilinear triple.
+"""2026-12-08 / v0.50: regular-P B main, a 16-dimensional curvilinear triple.
 
 Run with the poisson-dp6 computations directory on PYTHONPATH.
 No pickle, fitted series, or cached matrix is used.  Universal first and
 second transverse jets are reconstructed over QQ(s), and the nonzero
 third obstruction is certified in all 84 variables at s=4.
+The certificate flag also displays the universal jets and their pivot data.
 """
 import argparse
 import sympy as s
@@ -58,12 +59,20 @@ def full_main_and_normalization():
     normalized = W*move(shifted, [a/W, b/W, c/W, d/(W*W)],
                           [a*W, b*W, c*W, d*W*W])
     base.zero([s.factor(F) for F in normalized-canonical(sigma)])
+    # A legal product affine transformation directly identifies W=0 and
+    # W=1 for sigma != 1, without changing sigma or the constant Z.
+    h = s.symbols('h')
+    sheared = move(canonical(sigma, z, w), [a, b+h, c, d+h*c],
+                   [a, b-h, c, d-h*c])
+    base.zero([s.factor(F) for F in
+               sheared-canonical(sigma, z, w+2*(sigma-1)**2*h)])
     pi = canonical(sigma)
     base.zero(base.jacobi(pi))
     g.globality(pi, (sigma,))
     pf = pi[0, 1]*pi[2, 3]+pi[0, 3]*pi[1, 2]
     base.zero([pf-a**3])
     print('Full B table: two irreducible closed-point parts, main family and generic normalization, global Jacobi and Pf=a^3: PASS', flush=True)
+    print('Product affine shear: W -> W+2(sigma-1)^2 h in all six coefficients; W=0 and W=1 sweeps have the same closure: PASS', flush=True)
 
 
 def field_solution(A, rhs):
@@ -72,7 +81,7 @@ def field_solution(A, rhs):
     return reduced.to_Matrix()[:, A.cols]
 
 
-def universal_sections():
+def universal_sections(show=False):
     pi = canonical(sigma)
     point = regular.dictionary(pi)
     J = s.Matrix(engine.derivative_matrix(point))
@@ -85,6 +94,7 @@ def universal_sections():
     rows = selected.subs(sigma, 4).T.rref()[1]
     free = 71-10
     assert len(columns) == len(rows) == 57 and free not in columns
+    mixed_columns, mixed_rows = tuple(10+i for i in columns), tuple(rows)
     solution = field_solution(selected.extract(rows, range(57)),
                               -mixed.extract(rows, [free]))
     delta = s.zeros(84, 1)
@@ -107,6 +117,13 @@ def universal_sections():
     for i, column in enumerate(columns):
         eta[column] = s.factor(solution[i])
     base.zero((J*eta+q2).applyfunc(s.factor))
+    if show:
+        print('Universal delta pivot columns (full basis):', mixed_columns, flush=True)
+        print('Universal delta pivot rows:', mixed_rows, flush=True)
+        print('Universal eta pivot columns:', tuple(columns), flush=True)
+        print('Universal eta pivot rows:', tuple(rows), flush=True)
+        print('Universal delta:', {i: F for i, F in enumerate(delta) if F != 0}, flush=True)
+        print('Universal eta:', {i: F for i, F in enumerate(eta) if F != 0}, flush=True)
     print('Universal QQ(sigma) kernel and second transverse jet: J delta=0, J eta+Jac(delta)=0 in all 160 equations: PASS', flush=True)
     return J, D, delta, eta
 
@@ -164,7 +181,7 @@ def main():
     parser.add_argument('--certificates', action='store_true')
     args = parser.parse_args()
     full_main_and_normalization()
-    data = universal_sections()
+    data = universal_sections(args.certificates)
     third_order_certificate(data, args.certificates)
     exchange_identity()
     print('Regular-P B main component: complete main-family membership and a general curvilinear triple of dimension 16: PASS', flush=True)

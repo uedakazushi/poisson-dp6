@@ -1,6 +1,6 @@
 # 四次元積：局所概型・交叉・特殊な代表
 
-2026-12-08 / v0.49。実Poisson変形、真の初期方程式、一般非被約構造の証明入力を整理する。
+2026-12-08 / v0.50。実Poisson変形、真の初期方程式、一般非被約構造の証明入力を整理する。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -29,7 +29,19 @@ T_dl^(3)の一般全完備局所環は `C[[s1,…,s16,z]]/(z³)`。B主部の実
 
 O_x/y^dc,(2)は全局所環 `C[[s1,…,s16,z]]/(z²)` を持つ開軌道対。B s2追加枝の確認点でJ67、G15、Gscale16、核付加17、二次障害付加68となる。横断核を実軌道上へ群輸送してI⊂(z²)、非零二次余核類から等号を得る。これは固定入力切片の計算ではない。[証明](../papers/sections/product_doubleline_highest_exceptional.tex)、`check_product_doubleline_highest_exceptional.py --certificates`。
 
-長さ三のT_dl^(3)は横断Hilbert関数(1,1,1)、埋込み次元1、Gorenstein完全交叉である。次節のQ^(3)は(1,2)、埋込み次元2、非Gorensteinであり、長さが同じでも局所環は異なる。新しいR_ccは一般点滑らかな17次元成分であり、元のC μ−1境界点の接空間18次元とは区別する。
+長さ三のT_dl^(3)は横断Hilbert関数(1,1,1)、埋込み次元1、Gorenstein完全交叉である。次節のQ^(3)は(1,2)、埋込み次元2、非Gorensteinであり、長さが同じでも局所環は異なる。R_ccは一般点滑らかな17次元成分であり、特殊点の接空間次元とは区別する。下記の対称表示のΣ_(0,−1,1/2)では全JのQQ階数66、接空間次元18を確認している。
+
+## 共点mixed4成分の対称表示と交点入力
+
+R_ccの[普遍族](../papers/sections/product_doubleline_highest_exceptional.tex)は、全パラメーターで可逆な射影変換と尺度により
+
+\[
+\Sigma_{u,v,k}=(a^2+u,0,ac+1,-ac-1,ad-bc+k,c^2+v)
+\]
+
+と同値である。六係数の順は(ab,ac,ad,bc,bd,cd)。交換はΣ_(u,v,k)↦Σ_(v,u,−k)。底座標(a,c)についてM=[[a²+u,ac+1],[ac+1,c²+v]]と置くと、detM≠0上で(b,d)^T=M(ξ1,ξ2)^Tとなり、括弧は{a,ξ1}={c,ξ2}=1、{ξ1,ξ2}=k/detMとなる。全値同定と押出しの証明・再現は上の原稿と `check_product_doubleline_highest_exceptional.py --certificates` を参照する。標準余接束・磁気項という構成一般の新規性は主張しない。
+
+全kについてΣ_(0,0,k)∈R_cc∩B^triangleである。Cの二枝がμ=−1、χ=0で交わることと、対称表示への全値同定から従う。k=1/2では全Jacobi微分のQQ階数65、全接空間次元19を独立に再計算した。この階数は具体点での計算的観察であり、他の通過枝や冪零構造を排除しない。全局所環は未決。再現には検証器の `symmetric(0,0,sympy.Rational(1,2))` を `regular.dictionary` に渡してから全84方向の `engine.derivative_matrix` を作り、QQ上の階数を求める。
 
 <a id="resonance-length-three-four"></a>
 

@@ -1,6 +1,6 @@
 # 数式検証の入口
 
-2026-12-08 / v0.49。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-08 / v0.50。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
 現行checkerは155本、実行コマンドは156ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
@@ -105,9 +105,9 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 | `python computations/check_product_doubleline_highest_mixed_double.py --certificates` | Θ族・交換の大域性と全Jacobi、普遍横断核・mixed3・非分離Pfaffian、厳密QQ階数66/17/18/67とmod101小行列式36/1/48/85。半単純h=−1/−2枝の全パラメーター正常化と実正則境界変形。全局所環・相異性は本文と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_mixed_double.tex) |
 | `python computations/check_product_doubleline_highest_semisimple_p.py` | 全34変数→14→8変数、三閉点族と局所化イデアル、固定切片の平方零元、全族の大域性・Jacobi・全六係数変換。h=1のC_concへの実二段階退化、零係数は閉性で帰属。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_semisimple_p.tex) |
 | `python computations/check_product_doubleline_highest_regular_p.py --certificates` | 全34変数→14→11変数、十二残式と全閉点表、L三枝の正則・共通核境界への全六係数変換、A主枝のF4への実射影退化、O^dcの全Jacobi68・群15・尺度付加16とmod101小行列式。全帰属には下記三checkerと本文の依存定理を合わせる。SymPy使用 | 検証・共通。[本文](../papers/sections/product_doubleline_highest_regular_p.tex) |
-| `python computations/check_product_doubleline_highest_membership.py --certificates` | K中心化環の全5正常化、A0の全射影変換とF4退化、C主部の例外値を含む分解とB^triangle退化、中心の全J67。全零境界尽性は本文の依存定理を合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_membership.tex) |
+| `python computations/check_product_doubleline_highest_membership.py --certificates` | K中心化環の全5正常化、A0の全射影変換とF4退化、C主部の例外値を含む分解とB^triangle退化、中心の全J67、C主部の除算しない全値正常化・全パラメーター射影退化。全零境界尽性は本文の依存定理を合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_membership.tex) |
 | `python computations/check_product_doubleline_highest_cubic.py --certificates` | B全表の主部/追加部、全パラメーター正常化、QQ(s)上の普遍2-jet、J67/D16/Dδ17/Jq3_68と小行列式、全17核方向による補正変更、交換不変性。一般環(z³)は相対消去を併用。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_cubic.tex) |
-| `python computations/check_product_doubleline_highest_exceptional.py --certificates` | B s2追加の普遍族・二重軌道67/15/16/17/68、C μ−1追加を覆う普遍4変数族、R_ccの67/15/16/17とmixed4、全六係数正常化と交換対合。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_exceptional.tex) |
+| `python computations/check_product_doubleline_highest_exceptional.py --certificates` | B s2追加の普遍族・二重軌道67/15/16/17/68、C μ−1追加を覆う普遍4変数族、R_ccの67/15/16/17とmixed4、全六係数正常化と交換対合、対称Σ族への全値同定、常にmixed4、磁気余接束表示の全Jacobiと押出し。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_exceptional.tex) |
 | `python computations/check_product_doubleline_highest_minimal_p.py` | 二つの最小P型の全34係数線型核、跡による高次消去と11/12残式、垂直型の全帰属入力、水平型の四例外枝を覆う三普遍族・正則Pへの実座標変更。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_minimal_p.tex) |
 | `python computations/check_product_doubleline_highest_structure.py` | 全48係数の跡恒等式、実source剪断と六行列・六純粋残差の変換、独立共通核の全34変数→12変数の線型核と明示的単位証明書、共通像の全34変数→18変数、反標準射影変換とsource補償、三一次積のc次数別の矛盾・B=0の階数二。四入力への還元には正則型排除と本文の線型代数を合わせる。SymPy使用 | 検証・共通。[本文](../papers/sections/product_doubleline_highest_structure.tex) |
 | `python computations/check_product_doubleline_highest_regular.py` | L全八係数・B全十係数を保持した正則Kの排除。中心化核の完全性、平行移動・尺度・共役、q=0の非零純粋障害、q≠0の三純粋係数と行列成分から−36=0。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_regular.tex) |
@@ -401,7 +401,7 @@ python computations/run_checks.py cube --cube-repo /path/to/nc-birat-3folds
 python /path/to/nc-birat-3folds/computations/check_jacobi.py
 ```
 
-現行版では `doubleline_highest_membership`、`doubleline_highest_cubic`、`doubleline_highest_exceptional` の三checkerを新たに整備した。A0/C主部の既存族からの実射影退化、B主部の普遍横断2-jetと非零三次余核類、B追加枝の二次障害、C追加枝の普遍Poisson族と全Jacobi証明書を検証する。二次補正の全17核自由度と交換写像も独立に点検した。全零境界の尽性は、最高次束の四入力・Pの全正常化・全残余族の帰属を循環なく合わせた本文の証明による。
+現行版では `doubleline_highest_membership`、`doubleline_highest_cubic`、`doubleline_highest_exceptional` の三checkerを新たに整備した。A0/C主部の既存族からの実射影退化、B主部の普遍横断2-jetと非零三次余核類、B追加枝の二次障害、C追加枝の普遍Poisson族と全Jacobi証明書を検証する。二次補正の全17核自由度と交換写像も独立に点検した。B主部の自由係数を動かす剪断、C主部の全値正常化と全パラメーター退化、R_ccの対称表示と磁気余接束表示も現行三checkerに統合し、全実行した。全零境界の尽性は、最高次束の四入力・Pの全正常化・全残余族の帰属を循環なく合わせた本文の証明による。
 
 現在の静的構成は155checker、156コマンド・18群、再利用55本・独立100本・ローカルimport226辺、SymPy使用136本である。数値は新規三ファイルを含むASTから数えた。`run_checks.py --audit` は構文・依存・CLI・被覆の監査であり、数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0である。現行三checkerの全実行と静的監査はPASS。新しい正常化補題とR_ccの局所Pfaffianも追加検算済みである。
 

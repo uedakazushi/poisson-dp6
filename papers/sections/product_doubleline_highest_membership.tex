@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.49. 正則Pの残余族の帰属。
+% 2026-12-08 / v0.50. 正則Pの残余族の帰属。
 \subsection{正則冪零な横係数の残余族の帰属}
 \label{sec:product-doubleline-highest-membership}
 
@@ -180,6 +180,71 @@ $\zeta$ の局所次元は十七、全局所環は正則である。
 既約な主枝の像の閉包は $\zeta$ を含むので、全体がこの成分に入る。
 \end{proof}
 
+\begin{remark}[除算しない正常化と全パラメーターの退化]
+\label{rem:product-doubleline-regular-p-C-uniform}
+主枝の帰属は、全パラメーターを保つ次の恒等式によっても直接得られる。
+まず $\tau=r+y/2$、$\chi=f-\mu\tau^2$ と置くと、
+$\mathsf C$ の二つの残式は正確に
+\[
+ y=2\mu\tau,\qquad r=(1-\mu)\tau,\qquad (\mu+1)\chi=0
+\]
+となる。ここでは $\mu$ や $\mu+1$ で除算していない。
+標的変換
+\[
+ c'=c+\tau,\qquad d'=d+\tau c+\tau^2/2,
+ \qquad d''=d'-z',\qquad z'=z-w\tau-\tau^2/2
+\]
+は全パラメーターで可逆であり、$W=w+(1-\mu)\tau$ とすれば、
+全六係数を
+\begin{equation}\label{eq:product-doubleline-regular-p-C-uniform-normal}
+ \begin{gathered}
+ \mathsf C^\circ_{\mu,\chi,W}
+ =\bigl(a,0,a(a+c),a-\mu c,
+        Wc-d+(1-\mu)bc+a(b+c),\chi+\mu c^2\bigr),\\
+ (\mu+1)\chi=0.
+ \end{gathered}
+\end{equation}
+へ移す。主枝は $\chi=0$、追加枝は $\mu=-1$ であり、
+この表示は $\mu=0$ と二枝の交わりも含む。
+
+式\eqref{eq:product-triangle-borel-family}の族を用い、
+\[
+ \begin{gathered}
+ F_\varepsilon(a,b,c,d)
+ =\left(b+\varepsilon a,b-\varepsilon a,
+       \frac{c}{1+\varepsilon d},
+       \frac{1-\varepsilon d}{1+\varepsilon d}\right),\\
+ Q_{\mu,W,\varepsilon}
+ =2\varepsilon F_\varepsilon^*
+       \Phi_{\mu-2W\varepsilon,\,1-\mu,\,-1}
+ \end{gathered}
+\]
+と置く。$F_\varepsilon^*$ は双ベクトルの逆押出しを表す。
+対応する二つの同次行列式は $2\varepsilon,-2\varepsilon$ だから、
+$\varepsilon\ne0$ では $Q_{\mu,W,\varepsilon}\in\mathcal B^\triangle$ である。
+逆微分による六係数の展開では見かけの分母が全て消え、
+$Q_{\mu,W,\varepsilon}$ は
+$\mathbb Q[\mu,W,\varepsilon]$ 上の大域双ベクトルの多項式族となる。
+その中心ファイバーは
+\begin{equation}\label{eq:product-doubleline-regular-p-C-uniform-limit}
+ Q_{\mu,W,0}
+ =\bigl(b^2,c(\mu b+c),
+       -\mu a+(\mu-1)bd+Wb+cd,0,-b+c,-\mu c\bigr)
+\end{equation}
+である。$\mu\ne0$ において
+\[
+ H_\mu(a,b,c,d)=(a+1/\mu,b,-c,d),\qquad
+ \psi(a,b,c,d)=(b/a,1/a,1/c,d/c)
+\]
+と置けば、全六係数の恒等式
+\[
+ (H_\mu)_*Q_{\mu,W,0}=\psi_*\mathsf C^\circ_{\mu,0,W}
+\]
+が成立する。従って主枝の全 $\mu\ne0,W$ が帰属し、
+$\mathsf C^\circ_{\mu,0,W}$ の多項式性と閉性によって $\mu=0$ も含まれる。
+これは上の正則点を使う証明と独立に、各主枝点を実際の代数的退化として与える。
+\end{remark}
+
 \begin{corollary}[正則一次係数の全閉点帰属]
 \label{cor:product-doubleline-regular-p-exhaustive}
 $A=a$、$U|_{a=0}=0$、$L=0$、
@@ -244,6 +309,14 @@ $P\in\CC K$ は命題\ref{prop:product-doubleline-highest-minimal-proportional}�
 \end{proof}
 
 \begin{remark}[全帰属の範囲]
+第一純粋零因子が $2L+M$、$L\ne M$ のとき、座標を選んで $A=a$ とできる。
+この表示で $U|_{a=0}=0$ は、単純成分 $M\times\PP^2$ のイデアルが
+Poissonイデアルであることと同値である。
+実際、アフィン部分では $\{a,b\}=a$ であり、
+$\{a,c\},\{a,d\}$ は $U$ の二成分なので同値性は直ちに従う。
+法線方向の括弧の消滅は滑らかな因子 $M\times\PP^2$ 上の大域的条件であり、
+その稠密アフィン部分で成立すれば因子全体へ延びる。
+従って本定理は、この単純成分がPoisson部分多様体となる二重直線型の全体を覆う。
 零境界の全閉点帰属は、固定零境界部分概型の被約性や準素分解を主張しない。
 定数・一次の最小非零境界 $U|_{a=0}=E_{10},bE_{10}$ の全補完も
 この定理の仮定には含まれない。
@@ -253,5 +326,8 @@ $P\in\CC K$ は命題\ref{prop:product-doubleline-highest-minimal-proportional}�
 \nolinkurl{check_product_doubleline_highest_membership.py} は
 $\mathsf A_0$ の全正規化と極のない六係数、$\mathcal F_4$ からの逆押出し、
 $\mathsf C$ 主枝の例外値を含む分解、$\mathcal B^\triangle$ からの実退化と
-中心点の全Jacobi階数六十七を厳密に確認する。
+中心点の全Jacobi階数六十七、さらに
+式\eqref{eq:product-doubleline-regular-p-C-uniform-normal}の全値正常化と
+注意\ref{rem:product-doubleline-regular-p-C-uniform}の
+全パラメーター多項式退化・中心値・固定変換を厳密に確認する。
 全零境界の結論は、これらと本文で明記した各還元・帰属定理を合わせたものである。

@@ -1,8 +1,9 @@
 """Regular-P exceptional branches: double open orbits and R_cc.
 
-2026-12-08 / v0.49. Python 3 + SymPy. Universal identities, exact full
+2026-12-08 / v0.50. Python 3 + SymPy. Universal identities, exact full
 Jacobi certificates, nonzero quadratic obstruction, legal normalization
-and factor exchange. Local rings also use the relative arguments in
+and factor exchange, symmetric normal form and twisted cotangent bracket.
+Local rings also use the relative arguments in
 product_doubleline_highest_exceptional.tex.
 """
 import argparse
@@ -96,6 +97,12 @@ def concurrent_family(e, F, Z, W):
                   Z+W*c-d+a*(b+c)+2*b*c, F-c*c])
 
 
+def symmetric(u, v, k):
+    """Symmetric normal form of the same R_cc component."""
+    return g.six([a*a+u, 0, a*c+1, -a*c-1,
+                  a*d-b*c+k, c*c+v])
+
+
 def c_exceptional(y, f, z, w):
     return g.six([a, 0, a*(a-y/2+c), a-y/2+c,
                   z+w*c-d+b*(-y+2*c)+a*(b+c), -c*c+y*c+f])
@@ -129,6 +136,17 @@ def universal_and_membership():
     H = s.Matrix([c, -d])
     mixed = X*K.T+Y*C.T+U*Q.T+V*H.T
     base.zero(pi[:2, 2:]-mixed)
+    # Constant minors prove that both supports are independent for every
+    # Z,W, not just over their function field. Thus mixed rank is always 4.
+    source_minor = s.Matrix([
+        [s.Poly(field[component], a, b).coeff_monomial(monomial)
+         for field in (X, Y, U, V)]
+        for component, monomial in ((0, a*a), (0, a), (1, a), (1, 1))])
+    target_minor = s.Matrix([
+        [s.Poly(field[component], c, d).coeff_monomial(monomial)
+         for field in (K, C, Q, H)]
+        for component, monomial in ((0, 1), (0, c), (1, 1), (1, c))])
+    base.zero([source_minor.det()+1, target_minor.det()+1])
 
     initial = c_exceptional(y, f, z, w)
     base.zero(base.jacobi(initial))
@@ -136,8 +154,52 @@ def universal_and_membership():
                    [a, b, c+y/2, d+y*c/2+y*y/8])
     base.zero(shifted-concurrent_family(
         0, f+y*y/4, z+w*y/2-y*y/8, w-y))
-    print('Universal four-parameter Jacobi/globality, mixed-rank upper bound, '
+    print('Universal four-parameter Jacobi/globality, mixed rank exactly four, '
           'Pfaffian, and all-parameter C-extra normalization: PASS')
+
+
+def symmetric_coordinates_and_cotangent():
+    u, v, k, Z = s.symbols('u v k Z')
+    family = symmetric(u, v, k)
+    forward = [1/a, b/a+1, c, d-Z-k*c]
+    inverse = [1/a, (b-1)/a, c, d+Z+k*c]
+    # These are product projective automorphisms for every parameter.
+    source = s.Matrix([[0, 1, 0], [1, 0, 0], [0, 1, 1]])
+    target = s.Matrix([[1, 0, 0], [0, 1, 0], [-Z, -k, 1]])
+    base.zero([source.det()+1, target.det()-1])
+    base.zero(s.Matrix(forward).subs(dict(zip(base.coords, inverse)),
+                                    simultaneous=True)-s.Matrix(base.coords))
+    base.zero(-move(concurrent_family(u, -v, Z, 2*k), forward, inverse)-family)
+    base.zero(move(family, [c, d, a, b], [c, d, a, b])-symmetric(v, u, -k))
+    # A rational cotangent bracket is given explicitly to fix all signs.
+    xi, eta = s.symbols('xi eta')
+    M = s.Matrix([[a*a+u, a*c+1], [a*c+1, c*c+v]])
+    determinant = s.expand(M.det())
+    pf = s.expand(family[0, 1]*family[2, 3]
+                  -family[0, 2]*family[1, 3]+family[0, 3]*family[1, 2])
+    base.zero([determinant-pf,
+               determinant-(v*a*a-2*a*c+u*c*c+u*v-1)])
+    momenta = M*s.Matrix([xi, eta])
+    coordinates = (a, c, xi, eta)
+    cotangent = s.zeros(4)
+    cotangent[0, 2] = cotangent[1, 3] = 1
+    cotangent[2, 0] = cotangent[3, 1] = -1
+    cotangent[2, 3], cotangent[3, 2] = k/determinant, -k/determinant
+    for i, j, ell in engine.TRIPLES:
+        jacobi = sum(
+            cotangent[i, h]*s.diff(cotangent[j, ell], coordinates[h])
+            +cotangent[j, h]*s.diff(cotangent[ell, i], coordinates[h])
+            +cotangent[ell, h]*s.diff(cotangent[i, j], coordinates[h])
+            for h in range(4))
+        base.zero([s.cancel(jacobi)])
+    change = s.Matrix([a, momenta[0], c, momenta[1]])
+    differential = change.jacobian(coordinates)
+    base.zero([differential.det()+determinant])
+    pushed = differential*cotangent*differential.T
+    wanted = family.subs({b: momenta[0], d: momenta[1]}, simultaneous=True)
+    base.zero((pushed-wanted).applyfunc(s.cancel))
+    print('All-parameter symmetric normal form, direct exchange, Pfaffian, '
+          'and exact twisted cotangent pushforward: PASS', flush=True)
 
 
 def certificates(show=False):
@@ -184,6 +246,7 @@ def main():
     point = b_extra_universal_family()
     b_extra_local_double(point, args.certificates)
     universal_and_membership()
+    symmetric_coordinates_and_cotangent()
     certificates(args.certificates)
     exchange()
 

@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.49. 正則PのB主部と十六次元の一般curvilinear三重成分。
+% 2026-12-08 / v0.50. 正則PのB主部と十六次元の一般curvilinear三重成分。
 \subsection{正則一次係数の一族と一般横断長さ三の十六次元成分}
 \label{sec:product-doubleline-regular-p-B-triple}
 
@@ -37,6 +37,8 @@ $P=\partial_c+c\partial_d$、$L=0$ を固定して
         c+(s-2)d+a(b+c)-2s(s-1)bc,s^2c^2\bigr)
 \end{equation}
 と置く。
+この表示の $bd$ 係数に現れる $c$ を $Z+Wc$ に置き換えたものを
+$\beta_{s;Z,W}$ と書く。従って $\beta_s=\beta_{s;0,1}$ である。
 
 \begin{theorem}[一般横断環が一変数三重環となる十六次元成分]
 \label{thm:product-doubleline-regular-p-B-triple-component}
@@ -84,6 +86,22 @@ $W\ne0$ なら
 元の四パラメーター空間は既約であり、この開集合は非空なので、
 掃引閉包の閉性により全ての特殊値も $\mathcal T_{\mathrm{dl}}^{(3)}$ に入る。
 この議論は $s=0,2$、$W=0$ を除外した結論ではない。
+
+二つの正規化切片を直接比較するには、両因子のアフィン射影変換
+\[
+ \Sigma_h(a,b,c,d)=(a,b+h,c,d+hc)
+\]
+が有用である。全ての $s,Z,W,h$ について、全六係数の恒等式
+\begin{equation}\label{eq:product-doubleline-regular-p-B-shear}
+ (\Sigma_h)_*\beta_{s;Z,W}
+   =\beta_{s;Z,\,W+2(s-1)^2h}
+\end{equation}
+が成り立つ。特に $s\ne1$ では、$h=1/(2(s-1)^2)$ により
+$\beta_{s;0,0}$ が $\beta_s$ に移る。
+従って $c$ の単独項を省いた族の群・尺度による掃引閉包も
+$\mathcal T_{\mathrm{dl}}^{(3)}$ に等しい。
+この等式は稠密なパラメーター集合の共役から閉包を取ったものであり、
+$s=1$ の軌道を同一視していない。
 
 表示を大域八十四基底へ展開し、全Jacobi係数を取ると恒等的に零である。
 また
@@ -162,7 +180,7 @@ $J(4)\eta_0+\operatorname{Jac}(\delta_0)=0$ は厳密な恒等式である。
  \operatorname{Jac}'_{\delta_0}(k)\in\operatorname{im}J(4)
 \]
 を確認できるので、$\eta_0$ に核方向を加える自由度によってこの三次余核類は消えない。
-普遍方向と全行・列添字は同じ検証コードから再生成でき、数値点だけから
+普遍方向と全行・列添字は同じ検証コードの \texttt{--certificates} で再生成・表示でき、数値点だけから
 族全体に沿う二次変形の存在を推測していない。
 
 以下では式\eqref{eq:product-doubleline-regular-p-B-universal-jets}を用いて
@@ -193,8 +211,6 @@ $I\subset(\zeta^3)$ となる。
 \end{proof}
 
 \begin{proof}[交換不変性と相異性]
-式\eqref{eq:product-doubleline-regular-p-B-canonical}の $c$ の係数を $W$、
-定数項を $Z$ に戻したものを $\beta_{s;Z,W}$ と書く。
 $s\ne0,2$ とし、$\tau=(2-s)/s^2$ と置く。
 因子交換と両因子の射影変換を合わせた
 \[
@@ -223,6 +239,7 @@ $\CC[[\zeta]]/(\zeta^3)$ とは異なる。
 \paragraph{検証範囲。}
 対応する検証コードは、全 $\mathsf B$ 表の二つの閉点部分への分解、
 主部の全パラメーターのJacobi恒等式と大域性、一般点の合法な正規化、
+式\eqref{eq:product-doubleline-regular-p-B-shear}の全パラメーターの共役恒等式、
 $\mathbb Q(s)$ 上の全Jacobi核と二次横断変形、
 式\eqref{eq:product-doubleline-regular-p-B-cubic-certificates}の階数と小行列式、
 全核方向による二次補正変更に対する三次余核類の不変性、

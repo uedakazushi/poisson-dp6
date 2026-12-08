@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-08 / v0.49。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-08 / v0.50。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 目的に応じた読む順
 
@@ -58,7 +58,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | O^dc一般点・16次元滑らか開軌道 | `thm:product-doubleline-regular-p-open-orbit` | [正則Pの開軌道成分](sections/product_doubleline_highest_regular_p.tex) |
 | T_dl^(3)一般点・16次元一変数三重 | `thm:product-doubleline-regular-p-B-triple-component` | [普遍2-jetと三次障害](sections/product_doubleline_highest_cubic.tex)。一般横断環C[[z]]/(z³) |
 | O^dc,(2)一般点・16次元二重開軌道 | `thm:product-doubleline-regular-p-B-extra-components` | [追加枝の二次障害と軌道輸送](sections/product_doubleline_highest_exceptional.tex) |
-| R_cc一般点・17次元滑らか | `thm:product-doubleline-regular-p-C-extra-component` | [両共点三直線の普遍族](sections/product_doubleline_highest_exceptional.tex)、交換不変・全C追加枝の帰属 |
+| R_cc一般点・17次元滑らか | `thm:product-doubleline-regular-p-C-extra-component` | [両共点三直線の普遍族](sections/product_doubleline_highest_exceptional.tex)、交換不変・全C追加枝の帰属。対称表示と磁気余接束は `rem:product-concurrent-concurrent-cotangent` |
 | Q^(3)一般点・17次元、横断環 `C[[z,w]]/(z,w)^2` | `thm:product-doubleline-resonance-constant-component` | [定数Fの共鳴と長3の平方零構造](sections/product_doubleline_resonance_constant.tex) |
 | Q^(4)一般点・17次元、横断環 `C[[z,w]]/(z^2,w^2)` | `thm:product-doubleline-resonance-zero-components` | [零Fの共鳴と長4の完全交叉](sections/product_doubleline_resonance_zero.tex) |
 | N^(4)一般点・15次元二重構造 | `thm:product-rankfour-double-components` | [定数接線の零付値型](sections/product_trivial_tangent_constant_line_zero.tex) |
@@ -87,8 +87,8 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-v0.49では正則Pの全残余族、三次・二次横断障害、R_ccの滑らかな成分性、全例外値の被覆を独立に読解した。対応する三checkerは普遍恒等式・全Jacobi微分・射影変換・補正の全核自由度を厳密に検証する。全零境界の帰属には、既存の最高次束の還元とPの全正常化を合わせている。全既存定理・全コードの一括再検証や形式証明ではない。
+v0.50では正則Pの全残余族、三次・二次横断障害、R_ccの滑らかな成分性、全例外値の被覆を独立に読解した。全パラメーターでのC主部退化、B主部の剪断、R_ccの対称表示・磁気余接束の全係数を確認した。対応する三checkerは普遍恒等式・全Jacobi微分・射影変換・補正の全核自由度を厳密に検証する。全零境界の帰属には、既存の最高次束の還元とPの全正常化を合わせている。全既存定理・全コードの一括再検証や形式証明ではない。
 
-本版をLuaLaTeX・latexmkで組版し、516頁・199しおりのPDFとSyncTeXを `build/` に再生成した。159個のTeX入力、1282ラベル、24引用キーを照合し、重複ラベル・参照切れ・引用切れ・入力欠落はない。最終ログに未定義参照、Overfull/Underfull、文字欠落はない。既存のltjsarticleによる旧字体コマンド `\rm` の非推奨警告一件は残る。
+本版をLuaLaTeX・latexmkで組版し、518頁・199しおりのPDFとSyncTeXを `build/` に再生成した。159個のTeX入力、1289ラベル、24引用キーを照合し、重複ラベル・参照切れ・引用切れ・入力欠落はない。最終ログに未定義参照、Overfull/Underfull、文字欠落はない。既存のltjsarticleによる旧字体コマンド `\rm` の非推奨警告一件は残る。今回の実行環境では標準のTeX導入だけではLuaLaTeXのformatが不足したため、日本語パッケージ・フォントを備えた既存のTeX環境を読み込んで組版した。再現にはこれらを含むTeX Live環境が必要である。
 
-PDFの1、8、11–12、457–458、479–490頁の計18頁を画像で確認した。概要・中心結果・文献比較・P正常化・新しい局所環の証明と小行列式表・全零境界の帰属表・成分表を対象とし、全516頁の目視点検とは区別する。VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。
+PDFの1、8、11–12、479–492頁の計18頁を画像で確認した。概要・中心結果・文献比較・新しい局所環の証明と小行列式表・対称表示と余接束・全パラメーター退化・全零境界の帰属表・成分表を対象とし、全518頁の目視点検とは区別する。VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。

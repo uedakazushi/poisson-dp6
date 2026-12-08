@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-08 / v0.48。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-08 / v0.50。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -63,3 +63,5 @@ MPS v2の **Example 6.25（§6.4.3、PDF pp.55–56）** は、Z=C³の指定超
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
 関連する一般非被約moduli：Raphael Constant da Costa–Ruben Lizarbe–Jorge Vitório Pereira, *Codimension one foliations of degree three on projective spaces*, Bulletin des Sciences Mathématiques174(2022),103092、[DOI](https://doi.org/10.1016/j.bulsci.2021.103092)、[arXiv:2102.10608v2](https://arxiv.org/abs/2102.10608v2)（2021-12-10版）。一次本文Introduction §1.3（arXiv版p.2）は、有理第一積分を持たない一般元を持つ18成分のうち12が一般被約、6が一般非被約であることを述べる。2026-12-08に同箇所を確認し、巻・年・記事番号は出版社ページおよび[著者の業績一覧](https://w3.impa.br/~jvp/artigos.html)と照合した。対象はPnの次数三・余次元一葉層であり、P²×P²の全Poisson概型へ直接適用しない。本稿ではQ^(3)の横断環C[[z,w]]/(z,w)²とQ^(4)のC[[z,w]]/(z²,w²)を決定しているが、一般非被約成分の存在一般を新規性とはしない。九十六成分、長さ2・3・4の一般構造、全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。三角形／零pureのZ_x/y^(△,3/4)四成分は全Jacobi微分と実族により認定したが、既存の対数変形・r行列構成との同定と先行性の網羅的確認は未了である。E_x/y^nsの非分離Pfaffian・一般二重構造、O_x/y^dcの開軌道についても本研究内の成分認定を得たが、文献上の先行性は未確認。MPSの正規交叉極因子の一般点への直接適用は、E^nsの重複因子により行わない。2026-12-08にMPSのarXiv:2010.08692v2の概要とMatviichukのarXiv:2310.05284の適用対象を再確認したが、これを網羅的な新規性調査の完了とはしない。引用キーは `daCostaLizarbePereira2022`。
+
+R_ccの対称表示Σ_(u,v,k)と磁気項を持つ余接束表示は、同じ成分の明示的な理解を与える。余接束の標準括弧や底の二形式による磁気項そのものを新規な構成とは扱わない。本稿の主張は、具体的な大域多項式族、全Poisson概型での成分性と他の認定済み成分との相異性である。既知のLie・r行列・対数変形構成との具体的同定と文献上の新規性の最終確認は未了。表示の証明は [追加枝と共点対](../papers/sections/product_doubleline_highest_exceptional.tex) に置く。
