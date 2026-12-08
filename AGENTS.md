@@ -1,6 +1,6 @@
 # poisson-dp6 作業指示
 
-2026-12-08 / v0.2。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は [00_research_plan.md](00_research_plan.md) と本ファイルを読み、今回扱う課題を選ぶ。[notes/research_notes.md](notes/research_notes.md)、[原稿案内](papers/README.md)、[計算案内](computations/README.md) から必要な主題だけを確認する。ノート・原稿の全通読や全計算の再実行を毎回の再開条件にしない。
+2026-12-09 / v0.3。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。再開時は [00_research_plan.md](00_research_plan.md) と本ファイルを読み、今回扱う課題を選ぶ。[notes/research_notes.md](notes/research_notes.md)、[原稿案内](papers/README.md)、[計算案内](computations/README.md) から必要な主題だけを確認する。ノート・原稿の全通読や全計算の再実行を毎回の再開条件にしない。
 
 この公開repoの `main` が正本。主たる公表用LuaLaTeX原稿は必ず `papers/poisson-dp6.tex` に置く。本文の無い索引では代用しない。独立論文を追加するときは内容による名称と役割をREADME・方針に書く。他研究（特に共同研究nc-birat-3folds）の証明や著者情報を無条件に移管しない。共同研究と判定するにはcollaborator権限等を確認する。
 
@@ -11,6 +11,12 @@
 先行研究は重要なものほど一次資料と定理番号を確かめ、公表用原稿のIntroductionで仮定と研究成果の関係を記す。未確認情報・著者・書誌・新規性を推測しない。論文は日本語LuaLaTeXを原則とし、[research-hubの論文テンプレート](https://github.com/uedakazushi/research-hub/blob/main/papers/paper-template.tex) および [導入手順](https://github.com/uedakazushi/research-hub/blob/main/papers/README.md) を参照する。現在有効な成果の十分な証明を保持し、経緯を追記する体裁にしない。研究ノートは未公表の有用な構成・障害・反例・文献比較を保存し、日誌・旧版や論文の証明の重複を避ける。
 
 現行研究一式だけで再開できるよう研究方針、ノート、論文、必要最小限の検算コードと入力、再生成手順を維持する。旧ZIP・履歴文書・キャッシュ・中間出力・Git追跡PDFは置かない。日付・版・記法・文献・入力・ファイル名を整合させる。研究成果と再現可能性を軽量化のために損なわない。
+
+## 分類索引と計算の再利用
+
+[分類地図](notes/classification_map.md)と `computations/research_index.py` から、指定条件の全帰属・未完入力・成分・安定TeXラベル・既存checkerへ進む。主張と証明は原稿が正本であり、`component_catalogue.json` と `classification_routes.json` は検索用索引として同期する。成分表の変更時は個別ID、一般不変量、証明ラベル、因子交換、確認済みのpure零恒等式も更新し、`python computations/run_checks.py --audit` で照合する。IDを不要に改名しない。
+
+新しい84有理数係数の入力は `inspect_product_candidate.py` で既存 `check_product.py` の計算核を再利用する。一般不変量の一致検索と、特殊化を許す必要条件による候補除外を区別し、候補一致を帰属証明に使わない。`--affected` と `--changed-since` は変更影響のコマンド表示のみで、実行は対象を確認して明示的に選ぶ。import依存と数学的証明依存、静的監査と数学検算も区別する。
 
 ## 保存・組版・hub更新
 

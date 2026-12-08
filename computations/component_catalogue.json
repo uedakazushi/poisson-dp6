@@ -1,0 +1,2109 @@
+{
+  "schema_version": 1,
+  "version": "v0.55",
+  "date": "2026-12-09",
+  "scope": "Pois(P2 x P2)_red",
+  "count_status": "lower_bound",
+  "catalogue_source": {
+    "path": "papers/sections/product_component_catalogue.tex",
+    "label": "cor:product-components"
+  },
+  "semantics": {
+    "authority": "数学的主張と証明の正本は主原稿。これは成分検索・検算選択用の索引。",
+    "rank_fields": "poisson_rank と mixed_rank は各成分の一般値であり、任意の特殊点の値ではない。",
+    "generic_local_type": "全Poisson概型の一般閉点における横断環の型。固定純粋型切片の局所環とは異なる。",
+    "zero_pure_sides": "成分全体で恒等的に零となることを確認した純粋係数の側。xは第一、yは第二。空配列は記録した零恒等式がないという意味で、一般非零性の証明には使わない。",
+    "swap_id": "因子交換の像として確認した成分ID。nullは本索引で未確認。",
+    "checkers": "関連する再現コードの入口。実行コマンドとオプションは computations/README.md が正本。全証明や全依存の代用ではない。",
+    "status": "記載結果は原稿で証明済みとして扱われている。索引の監査は全証明の再検証や全計算の再実行ではない。全体の尽性と文献全体に対する新規性は未確定。"
+  },
+  "generic_local_types": {
+    "smooth": {
+      "transverse_ring_tex": "\\mathbb C",
+      "length": 1,
+      "embedding_dimension": 0
+    },
+    "double": {
+      "transverse_ring_tex": "\\mathbb C[[z]]/(z^2)",
+      "length": 2,
+      "embedding_dimension": 1
+    },
+    "triple": {
+      "transverse_ring_tex": "\\mathbb C[[z]]/(z^3)",
+      "length": 3,
+      "embedding_dimension": 1
+    },
+    "square_zero_2": {
+      "transverse_ring_tex": "\\mathbb C[[z,w]]/(z,w)^2",
+      "length": 3,
+      "embedding_dimension": 2
+    },
+    "ci_length4": {
+      "transverse_ring_tex": "\\mathbb C[[z,w]]/(z^2,w^2)",
+      "length": 4,
+      "embedding_dimension": 2
+    }
+  },
+  "components": [
+    {
+      "id": "s",
+      "symbol_tex": "\\mathcal S",
+      "dimension": 20,
+      "poisson_rank": 4,
+      "mixed_rank": 0,
+      "generic_local_type": "smooth",
+      "swap_id": "s",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_snc_supports.tex",
+          "label": "thm:product-snc-closure"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "z_cc",
+      "symbol_tex": "\\mathcal Z_{CC}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 1,
+      "generic_local_type": "smooth",
+      "swap_id": "z_cc",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_snc_supports.tex",
+          "label": "thm:product-snc-closure"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "z_ct",
+      "symbol_tex": "\\mathcal Z_{CT}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 1,
+      "generic_local_type": "smooth",
+      "swap_id": "z_tc",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_snc_supports.tex",
+          "label": "thm:product-snc-closure"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "z_tc",
+      "symbol_tex": "\\mathcal Z_{TC}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 1,
+      "generic_local_type": "smooth",
+      "swap_id": "z_ct",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_snc_supports.tex",
+          "label": "thm:product-snc-closure"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "z_tt",
+      "symbol_tex": "\\mathcal Z_{TT}",
+      "dimension": 18,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "z_tt",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_snc_supports.tex",
+          "label": "thm:product-snc-closure"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "g_x",
+      "symbol_tex": "\\mathcal G_x",
+      "dimension": 18,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "g_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_triangular.tex",
+          "label": "thm:product-doubleline-triangular-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_triangular.py"
+      ]
+    },
+    {
+      "id": "g_y",
+      "symbol_tex": "\\mathcal G_y",
+      "dimension": 18,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "g_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_triangular.tex",
+          "label": "thm:product-doubleline-triangular-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_triangular.py"
+      ]
+    },
+    {
+      "id": "c_conc",
+      "symbol_tex": "\\mathcal C_{\\mathrm{conc}}",
+      "dimension": 18,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": "c_conc",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_kernel_completion.tex",
+          "label": "thm:product-common-kernel-concurrent-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_kernel_completion.py"
+      ]
+    },
+    {
+      "id": "n_x",
+      "symbol_tex": "\\mathcal N_x",
+      "dimension": 22,
+      "poisson_rank": 2,
+      "mixed_rank": 2,
+      "generic_local_type": "double",
+      "swap_id": "n_y",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_dependent_supports.tex",
+          "label": "thm:product-double"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py",
+        "computations/check_product_double.py"
+      ]
+    },
+    {
+      "id": "n_y",
+      "symbol_tex": "\\mathcal N_y",
+      "dimension": 22,
+      "poisson_rank": 2,
+      "mixed_rank": 2,
+      "generic_local_type": "double",
+      "swap_id": "n_x",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_dependent_supports.tex",
+          "label": "thm:product-double"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py",
+        "computations/check_product_double.py"
+      ]
+    },
+    {
+      "id": "n_ham_x",
+      "symbol_tex": "\\mathcal N_x^{\\mathrm{ham}}",
+      "dimension": 19,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "double",
+      "swap_id": "n_ham_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_concurrent_hamiltonian.tex",
+          "label": "thm:product-concurrent-hamiltonian-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_concurrent_hamiltonian.py"
+      ]
+    },
+    {
+      "id": "n_ham_y",
+      "symbol_tex": "\\mathcal N_y^{\\mathrm{ham}}",
+      "dimension": 19,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "double",
+      "swap_id": "n_ham_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_concurrent_hamiltonian.tex",
+          "label": "thm:product-concurrent-hamiltonian-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_concurrent_hamiltonian.py"
+      ]
+    },
+    {
+      "id": "n_dl_x",
+      "symbol_tex": "\\mathcal N_x^{\\mathrm{dl}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "double",
+      "swap_id": "n_dl_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_hamiltonian.tex",
+          "label": "thm:product-doubleline-hamiltonian-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_hamiltonian.py"
+      ]
+    },
+    {
+      "id": "n_dl_y",
+      "symbol_tex": "\\mathcal N_y^{\\mathrm{dl}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "double",
+      "swap_id": "n_dl_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_hamiltonian.tex",
+          "label": "thm:product-doubleline-hamiltonian-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_hamiltonian.py"
+      ]
+    },
+    {
+      "id": "e_2_x",
+      "symbol_tex": "\\mathcal E_{2,x}",
+      "dimension": 20,
+      "poisson_rank": 2,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "e_2_y",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_resonance_casimir.tex",
+          "label": "prop:product-resonant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "e_2_y",
+      "symbol_tex": "\\mathcal E_{2,y}",
+      "dimension": 20,
+      "poisson_rank": 2,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "e_2_x",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_resonance_casimir.tex",
+          "label": "prop:product-resonant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "e_minus1_x",
+      "symbol_tex": "\\mathcal E_{-1,x}",
+      "dimension": 16,
+      "poisson_rank": 2,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "e_minus1_y",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_resonance_casimir.tex",
+          "label": "prop:product-resonant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "e_minus1_y",
+      "symbol_tex": "\\mathcal E_{-1,y}",
+      "dimension": 16,
+      "poisson_rank": 2,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "e_minus1_x",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_resonance_casimir.tex",
+          "label": "prop:product-resonant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py"
+      ]
+    },
+    {
+      "id": "m",
+      "symbol_tex": "\\mathcal M",
+      "dimension": 19,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": "m",
+      "zero_pure_sides": [
+        "x",
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_resonance_casimir.tex",
+          "label": "thm:product-monopole"
+        },
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-monopole-component"
+        },
+        {
+          "path": "papers/sections/product_puremixed_parabolic.tex",
+          "label": "thm:product-puremixed-parabolic-membership"
+        }
+      ],
+      "checkers": [
+        "computations/check_product.py",
+        "computations/check_product_puremixed_support_reduction.py",
+        "computations/check_product_puremixed_parabolic.py"
+      ]
+    },
+    {
+      "id": "k_s",
+      "symbol_tex": "\\mathcal K_{\\mathrm s}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": null,
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_casimir_components.tex",
+          "label": "thm:product-same-casimir-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_casimir_components.py"
+      ],
+      "metadata_note": "因子交換の像は本索引では未確認。成分性や一般不変量の未確認を意味しない。"
+    },
+    {
+      "id": "k_vee",
+      "symbol_tex": "\\mathcal K_\\vee",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": null,
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_casimir_components.tex",
+          "label": "thm:product-dual-casimir-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_casimir_components.py"
+      ],
+      "metadata_note": "因子交換の像は本索引では未確認。成分性や一般不変量の未確認を意味しない。"
+    },
+    {
+      "id": "h_x",
+      "symbol_tex": "\\mathcal H_x",
+      "dimension": 19,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": "h_y",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_elliptic_components.tex",
+          "label": "thm:product-elliptic-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_elliptic.py"
+      ]
+    },
+    {
+      "id": "h_y",
+      "symbol_tex": "\\mathcal H_y",
+      "dimension": 19,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": "h_x",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_elliptic_components.tex",
+          "label": "thm:product-elliptic-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_elliptic.py"
+      ]
+    },
+    {
+      "id": "r_triangle",
+      "symbol_tex": "\\mathcal R_\\triangle",
+      "dimension": 19,
+      "poisson_rank": 2,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "r_triangle",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_ranktwo.tex",
+          "label": "thm:product-triangle-ranktwo-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_ranktwo.py"
+      ]
+    },
+    {
+      "id": "p_net",
+      "symbol_tex": "\\mathcal P_{\\mathrm{net}}",
+      "dimension": 19,
+      "poisson_rank": 2,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": "p_net",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_net_component.tex",
+          "label": "thm:product-net-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_net.py"
+      ]
+    },
+    {
+      "id": "c",
+      "symbol_tex": "\\mathcal C",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": "c",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_conic_component.tex",
+          "label": "thm:product-conic-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_conic_component.py"
+      ]
+    },
+    {
+      "id": "l_ct",
+      "symbol_tex": "\\mathcal L_{CT}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "l_tc",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_conic_triangle.tex",
+          "label": "thm:product-conic-triangle-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_conic_triangle.py"
+      ]
+    },
+    {
+      "id": "l_tc",
+      "symbol_tex": "\\mathcal L_{TC}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "l_ct",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_conic_triangle.tex",
+          "label": "thm:product-conic-triangle-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_conic_triangle.py"
+      ]
+    },
+    {
+      "id": "j",
+      "symbol_tex": "\\mathcal J",
+      "dimension": 19,
+      "poisson_rank": 4,
+      "mixed_rank": 8,
+      "generic_local_type": "smooth",
+      "swap_id": null,
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_cubic_connection.tex",
+          "label": "thm:product-cubic-connection-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_cubic_connection_component.py"
+      ],
+      "metadata_note": "因子交換の像は本索引では未確認。成分性や一般不変量の未確認を意味しない。"
+    },
+    {
+      "id": "a_mp",
+      "symbol_tex": "\\mathcal A_{MP}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "a_pm",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_affine_secant_components.tex",
+          "label": "thm:product-affine-secant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_affine_secant_components.py"
+      ]
+    },
+    {
+      "id": "a_pm",
+      "symbol_tex": "\\mathcal A_{PM}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "a_mp",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_affine_secant_components.tex",
+          "label": "thm:product-affine-secant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_affine_secant_components.py"
+      ]
+    },
+    {
+      "id": "a_mm",
+      "symbol_tex": "\\mathcal A_{MM}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "a_mm",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_affine_secant_components.tex",
+          "label": "thm:product-minimal-minimal-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_affine_secant_components.py"
+      ]
+    },
+    {
+      "id": "q_sr",
+      "symbol_tex": "\\mathcal Q_{\\mathrm{sr}}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "q_rs",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_conic_log_components.tex",
+          "label": "thm:product-conic-log-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_conic_log_components.py"
+      ]
+    },
+    {
+      "id": "q_rs",
+      "symbol_tex": "\\mathcal Q_{\\mathrm{rs}}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "q_sr",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_conic_log_components.tex",
+          "label": "thm:product-conic-log-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_conic_log_components.py"
+      ]
+    },
+    {
+      "id": "b_x",
+      "symbol_tex": "\\mathcal B_x",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "b_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_borel_secant_components.tex",
+          "label": "thm:product-borel-secant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_borel_secant_components.py"
+      ]
+    },
+    {
+      "id": "b_y",
+      "symbol_tex": "\\mathcal B_y",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "b_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_borel_secant_components.tex",
+          "label": "thm:product-borel-secant-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_borel_secant_components.py"
+      ]
+    },
+    {
+      "id": "d_x",
+      "symbol_tex": "\\mathcal D_x",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "d_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_block_connections.tex",
+          "label": "thm:product-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_block_connections.py"
+      ]
+    },
+    {
+      "id": "d_y",
+      "symbol_tex": "\\mathcal D_y",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "d_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_block_connections.tex",
+          "label": "thm:product-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_block_connections.py"
+      ]
+    },
+    {
+      "id": "o_dc_x",
+      "symbol_tex": "\\mathcal O_x^{\\mathrm{dc}}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_regular_p.tex",
+          "label": "thm:product-doubleline-regular-p-open-orbit"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_regular_p.py"
+      ]
+    },
+    {
+      "id": "o_dc_y",
+      "symbol_tex": "\\mathcal O_y^{\\mathrm{dc}}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_regular_p.tex",
+          "label": "thm:product-doubleline-regular-p-open-orbit"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_regular_p.py"
+      ]
+    },
+    {
+      "id": "o_dc_j_x",
+      "symbol_tex": "\\mathcal O_x^{\\mathrm{dc},\\mathrm J}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_j_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_minimal_constant_exceptional.tex",
+          "label": "thm:product-doubleline-constant-jordan-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_minimal_constant_exceptional.py"
+      ]
+    },
+    {
+      "id": "o_dc_j_y",
+      "symbol_tex": "\\mathcal O_y^{\\mathrm{dc},\\mathrm J}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_j_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_minimal_constant_exceptional.tex",
+          "label": "thm:product-doubleline-constant-jordan-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_minimal_constant_exceptional.py"
+      ]
+    },
+    {
+      "id": "o_dc_minus3_x",
+      "symbol_tex": "\\mathcal O_x^{\\mathrm{dc},-3}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_minus3_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_semisimple_remainder.tex",
+          "label": "thm:product-doubleline-constant-minus-three-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_constant_semisimple_remainder.py"
+      ]
+    },
+    {
+      "id": "o_dc_minus3_y",
+      "symbol_tex": "\\mathcal O_y^{\\mathrm{dc},-3}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_minus3_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_semisimple_remainder.tex",
+          "label": "thm:product-doubleline-constant-minus-three-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_constant_semisimple_remainder.py"
+      ]
+    },
+    {
+      "id": "o_dc_threehalf_x",
+      "symbol_tex": "\\mathcal O_x^{\\mathrm{dc},3/2}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_threehalf_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_semisimple_remainder.tex",
+          "label": "thm:product-doubleline-constant-three-half-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_constant_semisimple_remainder.py"
+      ]
+    },
+    {
+      "id": "o_dc_threehalf_y",
+      "symbol_tex": "\\mathcal O_y^{\\mathrm{dc},3/2}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "o_dc_threehalf_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_semisimple_remainder.tex",
+          "label": "thm:product-doubleline-constant-three-half-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_constant_semisimple_remainder.py"
+      ]
+    },
+    {
+      "id": "o_dc_double_x",
+      "symbol_tex": "\\mathcal O_x^{\\mathrm{dc},(2)}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "double",
+      "swap_id": "o_dc_double_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_exceptional.tex",
+          "label": "thm:product-doubleline-regular-p-B-extra-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_exceptional.py"
+      ]
+    },
+    {
+      "id": "o_dc_double_y",
+      "symbol_tex": "\\mathcal O_y^{\\mathrm{dc},(2)}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "double",
+      "swap_id": "o_dc_double_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_exceptional.tex",
+          "label": "thm:product-doubleline-regular-p-B-extra-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_exceptional.py"
+      ]
+    },
+    {
+      "id": "t_dl_triple",
+      "symbol_tex": "\\mathcal T_{\\mathrm{dl}}^{(3)}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "triple",
+      "swap_id": "t_dl_triple",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_cubic.tex",
+          "label": "thm:product-doubleline-regular-p-B-triple-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_cubic.py"
+      ]
+    },
+    {
+      "id": "o_dc_2_length3_x",
+      "symbol_tex": "\\mathcal O_x^{\\mathrm{dc},2,(3)}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "square_zero_2",
+      "swap_id": "o_dc_2_length3_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_resonant_cubic.tex",
+          "label": "thm:product-doubleline-constant-two-cubic-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_constant_resonant_cubic.py"
+      ]
+    },
+    {
+      "id": "o_dc_2_length3_y",
+      "symbol_tex": "\\mathcal O_y^{\\mathrm{dc},2,(3)}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "square_zero_2",
+      "swap_id": "o_dc_2_length3_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_resonant_cubic.tex",
+          "label": "thm:product-doubleline-constant-two-cubic-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_constant_resonant_cubic.py"
+      ]
+    },
+    {
+      "id": "r_cc",
+      "symbol_tex": "\\mathcal R_{\\mathrm{cc}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "r_cc",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_exceptional.tex",
+          "label": "thm:product-doubleline-regular-p-C-extra-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_exceptional.py"
+      ]
+    },
+    {
+      "id": "d_res_x",
+      "symbol_tex": "\\mathcal D_x^{\\rm res}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "d_res_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_block_connections.tex",
+          "label": "thm:product-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_block_connections.py"
+      ]
+    },
+    {
+      "id": "d_res_y",
+      "symbol_tex": "\\mathcal D_y^{\\rm res}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "d_res_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_block_connections.tex",
+          "label": "thm:product-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_block_connections.py"
+      ]
+    },
+    {
+      "id": "t_x",
+      "symbol_tex": "\\mathcal T_x",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "t_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_translation_components.tex",
+          "label": "thm:product-translation-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_translation_components.py"
+      ]
+    },
+    {
+      "id": "t_y",
+      "symbol_tex": "\\mathcal T_y",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "t_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_translation_components.tex",
+          "label": "thm:product-translation-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_translation_components.py"
+      ]
+    },
+    {
+      "id": "u_x",
+      "symbol_tex": "\\mathcal U_x",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "u_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_weighted_solvable_components.tex",
+          "label": "thm:product-weighted-solvable-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_weighted_solvable_components.py"
+      ]
+    },
+    {
+      "id": "u_y",
+      "symbol_tex": "\\mathcal U_y",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "u_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_weighted_solvable_components.tex",
+          "label": "thm:product-weighted-solvable-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_weighted_solvable_components.py"
+      ]
+    },
+    {
+      "id": "w_1_x",
+      "symbol_tex": "\\mathcal W_{1,x}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "w_1_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_quadratic_block_components.tex",
+          "label": "thm:product-quadratic-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_quadratic_block_components.py"
+      ]
+    },
+    {
+      "id": "w_1_y",
+      "symbol_tex": "\\mathcal W_{1,y}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "w_1_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_quadratic_block_components.tex",
+          "label": "thm:product-quadratic-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_quadratic_block_components.py"
+      ]
+    },
+    {
+      "id": "w_2_x",
+      "symbol_tex": "\\mathcal W_{2,x}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "w_2_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_quadratic_block_components.tex",
+          "label": "thm:product-quadratic-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_quadratic_block_components.py"
+      ]
+    },
+    {
+      "id": "w_2_y",
+      "symbol_tex": "\\mathcal W_{2,y}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 2,
+      "generic_local_type": "smooth",
+      "swap_id": "w_2_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_quadratic_block_components.tex",
+          "label": "thm:product-quadratic-block-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_quadratic_block_components.py"
+      ]
+    },
+    {
+      "id": "v_x",
+      "symbol_tex": "\\mathcal V_x",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "v_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_four_components.tex",
+          "label": "thm:product-triangle-four-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_four_components.py"
+      ]
+    },
+    {
+      "id": "v_y",
+      "symbol_tex": "\\mathcal V_y",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "v_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_four_components.tex",
+          "label": "thm:product-triangle-four-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_four_components.py"
+      ]
+    },
+    {
+      "id": "y_x",
+      "symbol_tex": "\\mathcal Y_x",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "y_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_order_two_degenerate.tex",
+          "label": "thm:product-nonlie-support-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_order_two_degenerate.py"
+      ]
+    },
+    {
+      "id": "y_y",
+      "symbol_tex": "\\mathcal Y_y",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "y_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_order_two_degenerate.tex",
+          "label": "thm:product-nonlie-support-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_order_two_degenerate.py"
+      ]
+    },
+    {
+      "id": "x",
+      "symbol_tex": "\\mathcal X",
+      "dimension": 15,
+      "poisson_rank": 4,
+      "mixed_rank": 6,
+      "generic_local_type": "smooth",
+      "swap_id": "x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_order_two_linear_double.tex",
+          "label": "thm:product-double-flag-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_order_two_linear_double.py"
+      ]
+    },
+    {
+      "id": "n_4_x",
+      "symbol_tex": "\\mathcal N_x^{(4)}",
+      "dimension": 15,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "double",
+      "swap_id": "n_4_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_trivial_tangent_constant_line_zero.tex",
+          "label": "thm:product-rankfour-double-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_trivial_tangent_constant_line_zero.py"
+      ]
+    },
+    {
+      "id": "n_4_y",
+      "symbol_tex": "\\mathcal N_y^{(4)}",
+      "dimension": 15,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "double",
+      "swap_id": "n_4_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_trivial_tangent_constant_line_zero.tex",
+          "label": "thm:product-rankfour-double-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_trivial_tangent_constant_line_zero.py"
+      ]
+    },
+    {
+      "id": "f_3",
+      "symbol_tex": "\\mathcal F_3",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "f_3",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_ss.tex",
+          "label": "thm:product-puremixed-ss-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_ss.py"
+      ]
+    },
+    {
+      "id": "f_4",
+      "symbol_tex": "\\mathcal F_4",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "f_4",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_ss.tex",
+          "label": "thm:product-puremixed-ss-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_ss.py"
+      ]
+    },
+    {
+      "id": "y_triangle_x",
+      "symbol_tex": "\\mathcal Y_x^{\\triangle}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "y_triangle_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_nonlie_components.tex",
+          "label": "thm:product-triangle-nonlie-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_nonlie_components.py"
+      ]
+    },
+    {
+      "id": "y_triangle_y",
+      "symbol_tex": "\\mathcal Y_y^{\\triangle}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "y_triangle_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_nonlie_components.tex",
+          "label": "thm:product-triangle-nonlie-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_nonlie_components.py"
+      ]
+    },
+    {
+      "id": "y_triangle_4_x",
+      "symbol_tex": "\\mathcal Y_x^{\\triangle,4}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "y_triangle_4_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_one_boundary.tex",
+          "label": "thm:product-triangle-one-boundary-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_one_boundary.py"
+      ]
+    },
+    {
+      "id": "y_triangle_4_y",
+      "symbol_tex": "\\mathcal Y_y^{\\triangle,4}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "y_triangle_4_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_one_boundary.tex",
+          "label": "thm:product-triangle-one-boundary-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_one_boundary.py"
+      ]
+    },
+    {
+      "id": "l_triangle_x",
+      "symbol_tex": "\\mathcal L_x^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "l_triangle_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_one_boundary.tex",
+          "label": "thm:product-triangle-one-boundary-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_one_boundary.py"
+      ]
+    },
+    {
+      "id": "l_triangle_y",
+      "symbol_tex": "\\mathcal L_y^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "l_triangle_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_one_boundary.tex",
+          "label": "thm:product-triangle-one-boundary-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_one_boundary.py"
+      ]
+    },
+    {
+      "id": "o_triangle_x",
+      "symbol_tex": "\\mathcal O_x^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "o_triangle_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_one_boundary.tex",
+          "label": "thm:product-triangle-minimal-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_one_boundary.py"
+      ]
+    },
+    {
+      "id": "o_triangle_y",
+      "symbol_tex": "\\mathcal O_y^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "o_triangle_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_one_boundary.tex",
+          "label": "thm:product-triangle-minimal-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_one_boundary.py"
+      ]
+    },
+    {
+      "id": "k_triangle",
+      "symbol_tex": "\\mathcal K^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "k_triangle",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_two_boundaries.tex",
+          "label": "thm:product-triangle-common-kernel-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_two_boundaries.py"
+      ]
+    },
+    {
+      "id": "p_triangle_x",
+      "symbol_tex": "\\mathcal P_x^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "p_triangle_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_resonant_crossings.tex",
+          "label": "thm:product-triangle-mixed-five-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_resonant_crossings.py"
+      ]
+    },
+    {
+      "id": "p_triangle_y",
+      "symbol_tex": "\\mathcal P_y^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "p_triangle_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_resonant_crossings.tex",
+          "label": "thm:product-triangle-mixed-five-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_resonant_crossings.py"
+      ]
+    },
+    {
+      "id": "q_triangle_x",
+      "symbol_tex": "\\mathcal Q_x^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "q_triangle_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_affine_boundaries.tex",
+          "label": "thm:product-triangle-regular-affine-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_affine_boundaries.py"
+      ]
+    },
+    {
+      "id": "q_triangle_y",
+      "symbol_tex": "\\mathcal Q_y^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "q_triangle_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_affine_boundaries.tex",
+          "label": "thm:product-triangle-regular-affine-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_affine_boundaries.py"
+      ]
+    },
+    {
+      "id": "i_x",
+      "symbol_tex": "\\mathcal I_x",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "i_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_minimal.tex",
+          "label": "thm:product-doubleline-minimal-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_minimal.py"
+      ]
+    },
+    {
+      "id": "i_y",
+      "symbol_tex": "\\mathcal I_y",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "i_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_minimal.tex",
+          "label": "thm:product-doubleline-minimal-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_minimal.py"
+      ]
+    },
+    {
+      "id": "c_tr_x",
+      "symbol_tex": "\\mathcal C_x^{\\mathrm{tr}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "c_tr_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_log_nonzero.tex",
+          "label": "thm:product-doubleline-log-nonzero-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_log_nonzero.py"
+      ]
+    },
+    {
+      "id": "c_tr_y",
+      "symbol_tex": "\\mathcal C_y^{\\mathrm{tr}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "c_tr_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_log_nonzero.tex",
+          "label": "thm:product-doubleline-log-nonzero-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_log_nonzero.py"
+      ]
+    },
+    {
+      "id": "e_tr_x",
+      "symbol_tex": "\\mathcal E_x^{\\mathrm{tr}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "double",
+      "swap_id": "e_tr_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_log_minimal.tex",
+          "label": "thm:product-doubleline-log-minimal-four-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_log_minimal.py"
+      ]
+    },
+    {
+      "id": "e_tr_y",
+      "symbol_tex": "\\mathcal E_y^{\\mathrm{tr}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "double",
+      "swap_id": "e_tr_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_log_minimal.tex",
+          "label": "thm:product-doubleline-log-minimal-four-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_log_minimal.py"
+      ]
+    },
+    {
+      "id": "e_dl_x",
+      "symbol_tex": "\\mathcal E_x^{\\mathrm{dl}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "double",
+      "swap_id": "e_dl_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_log_minimal.tex",
+          "label": "thm:product-doubleline-log-minimal-four-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_log_minimal.py"
+      ]
+    },
+    {
+      "id": "e_dl_y",
+      "symbol_tex": "\\mathcal E_y^{\\mathrm{dl}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "double",
+      "swap_id": "e_dl_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_log_minimal.tex",
+          "label": "thm:product-doubleline-log-minimal-four-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_log_minimal.py"
+      ]
+    },
+    {
+      "id": "e_ns_x",
+      "symbol_tex": "\\mathcal E_x^{\\mathrm{ns}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "double",
+      "swap_id": "e_ns_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_mixed_double.tex",
+          "label": "thm:product-doubleline-highest-mixed-double-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_mixed_double.py"
+      ]
+    },
+    {
+      "id": "e_ns_y",
+      "symbol_tex": "\\mathcal E_y^{\\mathrm{ns}}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "double",
+      "swap_id": "e_ns_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_highest_mixed_double.tex",
+          "label": "thm:product-doubleline-highest-mixed-double-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_highest_mixed_double.py"
+      ]
+    },
+    {
+      "id": "q_3_x",
+      "symbol_tex": "\\mathcal Q_x^{(3)}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "square_zero_2",
+      "swap_id": "q_3_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_resonance_constant.tex",
+          "label": "thm:product-doubleline-resonance-constant-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_resonance_constant.py"
+      ]
+    },
+    {
+      "id": "q_3_y",
+      "symbol_tex": "\\mathcal Q_y^{(3)}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "square_zero_2",
+      "swap_id": "q_3_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_resonance_constant.tex",
+          "label": "thm:product-doubleline-resonance-constant-component"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_resonance_constant.py"
+      ]
+    },
+    {
+      "id": "q_4_x",
+      "symbol_tex": "\\mathcal Q_x^{(4)}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "ci_length4",
+      "swap_id": "q_4_y",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_resonance_zero.tex",
+          "label": "thm:product-doubleline-resonance-zero-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_resonance_zero.py"
+      ]
+    },
+    {
+      "id": "q_4_y",
+      "symbol_tex": "\\mathcal Q_y^{(4)}",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "ci_length4",
+      "swap_id": "q_4_x",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_resonance_zero.tex",
+          "label": "thm:product-doubleline-resonance-zero-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_doubleline_resonance_zero.py"
+      ]
+    },
+    {
+      "id": "b_triangle",
+      "symbol_tex": "\\mathcal B^\\triangle",
+      "dimension": 17,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "b_triangle",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_minimal_affine.tex",
+          "label": "thm:product-triangle-minimal-affine-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_minimal_affine.py"
+      ]
+    },
+    {
+      "id": "d_triangle",
+      "symbol_tex": "\\mathcal D^\\triangle",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "d_triangle",
+      "zero_pure_sides": [],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_minimal_affine.tex",
+          "label": "thm:product-triangle-minimal-affine-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_minimal_affine.py"
+      ]
+    },
+    {
+      "id": "z_triangle_3_x",
+      "symbol_tex": "\\mathcal Z_x^{\\triangle,3}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "z_triangle_3_y",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_zero_pure_components.tex",
+          "label": "thm:product-triangle-zero-pure-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_zero_pure_components.py"
+      ]
+    },
+    {
+      "id": "z_triangle_3_y",
+      "symbol_tex": "\\mathcal Z_y^{\\triangle,3}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 3,
+      "generic_local_type": "smooth",
+      "swap_id": "z_triangle_3_x",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_zero_pure_components.tex",
+          "label": "thm:product-triangle-zero-pure-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_zero_pure_components.py"
+      ]
+    },
+    {
+      "id": "z_triangle_4_x",
+      "symbol_tex": "\\mathcal Z_x^{\\triangle,4}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "z_triangle_4_y",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_zero_pure_components.tex",
+          "label": "thm:product-triangle-zero-pure-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_zero_pure_components.py"
+      ]
+    },
+    {
+      "id": "z_triangle_4_y",
+      "symbol_tex": "\\mathcal Z_y^{\\triangle,4}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 4,
+      "generic_local_type": "smooth",
+      "swap_id": "z_triangle_4_x",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_zero_pure_components.tex",
+          "label": "thm:product-triangle-zero-pure-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_zero_pure_components.py"
+      ]
+    },
+    {
+      "id": "z_triangle_5_x",
+      "symbol_tex": "\\mathcal Z_x^{\\triangle,5}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "z_triangle_5_y",
+      "zero_pure_sides": [
+        "y"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_cross_membership.tex",
+          "label": "thm:product-triangle-zero-pure-five-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_cross_membership.py"
+      ]
+    },
+    {
+      "id": "z_triangle_5_y",
+      "symbol_tex": "\\mathcal Z_y^{\\triangle,5}",
+      "dimension": 16,
+      "poisson_rank": 4,
+      "mixed_rank": 5,
+      "generic_local_type": "smooth",
+      "swap_id": "z_triangle_5_x",
+      "zero_pure_sides": [
+        "x"
+      ],
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_cross_membership.tex",
+          "label": "thm:product-triangle-zero-pure-five-components"
+        }
+      ],
+      "checkers": [
+        "computations/check_product_triangle_cross_membership.py"
+      ]
+    }
+  ]
+}

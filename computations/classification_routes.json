@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "version": "v0.55",
+  "date": "2026-12-09",
+  "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
+  "status_semantics": {
+    "exhausted": "条件を満たす全閉点の認定済み成分への帰属が証明済み。概型構造の完了を意味しない。",
+    "partial": "複数の部分領域・指定成分・局所情報は確定しているが、掲げた全領域の問題は未完。",
+    "open": "指定した残余入力の全帰属は未解決。必要条件や既知例が存在してもよい。"
+  },
+  "depends_on_semantics": "この分類地図で用いる主要な適用辺。全定理の証明依存DAGではない。",
+  "checkers_semantics": "関連計算への入口。全リストの実行が定理の証明読解や尽性の検証を代替するものではない。",
+  "routes": [
+    {
+      "id": "global_components",
+      "title": "全Poisson概型の成分分類",
+      "condition": "X=P²×P²上の全大域Poisson構造。複素数上。",
+      "status": "partial",
+      "conclusion": "少なくとも106成分。一般Poisson階数2は正確に8、認定済み一般階数4は98。未帰属点は一般階数4で、各pureは零・三角形・相異なる共点三直線・三重直線に限る。106は下界で、全体の尽性や全交叉・冪零層は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_component_catalogue.tex",
+          "label": "cor:product-components"
+        },
+        {
+          "path": "papers/sections/product_doubleline_exhaustiveness.tex",
+          "label": "cor:product-remaining-pure-four-types"
+        }
+      ],
+      "depends_on": [
+        "rank_two",
+        "integral_pure",
+        "conic_line",
+        "double_line",
+        "triangle_poisson_boundary"
+      ],
+      "groups": [
+        "components"
+      ],
+      "checkers": [],
+      "note": {
+        "path": "notes/classification_map.md",
+        "anchor": "coverage"
+      },
+      "next_step": "三角形の三境界全てが非対数的な全入力を最優先とし、P0・共点三直線・三重直線の残部を保持する。"
+    },
+    {
+      "id": "rank_two",
+      "title": "一般Poisson階数二以下の全帰属",
+      "condition": "π∧π=0。pureの零・非零、重複度を制限しない。",
+      "status": "exhausted",
+      "conclusion": "全閉点が認定済み成分へ帰属する。全Poisson概型の一般階数2の成分は正確に8。rank≤2閉部分概型自身の全成分分解・冪零構造は別問題。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_ranktwo_exhaustion.tex",
+          "label": "cor:product-all-ranktwo-membership"
+        },
+        {
+          "path": "papers/sections/product_ranktwo_exhaustion.tex",
+          "label": "cor:product-eight-ranktwo-components"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "ranktwo",
+        "net"
+      ],
+      "checkers": [
+        "computations/check_product_ranktwo.py",
+        "computations/check_product_cubic_ranktwo.py"
+      ],
+      "note": {
+        "path": "notes/product_rank_two.md"
+      }
+    },
+    {
+      "id": "integral_pure",
+      "title": "被約既約な純粋三次曲線",
+      "condition": "少なくとも一方のpureが非零で、零曲線が滑らか・節点・尖点の被約既約三次。",
+      "status": "exhausted",
+      "conclusion": "第一pureを指定すればS∪P_net∪H_x∪J、第二pureならH_yへ交換した和に全帰属。Poisson階数や他方pureの追加仮定なし。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_singular_pure_classification.tex",
+          "label": "thm:product-integral-pure-exhaustive"
+        }
+      ],
+      "depends_on": [
+        "rank_two"
+      ],
+      "groups": [
+        "elliptic"
+      ],
+      "checkers": [
+        "computations/check_product_singular_cubic_connection.py"
+      ],
+      "note": {
+        "path": "notes/product_elliptic_and_casimir.md"
+      }
+    },
+    {
+      "id": "conic_line",
+      "title": "滑らかな二次曲線と直線の純粋型",
+      "condition": "少なくとも一方のpureの零因子が滑らかな二次曲線と直線の和。割線・接線の両方。",
+      "status": "exhausted",
+      "conclusion": "全閉点が認定済み成分へ帰属。Poisson階数、モノドロミー、水平残余の重複度、初期ゲージ次数に追加仮定なし。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_conic_exhaustiveness.tex",
+          "label": "thm:product-conic-line-pure-exhaustive"
+        }
+      ],
+      "depends_on": [
+        "rank_two"
+      ],
+      "groups": [
+        "conic_log",
+        "integral",
+        "order_two",
+        "trivial_double",
+        "trivial_tangent",
+        "trivial_conic"
+      ],
+      "checkers": [],
+      "note": {
+        "path": "notes/product_conic_reduction.md"
+      }
+    },
+    {
+      "id": "double_line",
+      "title": "二重直線と別線の純粋型",
+      "condition": "少なくとも一方のpureの零因子が2L+M、L≠M。",
+      "status": "exhausted",
+      "conclusion": "正則境界と非正則五入力の全補完を合わせ、全閉点が認定済み成分へ帰属。他方pure・最高次混合係数・単純境界のPoisson性に追加仮定なし。固定pure部分概型の根基性は結論しない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_exhaustiveness.tex",
+          "label": "thm:product-doubleline-pure-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_doubleline_exhaustiveness.tex",
+          "label": "cor:product-doubleline-constant-exhaustive"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "doubleline"
+      ],
+      "checkers": [],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "doubleline-minimal-boundary"
+      }
+    },
+    {
+      "id": "triangle_poisson_boundary",
+      "title": "三角形で少なくとも一本がPoisson境界",
+      "condition": "一方pureが三角形で、その三辺の少なくとも一本の逆像がPoisson因子。因子交換も許す。",
+      "status": "exhausted",
+      "conclusion": "指定辺を無限遠へ移したK=L=0の全アフィン切片が全帰属。P,Q,R,Sの零・非零、全10第二pure係数を保持。R,S≠0は相互積零の最小冪零対と八正常族へ還元。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_cross_membership.tex",
+          "label": "thm:product-triangle-infinity-log-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_triangle_cross_membership.tex",
+          "label": "cor:product-triangle-poisson-boundary-exhaustive"
+        }
+      ],
+      "depends_on": [
+        "rank_two",
+        "conic_line"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_cross_nilpotents.py",
+        "computations/check_product_triangle_commuting_cross.py",
+        "computations/check_product_triangle_cross_membership.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
+      "id": "triangle_three_nonlog",
+      "title": "三角形の三境界全てが非対数的な入力",
+      "condition": "A=ab、U=aA0+P+bR+a²K+abL、V=bH+Q+aS+abK+b²Lで、(P,R),(Q,S),(K,L)がそれぞれ(0,0)と異なる。全64混合＋10第二pure係数。",
+      "status": "open",
+      "conclusion": "十行列・八三次式がPoisson条件と必要十分。三境界束の全元は冪零。一次元2型・二次元5型の空間への還元はあるが、順序付き係数と全相対係数を保った全解・全帰属は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_pure_reduction.tex",
+          "label": "thm:product-triangle-pure-finite-reduction"
+        },
+        {
+          "path": "papers/sections/product_triangle_pure_reduction.tex",
+          "label": "lem:product-triangle-nilpotent-pencil"
+        },
+        {
+          "path": "papers/sections/product_triangle_pure_reduction.tex",
+          "label": "rem:product-triangle-pencil-coefficients"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_pure_reduction.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      },
+      "next_step": "正則冪零を含む境界束から始め、一次元正則型と二次元の鎖型・可換正則型・非三角化型で順序付き係数を残し、全方程式へ代入する。K=L=0の可換性を全系へ流用しない。"
+    },
+    {
+      "id": "pure_zero",
+      "title": "両pure零の部分概型P0",
+      "condition": "A=B=0。全64混合係数。",
+      "status": "partial",
+      "conclusion": "P0は少なくとも4成分。一般rank4・mixed≤3層、所定の片側embedded aff1⊕aff1を持つmixed4、片側最大放物mixed6は帰属済み。P0の成分数と全Poisson概型の成分数は異なる。既知mixed8成分・実例からmixed8全層の尽性は導かない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_components.tex",
+          "label": "thm:product-puremixed-three-components"
+        },
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-monopole-component"
+        },
+        {
+          "path": "papers/sections/product_puremixed_degeneration.tex",
+          "label": "cor:product-puremixed-lowrank-components"
+        },
+        {
+          "path": "papers/sections/product_puremixed_parabolic.tex",
+          "label": "thm:product-puremixed-parabolic-membership"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_components.py",
+        "computations/check_product_puremixed_degeneration.py",
+        "computations/check_product_puremixed_parabolic.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "general-support"
+      },
+      "next_step": "左右支持S,Tと同型F:S*→Tの必要十分外積核条件を用いる。mixed4/5、両側非Lie mixed6、mixed7を優先し、全P0・mixed8の未証明範囲も保持する。"
+    },
+    {
+      "id": "pure_zero_mixed45",
+      "title": "純混合の一般mixed4/5支持",
+      "condition": "A=B=0、混合テンソル階数4または5。",
+      "status": "open",
+      "conclusion": "指定embedded aff1⊕aff1を少なくとも一方の支持とするmixed4は全帰属。抽象Lie代数型だけでは仮定を代用できない。一般の支持対、mixed5全層の尽性は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-support-jacobi"
+        },
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "thm:product-puremixed-one-sided-affine-support"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_support_reduction.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "general-support"
+      },
+      "next_step": "括弧像と外積核、その分解可能元を比較して支持対を絞り、全可逆係数行列Fを解く。"
+    },
+    {
+      "id": "pure_zero_nonlie6",
+      "title": "純混合mixed6の両側非Lie支持",
+      "condition": "A=B=0、混合階数6で、左右支持S,Tがともに[S,S]=[T,T]=sl3を満たす。",
+      "status": "open",
+      "conclusion": "不足括弧像を持つ支持は最大放物型に限られ、その全テンソルはMへ帰属済み。残る両側全括弧像の非Lie型の全帰属は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_large_support.tex",
+          "label": "prop:product-puremixed-hyperplane-bracket"
+        },
+        {
+          "path": "papers/sections/product_puremixed_large_support.tex",
+          "label": "thm:product-puremixed-six-deficient-support"
+        },
+        {
+          "path": "papers/sections/product_puremixed_parabolic.tex",
+          "label": "thm:product-puremixed-parabolic-membership"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_large_support.py",
+        "computations/check_product_puremixed_parabolic.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "general-support"
+      },
+      "next_step": "各支持の全余次元一部分空間に対する括弧像低下≤2を利用し、外積核の必要十分条件と組み合わせる。"
+    },
+    {
+      "id": "pure_zero_rank7",
+      "title": "純混合mixed7の跡直交元",
+      "condition": "A=B=0、混合階数7。左右支持をS=Z⊥、T=W⊥と書く。",
+      "status": "open",
+      "conclusion": "Z²≠0かつW²≠0が必要。Z,Wが冪零であるという仮定はなく、既知例にはZ³=−Iの代表がある。最小冪零以外の全Jordan型・全Fの帰属は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_large_support.tex",
+          "label": "cor:product-puremixed-seven-not-minimal"
+        },
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-large-support-bracket"
+        },
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-intermediate-ranks"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_large_support.py",
+        "computations/check_product_puremixed_support_reduction.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "general-support"
+      },
+      "next_step": "Z,Wの共役・尺度によるJordan型を、半単純型・非半単純型を落とさず分け、両外積核条件を全可逆Fに課す。"
+    },
+    {
+      "id": "concurrent_lines",
+      "title": "相異なる共点三直線の純粋型",
+      "condition": "少なくとも一方pureが相異なる共点三直線。第一pureはA=ab(a−b)へ正常化できる。",
+      "status": "partial",
+      "conclusion": "全rank≤2、N_x/y^hamなどの一般二重成分、両pure共点のR_cc成分と指定族の帰属は確定。一般rank4を含む純粋型全体の尽性は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_concurrent_hamiltonian.tex",
+          "label": "thm:product-concurrent-hamiltonian-components"
+        },
+        {
+          "path": "papers/sections/product_doubleline_highest_exceptional.tex",
+          "label": "thm:product-doubleline-regular-p-C-extra-component"
+        }
+      ],
+      "depends_on": [
+        "rank_two"
+      ],
+      "groups": [
+        "components",
+        "doubleline"
+      ],
+      "checkers": [
+        "computations/check_product_concurrent_hamiltonian.py",
+        "computations/check_product_doubleline_highest_exceptional.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "doubleline-next"
+      },
+      "next_step": "A=ab(a−b)の全64混合＋10第二pure係数から必要十分系を取り、一般rank4の全境界入力を分類する。"
+    },
+    {
+      "id": "triple_line",
+      "title": "三重直線の純粋型",
+      "condition": "少なくとも一方pureが3L。第一pureはA=1へ正常化できる。",
+      "status": "partial",
+      "conclusion": "全rank≤2は帰属済み。両pure非零かつ安定なrank2接葉層ではネットの指定軌道に帰属する。rank4を含む純粋型全体の尽性は未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_tripleline_exhaustion.tex",
+          "label": "thm:product-stable-triple-line-exhaustive"
+        }
+      ],
+      "depends_on": [
+        "rank_two"
+      ],
+      "groups": [
+        "net"
+      ],
+      "checkers": [
+        "computations/check_product_tripleline_reduction.py",
+        "computations/check_product_tripleline_kernel.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "doubleline-next"
+      },
+      "next_step": "A=1の全64混合＋10第二pure係数を保つ。rank2のπ∧π=0や安定性を使った最高次還元をrank4へ流用しない。"
+    },
+    {
+      "id": "special_local_rings",
+      "title": "特殊点の全局所環・交叉・冪零層",
+      "condition": "ϑ、Ξ0、ω0、Casimir等の指定点。閉点の成分帰属とは別の課題。",
+      "status": "partial",
+      "conclusion": "ϑの局所次元17と横断接錐の台一本、Ξ0の局所次元17と同一大域成分上の少なくとも二形式枝、ω0の被約三枝と非零平方零元は確定。全完備局所環・全準素分解・残る冪零層は個別に未完。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_doubleline_constant_half_geometry.tex",
+          "label": "thm:product-doubleline-constant-half-local"
+        },
+        {
+          "path": "papers/sections/product_doubleline_image_local.tex",
+          "label": "cor:product-image-borel-two-branches"
+        },
+        {
+          "path": "papers/sections/product_triangle_zero_lifting.tex",
+          "label": "sec:product-triangle-zero-lifting"
+        },
+        {
+          "path": "papers/sections/product_resonance_casimir.tex",
+          "label": "prop:product-casimir-obstruction"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "local"
+      ],
+      "checkers": [],
+      "note": {
+        "path": "notes/product_local_geometry.md"
+      },
+      "next_step": "主分類に寄与する点を選び、実変形族と普遍横断方向・高次余核障害を合わせる。接錐の上界だけで枝数・被約性を決めない。"
+    }
+  ]
+}

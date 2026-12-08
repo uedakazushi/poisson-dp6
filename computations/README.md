@@ -1,8 +1,44 @@
 # 数式検証の入口
 
-2026-12-09 / v0.54。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-09 / v0.55。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
 現行checkerは166本、実行コマンドは167ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
+
+## 分類・成分・証明を検索する
+
+[分類地図](../notes/classification_map.md)と二つのJSON索引を、標準ライブラリだけの [research_index.py](research_index.py) で検索する。数学的主張の正本は原稿であり、索引には正確なTeXラベルと既存checkerへの入口を記録する。
+
+```sh
+python computations/research_index.py summary
+python computations/research_index.py routes --status open
+python computations/research_index.py route triangle_three_nonlog --commands
+python computations/research_index.py components --dimension 16 --mixed-rank 5
+python computations/research_index.py component z_triangle_5_x
+python computations/research_index.py proof thm:product-triangle-zero-pure-five-components
+```
+
+`components` は成分の**一般不変量**を一致検索する。任意の点の帰属候補をこの一致検索で除外しない。`component` は構成・一般局所環の証明と正規実行コマンドを表示し、`route` は適用条件・全帰属の状態・主要依存・次の入力を表示する。どちらもcheckerを実行しない。
+
+[component_catalogue.json](component_catalogue.json) は106個の個別成分、[classification_routes.json](classification_routes.json) は14の主要領域を記録する。成分を追加・訂正するときは原稿を先に直し、索引を合わせて `--audit` で照合する。`swap_id: null` は索引上の交換像未確認、空の `zero_pure_sides` は確認済み零恒等式の記録がないことを意味する。一般非零性や成分性の未確認という意味へ読み替えない。
+
+<a id="candidate-inspection"></a>
+
+## 新しい入力を共通の計算核で診断する
+
+[inspect_product_candidate.py](inspect_product_candidate.py) は既存の [check_product.py](check_product.py) を再利用する。全大域性・Jacobi・Pfaffian・混合階数・純粋三次式の因数分解を計算し、`--linearization` で全84方向のJacobi微分と群・尺度方向の厳密QQ階数を追加する。
+
+```sh
+python computations/inspect_product_candidate.py --example zeta5 --linearization --candidates
+python computations/inspect_product_candidate.py --example split --json
+python computations/inspect_product_candidate.py --example zeta5 --write-input build/zeta5-input.json
+python computations/inspect_product_candidate.py --input build/zeta5-input.json --linearization --candidates --json
+```
+
+任意入力は84個の整数または有理数文字列の配列、あるいはその配列を `coordinates` に持つJSONである。書き出し例には `format: poisson-dp6-global84-v1` も付く。順序は `check_product.BASIS`（第一pure10、混合64、第二pure10）であり、三次単項式と射影場の順序も同モジュールに固定する。`--write-input` は既存ファイルを上書きしない。小数・記号式・代数的パラメーターを解釈する入力器ではない。
+
+純粋三次はQQ上の因数分解と、確実に判定できた幾何型を返す。QQ既約性を複素数上の既約性と取り違えず、未判定は `not_classified` とする。必要なら三次曲線の分類を別途証明する。非Poisson入力では終了コード1、Poisson接次元は未定義として返す。
+
+`--candidates` は認定成分への帰属に必要な条件だけで候補を絞る。入力の階数が一般階数を超える成分、確認済みの全成分pure零恒等式に反する成分を除外する。線形化を計算したときは、連結群G×C*が各既約成分を保つことから、軌道次元≤成分次元≤全Jacobi接次元も使う。一般曲線型・一般局所環との一致は要求せず、特殊化による階数低下を許す。**候補の一致は帰属証明ではなく、候補が空でも全Poisson構造の不存在とはならない。** 106成分は下界である。
 
 ## どこから実行するか
 
@@ -36,7 +72,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 ## 環境・依存・コードの役割
 
-数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く165本のうち、ローカルimport依存も含めて147本がSymPyを使い、18本は標準ライブラリだけで動く。追加のデータファイルや保存済みCAS出力を入力とする実装はない。基底・係数式・小行列式はコードから再生成する。
+数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く165本のうち、ローカルimport依存も含めて147本がSymPyを使い、18本は標準ライブラリだけで動く。数学checkerには追加データや保存済みCAS出力を必要とする実装はない。新しい検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
 
 166本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。66本は他のcheckerからも再利用され、残る100本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは272辺で循環はなく、完全重複ファイルはない。
 
@@ -51,6 +87,16 @@ python computations/check_product_triangle_minimal_diagonal.py
 | [check_product_triangle_one_boundary.py](check_product_triangle_one_boundary.py) | 三角形の一境界と最小冪零の表示 | 8 |
 
 全依存を固定表として二重管理せず、`run_checks.py --deps <ファイル名>` が直接・推移依存と参照元をASTから表示する。checkerの実行時にはPythonが依存を読み込むので、依存先の主実行を事前に実行しておく必要はない。共通関数・基底を変えた場合は、この依存表示から影響する証明を選ぶ。
+
+変更したPythonからの影響先は、既存コマンドの正確なオプションを保って選べる。
+
+```sh
+python computations/run_checks.py --affected check_product_triangle_one_boundary.py
+python computations/run_checks.py --changed-since HEAD
+```
+
+この二つは**既定で表示のみ**。対象を確認して同じ指定へ `--execute` を加えると実行し、最初の失敗で止まる。`--changed-since` は指定commit・branch・tagから作業ツリーまでの追跡済みPython変更を使い、未追跡ファイルは含めない。コードのimport依存は数学的証明依存の全体ではなく、原稿やJSONだけを変更した場合も静的監査と適用範囲の読解は必要である。診断・索引の補助CLIは影響先として表示するが、この選択で自動実行しない。
+
 
 ## CLIの選択と検証範囲
 
@@ -404,6 +450,9 @@ Gaussian支持、affine/放物/零因子構造、尽性と全概型の非被約�
 
 ## 外部入力と確認状態
 
+
+現行v0.55の整理では、106エントリーと原稿の60成分表行を全照合し、因子交換、15成分のpure零恒等式、一般rank2の8成分、Z5交換対の情報を独立にも点検した。新しい診断でζ5・分離例・零例の全線形化を確認し、ζ5はJ/G/G×尺度=68/15/16・mixed5、分離例は60/12/13・mixed0、零例の接次元は84となる。有理数の読み書き、非Poisson入力と不正入力の拒否、零点で全候補を保持する条件も確認した。一般不変量の一致検索と任意点の必要条件による候補絞込みは別のCLIである。旧数学checker166本を今回一括再実行していない。
+
 cube監査だけは、別の `nc-birat-3folds` checkout が必要である。入力を最新HEADへ読み替えず、commit `6887c8af698515785ae5da06bbb70f0abe75879b` と `monograph/classification_cube.tex` の `cube:th:classification` を用いる。checker自身がHEADを照合し、八つの小行列式だけを再現する。GIT・量子化など同repoの後続結果を再検証するコマンドではない。
 
 ```bash
@@ -412,13 +461,13 @@ python computations/run_checks.py cube --cube-repo /path/to/nc-birat-3folds
 python /path/to/nc-birat-3folds/computations/check_jacobi.py
 ```
 
-本版では `triangle_cross_nilpotents`、`triangle_commuting_cross`、`triangle_cross_membership --certificates` の三checkerを全実行して全てPASSである。全十B係数の消去、正則・非可換交差対の排除、全十六P/Q係数のイデアル等号、八正常族、既存二族との全係数射影同定、共通像の実二変数Poisson pencil、新Z5交換対の全Jacobiと実軌道微分を再生成した。
+保持する三角形の数学的検証では `triangle_cross_nilpotents`、`triangle_commuting_cross`、`triangle_cross_membership --certificates` の三checkerを全実行して全てPASSである。全十B係数の消去、正則・非可換交差対の排除、全十六P/Q係数のイデアル等号、八正常族、既存二族との全係数射影同定、共通像の実二変数Poisson pencil、新Z5交換対の全Jacobiと実軌道微分を再生成した。
 
 独立な監査では、既存のfield/bracket helperを使わず四座標からJacobi式を作り、正則型・非可換型の係数イデアルと全P,Qの残余イデアルを照合した。新Z5代表の全84方向の直接座標Jacobi行列は175行でQQ階数68、群15・尺度追加16であり、既存160行エンジンと一致する。全アフィン尽性は片側切片・構造定理・有限正常形・全八族の帰属の証明依存を読解した。閉点還元と成分認定を、固定切片の被約性や全特殊点の局所環と同一視しない。
 
 定数E10の半単純全枝・平行移動型・共鳴値−3/3/2/2の六成分と一般局所環については、対応する三checkerの全実行と独立座標監査を保持する。全二重直線pureの尽性は正則境界の開閉切片と非正則五入力の全補完の論理点検に基づく。これらの既存計算を今回一括再実行したとの主張ではない。
 
-現在の静的構成は166checker、167コマンド・18群、再利用66本・独立100本・ローカルimport272辺、SymPy使用147本である。数値は現行ソースのASTから数えた。`run_checks.py --audit` は構文・依存・CLI・被覆とローカル文書リンクの監査であり、数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0。三checkerの全実行と静的監査はPASS。
+現在の静的構成は166checker、167コマンド・18群、再利用66本・独立100本・ローカルimport272辺、SymPy使用147本である。数値は現行ソースのASTから数えた。`run_checks.py --audit` は構文・依存・CLI・被覆に加え、成分表とJSON、定理ラベル、主要依存、入力・文献・文書リンクを監査する。数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0。この三checkerの既存の全実行と、現行版の静的監査はPASS。
 
 
 既存の横断長3・4の検算は、普遍横断二方向、長さ3の三独立二次障害と65/17/19/68、長さ4の相対二次障害の階数2と65/17/19/67を確認している。二つの全完備局所環については本文と検証器の独立読解を行い、相対的な一次消滅、二次係数行列の可逆性またはNakayamaによる高次項の吸収を点検済みである。非零T四入力の実変形・全六係数の射影同定・零係数への帰属、および `doubleline_zero_boundary` の全48+10係数とJacobi式の恒等的一致も確認済みである。
