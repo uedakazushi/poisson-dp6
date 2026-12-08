@@ -165,7 +165,7 @@ def nonproportional_input():
     base.zero([s.cancel(x) for x in moved-highest_zero])
     base.zero(base.jacobi(pi0.subs(h, eps)))
     print('Nonproportional-P input: exact three-equation slice and four global Poisson branches: PASS', flush=True)
-    print('Its t=z=0 branch reduces to highest-zero; t or z nonzero membership is NOT asserted.', flush=True)
+    print('Its t=z=0 branch reduces to highest-zero; other branches are handled in the semisimple-P and mixed-double checkers.', flush=True)
 
 
 def main():

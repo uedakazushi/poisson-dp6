@@ -1,0 +1,302 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.48. 正則Pの全閉点入力と開軌道成分。
+\subsection{正則冪零な横係数の全閉点入力と開軌道成分}
+\label{sec:product-doubleline-highest-regular-p}
+
+本節では $A=a$、$U|_{a=0}=0$、$L=0$ とし、
+\begin{equation}\label{eq:product-doubleline-regular-p-input}
+ v_K=\partial_d,\qquad v_P=\partial_c+c\partial_d
+\end{equation}
+を固定する。従って $P$ は正則冪零で、行列として $P^2=K$ である。
+$D,C,H$ の全二十四係数と $B$ の全十係数を残して解く。
+本節の全閉点還元と、各残余族の成分帰属とは区別する。
+
+\begin{proposition}[全線形還元と十二残余式]
+\label{prop:product-doubleline-regular-p-complete-equations}
+入力\eqref{eq:product-doubleline-regular-p-input}の全Poisson閉点は
+\begin{equation}\label{eq:product-doubleline-regular-p-reduced}
+ \begin{aligned}
+ B&=f+yc+\lambda d+\mu c^2,\\
+ v_D&=(-\lambda,y+x+r+\delta c),&v_H&=(h,r+vc),\\
+ v_C&=(x+\gamma c,z+wc+\alpha d),\\
+ \delta&=\alpha+2-\lambda,&\gamma&=\delta-2\mu+h-v
+ \end{aligned}
+\end{equation}
+と書ける。この表示での必要十分条件は
+\begin{equation}\label{eq:product-doubleline-regular-p-twelve}
+ \begin{gathered}
+ h=\lambda\gamma,\qquad \lambda v+h\delta=0,\\
+ \alpha(y+x+r)-\delta x-\lambda w+r=0,\qquad
+ \delta(\alpha-\gamma)+v=0,\\
+ \lambda(x+r)=0,\quad\lambda(\delta-2\mu)=0,\quad
+ hy+\lambda r=0,\quad 2\mu h+\lambda v=0,\\
+ x(y+r)+(\lambda-h)z-(\gamma+\alpha)f=0,\\
+ x(2\mu+v)+\gamma r-\alpha y+(\lambda-h)w=0,\\
+ \gamma(\mu+v)-\alpha\mu=0,\qquad h(\alpha+1)=0.
+ \end{gathered}
+\end{equation}
+この主張は閉点についてであり、固定入力部分概型の被約性は主張しない。
+\end{proposition}
+\begin{proof}
+六行列式のうち
+$[D,P]+[K,C]=2K$、$[D-H,K]=0$ と、純粋式 $q_K=q_P=0$ は
+$D,C,H,B$ の全三十四変数に関して線形である。
+その係数行列の階数は二十であり、全十四パラメーターの解は
+\begin{equation}\label{eq:product-doubleline-regular-p-linear}
+ \begin{aligned}
+ B&=f+yc+\lambda d+\mu c^2+qcd+\omega c^3,\\
+ v_D&=(-\lambda-qc,y+x+r+\delta c+\eta d),\\
+ v_H&=(h+(q+\eta+3\omega)c,r+vc+\eta d),\\
+ v_C&=(x+\gamma c-qd+(q+\eta)c^2,
+       z+wc+\alpha d+(q+\eta)cd)
+ \end{aligned}
+\end{equation}
+である。$\delta,\gamma$ は式\eqref{eq:product-doubleline-regular-p-reduced}と同じである。
+この表示への直接代入は線形式を満たし、パラメーター微分の階数が十四なので、
+全ての線形解を尽くす。
+
+残る式の係数には
+\[
+ \omega(2q+\eta),\qquad
+ \omega(2q+6\omega+\eta),\qquad q(q+\eta)
+\]
+が含まれる。最初の二式の差から $6\omega^2=0$、従って閉点で $\omega=0$ となる。
+この代入後、二つの対角行列係数は
+\[
+ E_1=3\lambda q-3q\alpha-5q-\eta=0,\qquad
+ E_2=3\lambda\eta+3q\alpha+4q-\eta=0
+\]
+を与える。恒等式
+\[
+ q(E_1+E_2)-(3\lambda-2)q(q+\eta)=q^2
+\]
+から $q=0$、次に $E_1=0$ から $\eta=0$ となる。
+このようにして式\eqref{eq:product-doubleline-regular-p-reduced}を得る。
+残る全行列・純粋係数を比較すると、正確に
+式\eqref{eq:product-doubleline-regular-p-twelve}になる。
+\end{proof}
+
+\begin{proposition}[全閉点の有限個の族への還元]
+\label{prop:product-doubleline-regular-p-closed-point-table}
+式\eqref{eq:product-doubleline-regular-p-twelve}の全閉点は、次の表で尽くされる。
+\begin{enumerate}
+ \item $\lambda\mu\ne0$ の場合は滑らかな二次曲線と直線の純粋型であり、帰属済みである。
+ この場合の全解は次の二族である：
+ \begin{equation}\label{eq:product-doubleline-regular-p-conic-branches}
+ \begin{array}{c|cccccccc}
+  &\lambda&\alpha&h&r&v&x&w&z\\\hline
+  (i)&2-2\mu&0&0&0&0&0&0&0\\
+  (ii)&1-2\mu&-1&-\lambda/2&y/2&\mu&-y/2&-y/2&(y^2/2-f)/\lambda
+ \end{array}
+ \end{equation}
+ $y,f$ は任意であり、表示の $\lambda\mu\ne0$ を課す。
+ \item $\lambda\ne0,\mu=0$ の場合は、$K,P$ を保つ標的自己同型により
+ \begin{equation}\label{eq:product-doubleline-regular-p-lambda-model}
+ \mathscr L_{\lambda,h,z}
+ =\bigl(a,-\lambda a,a^2,a+h(b+c),
+          z+(\lambda-2)d+a(b+c),\lambda d\bigr)
+ \end{equation}
+ となる。必要十分条件は
+ \begin{equation}\label{eq:product-doubleline-regular-p-lambda-conditions}
+ \lambda\ne0,\qquad h(\lambda-1)=0,\qquad (\lambda-h)z=0.
+ \end{equation}
+ 従って $h=z=0$、$\lambda=1,z=0$、$\lambda=h=1$ の三枝である。
+ \item $\lambda=0$ の場合は $h=0$ であり、下表の三族で尽くされる。
+ 各行で $z,w$ は任意、$D,C,H,B$ は
+ 式\eqref{eq:product-doubleline-regular-p-reduced}を用いる。
+ \begin{equation}\label{eq:product-doubleline-regular-p-zero-table}
+ \begin{array}{c|ccccc}
+  \text{族}&\alpha&\mu&v&\gamma&x\\\hline
+  \mathscr A&\alpha&1&0&\alpha&\alpha(y-r)/2\\
+  \mathscr B&s-2&s^2&-2s(s-1)&-s&((s-2)y+(s-1)r)/2\\
+  \mathscr C&-1&\mu&1-\mu&-\mu&-y/2
+ \end{array}
+ \end{equation}
+ 各行の残る必要十分条件は
+ \begin{equation}\label{eq:product-doubleline-regular-p-zero-conditions}
+ \begin{array}{c|l}
+  \mathscr A&(2\alpha+1)r=0,\quad\alpha(y^2-r^2-4f)=0,\\
+  \mathscr B&(s-2)((s-1)y+sr)=0,\quad f=-x(y+r)/2,\\
+  \mathscr C&2\mu r=(1-\mu)y,\quad 2(\mu+1)f=y(y+r).
+ \end{array}
+ \end{equation}
+ この表では $\alpha=0,-1/2$、$s=0,2$、$\mu=0,-1$ を含む。
+\end{enumerate}
+六つ組の順序は $(ab,ac,ad,bc,bd,cd)$ である。
+\end{proposition}
+\begin{proof}
+$\lambda\ne0$ なら $\delta=2\mu$、$x=-r$、$h=\lambda\gamma$、
+$r=-\gamma y$、$v=-2\mu\gamma$ となる。
+従って $\gamma(1-\lambda-2\mu)=0$ である。
+$\mu\ne0$ なら残る二次係数が
+$\alpha=2\gamma$、$\gamma(1-2\gamma)=\alpha$ を与え、
+$\gamma=0,-1/2$ の二つを得る。代入によって表\eqref{eq:product-doubleline-regular-p-conic-branches}となる。
+$B$ の二次斉次化の対称行列の行列式は $-\lambda^2\mu/4\ne0$ なので、
+定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+
+$\mu=0$ では $\delta=v=0$、$\alpha=\lambda-2$、
+$h(\lambda-1)=0$ となる。$P,K$ の可換な流れ
+\[
+ c'=c+t,\qquad d'=d+tc+t^2/2+s,
+ \quad t=y/\lambda,\quad s=f/\lambda-y^2/(2\lambda^2)
+\]
+は $P,K$ をそのまま保ち、$B$ を $\lambda d'$ へ移す。
+新しい座標で $y=f=0$ となった十二式を解くと
+式\eqref{eq:product-doubleline-regular-p-lambda-model}と
+\eqref{eq:product-doubleline-regular-p-lambda-conditions}を得る。
+
+$\lambda=0$ なら $h=0$ である。$\delta=\alpha+2$ と置くと、
+$\mu,v,\delta$ のみに関する二式は
+\[
+ E_1=(\delta+1)v+2\delta(\mu-1)=0,\qquad
+ E_2=\delta v-2\mu^2-3\mu v-v^2+2\mu=0.
+\]
+$v$ に関する終結式は
+$2(\delta-1)(\mu-\delta^2)(\mu-1)$ である。
+$\delta\ne-1,1$ では $E_1$ から $v$ を解き、
+$\mu=1$ または $\mu=\delta^2$ を得る。
+$\delta=1$ は $v=1-\mu$ を与える。
+残る $\delta=-1$ では $\mu=1$、$v(v+4)=0$ であり、前の二族に含まれる。
+これで表の基礎となる三曲線を漏れなく得た。
+定数係数と一次係数を代入すると、正確に
+式\eqref{eq:product-doubleline-regular-p-zero-conditions}となる。
+逆に全ての表示は元の全方程式を満たす。
+\end{proof}
+
+\begin{proposition}[$\mathscr A$ の主枝の帰属]
+\label{prop:product-doubleline-regular-p-A-main-membership}
+表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathscr A$ で
+$r=0,4f=y^2$ とした全閉点は $\mathcal F_4$ に属する。
+$\alpha,y,z,w$ の全ての零係数と特殊値を含む。
+\end{proposition}
+\begin{proof}
+まず $\alpha(\alpha+2)w\ne0$ とする。
+$P$ の流れ $c'=c+y/2,d'=d+yc/2+y^2/8$ により $y=0$ となる。
+新しい $C$ の定数項を $z'$ として $d'=d+z'/\alpha$ によりこれを消し、
+$a'=a/w,b'=b/w,c'=c/w,d'=d/w^2$ と全体の $w$ 倍により $w=1$ とできる。
+従って
+\[
+ \Psi_\alpha=(a,0,a(a+(\alpha+2)c),a+\alpha c,
+                 c+\alpha d+a(b+c),c^2)
+\]
+を帰属させればよい。
+
+$\delta=\alpha+2$ と置き、次の二つの射影行列を考える：
+\[
+ S_t=\begin{pmatrix}
+ \delta+t&t&-t(\delta+t)\\
+ \delta-t&-t&t(\delta-t)\\
+ 0&1&0
+ \end{pmatrix},\qquad
+ T_t=\begin{pmatrix}0&1&t\\0&1&-t\\1&0&0\end{pmatrix}.
+\]
+$t\ne0$、$t^2\ne\delta^2$ でこれらは可逆である。
+式\eqref{eq:product-ss-universal-family}の $\mathcal F_4$ 族に
+\[
+ (\lambda,\kappa,\mu,u,v,w)
+ =(t-\alpha-1,\alpha+t+1,t-\alpha-2,1,1,\alpha+t+2)
+\]
+を代入し、その $-2t$ 倍を $(S_t,T_t)$ で逆向きに押したものを $\Psi_{\alpha,t}$ とする。
+これは $t\ne0$ で $\mathcal F_4$ の実際の点である。
+座標計算により、六係数の共通分母は $\delta^2-t^2$ だけとなり、
+\[
+ \Psi_{\alpha,0}=\Psi_\alpha
+\]
+を得る。従って $t=0$ でも正則に延び、閉性によって $\Psi_\alpha\in\mathcal F_4$ である。
+ここでは形式的な一次方向だけでなく、既存族の射影変換からなる実際の代数族を用いている。
+
+元の主枝は $\alpha,y,z,w$ の既約な四パラメーター族であり、
+今扱った開集合は稠密である。再び閉性により全ての特殊値が $\mathcal F_4$ に入る。
+\end{proof}
+
+\begin{theorem}[二重直線／共点三直線の開軌道成分]
+\label{thm:product-doubleline-regular-p-open-orbit}
+表\eqref{eq:product-doubleline-regular-p-zero-table}の
+$\mathscr A$ において $\alpha=-1/2$ とした四パラメーター族を $\Omega_{y,r,z,w}$ と書く。
+すなわち
+\begin{equation}\label{eq:product-doubleline-regular-p-open-family}
+ \begin{aligned}
+ v_D&=\left(0,\frac{3y+5r}{4}+\frac32c\right),&v_H&=(0,r),\\
+ v_C&=\left(\frac{r-y}{4}-\frac c2,z+wc-\frac d2\right),&
+ B&=c^2+yc+\frac{y^2-r^2}{4}
+ \end{aligned}
+\end{equation}
+とし、$P,K,A$ は固定入力とする。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ に対して
+\[
+ \mathcal O_x^{\mathrm{dc}}
+ =\overline{(G\times\CC^*)\cdot\Omega_{0,1,0,1}}
+\]
+と置き、因子交換で $\mathcal O_y^{\mathrm{dc}}$ を定める。
+これらは相異なる十六次元既約成分であり、全Poisson概型は一般点で滑らかである。
+一般Poisson階数、一般混合階数はいずれも四である。
+全ての $\Omega_{y,r,z,w}$ は $\mathcal O_x^{\mathrm{dc}}$ に属する。
+$\mathcal O_x^{\mathrm{dc}}$ の一般純粋型は第一因子が二重直線と別線、
+第二因子が相異なる共点三直線であり、交換側ではこの順序が逆になる。
+\end{theorem}
+\begin{proof}
+前の全方程式へ代入すると $\Omega$ は全パラメーターで大域Poissonである。
+Pfaffianの $a^3$ 係数は常に一なので一般階数四である。
+全混合場のtarget支持は
+$\langle\partial_d,c\partial_d,P,C\rangle$ に含まれ、混合階数は四以下である。
+
+確認点は
+\begin{equation}\label{eq:product-doubleline-regular-p-open-point}
+ \Omega_*=
+ \left(a,0,\frac{a(4a+6c+5)}4,
+ \frac{4a-2c+1}4,
+ \frac{2ab+2ac+2b+2c-d}2,c^2-\frac14\right).
+\end{equation}
+全八十四変数のJacobi微分 $J$、十六群方向 $G_*$、
+群方向と全体尺度を合わせた $D_*$ について、厳密有理数計算は
+\[
+ \operatorname{rank}J=68,\qquad
+ \operatorname{rank}G_*=15,\qquad
+ \operatorname{rank}D_*=16,\qquad JD_*=0
+\]
+を与える。各列の分母を払った後の非零小行列式は、mod $101$ でそれぞれ
+$31,52,13$ である。確認点の混合階数は四である。
+従って実際の $G\times\CC^*$ 軌道の次元十六と全接空間次元十六が一致する。
+全概型はこの点で十六次元正則局所環を持ち、軌道閉包が唯一の通過成分になる。
+軌道はこの成分の開集合である。
+
+四パラメーター族と群・尺度の像の閉包は既約であり、既に認定したこの成分を含む。
+既約成分の極大性によりその閉包は同じ成分であるから、特殊値も全て帰属する。
+$r\ne0$ では
+\[
+ B=\left(c+\frac{y-r}{2}\right)\left(c+\frac{y+r}{2}\right)
+\]
+の二根は異なり、斉次化は無限遠直線を加えた共点三直線になる。
+第一純粋式の斉次化は常に $x_0^2x_1$ なので、両成分は一般純粋型の順序で異なる。
+
+既存の十六次元・一般混合階数四の成分は
+$\mathcal D_x,\mathcal D_y$、$\mathcal Y_{x,y}^{\triangle,4}$、
+$\mathcal L_{x,y}^{\triangle}$、$\mathcal K^\triangle$、
+$\mathcal Z_{x,y}^{\triangle,4}$ である。
+$\mathcal D$ 対は一般純粋曲線に滑らかな二次因子を持ち、
+次の三群は少なくとも一方の一般純粋曲線が三角形であり、
+$\mathcal Z$ 対は一方の純粋係数が恒等的に零である。
+従っていずれも本成分の一般純粋型と異なる。
+次元または一般混合階数の異なる認定済み成分とも一致しない。
+\end{proof}
+
+\begin{remark}[帰属済み部分と残る入力]
+\label{rem:product-doubleline-regular-p-membership-status}
+全三十四係数の閉点は本節の表で尽くした。
+成分帰属を結論したのは、$\lambda\mu\ne0$ の二次曲線型、
+$\mathscr A$ の $r=0,4f=y^2$ という主枝、および
+$\mathscr A,\alpha=-1/2$ の開軌道成分である。
+この段階では、$\mathscr L_{\lambda,h,z}$ の三枝、
+$\mathscr A$ の $\alpha=0,r=0,f$ 任意という追加枝、
+$\mathscr B$、$\mathscr C$ の全帰属は未完である。
+特に本節を正則 $P$ の全成分帰属定理として引用しない。
+特殊値を保持した最小の再開入力は
+式\eqref{eq:product-doubleline-regular-p-lambda-conditions}と
+\eqref{eq:product-doubleline-regular-p-zero-conditions}である。
+\end{remark}
+
+\nolinkurl{check_product_doubleline_highest_regular_p.py} は
+全線形核、閉点還元、十二式の必要十分性、三曲線の例外値、
+$\mathscr A$ 主枝の $\mathcal F_4$ からの射影退化、
+開軌道族の普遍Jacobi式と大域性、全Jacobi微分・群尺度微分の厳密階数と小行列式を確認する。
+\texttt{--certificates} で証明書の行・列も表示する。

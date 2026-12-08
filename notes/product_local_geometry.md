@@ -1,6 +1,6 @@
 # 四次元積：局所概型・交叉・特殊な代表
 
-2026-12-08 / v0.47。実Poisson変形、真の初期方程式、一般非被約構造の証明入力を整理する。
+2026-12-08 / v0.48。実Poisson変形、真の初期方程式、一般非被約構造の証明入力を整理する。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -13,7 +13,7 @@
 | Xi0 | 局所次元17、同じB^△上の滑らかな二形式枝、交叉15次元 | 全形式枝、残余P0/Lの実現、全冪零構造。計算された接錐の上界を実枝と数えない |
 | ω0 | 全被約三枝、交叉、全局所イデアルの有理表示、非零平方零元 | 全準素分解と冪零層全体 |
 | 双対Casimir | 全二次障害零、非零三次障害、K_vee/H_x/H_yを通る | 全局所環と全通過成分 |
-| N、N^ham、N^dl、N^(4)、E^tr、E^dl | 一般横断二重構造と普遍横断方向 | 各特殊点の全交叉。単一点の障害だけで一般非被約性を結論しない |
+| N、N^ham、N^dl、N^(4)、E^tr、E^dl、E^ns | 一般横断二重構造と普遍横断方向 | 各特殊点の全交叉。単一点の障害だけで一般非被約性を結論しない |
 | Q_x^(3)、Q_y^(3) | 一般横断長さ三、平方零極大イデアル・埋込次元二、非Gorenstein | 元の共鳴切片やε=0境界自身の全局所環 |
 | Q_x^(4)、Q_y^(4) | 一般横断長さ四、二つの平方による完全交叉・Gorenstein | 元の定数T切片やε=0境界自身の全局所環 |
 
@@ -23,7 +23,7 @@
 
 ## 二方向の横断変形と長さ三・四の一般局所環
 
-最小留数のν=0,T≠0から得るQ^(3)、Q^(4)の交換対四成分は、いずれも17次元・一般mixed3・一般rank4である。x側の一般pureは被約共点三直線／二重直線＋別線で、y側では逆になる。族・全四入力の帰属は[最小留数ノート](product_line_boundaries.md#doubleline-minimal-residue)。認定済み88成分のうち、一般滑らかな成分は72、一般二重は12、長さ三と四は各2であり、17次元成分は27ある。全成分表は主原稿を正本とする。
+最小留数のν=0,T≠0から得るQ^(3)、Q^(4)の交換対四成分は、いずれも17次元・一般mixed3・一般rank4である。x側の一般pureは被約共点三直線／二重直線＋別線で、y側では逆になる。族・全四入力の帰属は[最小留数ノート](product_line_boundaries.md#doubleline-minimal-residue)。認定済み92成分のうち、一般滑らかな成分は74、一般二重は14、長さ三と四は各2であり、17次元成分は29ある。全成分表は主原稿を正本とする。
 
 S=C[[s1,…,s17]]として、一般点の全完備局所環は次の通りである。
 
@@ -44,6 +44,18 @@ S=C[[s1,…,s17]]として、一般点の全完備局所環は次の通りであ
 長さ三では普遍横断核からI⊂(z,w)²を得て、三つの独立な二次障害により逆包含を証明する。長さ四では、二次障害の像が族S全体で正確に二次元であることを確認し、二次部分を(z²+αzw,w²)にする。これが全三次単項式を含むことと相対Nakayamaから高次・追加方程式を除き、z'=z+αw/2で(z'²,w²)を得る。一点だけの二次階数から、s_i zwのような追加関係がないとは結論できない。
 
 十分な証明、普遍方向の完全な指定、分母、整数方向は[長さ三の原稿](../papers/sections/product_doubleline_resonance_constant.tex)の `thm:product-doubleline-resonance-constant-component` と[長さ四の原稿](../papers/sections/product_doubleline_resonance_zero.tex)の `thm:product-doubleline-resonance-zero-components` を参照する。再現は `check_product_doubleline_resonance_constant.py --certificates` と `check_product_doubleline_resonance_zero.py --certificates`。両認証点そのものでも表示した全完備局所環が成立するが、帰属を証明した元のε=0切片の全点へ同じ局所環を移してはいない。
+
+<a id="nonseparable-double"></a>
+
+## 両因子に分離しないPfaffianと一般二重構造
+
+E_x^ns、E_y^nsは17次元・一般mixed3・一般rank4で、全一般完備局所環が `C[[s1,…,s17,z]]/(z²)` となる。族Θ_eとPfaffianは[直線境界ノート](product_line_boundaries.md#doubleline-highest)、十分な証明は[非分離二重成分](../papers/sections/product_doubleline_highest_mixed_double.tex)の `thm:product-doubleline-highest-mixed-double-components`。
+
+e=2で、全Jacobi J、群・尺度・e方向D、普遍横断方向δを使い、厳密QQ階数は `66,17,18,67`、mod101小行列式は `36,1,48,85`。δ(e)はJ(2)で辞書順に選んだ66列・66行を用い、自由座標63を1、他を0としてQQ(e)上で解く。全160式J(e)δ(e)=0を恒等的に確認し、共通分母は4(44e+5)。一点の核を普遍核と仮定していない。
+
+実17次元族Sに沿う普遍横断核により、形式消去後の残余イデアルIは(z²)に含まれる。非零二次障害がz²の単元倍を与え、全環でI=(z²)となる。確認点そのものと稠密開集合で成立する。元のh=−2族の全点が帰属することと、その全特殊点で同じ局所環を持つことは区別する。
+
+既存17次元一般二重E^tr/E^dlのPfaffianは二因子に分離し、その係数flatteningの階数は1である。E^nsでは一般eで階数2、また一般混合階数は3なのでmixed2のN^dlとも異なる。Q^(3)/Q^(4)とは横断環の長さ、他の成分とは次元または一般被約性で区別する。再現は `check_product_doubleline_highest_mixed_double.py --certificates`。
 
 ## 最小留数の重根Pfaffianと四つの十七次元一般二重成分
 

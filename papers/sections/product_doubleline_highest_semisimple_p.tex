@@ -1,0 +1,345 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.48. 最小最高次と半単純一次係数の全閉点還元。
+\subsection{最小最高次と半単純一次係数の全閉点還元}
+\label{sec:product-doubleline-highest-semisimple-p}
+
+本節では式\eqref{eq:product-doubleline-zero-full-ansatz}の
+\[
+ A=a,\qquad U=aD+a^2K,\qquad
+ V=C+bH+aP+abK,\qquad
+ v_K=\partial_d,\quad v_P=c\partial_c
+\]
+を満たす全係数を扱う。以下では射影場をその二つの係数の組で表す。
+例えば $D=(f,g)$ は $v_D=f\partial_c+g\partial_d$ を意味する。
+
+まずこの $P$ の正規化は、$K$ を固定する合法な座標変換から得られる。
+$[K,P]=0$ を満たす全射影場は
+\[
+ v_P=(\alpha+\lambda c)\partial_c+(\gamma+\delta c)\partial_d
+\]
+と書ける。$\lambda\ne0$ のとき、target変換
+\[
+ c'=c+\alpha/\lambda,\qquad d'=d-\delta c/\lambda
+\]
+は $v_K=\partial_{d'}$ を保ち、$v_P$ を
+$\lambda c'\partial_{c'}+\nu\partial_{d'}$、
+$\nu=\gamma-\alpha\delta/\lambda$ に移す。
+sourceの平行移動 $b'=b+\nu$ は $P$ を $P-\nu K$ に置き換える。
+最後に $a'=\lambda a$ と $d''=\lambda d'$ を同時に施すと、
+$A=a'$、$v_K=\partial_{d''}$、$v_P=c'\partial_{c'}$ となる。
+これらの変換は $L=0$ と $U|_{a=0}=0$ も保つ。
+従って $c\partial_c+\nu\partial_d$ を独立した追加入力として扱う必要はない。
+
+\begin{theorem}[半単純一次係数における全閉点の三族還元]
+\label{thm:product-doubleline-highest-semisimple-p-reduction}
+上の $K,P$ を固定し、$D,C,H$ の各八係数と $B$ の全十係数を許す。
+全ての大域Poisson閉点は、条件を保つ射影変換により、次の三族のいずれかに属する。
+逆に、表示した条件を満たす全パラメーターは大域Poisson構造を定める。
+\begin{equation}
+\begin{aligned}
+\mathsf I:\quad
+ D&=(0,h+tc),& H&=(0,2h),\\
+ C&=(z-hc+tc^2,\ u+vc-2d+tcd),& B&=z+h^2c,\\[-1mm]
+ &&t(h-1)=tz=z(h+1)(h+2)&=0.
+\end{aligned}
+\label{eq:product-doubleline-highest-semisimple-p-original-family}
+\end{equation}
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-second-family}
+\begin{split}
+\mathsf {II}:\quad
+ D&=(-yc,0),\qquad H=0,\\
+ C&=(0,u-2d),\qquad B=yc(d-u/2).
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-third-family}
+\begin{split}
+\mathsf {III}:\quad
+ D&=(-1,h),\qquad H=k(-1,1),\\
+ C&=((h-k)c+d,\ w+(k-2h)c-2d),\qquad B=hc+d,\\
+ &(h-1)k=(k+1)w=0.
+\end{split}
+\end{equation}
+族の重複を許す。三族の全点は認定済み成分の有限和へ帰属する。
+この定理は閉点の被覆であり、固定した $K,P$ の切片を三族の被約な和と同一視しない。
+\end{theorem}
+
+\begin{proof}[全三十四係数からの消去]
+六行列式・六純粋式はそれぞれ
+式\eqref{eq:product-doubleline-zero-full-flat}、
+\eqref{eq:product-doubleline-zero-full-pure}を用いる。
+行列式を記載順に $F_1,\ldots,F_6$ とし、純粋式を $q_D,q_K,q_L,q_C,q_P,q_H$ とする。
+全三十四係数に対して $F_2=F_5=q_K=q_P=0$ は階数二十のアフィン線型系である。
+その全解は次の十四パラメーターで表される。
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-linear-slice}
+\begin{split}
+ B={}&f_0+f_1c+f_2d+f_3c^2+f_4cd+f_5cd^2,\\
+ D={}&(-f_2-f_4c-2f_5cd,\ r_0+(t_1-f_3)c+r_2d-2f_5d^2),\\
+ S:=D-H={}&(s_0+s_1c,\ t_0+t_1c),\\
+ C={}&(f_0+t_0c+f_2d+(t_1-f_3)c^2,\
+                 q_0+q_1c-2d+(t_1-f_3)cd).
+\end{split}
+\end{equation}
+実際、$F_5=0$ は $S$ と $K$ の可換性を与え、$S$ は表示された形になる。
+$q_K=0$ から $D^c=-B_d$、$q_P=0$ から
+$C^c=B-cB_c+cS^d$ を得る。
+射影場の二次項の共通係数条件を用いると $B$ は上の六項となり、
+$F_2=0$ が $C^d$ の $d$ 係数と $D^d$ の $c$ 係数を決める。
+逆に表示を代入すると四条件は恒等的に零であり、十四のパラメーター方向は独立である。
+従って係数を追加で零と置いた部分族ではない。
+
+残る $F_1=[D,C]-H$ の $(0,2)$ 成分は $-6f_5$ なので $f_5=0$ である。
+\[
+ x=f_2,\quad y=f_4,\quad t=t_1-f_3,\quad h=r_0,\quad
+ z=f_0,\quad\beta=f_1,\quad u=q_0,\quad v=q_1
+\]
+と置く。この時点では $r_2,s_0,s_1,t_0,f_3$ も保持する。
+$F_1$ の成分から次の五つの恒等式を得る。
+\begin{align*}
+ 2(F_1)_{00}+(F_1)_{11}&=r_2-2xt,&
+ (F_1)_{11}-(F_1)_{00}&=s_1+xt+y,\\
+ (F_1)_{10}&=s_0+x(t_0-h+1)-yz,\\
+ (F_1)_{20}&=h+r_2u+tz+t_0+vx,\\
+ (F_1)_{21}&=f_3-ht+r_2v+tt_0+2t+vy.
+\end{align*}
+従ってパラメーターを割ることなく、定数係数による逐次消去で
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-elimination}
+\begin{gathered}
+ \theta=-h-zt-xv-2xtu,\qquad
+ \phi=2(h-1)t+(z+2xu)t^2-xvt-yv,\\
+ r_2=2xt,\quad s_1=-xt-y,\quad
+ s_0=zy+x(h-\theta-1),\quad t_0=\theta,\quad f_3=\phi
+\end{gathered}
+\end{equation}
+を得る。残る表示は
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-eight}
+\begin{split}
+ D&=(-x-yc,\ h+tc+2xtd),\\
+ C&=(z+\theta c+xd+tc^2,\ u+vc-2d+tcd),\\
+ D-H&=(zy+x(h-\theta-1)-(xt+y)c,\ \theta+(\phi+t)c),\\
+ B&=z+\beta c+xd+\phi c^2+ycd.
+\end{split}
+\end{equation}
+この表示で $F_2,F_4,F_5,F_6,q_K,q_L,q_P$ は恒等的に零であり、
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-key-products}
+ F_1=\begin{pmatrix}0&-yt&0\\0&0&-x(y+2xt)\\0&0&0\end{pmatrix},
+ \qquad [c^3]q_C=-2\phi t.
+\end{equation}
+
+$F_1,F_3,q_D,q_C,q_H$ の全係数が生成する八変数環のイデアルを $I$ とする。
+閉点では、$t\ne0$ なら式\eqref{eq:product-doubleline-highest-semisimple-p-key-products}により
+$y=0$、$x^2=0$、従って $x=y=0$ である。
+$t=0,y\ne0$ なら $xy=0$ より $x=0$ である。
+ゆえに、閉点は
+\[
+ x=y=0;\qquad t=x=0,\ y\ne0;\qquad t=y=0,\ x\ne0
+\]
+の三切片で覆われる。
+
+これらの制限・局所化で、全残余係数のイデアルは正確に次の通りである。
+\begin{align}
+ I|_{x=y=0}={}&(\beta-h^2,\ z(h+1)(h+2),\
+                  t(h-1)(h-2),\ t^2(h-1),\ tz),
+ \label{eq:product-doubleline-highest-semisimple-p-first-ideal}\\
+ (I|_{t=x=0})[y^{-1}]={}&(z,h,v,2\beta+yu),
+ \label{eq:product-doubleline-highest-semisimple-p-second-ideal}\\
+ (I|_{t=y=0})[x^{-1}]={}&(\beta-h,\ (h-1)(2h+xv),\
+                          (2h+xv+1)(2z+xu)).
+ \label{eq:product-doubleline-highest-semisimple-p-third-ideal}
+\end{align}
+これらは式\eqref{eq:product-doubleline-highest-semisimple-p-eight}を
+$F_3,q_D,q_C,q_H$ に代入して係数を集め、定数係数とそれぞれ $y,x$ の冪だけで
+消去した等式である。両方向の多項式剰余を検証するコードを節末に示す。
+
+第一の閉点では $t(h-1)=0$ なので $\theta=-h,\phi=0$、$\beta=h^2$ となり、
+族 $\mathsf I$ を得る。第二はそのまま $\mathsf {II}$ である。
+第三では $k=2h+xv$ と書き、targetの可逆なアフィン変換
+\[
+ c'=c/x,\qquad d'=d+z/x,\qquad w=u+2z/x
+\]
+を施す。この変換は $K,P,A$ を保ち、族 $\mathsf {III}$ と
+$(h-1)k=(k+1)w=0$ を与える。
+各表示族への全Jacobi係数の引き戻しイデアルは、
+$\mathsf I$ では表示された三式、$\mathsf {II}$ では零、
+$\mathsf {III}$ では表示された二式に正確に等しい。
+射影場と三次式の大域性も表示から従う。これで必要性と十分性を得た。
+\end{proof}
+
+\begin{remark}[固定切片の非被約性]
+式\eqref{eq:product-doubleline-highest-semisimple-p-first-ideal}の商では
+$t(h-1)$ は零ではないが、その二乗は零である。
+従って $\mathsf I$ の三式だけを最初から代入すると、全閉点は保持するものの、
+固定した $K,P$ の切片の冪零構造を失う。
+上の還元では平方零元を消す段階を閉点の議論として明示した。
+この観察を全八十四変数のPoisson概型の局所環に移すことはしない。
+\end{remark}
+
+\begin{proof}[追加二族の全帰属]
+$\mathsf {II}$ で $y\ne0$ とし、
+\[
+ (a',b',c',d')=(a,b+a/y,c,d-u/2)
+\]
+と変換する。変換後は
+\[
+ P=0,\quad D=(-yc,0),\quad H=0,\quad C=(0,-2d),\quad B=ycd
+\]
+であり、命題\ref{prop:product-doubleline-highest-minimal-proportional}が適用できる。
+$y=0$ は同じ多項式Poisson族の特殊化なので、有限和の閉性から帰属する。
+
+$\mathsf {III}$ には、二因子の交換とそれぞれの線型変換を合わせて
+\[
+ (a',b',c',d')=(hc+d,-c,a,b)
+\]
+を施す。この変換は全ての $h$ で可逆である。
+$(h-1)k=0$ を使うと、変換後の六係数は
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-third-exchange}
+ \bigl(a,-c^2,(2-h)a+hbc-cd-w,\ -c,\ a+(k-c)b-kd,\ c\bigr).
+\end{equation}
+従って新しい第一純粋係数は $a$ であり、$a=0$ の境界行列は
+\[
+ U_0=E_{01}+hbE_{21}-wE_{20},\qquad U_0^2=-wE_{21},\qquad U_0^3=0.
+\]
+$w\ne0$ なら正則冪零境界であり、
+\S\ref{sec:product-doubleline-regular}と
+\S\ref{sec:product-doubleline-triangular}の全帰属結果が適用できる。
+$w=0,h\ne0$ なら独立な共通核型の境界であり、定数target共役により
+$E_{10}+bE_{20}$ に移る。
+定理\ref{thm:product-doubleline-common-kernel-completion}から帰属する。
+最後に $h=w=0$ では条件から $k=0$ である。
+$k=w=0$ を固定して $h$ を動かす族は全 $h$ で大域Poissonであり、
+$h\ne0$ の点が直前の共通核型に属するので、閉性により $h=0$ も帰属する。
+\end{proof}
+
+\begin{proposition}[第一族の最高次零への還元と三枝への分岐]
+\label{prop:product-doubleline-highest-semisimple-p-first-branches}
+$\mathsf I$ の $t=z=0$ 部分は認定済み成分へ帰属する。
+従って $\mathsf I$ で個別に扱うべき閉部分族は
+\[
+ (h,z)=(1,0),\qquad (h,t)=(-1,0),\qquad (h,t)=(-2,0)
+\]
+の三つに限られる。後二族の全帰属は
+系\ref{cor:product-doubleline-highest-two-exceptional-membership}による。
+\end{proposition}
+\begin{proof}
+$t=z=0,h\ne0$ の点について二因子を交換し、全体を $h^{-2}$ 倍する。
+変換後は第一純粋係数が $a$、第二純粋係数が $c/h^2$ となり、
+\[
+ U=aD',\qquad V=C'+bH'+aP',
+\]
+\[
+ D'=(0,h^{-1}-c/h^2),\quad H'=(0,2/h^2),\quad P'=(0,-v/h^2),
+\]
+\[
+ C'=(-c/h-c^2/h^2,\ -u/h^2-2d/h-cd/h^2)
+\]
+となる。従って最高次行列が両方とも零である全帰属結果を適用できる。
+$h=0$ は $t=z=0$ を固定した多項式Poisson族の閉性から従う。
+第一族の三残余式に対して、$t\ne0$ なら $h=1,z=0$、
+$z\ne0$ なら $t=0,h=-1$ または $h=-2$ であるから、列挙は尽きている。
+\end{proof}
+
+\begin{proposition}[第一族の $h=1$ 部分の共点三直線成分への帰属]
+\label{prop:product-doubleline-highest-semisimple-p-concurrent-membership}
+族 $\mathsf I$ の $h=1,z=0$ 部分は、$t,u,v$ の全ての値について
+十八次元成分 $\mathcal C_{\mathrm{conc}}$ に属する。
+\end{proposition}
+\begin{proof}
+この部分は三つの自由パラメーター $t,u,v$ による既約な大域Poisson族である。
+$t(2v+ut)\ne0$ では
+\[
+ \lambda=\frac{2t}{2v+ut},\qquad
+ (a',b',c',d')=(a,\lambda b,tc,\lambda(d-u/2))
+\]
+とし、全体を $\lambda^{-1}$ 倍すると、その六係数は
+\[
+ \pi_0=\bigl(a,0,a(1+a+c),c(-1+a+c),
+                 b(2+a)+d(-2+c)+c,c\bigr)
+\]
+となる。従って $\pi_0\in\mathcal C_{\mathrm{conc}}$ を示せば、
+群不変性と閉性から全 $t,u,v$ が帰属する。
+
+次の実際のPoisson pencilを用いる。
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-concurrent-pencil}
+\begin{split}
+ \pi_e=\bigl(&a+ea^3,\ 0,\ a(1+a+c-eac),\ c(-1+a+c+eac),\\
+             &b(2+a-eac)+d(-2+c+eac)+c,\ c+ec^3\bigr).
+\end{split}
+\end{equation}
+八十四基底への展開と全Jacobi恒等式は $\mathbb Q[e]$ 上で成立し、
+Pfaffianは
+\[
+ (1+e)ac(a+c)^2
+\]
+である。以下では $e\ne0,-1$ の全点を $\mathcal C_{\mathrm{conc}}$ に入れる。
+閉性により、それで $e=0$ の帰属も従う。
+
+$e=-1/r^2$ と書く。ただし $r\ne0$、$r^2\ne1$ である。
+二因子の射影変換
+\[
+ (a',b',c',d')=(r/a,rb/a,r/c,rd/c)
+\]
+は $\pi_e$ を
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-concurrent-rho}
+\begin{split}
+ \rho_r=\bigl(&1-a^2,\ 0,\ -ac-r(a+c)-1,\ ac-r(a+c)+1,\\
+              &b(c-r)-d(a+r)+ra,\ 1-c^2\bigr)
+\end{split}
+\end{equation}
+へ移す。これは二つの純粋三次式を同時に正規化した表示である。
+
+式\eqref{eq:product-concurrent-eighteen-symmetric}の
+$\widehat\Pi_{h,q}\in\mathcal C_{\mathrm{conc}}$ を使い、
+\[
+ H=\frac{r^2}{r^2-1},\qquad h=-1+\varepsilon H,\qquad q=r
+\]
+と置く。$\varepsilon\ne0$ ではアフィン射影変換
+\[
+ \Phi_\varepsilon(a,b,c,d)
+   =\left(a,\frac{b-r}{\varepsilon}-rH,c,\frac d\varepsilon+r\right)
+\]
+と全体尺度 $\varepsilon$ を施す。
+$S=b+d+rH-r$ と略記すると、全六係数について正確に
+\begin{equation}\label{eq:product-doubleline-highest-semisimple-p-concurrent-degeneration}
+ \varepsilon(\Phi_\varepsilon)_*
+       \widehat\Pi_{-1+\varepsilon H,r}
+ =\rho_r+\varepsilon\Delta_r
+\end{equation}
+が成り立つ。ただし
+\[
+ \Delta_r=\bigl(0,-(a+c)^2,-(a+c)S,-(a+c)S,
+       -S^2+H\{a(d-r)-(b+rH)c\},0\bigr).
+\]
+右辺は $\varepsilon=0$ まで大域Poisson構造として多項式的に延長される。
+従って $\rho_r\in\mathcal C_{\mathrm{conc}}$ であり、逆射影変換により
+$\pi_e\in\mathcal C_{\mathrm{conc}}$ を得る。
+二段階の特殊化はいずれも実際の大域Poisson族であり、接空間や二次障害の零性だけを
+帰属の根拠としていない。
+\end{proof}
+
+\begin{corollary}[半単純一次係数を持つ最小最高次入力の全帰属]
+\label{cor:product-doubleline-highest-semisimple-p-exhaustive}
+$A=a$、$U|_{a=0}=0$、$L=0$、$K$ が非零最小冪零であり、
+$K=\partial_d$ の正規化で
+$v_P=(\alpha+\lambda c)\partial_c+(\gamma+\delta c)\partial_d$、
+$\lambda\ne0$ とする。この入力の全大域Poisson閉点は認定済み成分の有限和に属する。
+\end{corollary}
+\begin{proof}
+冒頭の合法な正規化と定理\ref{thm:product-doubleline-highest-semisimple-p-reduction}を用いる。
+$\mathsf {II},\mathsf {III}$ は同定理の証明で帰属し、$\mathsf I$ は
+命題\ref{prop:product-doubleline-highest-semisimple-p-first-branches}、
+\ref{prop:product-doubleline-highest-semisimple-p-concurrent-membership}と
+系\ref{cor:product-doubleline-highest-two-exceptional-membership}で尽きる。
+\end{proof}
+
+\paragraph{検証範囲。}
+\nolinkurl{computations/check_product_doubleline_highest_semisimple_p.py}は、
+半単純 $P$ の合法な正規化、全三十四変数の階数二十の線型核、
+定数係数による六消去、八変数表示の全残余式、三切片の正確な
+制限・局所化イデアル、第一切片の非零平方零元を有理数上で検証する。
+さらに三族の大域性と全Jacobi条件、第二族の比例 $P$ への変換、
+第三族の正則境界・共通核境界への全六係数変換を記号的に確認する。
+第一族については $t=z=0$ の最高次零への変換、$h=1$ 部分の一般軌道の正規化、
+式\eqref{eq:product-doubleline-highest-semisimple-p-concurrent-pencil}の全JacobiとPfaffian、
+式\eqref{eq:product-doubleline-highest-semisimple-p-concurrent-degeneration}の全六係数恒等式を検証する。
+$h=-1,-2$ の帰属は
+\nolinkurl{computations/check_product_doubleline_highest_mixed_double.py}が検証する。
+有限個の数値点だけによる閉点分類ではない。

@@ -1,0 +1,333 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.48. 二つの最小非比例P型と正則P型への実変形。
+\subsection{二つの最小一次係数と正則型への還元}
+\label{sec:product-doubleline-highest-minimal-p}
+
+式\eqref{eq:product-doubleline-zero-full-ansatz}で
+$L=0$、$v_K=\partial_d$ とし、非比例な最小冪零一次係数
+$v_P=\partial_c$、$v_P=c\partial_d$ を扱う。
+本節では場を $(f,g)=f\partial_c+g\partial_d$ とも書き、
+$D,C,H$ の全八係数および第二純粋係数 $B$ の全十係数から出発する。
+$c\partial_d$ 型は既に認定した成分へ直接帰属する。
+$\partial_c$ 型は、既帰属部分と正則冪零一次係数の切片の掃引閉包へ帰着する。
+後者に用いる変形は、一次接ベクトルだけでなく全パラメーターでPoissonとなる実際の多項式族である。
+
+\begin{lemma}[全係数の二つの閉点正規形]
+\label{lem:product-doubleline-highest-minimal-p-normal}
+次の表示は各型の全Poisson閉点を含む。
+各表示に記した残余方程式は、その表示内でPoissonであるために必要十分である。
+
+\begin{enumerate}
+\item $v_P=c\partial_d$ では
+\begin{equation}\label{eq:product-doubleline-highest-vertical-p-normal}
+\begin{aligned}
+ v_D&=(-\beta,r+mc),&
+ v_C&=(xc,u+wc+(\beta-2)d),\\
+ v_H&=(x,z+jc),& B&=f+\beta d+\gamma c+\ell c^2.
+\end{aligned}
+\end{equation}
+残余方程式は
+\begin{equation}\label{eq:product-doubleline-highest-vertical-p-residual}
+\begin{gathered}
+ x(\beta-1)=0,\quad z-\beta w+(\beta-2)r=0,
+ \quad j-m(x-\beta+2)=0,\quad \beta j+xm=0,\\
+ \beta(r-\gamma)=\beta(m-2\ell)=x\gamma+\beta z=2x\ell+\beta j=0,\\
+ (\beta-x)u-(x+\beta-2)f=0,\\
+ \beta w-(\beta-2)\gamma+x(z-w)=0,
+ \qquad (x-\beta+2)\ell+xj=0.
+\end{gathered}
+\end{equation}
+
+\item $v_P=\partial_c$ では $\alpha=m-2\ell-j$ と置き、
+\begin{equation}\label{eq:product-doubleline-highest-horizontal-p-normal}
+\begin{aligned}
+ v_D&=(-\beta,\gamma+z+r+mc),&
+ v_C&=(r+\alpha c,u+wc+(m-2)d),\\
+ v_H&=(x,z+jc),&B&=f+\beta d+\gamma c+\ell c^2.
+\end{aligned}
+\end{equation}
+残余方程式は次の十二式である：
+\begin{equation}\label{eq:product-doubleline-highest-horizontal-p-residual}
+\begin{gathered}
+ x-\beta\alpha=0,\qquad
+ z(m-1)-\beta w+(m-2)\gamma-2r=0,\\
+ j(m+1)-2m(1-\ell)=0,\qquad \beta j+xm=0,\\
+ \beta(z+r)=\beta(m-2\ell)=x\gamma+\beta z=2x\ell+\beta j=0,\\
+ r(\gamma+z)+(\beta-x)u-(\alpha+m-2)f=0,\\
+ r(2\ell+j)+(\beta-x)w-(m-2)\gamma+\alpha z=0,\\
+ (\alpha-m+2)\ell+\alpha j=0,
+ \qquad \beta\alpha+x(m-2)=0.
+\end{gathered}
+\end{equation}
+\end{enumerate}
+高次係数の消去には閉点での二乗零係数の消滅を使う。
+従ってこの補題は、元の固定切片との概型論的同型や全Poisson概型の局所環を主張しない。
+\end{lemma}
+
+\begin{proof}[$v_P=c\partial_d$ の全係数消去]
+まず $[D,P]+[K,C]=2K$、$[D,K]+[K,H]=0$ と
+$q_K=q_P=0$ だけを解く。
+三十四変数に対するこのアフィン線型系の階数は二十であり、全解は
+\begin{equation}\label{eq:product-doubleline-highest-vertical-p-linear}
+\begin{aligned}
+ B&=f+\beta d+\gamma c+vcd+\ell c^2+nc^3,\\
+ v_D&=(-\beta-vc,r+mc+hd),\\
+ v_C&=(xc+(v+h)c^2,u+wc+(\beta-2)d+(v+h)cd),\\
+ v_H&=(x+(v+h)c,z+jc+hd)
+\end{aligned}
+\end{equation}
+である。これは全十四パラメーターの表示であり、最初から $B$ の高次係数を零にしていない。
+$R_1=[D,C]-H$ の行列成分は
+\[
+ 3(R_1)_{22}=v-h,\qquad
+ (R_1)_{01}|_{v=h}=-2h^2
+\]
+を与える。従って閉点では $v=h=0$ となる。
+この代入の後、三つの純粋係数は
+\[
+ [c^2]q_D=-3\beta n,\qquad
+ [c^2]q_H=3xn,\qquad
+ [c^3]q_C=(2x-\beta+2)n
+\]
+である。最後から二番目の $2/3$ 倍と最初の $1/3$ 倍を最後から引くと $2n=0$ を得る。
+これで式\eqref{eq:product-doubleline-highest-vertical-p-normal}へ還元される。
+全ての残る行列・純粋係数を比較すると
+式\eqref{eq:product-doubleline-highest-vertical-p-residual}と同じ有理線型包を得るので、
+表示内での必要十分性も従う。
+\end{proof}
+
+\begin{proof}[$v_P=\partial_c$ の全係数消去]
+同じ四つの線型条件の階数は十九であり、全解は十五パラメーターである：
+\begin{equation}\label{eq:product-doubleline-highest-horizontal-p-linear}
+\begin{aligned}
+ B&=f+\beta d+ed^2+\gamma c+vcd+\ell c^2,\\
+ v_D&=(-\beta-vc-2ed,\gamma+z+r+mc+hd),\\
+ v_C&=(r+\alpha c-vd,u+wc+(m-2)d),\\
+ v_H&=(x+yc-2ed,z+jc+hd),\qquad \alpha=m-2\ell-j.
+\end{aligned}
+\end{equation}
+三つの場は全てアフィンである。
+$[D,C]=H$ の発散を取ると $y+h=0$ となる。
+$y=-h$ とした後の線型部分を
+\[
+ \mathsf D=\begin{pmatrix}-v&-2e\\m&h\end{pmatrix},\quad
+ \mathsf C=\begin{pmatrix}\alpha&-v\\w&m-2\end{pmatrix},\quad
+ \mathsf H=\begin{pmatrix}-h&-2e\\j&h\end{pmatrix}
+\]
+とする。射影場の符号規約により、平坦式は
+$[\mathsf D,\mathsf C]=\mathsf H$、$[\mathsf D,\mathsf H]=0$ を与える。
+跡の巡回性から
+\[
+ \operatorname{tr}(\mathsf H^2)=0,
+ \qquad \mathsf H^2=(h^2-2ej)I_2
+\]
+となる。
+
+三つの純粋係数は
+\[
+ [d^2]q_H=2e(h-v),\qquad
+ [cd]q_H=2e(j-2\ell),\qquad
+ [cd]q_D=2e(m-2\ell)
+\]
+である。もし $e\ne0$ なら $h=v,j=2\ell,m=2\ell$ となる。
+この代入の下で
+\[
+ ([\mathsf D,\mathsf C]-\mathsf H)_{01}
+       -\operatorname{tr}(\mathsf H^2)=6e
+\]
+なので矛盾する。従って $e=0$。
+次に $\operatorname{tr}(\mathsf H^2)=2h^2=0$ から $h=0$、
+$([\mathsf D,\mathsf C]-\mathsf H)_{01}=v^2=0$ から $v=0$ を得る。
+これが式\eqref{eq:product-doubleline-highest-horizontal-p-normal}である。
+残る全係数の有理線型包は表示の十二式と一致する。
+\end{proof}
+
+\begin{theorem}[$c\partial_d$ 型の全帰属]
+\label{thm:product-doubleline-highest-vertical-p-exhaustive}
+$A=a$、$U|_{a=0}=0$、$L=0$、$v_K=\partial_d$、$v_P=c\partial_d$ を満たす
+全大域Poisson閉点は、認定済み成分の有限和に属する。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:product-doubleline-highest-vertical-p-normal}を使う。
+$\beta=0$ なら第一残式から $x=0$、次に $z=2r,j=2m$ である。
+$q_C=0$ は $2B=0$ となるため $B=0$ であり、全混合場は $\partial_d$ の倍数である。
+従って階数は高々二で、系\ref{cor:product-eight-ranktwo-components}を適用できる。
+
+$\beta\ne0$ とする。$B$ の二次斉次化の対称行列は
+\[
+ \begin{pmatrix}
+ f&\gamma/2&\beta/2\\
+ \gamma/2&\ell&0\\
+ \beta/2&0&0
+ \end{pmatrix},\qquad
+ \det=-\frac{\beta^2\ell}{4}.
+\]
+$\ell\ne0$ なら第二純粋三次式が滑らかな二次曲線と直線の積なので、
+定理\ref{thm:product-conic-line-pure-exhaustive}によって帰属する。
+
+残る $\ell=0$ では $q_D,q_H$ から
+\[
+ r=\gamma,\quad m=j=0,\quad z=-\frac{x\gamma}{\beta},\quad
+ x(\beta-1)=0,
+ \quad w=\frac{(\beta-2)\gamma}{\beta}-\frac{x\gamma}{\beta^2}
+\]
+となる。$\omega=u-(\beta-2)f/\beta$ と置くと、残る条件は
+$(\beta-x)\omega=0$ である。
+targetのアフィン座標 $(B,c)$ と因子交換を用いる写像
+\[
+ \Phi(a,b,c,d)=(f+\beta d+\gamma c,c,a,b)
+\]
+は大域自己同型である。$-\Phi_*\pi/\beta$ の六係数は
+\begin{equation}\label{eq:product-doubleline-highest-vertical-p-exchange}
+ \left(a,c^2,cd+bc+\frac{\beta-2}{\beta}a+\omega,
+       -c,\frac{x}{\beta}(b+d),-\frac c\beta\right).
+\end{equation}
+ここで $\beta\ne0$ 以外の係数で除算していない。
+
+この構造の単純境界の束は
+\[
+ U|_{a=0}=Q+bR,\qquad Q=-E_{01}+\omega E_{20},\quad R=E_{21}.
+\]
+$\omega=0$ なら独立な共通核型であり、定数target共役で
+$E_{10}+bE_{20}$ へ移るので、
+定理\ref{thm:product-doubleline-common-kernel-completion}を適用できる。
+
+$\omega\ne0$ なら $x=\beta=1$ であり、$Q^2=-\omega R\ne0$、$Q^3=0$。
+従って正則冪零境界である。この場合はさらに閉切片へ直接入ることを確認できる。
+列ベクトルが $e_1,-e_0,-\omega e_2$ である基底行列を $T$ とすると
+\[
+ T^{-1}QT=E_{10}+E_{21},\quad
+ T^{-1}V|_{a=b=0}T=\operatorname{diag}(-1,0,1),\quad
+ T^{-1}M_0T=-\frac1\omega E_{21}.
+\]
+従って正則境界正常化の $m_7$ は零であり、
+定理\ref{thm:product-doubleline-triangular-closed}の五正常族への還元と、
+命題\ref{prop:product-doubleline-triangular-weight-membership}、
+\ref{prop:product-doubleline-triangular-fourth-membership}、
+\ref{prop:product-doubleline-triangular-fifth-membership}による各族の帰属を適用できる。
+これで全場合を尽くした。
+\end{proof}
+
+正則一次係数の切片を
+\[
+ \mathscr U_{\mathrm{reg}}
+ =\{\pi:A=a,\ U|_{a=0}=0,\ L=0,\ v_K=\partial_d,
+                  \ v_P=\partial_c+c\partial_d\}
+\]
+と書き、ここではPoisson条件を課した集合を意味する。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とする。
+
+\begin{proposition}[$\partial_c$ 型から正則型への全閉点還元]
+\label{prop:product-doubleline-highest-horizontal-p-reduction}
+$A=a$、$U|_{a=0}=0$、$L=0$、$v_K=\partial_d$、$v_P=\partial_c$ を満たす
+全大域Poisson閉点は、認定済み成分の有限和、または
+$\overline{(G\times\CC^*)\mathscr U_{\mathrm{reg}}}$ に属する。
+正則 $P$ 型の帰属を本命題の証明へ循環的に用いることはない。
+\end{proposition}
+
+\begin{proof}[$\beta\ne0$ と非定数な $D-H$]
+式\eqref{eq:product-doubleline-highest-horizontal-p-normal}を用いる。
+$\beta\ell\ne0$ では直前と同じ二次行列の行列式により、二次曲線型へ帰属する。
+$\beta\ne0,\ell=0$ では残余式から
+\[
+ m=j=x=z=r=0,\qquad
+ v_D=(-\beta,\gamma),\quad v_H=0,\quad
+ v_C=-\frac{2B}{\beta}\partial_d
+\]
+となる。実source剪断 $b'=b+a/\beta$ により
+\[
+ P'=P+\frac1\beta(D-H)=\frac\gamma\beta K
+\]
+である。従って命題\ref{prop:product-doubleline-highest-minimal-proportional}の
+全帰属を適用できる。
+
+以下 $\beta=0$ とする。第一残式から $x=0$ であり、
+\[
+ v_{D-H}=\bigl(\gamma+r+(m-j)c\bigr)\partial_d.
+\]
+$t_0=\gamma+r,t_1=m-j$ と置く。
+$t_1\ne0$ なら、実際のsource・target座標変更
+\begin{equation}\label{eq:product-doubleline-highest-horizontal-p-regular-map}
+ (a',b',c',d')=(t_1a,b+a+t_0,t_1c,t_1d)
+\end{equation}
+は第一純粋係数を $a'$、最高次係数を $\partial_{d'}$ に保ち、
+一次係数を $\partial_{c'}+c'\partial_{d'}$ とする。
+実際、最初の剪断で $P$ は $P+D-H$、次の $b$ 平行移動で
+$P+t_1c\partial_d$ となり、表示の尺度が最後の正常化を与える。
+sourceに依存するtarget座標変更は使っていない。
+\end{proof}
+
+\begin{proof}[残る定数 $D-H$ と三つの実変形]
+$\beta=x=0$、$j=m$ とする。
+残余式のうち二つは
+\[
+ m(m-1+2\ell)=0,\qquad \ell(2-2\ell-3m)=0
+\]
+であり、全閉点は次の四場合に分かれる。
+他の係数式を代入すると、同じ表の右欄を得る。
+$u,w$ は全ての場合で任意である。
+\begin{equation}\label{eq:product-doubleline-highest-horizontal-p-constant-table}
+\begin{array}{c|c|l}
+ m&\ell&\text{残る全条件}\\\hline
+ 0&0&\gamma=0,\ z=-2r,\ f=r^2\\
+ 0&1&r=-\gamma,\ z=0,\ f=\gamma^2/4\\
+ 1&0&\gamma=r=f=0,\ z\text{ は任意}\\
+ 1/2&1/4&r=-\gamma,\ z=\gamma,\ f=\gamma^2
+\end{array}
+\end{equation}
+例えば $m=0$ なら $\ell=0,1$、$m\ne0$ なら
+$m=1-2\ell$ であり $\ell(4\ell-1)=0$ となるので、場合分けは完全である。
+
+次の三族では $v_P=\partial_c$、$v_K=\partial_d$、$L=0$ を固定する。
+$\tau,R,u,w$ は任意で、$X=c+R$ とする。
+\begin{equation}\label{eq:product-doubleline-highest-horizontal-p-bridges}
+\begin{aligned}
+ \mathrm I:\quad &v_D=(0,\tau X),\quad v_H=0,\quad B=X^2,\\
+ &v_C=((\tau-2)X,u+wc+(\tau-2)d);\\[2pt]
+ \mathrm {II}:\quad &v_D=(0,X),\quad v_H=(0,(1-\tau)X),\quad B=\tau X^2,\\
+ &v_C=(-\tau X,u+wc-d);\\[2pt]
+ \mathrm {III}:\quad &v_D=(0,\tau c-R),\quad
+ v_H=(0,2(1-\tau)(\tau c-R)),\\
+ &v_C=(R-\tau c,u+wc+(\tau-2)d),\quad B=(R-\tau c)^2.
+\end{aligned}
+\end{equation}
+全て大域射影場であり、六行列式・六純粋式は全パラメーターで恒等的に成立する。
+例えば第三族では $F=\tau c-R$ とすると
+$v_D=F\partial_d$、$v_H=2(1-\tau)F\partial_d$、$v_C^c=-F$ であり、
+$q_C$ は
+$-2\tau F^2+2F^2-2(1-\tau)F^2=0$ と直接確認できる。
+他の係数も同じ代入で確認できる。
+
+第一族の $\tau=0$ は表の第二行を $\gamma=2R$ として覆う。
+第二族の $\tau=0$ は第三行を $z=R$ として覆う。
+第三族の $\tau=0$ は第一行を $r=R$ として、
+$\tau=1/2$ は第四行を $\gamma=-R$ として覆う。
+いずれも零係数を除外していない。
+一方、$D-H$ の $c\partial_d$ 係数は三族でそれぞれ
+\[
+ \tau,\qquad \tau,\qquad \tau(2\tau-1)
+\]
+である。従って一般の $\tau$ では
+式\eqref{eq:product-doubleline-highest-horizontal-p-regular-map}で正則一次係数へ移る。
+変形自体は特殊値でも正則なので、閉包の定義から全ての表の点が
+$\overline{(G\times\CC^*)\mathscr U_{\mathrm{reg}}}$ に属する。
+\end{proof}
+
+\begin{remark}[正則一次係数との依存方向]
+\label{rem:product-doubleline-highest-minimal-p-dependency}
+$c\partial_d$ 型の全帰属は本節だけで完結する。
+$\partial_c$ 型について本節が完成させたのは、既帰属部分と正則一次係数の掃引閉包への全還元である。
+正則 $P$ 型の成分帰属は、この還元とは別の課題である。
+その帰属の証明には、未帰属の $\partial_c$ 型へ戻す議論を使わない。
+本節の係数消去と実変形の証明は、その別の帰属問題の解決に依存しない。
+\end{remark}
+
+\paragraph{再現。}
+\nolinkurl{computations/check_product_doubleline_highest_minimal_p.py} は、
+全三十四変数からの二つの完全線型核、跡恒等式と高次消去、
+二つの残余係数系と全Jacobi係数系の有理線型包の一致、
+二次曲線の行列式、交換後の全六係数と境界正常化、
+定数 $D-H$ の全四場合、三つの普遍大域Poisson変形、
+正則 $P$ への実座標変換を厳密有理数計算で検証する。
+有限サンプルから全解の尽性や正則 $P$ 型の成分帰属を推測する検算ではない。

@@ -1,0 +1,193 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.48. 非分離Pfaffianを持つ一般二重成分と例外枝の帰属。
+\subsection{非分離Pfaffianを持つ十七次元二重成分}
+\label{sec:product-doubleline-highest-mixed-double}
+
+最高次係数を保つ零境界には、一般二重構造を持つ成分へ入る枝も現れる。
+ここでは、その境界を実際の一パラメーターPoisson族へ延長する。
+六係数の順序は $(ab,ac,ad,bc,bd,cd)$ とし、
+\begin{equation}\label{eq:product-doubleline-highest-mixed-double-family}
+ \Theta_e=
+ \bigl(a+ea^3,\ 0,\ a(a-2),\ 1+(a+2)c,\
+ c-2d+b(a-4),\ 1+4c\bigr),\qquad e\in\CC
+\end{equation}
+と置く。
+
+\begin{theorem}[非分離Pfaffian型の一般二重交換対]
+\label{thm:product-doubleline-highest-mixed-double-components}
+式\eqref{eq:product-doubleline-highest-mixed-double-family}は
+全 $e$ で大域Poisson構造を定める。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+\[
+ \mathcal E_y^{\mathrm{ns}}
+ =\overline{(G\times\CC^*)\cdot\{\Theta_e:e\in\CC\}},\qquad
+ \mathcal E_x^{\mathrm{ns}}=\operatorname{swap}(\mathcal E_y^{\mathrm{ns}})
+\]
+と定める。両者は全Poisson概型の被約部分の相異なる十七次元既約成分であり、
+他の認定済み成分のいずれとも異なる。
+一般混合階数は三、一般Poisson階数は四である。
+$y$ 側の一般第一純粋曲線は相異なる共点三直線、
+第二純粋曲線は二重直線と別線であり、$x$ 側では順序が逆になる。
+
+各成分のある稠密開集合の全閉点で、全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-doubleline-highest-mixed-double-ring}
+ \CC[[s_1,\ldots,s_{17},z]]/(z^2)
+\end{equation}
+である。上添字 $\mathrm{ns}$ はPfaffianが両因子に分離しないことを表す。
+文献上の新規性の最終確認は別に残す。
+\end{theorem}
+
+\begin{proof}[普遍族と混合階数]
+全六係数は八十四の大域基底へ展開でき、四つのJacobi多項式は
+$\mathbb Q[e,a,b,c,d]$ 上で恒等的に零となる。
+混合部分は、sourceの場
+\[
+ X=(a^2-2a)\partial_a+(ab-4b)\partial_b
+\]
+を用いて
+\[
+ X\wedge\partial_d
+ +\partial_b\wedge\bigl((1+2c)\partial_c+(c-2d)\partial_d\bigr)
+ +(a\partial_b)\wedge(c\partial_c)
+\]
+と書け、左右の三場はそれぞれ独立である。
+従って混合階数は族全体で三となる。
+Pfaffianは
+\begin{equation}\label{eq:product-doubleline-highest-mixed-double-pfaffian}
+ \operatorname{Pf}(\Theta_e)
+ =a\bigl(ea^2+a-1+(1+4e)a^2c\bigr)
+\end{equation}
+であり、一般Poisson階数は四である。
+純粋同次三次式は
+\[
+ x_1(x_0^2+ex_1^2),\qquad y_0^2(y_0+4y_1)
+\]
+なので、$e\ne0$ では表示した純粋曲線型を持つ。
+\end{proof}
+
+\begin{proof}[普遍横断方向と全局所環]
+小節\ref{sec:product-doubleline-log-minimal}で固定した八十四基底を使い、
+添字は零から始める。$J(e)$ を全Jacobi微分とする。
+次の有限手順で有理方向 $\delta(e)\in\mathbb Q(e)^{84}$ を定める。
+$J(2)$ の辞書式最初の独立列を選び、その六十六列からなる行列を $A(e)$ とする。
+$A(2)^T$ の辞書式最初の独立列を取って六十六行を選び、
+対応する正則小行列を用いて
+\[
+ A(e)\delta_{\mathrm{pivot}}(e)=-J(e)_{\bullet,63}
+\]
+の選択された行を解く。第六十三座標を一、他の非pivot座標を零とする。
+第六十三座標はpivotに含まれない。
+この構成では全成分の共通分母は $4(44e+5)$ であり、
+選ばなかった式も含む全百六十式で
+\begin{equation}\label{eq:product-doubleline-highest-mixed-double-kernel}
+ J(e)\delta(e)=0
+\end{equation}
+が恒等的に成立する。
+
+$e=2$ で $\delta(2)$ の分母を払い、整数座標の最大公約数で割ったものを
+$\epsilon$ とする。十六群方向、全体尺度、$e$ 微分を並べた行列を $D$ とすると、
+厳密有理数計算と整数小行列式は
+\begin{equation}\label{eq:product-doubleline-highest-mixed-double-certificates}
+ \begin{array}{c|r|r}
+ \text{行列}&\mathbb Q\text{ 上の階数}&\text{非零小行列式}\bmod101\\\hline
+ J(2)&66&36\\
+ D&17&1\\
+ {[D\mid\epsilon]}&18&48\\
+ {[J(2)\mid\operatorname{Jac}(\epsilon)]}&67&85
+ \end{array}
+\end{equation}
+である。また $J(2)D=0$、$J(2)\epsilon=0$ は整数恒等式である。
+対応する全行・列添字、$\epsilon$、普遍方向の全有理式は
+\nolinkurl{check_product_doubleline_highest_mixed_double.py --certificates}
+から再生成できる。有限体の階数だけで上界を推測していない。
+
+$D$ の階数十七から、族と群・尺度のパラメーターを選ぶことにより、
+$\Theta_2$ を通る形式的滑らかな十七次元の実Poisson族 $S$ を得る。
+式\eqref{eq:product-doubleline-highest-mixed-double-kernel}を群・尺度で移すと、
+$S$ 上の全点で全Jacobi微分の核に属し、$S$ に横断する方向を得る。
+全線型部の階数六十六に対する形式的陰関数定理により、
+全完備局所環は $\CC[[s_1,\ldots,s_{17},z]]/I$ と書ける。
+$S$ を $z=0$ とし、その上の $z$ 方向を上の普遍横断方向に一致させると、
+実Poisson族の存在と全点での一次消滅から $I\subset(z^2)$ となる。
+
+一方、表の最後の階数は二次障害
+$\operatorname{Jac}(\epsilon)$ が $\operatorname{im}J(2)$ に入らないことを意味する。
+従って残余式の一つの $z^2$ 係数は単元であり、$I=(z^2)$ である。
+同じ小行列式と横断性を保つ開部分でも議論が成立する。
+被約局所環は正則十七次元で通過成分は唯一なので、
+既約な掃引像の閉包はこの成分に一致する。
+因子交換は全概型の自己同型であり、交換成分も同じ性質を持つ。
+これは一般点の局所環の主張であり、族の全特殊点に同じ環を主張していない。
+\end{proof}
+
+\begin{proof}[既出成分との相異性]
+両成分は、非被約となる純粋曲線の側によって区別される。
+次元が十七でない成分、および一般点で滑らかな十七次元成分とは一致しない。
+一般横断長三・四の $\mathcal Q_{x,y}^{(3)},\mathcal Q_{x,y}^{(4)}$ とも
+一般完備局所環によって区別される。
+一般二重の十七次元成分 $\mathcal N_{x,y}^{\mathrm{dl}}$ は混合階数二なので異なる。
+
+残る $\mathcal E_{x,y}^{\mathrm{tr}},\mathcal E_{x,y}^{\mathrm{dl}}$ では、
+Pfaffianはsourceの三次式とtargetの三次式の積に分離する。
+この条件は $H^0(\OO_{\PP^2}(3))\otimes H^0(\OO_{\PP^2}(3))$ における
+テンソル階数一という閉条件であり、群・尺度・因子交換で保たれる。
+他方、式\eqref{eq:product-doubleline-highest-mixed-double-pfaffian}の双同次化は
+\begin{equation}\label{eq:product-doubleline-highest-mixed-double-factor}
+ x_1y_0^2\bigl((ex_1^2+x_0x_1-x_0^2)y_0+(1+4e)x_1^2y_1\bigr)
+\end{equation}
+である。$e\ne-1/4$ ではテンソル階数二なので分離しない。
+括弧内の二係数は互いに素であり、Gaussの補題により双次数 $(2,1)$ の既約因子をなす。
+従って残る四成分とも異なる。
+\end{proof}
+
+\begin{corollary}[半単純一次係数の二例外枝の全帰属]
+\label{cor:product-doubleline-highest-two-exceptional-membership}
+$h=-1,-2$ のいずれかとし、全 $(u,v,z)\in\CC^3$ に対して
+\begin{equation}\label{eq:product-doubleline-highest-two-exceptional-family}
+ \Xi_{h;u,v,z}=
+ \bigl(a,0,a(a+h),z+(a-h)c,
+ u+vc-2d+b(a+2h),z+h^2c\bigr)
+\end{equation}
+と置く。これらは全て認定済み成分に帰属する。
+$h=-2$ の全族は $\mathcal E_y^{\mathrm{ns}}$ に属する。
+$h=-1$ の全族は、正則冪零境界へ変形する。
+\end{corollary}
+\begin{proof}
+全Jacobi恒等式は全パラメーターで成立する。
+$zv\ne0$ では、両因子のアフィン変換
+\[
+ (a,b,c,d)\longmapsto
+ \left(a,\frac b{vz},\frac c z,\frac{d-u/2}{vz}\right)
+\]
+と全体の $vz$ 倍により、$\Xi_{h;u,v,z}$ は $\Xi_{h;0,1,1}$ に移る。
+$h=-2$ ではこれは $\Theta_0$ そのものである。
+
+$h=-1$ では、次の実Poisson pencilを用いる。
+\begin{equation}\label{eq:product-doubleline-highest-minusone-bridge}
+ \Xi_{-1;0,1,1}
+ +f\bigl(1/3,1-a,0,b+d,0,d\bigr).
+\end{equation}
+全 $f$ で大域性とJacobi恒等式を満たす。
+因子交換とアフィン変換を合わせた
+\[
+ (a,b,c,d)\longmapsto(1+c+fd,d,a,b)
+\]
+により第一純粋係数は再び $a$ となる。
+新しい $a=b=0$ における境界行列は
+\[
+ N_f=\begin{pmatrix}-f&f&0\\-f&f&0\\f&1&0\end{pmatrix}.
+\]
+$N_f^3=0$ であり、$(N_f^2)_{20}=-f(f+1)$ なので、
+$f\ne0,-1$ では正則冪零である。
+補題\ref{lem:product-doubleline-regular-normalization}と
+定理\ref{thm:product-doubleline-regular-open},
+\ref{thm:product-doubleline-triangular-closed}による正常形と、
+命題\ref{prop:product-doubleline-triangular-weight-membership}、
+\ref{prop:product-doubleline-triangular-fourth-membership}、
+\ref{prop:product-doubleline-triangular-fifth-membership}による各族の帰属を適用する。
+認定済み成分の有限和の閉性から $f=0$ も帰属する。
+
+最後に、両 $h$ について $zv\ne0$ はパラメーター空間の稠密開集合であり、
+式\eqref{eq:product-doubleline-highest-two-exceptional-family}は全空間上の多項式族である。
+同じ閉性によって $z=0$ または $v=0$ の全例外値も含まれる。
+\end{proof}
