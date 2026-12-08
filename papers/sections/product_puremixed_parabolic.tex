@@ -1,0 +1,369 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.45. 片側最大放物支持を持つ純混合階数六の全帰属。
+\subsection{最大放物支持を持つ純混合構造の全帰属}
+\label{sec:product-puremixed-parabolic}
+
+定理\ref{thm:product-puremixed-six-deficient-support}により、
+混合階数六の純混合Poisson構造の支持が不足括弧像を持つ場合、
+その支持は点または直線の安定化代数となる。
+本節では相手側の四十八係数を全て保持してこの二型を解く。
+成分 $\mathcal M$ は定理\ref{thm:product-monopole}の十九次元モノポール成分を表す。
+
+\begin{theorem}[片側最大放物支持の全帰属]
+\label{thm:product-puremixed-parabolic-membership}
+両純粋係数が零で混合階数六のPoissonテンソルについて、
+左右の少なくとも一方の支持が六次元最大放物代数なら、
+そのテンソルは $\mathcal M$ に属する。
+一方が点の安定化代数なら、他方も点の安定化代数である。
+さらに $\mathcal M$ は二因子の交換で不変である。
+
+固定純粋零部分概型の新しい成分を加える主張ではない。
+両支持の括弧像が全 $\mathfrak{sl}_3$ となる非Lie型の尽性は残る。
+\end{theorem}
+
+\subsubsection{全四十八係数を保つJacobi条件}
+
+sourceを $(a,b)$、targetを $(c,d)$ とし、
+$E_x=a\partial_a+b\partial_b$、$E=c\partial_c+d\partial_d$ と置く。
+第一支持の二つの正常形を
+\[
+ \begin{aligned}
+ \mathfrak p_{\mathrm{line}}
+  &=\langle a\partial_a,b\partial_b,b\partial_a,a\partial_b,
+                  \partial_a,\partial_b\rangle,\\
+ \mathfrak p_{\mathrm{point}}
+  &=\langle a\partial_a,b\partial_b,b\partial_a,a\partial_b,
+                  aE_x,bE_x\rangle
+ \end{aligned}
+\]
+と取る。直線型は無限遠直線を、点型は原点を保つ。
+対応する六つのtarget射影場を順に $Y_0,Y_1,G,H,P,Q$ と書き、
+$F=Y_0-Y_1$ とする。
+この段階では各場の八係数に制限を置かない。
+混合階数六という仮定は、六つの場の線型独立性と同値である。
+
+\begin{lemma}[放物型の必要十分な有限系]
+\label{lem:product-puremixed-parabolic-equations}
+両型に共通するJacobi条件は
+\begin{equation}\label{eq:product-puremixed-parabolic-common}
+ \begin{gathered}
+ F\wedge G=F\wedge H=G\wedge H=0,\\
+ [Y_0,H]=[G,Y_1]=0,\qquad [Y_0,Y_1]+[G,H]=0.
+ \end{gathered}
+\end{equation}
+ここで外積はtarget上の大域双ベクトルとして零になることを意味する。
+直線型ではさらに
+\begin{equation}\label{eq:product-puremixed-parabolic-line-rest}
+ \begin{gathered}
+ [Y_0,Q]+[P,H]=0,\qquad [G,Q]+[P,Y_1]=0,\qquad [P,Q]=0,\\
+ P\wedge Y_0+Q\wedge G=0,\qquad P\wedge H+Q\wedge Y_1=0
+ \end{gathered}
+\end{equation}
+が必要十分である。点型では代わりに
+\begin{equation}\label{eq:product-puremixed-parabolic-point-rest}
+ \begin{gathered}
+ [P,H]=[G,Q]=0,\\
+ [F,P]+[Q,H]=0,\qquad [F,Q]+[G,P]=0,\\
+ Y_0\wedge P+H\wedge Q=0,\qquad G\wedge P+Y_1\wedge Q=0
+ \end{gathered}
+\end{equation}
+が必要十分である。点型に $[P,Q]=0$ を追加してはならない。
+\end{lemma}
+\begin{proof}
+テンソルを $\partial_a\wedge U+\partial_b\wedge V$ と書くと、
+直線型と点型ではそれぞれ
+\[
+ \begin{array}{c|c|c}
+  &U&V\\\hline
+ \mathrm{line}&P+aY_0+bG&Q+aH+bY_1\\
+ \mathrm{point}&aY_0+bG+a^2P+abQ&aH+bY_1+abP+b^2Q
+ \end{array}
+\]
+となる。Jacobiの四係数は
+\[
+ [U,V],\qquad U\wedge\partial_aU+V\wedge\partial_bU,
+ \qquad U\wedge\partial_aV+V\wedge\partial_bV
+\]
+であり、第一式はtargetの二成分を持つ。
+$a,b$ の各係数を比較すれば表示された条件を得る。
+点型の四次項は $[a(aP+bQ),b(aP+bQ)]=0$ として恒等的に消え、
+外積条件の三次項も相殺する。
+従って両型ともこれ以外の方程式はない。
+再現コードは全四十八変数を独立のまま、この四Jacobi式の全係数恒等式を検証する。
+\end{proof}
+
+\subsubsection{共線三空間と二つのframe正常形}
+
+混合階数六なら $F,G,H$ は線型独立である。
+式\eqref{eq:product-puremixed-parabolic-common}と
+補題\ref{lem:product-collinear-support}の飽和の議論により、
+この三空間は一意な点 $p$ の全 $\mathfrak h_p$ に等しい。
+targetの定数射影変換で $p=(0,0)$ とすれば
+\begin{equation}\label{eq:product-puremixed-parabolic-frame}
+ F=fE,\qquad G=gE,\qquad H=hE,
+ \qquad f,g,h\text{ は }\langle1,c,d\rangle\text{ の基底}
+\end{equation}
+と書ける。
+$f_0=f(0,0)$、$g_0=g(0,0)$、$h_0=h(0,0)$ と置く。
+
+\begin{lemma}[frameによるLevi部分の一意性]
+\label{lem:product-puremixed-parabolic-frame}
+任意のframe\eqref{eq:product-puremixed-parabolic-frame}に対して、
+式\eqref{eq:product-puremixed-parabolic-common}を満たす
+$K=Y_0+Y_1$ は一意に存在する。
+それは $p$ を固定する射影場で、線型部分の跡が零である。
+線型形式に対する作用 $T$ を
+$[K,uE]=(Tu)E$ で定義すると
+\begin{equation}\label{eq:product-puremixed-parabolic-frame-action}
+ Tf=2g_0h-2h_0g,\qquad
+ Tg=f_0g-g_0f,\qquad
+ Th=h_0f-f_0h
+\end{equation}
+である。また対称二次式への誘導作用として $T(f^2+4gh)=0$ となる。
+frameの全空間 $\operatorname{GL}_3$ 上で $K$ は正則に変化する。
+\end{lemma}
+\begin{proof}
+Leviの三括弧条件を書き換えると
+\[
+ [K,F]=2[G,H],\qquad [K,G]=[F,G],\qquad [K,H]=-[F,H]
+\]
+となる。一次式について
+$[uE,vE]=(u_0v-v_0u)E$ なので、表示された作用を得る。
+特に $[K,\mathfrak h_p]\subset\mathfrak h_p$ である。
+$E\in\mathfrak h_p$ と $[K,E]$ の定数項を比べれば $K(p)=0$ が従う。
+
+原点を保つ任意の射影場は
+\[
+ K=A\binom cd+q(c,d)E,
+ \qquad A\in\operatorname{Mat}_2,\quad q\in\langle c,d\rangle
+\]
+と書ける。この場の作用は
+\[
+ Tu=(A(c,d)^{\mathsf t})\mathbin{\cdot}\nabla u-u_0q.
+\]
+従って $K\mapsto T$ は、六次元の点安定化代数と
+$\langle1,c,d\rangle$ から $\langle c,d\rangle$ への全線型写像の間の同型である。
+式\eqref{eq:product-puremixed-parabolic-frame-action}の右辺の定数項は全て零なので、
+一意な $K$ が存在する。
+同式の行列の跡は零であり、$\operatorname{tr}A=0$ となる。
+二次形式の不変性は同式を代入すれば従う。
+frame行列の逆行列しか用いないため、$K$ は $\operatorname{GL}_3$ 上で正則である。
+\end{proof}
+
+frameの正常化を明記する。sourceの線型変換は
+\[
+ \begin{pmatrix}f/2&g\\h&-f/2\end{pmatrix}
+\]
+を共役で変換する。一方、targetの $p$ 安定化群の $\mathfrak h_p$ 上の作用は、
+評価 $u\mapsto u(p)$ を保つ全可逆線型作用である。
+実際、$p\alpha$ の表示で $Ap=\lambda p$ とすると
+$p\alpha\mapsto p(\lambda\alpha A^{-1})$ となり、逆に評価を保つ全作用をこの形で得る。
+従って定数項の三組を固定したframeの間で、この群は推移的に作用する。
+
+基底という仮定から $(f_0,g_0,h_0)\ne0$ である。
+この非零跡零二次行列のJordan型と全体の非零尺度により、
+次の二型で全frameを覆う。
+\begin{equation}\label{eq:product-puremixed-parabolic-two-frames}
+\begin{array}{c|c|c|c|c}
+ & (f,g,h)&Y_0&Y_1&(G,H)\\\hline
+ \mathrm{ss}&(2,c,d)&2c\partial_c&-2d\partial_d&(cE,dE)\\
+ \mathrm{nil}&(-d,c,-1)&-c\partial_d&dE-c\partial_d&(cE,-E)
+\end{array}
+\end{equation}
+前者は $f_0^2+4g_0h_0\ne0$、後者は同式が零の場合である。
+後者を一般値への特殊化だけで省略せず、以下で別に全係数を解く。
+
+\subsubsection{残る全十六係数と零枝を含む四正常族}
+
+\begin{proposition}[残る十六係数の全核]
+\label{prop:product-puremixed-parabolic-normal-families}
+直線型では式\eqref{eq:product-puremixed-parabolic-line-rest}のうち
+$[P,Q]=0$ 以外の全条件、点型では
+式\eqref{eq:product-puremixed-parabolic-point-rest}の全条件は、
+$P,Q$ の十六係数に関する階数十二の斉次線型系である。
+全解は、任意の $z_0,z_1,z_2,z_3\in\CC$ に対する次の表示で与えられる。
+
+直線型の半単純frameでは
+\begin{equation}\label{eq:product-puremixed-parabolic-line-ss}
+\begin{aligned}
+ P={}&-\tfrac{z_0}{2}cE+\tfrac{z_1}{2}dE
+       +2z_3c\partial_c-2z_2c\partial_d+2z_1\partial_c,\\
+ Q={}&z_2cE+z_3dE+z_0d\partial_d+z_1d\partial_c+4z_2\partial_d.
+\end{aligned}
+\end{equation}
+直線型の冪零frameでは
+\begin{equation}\label{eq:product-puremixed-parabolic-line-nil}
+\begin{aligned}
+ P={}&z_3cE+z_0c\partial_d+z_1(d\partial_c+\partial_d)-z_2c\partial_c,\\
+ Q={}&z_3(dE-c\partial_d)+z_0E+z_1\partial_c+z_2\partial_d.
+\end{aligned}
+\end{equation}
+点型の半単純frameでは
+\begin{equation}\label{eq:product-puremixed-parabolic-point-ss}
+\begin{aligned}
+ P={}&-\tfrac{z_1}{2}cE-\tfrac{z_0}{2}dE+2z_2c\partial_c+2z_3d\partial_c,\\
+ Q={}&z_2cE+z_3dE+z_1c\partial_d+z_0d\partial_d.
+\end{aligned}
+\end{equation}
+点型の冪零frameでは
+\begin{equation}\label{eq:product-puremixed-parabolic-point-nil}
+\begin{aligned}
+ P={}&z_1c\partial_c+z_0d\partial_c-z_2c\partial_d-z_3d\partial_d,\\
+ Q={}&z_2cE+z_3dE+z_1c\partial_d+z_0d\partial_d.
+\end{aligned}
+\end{equation}
+直線型の二表示では、残る $[P,Q]=0$ も恒等的に成立する。
+従って四表示は全パラメーターで大域Poisson構造を与える。
+
+混合階数六となる条件は正確に次の通りである。
+\[
+\begin{array}{c|c|c}
+ \text{型}&\text{混合階数六の条件}&\text{階数四以下の条件}\\\hline
+ \mathrm{line,ss}&(z_1,z_2)\ne(0,0)&z_1=z_2=0\\
+ \mathrm{line,nil}&(z_1,z_2)\ne(0,0)&z_1=z_2=0\\
+ \mathrm{point,ss}&z_1z_3\ne0&z_1=z_3=0\\
+ \mathrm{point,nil}&z_0\ne0&z_0=0,\ z_1+z_3=0
+\end{array}
+\]
+点型で右二条件のいずれにも入らない場合は混合階数五である。
+いずれのframeでも最初の四場は独立なので、表の「四以下」は実際には四である。
+\end{proposition}
+\begin{proof}
+$P,Q$ を八つずつの大域射影場基底で展開し、表示された括弧・外積の各係数を比較する。
+四つの線型系の係数行列はいずれも有理数上で階数十二を持つ。
+上の各四パラメーター表示は一次独立でその核に入るため、全核に等しい。
+直線型の二表示では $[P,Q]$ を展開すると全係数が零となる。
+これらの固定された線型系の全階数、核の等号、残る括弧の全パラメーター恒等式を
+\nolinkurl{check_product_puremixed_parabolic.py} が再生成する。
+
+階数条件も全係数で確認できる。
+$\langle Y_0,Y_1,G,H\rangle$ でtarget場空間を割り、$P,Q$ の二列を取ると、
+二次小行列式のイデアルは直線型の双方で
+$(z_1^2,z_1z_2,z_2^2)$、点型の半単純frameで $(z_1z_3)$、
+点型の冪零frameで $(z_0^2)$ となる。
+点型の一階小行列式のイデアルはそれぞれ
+$(z_1,z_3)$、$(z_0,z_1+z_3)$ である。
+従って零係数を含め、表に記した全階数層が従う。
+\end{proof}
+
+点型の全表示において $P(p)=Q(p)=0$ である。
+最初の四場も $p$ を固定するので、混合階数六ならtarget支持はその六次元点安定化代数に等しい。
+相手側のLie閉性を先に仮定した結果ではなく、全十六係数を解いた帰結である。
+
+\subsubsection{既約核束とモノポール成分への帰属}
+
+\begin{lemma}[frame全体の既約核束]
+\label{lem:product-puremixed-parabolic-kernel-bundles}
+直線型と点型それぞれについて、$p=(0,0)$ に固定した全frameとその全補完は、
+$\operatorname{GL}_3$ 上の階数四のベクトル束の全空間として表せる。
+両全空間は既約であり、全ての点が純混合Poisson構造を与える。
+\end{lemma}
+\begin{proof}
+frameの空間は $\operatorname{GL}_3$ であり、
+$K$ は補題\ref{lem:product-puremixed-parabolic-frame}によりその上で正則に定まる。
+残る線型系は、frameに正則に依存する有限個の行を持つ十六列の行列である。
+二つのframe正常形と前命題から、その階数は全点で十二である。
+従って核は階数四のベクトル束となる。
+直線型で除いておいた二次条件 $[P,Q]=0$ は、
+二つの全正常核上で恒等的に成立し、座標変換と尺度で保存されるため全核束上で成立する。
+点型には追加の二次条件はない。
+基底 $\operatorname{GL}_3$ は既約なので全空間も既約である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:product-puremixed-parabolic-membership}の証明：第一支持が直線型の場合]
+式\eqref{eq:product-puremixed-parabolic-line-nil}で
+$(z_0,z_1,z_2,z_3)=(0,1,0,0)$ と置いた点は、
+定理\ref{thm:product-monopole}の $\pi_{M_*}$ と全六係数が一致する。
+同点は全Poisson概型の十九次元滑らかな点であり、通過成分は $\mathcal M$ だけである。
+
+前補題の直線型核束の像の閉包は既約である。
+$\pi_{M_*}$ の近傍では唯一の成分が $\mathcal M$ なので、
+核束の非空開部分が $\mathcal M$ に入る。
+その稠密性と $\mathcal M$ の閉性から核束の全像が $\mathcal M$ に入る。
+targetの点の正常化、sourceの直線の正常化、非零尺度を戻しても
+$\mathcal M$ は不変であり、第一支持が直線型の全mixed6構造の帰属が従う。
+これは一つの特殊点の帰属だけから全族を推定する議論ではなく、
+全frame核束の既約性と、既知の唯一の滑らかな通過成分を用いる議論である。
+\end{proof}
+
+\begin{proposition}[点安定化正常形からのPoisson一次族]
+\label{prop:product-puremixed-parabolic-monopole-pencil}
+点型の冪零frameで $(z_0,z_1,z_2,z_3)=(1,0,0,0)$ とした点を $\Pi_{\mathrm{pt}}$ とする。
+基底 $V_i,W_i$ は定理\ref{thm:product-monopole}と同じ順序を用いる。
+\[
+ \Delta=V_2\wedge(W_3+W_4)+V_3\wedge W_2+V_4\wedge W_2
+\]
+と置くと、全 $t\in\CC$ で $\Pi_{\mathrm{pt}}+t\Delta$ は大域純混合Poissonであり、
+\[
+ \Pi_{\mathrm{pt}}+\Delta=\pi_{M_*}+\pi_{M_1}.
+\]
+全一次族は $\mathcal M$ に属する。
+さらに $\Pi_{\mathrm{pt}}$ は $\mathcal M$ の十九次元滑らかな点である。
+\end{proposition}
+\begin{proof}
+共通のLevi部分を
+\[
+ C=-V_0\wedge W_5+V_1\wedge(W_7-W_5)
+       +V_4\wedge W_6-V_5\wedge(W_0+W_1)
+\]
+とすると、$\Pi_{\mathrm{pt}}=C+V_6\wedge W_4+V_7\wedge W_1$ である。
+既存の $\pi_{M_*},\pi_{M_1}$ の表示と比べれば全係数等号を得る。
+三つの恒等式
+\[
+ [\Pi_{\mathrm{pt}},\Pi_{\mathrm{pt}}]=
+ [\Pi_{\mathrm{pt}},\Delta]=[\Delta,\Delta]=0
+\]
+が全一次族のPoisson性を保証する。
+これらは全大域係数に関する整数恒等式として再現コードが検証する。
+
+端点 $q=\pi_{M_*}+\pi_{M_1}$ で、全Jacobi微分 $J$ と
+既存四パラメーター族・群作用の実微分 $D$ は
+\[
+ \operatorname{rank}_{\mathbb Q}J=65,\qquad
+ \operatorname{rank}_{\mathbb Q}D=19,\qquad JD=0
+\]
+を満たす。非零小行列式はそれぞれ $73,95\bmod101$ である。
+従って $q$ の唯一の通過成分は $\mathcal M$ である。
+既約な一次族の非空開部分がこの唯一の成分に入り、
+閉性により全一次族が $\mathcal M$ に入る。
+単に端点の所属と閉性だけを用いているのではない。
+
+$\Pi_{\mathrm{pt}}$ 自身でも全Jacobi微分の階数は六十五で、
+非零小行列式は $98\bmod101$ である。
+既に十九次元成分 $\mathcal M$ に属することが分かったので、
+接空間と局所次元がともに十九となり、全概型の滑らかさが従う。
+固定純粋零のJacobi微分の階数は四十五であり、こちらの接空間も十九次元である。
+接空間次元だけから滑らかさを結論する議論ではない。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:product-puremixed-parabolic-membership}の証明：第一支持が点型の場合と交換不変性]
+点型の既約核束は $\Pi_{\mathrm{pt}}$ を含み、
+前命題によりその点の唯一の通過成分は $\mathcal M$ である。
+直線型と同じ既約性・稠密開部分・閉性の議論により、
+点型の全核束とその群掃引も $\mathcal M$ に入る。
+これで第一支持がいずれかの最大放物型である場合を全て扱った。
+相手支持が点型となる結論は既に全正常式から証明した。
+
+$\Pi_{\mathrm{pt}}$ の左右の支持はともに六次元点安定化代数である。
+従って因子交換 $\iota$ の像 $\iota_*\Pi_{\mathrm{pt}}$ も、
+今証明した第一支持が点型の場合として $\mathcal M$ に入る。
+交換は全概型の自己同型なので、$\iota_*\mathcal M$ は十九次元既約成分である。
+交換点の全Jacobi階数も六十五であり、$\mathcal M$ に属するから滑らかである。
+その唯一の通過成分を比較して $\iota_*\mathcal M=\mathcal M$ を得る。
+これにより第二支持にだけ最大放物の仮定がある場合も、同じ $\mathcal M$ に帰属する。
+\end{proof}
+
+\begin{remark}[範囲と再現]
+六次元支持の不足括弧像の還元と本定理を合わせ、
+mixed6の純混合構造で左右いずれかがLie支持である全域が $\mathcal M$ に帰属する。
+未知のmixed6成分を探す場合は、両支持が非Lieで、
+両括弧像が全 $\mathfrak{sl}_3$ となる場合に絞れる。
+純混合階数四・五の全支持や、mixed7の全帰属をこの結論へ含めない。
+
+再現は \nolinkurl{check_product_puremixed_parabolic.py}。
+\texttt{--certificates} で三つの非零小行列式の行・列を再生成する。
+全四十八係数のJacobi同値、二つのframe、四つの全核、
+全パラメーターの恒等式とrank落ちのイデアル、既存族との全係数等号を検証する。
+正常化の完全性と既約核束による帰属は本文の証明による。
+これらの構造還元・帰属・交換不変性の文献上の新規性は未確認である。
+\end{remark}

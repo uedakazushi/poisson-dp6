@@ -1,0 +1,237 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.45. 最小留数の非零横断係数と三重直線型二成分。
+\subsection{最小留数の非零横断係数と三重直線型の二成分}
+\label{sec:product-doubleline-log-nonzero}
+
+命題\ref{prop:product-doubleline-log-minimal-equations}の最小冪零留数
+$v_D=\partial_d$ に戻る。
+本節では式\eqref{eq:product-doubleline-log-minimal-transverse}の
+$\nu\ne0$ の七パラメーター族を、零係数を除かずに全て帰属させる。
+帰属先は、一般に第一純粋曲線が共点三直線、第二純粋曲線が三重直線となる
+新しい十七次元成分である。
+この成分と因子交換した成分を、実際のPoisson族と全Jacobi微分によって認定する。
+
+\begin{proposition}[全七パラメーターの可逆な正常化]
+\label{prop:product-doubleline-log-nonzero-normalization}
+$\nu\ne0$、$\beta,\ell,q_0,q_1,t_0,t_1\in\CC$ とし、
+\[
+ Q=q_0+q_1c,\qquad T=t_0+t_1c,\qquad
+ R=\frac{\beta(q_1+\ell)+\ell Q}{\nu},\qquad
+ W=\frac{\beta t_1+(1+\ell)T}{\nu}
+\]
+と置く。六係数
+\[
+ \bigl(a,0,a,\ Q+\nu(d-b)+aT,\ R+\ell(d-b)+aW,\ \beta\bigr)
+\]
+を持つ構造に、定数の両因子射影変換
+\begin{equation}\label{eq:product-doubleline-log-nonzero-coordinate-change}
+ a'=a,\qquad b'=\nu b-t_0a,\qquad
+ c'=c,\qquad d'=\nu d+q_1c+q_0+\beta
+\end{equation}
+と全体の $\nu^{-1}$ 倍を施す。
+すると、$\mu=q_1+\ell$、$t=t_1$ として、変換後の六係数は
+\begin{equation}\label{eq:product-doubleline-log-nonzero-normal}
+ \bigl(a,0,a,\ d-b-\beta+tac,
+       \ \mu(d-b)+ta((\mu+1)c+\beta),\ \beta\bigr)
+\end{equation}
+となる。右辺では新座標のプライムを省略した。
+$\beta,t$ を含む他の係数を非零と仮定する必要はない。
+\end{proposition}
+\begin{proof}
+両因子の同次変換行列は
+\[
+ G_x=\begin{pmatrix}1&0&0\\0&1&0\\0&-t_0&\nu\end{pmatrix},
+ \qquad
+ G_y=\begin{pmatrix}1&0&0\\0&1&0\\q_0+\beta&q_1&\nu\end{pmatrix}
+\]
+であり、行列式はともに $\nu$ である。
+逆変換は
+\[
+ b=(b'+t_0a')/\nu,\qquad
+ d=(d'-q_1c'-q_0-\beta)/\nu
+\]
+なので、唯一反転する係数は $\nu$ である。
+双ベクトルの変換則 $\pi\mapsto\nu^{-1}(d\phi)\pi(d\phi)^{\mathsf t}$ に
+この逆変換を代入すると、式\eqref{eq:product-doubleline-log-nonzero-normal}を得る。
+例えば第四係数は
+\[
+ Q+\nu(d-b)+aT=d'-b'-\beta+t_1a'c'
+\]
+となる。第五係数も、変換前の第四、第五係数を $J,K$ と書けば
+$\nu K+q_1J-t_0a$ であり、表示の式に一致する。
+これは全七パラメーターの有理恒等式であり、純粋係数の比も保持している。
+\end{proof}
+
+四パラメーター $(\mu,\beta,t,\epsilon)\in\CC^4$ に対して
+\begin{equation}\label{eq:product-doubleline-log-nonzero-family}
+\begin{split}
+ \Theta_{\mu,\beta,t,\epsilon}=\bigl(&
+ a(1+t\epsilon a),\ \epsilon a,\ a,\\
+ &d-b-\beta+t(1+\epsilon)ac,\\
+ &\mu(d-b)+ta((\mu+1)c+\beta),\ \beta\bigr)
+\end{split}
+\end{equation}
+と置く。六係数の順序は $(ab,ac,ad,bc,bd,cd)$ である。
+$\epsilon=0$ は直前の正常形に等しい。
+
+\begin{theorem}[共点三直線・三重直線型の二成分]
+\label{thm:product-doubleline-log-nonzero-components}
+式\eqref{eq:product-doubleline-log-nonzero-family}は、全てのパラメーターで
+大域Poisson構造を定める。
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$、因子交換を $\iota$ とし、
+\[
+ \mathcal C_x^{\mathrm{tr}}
+ =\overline{(G\times\CC^*)\cdot
+     \{\Theta_{\mu,\beta,t,\epsilon}:(\mu,\beta,t,\epsilon)\in\CC^4\}},
+ \qquad
+ \mathcal C_y^{\mathrm{tr}}=\iota_*\mathcal C_x^{\mathrm{tr}}
+\]
+と置く。これらは相異なる十七次元既約成分であり、
+全Poisson概型は両成分の一般点で滑らかである。
+一般混合階数、一般Poisson階数はともに四である。
+$\mathcal C_x^{\mathrm{tr}}$ の一般第一純粋零曲線は相異なる共点三直線、
+一般第二純粋零曲線は三重直線であり、$\mathcal C_y^{\mathrm{tr}}$ では逆になる。
+両成分は前節までの既認定成分のいずれとも異なる。
+また、一般混合階数三以下のどの成分とも異なる。
+\end{theorem}
+
+\begin{proof}[普遍Jacobi式と大域性]
+次のtarget場を用いる。
+\[
+ \begin{aligned}
+ D_\epsilon&=\epsilon\partial_c+\partial_d,&
+ H&=-\partial_c-\mu\partial_d,\\
+ C&=(d-\beta)\partial_c+\mu d\partial_d,&
+ P&=t(1+\epsilon)c\partial_c
+       +t((\mu+1)c+\beta)\partial_d.
+ \end{aligned}
+\]
+混合部分は
+\[
+ (a\partial_a)\wedge D_\epsilon+
+ \partial_b\wedge C+(b\partial_b)\wedge H+(a\partial_b)\wedge P
+\]
+である。全ての場は各射影平面上で大域的である。
+純粋部分も次数三以下の多項式なので、全体は大域双ベクトルである。
+
+上の場の射影行列を同じ文字で表し、$s=t\epsilon$ と置くと
+\[
+ [D_\epsilon,C]=H,\qquad [D_\epsilon,H]=0,\qquad
+ [D_\epsilon,P]=s(H-D_\epsilon).
+\]
+第一純粋係数 $f=a(1+sa)$ に対し、source二方向を含むJacobi係数は
+\[
+ fH+(f-af')D_\epsilon-a[D_\epsilon,C]
+      -ab[D_\epsilon,H]-a^2[D_\epsilon,P]=0
+\]
+に一致する。
+第二純粋係数は定数 $\beta$ であり、
+\[
+ \mathcal L_{D_\epsilon}\beta=\mathcal L_H\beta=0,
+ \qquad
+ \mathcal L_C\beta+C\wedge H=-\mu\beta+\mu\beta=0,
+\]
+\[
+ \mathcal L_P\beta+(D_\epsilon-H)\wedge P
+   =-t(1+\epsilon)\beta+t(1+\epsilon)\beta=0.
+\]
+これで残るJacobi係数も零となる。
+従って $\beta=0$、$t=0$、$\epsilon=0$、共鳴 $\epsilon\mu=1$ を含む
+全パラメーターでPoisson条件を満たす。
+直接計算から
+\begin{equation}\label{eq:product-doubleline-log-nonzero-pfaffian}
+ \operatorname{Pf}(\Theta_{\mu,\beta,t,\epsilon})
+   =a(1-\epsilon\mu)(d-b+tac)
+\end{equation}
+を得る。従って一般Poisson階数は四である。
+上の四つのsource場による表示は、混合階数が全点で四以下であることも示す。
+\end{proof}
+
+\begin{proof}[実族と全Jacobi微分による成分認定]
+認証点を $(\mu,\beta,t,\epsilon)=(2,1,1,1)$ とする。その六係数は
+\[
+ \Theta_*=
+ \bigl(a+a^2,a,a,d-b-1+2ac,2(d-b)+a(3c+1),1\bigr).
+\]
+全八十四変数のJacobi微分を $J$ とし、四つの実パラメーター方向、
+尺度方向、十六群方向を並べた行列を $D$ とする。
+有理数上で $JD=0$ であり、次の非零小行列式を得る。
+\[
+\begin{array}{c|cc|c}
+ &J\text{ の六十七次}&D\text{ の十七次}
+ &\text{混合行列の四次}\\\hline
+ \Theta_*&69&54&4\\
+ \iota_*\Theta_*&23&96&97
+\end{array}\qquad(\bmod101).
+\]
+従って $\operatorname{rank}_{\mathbb Q}J=67$、
+$\operatorname{rank}_{\mathbb Q}D=17$ である。
+実際、二つの小行列式は下界を与え、$JD=0$ と全空間の次元八十四が
+逆向きの不等式を与える。
+同じ値を厳密有理数行列の階数計算でも確認する。
+
+パラメーター空間 $G\times\CC^*\times\CC^4$ は既約であり、その像の閉包も既約である。
+実族微分の階数十七から像の次元は十七以上である。
+一方、$\Theta_*$ の全Poisson接空間次元は十七なので、
+その点で像の次元と全概型の局所次元はともに十七であり、局所環は正則である。
+従って掃引閉包は、この点を通る唯一の既約成分に等しい。
+交換側も同様である。
+混合行列の四次小行列式と普遍的な階数上界から、一般混合階数も正確に四となる。
+\end{proof}
+
+\begin{proof}[純粋曲線型と相異性]
+純粋三次式の同次化は
+\[
+ x_0x_1(x_0+t\epsilon x_1),\qquad \beta y_0^3
+\]
+である。$t\epsilon\beta\ne0$ では第一式は相異なる共点三直線、
+第二式は三重直線を与える。
+三次式が一次式の三乗の定数倍となる条件は、Veronese射影像のアフィン錐なので閉じている。
+従って $\mathcal C_x^{\mathrm{tr}}$ の全第二純粋成分はこの錐に入り、
+$\mathcal C_y^{\mathrm{tr}}$ の全第一純粋成分はこの錐に入る。
+表示族には第一純粋成分が被約な点があるので、両成分は相異なる。
+
+既認定の十七次元成分のうち
+\[
+ \mathcal Z_{CC},\mathcal Z_{CT},\mathcal Z_{TC},\quad
+ \mathcal K_{\mathrm s},\mathcal K_\vee,\mathcal C,\quad
+ \mathcal B_x,\mathcal B_y,\mathcal V_x,\mathcal V_y,\quad
+ \mathcal F_3,\mathcal F_4,\mathcal B^\triangle
+\]
+は一般点で両純粋三次式が被約である。
+また $\mathcal I_x,\mathcal I_y$ の一般純粋型は二重直線と別線、および被約な共点三直線であり、
+どちらの純粋式も三乗ではない
+（定理\ref{thm:product-doubleline-minimal-components}）。
+従って、これら十五成分はいずれも今回の二成分と一致しない。
+また $\mathcal N_x^{\mathrm{dl}},\mathcal N_y^{\mathrm{dl}}$ は
+全点で混合階数二以下なので、混合階数四の認証点によって区別できる。
+同じ議論は一般混合階数三以下の任意の成分を排除する。
+既認定の他の次元の成分とは、次元が異なる。
+\end{proof}
+
+\begin{corollary}[最小留数の非零横断係数の全帰属]
+\label{cor:product-doubleline-log-nonzero-exhaustive}
+第一純粋係数 $A=a$、零境界 $U|_{a=0}=0$、$M_6=M_7=0$ とし、
+最小留数 $v_D=\partial_d$ の正常形で $\nu\ne0$ とする。
+この切片の全Poisson閉点は $\mathcal C_x^{\mathrm{tr}}$ に属する。
+第二純粋成分が零の場合、$t_0=t_1=0$、および他の全ての零係数・共鳴を含む。
+因子交換した全切片は $\mathcal C_y^{\mathrm{tr}}$ に属する。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:product-doubleline-log-nonzero-normalization}により、全七パラメーターを
+式\eqref{eq:product-doubleline-log-nonzero-normal}へ移せる。
+これは実族\eqref{eq:product-doubleline-log-nonzero-family}の $\epsilon=0$ そのものである。
+同族の全像が $\mathcal C_x^{\mathrm{tr}}$ に入り、成分は $G\times\CC^*$ で不変なので、
+変換前の全点も同成分に属する。
+この議論では $\nu$ 以外の元を反転していない。
+\end{proof}
+
+\paragraph{再現と適用範囲。}
+\nolinkurl{check_product_doubleline_log_nonzero.py} は
+全七パラメーターの座標恒等式、普遍Jacobi式、八十四基底への所属、Pfaffian、
+両認証点の厳密階数と $JD=0$ を検証する。
+\texttt{--certificates} で上の小行列式の行・列添字を再生成できる。
+成分性は実族の幾何と全接空間を合わせた結論であり、標本接空間だけからの推測ではない。
+$\epsilon=0$ の全点の局所環や通過成分の尽性、$\nu=0$ の残部、
+最高次 $M_6,M_7$ が非零の全零境界は本節の結論に含めない。
+成分認定の文献上の新規性は未確認である。

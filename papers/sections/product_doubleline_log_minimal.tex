@@ -1,0 +1,323 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.45. 最小留数の零ν枝と四つの一般二重成分。
+\subsection{最小留数の重根型と四つの十七次元二重成分}
+\label{sec:product-doubleline-log-minimal}
+
+命題\ref{prop:product-doubleline-log-minimal-equations}の記号を用い、
+まず $\nu=0$ の全閉点を扱う。
+$F=B+Q$ と置くと、必要十分式は
+\begin{equation}\label{eq:product-doubleline-log-minimal-zero-nu}
+ QF'=(Q'+L)F,\qquad
+ T(F-Q)'-T'(F-Q)=(1+L)T
+\end{equation}
+である。ここで
+$Q=q_0+q_1c+q_2c^2$、$L=\ell+q_2c$、$T=t_0+t_1c$ であり、
+$R=r_0+r_1c$ と $W=w_0+w_1c$ は任意である。
+六係数を
+\begin{equation}\label{eq:product-doubleline-log-minimal-zero-nu-family}
+ \Pi(Q,L,F,T;R,W)
+ =\bigl(a,0,a,\ Q+aT,\ R+L(d-b)+aW,\ F-Q\bigr)
+\end{equation}
+と書く。そのPfaffianは $a(F+aT)$ である。
+
+\begin{proposition}[零$\nu$枝の有限正常形と共鳴]
+\label{prop:product-doubleline-log-minimal-zero-nu-table}
+$F\ne0$ で、その二変数三次同次化が非被約であるとする。
+targetの $c$ のアフィン変換だけを用いて、全解は次の五型に尽くされる。
+表中で $f\ne0$ とし、それ以外のパラメーターの零値を除外しない。
+\begin{equation}\label{eq:product-doubleline-log-minimal-five-table}
+ \begin{array}{c|c|c|c}
+ F&Q&L&T\text{ とその条件}\\\hline
+ fc^3&uc+vc^2&2u+vc&0\\
+ fc^2(c-1)&kc(c-1)&k(c-1)&0\\
+ fc^2&kc&k&0\\
+ fc&kc&0&t,\quad t(f-k-1)=0\\
+ f&u+vc&-v&\tau(c+u-f),\quad\tau(v-1)=0
+ \end{array}
+\end{equation}
+$R,W$ は各行で任意の一次式である。
+
+$F=0$ の場合は、$T=0$ の全範囲が階数二以下である。
+$T\ne0$ の範囲は次の二型に尽くされる。
+\begin{equation}\label{eq:product-doubleline-log-minimal-zero-F}
+ \begin{array}{c|c|c}
+ T&Q&L\\\hline
+ t_0\ne0&q_0+q_1c&-q_1-1\\
+ t_0+t_1c,\ t_1\ne0&\kappa(t_0+t_1c)&-1
+ \end{array}
+\end{equation}
+これらは閉点の必要十分表示であり、固定切片の被約性を主張しない。
+\end{proposition}
+\begin{proof}
+$c$ のアフィン変換は $v_D=\partial_d$ を保つ定数射影変換である。
+三次同次式の無限遠における重複度を保持したまま、
+有限の根を移動・定数倍すると、非零非被約三次式は表の五型になる。
+有限の根が三重、有限の二重根と別の有限単根、有限の二重根と無限遠単根、
+無限遠二重根と有限単根、無限遠三重根の場合をそれぞれ表している。
+
+各 $F$ を第一式へ代入し、非零の $f$ だけを共通因子として消す。
+$q_0,q_1,q_2,\ell$ に関する線型方程式を解くと、表の $Q,L$ を得る。
+前三行では $m=\deg F\ge2$ であり、第二式の $c^m$ 係数は
+$(m-1)ft_1$ である。従って $t_1=0$、続く $c^{m-1}$ 係数から $mft_0=0$、
+すなわち $T=0$ となる。
+後二行の残余式はそれぞれ
+\[
+ -ct_1+t_0(f-k-1)=0,\qquad
+ (v-1)ct_1+(u-f)t_1-t_0=0
+\]
+であり、表示の全共鳴条件を得る。
+
+$F=0$ の第二式の係数は
+\[
+ -2q_2t_1=0,\qquad
+ -3q_2t_0-(\ell+1)t_1=0,\qquad
+ q_0t_1-(q_1+\ell+1)t_0=0.
+\]
+$T\ne0$ なら $q_2=0$ となり、$t_1=0$ と $t_1\ne0$ を分けて表を得る。
+逆向きは全式への直接代入による。
+\end{proof}
+
+表\eqref{eq:product-doubleline-log-minimal-five-table}の最初の二行は、
+既知成分への帰属ではなく、新たな一般二重成分を与える。
+次の七パラメーター族と六パラメーター族を、それぞれ
+\begin{align}
+ \mathcal L_x^{\mathrm{tr}}:\quad
+ &\Pi(uc+vc^2,\ 2u+vc,\ fc^3,\ 0;R,W),
+ \label{eq:product-doubleline-log-minimal-tr-family}\\
+ \mathcal L_x^{\mathrm{dl}}:\quad
+ &\Pi(kc(c-1),\ k(c-1),\ fc^2(c-1),\ 0;R,W)
+ \label{eq:product-doubleline-log-minimal-dl-family}
+\end{align}
+と置く。ここでは $f=0$ も許す。
+上添字はPfaffianの第二因子が三重直線型か二重直線と別線の型かを区別する。
+
+\begin{theorem}[最小留数から得る四つの一般二重成分]
+\label{thm:product-doubleline-log-minimal-four-components}
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+\[
+ \mathcal E_x^{\mathrm{tr}}=
+  \overline{(G\times\CC^*)\cdot\mathcal L_x^{\mathrm{tr}}},\qquad
+ \mathcal E_x^{\mathrm{dl}}=
+  \overline{(G\times\CC^*)\cdot\mathcal L_x^{\mathrm{dl}}}
+\]
+と定め、添字 $y$ の二族を因子交換で定める。
+これらは、全Poisson概型の被約部分の相異なる十七次元既約成分であり、
+既出成分のいずれとも異なる。
+一般混合階数は三、一般Poisson階数は四である。
+
+$x$ 側の二成分の一般第一純粋零曲線は二重直線と別線の和、
+一般第二純粋零曲線は相異なる共点三直線である。
+$y$ 側ではこの順序が逆になる。
+各成分のある稠密開集合の各閉点 $\pi$ で、全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-doubleline-log-minimal-double-ring}
+ \widehat{\OO}_{\Pois,\pi}
+ \simeq \CC[[s_1,\ldots,s_{17},z]]/(z^2)
+\end{equation}
+である。特に、この一般二重構造は既存の混合階数二の二重成分とは異なる。
+\end{theorem}
+
+\begin{proof}[普遍Poisson族と認証用の部分族]
+両族は式\eqref{eq:product-doubleline-log-minimal-zero-nu}を恒等的に満たす。
+各target場は大域射影場であり、全てのパラメーター係数も
+命題\ref{prop:84}の八十四基底に属するので、大域Poisson族である。
+Pfaffianはそれぞれ
+\begin{equation}\label{eq:product-doubleline-log-minimal-two-pfaffians}
+ fac^3,\qquad fac^2(c-1)
+\end{equation}
+である。右混合支持は
+$\langle\partial_d,c\partial_d,v_C\rangle$ に含まれるので、混合階数は三以下である。
+
+次の二パラメーター部分族を選ぶ。
+\begin{align}
+ \pi_{\mathrm{tr}}(u,v)
+ &=\bigl(a,0,a,uc+vc^2,
+       (2u+vc)(d-b)+ac,2c^3-uc-vc^2\bigr),
+ \label{eq:product-doubleline-log-minimal-tr-slice}\\
+ \pi_{\mathrm{dl}}(f,k)
+ &=\bigl(a,0,a,kc(c-1),
+       1+k(c-1)(d-b)+ac,c(c-1)(fc-k)\bigr).
+ \label{eq:product-doubleline-log-minimal-dl-slice}
+\end{align}
+認証点は、それぞれ $(u,v)=(2,1)$、$(f,k)=(2,3)$ とする。
+以下では全七・六パラメーター族の次元や、二パラメーター族の稠密性を
+先に仮定せず、これらの点の全局所環から成分性を証明する。
+\end{proof}
+
+\begin{proof}[普遍横断一次方向の有限構成]
+八十四基底の順序を明記する。
+純粋三次式は $(i,j)$ の辞書式順序、$i+j\le3$ の $a^ib^j$ および $c^id^j$ とし、
+混合部分では
+\[
+ \mathcal V_x=\bigl(a\partial_a,b\partial_b,\partial_a,\partial_b,
+ b\partial_a,a\partial_b,a^2\partial_a+ab\partial_b,
+ ab\partial_a+b^2\partial_b\bigr)
+\]
+と同じ順序の $\mathcal V_y$ の外積を用いる。
+最初の十個、次の六十四個、最後の十個の順に並べ、添字は零から始める。
+この順序で第七十五座標は $d\partial_c\wedge\partial_d$ である。
+
+$J(\theta)$ を全八十四方向のJacobi微分とし、
+$A(\theta)$ をその混合六十四列、第七十五列の負を $b(\theta)$ とする。
+以下の有限手順で有理係数の接方向 $\delta(\theta)$ を定める。
+$\delta_A=0,\delta_B=d$ と固定し、残る混合係数を解く。
+tr型では $(u,v)=(3,1)$、dl型では $(f,k)=(2,3)$ における
+$A$ の辞書式最初の独立列を取る。
+さらにその列行列の転置の辞書式最初の独立列、すなわち元の独立行を取ると、
+五十八行五十八列の正則小行列を得る。
+この小行列に対応する連立式を係数体 $\mathbb Q(\theta)$ 上で解き、
+選ばなかった混合座標を零とする。
+
+この定義は各型で一意の有理式を与える。
+全百六十式への代入により
+\begin{equation}\label{eq:product-doubleline-log-minimal-universal-tangent}
+ J(\theta)\delta(\theta)=0
+\end{equation}
+が恒等的に成立する。
+tr型の分母は $u^2v(u+1)(8u+v^2)$ の因子、
+dl型の分母は $k^2(f-k)^2$ の因子だけであり、認証点ではいずれも非零である。
+\nolinkurl{check_product_doubleline_log_minimal.py} の
+\texttt{universal\_direction()} は、この小行列の選択から全恒等式の確認までを
+外部入力なしで再計算する。小行列で解いた式だけでなく、残りの全Jacobi式を確認している。
+
+認証点で分母を払い、整数座標の最大公約数で割った方向を $\epsilon$ とする。
+全Jacobi微分を $J$、二つのパラメーター微分・十六群方向・尺度方向を合わせた行列を
+$\mathsf D$ とすると、厳密有理数計算と整数小行列式は次の通りである。
+\begin{equation}\label{eq:product-doubleline-log-minimal-rank-certificates}
+ \begin{array}{c|r|r|r}
+  \text{行列}&\mathbb Q\text{ 上の階数}
+    &\mathrm{tr}\text{ の小行列式}\bmod101
+    &\mathrm{dl}\text{ の小行列式}\bmod101\\\hline
+  J&66&72&68\\
+  \mathsf D&17&51&38\\
+  {[\mathsf D\mid\epsilon]}&18&4&52\\
+  {[J\mid\operatorname{Jac}(\epsilon)]}&67&47&19
+ \end{array}
+\end{equation}
+整数上の $J\mathsf D=0$、$J\epsilon=0$ も成立する。
+両点の混合行列は階数三である。
+検証器の \texttt{--certificates} は小行列の全行・列添字と整数方向を出力する。
+従って有限体の階数だけから有理数上の上界を推測してはいない。
+\end{proof}
+
+\begin{proof}[全局所二重構造と成分性]
+認証点における $\operatorname{rank}\mathsf D=17$ により、
+二パラメーター族と群・尺度の作用のパラメーターから十七個を選び、
+微分が単射となる形式的滑らか十七次元部分族 $S$ を取れる。
+式\eqref{eq:product-doubleline-log-minimal-universal-tangent}と群作用により、
+$S$ 上の各点で全Jacobi微分の核に属する方向を得る。
+$[\mathsf D\mid\epsilon]$ の階数十八から、この方向は $S$ に横断する。
+この横断性は認証点近傍でも保たれる。
+
+全方程式の線型部の階数が六十六なので、形式的陰関数定理により六十六変数を消去し、
+完備局所環を
+\[
+ \CC[[s_1,\ldots,s_{17},z]]/I
+\]
+と書ける。座標を選び $S$ を $z=0$ とし、$S$ 上での $z$ 方向を
+上の普遍横断方向に一致させる。
+$S$ が実際のPoisson族なので、各残余方程式は $z=0$ で消える。
+さらに普遍横断方向が全Jacobi微分の核に属するので、
+その $z$ 一次係数も $S$ 上で恒等的に零である。
+従って
+\[
+ I\subset(z^2)
+\]
+となる。一点だけの接空間計算では、この包含は得られない。
+
+一方、$\operatorname{rank}[J\mid\operatorname{Jac}(\epsilon)]=67$ は、
+$\operatorname{Jac}(\epsilon)$ が $J$ の像に入らないことを意味する。
+従って二次補正を許しても消せない横断二次項があり、
+消去後のある残余方程式の $z^2$ 係数は単元である。
+$I\subset(z^2)$ と合わせると $I=(z^2)$ となる。
+よって両認証点そのもので式\eqref{eq:product-doubleline-log-minimal-double-ring}を得る。
+同じ非零小行列式、分母の非零性、横断性、二次障害を保つ開部分でも同じ証明が成立する。
+
+特に各認証点の被約局所環は正則十七次元で、通過する既約成分は唯一である。
+全七・六パラメーター族の群掃引閉包は既約で認証点を含むため、この唯一の成分に含まれる。
+実際の十七次元部分族を含むことから次元も十七であり、成分そのものに一致する。
+二パラメーター部分族の群掃引も同じ理由でこの成分に稠密である。
+従って上で得た二重局所構造は成分の稠密開部分上で成立する。
+因子交換は全Poisson概型の自己同型なので、$y$ 側の二成分でも同じ結論を得る。
+\end{proof}
+
+\begin{proof}[一般元と四成分の相異性]
+tr型では $B=c(fc^2-vc-u)$、dl型では $B=c(c-1)(fc-k)$ であり、
+認証点を含む非空開集合で相異なる共点三直線となる。
+第一純粋成分は常に二重直線と別線の和である。
+Pfaffianと混合行列の認証から、一般Poisson階数四、一般混合階数三も従う。
+
+tr型の全Pfaffianは、同次化すると
+\[
+ x_0^2x_1\cdot f y_1^3
+\]
+であり、右因子が一次式の三乗となる。
+この条件は
+$\PP H^0(\OO(3,0))\times\PP H^0(\OO(0,1))$ から
+$([A],[\lambda])\mapsto[A\lambda^3]$ という固有写像の像なので閉条件である。
+dl型の一般Pfaffianは
+\[
+ x_0^2x_1\cdot f y_1^2(y_1-y_0)
+\]
+であり、この閉条件を満たさない。
+従って $\mathcal E_x^{\mathrm{tr}}\ne\mathcal E_x^{\mathrm{dl}}$ であり、
+交換後の二成分も異なる。
+
+$x$ 側の二成分では第一純粋三次式が零または非被約となる閉条件が成立する。
+$y$ 側の一般第一純粋三次式は被約な共点三直線なので、$x$ 側と $y$ 側の成分は一致しない。
+最後に、既存の一般二重な十七次元成分
+$\mathcal N_x^{\mathrm{dl}},\mathcal N_y^{\mathrm{dl}}$ の一般混合階数は二であり、
+本節の四成分とは異なる。
+他の既存の十七次元成分は全Poisson概型の一般点で滑らかなので、
+一般二重な本節の成分とは一致しない。
+他の次元の既存成分との相異性は次元から従う。
+\end{proof}
+
+\begin{corollary}[零$\nu$・零$T$枝の全帰属]
+\label{cor:product-doubleline-log-minimal-zero-T-membership}
+命題\ref{prop:product-doubleline-log-minimal-equations}で $\nu=T=0$ を満たす全閉点は、
+本節までに認定した成分のいずれかに属する。
+特に表\eqref{eq:product-doubleline-log-minimal-five-table}の $T=0$ の全範囲は
+$\mathcal E_x^{\mathrm{tr}}\cup\mathcal E_x^{\mathrm{dl}}$ に含まれる。
+\end{corollary}
+\begin{proof}
+$F=0$ なら階数二以下なので、系\ref{cor:product-all-ranktwo-membership}を使う。
+$F$ の三次同次化が被約なら、命題\ref{prop:product-doubleline-log-minimal-membership}から
+$\mathcal N_y^{\mathrm{dl}}$ に属する。
+表の最初の二行は新成分の定義族そのものである。
+残る三行には、$R,W$ を固定したまま次の多項式変形を用いる。
+\begin{equation}\label{eq:product-doubleline-log-minimal-lower-limits}
+ \begin{array}{c|c|c|c}
+  \text{極限の }F&F_\epsilon&Q_\epsilon&L_\epsilon\\\hline
+  fc^2&fc^2(1+\epsilon c)&kc(1+\epsilon c)&k(1+\epsilon c)\\
+  fc&fc(1+\epsilon c)^2&kc(1+\epsilon c)&\epsilon kc
+ \end{array}
+\end{equation}
+また、定数 $F=f$、$Q=u+vc$、$L=-v$ には
+\begin{equation}\label{eq:product-doubleline-log-minimal-constant-limit}
+ \begin{split}
+ F_\epsilon&=f(1+\epsilon c)^3,\\
+ Q_\epsilon&=u+vc+(\epsilon v-\epsilon^2u)c^2,\\
+ L_\epsilon&=-v+3\epsilon u+(\epsilon v-\epsilon^2u)c
+ \end{split}
+\end{equation}
+を用いる。全て $Q_\epsilon F_\epsilon'=(Q_\epsilon'+L_\epsilon)F_\epsilon$ を恒等的に満たすので、
+式\eqref{eq:product-doubleline-log-minimal-zero-nu-family}による大域Poisson族である。
+$\epsilon\ne0$ の前二族は、有限二重根と別の有限単根を持つので
+$\mathcal E_x^{\mathrm{dl}}$ に属する。
+最後の族は有限三重根を持つので $\mathcal E_x^{\mathrm{tr}}$ に属する。
+閉性から各極限も同じ成分に属する。
+$R,W$ と全ての零係数・共鳴値を保持している。
+\end{proof}
+
+\paragraph{本節で残す非零$T$枝.}
+$\nu=0$ のうち本節で全帰属を主張しないのは、
+表\eqref{eq:product-doubleline-log-minimal-five-table}の後二行の非零共鳴方向と、
+式\eqref{eq:product-doubleline-log-minimal-zero-F}である。
+それぞれ $R,W$ は任意の一次式のまま残る。
+これらを新しい四成分の一部と推測してはいない。
+例えば $F=fc$、$T=t\ne0$、$f-k=1$ では
+Pfaffian $a(fc+at)$ が二因子に関して分離しないので、
+式\eqref{eq:product-doubleline-log-minimal-two-pfaffians}の群掃引閉包への帰属は成立しない。
+ここでは分離する $(3,3)$ 切断の集合がSegre埋め込みの閉像であり、
+両因子の射影変換で保たれることを用いている。
+必要十分な正常形、全帰属が確定した範囲、新成分認定を区別している。

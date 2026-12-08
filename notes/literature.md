@@ -1,12 +1,12 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-08 / v0.43。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-08 / v0.45。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 ## 記録の読み方
 
-このノートの「確認済み」は、記載した版・定理・式を一次資料で確認した範囲を指す。本稿の成分性・尽性・局所概型の文献上の新規性を確定した意味ではない。再編に伴う新規の文献調査は行っていない。[参考文献](../papers/references.bib)と主原稿Introductionを併せて使う。外部研究の固定commitと三重積の独立監査範囲は[模型ノート](models_and_flag.md)に保持する。
+このノートの「確認済み」は、記載した版・定理・式を一次資料で確認した範囲を指す。本稿の成分性・尽性・局所概型の文献上の新規性を確定した意味ではない。対角型と正規交叉型の既存成分定理の適用範囲も確認するが、全先行研究との網羅的同定は未完である。[参考文献](../papers/references.bib)と主原稿Introductionを併せて使う。外部研究の固定commitと三重積の独立監査範囲は[模型ノート](models_and_flag.md)に保持する。
 
 ## Fl(3)の先行分類と明示反例
 
@@ -33,7 +33,9 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 
 対角作用についてはDonin–Gurevich, *Quantum orbits of R-matrix type*, Lett.Math.Phys.35(1995),263–276、DOI10.1007/BF00761298、arXiv:hep-th/9411034v1の§1式(2)、§2 Proposition2を確認。対称余随伴軌道のKKSとr行列のpencilは既知構成。Gurevich–Panyushev, Duke Math.J.73(1994),249–255の [MPI/93-38原稿](https://archive.mpim-bonn.mpg.de/3605/1/preprint_1993_38.pdf) §2式(7)、§3 Theorem1/Proposition3の対称性判定を確認した。Gekhtman–Shapiro–Vainshtein, Moscow Math.J.12(2012),293–312、arXiv:1101.0015v2 Proposition3.1と§5.2は非零修正項を持つr行列とSL3のCremmer–Gervais式を記す。これらの分類を全XのPoisson概型分類に読み替えない。
 
-Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlの一般Pfaffianは二重線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
+Lima–Pereira, *A characterization of diagonal Poisson structures*, [arXiv:1312.3596v2](https://arxiv.org/abs/1312.3596v2)（2014-12-08版、出版DOI 10.1112/blms/bdu074）の一次本文Theorems 1–2を確認した。Theorem 1は偶数次元4以上・Picard群が巡回のFano多様体と被約SNC退化因子を仮定し、Theorem 2はP^n（n≥3）の対角型の成分性を述べる。P²×P²の全成分分類や、ここで得た重複退化因子を持つ六成分への直接の適用ではない。検索で同一結果が見つからなかったことを新規性の証明とせず、新規性未確認を保持する。
+
+Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlおよびC^tr・E^tr・E^dlの一般Pfaffianは重複直線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
 
 関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
 
@@ -58,4 +60,4 @@ Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifold
 
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
-関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。七十四成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
+関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。八十成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。

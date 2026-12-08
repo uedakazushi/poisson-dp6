@@ -1,6 +1,6 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-08 / v0.44。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-08 / v0.45。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -195,11 +195,11 @@ A=a、U0=0、M6=M7=0でD=M0半単純（零行列を含む）なら、全閉点�
 
 <a id="doubleline-minimal-residue"></a>
 
-## 零境界の全Jordan還元と次の最小留数入力
+## 零境界の最小留数：帰属済み範囲と残る四入力
 
 A=a、U0=0、M6=M7=0ではU=aD,V=C+bH+aPであり、平坦性は[D,C]=H,[D,H]=[D,P]=0。全半単純留数に加えて、非零半単純部を持つ非半単純型と正則冪零型も全帰属した。前者はD=c∂c+∂d、後者はD=∂c+c∂dへ正常化できる。source剪断b↦b−paでP=p(D−H)を消し、残る非可換枝にAε=a(1+εb)という実際の三角形Poisson変形を構成した。ε≠0では二つの境界が対数的なので、全一境界定理と閉性が帰属を与える。全式と十分な証明は[全Jordan還元](../papers/sections/product_doubleline_log_general.tex)の thm:product-doubleline-log-mixed-Jordan / thm:product-doubleline-log-regular-nilpotent、再現は `check_product_doubleline_log_general.py`。
 
-**最高次零の未帰属点はD=∂dに限られる。** 次の記号を使う。
+**最高次零の未帰属点はD=∂d、ν=0、T≠0に限られる。** 必要十分式と次の入力を一か所に置く。
 
 \[
 \begin{gathered}
@@ -218,14 +218,49 @@ TB'-T'B+\nu W-(1+L)T=0.
 
 六係数は(a,0,a,Q+ν(d−b)+aT,R+L(d−b)+aW,B)、Pfaffianはa(B+Q+ν(d−b)+aT)。従ってν=0,T=0,B+Q=0という全rank≤2範囲は既帰属である。ν=0,Q=L=T=0は全N_y^dlへ帰属する。またF=B+Qの二変数三次同次化が三つの相異なる一次因子を持つ場合は、P¹上の三点の安定化からQ=L=T=0が強制される。ここで被約性を調べるのは**BだけでなくF=B+Q**である。
 
-最初の具体入力はν≠0の全七パラメーター族である。自由係数はν≠0,β,ℓ,q0,q1,t0,t1で、
+### 非零横断係数の全帰属
+
+ν≠0ではB=β、Q=q0+q1c、L=ℓ、T=t0+t1cであり、R,Wは三恒等式から一意に決まる。射影変換
 
 \[
-\begin{gathered}
-B=\beta,\quad Q=q_0+q_1c,\quad L=\ell,\quad T=t_0+t_1c,\\
-R=\frac{\beta(q_1+\ell)+\ell Q}{\nu},\qquad
-W=\frac{\beta t_1+(1+\ell)T}{\nu}.
-\end{gathered}
+(a,b,c,d)\longmapsto(a,\nu b-t_0a,c,\nu d+q_1c+q_0+\beta)
 \]
 
-これは全パラメーターでPoissonであり、ν以外で割らない。全係数射影同定または三角形・二次曲線型への実変形をまず試し、帰属が見えなければ実族と全Jacobi微分を比較する。ν=0でFが重根または零の枝も別に残る。固定切片の冪零構造や全局所環はこの閉点還元と区別する。
+と全体のν⁻¹倍により、μ=q1+ℓ,t=t1として
+
+\[
+(a,0,a,d-b-\beta+tac,\mu(d-b)+ta((\mu+1)c+\beta),\beta)
+\]
+
+へ移る。ν以外の係数を割らない。この正常形は、第一pureをa(1+tεa)へ動かす四パラメーターPoisson族のε=0であり、全点が **C_x^tr** に入る。C_x^trと交換C_y^trは17次元・一般mixed4・一般rank4・一般滑らかで、一般pureは共点三直線／三重直線となる。証明と実族の全六係数は[非零横断係数](../papers/sections/product_doubleline_log_nonzero.tex)の thm:product-doubleline-log-nonzero-components / cor:product-doubleline-log-nonzero-exhaustive、再現は `check_product_doubleline_log_nonzero.py`。
+
+### ν=0,T=0の全帰属と四つの一般二重成分
+
+F=B+Qと置くと残る式はQF′=(Q′+L)Fである。重根を持つFのaffine正常形はfc³,fc²(c−1),fc²,fc,f（f≠0）の五つ。最初の二族
+
+\[
+\begin{array}{c|c|c}
+F&Q&L\\\hline
+fc^3&uc+vc^2&2u+vc\\
+fc^2(c-1)&kc(c-1)&k(c-1)
+\end{array}
+\]
+
+に任意一次式R,Wを加えた六係数(a,0,a,Q,R+L(d−b)+aW,F−Q)の群・尺度掃引閉包を **E_x^tr、E_x^dl** とする。その交換と合わせて四つの新しい17次元・一般mixed3・一般rank4成分であり、一般全完備局所環はC[[s1,…,s17,z]]/(z²)。一般二重構造は稠密実族上の普遍横断方向によって証明し、単一点の接空間増大から推測していない。
+
+低次数の三族も、この二族の明示的な多項式変形の極限へ入る。F=0,T=0はrank≤2、Fの同次化が被約ならQ=L=0でN_y^dlへ入るので、**ν=0,T=0の全点の帰属は完了**した。十分な証明と全変形式は[ν=0の分類と一般二重成分](../papers/sections/product_doubleline_log_minimal.tex)の thm:product-doubleline-log-minimal-four-components / cor:product-doubleline-log-minimal-zero-T-membership、再現は `check_product_doubleline_log_minimal.py`。
+
+### 次に解くν=0,T≠0の有限入力
+
+R=r0+r1c、W=w0+w1cは以下の全てで自由とし、六係数は(a,0,a,Q+aT,R+L(d−b)+aW,B)。cのaffine変換後、残る入力は次の四行で尽くされる。τ≠0とし、最初の二行ではf≠0。
+
+| F | Q | L | B | T |
+|---|---|---|---|---|
+| fc | (f−1)c | 0 | c | τ |
+| f | u+c | −1 | f−u−c | τ(c+u−f) |
+| 0、T定数 | u+vc | −1−v | −u−vc | τ |
+| 0、T非定数 | kc | −1 | −kc | τc |
+
+これは全閉点の明示入力であり、各行の成分帰属は未完である。Pfaffianはa(F+aT)なので、この残部は全点で一般rank4となる。まず全自由係数を保った実Poisson変形を作り、帰属が見えなければ全Jacobi微分と実族微分を比較する。T=0のE族ではPfaffianが両因子の純粋三次式の積という閉条件を満たすため、この残部を根の極限だけで同じ成分へ入れられるとは限らない。
+
+固定切片の冪零構造、ε=0のC^tr境界の全局所環、最高次非零や最小境界E10/bE10は別の課題として保持する。六新成分の相異性・確実性は原稿の成分表を正本とし、文献上の新規性の最終確認は未了である。

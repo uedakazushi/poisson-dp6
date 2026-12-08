@@ -1,12 +1,12 @@
 # 四次元積：純混合部分概型と一般支持
 
-2026-12-08 / v0.44。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
+2026-12-08 / v0.45。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 ## 次に使う入力
 
-P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。mixed≤3の一般rank4層と、片側が所定のembedded aff1⊕aff1であるmixed4は帰属済み。次は[括弧像・外積核の必要十分条件](#general-support)と余次元一の括弧像障害から、残る支持型を扱う。mixed6の括弧像が不足する側は最大放物型に限られ、mixed7では最小冪零の跡直交元は排除されている。mixed5/6/7の実例があるので、その層を空として除かない。一方だけpure零のco-Higgs再記述と、両pure零の全支持問題も区別する。
+P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。mixed≤3の一般rank4層と、片側が所定のembedded aff1⊕aff1であるmixed4は帰属済み。次は[括弧像・外積核の必要十分条件](#general-support)と余次元一の括弧像障害から、残る支持型を扱う。mixed6の括弧像が不足する側は最大放物型に限られ、その全テンソルはMへ帰属済み。mixed7では最小冪零の跡直交元は排除されている。mixed5/6/7の実例があるので、その層を空として除かない。一方だけpure零のco-Higgs再記述と、両pure零の全支持問題も区別する。
 
 ## 三一次式の積または零の純粋成分を持つ階数四への着手
 
@@ -105,4 +105,14 @@ P0=V(A,B)は全Poisson概型内の64混合変数の閉部分概型であり、�
 
 mixed7の支持を跡形式でS=Z⊥と書くと、**Z²≠0** が必要である（cor:product-puremixed-seven-not-minimal）。最小冪零ZではSが最大放物六平面を含み、括弧像の差が8−5=3となるためである。既知のM内のmixed7例は左右ともZ³=−Iとなる代表を持ち、この障害では除かれない。
 
-次は最大放物支持を固定した全係数テンソル、mixed6の全括弧像非Lie型、およびmixed7の残るZのJordan型を扱う。これらの必要条件は各層全体の帰属やP0の成分尽性ではない。証明は[純混合の大支持](../papers/sections/product_puremixed_large_support.tex)、全十型・八五平面・冪零中心化群の普遍恒等式・既知mixed7例の再現は `check_product_puremixed_large_support.py`。この障害の文献上の新規性は未確認である。
+最大放物支持の帰属は下記で完了した。次はmixed6の両側全括弧像非Lie型、およびmixed7の残るZのJordan型を扱う。これらの必要条件は各層全体の帰属やP0の成分尽性ではない。証明は[純混合の大支持](../papers/sections/product_puremixed_large_support.tex)、全十型・八五平面・冪零中心化群の普遍恒等式・既知mixed7例の再現は `check_product_puremixed_large_support.py`。この障害の文献上の新規性は未確認である。
+
+## 最大放物支持の全帰属
+
+**両pure零・mixed6で左右どちらかの支持が六次元最大放物なら、全てMに属する。** 点安定化と直線安定化を双方扱い、一方が点型なら他方も点型となる。Mは因子交換不変である。証明は[最大放物支持](../papers/sections/product_puremixed_parabolic.tex)の thm:product-puremixed-parabolic-membership。
+
+全48係数のJacobi式から、Levi部分の三つのtarget場は一つの点pに対応する最大共線三空間h_pを張る。pを固定するとそのframeはGL3で、残る二場の16係数は全frame上で階数12の斉次線型系となる。半単純・冪零の両frameを含め、階数4の核束は既約である。相手側のLie閉性は仮定しない。
+
+直線型核束は既知のMの滑らかな点π_M*を含む。点型核束の代表Π_ptには、Π_pt+tΔという実Poisson一次族があり、t=1で正確にπ_M*+π_M1へ入る。端点の全Jacobi／M実族の微分が65／19で相補的なので唯一の通過成分がMであり、既約一次族の全体、続いて既約核束の全体がMへ帰属する。Π_pt自身もJ65で、帰属を証明した後に滑らかさを得る。単なる端点の所属と閉性だけではこの結論は出ない。
+
+再現は `check_product_puremixed_parabolic.py`。全48係数同値、全4正常核、rank落ちのイデアル、普遍Jacobi、既存族との等号、65／19の証明書を含む。各正常形の全係数と零枝は原稿に置く。したがって残るmixed6支持は両側とも非Lieかつ括弧像sl3全体に限られる。mixed4/5、mixed7、P0全体の尽性は未完である。
