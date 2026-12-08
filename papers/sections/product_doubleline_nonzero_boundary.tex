@@ -1,0 +1,165 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.51. 非零境界も含む全方程式と最高次束。
+\subsection{境界を保つ全方程式と最高次束の冪零性}
+\label{sec:product-doubleline-nonzero-boundary}
+
+第一純粋係数を $A=a$ に固定する。
+境界束を $N+bM$ と書き、$N,M,D,C,H,P,K,L\in\mathfrak{sl}_3$ に対して
+\begin{equation}\label{eq:product-doubleline-nonzero-full-ansatz}
+ U=N+bM+aD+a^2K+abL,\qquad
+ V=C+bH+aP+abK+b^2L
+\end{equation}
+とする。これは式\eqref{eq:product-doubleline-regular-global}で
+$(N,M,D,C,H,P,K,L)=(M_2,M_4,M_0,M_3,M_1,M_5,M_6,M_7)$
+と書き直した全大域表示である。
+従って $N,M$ を固定した後も、残る六行列の四十八混合係数と
+第二純粋係数 $B(c,d)$ の全十係数を保持している。
+$N=E_{10},M=0$ と $N=0,M=E_{10}$ が二つの非零一次元最小境界である。
+
+\begin{proposition}[任意の境界に対する必要十分式]
+\label{prop:product-doubleline-nonzero-full-equations}
+式\eqref{eq:product-doubleline-nonzero-full-ansatz}が大域Poisson構造を与える条件は、
+次の十行列式と八つの純粋適合式で必要十分である：
+\begin{equation}\label{eq:product-doubleline-nonzero-full-flat}
+\begin{aligned}
+ [N,C]+N&=0,&[N,H]+[M,C]+M&=0,\\
+ [N,L]+[M,H]&=0,&[M,L]&=0,\\
+ [N,P]+[D,C]-H&=0,&
+ [N,K]+[M,P]+[D,H]+[L,C]-2L&=0,\\
+ [M,K]+[D,L]+[L,H]&=0,&[D,P]+[K,C]-2K&=0,\\
+ [D,K]+[K,H]+[L,P]&=0,&[K,P]&=0.
+\end{aligned}
+\end{equation}
+$n=v_N,m=v_M$ とし、他の行列にも同じ記法を用いる。
+$\mathcal L_vB=v(B)-B\operatorname{div}v$ および
+$v\wedge w=v_cw_d-v_dw_c$ により、純粋適合式は
+\begin{equation}\label{eq:product-doubleline-nonzero-full-pure}
+\begin{aligned}
+ q_N&=\mathcal L_nB+n\wedge v_D+v_C\wedge m=0,\\
+ q_M&=\mathcal L_mB+m\wedge v_D+n\wedge v_L+v_H\wedge m=0,\\
+ q_D&=\mathcal L_{v_D}B+2n\wedge v_K+v_C\wedge v_L+v_P\wedge m=0,\\
+ q_K&=\mathcal L_{v_K}B+v_D\wedge v_K+v_P\wedge v_L=0,\\
+ q_L&=\mathcal L_{v_L}B+m\wedge v_K+v_H\wedge v_L=0,\\
+ q_C&=\mathcal L_{v_C}B+n\wedge v_P+v_C\wedge v_H=0,\\
+ q_H&=\mathcal L_{v_H}B+n\wedge v_K+m\wedge v_P+2v_C\wedge v_L=0,\\
+ q_P&=\mathcal L_{v_P}B+(v_D-v_H)\wedge v_P+v_C\wedge v_K=0
+\end{aligned}
+\end{equation}
+となる。
+\end{proposition}
+\begin{proof}
+八つのsource射影場と八つのtarget射影場のテンソル積は
+全六十四混合係数の基底を与える。式の表示はこの基底を使ったものであり、
+境界の二行列以外に係数を制限していない。
+source二方向を含むJacobi式は
+$v_{a(U_a+V_b)-U-[U,V]}$ である。
+$[U,V]-a(U_a+V_b)+U$ の係数は、順に
+$1,b,b^2,b^3,a,ab,ab^2,a^2,a^2b,a^3$ について
+式\eqref{eq:product-doubleline-nonzero-full-flat}の左辺となる。
+射影場表示は $\mathfrak{sl}_3$ 上で単射なので、その消滅と十行列式は同値である。
+
+残る二つのJacobi式はそれぞれ
+\[
+ \mathcal L_{v_U}B+v_U\wedge\partial_a v_U+v_V\wedge\partial_b v_U,
+ \qquad
+ \mathcal L_{v_V}B+v_U\wedge\partial_a v_V+v_V\wedge\partial_b v_V
+\]
+であり、全係数を展開すると
+\[
+ q_N+bq_M+aq_D+a^2q_K+abq_L,\qquad
+ q_C+bq_H+aq_P+abq_K+b^2q_L
+\]
+となる。従って八つの純粋式と同値である。
+これは特殊化しない全六十四混合・十純粋変数の恒等式であり、
+\nolinkurl{check_product_doubleline_nonzero_boundary.py} が独立に再生成する。
+\end{proof}
+
+\begin{lemma}[固定境界を保つ剪断と最高次束]
+\label{lem:product-doubleline-nonzero-highest-pencil}
+上の全条件を満たすなら、$\langle K,L\rangle$ の全元は冪零である。
+この結論に境界 $N+bM$ の零性は仮定しない。
+\end{lemma}
+\begin{proof}
+$F_{20}=[D,P]+[K,C]-2K$、$F_{30}=[K,P]$ と置く。
+跡の巡回性により
+\[
+ \begin{split}
+ 2\operatorname{tr}(K^2)
+ &=-\operatorname{tr}(KF_{20})-\operatorname{tr}(DF_{30}),\\
+ 2\operatorname{tr}(K^3)
+ &=-\operatorname{tr}(K^2F_{20})
+   -\operatorname{tr}\bigl(D(F_{30}K+KF_{30})\bigr)
+ \end{split}
+\]
+が恒等的に成り立つ。$K$ は跡零三次行列なので、$F_{20}=F_{30}=0$ から冪零となる。
+
+実際のsource自己同型 $a'=a,b'=b+ta$ は第一純粋係数と
+順序付き境界 $(N,M)$ を保ち、残る係数を
+\begin{equation}\label{eq:product-doubleline-nonzero-shear}
+\begin{gathered}
+ C'=C+tN,\quad D'=D-tM,\quad H'=H+tM,\\
+ P'=P+t(D-H)-t^2M,\qquad K'=K-tL,\qquad L'=L
+\end{gathered}
+\end{equation}
+へ移す。$B$ は変わらない。
+従って全ての $t$ に対して $K-tL$ も冪零である。
+$\operatorname{tr}((\alpha K+\beta L)^j)$、$j=1,2,3$ の同次性から、
+$\alpha=0$ も含めた束の全元が冪零となる。
+
+残差の変換も記しておく。十行列残差を上の単項式の添字で
+$F_{ij}$ と書き、存在しない添字は零とする。
+剪断後は
+\[
+ F'_{ij}=\sum_{\ell=0}^{i}
+       \binom{j+\ell}{\ell}(-t)^\ell F_{i-\ell,j+\ell}
+\]
+である。純粋残差は $(N,M,D,K,L,C,H,P)$ の順に
+\[
+ (q_N,q_M,q_D-tq_M,q_K-tq_L,q_L,
+   q_C+tq_N,q_H+tq_M,q_P+t(q_D-q_H)-t^2q_M)
+\]
+へ移る。従って全行列式だけでなく全純粋条件も保たれる。
+検証器はこの全変換則を任意の八行列について確認する。
+\end{proof}
+
+この補題だけから $K^2=L^2=KL=LK=0$ を結論してはいけない。
+零境界における正則最高次束の排除は、零境界固有の純粋適合式も使っている。
+非零境界では、上の八式を用いて改めて調べる必要がある。
+
+\begin{lemma}[定数最小境界の一次条件と三つの留数型]
+\label{lem:product-doubleline-constant-C-normal-forms}
+$N=E_{10},M=0$ とする。全Poisson条件の一部だけから
+\[
+ v_C=(c+p+qd,r+sd),\quad
+ v_H=(h_0+h_1d,j_0+j_1d),\quad
+ v_L=(\ell_0+\ell_1d,0),\qquad B_c+(v_D)_d=0
+\]
+を得る。ここで $(v_D)_d$ は $v_D$ の第二成分を表す。
+さらに $N$ を保つ定数target自己同型により、$v_C$ は
+\[
+ (c,sd)\quad(s\in\CC),\qquad (c,1),\qquad(c+d,d)
+\]
+のいずれかへ移る。
+\end{lemma}
+\begin{proof}
+境界の三式は $[C,N]=N,[H,N]=[L,N]=0$ である。
+全射影場の係数を比較すると、最初の式の全解は表示した四パラメーターの $C$、
+中心化核は $(h_0+h_1d,j_0+j_1d)$ の四次元空間となる。
+$q_M=n\wedge v_L=0$ により $v_L$ の第二成分は零となり、
+$q_N=0$ が最後の条件を与える。
+
+$N=\partial_c$ を保つtarget変換として
+$c'=c+\alpha+\beta d,\ d'=\lambda d+\rho$、$\lambda\ne0$ を使う。
+$s\ne0,1$ では
+\[
+ \beta=-q/(s-1),\quad \alpha=p+\beta r,\quad
+ \lambda=1,\quad \rho=r/s
+\]
+により $(c,sd)$ となる。
+$s=0,r=0$ では $(\alpha,\beta,\lambda,\rho)=(p,q,1,0)$ を使う。
+$s=0,r\ne0$ では $(p+qr,q,1/r,0)$ により $(c,1)$ となる。
+$s=1,q=0$ では $(p,0,1,r)$、
+$s=1,q\ne0$ では $(p-qr,0,q,qr)$ を使い、それぞれ $(c,d)$、$(c+d,d)$ を得る。
+除算は各場合で明記した非零係数だけによる。
+これらは全て $N$ と第一純粋係数を保つ両因子の自己同型である。
+\end{proof}

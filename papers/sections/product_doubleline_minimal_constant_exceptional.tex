@@ -1,0 +1,222 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.51. 定数最小境界のJordan留数から得る滑らかな開軌道対。
+\subsection{定数最小境界のJordan留数と二つの開軌道成分}
+\label{sec:product-doubleline-minimal-constant-exceptional}
+
+補題\ref{lem:product-doubleline-constant-C-normal-forms}の非半単純型
+$v_C=(c+d,d)$ には、零境界で構成した成分とは異なる開軌道成分がある。
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とし、
+\begin{equation}\label{eq:product-doubleline-constant-jordan-family}
+\begin{split}
+ \Omega_{r,z,v,w}=\bigl(&a,\ 1+rad+\tfrac{rz}{3}a^2,\ 0,\\
+ &c+d+a(w+vd)+\tfrac{rz}{3}ab,\ d+za,\
+                  -\tfrac r3d^2+\tfrac z2\bigr)
+\end{split}
+\end{equation}
+と置く。四つのパラメーターには非零条件を課さない。
+
+\begin{theorem}[Jordan留数を持つ定数境界の滑らかな開軌道対]
+\label{thm:product-doubleline-constant-jordan-components}
+式\eqref{eq:product-doubleline-constant-jordan-family}は全パラメーターで
+大域Poisson構造を与える。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+\[
+ \mathcal O_x^{\mathrm{dc},\mathrm J}
+   =\overline{(G\times\CC^*)\cdot\Omega_{3,2,1,1}},\qquad
+ \mathcal O_y^{\mathrm{dc},\mathrm J}
+   =\iota_*\mathcal O_x^{\mathrm{dc},\mathrm J}
+\]
+と定める。この二つは全Poisson概型の相異なる十六次元既約成分であり、
+それぞれ $G\times\CC^*$ の開軌道を持つ。一般点で全概型は滑らかであり、
+一般Poisson階数と一般混合階数はいずれも四である。
+一般純粋型は $x$ 側で二重直線と別線／被約共点三直線であり、
+$y$ 側では順序が逆となる。
+これらは既に認定した成分のいずれとも異なる。
+全四パラメーターの $\Omega_{r,z,v,w}$ は
+$\mathcal O_x^{\mathrm{dc},\mathrm J}$ に属する。
+\end{theorem}
+\begin{proof}[大域族と成分認定]
+式\eqref{eq:product-doubleline-nonzero-full-ansatz}において
+\[
+\begin{gathered}
+ v_N=\partial_c,\quad M=H=L=0,\quad
+ v_D=rd\,\partial_c,\quad v_C=(c+d)\partial_c+d\partial_d,\\
+ v_P=(w+vd)\partial_c+z\partial_d,\quad
+ v_K=\frac{rz}{3}\partial_c,\qquad B=-\frac r3d^2+\frac z2
+\end{gathered}
+\]
+と置いたものが $\Omega$ である。
+命題\ref{prop:product-doubleline-nonzero-full-equations}の十行列式・八純粋式は
+全パラメーターで恒等的に零となる。
+従ってこれは大域Poisson族であり、常に
+$U|_{a=0}=\partial_c$、$V|_{a=0}=(c+d)\partial_c+d\partial_d$ を持つ。
+$D_0=d+za/2$ と置くと
+\begin{equation}\label{eq:product-doubleline-constant-jordan-pfaffian}
+ \operatorname{Pf}(\Omega_{r,z,v,w})
+   =-D_0\left(1+\frac{4r}{3}aD_0\right).
+\end{equation}
+$a=0$ 上では $-d$ なので、全パラメーターで一般Poisson階数は四である。
+
+$\kappa=rz/3$ とすると、混合部分は次の四項の和である：
+\[
+\begin{aligned}
+ &\bigl(\partial_a+wa\partial_b+
+            \kappa(a^2\partial_a+ab\partial_b)\bigr)\wedge\partial_c\\
+ &\quad +(ra\partial_a+va\partial_b+\partial_b)\wedge d\partial_c
+       +\partial_b\wedge(c\partial_c+d\partial_d)
+       +za\partial_b\wedge\partial_d .
+\end{aligned}
+\]
+両側の場は $rz\ne0$ でそれぞれ独立だから、その開集合では混合階数四である。
+全族の混合階数は四以下である。
+純粋同次三次式は
+\[
+ x_0^2x_1,\qquad y_0\left(-\frac r3y_2^2+\frac z2y_0^2\right)
+\]
+であるから、$rz\ne0$ で表示した純粋型となる。
+
+認証点の六係数は
+\[
+ \omega_*=\Omega_{3,2,1,1}
+ =\bigl(a,2a^2+3ad+1,0,2ab+a(d+1)+c+d,2a+d,1-d^2\bigr).
+\]
+全八十四方向のJacobi微分を $J$、十六群方向を $G_*$、
+群・尺度方向を $D_0^*$、群・尺度・四パラメーター方向を $D^*$ とする。
+両認証点で $JD^*=0$ が成り立ち、厳密有理数階数と
+列ごとに分母を払った非零小行列式は次の通りである：
+\begin{equation}\label{eq:product-doubleline-constant-jordan-certificates}
+\begin{array}{c|r|r|r}
+ \text{行列}&\mathbb Q\text{ 上の階数}
+ &\omega_*\text{ の小行列式}\bmod101
+ &\iota_*\omega_*\text{ の小行列式}\bmod101\\\hline
+ J&68&75&21\\
+ G_*&15&99&15\\
+ D_0^*&16&99&60\\
+ D^*&16&67&81\\
+ \text{混合行列}&4&6&6
+\end{array}
+\end{equation}
+全接空間は十六次元であり、実際の群・尺度軌道も十六次元である。
+従って認証点は全Poisson概型の滑らかな点であり、
+その軌道閉包は唯一の通過既約成分となる。
+軌道は成分の開集合である。
+四パラメーター族の群・尺度掃引閉包は既約でこの成分を含むから、
+既約成分の極大性により同じ閉集合となる。
+これで $r=0$ や $z=0$ も含む全四パラメーター帰属を得る。
+\end{proof}
+
+\begin{proof}[相異性と単純直線のPoisson性]
+純粋三次式が零または非被約となる条件は閉じている。
+$\mathcal O_x^{\mathrm{dc},\mathrm J}$ では第一純粋式がこの条件を満たし、
+第二純粋式は一般に被約であるから、交換側と相異なる。
+次元または一般混合階数が異なる成分も一致しない。
+
+同じ十六次元・一般混合階数四の認定済み成分を比較する。
+$\mathcal D_x,\mathcal D_y$ の一般純粋式には既約二次因子がある。
+$\mathcal Y_{x,y}^{\triangle,4},\mathcal L_{x,y}^{\triangle},
+\mathcal K^\triangle$ の一般純粋式は三角形であり、
+$\mathcal Z_{x,y}^{\triangle,4}$ では一方の純粋式が恒等的に零である。
+従ってこれらとは純粋型の閉条件によって異なる。
+$\mathcal O_{x,y}^{\mathrm{dc},(2)}$ と $\mathcal T_{\mathrm{dl}}^{(3)}$ は
+一般点で全概型が非被約なので、一般点が滑らかな本成分と異なる。
+
+残る $\mathcal O_{x,y}^{\mathrm{dc}}$ との比較では、
+二重直線と別線 $2L+M$ の単純直線 $M$ がPoisson因子となるかを使う。
+この条件の閉性を次のように確認する。
+混合部分をtargetの固定八基底に沿って
+$\sum_j v_{S_j}\wedge v_{T_j}$ と展開し、
+第一純粋三次式を $A_\pi$ とする。
+二つの双対射影平面上の一次形式 $[\ell],[m]$ を加えたincidence
+\[
+ A_\pi\in\CC\ell^2m,\qquad m\wedge(mS_j)=0\quad\text{for all }j
+\]
+は閉じている。後者は各source場が直線 $m=0$ に接する条件であり、
+前者と合わせて $M\times\PP^2$ がPoisson因子であることを意味する。
+射影的な二つの旗変数を忘れる写像は固有なので、その像も閉じている。
+このincidenceは $\ell=m$ や $A_\pi=0$ も含み、境界で閉性を失わない。
+
+$\mathcal O_x^{\mathrm{dc}}$ の定義族は $A=a$、$U|_{a=0}=0$ を持つので、
+その全掃引閉包はこの閉集合に含まれる。
+一方、$\omega_*$ では $A=x_0^2x_1$ の単純因子は $m=x_1$ に限られ、
+\[
+ \{a,c\}|_{a=0}=1
+\]
+によりこの直線はPoisson因子でない。
+従って $\omega_*\notin\mathcal O_x^{\mathrm{dc}}$ である。
+交換した既存成分とは一般純粋型の順序が異なり、
+新しい交換側についても同じ議論を適用できる。
+\end{proof}
+
+\begin{proposition}[Jordan切片の $r\ne0$ 部分の全閉点]
+\label{prop:product-doubleline-constant-jordan-nonzero-branch}
+境界を $N=E_{10},M=0,v_C=(c+d,d)$ に固定する。
+この全閉点では $v_D=(p+rd,t)$ となる。
+その $r\ne0$ 部分は、六パラメーター入力
+\begin{equation}\label{eq:product-doubleline-constant-jordan-adjacent}
+\begin{split}
+ \bigl(&a,1+a(p+rd)+\tfrac{rz}{3}a^2,0,\\
+ &c+d-bp+a(w+vd)+\tfrac{rz}{3}ab,d+za,Fd^2+pd+z/2\bigr)
+\end{split}
+\end{equation}
+に正確な残余条件 $pz=z(3F+r)=0$ を課したもので尽くされる。
+従って $z\ne0$ の全点は上の新成分に帰属し、
+$z=0$ の部分は五パラメーターのPoisson族となる。
+\end{proposition}
+\begin{proof}
+全五十八係数からの一次消去は三十七変数・八十三式を与える。
+$C=(c+d,d)$ を代入し、前節と同じ非零有理数ピボットによる消去を続けると、
+十三変数・四十七式となる。
+既定の係数番号で $m_9^2,m_{12}^3,m_{47}^3$ はそれぞれ残式の非零有理数倍である。
+従って閉点ではこの三変数を零と置ける。
+再度の定数ピボット消去によって十変数・十八式となり、
+残る十変数を $(F,p,t,r,u,y,w,z,v,x)$ と命名すれば
+\[
+\begin{aligned}
+ v_D&=(p+rd,t),&
+ v_H&=(-p-t-u,-t-x),\\
+ v_P&=(uc+vd+w,xc+yd+z),&
+ B&=Fd^2-tc+d(p-t+u+y-x)+z/2,\\
+ v_L&=\left(-\frac{r(2t+3x)}6,0\right)
+\end{aligned}
+\]
+となる。また
+\[
+\begin{aligned}
+ A_0&=-2pu-2px+2tu-2tv+2rz-ux-yx+x^2,\\
+ A_1&=2px-2tu+ux+yx-x^2,\\
+ v_K&=\left(\frac{3rcx+3rd(-u+y+x)+A_0}{6},
+                  \frac{-rdx+A_1}{2}\right).
+\end{aligned}
+\]
+この十変数表示との全係数一致は、元の五十八係数から検証器が再生成する。
+三つの純冪以外の消去は商環の同型を保ち、
+純冪を零にした段階だけを閉点上の議論としている。
+
+$r\ne0$ とする。残式は $r^2x=0$ を含むので $x=0$ である。
+代入後の残式 $r(u-y)^2=0$ から $y=u$、
+続く残式 $ru=0$ から $u=y=0$、
+最後に残式 $t^2=0$ から $t=0$ を得る。
+各段階の左辺は、その時点の残式の非零有理数倍である。
+この代入で $v_K=(rz/3)\partial_c$、$L=0$ となり、
+全六係数は式\eqref{eq:product-doubleline-constant-jordan-adjacent}に一致する。
+十八式の生成するイデアルも正確に $(pz,z(3F+r))$ へ移る。
+逆に、この表示のJacobi式の非零候補は
+$az(6Fd+2rd+9p)/3$ だけなので、表示した残余条件で十分である。
+$z\ne0$ なら $p=0,F=-r/3$ であり、族 $\Omega$ を得る。
+\end{proof}
+
+\begin{remark}[帰属と尽性の境界]
+\label{rem:product-doubleline-constant-jordan-adjacent}
+式\eqref{eq:product-doubleline-constant-jordan-adjacent}の $z=0$ の別枝は
+全 $(p,r,F,v,w)$ で大域Poissonである。
+その全帰属、および一般のJordan切片の $r=0$ 部分はここでは結論していない。
+一方、定理\ref{thm:product-doubleline-constant-jordan-components}による
+族 $\Omega$ 自身の帰属は $r=0$ や $z=0$ でも成立する。
+\end{remark}
+
+\nolinkurl{check_product_doubleline_minimal_constant_exceptional.py}
+は全パラメーターの十行列式・八純粋式、大域Jacobi、Pfaffian、
+混合支持、両側の全Jacobi微分と実軌道微分を厳密に検証する。
+さらに全五十八係数からJordan切片を再生成し、
+命題\ref{prop:product-doubleline-constant-jordan-nonzero-branch}の各消去を検証する。
+\texttt{--certificates} により小行列式の行・列添字も再生成できる。

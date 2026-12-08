@@ -1,16 +1,79 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-08 / v0.50。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-08 / v0.51。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 <a id="doubleline-minimal-boundary"></a>
 
-## 次の入力：非零の最小境界の全補完
+## 次の入力：定数最小境界E10の残余
 
-零境界の全帰属は `thm:product-doubleline-zero-boundary-exhaustive` で完了した。二重直線A=aで残る最小境界は `U|a=0=N+bM`、`(N,M)=(E10,0)` または `(0,E10)` である。正則境界・独立共通核/共通像境界の全補完とは区別する。
+二重直線A=aでは、零境界の全帰属は `thm:product-doubleline-zero-boundary-exhaustive`、一次最小境界bE10の全帰属は `thm:product-doubleline-minimal-linear-completion` で完了した。残る最小境界は `U|a=0=E10`。正則境界・独立共通核/共通像境界も帰属済みである。
 
-全表示は `U=N+bM+aD+a²K+abL`、`V=C+bH+aP+abK+b²L`。D,C,H,P,K,Lの全48係数とB(c,d)の全10係数を保持し、[五境界入力](../papers/sections/product_doubleline_minimal.tex)と[共通核補完の全係数表示](../papers/sections/product_doubleline_kernel_completion.tex)を参照して全Jacobi式を作る。まず定数境界E10で線型式の核を取り、残る最高次束・Bの型・共鳴値を分岐させる。U0=0専用の六行列式・相互積零結論を、非零U0へ未検証で流用しない。
+全表示は `U=N+bM+aD+a²K+abL`、`V=C+bH+aP+abK+b²L`。D,C,H,P,K,Lの全48係数とB(c,d)の全10係数を保持する。全境界に共通する十行列式・八純粋式は[非零境界の全方程式](../papers/sections/product_doubleline_nonzero_boundary.tex)の `prop:product-doubleline-nonzero-full-equations` を正本とする。最高次束〈K,L〉の全元は冪零であるが、零境界固有の相互積零結論を未検証で流用しない。source剪断b′=b+taはN,Mを固定し、`C′=C+tN, D′=D−tM, H′=H+tM, P′=P+t(D−H)−t²M, K′=K−tL` と変換する。
+
+定数境界N=E10=∂c、M=0では、許されたtargetアフィン変換によりCは次の三型に尽くされる。原稿 `lem:product-doubleline-constant-C-normal-forms` は零・共鳴値を含めて証明している。
+
+| Cの型 | 得られた有限入力・帰属 | 残る問題 |
+|---|---|---|
+| `(c,σd)` | 全十九変数の必要十分切片。σu=(σ−1)v=(2σ−1)F3=0。σ=0,u≠0とσ=1,v≠0の全枝は帰属、σ=1/2,F3≠0の三直線型はI/IIに尽くされる | IIの全帰属、他の共鳴枝と一般σの残余 |
+| `(c,1)` | 全方程式から直接扱える平行移動型 | 全閉点分類・帰属 |
+| `(c+d,d)` | 全閉点でD=(p+rd,t)。r≠0では六変数族と条件pz=z(3F+r)=0。z≠0を新O_x^(dc,J)へ帰属 | z=0の別枝と一般r=0 |
+
+半単純型の正本は[定数境界の半単純留数](../papers/sections/product_doubleline_minimal_constant.tex)。 σ=1,v≠0では合法な平方完成の後にF0F2=jF2=0の二枝へ還元する。F2≠0は因子交換と対角化で帰属済みの定数二境界三角形型、F2=0は全パラメーターの実Poisson pencilで既存I_xへ入る。σ=1,v=0はこの完了範囲に含めない。
+
+### 完了した一次境界bE10
+
+境界を保つ合法な変換の後、全補完は六係数の二族
+
+\[
+ (a,b+ac(\alpha+rd),aQ,c,0,-cQ),\quad Q=u+vd+rd^2,
+\]
+\[
+ (a,b+aqd,0,c-bqd+a(Y+Zd),0,0)
+\]
+
+に尽くされる。全点でK=L=0、Pfaffian=0、一般Poisson階数2。全rank2の既存尽性により帰属する。任意の非定数比例境界(u+vb)E10、v≠0もsourceアフィン変換で含まれる。正規化した八変数残余イデアルの根基は `(X)+(α,u,v,r)(q,Y,Z)` であり、根基化前のイデアルや全Poisson概型を被約と結論しない。十分な証明は[一次境界の全補完](../papers/sections/product_doubleline_minimal_linear.tex)。
+
+### 半整数共鳴の二正常族と次の一点
+
+σ=1/2、F3=g≠0、第二pureが三一次式の積である場合、全解は
+
+\[
+\begin{aligned}
+ \mathsf I&=(a,1+2a(f-\kappa d),0,c+b(-2f+\kappa d)+a(x+yd),d/2,d(f-\kappa d+gd^2)),\\
+ \mathsf {II}&=(a,1-\kappa ad,0,c+\kappa bd+a(x+yd-\kappa cd/2),d(1-\kappa ad)/2,d^2(gd-2\kappa))
+\end{aligned}
+\]
+
+に尽くされ、両式はg=0へもPoisson族として延びる。Iの全五変数はE_x^nsへ帰属する。既存Θ_eとの因子交換・射影変換の全係数恒等式と、既約掃引閉包の極大性を使うので、特定の一般パラメーターだけの帰属ではない。
+
+IIの全帰属は未完。κgx≠0の全点は合法な積アフィン変換と全体尺度によりII_(1,1,1,0)へ移る。まず `(a,b,c,d)↦(a,b+pa,c+p,d)`、p=2y/(3κ)でyを消し、次に `(Aa,Bb,(B/A)c,λd)` と尺度1/Bを用い、A=κ²/g、λ=g/κ、B=A²/xとする。従って四変数族の群・尺度掃引閉包はこの一点の16次元軌道閉包となる。この一点を既存成分に帰属させれば全特殊値も閉性で帰属するが、軌道閉包自身が成分かどうかは未決である。
+
+II_(1,1,1,0)では全Jacobi微分のQQ階数65、群・尺度方向の階数16で、全接空間は19次元。これは点での厳密計算であり、新成分や一般非被約構造の認定ではない。新しいJordan滑らか成分への一般帰属をpure型だけで推測しない。
+
+次の変形計算では、ad=0を保つ六係数 `(A(a),P(a,d),0,R(a,b,c,d),S(a,d),B(d))` が便利である。全Jacobi条件は
+
+\[
+ A R_b+P R_c+A P_a-S P_d-PA'=0,\qquad
+ SB'+PS_a-BS_d-SR_b-BR_c=0
+\]
+
+となる。Rのb,cに依存しない部分はこの二式に現れない。全大域性の次数条件も保つ。A=a+εa²への変形ではCやBを固定した狭い試行族の不存在を、全Poisson変形の不存在と解釈しない。
+
+### Jordan型の新しい二成分と残余
+
+全四変数族
+
+\[
+ \Omega_{r,z,v,w}=(a,1+rad+rz a^2/3,0,c+d+a(w+vd)+rzab/3,d+za,-rd^2/3+z/2)
+\]
+
+と因子交換の掃引閉包は、相異なる16次元・一般点滑らか・mixed4・rank4の成分O_x/y^(dc,J)である。全四変数の特殊値も同じ成分に属する。成分性・旧成分との相異性は[Jordan型の証明](../papers/sections/product_doubleline_minimal_constant_exceptional.tex)、局所構造の要点は[局所ノート](product_local_geometry.md)を参照する。
+
+Jordan型のr≠0の全閉点では、上の族のacを`1+a(p+rd)+rz a²/3`、bcを`c+d−bp+a(w+vd)+rzab/3`、Bを`Fd²+pd+z/2`に置き換え、条件 `pz=z(3F+r)=0` を課す。z≠0ならΩとなる。z=0は全(p,r,F,v,w)でPoissonとなる別枝で、全帰属は未決。さらに一般Jordan切片のr=0も残る。全十変数・十八残式を再生成する最小入力は `check_product_doubleline_minimal_constant_exceptional.py` にあり、探索時の保存済み出力を必要としない。
+
+このz=0別枝のPfaffianは `d(−1+(F−r)ad)` で、全値で一般rank4、mixedは高々3である。Fp≠0で第二pureは被約共点三直線となる。点(p,r,F,v,w)=(1,2,3,5,7)では全JacobiのQQ階数65、群・尺度・五変数族の微分階数17、mixed3を厳密に計算した。これは未帰属点の計算的観察であり、新成分や局所環の認定ではない。再現は上の六係数にz=0を入れ、`regular.dictionary` で大域係数へ移し、`engine.derivative_matrix` と `engine.parameter_matrix` を作ってQQ階数を取る。これらは同checkerの共通依存として利用できる。
 
 <a id="doubleline-highest"></a>
 
@@ -168,7 +231,7 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 
 両族のG×C*掃引閉包は16次元成分Z_x^(△,3)、Z_x^(△,4)であり、因子交換で四成分となる。一般mixed階数は3・4、一般Poisson階数は4、一般点は全Poisson概型で滑らか。u=v=3,t=1では全J68、群14、実族16。第一pureはt≠0で三角形、第二pureは族全体で零。相異性は一般mixed階数、一般rank、pure零の側を用いて既存同次元成分と比較している。t=0が残余ρ、χそのものなので帰属は実際の閉包による。個々の境界点の全局所環は別の問題である。一般退化因子には既約な双次数(2,1)因子があり、sourceの一点上のP²に沿って特異となる。指定点の局所最低次項が二重一次式なので、自己交叉を許す正規交叉でもない。純粋曲線が三角形であることと全Pfaffian因子の正規交叉性を区別する。
 
-最小境界E10/bE10の全補完、下記の三角形R,S共存、[P0の非Lie支持](product_pure_zero.md#general-support)も未完の入力として保持する。
+定数最小境界E10の残余、下記の三角形R,S共存、[P0の非Lie支持](product_pure_zero.md#general-support)も未完の入力として保持する。
 
 <a id="triangle-next"></a>
 
@@ -197,7 +260,7 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 | 対象 | 完了した範囲 | 次に保持すべき入力 |
 |---|---|---|
 | 三角形 A=ab | 全対数、全一境界、定数二境界、S=0またはR=0の全片側アフィン切片。最小Qの全gradingを含む | R,Sがともに非零の順序付き四係数、さらに無限遠も非対数的な一般三境界 |
-| 二重直線 A=a | 正則冪零正常化の開閉切片、独立共通核・共通像の全補完、零境界の最高次零・比例最高次L≠0 | 定数最小 E10、一次最小 bE10の全補完 |
+| 二重直線 A=a | 正則冪零正常化の開閉切片、独立共通核・共通像、最高次を含む零境界、一次最小bE10の全補完 | 定数最小E10の未帰属枝 |
 | 零境界 U0=0 | 最高次を含め全閉点を帰属 | 固定零境界部分概型の準素分解は別の問題 |
 | 共点・三重直線 | 一般二重成分N^ham/N^dlと利用可能な帰属 | この純粋型全体の尽性。rank2で用いた外積条件をrank4へ流用しない |
 
@@ -291,7 +354,7 @@ Q_x^△の代表はχ=(2ab,2ac+bc²−2cd,4ad+bcd−2d²,−2bc−2c²+2d,−bd�
 
 A=a、U0=M2+bM4が正則冪零を含まない場合、定数target共役とsourceのb平行移動により、0、E10、bE10、E10+bE12、E10+bE20の五入力に還元される。定数・一次の順序を保ち、抽象GL2変更で入れ替えない。U0=0は単純境界a=0の対数性であり、二重境界を含む全対数性と同一視しない。
 
-共通核入力E10+bE20を持つ閉じた六パラメーター族を構成し、代表varpi*=(a,1,b+3ac,c,d+4a,2−2c²)で全Jacobi67・実族群尺度17、交換側も同じ階数を認証した。minorはx側10/15、y側28/83、mixed4のminorは3である。掃引閉包I_xと交換I_yは相異なる17次元成分・一般点滑らかであり、一般pureは二重直線＋別線と被約共点三直線。全族のPfaffianのd係数が−1なので全パラメーターで一般rank4である。N_x^dl/N_y^dlとは一般混合階数4と2によって異なり、他の17次元成分との相異性には一般pure型・混合階数・横断局所環を併用する。全六パラメーター式・完全な証明は [二重直線最小境界](../papers/sections/product_doubleline_minimal.tex)、再現は check_product_doubleline_minimal.py。共通核入力の全補完は次の五族で完了した。共通像と最高次を含む零境界も全帰属済みであり、未完なのはE10、bE10の全補完である。
+共通核入力E10+bE20を持つ閉じた六パラメーター族を構成し、代表varpi*=(a,1,b+3ac,c,d+4a,2−2c²)で全Jacobi67・実族群尺度17、交換側も同じ階数を認証した。minorはx側10/15、y側28/83、mixed4のminorは3である。掃引閉包I_xと交換I_yは相異なる17次元成分・一般点滑らかであり、一般pureは二重直線＋別線と被約共点三直線。全族のPfaffianのd係数が−1なので全パラメーターで一般rank4である。N_x^dl/N_y^dlとは一般混合階数4と2によって異なり、他の17次元成分との相異性には一般pure型・混合階数・横断局所環を併用する。全六パラメーター式・完全な証明は [二重直線最小境界](../papers/sections/product_doubleline_minimal.tex)、再現は check_product_doubleline_minimal.py。共通核入力の全補完は次の五族で完了した。共通像と最高次を含む零境界も全帰属済みであり、bE10も全rank2へ帰属した。定数E10の残余が未完である。
 
 ## 共通核の全補完と共点三直線の十八次元成分
 
@@ -356,7 +419,7 @@ A=B=1の全64混合Jacobiは160式であり、1138単項式の係数行列はQQ�
 
 ## 零境界の全半単純アフィン切片
 
-A=a、U0=0、M6=M7=0でD=M0半単純（零行列を含む）なら、全閉点は認定済み成分へ帰属する（thm:product-doubleline-log-all-semisimple）。平坦性[D,C]=H、[D,H]=[D,P]=0からH=0となる。正則ならC/PはCartan、残余JacobiでPとDが比例し、source剪断とY_e=(1+eb)∂bの実三角形変形によりS∪Z_TT∪Z_TCへ入る。非正則非零ではD=λc∂c、B=cq(d)、C/Pのd成分をf/gとしてfq′−qf′=0、qg′−gq′=λgへ還元する。g=0は同じ三角形変形、g≠0はqの判別式λ²≠0からBをρcdへ移し、g定数またはg∝d²という全一境界三角形型へ帰着する。D=0ではU=0,V=C+aP、L_CB=L_PB=0だが[C,P]=0は一般に不要。可換ならsource共通像二平面とpureを同時Cartan変形し、非可換の場合はBの曲線型で分ける。B=0、被約既約、滑らかな二次曲線＋直線は既存全帰属を用い、三角形／相異なる共点三線の安定化は可換、三重線はN^ham、二重線＋別線はN^dlに入る。全十B係数・零係数・共鳴を保持する。非半単純Dの全三型も下記の定理で帰属済みであり、残る最高次入力はL=0、最小非零K、PがKと非比例の場合である。[正則の場合](../papers/sections/product_doubleline_log_affine.tex)・[全半単純の場合](../papers/sections/product_doubleline_log_semisimple.tex)、再現は check_product_doubleline_log_affine.py と check_product_doubleline_log_semisimple.py。
+A=a、U0=0、M6=M7=0でD=M0半単純（零行列を含む）なら、全閉点は認定済み成分へ帰属する（thm:product-doubleline-log-all-semisimple）。平坦性[D,C]=H、[D,H]=[D,P]=0からH=0となる。正則ならC/PはCartan、残余JacobiでPとDが比例し、source剪断とY_e=(1+eb)∂bの実三角形変形によりS∪Z_TT∪Z_TCへ入る。非正則非零ではD=λc∂c、B=cq(d)、C/Pのd成分をf/gとしてfq′−qf′=0、qg′−gq′=λgへ還元する。g=0は同じ三角形変形、g≠0はqの判別式λ²≠0からBをρcdへ移し、g定数またはg∝d²という全一境界三角形型へ帰着する。D=0ではU=0,V=C+aP、L_CB=L_PB=0だが[C,P]=0は一般に不要。可換ならsource共通像二平面とpureを同時Cartan変形し、非可換の場合はBの曲線型で分ける。B=0、被約既約、滑らかな二次曲線＋直線は既存全帰属を用い、三角形／相異なる共点三線の安定化は可換、三重線はN^ham、二重線＋別線はN^dlに入る。全十B係数・零係数・共鳴を保持する。非半単純Dの全三型も下記の定理で帰属済みであり、最高次を含む零境界の全補完も上記の有限還元と帰属で完了している。[正則の場合](../papers/sections/product_doubleline_log_affine.tex)・[全半単純の場合](../papers/sections/product_doubleline_log_semisimple.tex)、再現は check_product_doubleline_log_affine.py と check_product_doubleline_log_semisimple.py。
 
 
 <a id="doubleline-minimal-residue"></a>
@@ -433,4 +496,4 @@ Q_x^(3)はΛ_(h,e)=(a+ea²,0,a,1+c+ac,b−d+a(1+hc),−c)の群・尺度掃引�
 
 Pfaffianの分離性は帰属判定の障害として有効である。E^tr/E^dl族とQ^(4)族では両因子に関して分離する閉条件が成立するが、Λの一般Pfaffianはa(1+(1−e)ac)で分離しない。従って重根型の近さだけでこれらを同じ成分へ帰属させることはできない。
 
-固定切片の冪零構造、各共鳴族のε=0境界自身の全局所環、C^tr境界の全局所環は別の課題である。全成分の下界は96で、全体の尽性と文献上の新規性は未確定。次の非零最小境界入力は[本ノート冒頭](#doubleline-minimal-boundary)へ戻る。
+固定切片の冪零構造、各共鳴族のε=0境界自身の全局所環、C^tr境界の全局所環は別の課題である。全成分の下界は98で、全体の尽性と文献上の新規性は未確定。次の非零最小境界入力は[本ノート冒頭](#doubleline-minimal-boundary)へ戻る。

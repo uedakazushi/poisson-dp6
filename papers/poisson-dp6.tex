@@ -1,4 +1,4 @@
-% 2026-12-08 / v0.50. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-08 / v0.51. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月8日 \quad v0.50（研究草稿）}
+\date{2026年12月8日 \quad v0.51（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -38,14 +38,14 @@
 次数6曲面のPoisson概型と、三重積・旗三様体の滑らかな曲面切断に対する延長も扱う。
 
 四次元積 $\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を用い、
-少なくとも九十六の相異なる被約既約成分を認定する。
-一般階数二の成分は正確に八つであり、既知の一般階数四成分は八十八である。
+少なくとも九十八の相異なる被約既約成分を認定する。
+一般階数二の成分は正確に八つであり、既知の一般階数四成分は九十である。
 十六成分に沿う一般完備局所環は一変数の平方零方向を持つ二重構造となり、
 二成分は横断環 $\CC[[z,w]]/(z,w)^2$、
 さらに二成分は横断環 $\CC[[z,w]]/(z^2,w^2)$ を持つ。
 これらは長さ三と四であり、前者は非完全交叉、後者は完全交叉である。
 また一成分は横断環 $\CC[[\zeta]]/(\zeta^3)$ を持つ。
-他の七十五成分の一般点は滑らかである。特殊点では通常交叉、二次の接触、
+他の七十七成分の一般点は滑らかである。特殊点では通常交叉、二次の接触、
 および一般点が滑らかな三成分の交叉における非零平方零元を記述する。
 
 全階数二構造と、少なくとも一方の純粋零曲線が被約既約三次、
@@ -53,12 +53,15 @@
 三角形では交差係数が片側だけのアフィン二境界切片を、非半単純なgradingも含めて尽くす。
 一方の純粋係数が零で他方が三角形となる十六次元の四成分を構成する。
 二重直線の零境界では、最高次係数と第二純粋係数を全て保持して全閉点を帰属させる。
-最高次束の相互積零性と有限正常形、正則一次係数の全例外枝を用い、
+零境界では最高次束の相互積零性と有限正常形、正則一次係数の全例外枝を用い、
 零係数・共鳴値を除外しない。
 この解析から、十六次元の一変数三重成分、十六次元の二重開軌道の交換対、
 および両純粋曲線が共点三直線となる十七次元の滑らかな交換不変成分を構成する。
 非分離Pfaffianを持つ十七次元の一般二重成分と、
 二重直線／共点三直線型の滑らかな十六次元開軌道成分も含む。
+非零最小一次境界の全補完は二つの正常族に尽くされ、全て一般階数二となる。
+定数最小境界のJordan型からは、単純境界がPoisson因子とならない
+十六次元の滑らかな開軌道の交換対を構成する。
 最小冪零留数に伴う共鳴からは、上記の長さ三・四の十七次元成分を構成する。
 純混合階数六で片側の支持が最大放物部分代数となる全構造は、モノポール成分へ帰属する。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ零または三一次式の積である。
@@ -89,15 +92,15 @@ Fujitaによる分類とKuznetsov--Prokhorovの定理
 
 \subsection{中心結果と証明済みの範囲}
 \label{sec:introduction-results}
-四次元積について、系\ref{cor:product-components}は少なくとも九十六の相異なる既約成分を与える。
+四次元積について、系\ref{cor:product-components}は少なくとも九十八の相異なる既約成分を与える。
 次元別の個数は次の通りである。
 \[
 \begin{array}{c|rrrrrrr}
  \text{アフィン次元}&22&20&19&18&17&16&15\\\hline
- \text{認定済み成分数}&2&3&8&4&30&46&3
+ \text{認定済み成分数}&2&3&8&4&30&48&3
 \end{array}
 \]
-一般階数二の成分は正確に八つであり、他の既知八十八成分の一般階数は四である
+一般階数二の成分は正確に八つであり、他の既知九十成分の一般階数は四である
 （系\ref{cor:product-eight-ranktwo-components}）。
 十六成分の一般完備局所環は
 $\CC[[t_1,\ldots,t_d,z]]/(z^2)$ となり、$d=22,19,16,15$ に各二成分、$d=17$ に八成分ある。
@@ -120,7 +123,7 @@ $\mathcal Q_x^{(4)},\mathcal Q_y^{(4)}$ の一般完備局所環はそれぞれ
 である（定理\ref{thm:product-doubleline-regular-p-B-triple-component}）。
 横断環は長さ三・埋込み次元一のGorenstein環であり、
 $\mathcal Q^{(3)}$ の横断環とは異なる。
-他の七十五成分は全Poisson概型の一般点で滑らかである。
+他の七十七成分は全Poisson概型の一般点で滑らかである。
 混合階数は $\mathfrak{sl}_3\otimes\mathfrak{sl}_3$ の係数行列の階数であり、
 多様体上の点ごとのPoisson階数とは異なる。
 
@@ -129,7 +132,7 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 （定理\ref{thm:product-integral-pure-exhaustive}、\ref{thm:product-conic-line-pure-exhaustive}）。
 従って未知点があれば、その一般階数は四であり、両純粋三次式はそれぞれ
 零または三つの一次式の積に限られる。重複因子も許す。
-九十六は成分数の下界であり、総数の予想として固定しない。
+九十八は成分数の下界であり、総数の予想として固定しない。
 
 この残余範囲では、三角形の全対数型・全一境界型・定数二境界切片、
 さらに交差係数が片側だけのアフィン二境界切片全体を帰属させる
@@ -138,6 +141,20 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 二重直線では正則冪零正常化、最小共通核・共通像入力の全補完、
 および最高次係数を含む零境界の全閉点を帰属させる
 （定理\ref{thm:product-doubleline-zero-boundary-exhaustive}）。
+非零最小一次境界 $bE_{10}$ の全補完も
+定理\ref{thm:product-doubleline-minimal-linear-completion}で尽くし、全て一般階数二となる。
+任意の境界を保つ必要十分式と最高次束の冪零性は
+命題\ref{prop:product-doubleline-nonzero-full-equations}と
+補題\ref{lem:product-doubleline-nonzero-highest-pencil}に記述する。
+定数最小境界 $E_{10}$ のJordan留数からは、
+定理\ref{thm:product-doubleline-constant-jordan-components}により
+十六次元の滑らかな開軌道対 $\mathcal O_{x,y}^{\mathrm{dc},\mathrm J}$ を得る。
+二重直線型の単純因子のPoisson性が、同じ純粋型の旧開軌道対との相異性を与える。
+半単純留数の全十九変数切片では、零固有値と重複固有値の非零純粋項の枝を帰属させ、
+半整数共鳴の三直線型を二正常族へ還元する。
+第一族は既存の $\mathcal E_x^{\mathrm{ns}}$ に属し、
+第二族の掃引閉包は一つの十六次元軌道閉包に等しいが、その帰属は未完である
+（\S\ref{sec:product-doubleline-minimal-constant}）。
 最小冪零留数では非零横断係数、$\nu=0,T=0$、および非零 $T$ の全共鳴枝を含む。
 最後の四入力のうち、非零 $F$ の二入力はともに $\mathcal Q_x^{(3)}$、
 $F=0$ で $T$ が非零定数の入力は $\mathcal Q_x^{(4)}$、
@@ -468,7 +485,7 @@ $u,v$は非零なので両条件はそれぞれ$[A,u]=0$と$[B,v]=0$に同値。
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の九十六成分が全てかを判定する。
+系\ref{cor:product-components}の九十八成分が全てかを判定する。
 SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
 全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
 さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
@@ -561,7 +578,18 @@ $L=0$ の半単純一次係数と垂直最小一次係数も全帰属し、水�
 系\ref{cor:product-doubleline-regular-p-exhaustive}で帰属させた。
 これらを合わせた定理\ref{thm:product-doubleline-zero-boundary-exhaustive}により、
 最高次を含む零境界の全閉点は帰属済みである。
-ここでの最高次束と、定数・一次の最小境界束 $E_{10},bE_{10}$ の全補完は別の課題である。
+非零最小一次境界 $bE_{10}$ の全補完は、
+定理\ref{thm:product-doubleline-minimal-linear-completion}により
+最高次 $K=L=0$ を持つ二正常族へ移り、全て一般階数二で帰属済みである。
+残る定数最小境界 $E_{10}$ は、半単純・平行移動・Jordanの三つの留数型へ還元する。
+半単純型の $\sigma=0,u\ne0$ および $\sigma=1,v\ne0$ は全帰属し、
+$\sigma=1/2,F_3\ne0$ の三直線型は二正常族で尽くされる。
+第一族は $\mathcal E_x^{\mathrm{ns}}$ へ帰属し、第二族の帰属は
+一点 $\mathsf {II}_{1,1,1,0}$ へ還元されるが未完である。
+Jordan型の $r\ne0$ は $pz=z(3F+r)=0$ の二枝に還元し、
+$z\ne0$ から滑らかな十六次元開軌道の交換対を得た。
+$z=0$ の別枝、一般の $r=0$、半単純型の残余と平行移動型を含む
+定数最小境界全体の尽性は未完である。
 三角形の最小定数境界は、定理\ref{thm:product-triangle-minimal-affine-exhaustive}により
 非対角の重複固有値と非半単純gradingを含む全閉点が帰属している。
 純混合階数四では、定理\ref{thm:product-puremixed-one-sided-affine-support}の

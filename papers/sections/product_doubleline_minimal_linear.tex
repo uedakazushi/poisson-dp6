@@ -1,0 +1,195 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.51. 非零最小一次境界の全補完と階数二への帰着。
+\subsection{非零最小一次境界の全補完は階数二である}
+\label{sec:product-doubleline-minimal-linear}
+
+五入力命題\ref{prop:product-doubleline-minimal-five-inputs}の
+$U|_{a=0}=bE_{10}$ を扱う。$N=E_{10}$ とし、
+第一純粋係数 $A=a$、第二純粋係数 $B(c,d)$ は次数三以下の全多項式とする。
+混合成分の全表示は
+\begin{equation}\label{eq:product-doubleline-minimal-linear-full}
+ U=bN+aD+a^2K+abL,\qquad
+ V=C+bH+aP+abK+b^2L
+\end{equation}
+であり、六行列は全て $\mathfrak{sl}_3$ に属する。
+最高次 $K,L$ を零とは仮定しない。
+
+\begin{theorem}[最小一次境界の二正常族と全帰属]
+\label{thm:product-doubleline-minimal-linear-completion}
+式\eqref{eq:product-doubleline-minimal-linear-full}から得られる全ての
+Poisson閉点は、第一純粋係数 $a$ と境界 $bE_{10}$ を保つ
+両因子のアフィン射影変換により、次の二族のいずれかへ移る。
+六係数の順序は $(ab,ac,ad,bc,bd,cd)$ とする。
+\begin{equation}\label{eq:product-doubleline-minimal-linear-two-families}
+\begin{aligned}
+ \mathsf I_{\alpha,u,v,r}
+   &=\bigl(a,\ b+ac(\alpha+rd),\ aQ(d),\ c,\ 0,\ -cQ(d)\bigr),
+       &Q(d)&=u+vd+rd^2,\\
+ \mathsf{II}_{q,Y,Z}
+   &=\bigl(a,\ b+aqd,\ 0,\ c-bqd+a(Y+Zd),\ 0,\ 0\bigr).
+\end{aligned}
+\end{equation}
+表示された全パラメーターは任意であり、各族は全域で大域Poissonである。
+元の全補完においても $K=L=0$ が成り立つ。
+全ての閉点の一般Poisson階数は二であり、
+系\ref{cor:product-all-ranktwo-membership}の認定済み成分へ帰属する。
+この境界から新しい一般階数四成分は生じない。
+\end{theorem}
+
+\begin{proof}[全係数からの正常化]
+行列 $M$ の射影場を $v_M$ と書き、場の二成分の外積を
+二次元の体積場に関する係数として読む。
+本稿の行列表示では $[v_M,v_T]=-v_{[M,T]}$ である。
+$\mathcal L_vB=v(B)-B\operatorname{div}(v)$ と置く。
+全Jacobi方程式の係数を取ると、まず
+\[
+ [C,N]=N,\qquad [H,N]=[L,N]=0,\qquad [D,C]=H,
+ \qquad v_C\wedge v_N=0
+\]
+となる。$v_N=\partial_c$ なので、最初と最後の式により
+\[
+ v_C=(c+\xi+\eta d)\partial_c
+\]
+で尽くされる。targetの変換
+$c'=c+\xi+\eta d,\ d'=d$ は $N$ を保ち、$C$ を
+$v_C=c\partial_c$ にする。これは全ての $\xi,\eta$ で可逆である。
+
+$[D,C]=H$ と $[H,N]=0$ を全射影場について解くと
+\[
+ \begin{aligned}
+  v_D&=(p+\alpha c+qd+rcd)\partial_c+Q(d)\partial_d,\\
+  v_H&=-(p+qd)\partial_c,\qquad Q(d)=u+vd+rd^2
+ \end{aligned}
+\]
+となる。さらにJacobiの二つの係数式
+\[
+ \mathcal L_{v_N}B+v_N\wedge(v_D-v_H)=0,\qquad
+ \mathcal L_{v_C}B+v_C\wedge v_H=0
+\]
+は順に $B_c=-Q$、$cB_c-B=0$ を与えるので、$B=-cQ$ である。
+第二純粋係数の他の単項式を最初から捨てたものではない。
+
+source剪断 $b'=b+pa,\ a'=a$ の作用は
+\begin{equation}\label{eq:product-doubleline-minimal-linear-source-shear}
+ \begin{gathered}
+ D'=D-pN,\qquad H'=H+pN,\qquad
+ P'=P+p(D-H)-p^2N,\qquad K'=K-pL,\\
+ C'=C,\qquad L'=L.
+ \end{gathered}
+\end{equation}
+従って $p=0$ とできる。以下では
+\begin{equation}\label{eq:product-doubleline-minimal-linear-low}
+ v_C=c\partial_c,\quad
+ v_D=(c(\alpha+rd)+qd)\partial_c+Q\partial_d,\quad
+ v_H=-qd\partial_c,\quad B=-cQ
+\end{equation}
+を用いる。ここまでにパラメーターによる除算はない。
+\end{proof}
+
+\begin{proof}[最高次を含む残余の決定]
+以後、場を二成分の組で書く。
+全Jacobi方程式は特に次の純粋適合式を含む。
+\begin{equation}\label{eq:product-doubleline-minimal-linear-pure}
+\begin{aligned}
+ 0&=\mathcal L_{v_D}B+v_P\wedge v_N+v_C\wedge v_L,\\
+ 0&=\mathcal L_{v_H}B+v_N\wedge v_P+2v_C\wedge v_L,\\
+ 0&=\mathcal L_{v_L}B+v_N\wedge v_K+v_H\wedge v_L,\\
+ 0&=\mathcal L_{v_P}B+(v_D-v_H)\wedge v_P+v_C\wedge v_K.
+\end{aligned}
+\end{equation}
+最初の二式の和は $3c(v_L)_d=0$ である。
+$[L,N]=0$ も使うと $v_L=(\ell(d),0)$、$\deg\ell\le1$ となり、
+第一式は $(v_P)_d=-qdQ$ を与える。
+$P$ が射影場であることから
+\begin{equation}\label{eq:product-doubleline-minimal-linear-P}
+ qr=0,\qquad
+ v_P=\bigl(Xc+Y+Zd-qvcd,\ -qdQ\bigr)
+\end{equation}
+となる。平坦式
+\[
+ [N,P]+[D,H]+[L,C]=2L
+\]
+を代入すれば
+\begin{equation}\label{eq:product-doubleline-minimal-linear-L}
+ 3\ell(d)=qu-X+q(2v-\alpha)d
+\end{equation}
+を得る。式\eqref{eq:product-doubleline-minimal-linear-pure}の第三式は
+\begin{equation}\label{eq:product-doubleline-minimal-linear-Kd}
+ (v_K)_d=\ell(d)Q(d)
+\end{equation}
+である。
+
+最後の純粋適合式の $c^0$ 係数は正確に
+\begin{equation}\label{eq:product-doubleline-minimal-linear-key-product}
+ -2Q(d)\bigl(Y+Zd+q^2d^2\bigr)=0
+\end{equation}
+となる。まず $Q\ne0$ とする。$\CC[d]$ が整域なので
+$q=Y=Z=0$、従って $P=XC$ である。
+$[D,C]=H=0$ と、もう一つの平坦式
+\[
+ [D,P]+[K,C]=2K
+\]
+から $[K,C]=2K$ を得る。
+$C$ の行列は $\operatorname{diag}(-1,2,-1)/3$ であり、
+$\operatorname{ad}_C$ の固有値は $0,1,-1$ だけなので $K=0$ である。
+式\eqref{eq:product-doubleline-minimal-linear-Kd}から $\ell=0$、
+式\eqref{eq:product-doubleline-minimal-linear-L}から $X=0$ となる。
+これが第一族である。$Q$ の次数、重根の有無、個々の係数の零値を制限していない。
+
+次に $Q=0$、すなわち $u=v=r=0$ とする。
+既に $C,D,H,P,K,L$ の全ての $\partial_d$ 係数は零であるから、
+この場合のPfaffianは直ちに零となる。
+全補完の正常形も決めるため、残る平坦式を使う。
+$K$ の全射影場は $v_K=(k_0+k_1c+k_2d,0)$ と書ける。
+\[
+ [N,K]+[D,L]+[L,H]=0
+\]
+の定数項と $d$ 係数は
+$k_1=-\alpha X/3$、$\alpha^2q=0$ を与える。
+閉点上では $\alpha q=0$ である。
+$[D,P]+[K,C]=2K$ は
+\[
+ k_1=0,\qquad k_0=\alpha Y/3,\qquad
+ k_2=(\alpha Z-qX)/3
+\]
+を与え、特に $\alpha X=0$ となる。
+最後に
+\[
+ [D,K]+[K,H]+[L,P]=0
+\]
+の定数項と $d$ 係数から
+\[
+ X^2+\alpha^2Y=0,\qquad \alpha^2Z=0
+\]
+を得る。第一式に $X$ を掛けると $X^3=0$ なので、閉点上では
+$X=0$、$\alpha Y=\alpha Z=0$ となる。
+従って $K=L=0$ であり、$\alpha\ne0$ の場合は $q=Y=Z=0$ で第一族、
+$\alpha=0$ の場合は第二族となる。両方の零値も含まれている。
+
+二つの族を全Jacobiへ直接代入すると、全パラメーターで恒等的に零となる。
+表示は大域射影場と全域の純粋三次式から作られている。
+両族ともPfaffianは零であり、第一純粋係数 $a$ は非零なので一般階数は正確に二である。
+また正常化に用いたtarget共役と式\eqref{eq:product-doubleline-minimal-linear-source-shear}
+は、正常化後の $K=L=0$ から元の $K=L=0$ を復元する。
+系\ref{cor:product-all-ranktwo-membership}により全閉点が帰属する。
+\end{proof}
+
+\paragraph{固定切片と検証範囲。}
+$C=c\partial_c$ と $p=0$ の正常化後、全方程式の定数係数による消去は
+八変数 $(\alpha,u,v,r,q,X,Y,Z)$ に帰着する。
+その残余イデアルを $I$ とすれば、上の閉点分類は
+\begin{equation}\label{eq:product-doubleline-minimal-linear-radical}
+ \sqrt I=(X)+(\alpha,u,v,r)(q,Y,Z)
+\end{equation}
+を与える。これは四次元アフィン空間と三次元アフィン空間の和である。
+この固定切片の二部分を全Poisson概型の新しい既約成分とは呼ばず、
+$I$ 自身の根基性も主張しない。
+
+\nolinkurl{check_product_doubleline_minimal_linear.py} は、全五十八係数から
+百六十六係数式を作り、一次消去で二十七変数・五十一式を得る。
+正常化後は十六変数・三十八式から、定数係数による多項式消去で
+八変数・二十九式となる。
+全Jacobiと本節で使った構造式の普遍的一致、合法な正常化、
+残余イデアルの分岐に使える十一の厳密な帰結、二族の大域性と全Jacobi、
+$K=L=0$ とPfaffian零を独立に検証する。
+これは閉点の尽性と帰属の証明であり、形式証明器による確認ではない。

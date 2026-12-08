@@ -1,0 +1,434 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.51. 定数最小境界の半単純留数と三つの共鳴値。
+\subsection{定数最小境界の半単純留数と三つの共鳴値}
+\label{sec:product-doubleline-minimal-constant}
+
+境界を $N=E_{10},M=0$ に固定する。
+補題\ref{lem:product-doubleline-constant-C-normal-forms}の三つの留数型のうち、
+本節では $v_C=(c,\sigma d)$、$\sigma\in\CC$ を扱う。
+最高次 $K,L$ と第二純粋係数を残して全入力を縮約した後、
+三つの共鳴値における非零純粋項の枝を分類する。
+定数最小境界全体の帰属を主張するものではない。
+
+\begin{proposition}[半単純留数の全係数切片]
+\label{prop:product-doubleline-constant-semisimple-slice}
+$N=E_{10},M=0,v_C=(c,\sigma d)$ を満たす全Poisson閉点は、
+以下の十九パラメーター表示で尽くされる：
+\[
+ (\sigma,p,q,r,u,t,v,w,h,k,j,x,y,z,\ell,F_0,F_1,F_2,F_3).
+\]
+表示のパラメーターには、下記の全残余式を課す。
+まず
+\begin{equation}\label{eq:product-doubleline-constant-semisimple-DHP}
+\begin{aligned}
+ v_D&=(p+qc+rd+ucd,\ t+vc+wd+ud^2),\\
+ v_H&=(h+kd,j),\qquad v_C=(c,\sigma d),\\
+ v_P&=\bigl(x-(p+h)c+yd+((\sigma-1)r-k)cd,\\
+ &\hspace{11mm}(\sigma+1)F_0-(j+\sigma t)c
+                  +(F_1+\sigma h)d+((\sigma-1)r-k)d^2\bigr),\\
+ B&=F_0+F_1d+F_2d^2+F_3d^3-tc-\frac v2c^2-wcd-ucd^2
+\end{aligned}
+\end{equation}
+と置き、補助係数を
+\begin{equation}\label{eq:product-doubleline-constant-semisimple-auxiliary}
+\begin{aligned}
+ \ell_0&=\frac{2qh+3jr-3kt+(2\sigma-1)tr+yv-(\sigma+1)F_0u}{6},\\
+ k_0&=\frac{(\sigma+1)F_0r+qx+p(p+h)-ty}{3},\\
+ k_1&=\frac{(\sigma+1)F_0u-jr+kt+(1-2\sigma)tr-yv}{2},\\
+ k_4&=(q-w)k+hu+(\sigma-3)\ell,\\
+ k_d&=(\sigma+1)F_0u+\frac{jr}{2}+kt+
+                      \left(1-\frac\sigma2\right)tr+\frac{yv}{2}
+\end{aligned}
+\end{equation}
+で定める。残る最高次係数は
+\begin{equation}\label{eq:product-doubleline-constant-semisimple-KL}
+\begin{aligned}
+ v_L&=(\ell_0+\ell d,0),\\
+ v_K&=\bigl(k_0+k_1c+zd+juc^2+k_4cd,\\
+ &\hspace{11mm}ht-F_1j+\tfrac v2(p-F_1)c+k_dd+jucd+k_4d^2\bigr)
+\end{aligned}
+\end{equation}
+である。
+全残余条件は、この表示を
+式\eqref{eq:product-doubleline-nonzero-full-flat}と
+\eqref{eq:product-doubleline-nonzero-full-pure}へ代入した条件に必要十分である。
+従って大きな展開を行わず、十行列式と八純粋式のまま再利用できる。
+特に、全残余条件は
+\begin{equation}\label{eq:product-doubleline-constant-semisimple-weights}
+ \sigma u=0,\qquad (\sigma-1)v=0,\qquad(2\sigma-1)F_3=0
+\end{equation}
+を含む。この三式だけをPoisson条件の代用にしてはならない。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:product-doubleline-nonzero-full-ansatz}の全五十八係数から始める。
+命題\ref{prop:product-doubleline-nonzero-full-equations}の四Jacobi多項式を
+$a,b,c,d$ の係数へ展開すると百六十六式を得る。
+\S\ref{sec:product-doubleline-regular}と同じ行列基底・変数順序で、
+有理数上の行操作によって一次式を取り出し、定数ピボットで消去する。
+$N=E_{10},M=0$ の全切片は三十七変数・八十三式となる。
+さらに $C=(c,\sigma d)$ と固定した後の一次消去は
+三十一変数・七十七式を与える。
+
+非零有理数を係数とする $az+P=0$ だけを用いて多項式消去し、
+一次消去と交互に反復すると、十九変数・六十五式を得る。
+全ての除算は非零有理数だけによるので、$\sigma$ その他の共鳴値を除外していない。
+残る変数を表示の名前へ線型に置き換えると、全六係数が
+式\eqref{eq:product-doubleline-constant-semisimple-DHP}--
+\eqref{eq:product-doubleline-constant-semisimple-KL}に恒等的に一致する。
+各段階は商環を保つ消去であり、元の全Jacobi条件との同値性を保つ。
+従って表示へ十行列・八純粋条件を代入すれば必要十分な残余系となる。
+式\eqref{eq:product-doubleline-constant-semisimple-weights}の各左辺は、
+六十五残式の一つの非零有理数倍である。
+
+対応する検証器は全開始式からこの消去を再生成し、
+十九変数表示との全係数一致、およびコンパクトな十行列・八純粋条件と
+四Jacobi多項式との恒等的一致を確認する。
+最高次係数や純粋係数を先に零と置いた分類ではない。
+\end{proof}
+
+共鳴値の区別をまとめると次の通りである。
+各行には上の全残余条件も課す。
+\[
+\begin{array}{c|c|l}
+ \sigma&\text{強制される零係数}&B\\\hline
+ 0&v=F_3=0&F_0+F_1d+F_2d^2-c(t+wd+ud^2)\\
+ 1/2&u=v=0&F_0+F_1d+F_2d^2+F_3d^3-c(t+wd)\\
+ 1&u=F_3=0&F_0+F_1d+F_2d^2-tc-vc^2/2-wcd\\
+ \sigma\notin\{0,1/2,1\}&u=v=F_3=0&F_0+F_1d+F_2d^2-c(t+wd)
+\end{array}
+\]
+
+\begin{theorem}[零固有値で三次交差項が非零となる全枝]
+\label{thm:product-doubleline-constant-zero-resonance}
+上の切片で $\sigma=0,u\ne0$ とする。
+この全てのPoisson閉点は、既認定成分の有限和に属する。
+第二純粋式の同次化が三一次式の積である場合、
+許された両因子の自己同型によって六係数は
+\begin{equation}\label{eq:product-doubleline-constant-zero-ranktwo-family}
+ \bigl(a,\ 1+ac(q+ud),\ aG(d),\ c,\ 0,\ -cG(d)\bigr),
+ \qquad G(d)=t+wd+ud^2
+\end{equation}
+となる。この族は全 $q,t,w,u$ で大域Poissonであり、一般Poisson階数は二である。
+\end{theorem}
+\begin{proof}
+$F=F_0+F_1d+F_2d^2$ と置くと $B=F-cG$ である。
+$u\ne0$ なので $B$ は零でない。
+その同次化が三一次式の積でないなら、複素数上で
+被約既約三次または既約二次式と一次式の積となる。
+従って定理\ref{thm:product-integral-pure-exhaustive}または
+定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+
+三一次式の積である場合を考える。$B$ の $c$ 次数は一なので、
+三因子のうちちょうど一つだけが $c$ に依存する。
+残る二因子の積は、非零定数倍を除いて $G$ の二次同次化である。
+同次座標を $(z,c,d)$ とすると $G_h=tz^2+wdz+ud^2$ は $z$ と互いに素である。
+従って $G_h$ は $z(F_0z^2+F_1dz+F_2d^2)$ を割り、
+さらに二次式 $F_0z^2+F_1dz+F_2d^2$ 自身を割る。
+次数から $F=\eta G$、$\eta=F_2/u$ を得る。
+重複一次因子もこの議論に含む。
+
+実際のsource剪断とtarget平行移動
+\[
+ (a',b',c',d')=(a,b-\eta a,c-\eta,d)
+\]
+は $A=a,N=E_{10},M=0,C=(c,0)$ を保ち、第二純粋係数を $-cG$ へ移す。
+第一・第二因子のアフィン行列式はいずれも一である。
+従って以下では $F_0=F_1=F_2=F_3=0$ としてよい。
+
+全残余式から、まず $ju=ku=0$、$k+r=0$ を得る。
+$u\ne0$ だから $j=k=r=0$ である。
+続いて $\ell=0$ と、順に $uh=up=uy=u^2x=0$ を得るので、
+$h=p=y=x=0$ となる。検証器ではこの消去を
+元の十三変数の $\sigma=0$ 切片で直接行い、
+各段階に非零有理数倍の該当残式が存在することを確認する。
+従って全最高次を含め $K=L=P=H=0$ となり、
+$v_D=(c(q+ud),G)$、$v_C=(c,0)$ だけが残る。
+これは式\eqref{eq:product-doubleline-constant-zero-ranktwo-family}である。
+
+全Jacobi式は恒等的に零となり、Pfaffianは
+\[
+ a(-cG)+(aG)c=0
+\]
+である。一方 $\pi^{ab}=a$ は恒等的に零でないから一般階数は二となる。
+全rank二点の帰属定理によって、この枝も帰属する。
+\end{proof}
+
+\begin{theorem}[重複固有値で二次純粋係数が非零となる全枝]
+\label{thm:product-doubleline-constant-one-resonance}
+上の切片で $\sigma=1,v\ne0$ とする。
+この全てのPoisson閉点は既認定成分の有限和に属する。
+より具体的には、境界と留数を保つ自己同型の後、全点は
+\begin{equation}\label{eq:product-doubleline-constant-one-normal}
+\begin{gathered}
+ \bigl(a,1+2F_2ad,avc,c,
+       d+bj+a(2F_0-jc),F_0+F_2d^2-vc^2/2\bigr),\\
+ F_0F_2=jF_2=0
+\end{gathered}
+\end{equation}
+となる。ここでは $K=L=0$ である。
+$F_2=0$ の全枝は $\mathcal I_x$ に属し、
+$F_2\ne0$ の全枝は因子交換後の定数二境界三角形型へ帰着する。
+\end{theorem}
+\begin{proof}
+$u=F_3=0$ なので第二純粋係数の平方を完成できる。
+実際の変換
+\[
+ (a',b',c',d')=
+       (a,b+(t/v)a,c+(w/v)d+t/v,d)
+\]
+は $A,N,M,C$ を保ち、$B$ を
+\[
+ \left(F_0+\frac{t^2}{2v}\right)
+ +\left(F_1+\frac{tw}{v}\right)d
+ +\left(F_2+\frac{w^2}{2v}\right)d^2-\frac v2c^2
+\]
+へ移す。従って記号を取り直し、$t=w=0$ としてよい。
+
+全残余式から $q=0$、$\theta=-p-h=0$、$F_1=3p$、$r=2F_2$ を順に得る。
+これらの消去は $v\ne0$ だけを用いる。
+続く残式の有理数係数の線型結合は
+\[
+ pj=0,\quad vx=0,\quad F_2j=0,\quad vy=0,
+ \quad F_0p=F_2p=0,\quad5F_0F_2+3p^2=0
+\]
+を与える。従って $x=y=0$ であり、
+最後の式を $p$ 倍して $F_2p=0$ を使うと $3p^3=0$ となる。
+閉点上では $p=0$ である。この代入後の残余イデアルは正確に
+$(F_0F_2,jF_2)$ となり、全六係数は
+式\eqref{eq:product-doubleline-constant-one-normal}に一致する。
+$p^3=0$ から $p=0$ とした箇所は閉点の主張であり、
+固定切片の被約性を主張するものではない。
+
+$\rho=F_2\ne0$ なら $F_0=j=0$ である。
+$\delta^2=2\rho v$ となる $\delta\ne0$ を選び、
+因子交換を含む自己同型
+\[
+ (a,b,c,d)\longmapsto(vc+\delta d,vc-\delta d,a,b)
+\]
+と全体尺度 $1/\delta$ を施す。
+全六係数は正確に
+\[
+ \bigl(ab,-v/\delta-ac,-a/\delta,
+            -v/\delta+bc,-b/\delta,c/\delta\bigr)
+\]
+となる。これは式\eqref{eq:product-triangle-constant-two-boundaries}の
+定数二境界入力であり、両交差係数 $R,S$ は零である。
+定理\ref{thm:product-triangle-constant-two-boundaries}を適用できる。
+
+$F_2=0$ では、実際の多項式Poisson pencil
+\[
+ \pi_\varepsilon=
+ \bigl(a,1,\varepsilon b+avc,c,
+       d+bj+a(2F_0-jc),F_0-(v+\varepsilon)c^2/2\bigr)
+\]
+を用いる。$\varepsilon\ne0$ に対して、
+式\eqref{eq:product-doubleline-minimal-family}のパラメーターを
+\[
+ (\alpha,\lambda,p,q,r,s)
+ =\left(0,\frac{v+\varepsilon}{2\varepsilon},0,
+             \frac j\varepsilon,0,\frac{F_0}\varepsilon\right)
+\]
+とし、target変換 $d'=\varepsilon d$ を施すと、
+六係数が $\pi_\varepsilon$ に一致する。
+従って非零 $\varepsilon$ の全点は $\mathcal I_x$ に属し、
+閉性によって中心ファイバーも帰属する。
+全パラメーターのJacobi恒等式と両方の全係数変換は検証器が再生成する。
+\end{proof}
+
+\begin{proposition}[半整数共鳴の三直線型の二正常族]
+\label{prop:product-doubleline-constant-half-normal-forms}
+$\sigma=1/2,F_3\ne0$ とし、第二純粋式の同次化が三一次式の積であるとする。
+この部分の全閉点は、六係数の次の二族で尽くされる：
+\begin{equation}\label{eq:product-doubleline-constant-half-families}
+\begin{aligned}
+ \mathsf I_{f,\kappa,g,x,y}
+ &=\bigl(a,1+2a(f-\kappa d),0,\\
+ &\hspace{9mm}c+b(-2f+\kappa d)+a(x+yd),\ d/2,\ d(f-\kappa d+gd^2)\bigr),\\
+ \mathsf {II}_{\kappa,g,x,y}
+ &=\bigl(a,1-\kappa ad,0,\\
+ &\hspace{9mm}c+\kappa bd+a(x+yd-\kappa cd/2),\
+           d(1-\kappa ad)/2,\ d^2(gd-2\kappa)\bigr),
+ \qquad g\ne0.
+\end{aligned}
+\end{equation}
+他の表示パラメーターは全て任意である。
+両族とも $K=L=0$ であり、六係数表示は $g=0$ へも大域Poisson族として延びる。
+\end{proposition}
+\begin{proof}
+重み条件から $u=v=0$ であり、
+$B=F(d)-c(t+wd)$、$\deg F=3$、$F_3\ne0$ となる。
+$t+wd\ne0$ なら、三直線分解における二つの $c$ に依存しない因子の積は
+$z(tz+wd)$ に比例する。
+従って $F$ の三次同次化は $z$ で割れるはずだが、$F_3d^3$ が非零なので矛盾する。
+よって三直線型では $t=w=0$ である。
+全残余条件から $F_3q=F_3j=0$ も従い、$q=j=0$ となる。
+
+$f=F_1,g=F_3,\kappa=k,\theta=-p-h$ と置く。
+全残余系を定数ピボットで縮約すると、$F_2=-3\kappa-r$ であり、
+$x,y$ は自由、残る七変数は次の六式を満たす：
+\begin{equation}\label{eq:product-doubleline-constant-half-six}
+\begin{aligned}
+ &9F_0fr+9F_0\kappa p-21F_0r\theta+5p\theta^2=0,\\
+ &-15F_0r(2\kappa+r)-24f^2r-24f\kappa p
+       +12fr(p+6\theta)\\
+ &\hspace{16mm}+4\kappa p(3p+14\theta)-2r\theta(4p+27\theta)=0,\\
+ &F_0(f+7p+2\theta)=0,\\
+ &-45F_0g+4f(5\kappa-2r)+2\kappa p-40\kappa\theta
+       +10pr-8r\theta=0,\\
+ &3F_0(30\kappa+r)-24fp+12p^2+16p\theta+6\theta^2=0,\\
+ &g(p+2\theta-2f)+(\kappa+r)(2\kappa+r)=0.
+\end{aligned}
+\end{equation}
+この六式は元の全残余式と同値である。
+
+まず $F_0\ne0$ は不可能である。
+実座標尺度
+\[
+ (a',b',c',d')=(Aa,b,c/A,\lambda d)
+\]
+は境界と留数を保ち、$F_i'=F_i/(A\lambda^{i-1})$ とする。
+$\lambda^3=g/F_0$、$A=g/\lambda^2$ と取れば $F_0'=g'=1$ となる。
+第三式で $\theta=-(f+7p)/2$ を消去し、残る五式を
+$\mathbb Q[\kappa,r,p,f]$ で計算すると、簡約Gr\"obner基底は $\{1\}$ である。
+これは四変数・有理数上の有限な単位イデアル証明であり、
+検証器が式\eqref{eq:product-doubleline-constant-half-six}から再生成する。
+従って全閉点で $F_0=0$ となる。
+
+$f\ne0$ とする。第一・第五式から
+$p\theta^2=0$ および
+$12p^2+16p\theta+6\theta^2-24fp=0$ を得る。
+$p=0$ なら $\theta=0$ となり、第二・第四式から $r=\kappa=0$、
+最後の式から $fg=0$ となって矛盾する。
+従って $\theta=0,p=2f$ であり、第四式から $r=-2\kappa$ を得る。
+$f=0$ では同じ二式から $p=\theta=0$ であり、
+最後の式は $(\kappa+r)(2\kappa+r)=0$ となる。
+$r=-2\kappa$ は前の族の $f=0$、$r=-\kappa$ が第二族である。
+各代入で残る全六式は消え、全双ベクトルは
+式\eqref{eq:product-doubleline-constant-half-families}に一致する。
+直接代入によって両族の大域性と全Jacobi恒等式も得る。
+\end{proof}
+
+\begin{proposition}[第一正常族の非分離二重成分への帰属]
+\label{prop:product-doubleline-constant-half-first-membership}
+全 $(f,\kappa,g,x,y)\in\CC^5$ について
+$\mathsf I_{f,\kappa,g,x,y}\in\mathcal E_x^{\mathrm{ns}}$ である。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:product-doubleline-highest-mixed-double-components}の
+$\mathcal E_y^{\mathrm{ns}}$ を定める族 $\Theta_e$ を用いる。
+因子交換と積射影変換を合わせた自己同型
+\[
+ \Phi(a,b,c,d)=
+ \left(1+4c,d,\frac{a+32b+2}{8(a-2)},\frac a{a-2}\right)
+\]
+の逆は
+\[
+ \Phi^{-1}(a,b,c,d)=
+ \left(\frac{2d}{d-1},\frac{8c+1-2d}{16(d-1)},\frac{a-1}{4},b\right)
+\]
+である。交換後の二つの射影行列を
+\[
+ \begin{pmatrix}1&0&0\\1&4&0\\0&0&1\end{pmatrix},\qquad
+ \begin{pmatrix}-2&1&0\\1/4&1/8&4\\0&1&0\end{pmatrix}
+\]
+と取れ、行列式は $4,8$ である。全六係数の普遍恒等式は
+\[
+ \frac14\Phi_*\Theta_e
+  =\mathsf I_{1/2,\,1,\,(1+4e)/2,\,1/8,\,-1/8}
+\]
+となる。$\Phi$ は因子交換を一回含むので、左辺の群・尺度掃引閉包は
+$\mathcal E_x^{\mathrm{ns}}$ である。
+一方、$\mathsf I$ の五変数族の群・尺度掃引閉包は既約であり、
+この認定済み既約成分を含む。
+既約成分の極大性から両者は等しく、全パラメーターが帰属する。
+この議論は $f,\kappa,x,y$ の零値や $g=0$ を除外しない。\qedhere
+\end{proof}
+
+\begin{lemma}[第二正常族の一つの軌道閉包への還元]
+\label{lem:product-doubleline-constant-half-second-orbit}
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+$\vartheta=\mathsf {II}_{1,1,1,0}$ と置く。
+式\eqref{eq:product-doubleline-constant-half-families}の第二族を
+$g=0$ にも延長すると、
+\[
+ \overline{(G\times\CC^*)\cdot
+        \{\mathsf {II}_{\kappa,g,x,y}:(\kappa,g,x,y)\in\CC^4\}}
+   =\overline{(G\times\CC^*)\cdot\vartheta}.
+\]
+右辺は十六次元既約閉集合である。
+従って全第二族の既存成分への帰属は、一点 $\vartheta$ の帰属へ還元される。
+この閉集合自体の成分性や通過成分の一意性は主張しない。
+\end{lemma}
+\begin{proof}
+$H_h(a,b,c,d)=(a,b+ha,c+h,d)$ と置くと、全パラメーターで
+\[
+ (H_h)_*\mathsf {II}_{\kappa,g,x,y}
+   =\mathsf {II}_{\kappa,g,x,\,y-3\kappa h/2}
+\]
+である。また $\lambda,\mu,\nu\ne0$ に対して
+\[
+ D_{\lambda,\mu,\nu}(a,b,c,d)
+    =(\lambda a,\mu b,\mu c/\lambda,\nu d)
+\]
+とすれば、普遍的な六係数恒等式
+\[
+ \frac1\mu(D_{\lambda,\mu,\nu})_*
+       \mathsf {II}_{\kappa,g,x,y}
+ =\mathsf {II}_{\kappa/(\lambda\nu),\,
+       g/(\lambda\nu^2),\,\mu x/\lambda^2,\,\mu y/(\lambda^2\nu)}
+\]
+が成り立つ。両変換は積射影変換に延びる。
+$\kappa gx\ne0$ なら
+\[
+ h=\frac{2y}{3\kappa},\qquad
+ \lambda=\frac{\kappa^2}{g},\qquad
+ \nu=\frac g\kappa,\qquad
+ \mu=\frac{\kappa^4}{g^2x}
+\]
+として順に作用させると $\vartheta$ を得る。
+従って稠密開集合 $\kappa gx\ne0$ の像は同一軌道に入る。
+パラメーター空間は既約で、族の全係数は多項式であるから、
+その全像は同じ軌道閉包に入る。
+逆の包含は $\vartheta$ が表示族の一点であることから従う。
+この閉包の議論は $\kappa=0,g=0,x=0$ を全て含む。
+
+$\vartheta$ における全八十四方向のJacobi微分を $J$、
+十六群方向を $G_*$、群と尺度の微分を $G_*^+$、
+さらに四つの表示パラメーター方向を加えた行列を $D_*$ とする。
+$JD_*=0$ であり、厳密有理数階数と列ごとに分母を払った
+非零小行列式は次の通りである：
+\[
+\begin{array}{c|r|r}
+ \text{行列}&\operatorname{rank}_{\mathbb Q}&\text{小行列式}\bmod101\\\hline
+ J&65&47\\
+ G_*&15&50\\
+ G_*^+&16&33\\
+ D_*&16&38\\
+ \text{混合行列}&4&100
+\end{array}
+\]
+従って群・尺度軌道の次元は十六である。
+一方、全Poisson接空間の次元は十九なので、この計算だけから
+既約成分や局所環の形を結論することはできない。
+\end{proof}
+
+\begin{remark}[帰属済みの範囲と残る入力]
+$\sigma=0,u\ne0$ および $\sigma=1,v\ne0$ は全て帰属し、
+$\sigma=1/2,F_3\ne0$ の未帰属点があれば第二正常族 $\mathsf {II}$ に属する。
+後者では、三直線型でない純粋式は既存の既約三次・二次曲線の尽性に入り、
+三直線型は上の二正常族で尽くされるためである。
+第二正常族の全帰属、$\sigma=0,u=0$、$\sigma=1,v=0$、
+$\sigma=1/2,F_3=0$ および他の $\sigma$ における残余系の全帰属は、
+本節では結論しない。
+固定切片の被約性や、特殊点の全Poisson局所環も別の問題である。
+\end{remark}
+
+\paragraph{再現。}
+\nolinkurl{check_product_doubleline_minimal_constant.py} は、
+全五十八係数からの定数ピボット消去、十九パラメーターとの全係数一致、
+重み条件、$\sigma=0$ の合法な剪断と全残余消去・階数二恒等式、
+$\sigma=1$ の全平方完成・残余消去・定数二境界への同定と $\mathcal I_x$ への実pencil、
+半整数共鳴の六式・合法な尺度・四変数単位イデアル証明、
+二正常族の全Jacobi式と大域性、第一族の既存成分との全係数同定、
+第二族の一軌道への正常化と厳密階数を確認する。
+\texttt{--certificates} で第二族の小行列式の行・列添字を再生成できる。

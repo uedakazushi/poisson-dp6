@@ -1,9 +1,9 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.49.
+% 2026-12-08 / v0.51.
 
-\begin{corollary}[少なくとも九十六の成分]
+\begin{corollary}[少なくとも九十八の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の九十六の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の九十八の相異なる既約成分を持つ。
 \begin{longtable}{l|r|r|r}
 族&成分数&アフィン次元&一般混合階数\\\hline
 \endfirsthead
@@ -33,6 +33,7 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$&2&16&3\\
 $\mathcal B_x,\mathcal B_y$&2&17&4\\
 $\mathcal D_x,\mathcal D_y$&2&16&4\\
 $\mathcal O_x^{\mathrm{dc}},\mathcal O_y^{\mathrm{dc}}$&2&16&4\\
+$\mathcal O_x^{\mathrm{dc},\mathrm J},\mathcal O_y^{\mathrm{dc},\mathrm J}$&2&16&4\\
 $\mathcal O_x^{\mathrm{dc},(2)},\mathcal O_y^{\mathrm{dc},(2)}$&2&16&4\\
 $\mathcal T_{\mathrm{dl}}^{(3)}$&1&16&4\\
 $\mathcal R_{\mathrm{cc}}$&1&17&4\\
@@ -83,13 +84,13 @@ $\CC[[z,w]]/(z^2,w^2)$ であり、それぞれ長さ三と四である。
 また、$\mathcal T_{\mathrm{dl}}^{(3)}$ の一般横断環は
 $\CC[[\zeta]]/(\zeta^3)$ で、長さ三・埋込み次元一である。
 従って長さ三の成分は合計三つで、二種類の横断環を持つ。
-他の七十五成分の一般点は滑らかである。
+他の七十七成分の一般点は滑らかである。
 一般の点ごとの階数は
 \[
 \mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},\quad
 \mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}
 \]
-の八成分で二、残る八十八成分で四である。
+の八成分で二、残る九十成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -136,7 +137,7 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
 定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
-十六次元以上の八十九成分とは次元によって区別される。
+十六次元以上の九十五成分とは次元によって区別される。
 定理\ref{thm:product-rankfour-double-components}の
 $\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
 一般混合階数四によって $\mathcal X$ と異なる。
@@ -209,10 +210,16 @@ $\mathcal O_{x,y}^{\mathrm{dc},(2)}$ は十六次元・一般二重である。
 定理\ref{thm:product-doubleline-regular-p-C-extra-component}の
 $\mathcal R_{\mathrm{cc}}$ は十七次元・一般混合階数四で、
 両純粋曲線が被約共点三直線となることによって同次元・同混合階数の既存成分と異なる。
-これで九十六成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-doubleline-constant-jordan-components}の
+$\mathcal O_{x,y}^{\mathrm{dc},\mathrm J}$ は十六次元・一般混合階数四の
+滑らかな開軌道成分である。同じ一般純粋型を持つ
+$\mathcal O_{x,y}^{\mathrm{dc}}$ とは、二重直線型の単純因子が
+Poisson因子となる閉incidence条件によって異なる。
+他の成分との相異性と交換対内部の相異性も同定理で示した。
+これで九十八成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この九十六成分が全成分を尽くすことは未証明である。
+この九十八成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は

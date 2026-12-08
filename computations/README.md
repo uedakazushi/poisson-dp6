@@ -1,8 +1,8 @@
 # 数式検証の入口
 
-2026-12-08 / v0.50。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-08 / v0.51。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
-現行checkerは155本、実行コマンドは156ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
+現行checkerは159本、実行コマンドは160ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
 ## どこから実行するか
 
@@ -26,7 +26,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 | 再開する問題 | 最初に見る実行群 | 注意する範囲 |
 |---|---|---|
 | 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの四成分と境界族を加え、R,S同時非零と一般三境界の尽性は別に扱う |
-| 二重直線の非零最小境界入力 | `doubleline` | 最高次を含む零境界は全帰属。E10/bE10境界の全補完を次に扱い、零境界用方程式を未検証で流用しない |
+| 二重直線の定数最小境界入力 | `doubleline` | 零境界とbE10は全帰属。定数E10の三正常型と既帰属枝・未完枝を区別する。非零境界の全十行列・八純粋式を使う |
 | 固定pure零と一般mixed支持 | `puremixed` | 固定部分概型の成分と全概型の成分を区別する |
 | ω0、Ξ0、SS、τ、Casimirの局所構造 | `local` | 一次接空間、初期方程式による上界、実枝、全完備環を区別する。最小留数の一般横断長3・4は `doubleline` の共鳴checkerを使う |
 | 階数二とネット | `ranktwo`, `net` | 幾何的尽性と係数計算を併用する。補助共変量の零条件だけでnet帰属を推測しない |
@@ -36,17 +36,17 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 ## 環境・依存・コードの役割
 
-数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く154本のうち、ローカルimport依存も含めて136本がSymPyを使い、18本は標準ライブラリだけで動く。追加のデータファイルや保存済みCAS出力を入力とする実装はない。基底・係数式・小行列式はコードから再生成する。
+数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く158本のうち、ローカルimport依存も含めて140本がSymPyを使い、18本は標準ライブラリだけで動く。追加のデータファイルや保存済みCAS出力を入力とする実装はない。基底・係数式・小行列式はコードから再生成する。
 
-155本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。55本は他のcheckerからも再利用され、残る100本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは226辺で循環はなく、完全重複ファイルはない。
+159本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。58本は他のcheckerからも再利用され、残る101本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは238辺で循環はなく、完全重複ファイルはない。
 
 | 共通入口 | 主な役割 | 直接参照するchecker数 |
 |---|---|---:|
 | [check_product.py](check_product.py) | 84大域基底、160 Jacobi係数、Schouten括弧、群・族の微分、mod101の非零小行列式 | 61 |
 | [check_product_order_two_pencil_tangent.py](check_product_order_two_pencil_tangent.py) | アフィン4×4行列、全64混合＋10第二pure係数、係数抽出・消去 | 26 |
 | [check_product_net.py](check_product_net.py) | Gaussian写像、双一次基底、net・接場の係数計算 | 19 |
-| [check_product_doubleline_log_general.py](check_product_doubleline_log_general.py) | sl3射影場、交換子・外積・純粋作用、全大域性・残余イデアル・線型核の検証 | 9 |
-| [check_product_doubleline_regular.py](check_product_doubleline_regular.py) | 二重直線の正則入力と行列／辞書表示の変換 | 7 |
+| [check_product_doubleline_log_general.py](check_product_doubleline_log_general.py) | sl3射影場、交換子・外積・純粋作用、全大域性・残余イデアル・線型核の検証 | 15 |
+| [check_product_doubleline_regular.py](check_product_doubleline_regular.py) | 二重直線の正則入力と行列／辞書表示の変換 | 8 |
 | [check_product_puremixed_rankthree.py](check_product_puremixed_rankthree.py) | sl3支持、括弧と外積核、八正常族 | 7 |
 | [check_product_triangle_one_boundary.py](check_product_triangle_one_boundary.py) | 三角形の一境界と最小冪零の表示 | 5 |
 
@@ -96,13 +96,17 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### doubleline / 二重直線の境界と全補完
 
-正則冪零、最小共通核・共通像、零境界の全留数還元。最小留数の非零T四入力を含め、最高次零の零境界は全帰属済み。一般横断長3・4は普遍横断方向と相対二次障害から全完備局所環を認定する。最高次K,Lを保つ全必要十分式から冪零束、正則元・独立共通核型の排除、四入力への還元を検証する。L≠0の比例枝は階数二・二次曲線＋直線・三角形／零pureの成分へ帰属し、L=0の最小枝ではP∈CKを帰属させる。独立共通像型も全帰属し、非比例Pの半単純型・垂直最小型は全帰属し、水平最小型を正則型の掃引閉包へ移す。正則Pの全表も主部と追加枝を帰属し、最高次を含む零境界の全閉点を覆った。非零最小境界E10/bE10の全補完とは区別する。
+全境界に共通する十行列・八純粋式、最高次束の冪零性、一次最小境界bE10の全rank2還元を検証する。定数E10では三C正常型、半単純型の十九変数切片・共鳴正常族、Jordan型のr≠0残余と滑らかな16次元開軌道対を扱う。定数型全体の尽性は未完。正則冪零、最小共通核・共通像、最高次を含む零境界の全補完は帰属済みであり、下表の既存コードはその還元・帰属と一般横断長2/3/4の全局所環を再現する。閉点分類、固定切片の概型構造、全Poisson概型の成分性を区別する。
 
 `python computations/run_checks.py --dry-run doubleline` で実行内容を表示する。
 
 | 実行コマンド | 検証内容 | 役割・対応 |
 |---|---|---|
-| `python computations/check_product_doubleline_highest_mixed_double.py --certificates` | Θ族・交換の大域性と全Jacobi、普遍横断核・mixed3・非分離Pfaffian、厳密QQ階数66/17/18/67とmod101小行列式36/1/48/85。半単純h=−1/−2枝の全パラメーター正常化と実正則境界変形。全局所環・相異性は本文と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_mixed_double.tex) |
+| `python computations/check_product_doubleline_nonzero_boundary.py` | 任意のN,Mを保つ全十行列・八純粋式と全Jacobiの恒等的一致、実source剪断と全残差変換、最高次束の跡条件、定数E10の三C正常型を全例外値込みで検証。SymPy使用 | 検証・共通。[本文](../papers/sections/product_doubleline_nonzero_boundary.tex) |
+| `python computations/check_product_doubleline_minimal_linear.py --certificates` | bE10の全58係数から27/51、正規化16/38、8/29への還元、全二正常族、最高次消滅・Pfaffian零、合法変換と残余イデアルの根基を与える有限証明書。全rank2帰属は本文の既存尽性と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_minimal_linear.tex) |
+| `python computations/check_product_doubleline_minimal_constant.py --certificates` | 全58係数から半単純Cの十九変数切片、三重み条件、σ=0,u≠0とσ=1,v≠0の全還元、半整数共鳴の二正常族、第一族のE_x^ns同定と第二族の一軌道への全値還元・J65/GS16、探索用ad=0の二Jacobi式。全定数型の尽性は主張しない。SymPy使用 | 検証・共通。[本文](../papers/sections/product_doubleline_minimal_constant.tex) |
+| `python computations/check_product_doubleline_minimal_constant_exceptional.py --certificates` | Jordan四変数族の大域Jacobi・Pfaffian・mixed4、両側の全J68/G15/GS16/族16と小行列式、全58係数から13/47→10/18への閉点還元、r≠0残余pz=z(3F+r)=0。相異性は本文の閉incidenceと合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_minimal_constant_exceptional.tex) |
+| `python computations/check_product_doubleline_highest_mixed_double.py --certificates` | Θ族・交換の大域性と全Jacobi、普遍横断核・mixed3・非分離Pfaffian、厳密QQ階数66/17/18/67とmod101小行列式36/1/48/85。半単純h=−1/−2枝の全パラメーター正常化と実正則境界変形。全局所環・相異性は本文と合わせる。SymPy使用 | 検証・共通。[本文](../papers/sections/product_doubleline_highest_mixed_double.tex) |
 | `python computations/check_product_doubleline_highest_semisimple_p.py` | 全34変数→14→8変数、三閉点族と局所化イデアル、固定切片の平方零元、全族の大域性・Jacobi・全六係数変換。h=1のC_concへの実二段階退化、零係数は閉性で帰属。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_semisimple_p.tex) |
 | `python computations/check_product_doubleline_highest_regular_p.py --certificates` | 全34変数→14→11変数、十二残式と全閉点表、L三枝の正則・共通核境界への全六係数変換、A主枝のF4への実射影退化、O^dcの全Jacobi68・群15・尺度付加16とmod101小行列式。全帰属には下記三checkerと本文の依存定理を合わせる。SymPy使用 | 検証・共通。[本文](../papers/sections/product_doubleline_highest_regular_p.tex) |
 | `python computations/check_product_doubleline_highest_membership.py --certificates` | K中心化環の全5正常化、A0の全射影変換とF4退化、C主部の例外値を含む分解とB^triangle退化、中心の全J67、C主部の除算しない全値正常化・全パラメーター射影退化。全零境界尽性は本文の依存定理を合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_membership.tex) |
@@ -401,13 +405,13 @@ python computations/run_checks.py cube --cube-repo /path/to/nc-birat-3folds
 python /path/to/nc-birat-3folds/computations/check_jacobi.py
 ```
 
-現行版では `doubleline_highest_membership`、`doubleline_highest_cubic`、`doubleline_highest_exceptional` の三checkerを新たに整備した。A0/C主部の既存族からの実射影退化、B主部の普遍横断2-jetと非零三次余核類、B追加枝の二次障害、C追加枝の普遍Poisson族と全Jacobi証明書を検証する。二次補正の全17核自由度と交換写像も独立に点検した。B主部の自由係数を動かす剪断、C主部の全値正常化と全パラメーター退化、R_ccの対称表示と磁気余接束表示も現行三checkerに統合し、全実行した。全零境界の尽性は、最高次束の四入力・Pの全正常化・全残余族の帰属を循環なく合わせた本文の証明による。
+現行版の四checkerは、`doubleline_nonzero_boundary`、`doubleline_minimal_linear`、`doubleline_minimal_constant`、`doubleline_minimal_constant_exceptional` である。全十行列・八純粋式、非零境界での最高次束の冪零性と実剪断、bE10の全閉点分類とrank2還元、定数E10の半単純切片・共鳴三枝・既存族への同定、第二正常族の一軌道への還元と全接空間、Jordan四変数族の成分証明書とr≠0閉点還元を再生成する。対応する厳密計算を実行し、数学的な還元・成分性・相異性の論証を独立に点検した。成分性と全閉点帰属には本文の幾何的論証を合わせ、有限計算だけで全定数型の尽性を結論しない。
 
-現在の静的構成は155checker、156コマンド・18群、再利用55本・独立100本・ローカルimport226辺、SymPy使用136本である。数値は新規三ファイルを含むASTから数えた。`run_checks.py --audit` は構文・依存・CLI・被覆の監査であり、数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0である。現行三checkerの全実行と静的監査はPASS。新しい正常化補題とR_ccの局所Pfaffianも追加検算済みである。
+現在の静的構成は159checker、160コマンド・18群、再利用58本・独立101本・ローカルimport238辺、SymPy使用140本である。数値は現行ソースのASTから数えた。`run_checks.py --audit` は構文・依存・CLI・被覆の監査であり、数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0である。四checkerの全実行と静的監査はPASS。
 
 
 既存の横断長3・4の検算は、普遍横断二方向、長さ3の三独立二次障害と65/17/19/68、長さ4の相対二次障害の階数2と65/17/19/67を確認している。二つの全完備局所環については本文と検証器の独立読解を行い、相対的な一次消滅、二次係数行列の可逆性またはNakayamaによる高次項の吸収を点検済みである。非零T四入力の実変形・全六係数の射影同定・零係数への帰属、および `doubleline_zero_boundary` の全48+10係数とJacobi式の恒等的一致も確認済みである。
 
-既存の `doubleline_log_nonzero`、`doubleline_log_minimal`、`puremixed_parabolic` には、全ν≠0・全T=0帰属、一般二重の普遍横断方向・二次障害、最大放物支持の全48係数・全核・Mへの実一次族について厳密計算と独立点検がある。`doubleline_hamiltonian`、`triangle_minimal_diagonal`、`doubleline_log_semisimple`、`doubleline_image_local`、`doubleline_image_final` も、N^dlの66/17/18/67、全対角最小Q切片、全半単純留数、Ξ0の実族・全パラメーター同定・局所次元17・二形式枝・三次／四次初項を検証している。全155本を今回一括再実行したという意味ではない。形式証明器による確認はしていない。
+既存の `doubleline_log_nonzero`、`doubleline_log_minimal`、`puremixed_parabolic` には、全ν≠0・全T=0帰属、一般二重の普遍横断方向・二次障害、最大放物支持の全48係数・全核・Mへの実一次族について厳密計算と独立点検がある。`doubleline_hamiltonian`、`triangle_minimal_diagonal`、`doubleline_log_semisimple`、`doubleline_image_local`、`doubleline_image_final` も、N^dlの66/17/18/67、全対角最小Q切片、全半単純留数、Ξ0の実族・全パラメーター同定・局所次元17・二形式枝・三次／四次初項を検証している。全159本を今回一括再実行したという意味ではない。形式証明器による確認はしていない。
 
 完全重複ファイルはない。`triangle_zero_obstruction` と `triangle_zero_lifting` は二次障害と実際の全局所環、`doubleline_image_local` と `doubleline_image_final` は局所構造と明示的な大域帰属、`integral_linear_point` と `integral_linear_membership` は全正常形と成分帰属という異なる証明を担う。似た名称だけで統合・削除せず、探索履歴や巨大な再生成出力は加えない。
