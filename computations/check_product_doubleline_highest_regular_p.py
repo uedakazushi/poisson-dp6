@@ -2,8 +2,9 @@
 
 2026-12-08 / v0.48. Python 3 + SymPy.  All 34 coefficients of D,C,H,B
 are retained before the linear reduction.  The three residual families
-are complete closed-point inputs; component membership is only asserted
-for the conic cases and the displayed double-line/concurrent open orbit.
+are complete closed-point inputs. Component membership is established for
+the conic cases, all nonzero-lambda cases, the A main branch and the
+displayed double-line/concurrent open orbit; A0, B and C remain inputs.
 """
 import argparse
 import sympy as s
@@ -128,6 +129,32 @@ def zero_lambda_families():
           'and complete constant-coefficient relations: PASS', flush=True)
 
 
+def L_membership():
+    lam, h, z = s.symbols('lam h z')
+    pi = g.six([a, -lam*a, a*a, a+h*(b+c),
+                z+(lam-2)*d+a*(b+c), lam*d])
+    transformed = -move(pi, [d, c, a, b], [c, d, b, a])/lam
+    expected = g.six([a, c*c/lam, (z+(lam-2)*a+c*(d+b))/lam,
+                      -c, (c+h*(d+b))/lam, -c/lam])
+    base.zero(transformed-expected)
+    N = s.Matrix([[0, -1, 0], [0, 0, 0], [z, b, 0]])
+    boundary = s.Matrix([transformed[0, 2], transformed[0, 3]]).subs(a, 0)
+    base.zero(boundary-g.field(N)/lam)
+    E21 = s.zeros(3)
+    E21[2, 1] = 1
+    base.zero(N*N+z*E21)
+    base.zero(N**3)
+    # z != 0 gives regular nilpotence.  When z=0 this exact constant
+    # target conjugation gives the independent common-kernel boundary.
+    S = s.Matrix([[0, 1, 0], [-lam, 0, 0], [0, 0, lam]])
+    E10, E20 = s.zeros(3), s.zeros(3)
+    E10[1, 0], E20[2, 0] = 1, 1
+    base.zero([S.det()-lam*lam])
+    base.zero(S*N.subs(z, 0)*S.inv()/lam-E10-b*E20)
+    print('All L branches: six transformed coefficients, regular nilpotence for z!=0, '
+          'and exact common-kernel conjugation for z=0: PASS', flush=True)
+
+
 def open_orbit_family():
     y, r, z, w = s.symbols('y r z w')
     return bivector(model(0, 1, y, (y*y-r*r)/4, -s.Rational(1, 2),
@@ -208,6 +235,7 @@ def main():
     args = parser.parse_args()
     complete_reduction()
     conic_and_nonzero_lambda()
+    L_membership()
     zero_lambda_families()
     A_main_membership()
     open_orbit_component(args.certificates)

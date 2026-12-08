@@ -92,7 +92,7 @@ $D,C,H,B$ の全三十四変数に関して線形である。
  $y,f$ は任意であり、表示の $\lambda\mu\ne0$ を課す。
  \item $\lambda\ne0,\mu=0$ の場合は、$K,P$ を保つ標的自己同型により
  \begin{equation}\label{eq:product-doubleline-regular-p-lambda-model}
- \mathscr L_{\lambda,h,z}
+ \mathsf L_{\lambda,h,z}
  =\bigl(a,-\lambda a,a^2,a+h(b+c),
           z+(\lambda-2)d+a(b+c),\lambda d\bigr)
  \end{equation}
@@ -107,17 +107,17 @@ $D,C,H,B$ の全三十四変数に関して線形である。
  \begin{equation}\label{eq:product-doubleline-regular-p-zero-table}
  \begin{array}{c|ccccc}
   \text{族}&\alpha&\mu&v&\gamma&x\\\hline
-  \mathscr A&\alpha&1&0&\alpha&\alpha(y-r)/2\\
-  \mathscr B&s-2&s^2&-2s(s-1)&-s&((s-2)y+(s-1)r)/2\\
-  \mathscr C&-1&\mu&1-\mu&-\mu&-y/2
+  \mathsf A&\alpha&1&0&\alpha&\alpha(y-r)/2\\
+  \mathsf B&s-2&s^2&-2s(s-1)&-s&((s-2)y+(s-1)r)/2\\
+  \mathsf C&-1&\mu&1-\mu&-\mu&-y/2
  \end{array}
  \end{equation}
  各行の残る必要十分条件は
  \begin{equation}\label{eq:product-doubleline-regular-p-zero-conditions}
  \begin{array}{c|l}
-  \mathscr A&(2\alpha+1)r=0,\quad\alpha(y^2-r^2-4f)=0,\\
-  \mathscr B&(s-2)((s-1)y+sr)=0,\quad f=-x(y+r)/2,\\
-  \mathscr C&2\mu r=(1-\mu)y,\quad 2(\mu+1)f=y(y+r).
+  \mathsf A&(2\alpha+1)r=0,\quad\alpha(y^2-r^2-4f)=0,\\
+  \mathsf B&(s-2)((s-1)y+sr)=0,\quad f=-x(y+r)/2,\\
+  \mathsf C&2\mu r=(1-\mu)y,\quad 2(\mu+1)f=y(y+r).
  \end{array}
  \end{equation}
  この表では $\alpha=0,-1/2$、$s=0,2$、$\mu=0,-1$ を含む。
@@ -163,9 +163,44 @@ $\delta=1$ は $v=1-\mu$ を与える。
 逆に全ての表示は元の全方程式を満たす。
 \end{proof}
 
-\begin{proposition}[$\mathscr A$ の主枝の帰属]
+\begin{proposition}[$\mathsf L$ の三枝の全帰属]
+\label{prop:product-doubleline-regular-p-L-membership}
+式\eqref{eq:product-doubleline-regular-p-lambda-model}の全閉点は、
+本稿で認定した成分の和へ帰属する。
+\end{proposition}
+\begin{proof}
+因子交換と第一因子内の二座標の交換を合わせた自己同型
+\[
+ (a',b',c',d')=(d,c,a,b)
+\]
+を施し、全体を $-1/\lambda$ 倍する。新しい六係数は
+\[
+ \left(a,\frac{c^2}{\lambda},
+ \frac{z+(\lambda-2)a+c(d+b)}{\lambda},
+ -c,\frac{c+h(d+b)}{\lambda},-\frac c\lambda\right)
+\]
+である。従って第一純粋係数は再び $a$ で、$a=0$ の境界行列は
+\[
+ U_0=\frac{N_b}{\lambda},\qquad
+ N_b=-E_{01}+zE_{20}+bE_{21},\qquad
+ N_b^2=-zE_{21},\quad N_b^3=0.
+\]
+$z\ne0$ なら正則冪零境界なので、
+\S\ref{sec:product-doubleline-regular}と
+\S\ref{sec:product-doubleline-triangular}の全帰属結果を適用できる。
+$z=0$ なら二つの係数は独立な共通核型である。実際、
+\[
+ S=\begin{pmatrix}0&1&0\\-\lambda&0&0\\0&0&\lambda\end{pmatrix},
+ \qquad \det S=\lambda^2\ne0
+\]
+による定数target共役は $U_0$ を $E_{10}+bE_{20}$ に移す。
+従って定理\ref{thm:product-doubleline-common-kernel-completion}が適用できる。
+この二分は $h$ の値に依存せず、三枝の全ての特殊値を含む。
+\end{proof}
+
+\begin{proposition}[$\mathsf A$ の主枝の帰属]
 \label{prop:product-doubleline-regular-p-A-main-membership}
-表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathscr A$ で
+表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathsf A$ で
 $r=0,4f=y^2$ とした全閉点は $\mathcal F_4$ に属する。
 $\alpha,y,z,w$ の全ての零係数と特殊値を含む。
 \end{proposition}
@@ -212,7 +247,7 @@ $t\ne0$、$t^2\ne\delta^2$ でこれらは可逆である。
 \begin{theorem}[二重直線／共点三直線の開軌道成分]
 \label{thm:product-doubleline-regular-p-open-orbit}
 表\eqref{eq:product-doubleline-regular-p-zero-table}の
-$\mathscr A$ において $\alpha=-1/2$ とした四パラメーター族を $\Omega_{y,r,z,w}$ と書く。
+$\mathsf A$ において $\alpha=-1/2$ とした四パラメーター族を $\Omega_{y,r,z,w}$ と書く。
 すなわち
 \begin{equation}\label{eq:product-doubleline-regular-p-open-family}
  \begin{aligned}
@@ -283,20 +318,19 @@ $\mathcal Z$ 対は一方の純粋係数が恒等的に零である。
 \begin{remark}[帰属済み部分と残る入力]
 \label{rem:product-doubleline-regular-p-membership-status}
 全三十四係数の閉点は本節の表で尽くした。
-成分帰属を結論したのは、$\lambda\mu\ne0$ の二次曲線型、
-$\mathscr A$ の $r=0,4f=y^2$ という主枝、および
-$\mathscr A,\alpha=-1/2$ の開軌道成分である。
-この段階では、$\mathscr L_{\lambda,h,z}$ の三枝、
-$\mathscr A$ の $\alpha=0,r=0,f$ 任意という追加枝、
-$\mathscr B$、$\mathscr C$ の全帰属は未完である。
+成分帰属を結論したのは、$\lambda\mu\ne0$ の二次曲線型、$\mathsf L$ の三枝、
+$\mathsf A$ の $r=0,4f=y^2$ という主枝、および
+$\mathsf A,\alpha=-1/2$ の開軌道成分である。
+この段階では、$\mathsf A$ の $\alpha=0,r=0,f$ 任意という追加枝、
+$\mathsf B$、$\mathsf C$ の全帰属は未完である。
 特に本節を正則 $P$ の全成分帰属定理として引用しない。
 特殊値を保持した最小の再開入力は
-式\eqref{eq:product-doubleline-regular-p-lambda-conditions}と
-\eqref{eq:product-doubleline-regular-p-zero-conditions}である。
+式\eqref{eq:product-doubleline-regular-p-zero-conditions}である。
 \end{remark}
 
 \nolinkurl{check_product_doubleline_highest_regular_p.py} は
 全線形核、閉点還元、十二式の必要十分性、三曲線の例外値、
-$\mathscr A$ 主枝の $\mathcal F_4$ からの射影退化、
+$\mathsf L$ の六係数の変換と境界行列、
+$\mathsf A$ 主枝の $\mathcal F_4$ からの射影退化、
 開軌道族の普遍Jacobi式と大域性、全Jacobi微分・群尺度微分の厳密階数と小行列式を確認する。
 \texttt{--certificates} で証明書の行・列も表示する。

@@ -31,7 +31,7 @@ P²×P²では全rank2、一方のpureが被約既約、または滑らかな二
 
 最高次束の全元は冪零であり、全Poisson条件からK²=L²=KL=LK=0が従います。正則冪零型と独立な共通核型は存在しません。最高次が比例しL≠0の全閉点は帰属済みで、残余二族は**三角形／零pureの滑らかな16次元四成分Z_x/y^(△,3)、Z_x/y^(△,4)**の境界となります。[構成と成分性](papers/sections/product_triangle_zero_pure_components.tex)には全パラメーターの実変形と厳密な接空間証明書があります。
 
-独立共通像型に加え、L=0の半単純Pと垂直最小Pも全帰属しました。水平最小Pは正則P=∂c+c∂dの掃引閉包へ移るため、次の最優先課題は**正則Pの全係数還元で得た有限個の族の帰属**です。零係数・例外値を含む[具体入力](notes/product_line_boundaries.md#doubleline-highest)から再開できます。三角形のR,S同時非零、およびP0の両側非Lie支持も[研究方針](00_research_plan.md)に保持しています。
+独立共通像型に加え、L=0の半単純Pと垂直最小Pも全帰属しました。水平最小Pは正則P=∂c+c∂dの掃引閉包へ移るため、正則PのL三枝とA主枝も帰属したため、次の最優先課題は**残るAの追加枝、B、Cの帰属**です。零係数・例外値を含む[具体入力](notes/product_line_boundaries.md#doubleline-highest)から再開できます。三角形のR,S同時非零、およびP0の両側非Lie支持も[研究方針](00_research_plan.md)に保持しています。
 
 **E_x/y^nsは17次元の一般二重成分、O_x/y^dcは16次元の一般滑らかな開軌道成分**です。前者の一般Pfaffianは両因子に分離せず、後者の一般pureは二重直線／共点三直線です。成分性・相異性の証明は[非分離二重成分](papers/sections/product_doubleline_highest_mixed_double.tex)と[正則Pの全閉点表・開軌道](papers/sections/product_doubleline_highest_regular_p.tex)にあります。
 
