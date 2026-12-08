@@ -1,0 +1,225 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.52.
+\subsection{半整数共鳴の全帰属と特殊点の十七次元局所構造}
+\label{sec:product-doubleline-constant-half-geometry}
+
+\begin{lemma}[共点成分の二次係数表示]
+\label{lem:product-doubleline-constant-half-quadratic-family}
+十個の任意の複素数
+$\alpha,\beta,\gamma,\delta,\epsilon,\zeta,h_0,h_1,h_2,h_3$ に対し
+\begin{equation}\label{eq:product-doubleline-constant-half-quadratic-family}
+\begin{gathered}
+ A=\alpha a^2+2\beta a+\gamma,\qquad
+ B=\alpha c^2+2\delta c+\epsilon,\\
+ C=\alpha ac+\delta a+\beta c+\zeta,\qquad
+ H=h_0+h_1a+h_2c+h_3ac,\\
+ R=-(\alpha c+\delta)b+(\alpha a+\beta)d+H,\qquad
+ \Pi=(A,0,C,-C,R,B)
+\end{gathered}
+\end{equation}
+と置く。全ての $\Pi$ は大域Poisson構造であり、
+既知成分 $\mathcal R_{\mathrm{cc}}$ に属する。
+その全群・尺度掃引閉包は $\mathcal R_{\mathrm{cc}}$ に等しい。
+\end{lemma}
+\begin{proof}
+純粋係数は次数二以下であり、混合各係数は各因子で一次以下なので、
+全パラメーターで大域的である。
+四つのJacobi式のうち二つは恒等的に零であり、残る二つは
+\[
+ A(R_b+C_a)+C(R_d+C_c-A_a),\qquad
+ C(C_a-R_b-B_c)+B(C_c-R_d)
+\]
+である。$R_b=-C_a$、$R_d=C_c$、$A_a=2C_c$、$B_c=2C_a$
+によって両式も零となる。$H$ の全四係数を保持した恒等式である。
+
+$\alpha=1,\beta=\delta=0,\gamma=u,\epsilon=v,\zeta=1,H=k$ とすれば、
+式\eqref{eq:product-concurrent-concurrent-symmetric}の全族
+\[
+ \Sigma_{u,v,k}=(a^2+u,0,ac+1,-ac-1,ad-bc+k,c^2+v)
+\]
+を得る。十変数族の群・尺度掃引閉包は既約であり、
+$\Sigma$ の掃引閉包である認定済み成分 $\mathcal R_{\mathrm{cc}}$ を含む。
+既約成分の極大性から両者は等しい。
+\end{proof}
+
+\begin{proposition}[第二半共鳴族の全帰属]
+\label{prop:product-doubleline-constant-half-second-membership}
+全 $(\kappa,g,x,y)\in\CC^4$ について
+\[
+ \mathsf {II}_{\kappa,g,x,y}\in\mathcal R_{\mathrm{cc}}.
+\]
+特に $g\ne0$ の三直線型だけでなく、全ての零係数の極限も含む。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:product-doubleline-constant-half-second-orbit}により
+$\vartheta=\mathsf {II}_{1,1,1,0}$ の帰属だけを示せばよい。
+積射影変換
+\[
+ \Phi(a,b,c,d)=(a,2b,1/d,c/d),\qquad
+ \Phi^{-1}(a,b,c,d)=(a,b/2,d/c,1/c)
+\]
+によって
+\[
+ \Phi_*\vartheta=(2a,0,c-a,a-c,b+d+2ac,1-2c)
+\]
+となる。これは前補題の
+$(\alpha,\beta,\gamma,\delta,\epsilon,\zeta)=(0,1,0,-1,1,0)$、$H=2ac$
+という一点である。
+
+さらに帰属を実際の直線で具体化できる。全 $h\in\CC$ に対して
+\begin{equation}\label{eq:product-doubleline-constant-half-pencil}
+\begin{split}
+ \vartheta_h=\bigl(&a+ha^2/2,\ 1-ad+ha,\ 0,\\
+ &c+bd+a(1-cd/2)+h(ac-b),\
+       d(1-ad+ha)/2,\ d^2(d-2)+hd\bigr)
+\end{split}
+\end{equation}
+と置くと、$\vartheta_0=\vartheta$ であり、
+$\Phi_*\vartheta_h$ は同じ十変数族の $\alpha=h$ とした点である。
+従ってこれは全パラメーターで大域Poissonとなる実際のアフィン直線である。
+$h\ne0$ に対して
+\[
+ \Psi_h(a,b,c,d)=
+ \left(ha+1,\ b-\frac ah+\frac1{h^2},\ hc-1,\ d+\frac2{h^2}\right)
+\]
+は積アフィン変換であり、全六係数について
+\begin{equation}\label{eq:product-doubleline-constant-half-pencil-normalization}
+ (\Psi_h)_*\Phi_*\vartheta_h
+       =\Sigma_{-1,\,h-1,\,-3/h^2}
+\end{equation}
+が成り立つ。追加の尺度は不要である。
+逆変換は
+\[
+ \Psi_h^{-1}(a,b,c,d)=
+ \left(\frac{a-1}{h},\ b+\frac{a-2}{h^2},\
+       \frac{c+1}{h},\ d-\frac2{h^2}\right)
+\]
+である。二つの射影行列の行列式はともに $h$ なので、
+正常化の唯一の除外値は明記した $h=0$ である。
+全 $h\ne0$ で既知成分への帰属を得て、閉性から $h=0$ も帰属する。
+最後に第二族の軌道閉包への全パラメーター還元によって結論を得る。
+\end{proof}
+
+\begin{remark}[実横断方向と接空間の区別]
+\label{rem:product-doubleline-constant-half-actual-direction}
+$\Phi_*\vartheta$ における全Jacobi微分、群微分、群・尺度微分、
+十変数族を加えた実微分、および $\alpha$ 一方向だけを加えた実微分の
+厳密階数は、それぞれ
+\[
+ 65,\quad15,\quad16,\quad17,\quad17
+\]
+である。列ごとに分母を払った非零小行列式は、この順に
+$1,41,40,72,28\pmod{101}$ となる。
+従って式\eqref{eq:product-doubleline-constant-half-pencil}は軌道に横断する
+実方向を与える。$h=2$ では全Jacobi微分の階数が $67$、
+群・尺度・直線方向の階数が $17$ であり、
+対応する小行列式は $68,84\pmod{101}$ である。
+この点は全Poisson概型の滑らかな十七次元点となる。
+$h=0$ では全接空間が十九次元なので、その全完備局所環の形を
+これらの階数だけから決めることはできない。
+\end{remark}
+
+\begin{theorem}[第二正常点の局所次元と横断接錐]
+\label{thm:product-doubleline-constant-half-local}
+全Poisson概型 $\mathcal P$ の点
+$\vartheta=\mathsf {II}_{1,1,1,0}$ における局所次元は十七である。
+群と尺度の十六方向を分離した形式横断切片を
+$\operatorname{Spf}\CC[[s,t,u]]/I$ と取ると、
+その接錐の台は一本の直線
+\[
+ u=0,\qquad 2s-7t=0
+\]
+である。従って $\vartheta$ を通る既約成分の次元は全て十七以下である。
+横断局所環の被約性、形式枝の一意性、通過成分の一意性は、
+この主張に含めない。
+\end{theorem}
+\begin{proof}
+全Jacobi式を $\mathcal J:\CC^{84}\longrightarrow\CC^{160}$、
+$J=d\mathcal J_\vartheta$ とする。
+補題\ref{lem:product-doubleline-constant-half-second-orbit}から
+$\operatorname{rank}J=65$、群・尺度軌道の接空間 $O$ の次元は十六である。
+$\ker J/O$ の基底として、六係数表示で次の三方向を取る：
+\begin{align*}
+ \delta_0&=\left(\frac{8a^2}{7},\frac{-9ad+18a+1}{7},0,
+                ac+\frac{5bd-10b}{7},\frac17,0\right),\\
+ \delta_1&=(-2a^2,3ad-6a+1,0,-bd+2b,ad,0).
+\end{align*}
+残る $\delta_2$ の六成分は
+\begin{align*}
+ (\delta_2)_{ab}&=-\frac{a^3}{2}+\frac{15a^2}{8}-4ab+b,\\
+ (\delta_2)_{ac}&=-3a^2+\frac32acd-3ac-\frac38ad+\frac92a+c-\frac98,\\
+ (\delta_2)_{ad}&=\frac32ad^2-3ad+\frac d2-1,\\
+ (\delta_2)_{bc}&=-3ab-\frac12ac^2+\frac32bcd-3bc-\frac38bd+\frac32b+c^2,\\
+ (\delta_2)_{bd}&=-\frac12acd+\frac a2+\frac32bd^2-3bd+cd-\frac c2-\frac14,\\
+ (\delta_2)_{cd}&=1
+\end{align*}
+である。大域性と $J\delta_i=0$ は係数比較で成り立ち、
+$O$ とこれら三列を合わせた行列の有理数階数は十九である。
+
+共通八十四基底・百六十係数の順序を固定し、
+$J$ の行・列をそれぞれ先頭から選んだ独立な添字集合を $R,C$ とする。
+$T=J_{R,C}^{-1}$、$E=J_{*,C}$ と置く。
+標準基底の $C$ 列で張る六十五方向と三つの $\delta_i$ を合わせた
+六十八次元アフィン切片を取る。
+群・尺度のうち十六個の独立方向とこの切片の作用写像は微分が可逆なので、
+形式的には十六次元の滑らかな因子と切片との直積となる。
+さらに $R$ 番の六十五Jacobi式を形式陰関数定理で解く。
+残る形式理想を $I\subset\CC[[s,t,u]]$ とする。
+
+以下はこの形式消去の四次までの正確な計算である。
+$\mathcal B(v,w)=\mathcal J(v+w)-\mathcal J(v)-\mathcal J(w)$ と書き、
+\[
+ v_1=s\delta_0+t\delta_1+u\delta_2,\qquad
+ q_2=\mathcal J(v_1),\qquad q_3=\mathcal B(v_1,v_2),\qquad
+ q_4=\mathcal J(v_2)+\mathcal B(v_1,v_3)
+\]
+とする。$v_i$ は $C$ 番以外の座標を零にし、
+$(v_i)_C=-T(q_i)_R$ と再帰的に定める。
+消去後の残余の次数 $i$ の部分は
+\[
+ f_i=q_i-ET(q_i)_R\qquad(i=2,3,4)
+\]
+である。二次係数行列の独立な行を $R_2$ とし、
+$f_2=P_2(f_2)_{R_2}$ となる定数行列 $P_2$ を取る。
+このとき
+\[
+ (f_2)=\bigl(u(s-7t/2),u^2\bigr),\qquad
+ g_3=f_3-P_2(f_3)_{R_2}
+\]
+であり、$g_3|_{u=0}=0$ となる。
+ここで $g_3$ は単に切り詰めた族の三次Jacobi残余ではなく、
+元の形式方程式の二次項を消した真の初項である。
+
+四次でも同じ区別を保つため、
+$g_4=f_4-P_2(f_4)_{R_2}$ と置き、ベクトル
+\[
+ h_3=\bigl(g_3,\ s(f_2)_{R_2},\ t(f_2)_{R_2},\ u(f_2)_{R_2}\bigr),\quad
+ h_4=\bigl(g_4,\ s(f_3)_{R_2},\ t(f_3)_{R_2},\ u(f_3)_{R_2}\bigr)
+\]
+を作る。$h_3=P_3(h_3)_{R_3}$ となる独立行と定数行列を選べば、
+$h_4-P_3(h_4)_{R_3}$ の各成分も真の初期理想に属する。
+$u=0$ 上で、その二成分は非零有理数倍を除いて
+\begin{align*}
+ q^{(1)}&=(2s-7t)(22s+7t)(30s-77t)(706s-581t),\\
+ q^{(2)}&=(2s-7t)\bigl(29432760s^3-96046308s^2t
+                  +39697042st^2+11812185t^3\bigr)
+\end{align*}
+となる。この二式の最大公約因子は $2s-7t$ である。
+以上は有理数上の行操作・係数比較・多項式の最大公約因子だけで再現される。
+従って $u^2$ とこの二つの四次初項から、
+横断接錐の台は $u=2s-7t=0$ に含まれる。
+局所環とその接錐の次元は等しいので $\dim_\vartheta\mathcal P\le17$ を得る。
+
+一方、命題\ref{prop:product-doubleline-constant-half-second-membership}により
+十七次元の既約成分 $\mathcal R_{\mathrm{cc}}$ が $\vartheta$ を通る。
+従って局所次元は十七であり、横断接錐の台は上の直線全体に等しい。
+四次までの初項の台が一本であることから、完成局所環の被約性や
+形式枝の個数を推論してはいない。
+\end{proof}
+
+\paragraph{再現。}
+\nolinkurl{check_product_doubleline_constant_half_geometry.py} は、
+十変数族の大域Jacobi恒等式、合法な座標変換、全パラメーターの実pencil同定、
+全八十四方向の微分と実族の階数、真の二次・三次・四次初項を厳密に再生成する。
+\texttt{--certificates} は小行列式・形式消去のピボット添字を表示する。
+有限次数の初項検算から全完成局所環の表示は結論しない。

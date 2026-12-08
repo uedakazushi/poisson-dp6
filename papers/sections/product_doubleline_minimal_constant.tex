@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.51. 定数最小境界の半単純留数と三つの共鳴値。
+% 2026-12-08 / v0.52. 定数最小境界の半単純留数と三つの共鳴値。
 \subsection{定数最小境界の半単純留数と三つの共鳴値}
 \label{sec:product-doubleline-minimal-constant}
 
@@ -357,7 +357,9 @@ $g=0$ にも延長すると、
 \]
 右辺は十六次元既約閉集合である。
 従って全第二族の既存成分への帰属は、一点 $\vartheta$ の帰属へ還元される。
-この閉集合自体の成分性や通過成分の一意性は主張しない。
+命題\ref{prop:product-doubleline-constant-half-second-membership}で
+この閉集合は十七次元成分 $\mathcal R_{\mathrm{cc}}$ の真部分集合と分かる。
+通過成分の一意性は主張しない。
 \end{lemma}
 \begin{proof}
 $H_h(a,b,c,d)=(a,b+ha,c+h,d)$ と置くと、全パラメーターで
@@ -413,14 +415,15 @@ $JD_*=0$ であり、厳密有理数階数と列ごとに分母を払った
 \end{proof}
 
 \begin{remark}[帰属済みの範囲と残る入力]
-$\sigma=0,u\ne0$ および $\sigma=1,v\ne0$ は全て帰属し、
-$\sigma=1/2,F_3\ne0$ の未帰属点があれば第二正常族 $\mathsf {II}$ に属する。
-後者では、三直線型でない純粋式は既存の既約三次・二次曲線の尽性に入り、
-三直線型は上の二正常族で尽くされるためである。
-第二正常族の全帰属、$\sigma=0,u=0$、$\sigma=1,v=0$、
-$\sigma=1/2,F_3=0$ および他の $\sigma$ における残余系の全帰属は、
-本節では結論しない。
-固定切片の被約性や、特殊点の全Poisson局所環も別の問題である。
+$\sigma=0,u\ne0$、$\sigma=1,v\ne0$、$\sigma=1/2,F_3\ne0$ は全て帰属する。
+最後の主張では三直線型を二正常族へ分け、
+命題\ref{prop:product-doubleline-constant-half-first-membership}と
+\ref{prop:product-doubleline-constant-half-second-membership}を使う。
+三直線型でない純粋式は既存の既約三次・二次曲線の尽性に入る。
+残る $u=v=F_3=0$ でも、$w\ne0$ は
+定理\ref{thm:product-doubleline-constant-w-nonzero-membership}で帰属する。
+$w=0$ の有限残余と平行移動型の全帰属は未完である。
+固定切片の被約性と特殊点の全Poisson局所環は別の問題である。
 \end{remark}
 
 \paragraph{再現。}

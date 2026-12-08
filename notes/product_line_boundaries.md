@@ -1,26 +1,119 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-08 / v0.51。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-08 / v0.52。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 <a id="doubleline-minimal-boundary"></a>
 
-## 次の入力：定数最小境界E10の残余
+## 次の入力：定数最小境界E10の半単純残余と平行移動型
 
-二重直線A=aでは、零境界の全帰属は `thm:product-doubleline-zero-boundary-exhaustive`、一次最小境界bE10の全帰属は `thm:product-doubleline-minimal-linear-completion` で完了した。残る最小境界は `U|a=0=E10`。正則境界・独立共通核/共通像境界も帰属済みである。
+二重直線A=aでは、零境界の全帰属は `thm:product-doubleline-zero-boundary-exhaustive`、一次最小境界bE10の全帰属は `thm:product-doubleline-minimal-linear-completion` で完了した。正則境界・独立共通核/共通像境界も帰属済み。定数 `U|a=0=E10` では全Jordan型と半整数共鳴の全枝が帰属し、次は下表の二入力を扱う。
 
-全表示は `U=N+bM+aD+a²K+abL`、`V=C+bH+aP+abK+b²L`。D,C,H,P,K,Lの全48係数とB(c,d)の全10係数を保持する。全境界に共通する十行列式・八純粋式は[非零境界の全方程式](../papers/sections/product_doubleline_nonzero_boundary.tex)の `prop:product-doubleline-nonzero-full-equations` を正本とする。最高次束〈K,L〉の全元は冪零であるが、零境界固有の相互積零結論を未検証で流用しない。source剪断b′=b+taはN,Mを固定し、`C′=C+tN, D′=D−tM, H′=H+tM, P′=P+t(D−H)−t²M, K′=K−tL` と変換する。
+全表示は `U=N+bM+aD+a²K+abL`、`V=C+bH+aP+abK+b²L`。D,C,H,P,K,Lの全48係数とB(c,d)の全10係数を保持する。全境界に共通する十行列式・八純粋式は[非零境界の全方程式](../papers/sections/product_doubleline_nonzero_boundary.tex)の `prop:product-doubleline-nonzero-full-equations` を正本とする。最高次束〈K,L〉の全元は冪零であるが、零境界固有の相互積零結論は流用しない。source剪断b′=b+taはN,Mを固定し、`C′=C+tN, D′=D−tM, H′=H+tM, P′=P+t(D−H)−t²M, K′=K−tL` と変換する。
 
 定数境界N=E10=∂c、M=0では、許されたtargetアフィン変換によりCは次の三型に尽くされる。原稿 `lem:product-doubleline-constant-C-normal-forms` は零・共鳴値を含めて証明している。
 
-| Cの型 | 得られた有限入力・帰属 | 残る問題 |
+| Cの型 | 確定した帰属 | 次の入力 |
 |---|---|---|
-| `(c,σd)` | 全十九変数の必要十分切片。σu=(σ−1)v=(2σ−1)F3=0。σ=0,u≠0とσ=1,v≠0の全枝は帰属、σ=1/2,F3≠0の三直線型はI/IIに尽くされる | IIの全帰属、他の共鳴枝と一般σの残余 |
-| `(c,1)` | 全方程式から直接扱える平行移動型 | 全閉点分類・帰属 |
-| `(c+d,d)` | 全閉点でD=(p+rd,t)。r≠0では六変数族と条件pz=z(3F+r)=0。z≠0を新O_x^(dc,J)へ帰属 | z=0の別枝と一般r=0 |
+| `(c,σd)` | 全十九変数切片。σu=(σ−1)v=(2σ−1)F3=0。u≠0、v≠0、F3≠0の全枝と、残部のw≠0は帰属 | `Z_(j,σ)` と `u=v=F3=w=t=0` の全残余 |
+| `(c,1)` | 全十行列・八純粋式から直接扱える平行移動型 | 全閉点分類・帰属 |
+| `(c+d,d)` | 全58係数から全閉点を帰属。r=0も含む | この型の尽性は完了。特殊点の全局所環は別問題 |
 
-半単純型の正本は[定数境界の半単純留数](../papers/sections/product_doubleline_minimal_constant.tex)。 σ=1,v≠0では合法な平方完成の後にF0F2=jF2=0の二枝へ還元する。F2≠0は因子交換と対角化で帰属済みの定数二境界三角形型、F2=0は全パラメーターの実Poisson pencilで既存I_xへ入る。σ=1,v=0はこの完了範囲に含めない。
+### 半単純型で実際に残った有限入力
+
+正本は[半単純全係数切片](../papers/sections/product_doubleline_minimal_constant.tex)と[残部の有限還元](../papers/sections/product_doubleline_constant_semisimple_remainder.tex)。u、v、F3のいずれかが非零の入力は全帰属したので、以後は `u=v=F3=0` とする。
+
+第二pureは `B=F0+F1d+F2d²−c(t+wd)` となる。w≠0では、二次因子が既約なら既存二次曲線の尽性、可約なら合法な剪断後に
+
+\[
+ (a,1+aqc,a(t+wd),c,\sigma d-a\sigma tc,-c(t+wd)),
+ \qquad\sigma t(q-w)=0
+\]
+
+へ移る。交換・尺度によりR=0の片側アフィン三角形に入り、全帰属する。w=0,t≠0では二次因子の既約型と独立境界束を除いた後、全例外σを保って
+
+\[
+ (a,1+qac,a,c+ax,\sigma d+jb-a(j+\sigma)c,-c),
+ \quad qx=q(j+\sigma)=x(j-2)=0
+\]
+
+へ還元する。q≠0は実三角形pencil、x≠0は交換後の正則冪零境界へ帰属する。ここで残る二変数族は
+
+\[
+ \boxed{\mathsf Z_{j,\sigma}=(a,1,a,c,\sigma d+jb-a(j+\sigma)c,-c)}.
+\]
+
+全j,σでPoissonだが、族全体の帰属は未確定。j=−σの線は既帰属のΨ部分族である。`check_product_doubleline_constant_semisimple_remainder.py` は全消去と変換を再生成する。閉点上で冪を零にする段階と商環を保つ消去を区別している。
+
+もう一つの入力は **u=v=F3=w=t=0**。元の十九変数モデル `check_product_doubleline_minimal_constant.py:model()` にこの代入を行い、全十行列・八純粋式を再生成する。B=F0+F1d+F2d²、σは自由であり、K,Lの全残余を残す。σで除算して共鳴値を落とさない。Zの帰属とこの枝の全帰属を合わせても、平行移動C=(c,1)は別に残る。
+
+### 完了した半整数共鳴と代表点の局所構造
+
+σ=1/2、F3=g≠0、第二pureが三一次式の積の場合、全解は
+
+\[
+\begin{aligned}
+ \mathsf I&=(a,1+2a(f-\kappa d),0,c+b(-2f+\kappa d)+a(x+yd),d/2,d(f-\kappa d+gd^2)),\\
+ \mathsf {II}&=(a,1-\kappa ad,0,c+\kappa bd+a(x+yd-\kappa cd/2),d(1-\kappa ad)/2,d^2(gd-2\kappa))
+\end{aligned}
+\]
+
+に尽くされる。両式はg=0にも延び、全パラメーターで **I⊂E_x^ns、II⊂R_cc** である。Iの帰属は既存Θ_eとの全係数同定と既約掃引閉包の極大性による。
+
+IIのκgx≠0は全てϑ=II_(1,1,1,0)と同じ軌道である。剪断 `(a,b,c,d)↦(a,b+pa,c+p,d)`、p=2y/(3κ)でyを消し、次に `(Aa,Bb,(B/A)c,λd)` と尺度1/B、A=κ²/g、λ=g/κ、B=A²/xでϑへ移る。従って全四変数掃引閉包はϑの16次元軌道閉包となる。
+
+ϑから既知R_ccへは[実Poisson直線と射影正常化](../papers/sections/product_doubleline_constant_half_geometry.tex)、`prop:product-doubleline-constant-half-second-membership`を使う。Φ=(a,2b,1/d,c/d)の後の十変数二次係数族は、全てR_ccに入り、将来の同定にも再利用できる。全接空間19・実軌道16・局所次元17であり、この軌道閉包自身は成分ではない。横断接錐の台は一本の直線だが、全完成局所環・被約性・形式枝の一意性は未決。[局所ノート](product_local_geometry.md#theta)と `check_product_doubleline_constant_half_geometry.py --certificates`を参照する。
+
+一般にad=0を保つ六係数 `(A(a),P(a,d),0,R(a,b,c,d),S(a,d),B(d))` のJacobi条件は
+
+\[
+ A R_b+P R_c+A P_a-S P_d-PA'=0,\qquad
+ SB'+PS_a-BS_d-SR_b-BR_c=0.
+\]
+
+Rのb,cに依存しない部分はこの二式に現れない。全大域性の次数条件を保ち、CやBを固定した狭い試行族の不存在を全Poisson変形の不存在と解釈しない。
+
+### 完了したJordan型の全閉点帰属
+
+正本は[Jordan型の全帰属](../papers/sections/product_doubleline_minimal_constant_exceptional.tex)、`thm:product-doubleline-constant-jordan-exhaustive`。全58係数から十変数・十八式の閉点切片を再生成し、r,F,t,p,x,yの零値を全て保持して場合分けする。
+
+全四変数族
+
+\[
+ \Omega_{r,z,v,w}=(a,1+rad+rz a^2/3,0,c+d+a(w+vd)+rzab/3,d+za,-rd^2/3+z/2)
+\]
+
+と因子交換の掃引閉包は、16次元・一般点滑らか・mixed4・rank4のO_x/y^(dc,J)。全特殊値も帰属する。単純線のPoisson性を閉incidenceで扱う相異性の証明を保持する。
+
+r≠0は条件 `pz=z(3F+r)=0` の二枝に尽くされ、z≠0がΩ、z=0が
+
+\[
+ \mathsf J_1(p,r,F,v,w)
+ =(a,1+a(p+rd),0,c+d-bp+a(w+vd),d,d(Fd+p)).
+\]
+
+全五変数族の掃引閉包は既存 **Q_y^(3)** に等しい。座標交換Φ=(c,d,b,a)による `−Φ_*Λ_(h,e)=J1(1,1,e,h,0)` と既約成分の極大性を使う。Pfaffianは `d(−1+(F−r)ad)`、mixedは高々3。帰属は全特殊点の局所環を一括して決める主張ではない。
+
+r=0ではF≠0がJ1、F=0,t≠0が交換後の独立境界束へ帰属する。後者の二係数はtarget原点での値の行列式が常に1である。F=t=0では、閉点でpu=0を加えた残余イデアルは七変数上の五式
+
+\[
+ px=pu=x(u+y-x)=0,\quad
+ u^2-ux+xv-2py=0,\quad
+ z(6p+3u+y-2x)-2xw=0
+\]
+
+に一致する。p≠0はJ1、p=x=0はΩまたは交換後の零境界、p=0,x≠0はtarget剪断後にΞ_(x,β,0)へ入る。最後の族には
+
+\[
+ \begin{aligned}
+ \Xi_{x,\beta,\epsilon}=(&a(1+x\epsilon a),1+x\epsilon a,0,\\
+ &(1+x\epsilon a)(c+d)+(\epsilon-1)\beta a,
+ d-xb+xa(c+d)+2\beta a,\beta)
+ \end{aligned}
+\]
+
+という全パラメーターPoisson pencilがあり、合法な変換で **C_x^tr** の定義族へ移る。閉性によりx=0、β=0、ε=0も含む。再現は `check_product_doubleline_minimal_constant_exceptional.py --certificates`。有限切片の根基性や全特殊点の完備環は結論しない。
 
 ### 完了した一次境界bE10
 
@@ -33,47 +126,7 @@
  (a,b+aqd,0,c-bqd+a(Y+Zd),0,0)
 \]
 
-に尽くされる。全点でK=L=0、Pfaffian=0、一般Poisson階数2。全rank2の既存尽性により帰属する。任意の非定数比例境界(u+vb)E10、v≠0もsourceアフィン変換で含まれる。正規化した八変数残余イデアルの根基は `(X)+(α,u,v,r)(q,Y,Z)` であり、根基化前のイデアルや全Poisson概型を被約と結論しない。十分な証明は[一次境界の全補完](../papers/sections/product_doubleline_minimal_linear.tex)。
-
-### 半整数共鳴の二正常族と次の一点
-
-σ=1/2、F3=g≠0、第二pureが三一次式の積である場合、全解は
-
-\[
-\begin{aligned}
- \mathsf I&=(a,1+2a(f-\kappa d),0,c+b(-2f+\kappa d)+a(x+yd),d/2,d(f-\kappa d+gd^2)),\\
- \mathsf {II}&=(a,1-\kappa ad,0,c+\kappa bd+a(x+yd-\kappa cd/2),d(1-\kappa ad)/2,d^2(gd-2\kappa))
-\end{aligned}
-\]
-
-に尽くされ、両式はg=0へもPoisson族として延びる。Iの全五変数はE_x^nsへ帰属する。既存Θ_eとの因子交換・射影変換の全係数恒等式と、既約掃引閉包の極大性を使うので、特定の一般パラメーターだけの帰属ではない。
-
-IIの全帰属は未完。κgx≠0の全点は合法な積アフィン変換と全体尺度によりII_(1,1,1,0)へ移る。まず `(a,b,c,d)↦(a,b+pa,c+p,d)`、p=2y/(3κ)でyを消し、次に `(Aa,Bb,(B/A)c,λd)` と尺度1/Bを用い、A=κ²/g、λ=g/κ、B=A²/xとする。従って四変数族の群・尺度掃引閉包はこの一点の16次元軌道閉包となる。この一点を既存成分に帰属させれば全特殊値も閉性で帰属するが、軌道閉包自身が成分かどうかは未決である。
-
-II_(1,1,1,0)では全Jacobi微分のQQ階数65、群・尺度方向の階数16で、全接空間は19次元。これは点での厳密計算であり、新成分や一般非被約構造の認定ではない。新しいJordan滑らか成分への一般帰属をpure型だけで推測しない。
-
-次の変形計算では、ad=0を保つ六係数 `(A(a),P(a,d),0,R(a,b,c,d),S(a,d),B(d))` が便利である。全Jacobi条件は
-
-\[
- A R_b+P R_c+A P_a-S P_d-PA'=0,\qquad
- SB'+PS_a-BS_d-SR_b-BR_c=0
-\]
-
-となる。Rのb,cに依存しない部分はこの二式に現れない。全大域性の次数条件も保つ。A=a+εa²への変形ではCやBを固定した狭い試行族の不存在を、全Poisson変形の不存在と解釈しない。
-
-### Jordan型の新しい二成分と残余
-
-全四変数族
-
-\[
- \Omega_{r,z,v,w}=(a,1+rad+rz a^2/3,0,c+d+a(w+vd)+rzab/3,d+za,-rd^2/3+z/2)
-\]
-
-と因子交換の掃引閉包は、相異なる16次元・一般点滑らか・mixed4・rank4の成分O_x/y^(dc,J)である。全四変数の特殊値も同じ成分に属する。成分性・旧成分との相異性は[Jordan型の証明](../papers/sections/product_doubleline_minimal_constant_exceptional.tex)、局所構造の要点は[局所ノート](product_local_geometry.md)を参照する。
-
-Jordan型のr≠0の全閉点では、上の族のacを`1+a(p+rd)+rz a²/3`、bcを`c+d−bp+a(w+vd)+rzab/3`、Bを`Fd²+pd+z/2`に置き換え、条件 `pz=z(3F+r)=0` を課す。z≠0ならΩとなる。z=0は全(p,r,F,v,w)でPoissonとなる別枝で、全帰属は未決。さらに一般Jordan切片のr=0も残る。全十変数・十八残式を再生成する最小入力は `check_product_doubleline_minimal_constant_exceptional.py` にあり、探索時の保存済み出力を必要としない。
-
-このz=0別枝のPfaffianは `d(−1+(F−r)ad)` で、全値で一般rank4、mixedは高々3である。Fp≠0で第二pureは被約共点三直線となる。点(p,r,F,v,w)=(1,2,3,5,7)では全JacobiのQQ階数65、群・尺度・五変数族の微分階数17、mixed3を厳密に計算した。これは未帰属点の計算的観察であり、新成分や局所環の認定ではない。再現は上の六係数にz=0を入れ、`regular.dictionary` で大域係数へ移し、`engine.derivative_matrix` と `engine.parameter_matrix` を作ってQQ階数を取る。これらは同checkerの共通依存として利用できる。
+に尽くされる。全点でK=L=0、Pfaffian=0、一般Poisson階数2。全rank2の既存尽性により帰属する。任意の非定数比例境界(u+vb)E10、v≠0もsourceアフィン変換で含まれる。正規化八変数残余イデアルの根基は `(X)+(α,u,v,r)(q,Y,Z)` であり、根基化前のイデアルや全Poisson概型を被約と結論しない。十分な証明は[一次境界の全補完](../papers/sections/product_doubleline_minimal_linear.tex)。
 
 <a id="doubleline-highest"></a>
 

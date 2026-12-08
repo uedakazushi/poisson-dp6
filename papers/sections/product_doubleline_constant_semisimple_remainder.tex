@@ -1,0 +1,209 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.52.
+\subsection{半単純残部の二次純粋式と有限な未帰属入力}
+\label{sec:product-doubleline-constant-semisimple-remainder}
+
+\begin{theorem}[半単純残部の非零交差係数]
+\label{thm:product-doubleline-constant-w-nonzero-membership}
+命題\ref{prop:product-doubleline-constant-semisimple-slice}の切片で
+$u=v=F_3=0$、$w\ne0$ とする。
+この全てのPoisson閉点は既認定成分の有限和に属する。
+$\sigma$、$t$ および他の純粋係数に追加の非零仮定は置かない。
+\end{theorem}
+\begin{proof}
+第二純粋三次式の同次化は
+\[
+ z\bigl(F_0z^2+F_1dz+F_2d^2-c(tz+wd)\bigr)
+\]
+である。括弧内が既約なら、複素数上の滑らかな二次曲線であり、
+定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+以下では可約とする。$c$ の次数は一で、$w\ne0$ なので、
+二一次因子のうち $c$ に依存しないものは $tz+wd$ に比例する。
+従って
+\[
+ F_0+F_1d+F_2d^2=(t+wd)(\alpha d+\beta)
+\]
+となる $\alpha,\beta\in\CC$ が存在する。
+
+正規化に先立ち、全残余式から必要な係数を消す。
+まず $w\ell=wj=0$ により $\ell=j=0$ である。
+$T=(\sigma-1)(q-w)r$ と置くと、残余式の有理数線型結合には
+\[
+ wk(q-w),\qquad kq-T,\qquad-3kq+4kw+T
+\]
+が含まれる。第一式を $w$ で割り、後二式の半分ずつを加えると
+$kw=0$ を得るので、$k=0$ である。続いて
+\[
+ (\sigma-1)(q-w)r=0,\quad F_2(q-w)+rw=0,
+ \quad(\sigma-1)(F_2+r)=0
+\]
+を得る。$e=(\sigma-1)F_2$ とし、第二式で $r$ を消すと
+$e(q-w)^2=e(2w-q)=0$ となる。
+恒等式 $(q-w)^2+q(2w-q)=w^2$ によって $e=0$ である。
+従って
+\[
+ r=-\alpha(q-w),\qquad(\sigma-1)\alpha=0.
+\]
+ここまでの除算は $w$ のみによる。
+
+実際の積アフィン変換
+\[
+ (a',b',c',d')=(a,b-\beta a,c-\alpha d-\beta,d)
+\]
+は $A=a,N=E_{10},M=0,C=C_\sigma$ を保つ。
+最後の主張では $(\sigma-1)\alpha=0$ を用いる。
+この変換は $B$ を $-c(t+wd)$ へ移し、
+新たな十九変数表示では $F_0=F_1=F_2=r=j=k=\ell=0$ となる。
+全残余式から順に
+\[
+ wz=0,\quad2wy=0,\quad w(h-2p)=0,\quad
+ pqw=0,\quad2pq\sigma+3pw=0,
+\]
+さらに $qwx=0$、$(q\sigma+6w)x=0$ を得る。
+従って $z=y=p=h=x=0$ である。残る条件は正確に
+$\sigma t(q-w)=0$ であり、全六係数は
+\begin{equation}\label{eq:product-doubleline-constant-w-normal}
+ \bigl(a,1+aqc,a(t+wd),c,
+       \sigma d-a\sigma tc,-c(t+wd)\bigr)
+\end{equation}
+となる。全最高次 $K,L$ も零となる。
+
+式\eqref{eq:product-doubleline-constant-w-normal}へ
+$\Phi=(c,t+wd,a,b)$ と全体尺度 $-1/w$ を施すと、全六係数は
+\[
+ \left(ab,\frac{1+qac}{w},\frac a w,bc,
+       \frac{\sigma(b-t)}w-\sigma tac,-\frac c w\right)
+\]
+に一致する。この三角形入力は
+$U=aA_0+P$、$V=bH+Q+aS$ と書け、交差係数 $R$ が零である。
+系\ref{cor:product-triangle-one-affine-exhaustive}が
+$R=0$ の全片側アフィン切片を帰属させるので結論を得る。
+$t=0$、$\sigma=0,1/2,1$ および各係数の零値を除外していない。
+\end{proof}
+
+\begin{proposition}[二重直線対から定数二境界三角形への実変形]
+\label{prop:product-doubleline-constant-simple-pencil}
+全 $q,\sigma\in\CC$ に対し
+\[
+ \Psi_{q,\sigma}=\bigl(a,1+qac,a,c,\sigma(d-b),-c\bigr)
+\]
+は大域Poisson構造であり、既認定成分の有限和に属する。
+\end{proposition}
+\begin{proof}
+全 $q,\sigma,\varepsilon$ に対して
+\begin{equation}\label{eq:product-doubleline-constant-simple-pencil}
+\begin{aligned}
+ \Psi_{q,\sigma,\varepsilon}
+  =\bigl(&a(1+\varepsilon b),1+qac,a(1-\varepsilon d),\\
+         &c(1+\varepsilon b),
+          \sigma(d-b+\varepsilon bd),-c(1-\varepsilon d)\bigr)
+\end{aligned}
+\end{equation}
+は大域Poisson構造で、$\varepsilon=0$ が表示点である。
+$\varepsilon\ne0$ に対して $b'=1+\varepsilon b$ と全体尺度
+$1/\varepsilon$ を施すと、六係数は
+\[
+ \left(ab,\frac{1+qac}{\varepsilon},
+ \frac{a(1-\varepsilon d)}{\varepsilon},bc,
+ \sigma bd-\frac{\sigma b}{\varepsilon}+\frac{\sigma}{\varepsilon},
+ -\frac{c(1-\varepsilon d)}{\varepsilon}\right)
+\]
+となる。これは $U=aA_0+P$、$V=bH+Q$ の定数二境界三角形型なので、
+定理\ref{thm:product-triangle-constant-two-boundaries}を適用できる。
+既認定成分の有限和の閉性によって中心点も帰属する。
+全Jacobi式と全六係数の変換は多項式・有理式の恒等式として成立し、
+$q=0$ と $\sigma=0$ も保持する。
+なお中心点のPfaffianは $-\sigma(1+qac)(d-b)$ である。
+\end{proof}
+
+\begin{proposition}[非零定数交差項の有限還元]
+\label{prop:product-doubleline-constant-t-nonzero-reduction}
+$u=v=F_3=w=0$、$t\ne0$ の半単純切片を考える。
+この全ての閉点は、既認定成分の有限和か、次の二パラメーター族の
+群・尺度掃引閉包に属する：
+\begin{equation}\label{eq:product-doubleline-constant-Z-family}
+ \mathsf Z_{j,\sigma}
+  =\bigl(a,1,a,c,\sigma d+jb-a(j+\sigma)c,-c\bigr),
+ \qquad j,\sigma\in\CC.
+\end{equation}
+この族の全点は大域Poisson構造である。
+その既認定成分への全帰属は、本命題では主張しない。
+\end{proposition}
+\begin{proof}
+まず $d'=d/t$ によって $t=1$ とし、係数の記号を取り直す。
+この変換は $A,N,M,C_\sigma$ を保つ。
+純粋二次式
+$F_0z^2+F_1dz+F_2d^2-cz$ の対称行列式は $-F_2/4$ である。
+$F_2\ne0$ なら既存の二次曲線・直線型の尽性を適用できるので、
+以下では $F_2=0$ とする。
+
+因子交換を含む変換
+$(a,b,c,d)\mapsto(c-F_1d-F_0,d,a,b)$ と全体尺度 $-1$ の後、
+第一純粋係数は再び $a$ である。
+その単純境界に沿う順序付き行列束 $N'+bM'$ を、
+新しいtarget原点で評価すると、対応する二つのベクトルは
+\[
+ (1,F_0),\qquad(0,(1-\sigma)F_1)
+\]
+となる。従って $(1-\sigma)F_1\ne0$ なら境界束は独立である。
+境界束が正則冪零を含む場合の全帰属と、
+命題\ref{prop:product-doubleline-minimal-five-inputs}の独立共通核・共通像型の
+全補完の尽性を適用できる。
+
+残る $(1-\sigma)F_1=0$ では、実際の変換
+\[
+ (a',b',c',d')=(a,b-F_0a,c-F_1d-F_0,d)
+\]
+が $A,N,M,C_\sigma$ を保ち、$B=-c$ とする。
+全残余式は $\ell=0$、$p=2h$ を与え、さらに
+\[
+ (r-k)\bigl(k-(\sigma-1)r\bigr)=0,
+ \qquad(\sigma+1)k-(\sigma-1)r=0
+\]
+を含む。この二式のイデアルは $\sigma(\sigma-1)r^2$ を含む。
+$r\ne0$ と仮定すると $\sigma=0$ または $1$ である。
+各場合に第二式を使い、それぞれ $k=-r$、$k=0$ を代入すると、
+全残余式の有理数線型結合が $r=0$ を与えて矛盾する。
+従って全閉点で $r=0$、第一式により $k=0$ である。
+この議論は $\sigma=-1$ を含み、$\sigma$ の式では除算しない。
+
+この代入後に
+\[
+ hq=0,\quad h^2q\sigma+6z=0,\quad h(j-1)=0,
+ \quad3h^2+qx-y=0
+\]
+を得るので $z=0$ である。
+$h\ne0$ なら $q=0,j=1,y=3h^2$ となるが、
+この代入後の残式は $h^2=0$ を含むため矛盾する。
+従って $h=p=0$ である。残式 $y=qx$ と $q^2x=0$ により、
+閉点では $qx=y=0$ となる。
+全閉点の正確な正常形は
+\begin{equation}\label{eq:product-doubleline-constant-linear-B-normal}
+\begin{gathered}
+ \bigl(a,1+qac,a,c+ax,\sigma d+jb-a(j+\sigma)c,-c\bigr),\\
+ qx=q(j+\sigma)=x(j-2)=0
+\end{gathered}
+\end{equation}
+であり、ここでは $K=L=0$ である。
+逆にこの三条件を満たす全六係数はPoissonである。
+冪の零式を用いたのは閉点分類であり、切片の被約性は結論しない。
+
+$q\ne0$ の枝は $x=0,j=-\sigma$ となり、
+命題\ref{prop:product-doubleline-constant-simple-pencil}の $\Psi_{q,\sigma}$ に入る。
+$x\ne0$ なら $q=0,j=2$ である。
+このとき因子交換と尺度 $-1$ の後の定数境界は
+$\partial_c+xc\partial_d$ であり、
+行列 $(E_{10}+xE_{21})^2=xE_{20}\ne0$ なので正則冪零である。
+その全補完の既存帰属を適用できる。
+残る $q=x=0$ は正確に式\eqref{eq:product-doubleline-constant-Z-family}である。
+\end{proof}
+
+\paragraph{残る範囲と再現。}
+$u=v=F_3=0$ における未帰属入力は、
+上の $\mathsf Z_{j,\sigma}$ と $w=t=0$ の残余へ絞られた。
+これら全体の尽性は主張しない。
+\nolinkurl{check_product_doubleline_constant_semisimple_remainder.py} は、
+既認定の十九変数切片から全十行列式・八純粋式を再生成し、
+上記の線型結合・明示した非零係数による局所化・合法な変換・
+実Poisson pencil、および $t\ne0$ の全共鳴値を保った閉点還元を
+厳密有理数計算で検証する。

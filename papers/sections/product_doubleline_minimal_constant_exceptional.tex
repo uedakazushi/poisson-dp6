@@ -1,10 +1,11 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.51. 定数最小境界のJordan留数から得る滑らかな開軌道対。
-\subsection{定数最小境界のJordan留数と二つの開軌道成分}
+% 2026-12-08 / v0.52. 定数最小境界のJordan留数の全帰属と滑らかな開軌道対。
+\subsection{定数最小境界のJordan留数の全帰属と二つの開軌道成分}
 \label{sec:product-doubleline-minimal-constant-exceptional}
 
 補題\ref{lem:product-doubleline-constant-C-normal-forms}の非半単純型
 $v_C=(c+d,d)$ には、零境界で構成した成分とは異なる開軌道成分がある。
+この二成分を構成した後、残る全閉点を既認定成分へ帰属させる。
 六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とし、
 \begin{equation}\label{eq:product-doubleline-constant-jordan-family}
 \begin{split}
@@ -159,8 +160,10 @@ $\mathcal O_x^{\mathrm{dc}}$ の定義族は $A=a$、$U|_{a=0}=0$ を持つの�
 \end{split}
 \end{equation}
 に正確な残余条件 $pz=z(3F+r)=0$ を課したもので尽くされる。
-従って $z\ne0$ の全点は上の新成分に帰属し、
-$z=0$ の部分は五パラメーターのPoisson族となる。
+従って $z\ne0$ の全点は上の新成分に帰属する。
+$z=0$ の部分は五パラメーターのPoisson族となり、
+後続の命題\ref{prop:product-doubleline-constant-jordan-Jone-membership}により
+$\mathcal Q_y^{(3)}$ に全帰属する。
 \end{proposition}
 \begin{proof}
 全五十八係数からの一次消去は三十七変数・八十三式を与える。
@@ -205,18 +208,195 @@ $az(6Fd+2rd+9p)/3$ だけなので、表示した残余条件で十分である�
 $z\ne0$ なら $p=0,F=-r/3$ であり、族 $\Omega$ を得る。
 \end{proof}
 
-\begin{remark}[帰属と尽性の境界]
+\begin{proposition}[残る五パラメーター族と長さ三成分]
+\label{prop:product-doubleline-constant-jordan-Jone-membership}
+全 $(p,r,F,v,w)\in\CC^5$ に対して
+\begin{equation}\label{eq:product-doubleline-constant-jordan-Jone}
+ \mathsf J_1(p,r,F,v,w)
+ =\bigl(a,1+a(p+rd),0,c+d-bp+a(w+vd),d,d(Fd+p)\bigr)
+\end{equation}
+は $\mathcal Q_y^{(3)}$ に属する。
+その群・尺度掃引閉包は、この既認定成分そのものである。
+\end{proposition}
+\begin{proof}
+この全族のJacobi式は恒等的に零となり、大域場による混合表示も持つ。
+定理\ref{thm:product-doubleline-resonance-constant-component}の
+定義族 $\Lambda_{h,e}$ を用いる。
+因子交換と一方の座標交換からなる大域自己同型
+\[
+ \Phi(a,b,c,d)=(c,d,b,a),\qquad
+ \Phi^{-1}(a,b,c,d)=(d,c,a,b)
+\]
+について、全六係数の恒等式は
+\[
+ -\Phi_*\Lambda_{h,e}=\mathsf J_1(1,1,e,h,0)
+\]
+である。従って $\mathsf J_1$ の全五変数族の群・尺度掃引閉包は
+$\mathcal Q_y^{(3)}$ を含む。
+前者は既約なパラメーター空間の像の閉包だから既約である。
+既認定既約成分の極大性により両者は等しい。
+これは $p,r,F,v,w$ の零値や例外値を全て含む帰属であり、
+個別の例外点での全局所環を新たに決定する主張ではない。
+\end{proof}
+
+\begin{lemma}[定数純粋枝を三重直線型成分へ移すpencil]
+\label{lem:product-doubleline-constant-jordan-constant-pure}
+三パラメーターの多項式族
+\begin{equation}\label{eq:product-doubleline-constant-jordan-Xi}
+\begin{split}
+ \Xi_{x,\beta,\epsilon}=\bigl(&
+ a(1+x\epsilon a),\ 1+x\epsilon a,\ 0,\\
+ &(1+x\epsilon a)(c+d)+(\epsilon-1)\beta a,\\
+ &d-xb+xa(c+d)+2\beta a,\ \beta\bigr)
+\end{split}
+\end{equation}
+の全点は $\mathcal C_x^{\mathrm{tr}}$ に属する。
+\end{lemma}
+\begin{proof}
+全Jacobi式は恒等的に零であり、全混合係数は大域的である。
+定理\ref{thm:product-doubleline-log-nonzero-components}の定義族
+$\Theta_{\mu,\beta_0,t,\epsilon}$ に
+\[
+ \mu=\epsilon^{-1}-1,\qquad
+ \beta_0=\beta/\tau^2,\qquad t=\tau
+\]
+を代入する。$\tau\epsilon\ne0$ 上で両因子のアフィン変換
+\[
+\begin{aligned}
+ a'&=a+\frac1{\tau\epsilon},& b'&=b,\\
+ c'&=\tau(1-\epsilon^{-1})c+\tau d+\frac\beta\tau,&
+ d'&=\frac\tau\epsilon c-\tau d
+\end{aligned}
+\]
+を $\Psi$ と書けば、厳密な変換恒等式は
+\[
+ -\Psi_*\Theta_{\epsilon^{-1}-1,\,\beta/\tau^2,\,\tau,\,\epsilon}
+     =\Xi_{-\tau,\beta,\epsilon}
+\]
+となる。両射影行列の行列式は $1,-\tau^2$ であり、
+逆写像は
+\[
+ \left(a-\frac1{\tau\epsilon},\ b,\
+       \frac{c+d-\beta/\tau}{\tau},\
+       \frac{c+d-\beta/\tau}{\tau\epsilon}-\frac d\tau\right)
+\]
+である。従って $x\epsilon\ne0$ の全点が $\mathcal C_x^{\mathrm{tr}}$ に属する。
+この開集合は三変数空間で稠密であり、$\Xi$ 自体は全変数で多項式的だから、
+閉性によって $x=0$、$\epsilon=0$、$\beta=0$ も全て含まれる。
+特に $\Xi_{x,\beta,0}$ の帰属を得る。
+\end{proof}
+
+\begin{theorem}[定数最小境界のJordan型の全帰属]
+\label{thm:product-doubleline-constant-jordan-exhaustive}
+$N=E_{10},M=0,v_C=(c+d,d)$ を満たす全Poisson閉点は、
+既認定成分の有限和に属する。
+最高次 $K,L$ と第二純粋係数を含む全五十八係数を対象とし、
+パラメーターの零値や例外値を除かない。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:product-doubleline-constant-jordan-nonzero-branch}の証明で得た
+十変数・十八式の全閉点表示を使う。
+$r\ne0$ は $\Omega$ と $\mathsf J_1$ の二枝に尽くされ、既に帰属した。
+以下では $r=0$ とする。このとき $L=0$ である。
+
+\emph{$F\ne0$ の場合。}
+残式 $Ft=Fx=F(u-y)=0$ により $t=x=0,y=u$ となる。
+代入後の残式には
+\[
+ pu^2=0,\qquad Fz+\frac23pu-\frac12u^2=0,
+ \qquad z\left(p+\frac23u\right)=0
+\]
+がある。もし $u\ne0$ なら順に $p=0,z=0,u^2=0$ となって矛盾する。
+従って $u=y=0$、さらに $z=0$ である。
+残る表示は正確に $\mathsf J_1(p,0,F,v,w)$ となるので帰属する。
+
+\emph{$F=0,t\ne0$ の場合。}
+$\eta=p-t+u+y-x$ と置けば、第二純粋係数は
+$B=-tc+\eta d+z/2$ である。
+因子交換を含むアフィン変換
+\[
+ (a',b',c',d')=(B,d,a,b)
+\]
+と全体の $-1/t$ 倍を施す。
+変換は $t\ne0$ で可逆であり、逆写像は
+\[
+ (a,b,c,d)=\left(c',d',\frac{\eta b'+z/2-a'}t,b'\right)
+\]
+となる。変換後の第一純粋係数は $a'$、第二は $-c'/t$ である。
+新しい単純境界上の場を $v_N+b'v_M$ と書き、
+target原点 $(c',d')=(0,0)$ で評価すると
+\[
+ (v_N+b'v_M)(0,0)=\left(-1,-b'-\frac z{2t}\right).
+\]
+従って $v_N(0,0),v_M(0,0)$ の行列式は常に一であり、
+境界束の二つの係数は全ての例外値を含めて独立である。
+
+補題\ref{lem:product-doubleline-regular-normalization}と
+命題\ref{prop:product-doubleline-minimal-five-inputs}により、
+この二次元境界束は正則冪零を含む型、または独立な共通核・共通像型である。
+正則型の全帰属は
+\S\ref{sec:product-doubleline-regular}と
+\S\ref{sec:product-doubleline-triangular}で証明済みである。
+共通核型には定理\ref{thm:product-doubleline-common-kernel-completion}を、
+共通像型には定理\ref{thm:product-doubleline-image-memberships}と
+定理\ref{thm:product-doubleline-image-final-membership}を適用する。
+従ってこの場合も全点が帰属する。
+
+\emph{$F=t=0$ の場合。}
+残余イデアルは $px$、$x(u+y-x)$、$pu^2$ を含む。
+閉点では $pu^2=0$ から $pu=0$ を得る。
+この一式を加えた残余イデアルは、正確に次の五式で生成される：
+\begin{equation}\label{eq:product-doubleline-constant-jordan-five}
+\begin{gathered}
+ px=pu=x(u+y-x)=0,\\
+ u^2-ux+xv-2py=0,\\
+ z(6p+3u+y-2x)-2xw=0.
+\end{gathered}
+\end{equation}
+このイデアル一致は、七変数 $(p,u,y,w,z,v,x)$ の
+有理数上のGr\"obner基底比較によって再生成できる。
+また同五式の閉点では $K=0$ となる。
+
+$p\ne0$ なら $u=x=y=z=0$ となり、
+$\mathsf J_1(p,0,0,v,w)$ に帰着する。
+以下では $p=0$ とする。
+$x=0$ なら $u=0$ と $yz=0$ を得る。
+$y=0$ の部分は $\Omega_{0,z,v,w}$ である。
+$y\ne0,z=0$ の部分は
+\[
+ \bigl(a,1,0,c+d+a(vd+w),d(1+ya),yd\bigr)
+\]
+となる。実際の変換 $(a',b',c',d')=(d,c,a,b)$ と
+全体の $-1/y$ 倍により、第一純粋係数が $a'$、
+その単純境界の法線混合場が恒等的に零となる。
+従って定理\ref{thm:product-doubleline-zero-boundary-exhaustive}で帰属する。
+
+最後に $p=0,x\ne0$ とする。
+式\eqref{eq:product-doubleline-constant-jordan-five}から、$z=2\beta$ と書いて
+\[
+ y=x-u,\qquad v=u-u^2/x,\qquad
+ w=\beta(2u/x-1)
+\]
+を得る。この全枝にtarget剪断 $(c',d')=(c-ud/x,d)$ を施すと、
+六係数は正確に $\Xi_{x,\beta,0}$ へ移る。
+補題\ref{lem:product-doubleline-constant-jordan-constant-pure}により帰属する。
+以上の分岐は $r,F,t,p,x,y$ の零値を全て含めて全閉点を覆う。
+\end{proof}
+
+\begin{remark}[閉点の全帰属と局所環]
 \label{rem:product-doubleline-constant-jordan-adjacent}
-式\eqref{eq:product-doubleline-constant-jordan-adjacent}の $z=0$ の別枝は
-全 $(p,r,F,v,w)$ で大域Poissonである。
-その全帰属、および一般のJordan切片の $r=0$ 部分はここでは結論していない。
-一方、定理\ref{thm:product-doubleline-constant-jordan-components}による
-族 $\Omega$ 自身の帰属は $r=0$ や $z=0$ でも成立する。
+この尽性は閉点と既約成分への帰属についての結論であり、
+固定Jordan切片の根基性や全特殊点の完備局所環を結論するものではない。
+族 $\Omega$ の成分認定には全八十四方向のJacobi微分と実軌道を使い、
+$\mathsf J_1$ と $\Xi$ の帰属には実際の大域座標変換・Poisson族と閉性を使っている。
+定数最小境界の他の留数型は、それぞれの全残余式で別に扱う。
 \end{remark}
 
 \nolinkurl{check_product_doubleline_minimal_constant_exceptional.py}
 は全パラメーターの十行列式・八純粋式、大域Jacobi、Pfaffian、
 混合支持、両側の全Jacobi微分と実軌道微分を厳密に検証する。
 さらに全五十八係数からJordan切片を再生成し、
-命題\ref{prop:product-doubleline-constant-jordan-nonzero-branch}の各消去を検証する。
+全閉点分岐の有限消去、七変数残余イデアル、
+$\mathsf J_1$ と $\Xi$ の全係数恒等式、
+および交換後の境界束の独立性を検証する。
 \texttt{--certificates} により小行列式の行・列添字も再生成できる。

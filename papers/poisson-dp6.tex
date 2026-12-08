@@ -1,4 +1,4 @@
-% 2026-12-08 / v0.51. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-08 / v0.52. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月8日 \quad v0.51（研究草稿）}
+\date{2026年12月8日 \quad v0.52（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -61,7 +61,9 @@
 二重直線／共点三直線型の滑らかな十六次元開軌道成分も含む。
 非零最小一次境界の全補完は二つの正常族に尽くされ、全て一般階数二となる。
 定数最小境界のJordan型からは、単純境界がPoisson因子とならない
-十六次元の滑らかな開軌道の交換対を構成する。
+十六次元の滑らかな開軌道の交換対を構成し、この型の全閉点を既認定成分へ帰属させる。
+半整数共鳴の二正常族も全特殊値を含めて帰属し、第二族の代表点では
+実Poisson直線と四次初項から局所次元十七および横断接錐の台を決定する。
 最小冪零留数に伴う共鳴からは、上記の長さ三・四の十七次元成分を構成する。
 純混合階数六で片側の支持が最大放物部分代数となる全構造は、モノポール成分へ帰属する。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ零または三一次式の積である。
@@ -153,8 +155,12 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 半単純留数の全十九変数切片では、零固有値と重複固有値の非零純粋項の枝を帰属させ、
 半整数共鳴の三直線型を二正常族へ還元する。
 第一族は既存の $\mathcal E_x^{\mathrm{ns}}$ に属し、
-第二族の掃引閉包は一つの十六次元軌道閉包に等しいが、その帰属は未完である
-（\S\ref{sec:product-doubleline-minimal-constant}）。
+第二族は全特殊値を含め $\mathcal R_{\mathrm{cc}}$ に属する。
+代表点 $\vartheta$ を通る実直線と射影正常化を構成し、
+四次までの真の初項から $\dim_\vartheta\mathcal P=17$ と横断接錐の台を決定する
+（\S\ref{sec:product-doubleline-constant-half-geometry}）。
+Jordan留数の全閉点は、零係数の例外枝も含め
+定理\ref{thm:product-doubleline-constant-jordan-exhaustive}で帰属する。
 最小冪零留数では非零横断係数、$\nu=0,T=0$、および非零 $T$ の全共鳴枝を含む。
 最後の四入力のうち、非零 $F$ の二入力はともに $\mathcal Q_x^{(3)}$、
 $F=0$ で $T$ が非零定数の入力は $\mathcal Q_x^{(4)}$、
@@ -584,12 +590,15 @@ $L=0$ の半単純一次係数と垂直最小一次係数も全帰属し、水�
 残る定数最小境界 $E_{10}$ は、半単純・平行移動・Jordanの三つの留数型へ還元する。
 半単純型の $\sigma=0,u\ne0$ および $\sigma=1,v\ne0$ は全帰属し、
 $\sigma=1/2,F_3\ne0$ の三直線型は二正常族で尽くされる。
-第一族は $\mathcal E_x^{\mathrm{ns}}$ へ帰属し、第二族の帰属は
-一点 $\mathsf {II}_{1,1,1,0}$ へ還元されるが未完である。
-Jordan型の $r\ne0$ は $pz=z(3F+r)=0$ の二枝に還元し、
-$z\ne0$ から滑らかな十六次元開軌道の交換対を得た。
-$z=0$ の別枝、一般の $r=0$、半単純型の残余と平行移動型を含む
-定数最小境界全体の尽性は未完である。
+全特殊値を含め第一族は $\mathcal E_x^{\mathrm{ns}}$、
+第二族は $\mathcal R_{\mathrm{cc}}$ に帰属する。
+後者の代表点では局所次元十七と横断接錐の台一本を証明したが、
+全完成局所環と形式枝の一意性は未決である。
+Jordan型は $r=0$ も含め全帰属した。$r\ne0$ の二枝は
+$\mathcal O_x^{\mathrm{dc},\mathrm J}$ と $\mathcal Q_y^{(3)}$ に入り、
+$r=0$ の最後の族は $\mathcal C_x^{\mathrm{tr}}$ への実pencilで帰属する。
+半単純残部 $u=v=F_3=0$ の $w\ne0$ も全帰属した。
+半単純 $w=0$ の残余と平行移動型が残るため、定数最小境界全体の尽性は未完である。
 三角形の最小定数境界は、定理\ref{thm:product-triangle-minimal-affine-exhaustive}により
 非対角の重複固有値と非半単純gradingを含む全閉点が帰属している。
 純混合階数四では、定理\ref{thm:product-puremixed-one-sided-affine-support}の
