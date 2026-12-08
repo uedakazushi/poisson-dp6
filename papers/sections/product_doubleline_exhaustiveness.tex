@@ -1,0 +1,93 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.53.
+\subsection{二重直線と別線を持つ純粋型の全帰属}
+\label{sec:product-doubleline-exhaustiveness}
+
+\begin{corollary}[定数最小境界の全帰属]
+\label{cor:product-doubleline-constant-exhaustive}
+$A=a$、$U|_{a=0}=E_{10}$ を満たす全ての大域Poisson閉点は、
+本稿で認定した既約成分の和に属する。
+最高次係数 $K,L$ と第二純粋係数の全十係数を許す。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:product-doubleline-constant-C-normal-forms}により、
+$N=E_{10}$ を保つtarget自己同型の後、留数 $C$ は
+\[
+ (c,\sigma d),\qquad(c,1),\qquad(c+d,d)
+\]
+のいずれかである。これらの全閉点の帰属はそれぞれ
+定理\ref{thm:product-doubleline-constant-semisimple-exhaustive}、
+\ref{thm:product-doubleline-constant-translation-exhaustive}、
+\ref{thm:product-doubleline-constant-jordan-exhaustive}による。
+いずれも全四十八混合係数と全十純粋係数から出発した必要十分式を用い、
+閉点の冪消去と非零係数による場合分けを区別している。
+\end{proof}
+
+\begin{theorem}[二重直線と別線の純粋型の尽性]
+\label{thm:product-doubleline-pure-exhaustive}
+$X=\PP^2\times\PP^2$ 上のPoisson構造について、
+少なくとも一方の純粋成分が非零で、その零因子が
+$2L+M$、$L\ne M$ という二重直線と別の直線の和であるとする。
+この構造は本稿で認定した既約成分の和に属する。
+Poisson階数、他方の純粋成分、単純因子のPoisson性、
+混合係数の最高次に追加仮定は置かない。
+\end{theorem}
+\begin{proof}
+必要なら因子を交換し、第一因子の射影座標と非零尺度を選んで $A=a$ とする。
+全混合係数は式\eqref{eq:product-doubleline-regular-global}で表される。
+補題\ref{lem:product-doubleline-regular-normalization}により、
+単純境界上の束 $U_0(b)=M_2+bM_4$ は各 $b$ で冪零である。
+ある有限 $b$ で正則冪零なら、同補題によって $M_2=N,M_3=H$ と正常化できる。
+この切片の $m_7\ne0$ 部分は定理\ref{thm:product-doubleline-regular-open}、
+$m_7=0$ 部分は\S\ref{sec:product-doubleline-triangular}の五正常族の全帰属で覆われる。
+
+正則冪零を含まない場合、
+命題\ref{prop:product-doubleline-minimal-five-inputs}が与える五入力とその帰属先は
+次の通りである。
+\[
+\begin{array}{c|l}
+ U_0(b)&\text{全補完の帰属を与える結果}\\\hline
+ 0&\text{定理\ref{thm:product-doubleline-zero-boundary-exhaustive}}\\
+ E_{10}&\text{系\ref{cor:product-doubleline-constant-exhaustive}}\\
+ bE_{10}&\text{定理\ref{thm:product-doubleline-minimal-linear-completion}}\\
+ E_{10}+bE_{12}&\text{定理\ref{thm:product-doubleline-image-final-membership}}\\
+ E_{10}+bE_{20}&\text{定理\ref{thm:product-doubleline-common-kernel-completion}}
+\end{array}
+\]
+各結果は全最高次混合係数と全第二純粋係数を含む閉点の帰属であり、
+境界束の正常化だけを全補完の分類と読み替えてはいない。
+これで正則冪零の有無の双方を尽くした。
+認定済み成分の有限和は両因子の自己同型・全体尺度・因子交換で保たれるので、
+最初の座標変換を戻して結論を得る。
+\end{proof}
+
+\begin{corollary}[未知成分が現れ得る純粋型]
+\label{cor:product-remaining-pure-four-types}
+本稿で認定した成分の和に属さないPoisson閉点が存在するなら、
+その一般Poisson階数は四であり、各純粋三次式は次の四型のいずれかである：
+\[
+ 0,\qquad
+ \text{相異なる非共点三直線の積},\qquad
+ \text{相異なる共点三直線の積},\qquad
+ \text{一つの一次式の三乗}.
+\]
+特に追加の既約成分があれば、その一般点もこの範囲に限られる。
+百四成分の和がこの残余全体を覆うとは結論しない。
+\end{corollary}
+\begin{proof}
+一般階数二は系\ref{cor:product-all-ranktwo-membership}で帰属する。
+非零の平面三次式が被約既約なら定理\ref{thm:product-integral-pure-exhaustive}、
+既約二次式と一次式の積なら定理\ref{thm:product-conic-line-pure-exhaustive}を適用する。
+複素数上の非零既約二次式は滑らかである。
+残る三一次因子の積では、二つの因子だけが一致する場合を直前の定理が覆う。
+従って相異なる三直線または三重直線だけが残る。
+これは因子分解型と既帰属定理を合わせた帰結であり、
+残る型の各組合せに未知成分が存在するという主張ではない。
+\end{proof}
+
+\begin{remark}[集合としての尽性と概型構造]
+本節の結論は全Poisson閉点の認定済み成分への帰属である。
+固定純粋型の部分概型の根基性、全成分交叉、特殊点の完備局所環は別の問題である。
+特に半整数共鳴の代表点 $\vartheta$ の局所次元十七と横断接錐の台一本から、
+被約性や形式枝の一意性は導かない。
+\end{remark}

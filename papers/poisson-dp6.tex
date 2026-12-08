@@ -1,4 +1,4 @@
-% 2026-12-08 / v0.52. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-08 / v0.53. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月8日 \quad v0.52（研究草稿）}
+\date{2026年12月8日 \quad v0.53（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -38,18 +38,18 @@
 次数6曲面のPoisson概型と、三重積・旗三様体の滑らかな曲面切断に対する延長も扱う。
 
 四次元積 $\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を用い、
-少なくとも九十八の相異なる被約既約成分を認定する。
-一般階数二の成分は正確に八つであり、既知の一般階数四成分は九十である。
+少なくとも百四の相異なる被約既約成分を認定する。
+一般階数二の成分は正確に八つであり、既知の一般階数四成分は九十六である。
 十六成分に沿う一般完備局所環は一変数の平方零方向を持つ二重構造となり、
-二成分は横断環 $\CC[[z,w]]/(z,w)^2$、
+四成分は横断環 $\CC[[z,w]]/(z,w)^2$、
 さらに二成分は横断環 $\CC[[z,w]]/(z^2,w^2)$ を持つ。
 これらは長さ三と四であり、前者は非完全交叉、後者は完全交叉である。
 また一成分は横断環 $\CC[[\zeta]]/(\zeta^3)$ を持つ。
-他の七十七成分の一般点は滑らかである。特殊点では通常交叉、二次の接触、
+他の八十一成分の一般点は滑らかである。特殊点では通常交叉、二次の接触、
 および一般点が滑らかな三成分の交叉における非零平方零元を記述する。
 
 全階数二構造と、少なくとも一方の純粋零曲線が被約既約三次、
-または滑らかな二次曲線と直線の和である全構造を認定済み成分へ帰属させる。
+滑らかな二次曲線と直線の和、または二重直線と別線の和である全構造を認定済み成分へ帰属させる。
 三角形では交差係数が片側だけのアフィン二境界切片を、非半単純なgradingも含めて尽くす。
 一方の純粋係数が零で他方が三角形となる十六次元の四成分を構成する。
 二重直線の零境界では、最高次係数と第二純粋係数を全て保持して全閉点を帰属させる。
@@ -62,11 +62,14 @@
 非零最小一次境界の全補完は二つの正常族に尽くされ、全て一般階数二となる。
 定数最小境界のJordan型からは、単純境界がPoisson因子とならない
 十六次元の滑らかな開軌道の交換対を構成し、この型の全閉点を既認定成分へ帰属させる。
+半単純・平行移動・Jordanの三つの定数留数型を全て尽くし、
+半単純共鳴値 $-3,3/2$ の滑らかな四成分と、共鳴値 $2$ の長さ三の二成分を構成する。
 半整数共鳴の二正常族も全特殊値を含めて帰属し、第二族の代表点では
 実Poisson直線と四次初項から局所次元十七および横断接錐の台を決定する。
 最小冪零留数に伴う共鳴からは、上記の長さ三・四の十七次元成分を構成する。
 純混合階数六で片側の支持が最大放物部分代数となる全構造は、モノポール成分へ帰属する。
-未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ零または三一次式の積である。
+未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ
+零、相異なる非共点三直線、相異なる共点三直線、三重直線の四型に限られる。
 全Poisson概型の成分の尽性は未完である。
 
 証明では、混合支持と平坦接続の幾何、モノドロミーと水平曲線の有限還元、
@@ -94,15 +97,15 @@ Fujitaによる分類とKuznetsov--Prokhorovの定理
 
 \subsection{中心結果と証明済みの範囲}
 \label{sec:introduction-results}
-四次元積について、系\ref{cor:product-components}は少なくとも九十八の相異なる既約成分を与える。
+四次元積について、系\ref{cor:product-components}は少なくとも百四の相異なる既約成分を与える。
 次元別の個数は次の通りである。
 \[
 \begin{array}{c|rrrrrrr}
  \text{アフィン次元}&22&20&19&18&17&16&15\\\hline
- \text{認定済み成分数}&2&3&8&4&30&48&3
+ \text{認定済み成分数}&2&3&8&4&30&54&3
 \end{array}
 \]
-一般階数二の成分は正確に八つであり、他の既知九十成分の一般階数は四である
+一般階数二の成分は正確に八つであり、他の既知九十六成分の一般階数は四である
 （系\ref{cor:product-eight-ranktwo-components}）。
 十六成分の一般完備局所環は
 $\CC[[t_1,\ldots,t_d,z]]/(z^2)$ となり、$d=22,19,16,15$ に各二成分、$d=17$ に八成分ある。
@@ -125,16 +128,25 @@ $\mathcal Q_x^{(4)},\mathcal Q_y^{(4)}$ の一般完備局所環はそれぞれ
 である（定理\ref{thm:product-doubleline-regular-p-B-triple-component}）。
 横断環は長さ三・埋込み次元一のGorenstein環であり、
 $\mathcal Q^{(3)}$ の横断環とは異なる。
-他の七十七成分は全Poisson概型の一般点で滑らかである。
+また十六次元の交換対 $\mathcal O_{x,y}^{\mathrm{dc},2,(3)}$ の開軌道上では
+\[
+ \widehat{\OO}_{\mathcal P,\pi}
+ \cong\CC[[s_1,\ldots,s_{16},u,v]]/(u^2,uv,v^2)
+\]
+となる（定理\ref{thm:product-doubleline-constant-two-cubic-components}）。
+これは埋込次元二の横断長さ三であり、長さ三の成分は合計五つある。
+他の八十一成分は全Poisson概型の一般点で滑らかである。
 混合階数は $\mathfrak{sl}_3\otimes\mathfrak{sl}_3$ の係数行列の階数であり、
 多様体上の点ごとのPoisson階数とは異なる。
 
 全階数二点の帰属に加え、少なくとも一方の純粋零曲線が被約既約三次、
-または滑らかな二次曲線と直線の和である全構造を帰属させる
-（定理\ref{thm:product-integral-pure-exhaustive}、\ref{thm:product-conic-line-pure-exhaustive}）。
-従って未知点があれば、その一般階数は四であり、両純粋三次式はそれぞれ
-零または三つの一次式の積に限られる。重複因子も許す。
-九十八は成分数の下界であり、総数の予想として固定しない。
+滑らかな二次曲線と直線の和、または二重直線と別線の和である全構造を帰属させる
+（定理\ref{thm:product-integral-pure-exhaustive}、
+\ref{thm:product-conic-line-pure-exhaustive}、\ref{thm:product-doubleline-pure-exhaustive}）。
+従って未帰属点があれば、各純粋三次式は零、相異なる非共点三直線、
+相異なる共点三直線、三重直線の四型に限られる
+（系\ref{cor:product-remaining-pure-four-types}）。
+百四は成分数の下界であり、総数の予想として固定しない。
 
 この残余範囲では、三角形の全対数型・全一境界型・定数二境界切片、
 さらに交差係数が片側だけのアフィン二境界切片全体を帰属させる
@@ -161,6 +173,17 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 （\S\ref{sec:product-doubleline-constant-half-geometry}）。
 Jordan留数の全閉点は、零係数の例外枝も含め
 定理\ref{thm:product-doubleline-constant-jordan-exhaustive}で帰属する。
+半単純残余は零係数と全共鳴値を保持した有限被覆で尽くす。
+共鳴値 $-3,3/2$ では全Jacobi微分の階数六十八と群軌道次元十六から
+滑らかな開軌道成分の二交換対
+$\mathcal O_{x,y}^{\mathrm{dc},-3}$、$\mathcal O_{x,y}^{\mathrm{dc},3/2}$ を認定する。
+共鳴値 $2$ では全接空間次元十八、実軌道次元十六、
+三つの独立な二次障害から上記の横断環を決める。
+平行移動型も全五十八係数から全閉点を帰属させる
+（定理\ref{thm:product-doubleline-constant-translation-exhaustive}）。
+これらの結果と正則境界・零境界・一次最小境界・独立境界を合わせた
+定理\ref{thm:product-doubleline-pure-exhaustive}は、
+二重直線と別線の純粋型を、他方の純粋成分と最高次混合係数に仮定を置かず尽くす。
 最小冪零留数では非零横断係数、$\nu=0,T=0$、および非零 $T$ の全共鳴枝を含む。
 最後の四入力のうち、非零 $F$ の二入力はともに $\mathcal Q_x^{(3)}$、
 $F=0$ で $T$ が非零定数の入力は $\mathcal Q_x^{(4)}$、
@@ -250,8 +273,8 @@ Gaussian階数は $\eta:W^*\to W$ の階数であり、三様体上のPoisson階
  純混合支持&第\ref{sec:chapter-product-puremixed}節。固定純粋零部分概型と全概型の結果を分けて読む。\\
  階数二・楕円曲線&第\ref{sec:chapter-product-elliptic}節、第\ref{sec:chapter-product-ranktwo}節、階数二分類を完結する第\ref{sec:chapter-product-integral-pure}節。\\
  二次曲線型の尽性&第\ref{sec:chapter-product-conic-components}節で帰属先を確認し、第\ref{sec:chapter-product-monodromy}節から第\ref{sec:chapter-product-tangent-residual}節の型別解析へ進む。\\
- 三直線型の残る境界&三角形は第\ref{sec:chapter-product-triangle-boundaries}節、二重直線は第\ref{sec:chapter-product-doubleline-boundaries}節。\\
- 局所環・非被約構造&一般二重構造は第\ref{sec:chapter-product-supports}節。長さ三・四の環は第\ref{sec:product-doubleline-resonance-constant}、\ref{sec:product-doubleline-resonance-zero}節。$\omega_0$ は定理\ref{thm:product-triangle-zero-three-branches}、$\Xi_0$ は定理\ref{thm:product-doubleline-image-local-bound}。\\
+ 三直線型の境界と尽性&三角形は第\ref{sec:chapter-product-triangle-boundaries}節、二重直線は第\ref{sec:chapter-product-doubleline-boundaries}節。\\
+ 局所環・非被約構造&一般二重構造は第\ref{sec:chapter-product-supports}節。長さ三・四の環は第\ref{sec:product-doubleline-resonance-constant}、\ref{sec:product-doubleline-resonance-zero}節と第\ref{sec:product-doubleline-constant-two-cubic}節。$\omega_0$ は定理\ref{thm:product-triangle-zero-three-branches}、$\Xi_0$ は定理\ref{thm:product-doubleline-image-local-bound}。\\
  曲面切断・旗三様体&第\ref{sec:cube}節と第\ref{sec:flag}節から、成分構成・尽性・全概型を扱う第\ref{sec:flag-components}--\ref{sec:flag-scheme}節へ進む。\\
 \end{tabular}
 \end{center}
@@ -489,146 +512,64 @@ $u,v$は非零なので両条件はそれぞれ$[A,u]=0$と$[B,v]=0$に同値。
 \section{残る完全分類の問題}
 \label{sec:open}
 \begin{question}
-$\Pois(\PP^2\times\PP^2)$のJacobiイデアルの全最小素イデアルを幾何的に記述し、
-各既約成分の次元、一般点の被約性、成分交叉を決定せよ。
-系\ref{cor:product-components}の九十八成分が全てかを判定する。
-SNC 部分の尽性と、一方の純粋成分が零の一般階数二構造の既知成分への全帰属は解決済みである。
-全階数二構造の既成分への帰属は系\ref{cor:product-all-ranktwo-membership}で解決した。
-さらに定理\ref{thm:product-integral-pure-exhaustive}で、少なくとも一方の純粋零三次曲線が
-被約既約である構造の帰属も解決した。滑らか・節点・尖点を全て含む。
-残る核心は、両純粋三次式がそれぞれ可約・非被約または零である階数四構造のうち、
-被約だが非SNCまたは重複を持つ退化因子を持つものの分類である。
-二次曲線と割線を両側に持つ場合には、混合階数二・三の五つの十六次元成分と、
-混合階数四の二つの十七次元成分も存在する。
-割線型・接線型で二次曲線に沿って対数的な階数四分岐は全帰属まで解決した。
-非対数的な二次行列式ブロックの四成分と、三次元可解支持の四成分を加え、
-前者の共鳴交点では全局所概型も決定した。
-半単純重複ブロックと二次元Jordanブロックは割線型・接線型の両方で尽くし、
-系\ref{cor:product-conic-line-multiple-square-eigenvalues}により
-$T^2$ に二つ以上の異なる固有値がある全域を既知成分へ帰属させた。
-系\ref{cor:product-semisimple-slice-exhaustive}の半単純対称性切片も零辺を含めて尽くした。
-被約共点三直線の非自明 $J_2$ 型は、非対数的なら
-$\mathcal W_{1,x}\cap\mathcal W_{2,x}$ の一軌道となり、
-定理\ref{thm:product-unipotent-tacnode}でその全局所概型まで決定した。
-さらに、水平冪単対数の大域定数性により、
-二重・三重水平因子を含む全 $J_2(1)\oplus1$ 型を処理した。
-$J_3(1)$ 型は全て $\mathcal Z_{CC}$ へ、
-符号付き $J_2(1)\oplus(-1)$ 型は $\mathcal Z_{CT}\cup\mathcal L_{CT}$ へ帰属する。
-有限領域では非Lie支持の $\mathcal Y_x,\mathcal Y_y$ を認定した。
-位数二の滑らかな水平二次曲線と割線は、階数二の移動直線束まで含めて全て尽くした。
-完全微分の留数条件と三重線の極の矛盾を合わせ、
-定理\ref{thm:product-order-two-secant-exhaustive}で割線sourceの位数二全体を処理した。
-接線sourceの共点三線は
-定理\ref{thm:product-order-two-tangent-concurrent-exhaustive}で尽くされた。
-二重線と別線では、重複行が定数の場合を
-定理\ref{thm:product-order-two-double-constant-row-exhaustive}、
-単純行が定数の場合を定理\ref{thm:product-order-two-constant-simple-row}で尽くし、
-十五次元の $\mathcal X$ を認定した。
-最後の両一次行は定理\ref{thm:product-order-two-both-linear-exhaustive}で全て $\mathcal C$ へ入る。
-従って系\ref{cor:product-order-two-tangent-exhaustive}で接線sourceの位数二も尽くされ、
-系\ref{cor:product-conic-line-finite-monodromy-reduction}により、
-両sourceで未知点の射影モノドロミーは自明に限られる。
-自明型では全被約三直線と三重線が解決済みであり、
-割線sourceで滑らかな二次残余に接線が付く場合も分離型である。
-被約既約な水平残余は系\ref{cor:product-integral-residual-exhaustive}で全帰属した。
-さらに割線sourceの割線付き二次残余も、
-定理\ref{thm:product-trivial-secant-conic-exhaustive}で全帰属した。
-四つの整数入力の最後だった付値三の十配分は、
-定数直線、定数二次形式、一次二次形式、および行次数 $(1,3,3)$ に分けて尽くされる。
-最後の型では、二本の接線と水平直線の比の対数微分を用い、
-比を $a^n,b^n$、$n=1,2$ へ絞る。一次行列式の全比較で基点を持つ場合を除き、
-残る一径数族を $\mathsf J$ 型へ同定する。
-自明型の二重線残余も、任意のSmith指数の極係数比較、全整数のアフィン拡張、
-両一次行の排除によって定理\ref{thm:product-trivial-double-exhaustive}で全帰属した。
-従って定理\ref{thm:product-secant-pure-exhaustive}により、
-割線付き二次曲線を一方の純粋零曲線に持つ全構造は処理済みである。
-接線source・自明モノドロミー・接線付き水平二次曲線の残りも全分類した。
-その定数および一次二次形式と定数水平直線を尽くし、
-零付値・二次二次形式の定数直線からは一般階数四の新しい横断二重成分
-$\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ を得た。
-さらに $(e,d,u)=(2,1,0),(2,1,1),(2,1,3)$ の三入力を、
-一次水平行の係数階数と基点の四型、Pfaffian可除性の線型化、全Jacobiイデアルによって尽くした。
-定理\ref{thm:product-conic-line-pure-exhaustive}により、
-二次曲線と直線の純粋型には未帰属点は残らない。
-三つの一次因子を持つ純粋曲線型・零純粋成分・共鳴対称性切片が次の核心である。
-共点三直線と三重直線からは、定理\ref{thm:product-concurrent-hamiltonian-components}によって
-十九次元の一般横断二重成分を二つ得た。二重直線と別線の場合にも
-定理\ref{thm:product-doubleline-hamiltonian-components}で十七次元の二重成分を二つ得たが、
-これらの純粋型の全構造を覆ったとは主張しない。
-両純粋成分零・混合階数三・一般Poisson階数四の構造は全て
-$\mathcal F_3\cap\mathcal F_4$ へ帰属済みであり、
-この部分の被約閉包は十五次元既約である。
-三角形の全対数型も帰属済みである。
-純混合部分概型には少なくとも四成分があるが、その尽性は未決である。
-三角形の高々一境界だけが非対数的な全構造と、定数二境界切片は帰属済みである。
-無限遠が対数的な場合、交差する一次係数の少なくとも一方が零となる全入力は
-系\ref{cor:product-triangle-one-affine-exhaustive}で帰属する。
-両交差係数がともに非零となる入力と、無限遠も非対数的な一般入力は未完である。
-二重直線の正則冪零開切片は全て $\mathcal C\cup\mathcal J$ へ帰属し、
-閉切片は五正常族で尽くし、第四・第五族も実二次・三次Poisson変形により
-それぞれ全て $\mathcal B_x,\mathcal C$ へ帰属させた。
-正則冪零境界を持たない二重直線型の必要境界束は五入力へ還元したが、
-共通核・共通像入力の全補完は帰属済みである。零入力のうち最高次零は、
-零行列を含む全Jordan型と最小冪零留数の全共鳴方向について
-系\ref{cor:product-doubleline-zero-affine-exhaustive}で全帰属する。
-最小留数の非零 $T$ の共鳴は、一般横断長さ三・四の十七次元成分を与える。
-零境界の最高次束は全元が冪零であり、全Poisson条件では正則元を持たず、
-独立な共通核型も現れない。従って相互積零の四入力へ還元される。
-最高次が比例し $L\ne0$ の全閉点は
-系\ref{cor:product-doubleline-highest-proportional-exhaustive}で帰属し、
-$L=0,P\in\CC K$ も命題\ref{prop:product-doubleline-highest-minimal-proportional}で帰属する。
-独立な共通像型では、三一次因子を持つ非零の第二純粋係数を排除し、
-零純粋型の階数二帰属と他の純粋型の既知尽性によって全閉点を帰属させた。
-$L=0$ の半単純一次係数と垂直最小一次係数も全帰属し、水平最小型を正則型の掃引閉包へ移した。
-正則 $P=\partial_c+c\partial_d$ の有限表は、主部と全例外枝を
-系\ref{cor:product-doubleline-regular-p-exhaustive}で帰属させた。
-これらを合わせた定理\ref{thm:product-doubleline-zero-boundary-exhaustive}により、
-最高次を含む零境界の全閉点は帰属済みである。
-非零最小一次境界 $bE_{10}$ の全補完は、
-定理\ref{thm:product-doubleline-minimal-linear-completion}により
-最高次 $K=L=0$ を持つ二正常族へ移り、全て一般階数二で帰属済みである。
-残る定数最小境界 $E_{10}$ は、半単純・平行移動・Jordanの三つの留数型へ還元する。
-半単純型の $\sigma=0,u\ne0$ および $\sigma=1,v\ne0$ は全帰属し、
-$\sigma=1/2,F_3\ne0$ の三直線型は二正常族で尽くされる。
-全特殊値を含め第一族は $\mathcal E_x^{\mathrm{ns}}$、
-第二族は $\mathcal R_{\mathrm{cc}}$ に帰属する。
-後者の代表点では局所次元十七と横断接錐の台一本を証明したが、
-全完成局所環と形式枝の一意性は未決である。
-Jordan型は $r=0$ も含め全帰属した。$r\ne0$ の二枝は
-$\mathcal O_x^{\mathrm{dc},\mathrm J}$ と $\mathcal Q_y^{(3)}$ に入り、
-$r=0$ の最後の族は $\mathcal C_x^{\mathrm{tr}}$ への実pencilで帰属する。
-半単純残部 $u=v=F_3=0$ の $w\ne0$ も全帰属した。
-半単純 $w=0$ の残余と平行移動型が残るため、定数最小境界全体の尽性は未完である。
-三角形の最小定数境界は、定理\ref{thm:product-triangle-minimal-affine-exhaustive}により
-非対角の重複固有値と非半単純gradingを含む全閉点が帰属している。
-純混合階数四では、定理\ref{thm:product-puremixed-one-sided-affine-support}の
-片側アフィン直和支持から全帰属を得たが、一般支持の分類は未完である。
-混合階数六の支持は、括弧像が全八次元の非Lie型または最大放物型に限られる
-（定理\ref{thm:product-puremixed-six-deficient-support}）。
-混合階数七では両側の支持が必ず非Lieであり、その跡直交元は最小冪零でない
-（系\ref{cor:product-puremixed-seven-not-minimal}）。
-最大放物支持を持つ混合階数六の全構造は $\mathcal M$ へ帰属する。
-従って同階数の残る支持は、両側とも括弧像が全 $\mathfrak{sl}_3$ となる非Lie型に限られる。
-この非Lie型と混合階数七の残部の全帰属は未完である。
-$\omega_{1/2},\omega_1$ の全局所通常交叉と、$\omega_0$ の全三枝・被約完備環・
-九変数全局所表示・非零平方零元を決定した。後者の全準素分解と冪零層、
-$\Xi_0$ の二つの実形式枝以外の全枝は残る。
+$\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾何的に記述し、
+各成分の次元、一般点の局所構造、成分交叉を決定せよ。
+系\ref{cor:product-components}の百四成分が全てかは未決であり、
+この数を総数の予想として固定しない。
+
+全階数二点、被約既約な純粋三次を持つ全点、二次曲線と直線の純粋型、
+および二重直線と別線の純粋型は認定済み成分へ帰属している。
+最後の結論は定理\ref{thm:product-doubleline-pure-exhaustive}による。
+従って未知成分の一般点は一般階数四であり、各純粋三次式は
+\[
+ 0,\quad\text{相異なる非共点三直線},\quad
+ \text{相異なる共点三直線},\quad\text{三重直線}
+\]
+の四型に限られる。この残余範囲を尽くすことが主分類の核心である。
+
+三角形では、全対数型・全一境界型・定数二境界型、および
+無限遠が対数的で交差する一次係数の一方が零である全切片を帰属させた。
+次の入力は $A=ab$、
+\[
+ U=aA_0+P+bR,\qquad V=bH+Q+aS,\qquad R\ne0,\quad S\ne0
+\]
+である。全六行列・六純粋三次式を保ち、
+順序付き四係数 $(P,R,Q,S)$ を、sourceの実射影変換によるものだけで同一視する。
+無限遠も非対数的な一般三境界は別に残る。
+共点三直線と三重直線についても、既認定の成分を持つことと
+その純粋型全体の尽性を区別する。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
-三角形、共点三直線、二重直線と別の直線、三重直線、
-一方の純粋成分が零である場合も区別する。
-命題\ref{prop:product-casimir-obstruction}の三次障害の全体と、
-Casimir 点を通る全成分も決定する必要がある。
-既に $\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ の三成分が通ることは分かっている。
-両純粋成分非零で安定な階数二構造は全てネットに属し、接大域場を持つ分岐の全帰属も解決した。
-従って、未知の既約成分が存在するなら一般階数四、非SNCであり、
-両純粋三次式はそれぞれ、三角形、相異なる共点三直線、二重直線と別線、三重直線、または零である。
-一般階数四の成分の中にある階数二部分と、その交叉の概型構造は別途調べる必要がある。
-また定理\ref{thm:product-determinantal-chart}により、$\mathcal H_y$ の任意の滑らかな三次形式上の
-全ファイバーは $\operatorname{Pic}^0(E)\setminus\{\OO_E\}$ 上の滑らかな主束である。
-残るのは特異三次形式上のファイバーと $B=0$ 境界、
-および両純粋成分がそれぞれ零または三つの一次式の積である全Poisson構造の帰属である。
+
+両純粋係数を零に固定した部分概型 $\mathcal P_0$ は少なくとも四成分を持つが、
+その尽性は未決である。混合階数三の全閉点、指定した片側アフィン直和支持の
+混合階数四の全閉点、最大放物支持を持つ混合階数六の全閉点は帰属済みである。
+混合階数六の残余は両支持の括弧像が全 $\mathfrak{sl}_3$ となる非Lie型であり、
+混合階数七では支持の跡直交元は最小冪零でない。
+これらと混合階数四・五の一般支持を分類する必要がある。
+$\mathcal P_0$ の成分数と全Poisson概型の成分数は同一視しない。
 \end{question}
+
+\begin{question}
+認定済み成分の特殊点における全完備局所環、冪零層、成分交叉を決定せよ。
+二重直線型の閉点の帰属が完了したことは、この局所問題の解決を意味しない。
+$\vartheta$ では局所次元十七と横断接錐の台一本を証明したが、
+被約性、形式枝と通過成分の一意性は未決である。
+$\Xi_0$ では同じ大域成分 $\mathcal B^\triangle$ 上の二つの滑らかな形式枝を認定したが、
+残る接錐方向の実現と全冪零構造は未決である。
+$\omega_0$ では全被約三枝・被約完備環・九変数による全局所表示と
+非零平方零元を決めたが、全準素分解と冪零層の全体は残る。
+Casimir点については三次障害が非零であり、
+$\mathcal K_\vee,\mathcal H_x,\mathcal H_y$ が通ることは分かっているが、
+全局所環と通過する全成分は未決である。
+
+定理\ref{thm:product-determinantal-chart}は、$\mathcal H_y$ の任意の滑らかな
+三次形式上の全ファイバーを $\operatorname{Pic}^0(E)\setminus\{\OO_E\}$ 上の
+滑らかな主束として記述する。
+特異三次形式上のファイバー、$B=0$ 境界、および一般階数四成分内の
+階数二部分とその交叉の概型構造は別に調べる必要がある。
+\end{question}
+
 \begin{question}
 旗三様体の五成分の交叉、Jacobiイデアルの埋め込まれた成分と冪零構造を決定せよ。
 特に系\ref{cor:flag-nonreduced}の四次Pfaffianの冪零指数を求め、

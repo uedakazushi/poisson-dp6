@@ -1,0 +1,171 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.53. 定数境界のsigma=2共鳴と二変数平方零の一般横断環。
+\subsection{共鳴値二と二変数平方零の三重成分}
+\label{sec:product-doubleline-constant-two-cubic}
+
+定数最小境界 $N=E_{10},M=0$ の半単純留数 $v_C=(c,2d)$ に、
+一般横断環が二変数の平方零環となる成分対が現れる。
+以下の局所計算は固定境界切片に限らず、全八十四変数のPoisson概型を対象とする。
+
+\begin{theorem}[埋込次元二・横断長さ三の開軌道成分対]
+\label{thm:product-doubleline-constant-two-cubic-components}
+全 $(p,x,y)\in\CC^3$ に対して、六係数の順序 $(ab,ac,ad,bc,bd,cd)$ で
+\begin{equation}\label{eq:product-doubleline-constant-two-cubic-family}
+\begin{aligned}
+ \mathsf B^{[2]}_{p,x,y}
+ =\bigl(&a,\ 1+ap+2ad-pa^2d,\ 0,\\
+ &c-pb+bd+a(x+yd+cd)-pabd,\ 2d+ad^2,\ d^2+2pd\bigr)
+\end{aligned}
+\end{equation}
+と置く。これは大域Poisson族である。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$、
+$\iota$ を因子交換とし、
+\[
+ \mathcal O_x^{\mathrm{dc},2,(3)}
+ =\overline{(G\times\CC^*)\cdot\mathsf B^{[2]}_{1,2,3}},
+ \qquad
+ \mathcal O_y^{\mathrm{dc},2,(3)}=\iota_*\mathcal O_x^{\mathrm{dc},2,(3)}
+\]
+と定める。これらは相異なる十六次元既約成分であり、
+$G\times\CC^*$ の開軌道を持つ。
+両成分の開軌道上における全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-doubleline-constant-two-cubic-local}
+ \CC[[s_1,\ldots,s_{16},u,v]]/(u^2,uv,v^2)
+\end{equation}
+である。従って一般横断環の長さは三、埋込次元は二である。
+一般Poisson階数と一般混合階数はいずれも四となる。
+第一側の一般純粋型は、第一因子が二重直線と別線、
+第二因子が相異なる共点三直線であり、交換側では順序が逆である。
+式\eqref{eq:product-doubleline-constant-two-cubic-family}の全パラメーター点は
+$\mathcal O_x^{\mathrm{dc},2,(3)}$ に属する。
+\end{theorem}
+\begin{proof}[普遍族と全接空間・障害の認証]
+一般境界入力の行列を、それらの射影場によって
+\[
+\begin{gathered}
+ v_N=(1,0),\quad M=0,\quad v_D=(p+2d,0),\quad v_C=(c,2d),\\
+ v_H=(-p+d,0),\quad v_P=(x+yd+cd,d^2),\quad
+ v_K=(-pd,0),\quad L=0,\quad B=d^2+2pd
+\end{gathered}
+\]
+と書く。全十行列・八純粋式への代入で恒等的に零となる。
+Pfaffianは
+\[
+ \operatorname{Pf}\bigl(\mathsf B^{[2]}_{p,x,y}\bigr)
+ =d(ad+1)(a^2dp-2ad-2)
+\]
+だから全パラメーターで一般Poisson階数四である。
+target支持は
+\[
+ \langle\partial_c,\ d\partial_c,\ c\partial_c+2d\partial_d,
+                  cd\partial_c+d^2\partial_d\rangle
+\]
+に含まれ、混合階数は四以下となる。
+第一純粋同次式は $x_0^2x_1$ である。
+第二純粋同次式は $y_0y_2(y_2+2py_0)$ なので、
+$p\ne0$ では相異なる共点三直線となる。
+
+確認点を $\beta_*:=\mathsf B^{[2]}_{1,2,3}$ とする。
+全八十四変数のJacobi微分を $J$、十六群方向の行列を $G_*$、
+群と尺度の実軌道方向の行列を $D$ と書く。
+二つの横断方向 $X,Y$ は次の大域双ベクトルで与えられる：
+\begin{equation}\label{eq:product-doubleline-constant-two-cubic-transverse-X}
+\begin{aligned}
+ X_{ab}&=-2a^2+2ab+a+2b,\\
+ X_{ac}&=a^2cd-acd-3ad+bd+3b-2,\\
+ X_{ad}&=a^2d^2-ad^2+3ad-3d,\\
+ X_{bc}&=abcd+bcd+3bd+c^2+c,\\
+ X_{bd}&=abd^2+bd^2+3bd+cd-4d,\qquad X_{cd}=0,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:product-doubleline-constant-two-cubic-transverse-Y}
+\begin{aligned}
+ Y_{ab}&=2a^3-2a^2b-a^2+2ab+3a+b,\\
+ Y_{ac}&=-2a^2c-ac+c,\\
+ Y_{ad}&=-a^2d+ad-a-d-1,\\
+ Y_{bc}&=-2abc+ac^2+5ac+bc+c^2+3c,\\
+ Y_{bd}&=-abd+acd+ad-2a+2bd+b+cd+c,\qquad Y_{cd}=2c.
+\end{aligned}
+\end{equation}
+全百六十係数の二次Jacobi写像を $\mathcal J$ とし、
+\[
+ Q_1=\mathcal J(X),\qquad
+ Q_2=\mathcal J(X+Y)-\mathcal J(X)-\mathcal J(Y),\qquad
+ Q_3=\mathcal J(Y)
+\]
+と置く。厳密有理数計算により $JD=JX=JY=0$ と、次の階数を得る：
+\[
+\begin{array}{c|r|r}
+ \text{行列}&\operatorname{rank}_{\mathbb Q}&
+       \text{非零小行列式 mod }101\\\hline
+ J&66&80\\
+ G_*&15&29\\
+ D&16&73\\
+ {[D\mid X\mid Y]}&18&34\\
+ {[J\mid Q_1\mid Q_2\mid Q_3]}&69&7
+\end{array}
+\]
+小行列式は列ごとに分母を払った行列に対するものである。
+確認点の混合階数は四となる。
+とくに全Poisson接空間は十八次元であり、実軌道を除いた二方向は $X,Y$ で尽くされる。
+最後の階数は、その三つの二次単項式の障害が
+$\operatorname{coker}J$ で線形独立であることを意味する。
+\end{proof}
+
+\begin{proof}[全完備局所環と全パラメーター帰属]
+群・尺度軌道は滑らかな十六次元である。
+群の原点の近傍で、軌道写像の微分が軌道接空間へ同型となる
+十六次元の局所切片を選ぶ。
+八十四次元の双ベクトル空間で軌道に横断する六十八次元のアフィン切片を取ると、
+群作用による積写像の微分は同型となる。
+従って形式近傍は軌道方向と横断切片との積であり、
+Poisson方程式の不変性によって同じ積分解を全Poisson概型にも適用できる。
+
+横断切片上のJacobi微分の階数は六十六である。
+形式的陰関数定理で六十六変数を消去すれば、横断環は
+\[
+ R=\CC[[u,v]]/I,\qquad I\subset\mathfrak m^2,
+ \qquad \mathfrak m=(u,v)
+\]
+と書ける。二次残式は $Q_1,Q_2,Q_3$ の
+$\operatorname{coker}J$ における像で計算される。
+上の階数六十九により二次部分は
+$\langle u^2,uv,v^2\rangle$ 全体を張るので、
+\[
+ \mathfrak m^2\subset I+\mathfrak m^3
+\]
+となる。商環 $R$ の極大イデアルを $\mathfrak n$ と書けば
+$\mathfrak n^2=\mathfrak n^3$ であり、Nakayamaの補題により
+$\mathfrak n^2=0$ である。
+従って $I=\mathfrak m^2$ であり、軌道方向を戻すと
+式\eqref{eq:product-doubleline-constant-two-cubic-local}を得る。
+この議論は、二次近似だけから成分数や厚みを推測するものではない。
+形式的消去とNakayamaの補題により全残余イデアルを決定している。
+
+従って $\beta_*$ を通る被約成分は唯一で、次元十六の軌道閉包に等しい。
+軌道はその開集合であり、群輸送によって同じ完備局所環が軌道全体に成立する。
+三パラメーター族の像、さらにその群・尺度掃引の閉包は既約で、
+$\beta_*$ を含む。唯一の通過成分である
+$\mathcal O_x^{\mathrm{dc},2,(3)}$ にその全体が入るから、
+$p=0$ を含む全特殊値も帰属する。
+因子交換についても同じ議論が成り立つ。
+
+二重因子を持つ純粋三次式の条件は射影的な積写像
+$([\ell],[m])\mapsto[\ell^2m]$ の像のアフィン錐なので閉じている。
+一方、$p\ne0$ の第二純粋式は被約である。
+従って一般純粋型の順序は二成分を区別する。
+既認定の十六次元成分のうち、一般点で滑らかなものとは非被約性で異なり、
+$\mathcal O_{x,y}^{\mathrm{dc},(2)}$ とは一般横断長さ二と三の違いで異なる。
+$\mathcal T_{\mathrm{dl}}^{(3)}$ も横断長さ三であるが、
+その横断環 $\CC[[z]]/(z^3)$ の埋込次元は一なので今回の成分とは異なる。
+他次元の既約成分とは次元によって異なる。
+以上により、新しい交換対の成分性と相異性が全て従う。
+\end{proof}
+
+\paragraph{再現と適用範囲。}
+\nolinkurl{check_product_doubleline_constant_resonant_cubic.py} は、
+全パラメーターの大域Jacobi式、固定最小境界の全十行列・八純粋式、
+Pfaffian、混合支持、因子交換、および全八十四変数における五つの階数を再生成する。
+\texttt{--certificates} で非零小行列式の行列添字も出力する。
+完備局所環の主張は開軌道上についてのものであり、
+軌道閉包の全特殊点に同じ横断環を主張しない。

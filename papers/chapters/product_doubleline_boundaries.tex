@@ -1,20 +1,23 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.52.
+% 2026-12-08 / v0.53.
 
 \section{二重直線純粋成分の境界と全補完}
 \label{sec:chapter-product-doubleline-boundaries}
 正則冪零境界、非零最小境界、最小共通核・共通像境界、零境界アフィン切片を順に扱う。
 任意の境界を保つ全方程式と最高次束の冪零性を記し、
 非零最小一次境界の全補完を二つの階数二族へ還元する。
-定数境界では三つの留数型を使い、半単純型の帰属済み部分と残余を区別し、
-Jordan型から単純境界に接しない十六次元開軌道の交換対を構成する。
+定数境界では半単純・平行移動・Jordanの三留数型を全て尽くす。
+半単純共鳴値 $-3,3/2$ から滑らかな開軌道の二交換対、
+共鳴値 $2$ から二変数平方零の長さ三の交換対を構成する。
+Jordan型からは単純境界に接しない十六次元開軌道の交換対を構成する。
 最小留数の共鳴から一般横断長さ三・四の成分を構成し、零境界の最高次零を尽くす。
 最高次を保持した全方程式から正則型・独立共通核型を除き、
 比例型で第二最高次係数が非零の全閉点と、独立共通像型の全閉点を帰属させる。
 $L=0$ の四つの非比例一次係数を全係数から解き、半単純型と垂直最小型を帰属させる。
 水平最小型を正則型の掃引閉包へ移し、正則型の全主部と全追加枝を帰属させる。
 一変数三重成分、二重開軌道の交換対、両共点三直線成分を構成し、
-最高次を含む零境界全体の帰属を総括する。
+最高次を含む零境界全体の帰属を証明する。
+最後に全境界を合わせ、二重直線と別線を純粋型に持つ全構造の帰属を総括する。
 全閉点帰属、固定切片の概型構造、全Poisson概型の局所環は区別して記述する。
 
 \input{sections/product_doubleline_regular}
@@ -25,6 +28,8 @@ $L=0$ の四つの非比例一次係数を全係数から解き、半単純型�
 \input{sections/product_doubleline_minimal_constant}
 \input{sections/product_doubleline_constant_half_geometry}
 \input{sections/product_doubleline_constant_semisimple_remainder}
+\input{sections/product_doubleline_constant_resonant_cubic}
+\input{sections/product_doubleline_constant_translation}
 \input{sections/product_doubleline_minimal_constant_exceptional}
 \input{sections/product_doubleline_kernel_completion}
 \input{sections/product_doubleline_image_completion}
@@ -51,3 +56,4 @@ $L=0$ の四つの非比例一次係数を全係数から解き、半単純型�
 \input{sections/product_doubleline_highest_cubic}
 \input{sections/product_doubleline_highest_exceptional}
 \input{sections/product_doubleline_highest_membership}
+\input{sections/product_doubleline_exhaustiveness}

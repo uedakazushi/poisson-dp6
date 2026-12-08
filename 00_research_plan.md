@@ -1,32 +1,32 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-08 / v0.52。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-08 / v0.53。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と現在地
 
 **最優先目標は、複素数上の P²×P² の Poisson 概型の被約既約成分の完全分類。** 各成分の構成・次元・一般点の局所構造・相異性と、既知成分の和が全閉点を覆う尽性を証明する。自己同型商、量子化、全ての特殊点の局所環は、主分類への寄与に応じて扱う。滑らかな次数6模型を対象とし、特異・錐型は現段階の対象外。
 
-認定済み成分は **少なくとも98**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は90。一般点で滑らかな成分は77、一般横断二重は16、横断長3は3、長4は2成分である。17次元の成分は30、16次元は48。98を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
+認定済み成分は **少なくとも104**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は96。一般点で滑らかな成分は81、一般横断二重は16、横断長3は5、長4は2成分である。17次元の成分は30、16次元は54。104を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
 
-未知成分があれば一般rank4・非SNCで、両純粋三次式は各々「零または三一次式の積（重複可）」となる範囲に限られる。全rank2、被約既約pure、二次曲線＋直線pureは帰属済み。これを使って探索範囲を絞る。
+未知成分があれば一般rank4・非SNCで、両純粋三次式は各々「零・相異なる非共点三直線・相異なる共点三直線・三重直線」の四型に限られる。全rank2、被約既約pure、二次曲線＋直線pure、二重直線＋別線pureは帰属済み。二重直線型の全尽性が完了したため、次の主課題を三角形の両側交差へ移す。完全分類という目標は引き続き未完である。
 
 ## 2. 次に解く課題と着手方法
 
 | 優先 | 入力・最初の作業 | 達成基準と再開先 |
 |---|---|---|
-| 1 | 二重直線の定数最小境界 `U|a=0=E10`。半単純 `(c,σd)` の残余と平行移動 `(c,1)` を、全48混合・10pure係数から解く。Jordan `(c+d,d)` は全帰属済み | 全例外値を保持した帰属または新成分認定。半整数共鳴・全Jordan・半単純w≠0は再探索しない。半単純の二変数Z族・w=t=0残余と平行移動型の入力は[境界ノート](notes/product_line_boundaries.md#doubleline-minimal-boundary)を参照 |
-| 2 | 三角形のR,S同時非零：無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解を既知成分へ帰属させるか、実族と全Jacobi微分で新成分を認定する。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
-| 3 | P0の一般支持：mixed6では両側の括弧像が全sl3となる非Lie型を扱う。mixed7では最小冪零以外の跡直交元をJordan型で分ける | 最大放物支持を持つ全mixed6はMへ帰属済み。余次元一障害と外積核で残る支持対を絞る。mixed4/5の残部も保持する。[純混合ノート](notes/product_pure_zero.md#general-support)、原稿 `thm:product-puremixed-parabolic-membership` |
+| 1 | 三角形のR,S同時非零：A=ab、無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解の帰属または新成分認定。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
+| 2 | P0の一般支持：mixed6では両側の括弧像が全sl3となる非Lie型、mixed7では非最小冪零の跡直交元をJordan型で分ける | 最大放物支持の全mixed6はMへ帰属済み。余次元一障害と外積核で残る支持対を絞る。mixed4/5も保持。[純混合ノート](notes/product_pure_zero.md#general-support) |
+| 3 | 共点三直線と三重直線、および三角形の一般三境界 | それぞれA=ab(a−b)、A=1の全64混合＋10第二pure係数から始め、純粋型を保つ実射影変換だけで境界束を正常化する。rank2の外積条件をrank4へ流用しない。[境界の比較](notes/product_line_boundaries.md#doubleline-next) |
 
-二重直線の零境界は最高次係数を含め全帰属した。最高次束の相互積零・四入力への還元、Pの全正常化、正則Pの有限表と全例外枝を合わせた結論であり、最高次を零に固定した切片だけの主張ではない。A0はF4、C主部はB^triangleへ実射影退化で帰属する。一変数三重T_dl^(3)、二重開軌道対O_x/y^dc,(2)、滑らかな共点対R_ccと、その対称表示・磁気余接束表示も保持する。
+**一方のpureが二重直線＋別線となる全構造は帰属済み。** [総括定理](papers/sections/product_doubleline_exhaustiveness.tex) `thm:product-doubleline-pure-exhaustive` は、正則冪零境界の開閉切片と、非正則の五入力0、E10、bE10、E10+bE12、E10+bE20の全補完を合わせる。他方のpure、最高次係数、単純境界のPoisson性を仮定しない。固定純粋型の部分概型が被約だという主張ではない。
 
-非零最小一次境界bE10では、全補完が二つの正常族に尽くされ、最高次K=L=0と一般rank2が全式から従う。従って全rank2の既存帰属定理で完了し、残る最小境界を定数E10に絞った。定数境界のJordan型からは16次元・一般mixed4・一般rank4の滑らかな開軌道対O_x/y^(dc,J)を認定した。第一pureの単純線がPoisson不変でないことにより、同じ純粋型の旧O_x/y^dcと区別する。全境界共通の十行列式・八純粋式と最高次束の冪零性を新しい解析の入口とし、零境界固有の相互積零性は流用しない。
+定数E10の三留数型は全閉点を帰属させた。半単純十九変数切片では、w,t,j,qの順に非零枝を帰属させ、最後の一変数多項式恒等式をS1/A/Bの有限被覆で尽くす。σ=−1の全A族はG_xへの実pencil、最後のL族はC_x^trへの多項式特殊化で帰属する。平行移動型は全58係数から閉点還元し、W/T/Rと小さい残余模型の全枝を既帰属部分へ移す。Jordan型の零係数枝も含め、証明依存に循環はない。
 
-定数E10の半単純Cでは十九変数の必要十分切片を用いる。σ=0でcd²項が非零の枝、σ=1でc²項が非零の枝、σ=1/2でd³項が非零の全枝は帰属済み。半整数共鳴の二正常族は全パラメーターで I⊂E_x^ns、II⊂R_cc となる。IIの代表点ϑからR_ccの対称正常形へ移る実Poisson直線と合法な射影変換を構成した。全接空間19・実軌道16に対し、四次までの真の初項から局所次元は正確に17、横断接錐の台は一本の直線となる。全完成局所環や通過成分の一意性は未決である。
+半単純共鳴σ=−3,3/2はそれぞれ滑らかな16次元開PGL軌道の交換対O_x/y^(dc,−3)、O_x/y^(dc,3/2)を与える。σ=2は16次元・横断環C[[u,v]]/(u,v)²の交換対O_x/y^(dc,2,(3))を与える。六成分とも一般rank4・mixed4であり、全Jacobi微分、実軌道次元、局所環、留数のスペクトル等で成分性と相異性を証明する。
 
-Jordan C=(c+d,d) は r=0 も含め全閉点の帰属を完了した。r≠0のz=0枝は既存Q_y^(3)、z≠0はO_x^(dc,J)。r=0の最後の二変数族にはC_x^trへの実Poisson pencilを与え、独立境界束と零境界の既存尽性を合わせた。半単純の残部 u=v=F3=0 ではw≠0を全帰属し、w=0,t≠0も既帰属枝と具体的有限残余へ絞った。次は二変数Z_(j,σ)、w=t=0の残余、平行移動C=(c,1)を扱う。これらが残るため全定数型の尽性はまだ主張しない。
+半整数共鳴の全二正常族は I⊂E_x^ns、II⊂R_cc。II代表点ϑの局所次元17と横断接錐の台一本は確定したが、全完備局所環・被約性・形式枝の一意性は未決である。零境界の一変数三重T_dl^(3)、二重開軌道対O_x/y^dc,(2)、滑らかな交換不変成分R_ccと、その対称表示・磁気余接束表示も保持する。
 
-三角形の一般三境界、共点・三重直線型の尽性も残る。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使う。非被約局所環には族全体に沿う横断変形と余核障害を合わせ、固定点での補正の失敗を真の障害と混同しない。全体の尽性は未完であり、98を総数と予想しない。
+各未解決入力では零係数・全共鳴値・相対係数を残す。成分認定には実族の幾何・全Jacobi微分・相異性を使う。非被約局所環は実族全体または開軌道に沿う横断方向と余核障害を合わせ、固定点での補正の失敗を真の障害と混同しない。104を総数と予想しない。
 
 局所環は分類を助ける特殊点から調べる。ω0の全三枝・被約完備環・非零平方零元、Ξ0の局所次元17・同じB^△上の少なくとも二形式枝は確定済み。ω0の全準素分解、Ξ0の残る枝と冪零層、Casimir全局所環は未完。Ξ0の接錐上界の残余平面・直線は実枝として数えない。[局所構造ノート](notes/product_local_geometry.md) を参照する。
 
@@ -36,12 +36,13 @@ Jordan C=(c+d,d) は r=0 も含め全閉点の帰属を完了した。r≠0のz=
 
 | 範囲 | 確定したこと | 参照先 |
 |---|---|---|
-| 全成分の下界と一般局所環 | 98成分。一般滑らか77、一般二重16、長3はQ^(3)交換対とT_dl^(3)の3成分、長4はQ^(4)交換対。長3の二種類の環を区別する | [原稿案内](papers/README.md)、`cor:product-components` |
+| 全成分の下界と一般局所環 | 104成分。一般滑らか81、一般二重16、長3はQ^(3)・O^(dc,2,(3))の二交換対とT_dl^(3)の5成分、長4はQ^(4)交換対。長3の二種類の環を区別する | [原稿案内](papers/README.md)、`cor:product-components` |
 | 全rank2 | 一般rank2の8成分の尽性。全rank2点の既知成分への帰属 | [rank2ノート](notes/product_rank_two.md)、`cor:product-eight-ranktwo-components` |
 | 一方pureが被約既約 | 滑らか・節点・尖点を含め全帰属。Hの全滑らか三次ファイバーとJの構成 | [楕円・Casimirノート](notes/product_elliptic_and_casimir.md)、`thm:product-integral-pure-exhaustive` |
 | 二次曲線＋直線pure | 割線・接線、全モノドロミー・水平残余を含め全帰属 | [二次曲線ノート](notes/product_conic_reduction.md)、`thm:product-conic-line-pure-exhaustive` |
 | 三角形境界 | 全一境界、全定数二境界、S=0またはR=0の全片側アフィン切片を帰属。最小Qの全gradingを含む | [直線境界ノート](notes/product_line_boundaries.md) |
-| 二重直線境界 | 正則境界、最小共通核・共通像の全補完、最高次を含む零境界の全閉点を帰属。bE10の全補完はrank2。定数E10の全尽性は未完 | [直線境界ノート](notes/product_line_boundaries.md)、`thm:product-doubleline-zero-boundary-exhaustive`、`thm:product-doubleline-minimal-linear-completion` |
+| 二重直線＋別線pure | 全Poisson閉点を帰属。定数E10の三留数型を含む全境界・全最高次・全第二pureを許す | [全尽性](papers/sections/product_doubleline_exhaustiveness.tex)、`thm:product-doubleline-pure-exhaustive` |
+| 半単純共鳴の六成分 | σ=−3,3/2の滑らかな二対、σ=2の埋込次元2・長さ3の対。全て16次元・一般rank4/mixed4 | [半単純全帰属](papers/sections/product_doubleline_constant_semisimple_remainder.tex)、[共鳴値2](papers/sections/product_doubleline_constant_resonant_cubic.tex) |
 | 定数境界のJordan型 | 全48+10係数・全閉点を帰属。O_x/y^(dc,J)の四変数族、J1⊂Q_y^(3)、r=0の実pencilを含む | [Jordan型の全帰属](papers/sections/product_doubleline_minimal_constant_exceptional.tex)、`thm:product-doubleline-constant-jordan-exhaustive` |
 | 半整数共鳴の第二正常族 | 全II⊂R_cc。代表点ϑの局所次元17、横断接錐の台は一本の直線。全局所環は未決 | [実変形と四次障害](papers/sections/product_doubleline_constant_half_geometry.tex)、`prop:product-doubleline-constant-half-second-membership`、`thm:product-doubleline-constant-half-local` |
 | 零境界からの新しい成分 | T_dl^(3)は16次元・一変数三重、O_x/y^dc,(2)は16次元二重開軌道、R_ccは17次元滑らか・両pure共点三直線。E_x/y^nsとO_x/y^dcも保持 | [三次障害](papers/sections/product_doubleline_highest_cubic.tex)、[追加枝の成分](papers/sections/product_doubleline_highest_exceptional.tex) |
@@ -58,7 +59,7 @@ Jordan C=(c+d,d) は r=0 も含め全閉点の帰属を完了した。r≠0のz=
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式まで監査済みで、GIT・量子化は範囲外。未公表他研究の結果を無条件に使わず、必要な版・仮定を模型ノートで確認する。
 
-本版ではIIの全帰属を与える十変数族・実直線・全パラメーター座標変換と、ϑの全84方向のJacobi微分・真の四次初項を検証した。Jordan全閉点の有限場合分け、J1とQ_y^(3)の普遍同定、残る二変数族からC_x^trへの実pencil、半単純w≠0とw=0,t≠0の有限還元を点検した。帰属・局所次元の論証と厳密QQ計算を合わせ、固定切片の閉点還元から全概型の根基性は推測しない。全既存定理・計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
+本版では半単純の有限被覆と全帰属、平行移動型の全係数還元、三つの共鳴値の六成分を点検した。成分性・相異性・開軌道に沿う局所環の論証と厳密QQ計算を合わせ、主要な全Jacobi階数・二次障害・射影同定を独立な直接座標計算でも確認した。二重直線型の全尽性は境界分類の全場合分けと既証結果への依存を読み直して総括する。閉点還元から全概型の根基性は推測しない。全既存定理・計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
 
 検証入口の構文・CLI・import依存・文書リンクの静的監査、組版と数学的検証の詳しい状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
 

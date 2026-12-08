@@ -1,9 +1,9 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.51.
+% 2026-12-08 / v0.53.
 
-\begin{corollary}[少なくとも九十八の成分]
+\begin{corollary}[少なくとも百四の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の九十八の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の百四の相異なる既約成分を持つ。
 \begin{longtable}{l|r|r|r}
 族&成分数&アフィン次元&一般混合階数\\\hline
 \endfirsthead
@@ -34,8 +34,11 @@ $\mathcal B_x,\mathcal B_y$&2&17&4\\
 $\mathcal D_x,\mathcal D_y$&2&16&4\\
 $\mathcal O_x^{\mathrm{dc}},\mathcal O_y^{\mathrm{dc}}$&2&16&4\\
 $\mathcal O_x^{\mathrm{dc},\mathrm J},\mathcal O_y^{\mathrm{dc},\mathrm J}$&2&16&4\\
+$\mathcal O_x^{\mathrm{dc},-3},\mathcal O_y^{\mathrm{dc},-3}$&2&16&4\\
+$\mathcal O_x^{\mathrm{dc},3/2},\mathcal O_y^{\mathrm{dc},3/2}$&2&16&4\\
 $\mathcal O_x^{\mathrm{dc},(2)},\mathcal O_y^{\mathrm{dc},(2)}$&2&16&4\\
 $\mathcal T_{\mathrm{dl}}^{(3)}$&1&16&4\\
+$\mathcal O_x^{\mathrm{dc},2,(3)},\mathcal O_y^{\mathrm{dc},2,(3)}$&2&16&4\\
 $\mathcal R_{\mathrm{cc}}$&1&17&4\\
 $\mathcal D_x^{\rm res},\mathcal D_y^{\rm res}$&2&16&3\\
 $\mathcal T_x,\mathcal T_y$&2&16&3\\
@@ -81,16 +84,18 @@ $\mathcal Z_x^{\triangle,4},\mathcal Z_y^{\triangle,4}$&2&16&4\\
 一般横断環は $\mathcal Q_x^{(3)},\mathcal Q_y^{(3)}$ で
 $\CC[[z,w]]/(z,w)^2$、$\mathcal Q_x^{(4)},\mathcal Q_y^{(4)}$ で
 $\CC[[z,w]]/(z^2,w^2)$ であり、それぞれ長さ三と四である。
+$\mathcal O_x^{\mathrm{dc},2,(3)},\mathcal O_y^{\mathrm{dc},2,(3)}$ の
+一般横断環も $\mathbb C[[u,v]]/(u,v)^2$ であり、長さ三・埋込次元二である。
 また、$\mathcal T_{\mathrm{dl}}^{(3)}$ の一般横断環は
 $\CC[[\zeta]]/(\zeta^3)$ で、長さ三・埋込み次元一である。
-従って長さ三の成分は合計三つで、二種類の横断環を持つ。
-他の七十七成分の一般点は滑らかである。
+従って長さ三の成分は合計五つで、二種類の横断環を持つ。
+他の八十一成分の一般点は滑らかである。
 一般の点ごとの階数は
 \[
 \mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},\quad
 \mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}
 \]
-の八成分で二、残る九十成分で四である。
+の八成分で二、残る九十六成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -137,7 +142,7 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
 定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
-十六次元以上の九十五成分とは次元によって区別される。
+十六次元以上の百一成分とは次元によって区別される。
 定理\ref{thm:product-rankfour-double-components}の
 $\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
 一般混合階数四によって $\mathcal X$ と異なる。
@@ -216,10 +221,20 @@ $\mathcal O_{x,y}^{\mathrm{dc},\mathrm J}$ は十六次元・一般混合階数�
 $\mathcal O_{x,y}^{\mathrm{dc}}$ とは、二重直線型の単純因子が
 Poisson因子となる閉incidence条件によって異なる。
 他の成分との相異性と交換対内部の相異性も同定理で示した。
-これで九十八成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-doubleline-constant-minus-three-components}と
+\ref{thm:product-doubleline-constant-three-half-components}の
+$\mathcal O_{x,y}^{\mathrm{dc},-3},\mathcal O_{x,y}^{\mathrm{dc},3/2}$ は
+十六次元の滑らかな開軌道成分である。
+旧Jordan対とは尺度を含めない群軌道次元、相互には単純境界の留数の固有多項式で区別する。
+他の成分との相異性も、同定理の次元・混合階数・純粋型とPoisson因子条件による。
+定理\ref{thm:product-doubleline-constant-two-cubic-components}の
+$\mathcal O_{x,y}^{\mathrm{dc},2,(3)}$ は十六次元・一般横断長さ三・埋込次元二であり、
+一般点滑らか、横断二重、一変数三重の十六次元成分と全て異なる。
+交換対の内部では一般純粋型の順序が異なる。
+これで百四成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この九十八成分が全成分を尽くすことは未証明である。
+この百四成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は
@@ -232,6 +247,9 @@ Poisson因子となる閉incidence条件によって異なる。
 被約既約である全場合も既成分へ帰属させる。滑らか・節点・尖点を含む。
 二次曲線と直線の純粋型は、割線・接線の双方を
 定理\ref{thm:product-conic-line-pure-exhaustive}によって尽くした。
+二重直線と相異なる別線の純粋型も
+定理\ref{thm:product-doubleline-pure-exhaustive}で全て尽くした。
 従って未知成分が存在するなら、その一般元は階数四、非SNCであり、
-両方の純粋三次式はそれぞれ零または三つの一次式の積である。
+両方の純粋三次式はそれぞれ零、相異なる非共点三直線、
+相異なる共点三直線、三重直線の四型に限られる。
 \end{remark}

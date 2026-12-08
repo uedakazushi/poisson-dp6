@@ -1,0 +1,323 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.53. 定数最小境界の平行移動留数の全閉点帰属。
+\subsection{定数最小境界の平行移動型の全帰属}
+\label{sec:product-doubleline-constant-translation}
+
+境界を $N=E_{10},M=0$ とし、
+補題\ref{lem:product-doubleline-constant-C-normal-forms}の
+平行移動型 $v_C=(c,1)$ を扱う。
+最高次係数と第二純粋係数を全て残して有限な正常族へ縮約し、
+実際の座標変換とPoisson変形によって帰属させる。
+六係数の順序は $(ab,ac,ad,bc,bd,cd)$ とする。
+
+\begin{proposition}[平行移動型の有限正常入力]
+\label{prop:product-doubleline-constant-translation-normal}
+上の境界・留数を持つ全Poisson閉点は、両因子の射影変換の後、
+次の三族または後述の八変数切片の点となる：
+\begin{equation}\label{eq:product-doubleline-constant-translation-WTR}
+\begin{aligned}
+ \mathsf W_{q,t}&=(a,1+qac,at,c,1,-tc),\\
+ \mathsf T_q&=(a,1+qac,qad,c,1+qac,-qcd),\\
+ \mathsf R_{p,r,v,w}&=\bigl(a,1+a(p+rd),0,\\
+ &\hspace{15mm}c+b(r-p-rd)+a(vd+w),1,rd+p\bigr).
+\end{aligned}
+\end{equation}
+三族は全パラメーターで大域Poissonである。
+
+八変数切片は $(p,t,u,y,w,z,v,j)$ を用い、
+\begin{equation}\label{eq:product-doubleline-constant-translation-compact}
+\begin{gathered}
+ v_D=(p,t),\qquad v_H=(-p-u,j),\qquad
+ v_P=(uc+vd+w,-jc+yd+z),\\
+ B=-tc+yd+p+u+y+z,\qquad L=0,\qquad v_K=(\kappa,\lambda),\\
+ \kappa=-\frac{pu+tv}{3},\qquad \lambda=\frac{pj-ty}{2}
+\end{gathered}
+\end{equation}
+で与えられる。その必要十分なPoisson条件は、次の七式である：
+\begin{equation}\label{eq:product-doubleline-constant-translation-seven}
+\begin{aligned}
+ p(j-t)&=0,&3tp+2tu+(2j-t)y&=0,\\
+ (2t-j)v-2py&=0,&(p+y)\lambda-2t\kappa&=0,\\
+ u\kappa+v\lambda&=0,&-j\kappa+y\lambda&=0,\\
+ 2pz-p(u+y)&-(u+y)^2-(2t-j)w-\kappa=0.
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}[全入力の縮約]
+式\eqref{eq:product-doubleline-nonzero-full-ansatz}の全五十八係数から始める。
+前節と同じ有理数上の行操作・定数ピボット消去により、
+定数境界の全切片は三十七変数・八十三式となる。
+$v_C=(c,1)$ を代入して同じ消去を続けると、十三変数・四十三式を得る。
+既定の係数番号で $m_9^2$ は残式の非零有理数倍である。
+閉点では $m_9=0$ とでき、その後の定数ピボット消去は十二変数・三十八式を与える。
+残る変数の命名を
+\[
+ (q,j,p,t,r,u,y,w,z,v,x,k)
+ =(m_0,m_{11},m_2,m_3,m_4,m_{40},m_{41},m_{42},m_{43},m_{44},m_{45},m_{47})
+\]
+とすると
+\[
+\begin{aligned}
+ v_D&=(qc+rd+p,(j+x)d+t),\\
+ v_H&=(-(r+k)d-p+r-u,j),\\
+ v_P&=((u+kd)c+vd+w,xc+kd^2+yd+z),\\
+ B&=-c((j+x)d+t)+kd^2+(r+y+3k)d+p+u+y+z+3k.
+\end{aligned}
+\]
+最高次を先に零と置いてはいない。
+全Poisson点では、残る二行列は
+\[
+ (2+\operatorname{ad}C)K=[D,P],\qquad
+ (2+\operatorname{ad}C)L=[N,K]+[D,H]
+\]
+から一意に定まる。
+実際、$\operatorname{ad}C$ の固有値は $0,1,-1$ であり、
+$2+\operatorname{ad}C$ の八次行列式は $144$ である。
+
+まず全閉点で $k=0$ であることを示す。
+$k\ne0$ と仮定すると、三十八残式から順に
+\[
+ q=r=0,\quad j=-x,\quad p=3k,\quad t=0,\quad x=j=0
+\]
+が従う。用いる残式は、それぞれ
+$q^2k,rk,k(j+x),k(p-3k),tk^2,xk^2$ の非零有理数倍である。
+代入後の四変数 $(u,y,z,k)$ の残余イデアルの
+有理数上のGr\"obner基底は $k^3$ を含む。
+従って閉点では $k=0$ となり、仮定に反する。
+検証器は元の五十八係数からこの四変数証明を再生成する。
+
+$k=0$ の残式は
+\[
+ q^2r=0,\qquad j(j+x)=0,\qquad x(q-j-x)=0
+\]
+を含む。$q\ne0$ なら $r=j=0$ であり、$x=0$ または $x=q$ となる。
+$x=0$ ではさらに
+\[
+ u=-p,\quad y=v=0,\quad z=-pt/q,\quad w=-p^2/q,\quad K=L=0
+\]
+を得る。最後の式で共鳴値を落とさないことを確認しておく。
+$A_0=p^2+qw$ と置くと、先行する代入後の残式は
+$(q+6t)A_0=0$ と $(q-6t)(q+2t)A_0=0$ を含む。
+両係数の多項式結合は $4q^2/3$ になるから、$q\ne0$ で必ず $A_0=0$ である。
+実際の変換
+\[
+ (a',b',c',d')=(a,b+pa/q,c+p/q,d)
+\]
+により $\mathsf W_{q,t}$ へ移る。
+
+$x=q$ では
+\[
+ u=y=-p,\quad v=0,\quad z=p(1-t/q),\quad w=-p^2/q,\quad K=L=0
+\]
+となり、直前の変換に $d'=d+t/q$ を加えると $\mathsf T_q$ へ移る。
+いずれも $q$ 以外の係数は反転しない。
+
+$q=0$ では上の二つの二次式から $(j+x)^2=0$ を得るので、
+閉点で $x=-j$ とできる。
+$r\ne0$ の場合、残式 $jr=ry=r(j+2t)=0$ により $j=y=t=0$、
+続く $ru^2=rz=0$ により $u=z=0$ となる。
+このとき $K=L=0$ であり、六係数は $\mathsf R_{p,r,v,w}$ である。
+
+最後に $q=r=0,x=-j,k=0$ とする。
+$L=0$ が従い、最高次の行列式
+$[D,P]+[K,C]=2K$ は $v_K=(\kappa,\lambda)$ を
+式\eqref{eq:product-doubleline-constant-translation-compact}の値に一意に定める。
+この値を全十行列・八純粋式へ代入すると、残る条件は正確に
+式\eqref{eq:product-doubleline-constant-translation-seven}である。
+検証器は各Jacobi係数と七式との恒等的一致を確認する。
+定数ピボットによる商環の同型と、明示的な冪を零にする閉点操作を区別しており、
+この還元から元の切片の根基性は主張しない。
+\end{proof}
+
+\begin{lemma}[三つの正常族の帰属]
+\label{lem:product-doubleline-constant-translation-WTR-membership}
+$\mathsf W$ と $\mathsf T$ の全点は既認定成分の有限和に属する。
+$\mathsf R$ の全点は $\mathcal Q_y^{(4)}$ に属する。
+\end{lemma}
+\begin{proof}
+$\mathsf W$ に対して、全 $(q,t,s)$ の多項式Poisson族
+\[
+ (a,1+qac,at,c,1+s(d-tb),-tc)
+\]
+を取る。$ts\ne0$ で $d'=d/t+1/(ts)$ とすると、
+六係数は $\Psi_{q,s}=(a,1+qac,a,c,s(d-b),-c)$ になる。
+命題\ref{prop:product-doubleline-constant-simple-pencil}と閉性により、
+まず全 $t\ne0$、さらに $t=0$ も帰属する。
+
+$\mathsf T$ に対しては
+\[
+ (a,1+qac,qad,c,1+sd+qac,-qcd)
+\]
+が全パラメーターPoisson族である。
+$qs\ne0$ で $d'=d+1/s$ とすれば、
+半単純切片の正常族\eqref{eq:product-doubleline-constant-w-normal}において
+$(\sigma,w,t)=(s,q,-q/s)$ としたものに一致する。
+定理\ref{thm:product-doubleline-constant-w-nonzero-membership}と閉性によって、
+全 $q$ の帰属を得る。
+
+$\mathsf R$ ではまず $r\ne0$ とする。
+変換 $(a',b',c',d')=(ra,b,c/r,d+p/r)$ の後、
+\[
+ \bar v=v/r^2,\qquad \bar w=w/r^2-vp/r^3,
+ \qquad \gamma=-\bar v/2
+\]
+と置き、$(a,b,c,d)\mapsto(a,b+\gamma a,c+\gamma,d)$ を施す。
+この全係数恒等式により $\mathsf R$ は
+\[
+ \mathsf R_h=(a,1+ad,0,c+b(1-d)+ha,1,d),
+ \qquad h=\bar w+\bar v/2
+\]
+へ移る。次のpencilは全 $(h,s)$ で大域Poissonである：
+\[
+ (a,1+ad,0,c+b(1-d+sd)+ha,1+sd,d+sd^2).
+\]
+$s\ne0$ で $d'=d+1/s$ とすると
+\[
+ (a,1-a/s+ad,0,c+b/s+(s-1)bd+ha,sd,d(sd-1))
+\]
+となる。これは命題\ref{prop:product-doubleline-constant-semisimple-A-zero}の
+$F_0=0$ 主族であり、パラメーターは
+$\sigma=s,h_A=1/s,r_A=1,x_A=h$ である。
+従って全 $\mathsf R_h$ が $\mathcal Q_y^{(4)}$ に属する。
+元の四変数族で $r\ne0$ は稠密であり、全像は多項式的なので、
+$r=0$ の全点も同じ閉成分に入る。
+\end{proof}
+
+\begin{lemma}[二つの定数純粋枝]
+\label{lem:product-doubleline-constant-translation-constant-pure}
+次の二族の全点は $\mathcal C_x^{\mathrm{tr}}$ に属する：
+\[
+\begin{aligned}
+ &\bigl(a,1,0,c-ub+a(uc+u^2/j),
+                    1+jb+a(-jc+\beta-u),\beta\bigr),\qquad j\ne0,\\
+ &\bigl(a,1,0,c+a(vd+w),1+a\beta,\beta\bigr).
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+第一族には $N=E_{10},M=D=K=L=0$ を保つ実族を与える。
+変形変数を $s$ とし、
+\begin{equation}\label{eq:product-doubleline-constant-translation-E}
+\begin{gathered}
+ v_{C_s}=(c,1+sd),\quad v_{H_s}=(-u,j),\quad B=\beta,\\
+ v_{P_s}=\left(uc+\frac{s u^2}{j}d+\frac{u^2-2su\beta}{j},
+                 -jc-sud+(1+s)\beta-u\right)
+\end{gathered}
+\end{equation}
+と置く。全Jacobi式は恒等的に零であり、$s=0$ が第一族となる。
+$s\ne0$ で $d'=d+1/s$ とすると半単純留数 $C_s=(c,sd')$ へ移り、
+その $j\ne0$ 切片に入る。
+命題\ref{prop:product-doubleline-constant-semisimple-j-nonzero}により
+$\mathcal C_x^{\mathrm{tr}}$ に帰属し、閉性から $s=0$ も含まれる。
+この議論は $u=0$ や $\beta=0$ を除外しない。
+
+第二族ではまず $v\beta\ne0$ とし、
+\[
+ u_s=\frac{2s\beta v}{v-ws},\qquad
+ j_s=\frac{4s^3\beta^2v}{(v-ws)^2}
+\]
+と置く。これらは $s=0$ の近傍で正則であり、
+\[
+ j_s v=s u_s^2,\qquad j_s w=u_s^2-2s u_s\beta
+\]
+を満たす。
+式\eqref{eq:product-doubleline-constant-translation-E}に
+$u=u_s,j=j_s$ を代入した族は、分母を整理すると
+\[
+\begin{gathered}
+ v_{C_s}=(c,1+sd),\qquad v_{H_s}=(-u_s,j_s),\\
+ v_{P_s}=(u_sc+vd+w,-j_sc-su_sd+(1+s)\beta-u_s),\qquad B=\beta
+\end{gathered}
+\]
+となる。全係数は $s=0$ で正則であり、その値が第二族である。
+$s\ne0$ の一般点では $j_s\ne0$ なので、直前の帰属を適用できる。
+よって $v\beta\ne0$ の第二族が帰属する。
+三変数空間 $(v,w,\beta)$ の稠密性と閉性により、
+$v=0$、$\beta=0$ も全て同成分に入る。
+\end{proof}
+
+\begin{theorem}[定数最小境界の平行移動型の全帰属]
+\label{thm:product-doubleline-constant-translation-exhaustive}
+$N=E_{10},M=0,v_C=(c,1)$ を満たす全Poisson閉点は、
+既認定成分の有限和に属する。
+全四十八混合係数と第二純粋係数十個を対象とし、
+最高次や他の係数の零値・例外値も全て含む。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:product-doubleline-constant-translation-normal}の三族は帰属した。
+残る八変数切片\eqref{eq:product-doubleline-constant-translation-compact}を、
+七式\eqref{eq:product-doubleline-constant-translation-seven}を用いて分ける。
+
+\emph{$ty\ne0$ の場合。}
+$B=-tc+yd+p+u+y+z$ を新しいsource座標に取る。
+因子交換を含む変換 $(a',b',c',d')=(B,d,a,b)$ と全体の $-1/t$ 倍により、
+第一純粋係数は $a'$ となる。
+新しい単純境界上の場を $v_N+b'v_M$ と書くと、target原点で
+\[
+ (v_N+b'v_M)(0,0)=\left(-1,-\frac{yb'+p+u+z}{t}\right).
+\]
+係数の評価行列式は $y/t\ne0$ なので、全例外値を含めて境界束は二次元である。
+補題\ref{lem:product-doubleline-regular-normalization}と
+命題\ref{prop:product-doubleline-minimal-five-inputs}により、
+正則冪零を含む型または独立な共通核・共通像型となる。
+正則型は\S\ref{sec:product-doubleline-regular}と
+\S\ref{sec:product-doubleline-triangular}、共通核型は
+定理\ref{thm:product-doubleline-common-kernel-completion}、共通像型は
+定理\ref{thm:product-doubleline-image-memberships}と
+定理\ref{thm:product-doubleline-image-final-membership}により全帰属する。
+
+\emph{$t=0,y\ne0$ の場合。}
+七式から順に $j=p=0$、$(u+y)^2=0$ を得るので、閉点で $u=-y$ となる。
+$\alpha=w/y-vz/y^2$ と置き、
+\[
+ (a',b',c',d')=(yd+z,c,b+\alpha a+\alpha/y,ya)
+\]
+と全体の $-1/y$ 倍を施す。
+この可逆な両射影変換・因子交換によって、六係数は正確に
+$\mathsf R_{0,1/y,v/y^3,0}$ へ移るから帰属する。
+
+\emph{$t\ne0,y=0$ の場合。}
+第二式から $u=-3p/2$ である。
+もし $p\ne0$ なら第一・第三式で $j=t,v=0$、
+第四式で $-p^2t/2=0$ となって矛盾する。
+従って $p=u=0$、さらに第四式により $v=0$ である。
+残る条件は $(2t-j)w=0$ だけである。
+変換 $c'=c-z/t,b'=b-za/t$ によって、六係数は
+\[
+ (a,1,at,c+aw,1+jb-ajc,-tc)
+\]
+となる。この枝には、同じ条件 $(2t-j)w=0$ の下で全 $s$ にわたるPoisson族
+\[
+ (a,1,at,c+aw,1+sd+jb-a(j+st)c,-tc)
+\]
+がある。$s\ne0$ で $d'=d/t+1/(ts)$ とすると、
+半単純の正常族\eqref{eq:product-doubleline-constant-linear-B-normal}において
+$q=0,x=w,j'=j/t,\sigma=s$ としたものに一致する。
+命題\ref{prop:product-doubleline-constant-t-nonzero-reduction}と
+命題\ref{prop:product-doubleline-constant-Z-membership}により一般点が帰属し、
+閉性によって中心も帰属する。
+
+\emph{$t=y=0$ の場合。}
+七式の残余イデアルは $pu^2$ を含むので、閉点で $pu=0$ とできる。
+この一式を加えると、残余イデアルは正確に
+\[
+ (pj,pu,jv,2pz-u^2+jw)
+\]
+となる。これは六変数 $(p,u,j,v,w,z)$ の有理数上の
+Gr\"obner基底比較でも再生成する。
+$p\ne0$ なら $j=u=z=0$ であり、$\mathsf R_{p,0,v,w}$ である。
+$p=0,j\ne0$ なら $v=0,w=u^2/j$ となり、
+$\beta=u+z$ として補題\ref{lem:product-doubleline-constant-translation-constant-pure}の第一族に入る。
+$p=j=0$ なら $u=0$ となり、同補題の第二族である。
+以上で全閉点を覆った。
+\end{proof}
+
+\paragraph{再現と論理的範囲。}
+\nolinkurl{check_product_doubleline_constant_translation.py} は
+全五十八係数からの定数ピボット消去、明示的な純冪、
+四変数および六変数の残余イデアル、八変数切片の全Jacobi式、
+全正常化・Poisson変形と独立境界束の評価行列式を再生成する。
+\texttt{--certificates} は $k\ne0$ の矛盾に用いるGr\"obner基底も表示する。
+帰属先の半単純の二補題は、この平行移動型を使わず独立に証明されている。
+本節の尽性は閉点と既約成分への帰属についての結論であり、
+固定切片の根基性や特殊点の全完備局所環についての結論ではない。
