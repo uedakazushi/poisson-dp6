@@ -1,0 +1,260 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.49. 正則Pの二つの追加枝。
+\subsection{追加枝の二重開軌道と共点三直線成分}
+\label{sec:product-doubleline-highest-exceptional}
+
+正則一次係数の表では、$\mathsf B$ の $s=2$ と
+$\mathsf C$ の $\mu=-1$ に主部以外の追加枝がある。
+これらを全パラメーターのまま扱う。
+
+\begin{theorem}[$\mathsf B$ の追加枝と二重の開軌道成分]
+\label{thm:product-doubleline-regular-p-B-extra-components}
+表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathsf B$ 族で
+$s=2$ とした全閉点を $\Upsilon_{y,r,z,w}$ と書く。すなわち
+\begin{equation}\label{eq:product-doubleline-regular-p-B-extra-family}
+ \begin{aligned}
+ v_D&=(0,y+3r/2+2c),&v_H&=(0,r-4c),\\
+ v_C&=(r/2-2c,z+wc),&B&=4c^2+yc-r(y+r)/4
+ \end{aligned}
+\end{equation}
+であり、$A=a,K=\partial_d,P=\partial_c+c\partial_d,L=0$ を固定する。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+\[
+ \mathcal O_x^{\mathrm{dc},(2)}
+ =\overline{(G\times\CC^*)\cdot\Upsilon_{0,2,0,1}},\qquad
+ \mathcal O_y^{\mathrm{dc},(2)}=\iota_*\mathcal O_x^{\mathrm{dc},(2)}
+\]
+と置く。この二つは相異なる十六次元既約成分であり、
+いずれも $G\times\CC^*$ の開軌道を持つ。
+全Poisson概型の一般完備局所環は
+\[
+ \CC[[s_1,\ldots,s_{16},\zeta]]/(\zeta^2)
+\]
+である。一般Poisson階数と一般混合階数はいずれも四である。
+$\mathcal O_x^{\mathrm{dc},(2)}$ の一般純粋型は第一因子が二重直線と別線、
+第二因子が相異なる共点三直線であり、交換側では順序が逆となる。
+式\eqref{eq:product-doubleline-regular-p-B-extra-family}の全パラメーター点は
+$\mathcal O_x^{\mathrm{dc},(2)}$ に属する。
+\end{theorem}
+\begin{proof}
+全係数式への代入により $\Upsilon$ は四パラメーター全体で大域Poissonである。
+Pfaffianと第二純粋式は
+\[
+ \operatorname{Pf}(\Upsilon)=a\left(a^2+(y+2r)(a-c+r/4)\right),\qquad
+ B=(2c-r/2)(2c+(y+r)/2).
+\]
+従って全パラメーターでPoisson階数四であり、$y+2r\ne0$ では
+第二純粋三次式は相異なる共点三直線となる。
+全混合場のtarget支持は
+$\langle\partial_c,\partial_d,c\partial_d,c\partial_c\rangle$ に含まれるので、
+混合階数は四以下である。
+
+確認点は
+\begin{equation}\label{eq:product-doubleline-regular-p-B-extra-point}
+ \upsilon=
+ \bigl(a,0,a(a+2c+3),a-2c+1,
+              ab+ac-4bc+2b+c,4c^2-1\bigr).
+\end{equation}
+この点では混合階数四である。次の大域双ベクトルを横断方向に取る：
+\begin{equation}\label{eq:product-doubleline-regular-p-B-extra-delta}
+ \begin{aligned}
+ \delta_{ab}&=-(4a^2-24ab-4a+1)/24,\\
+ \delta_{ac}&=a(a-6c-1)/4,\\
+ \delta_{ad}&=(6ac-36ad+a-2c-3)/24,\\
+ \delta_{bc}&=(3ab-ac-12bc+6b-4c-6d)/12,\\
+ \delta_{bd}&=-(2ad-12bc+24bd-5b)/24,\qquad
+ \delta_{cd}=d.
+ \end{aligned}
+\end{equation}
+全八十四変数のJacobi微分を $J$、十六群方向を $G_*$、
+群方向と尺度方向を合わせた行列を $D$ とする。
+全百六十係数の二次Jacobi式を $\mathcal J$ と書くと、厳密有理数計算は
+\[
+ \begin{gathered}
+ \operatorname{rank}J=67,\quad \operatorname{rank}G_*=15,
+ \quad\operatorname{rank}D=16,\\
+ J\delta=0,\qquad JD=0,\qquad
+ \operatorname{rank}[D\mid\delta]=17,\qquad
+ \operatorname{rank}[J\mid\mathcal J(\delta)]=68
+ \end{gathered}
+\]
+を与える。最後の等式は、余剰の一次核の平方に非零の二次障害があることを示す。
+列ごとに分母を払った行列の非零小行列式は、
+$J,G_*,D,[D\mid\delta],[J\mid\mathcal J(\delta)]$ の順に
+mod $101$ で $99,2,33,32,72$ である。
+
+以下は固定入力部分概型ではなく、全Poisson概型の完備局所環の議論である。
+実際の群・尺度軌道は滑らかな十六次元であり、Jacobi微分の階数六十七を用いて
+六十七変数を形式的に消去すると、残る環は
+\[
+ R=\CC[[s_1,\ldots,s_{16},\zeta]]/I
+\]
+となる。軌道を $\zeta=0$ に取る。
+$\delta$ を群作用で軌道上へ輸送すれば、全ての点で軌道に横断する核を与える。
+従って残式は $\zeta=0$ 上で、定数項だけでなく $\zeta$ の一次係数も恒等的に零であり、
+$I\subset(\zeta^2)$ である。
+非零二次障害により、ある残式の $\zeta^2$ 係数は原点で非零となる。
+これは完備局所環で単元だから $I=(\zeta^2)$ である。
+従って軌道の閉包は、この点を通る唯一の十六次元既約成分であり、
+軌道はその開集合である。群輸送により同じ局所環が軌道全体で成り立つ。
+
+四パラメーター族の像の閉包は既約で $\upsilon$ を含むから、
+唯一の通過成分 $\mathcal O_x^{\mathrm{dc},(2)}$ に全体が入る。
+一般純粋型の順序は交換対を区別する。
+既に認定した十六次元成分のうち、一般横断長さ三の
+$\mathcal T_{\mathrm{dl}}^{(3)}$ は長さによって異なり、
+残る十六次元成分は全て一般点で滑らかなので本成分とは異なる。
+他次元の既約成分とも一致しない。
+\end{proof}
+
+% 2026-12-08 / v0.49. 共点三直線対の十七次元成分とC追加枝の全帰属。
+\subsection{共点三直線対と混合階数四の十七次元成分}
+\label{sec:product-concurrent-concurrent-component}
+
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とし、全ての
+$(e,F,Z,W)\in\CC^4$ に対して
+\begin{equation}\label{eq:product-concurrent-concurrent-family}
+ \Pi_{e,F,Z,W}
+ =\bigl(a+ea^3,0,a(a+c),a+c,
+             Z+Wc-d+a(b+c)+2bc,F-c^2\bigr)
+\end{equation}
+と置く。
+
+\begin{theorem}[共点三直線対の交換不変成分]
+\label{thm:product-doubleline-regular-p-C-extra-component}
+式\eqref{eq:product-concurrent-concurrent-family}は全パラメーターで
+大域Poisson構造を与える。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ に対して
+\[
+ \mathcal R_{\mathrm{cc}}
+ =\overline{(G\times\CC^*)\cdot
+       \{\Pi_{e,1,0,1}:e\in\CC\}}
+\]
+と定める。この閉集合は全Poisson概型の十七次元既約成分であり、
+一般点で全概型は滑らかである。
+一般Poisson階数と一般混合階数はともに四であり、
+両純粋零曲線は一般に相異なる共点三直線となる。
+この成分は因子交換で不変であり、既に認定した成分のいずれとも異なる。
+さらに式\eqref{eq:product-concurrent-concurrent-family}の全四パラメーター族は
+$\mathcal R_{\mathrm{cc}}$ に属する。
+\end{theorem}
+\begin{proof}[普遍族と成分性]
+全Jacobi係数は $\mathbb Q[e,F,Z,W,a,b,c,d]$ 上で恒等的に零となり、
+全六係数は八十四の大域基底に展開できる。
+target混合支持は全族で
+\[
+ \langle\partial_d,c\partial_d,\partial_c,c\partial_c-d\partial_d\rangle
+\]
+に含まれるので、混合階数は四以下である。
+Pfaffianは
+\begin{equation}\label{eq:product-concurrent-concurrent-pfaffian}
+ \operatorname{Pf}(\Pi_{e,F,Z,W})
+ =a\bigl(F+(1+eF)a^2+2ac-ea^2c^2\bigr)
+\end{equation}
+であり、全パラメーターで恒等的には零でない。
+
+認証点を $p=\Pi_{2,1,0,1}$ とする。
+全八十四方向のJacobi微分を $J$、十六の群方向を $G_p$ とし、
+群・尺度・$e$ 方向の実微分を並べた行列を $D$ とする。
+厳密な有理数計算と、各列の分母を払った整数小行列式は
+\begin{equation}\label{eq:product-concurrent-concurrent-certificates}
+ \begin{array}{c|r|r}
+ \text{行列}&\mathbb Q\text{ 上の階数}&\text{非零小行列式}\bmod101\\\hline
+ J&67&60\\
+ G_p&15&85\\
+ [G_p\mid p]&16&96\\
+ D&17&12\\
+ \text{混合行列}&4&1
+ \end{array}
+\end{equation}
+を与え、$JD=0$ も整数恒等式として成立する。
+従って実際の掃引族の局所次元十七と全接空間次元十七が一致する。
+全概型は $p$ で正則であり、既約な掃引閉包は唯一の通過既約成分となる。
+
+四パラメーター族全体と群・尺度の掃引閉包も既約であり、
+既に認定した $\mathcal R_{\mathrm{cc}}$ を含む。
+既約成分の極大性により二つの閉包は一致する。
+これで $e,F,Z,W$ の全ての特殊値を含む帰属を得る。
+\end{proof}
+
+\begin{proof}[純粋型と既出成分との相異性]
+純粋同次三次式は
+\[
+ x_1(x_0^2+ex_1^2),\qquad y_0(Fy_0^2-y_1^2)
+\]
+である。$eF\ne0$ なら、それぞれ相異なる共点三直線となる。
+三次式が零または共点三直線の積となる条件は閉じている。
+例えば三直線の共通点を加えた射影的incidenceからの射影として表せる。
+従って成分全体で両純粋式はこの閉条件を満たす。
+
+既存の十七次元・一般混合階数四の成分は
+$\mathcal B_x,\mathcal B_y,\mathcal V_x,\mathcal V_y,\mathcal F_4,
+\mathcal I_x,\mathcal I_y,\mathcal C_x^{\mathrm{tr}},\mathcal C_y^{\mathrm{tr}}$
+である。
+$\mathcal B,\mathcal V$ の一般点では少なくとも一方の純粋曲線に既約二次因子があり、
+$\mathcal F_4$ では一般に三角形となるため、上の共点条件と異なる。
+$\mathcal I$ 対は一方の純粋式が全体で非被約または零となり、
+$\mathcal C^{\mathrm{tr}}$ 対は一方が全体で一次式の三乗または零となる。
+認証点の両純粋式は相異なる三直線の積なので、これらとも異なる。
+次元または一般混合階数の異なる認定済み成分とも一致しない。
+\end{proof}
+
+\begin{proof}[因子交換不変性]
+因子交換と各因子の射影変換を合わせた自己同型
+\[
+ \Theta(a,b,c,d)
+ =\left(\frac1c,\frac{d-1}{c},\frac1a,\frac{b+a}{a}\right)
+\]
+は対合である。全六係数の直接計算により、全ての $e,F,W$ に対して
+\begin{equation}\label{eq:product-concurrent-concurrent-exchange}
+ \Theta_*\Pi_{e,F,0,W}=\Pi_{-F,-e,0,-W}
+\end{equation}
+が成立する。これは平方根やパラメーターの非零条件を必要としない。
+右辺は既に全帰属した四パラメーター族に含まれる。
+成分は各因子の自己同型と尺度で不変なので、
+因子交換した定義族も $\mathcal R_{\mathrm{cc}}$ に入る。
+閉包と交換の対合性から成分全体の交換不変性が従う。
+\end{proof}
+
+\begin{corollary}[$\mu=-1$ の追加枝の全帰属]
+\label{cor:product-doubleline-regular-p-C-exceptional-membership}
+表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathsf C$ において
+$\mu=-1$ とした全閉点は $\mathcal R_{\mathrm{cc}}$ に属する。
+\end{corollary}
+\begin{proof}
+この枝の全六係数は
+\[
+ \bigl(a,0,a(a-y/2+c),a-y/2+c,
+        z+wc-d+b(-y+2c)+a(b+c),-c^2+yc+f\bigr)
+\]
+であり、$y,f,z,w$ は任意である。
+$P$ の流れに当たる標的変換
+\[
+ c'=c-y/2,\qquad d'=d-yc/2+y^2/8
+\]
+により、これは $\Pi_{0,F,Z,W}$ となる。ただし
+\[
+ F=f+y^2/4,\qquad Z=z+wy/2-y^2/8,\qquad W=w-y.
+\]
+この変換は全ての $y$ で合法である。
+前定理の全四パラメーター帰属を適用すれば結論を得る。
+\end{proof}
+
+\begin{remark}[共点三直線成分の非正規交叉退化因子]
+\label{rem:product-concurrent-concurrent-nonnc}
+$\mathcal R_{\mathrm{cc}}$ の一般Pfaffianが正規交叉でないことは、
+純粋曲線の型とは別に直接確認できる。
+$x_0\ne0,y_1\ne0$ の局所座標 $u=x_1/x_0$, $v=y_0/y_1$ では、
+その退化因子の局所方程式は単元を除いて
+\[
+ uv\bigl(Fv^2+2uv-eu^2+(1+eF)u^2v^2\bigr)=0
+\]
+となる。$eF(1+eF)\ne0$ では括弧内の二次初項は異なる二直線へ分解し、
+どちらも $u=0,v=0$ と異なる接線を持つ。
+従って余次元二の $u=v=0$ に四つの局所枝が会合し、正規交叉ではない。
+重複因子を持つ $\mathcal T_{\mathrm{dl}}^{(3)}$ のPfaffianとは別の障害である。
+\end{remark}
+
+対応する検証コードは普遍Jacobi式、大域性、全族の混合階数上界、Pfaffian、
+認証点の厳密階数と小行列式、交換写像、元の全追加枝からの六係数変換を確認する。
+\texttt{--certificates} で証明書の行・列添字も再生成できる。

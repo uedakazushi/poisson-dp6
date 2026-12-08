@@ -1,0 +1,230 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.49. 正則PのB主部と十六次元の一般curvilinear三重成分。
+\subsection{正則一次係数の一族と一般横断長さ三の十六次元成分}
+\label{sec:product-doubleline-regular-p-B-triple}
+
+表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathsf B$ について、
+全閉点条件は
+\[
+ x=\frac{(s-2)y+(s-1)r}{2},\qquad
+ f=-\frac{x(y+r)}2,\qquad
+ (s-2)\bigl((s-1)y+sr\bigr)=0
+\]
+である。従って二つの既約な表示部分に分かれる。
+一つは $s=2$、$y,r,z,w$ が自由な追加部分であり、もう一つは
+$q=y+r$ と置いた
+\[
+ y=sq,\qquad r=(1-s)q,\qquad x=-q/2,\qquad f=q^2/4
+\]
+という主部である。本節では主部を全て帰属させ、そこから新しい成分を得る。
+$s=0,2$ における主部の点も含めるが、$s=2$ の追加部分全体と同一視しない。
+
+主部の四パラメーター表示は、$A=a$、$K=\partial_d$、
+$P=\partial_c+c\partial_d$、$L=0$ を固定して
+\begin{equation}\label{eq:product-doubleline-regular-p-B-main}
+\begin{aligned}
+ D&=(0,q/2+sc),&
+ H&=(0,(1-s)q-2s(s-1)c),\\
+ C&=(-q/2-sc,\ z+wc+(s-2)d),&
+ B&=(sc+q/2)^2
+\end{aligned}
+\end{equation}
+となる。射影場を二つの係数の組で書いている。
+一般点の正規化として、六係数を
+\begin{equation}\label{eq:product-doubleline-regular-p-B-canonical}
+ \beta_s=
+ \bigl(a,0,a(a+sc),a-sc,
+        c+(s-2)d+a(b+c)-2s(s-1)bc,s^2c^2\bigr)
+\end{equation}
+と置く。
+
+\begin{theorem}[一般横断環が一変数三重環となる十六次元成分]
+\label{thm:product-doubleline-regular-p-B-triple-component}
+式\eqref{eq:product-doubleline-regular-p-B-canonical}は全 $s$ で大域Poisson構造である。
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+\[
+ \mathcal T_{\mathrm{dl}}^{(3)}
+   =\overline{(G\times\CC^*)\cdot\{\beta_s:s\in\mathbb A^1\}}
+\]
+と置く。この閉包は、全Poisson概型の被約部分の十六次元既約成分であり、
+因子交換で不変である。他の認定済み成分のいずれとも異なる。
+一般Poisson階数は四、一般混合階数は四であり、一般には両純粋零因子が
+二重直線と別の直線の和になる。
+
+ある稠密開集合の全閉点における全Poisson概型の完備局所環は
+\begin{equation}\label{eq:product-doubleline-regular-p-B-triple-ring}
+ \CC[[t_1,\ldots,t_{16},\zeta]]/(\zeta^3)
+\end{equation}
+である。従って一般横断環は、長さ三、埋込み次元一のGorenstein環である。
+表の主部\eqref{eq:product-doubleline-regular-p-B-main}の全点は
+$\mathcal T_{\mathrm{dl}}^{(3)}$ に属する。
+\end{theorem}
+
+\begin{proof}[全主部と一般軌道の正規化]
+主部\eqref{eq:product-doubleline-regular-p-B-main}は
+$(s,q,z,w)\in\mathbb A^4$ の全域で大域Poissonである。
+まず $s\ne0$ とし、$\theta=q/(2s)$ と置く。
+$P$ の流れに当たるtarget変換
+\[
+ c'=c+\theta,\qquad d'=d+\theta c+\theta^2/2
+\]
+は $K,P$ を保ち、主部の $q$ を零にする。
+変換後の二つの自由係数は
+\[
+ Z=z-w\theta+\frac{s-2}{2}\theta^2,\qquad
+ W=w-2(s-1)\theta
+\]
+である。$s\ne2$ なら $d'=d+Z/(s-2)$ で $Z=0$ とし、
+$W\ne0$ なら
+\[
+ (a',b',c',d')=(a/W,b/W,c/W,d/W^2)
+\]
+と全体尺度 $W$ により $W=1$ とできる。
+従って $s(s-2)W\ne0$ の稠密開部分は $\beta_s$ の掃引に入る。
+元の四パラメーター空間は既約であり、この開集合は非空なので、
+掃引閉包の閉性により全ての特殊値も $\mathcal T_{\mathrm{dl}}^{(3)}$ に入る。
+この議論は $s=0,2$、$W=0$ を除外した結論ではない。
+
+表示を大域八十四基底へ展開し、全Jacobi係数を取ると恒等的に零である。
+また
+\begin{equation}\label{eq:product-doubleline-regular-p-B-pfaffian}
+ \operatorname{Pf}(\beta_s)=a^3
+\end{equation}
+となるので、一般Poisson階数は四である。
+混合target支持は
+\[
+ \langle\partial_d,\ c\partial_d,\
+           \partial_c+c\partial_d,\
+           -sc\partial_c+(c+(s-2)d)\partial_d\rangle
+\]
+に含まれるため、全族の混合階数は四以下であり、$s=4$ では正確に四である。
+純粋同次式は $x_0^2x_1$ と $s^2y_0y_1^2$ なので、$s\ne0$ では表示された型を持つ。
+\end{proof}
+
+\begin{proof}[普遍二次横断変形と三次障害]
+全八十四基底の番号を零から始め、第一純粋部分を $0,\ldots,9$、
+混合部分を $10,\ldots,73$、第二純粋部分を $74,\ldots,83$ とする。
+$J(s)$ を $\beta_s$ における全百六十Jacobi係数の微分とし、
+$D(s)$ を十六群方向、全体尺度方向、$s$ 方向の実微分からなる行列とする。
+有理関数体上で
+\[
+ \operatorname{rank}_{\mathbb Q(s)}J(s)=67,\qquad
+ \operatorname{rank}_{\mathbb Q(s)}D(s)=16
+\]
+である。
+
+次の有限手順により、二つの普遍方向
+$\delta(s),\eta(s)\in\mathbb Q(s)^{84}$ を定める。
+まず $J(s)$ の混合六十四列を取り、$s=4$ における辞書式最初の独立な五十七列と、
+その列行列の辞書式最初の独立な五十七行を選ぶ。
+純粋二十座標を零とし、非pivotのうち第七十一座標を一、他を零とした
+線型系を $\mathbb Q(s)$ 上で解く。
+この解の共通分母を払い、残る係数多項式の最大公約数で割ったものを $\delta(s)$ とする。
+次に $J(4)$ の辞書式最初の六十七独立列と、それに対応する六十七独立行を選ぶ。
+$\eta$ の非pivot座標を零とし、選択された行の方程式
+\[
+ J(s)\eta(s)=-\operatorname{Jac}(\delta(s))
+\]
+を解く。この構成は $s=4$ の近傍で正則である。
+選ばなかった行も含め、全百六十式について正確に
+\begin{equation}\label{eq:product-doubleline-regular-p-B-universal-jets}
+ J(s)\delta(s)=0,\qquad
+ J(s)\eta(s)+\operatorname{Jac}(\delta(s))=0
+\end{equation}
+が成り立つ。従って
+$\beta_s+\zeta\delta(s)+\zeta^2\eta(s)$ は、族全体に沿って
+$\zeta^3$ を法としてPoissonである。
+ここで二次までの変形を、全次数の実Poisson曲線と呼んでいない。
+
+$c_0=\delta(4)_{71}\ne0$ として
+$\delta_0=\delta(4)/c_0$、$\eta_0=\eta(4)/c_0^2$ と置く。
+Jacobiの三次係数は
+\[
+ q_3=\operatorname{Jac}'_{\delta_0}(\eta_0)
+\]
+である。すなわち、$\operatorname{Jac}(\beta_4+\zeta\delta_0+\zeta^2\eta_0)$ の
+$\zeta^3$ 係数を取る。
+有理数上の厳密な階数と、各列の分母を払った整数小行列式は
+\begin{equation}\label{eq:product-doubleline-regular-p-B-cubic-certificates}
+\begin{array}{c|r|r}
+ \text{行列}&\mathbb Q\text{ 上の階数}&\text{非零小行列式}\bmod101\\\hline
+ J(4)&67&14\\
+ D(4)&16&80\\
+ [D(4)\mid\delta_0]&17&14\\
+ [J(4)\mid q_3]&68&88
+\end{array}
+\end{equation}
+となる。$J(4)D(4)=0$、$J(4)\delta_0=0$ と
+$J(4)\eta_0+\operatorname{Jac}(\delta_0)=0$ は厳密な恒等式である。
+特に三次係数の余核類は非零である。
+さらに $\ker J(4)$ の全十七基底 $k$ について
+\[
+ \operatorname{Jac}'_{\delta_0}(k)\in\operatorname{im}J(4)
+\]
+を確認できるので、$\eta_0$ に核方向を加える自由度によってこの三次余核類は消えない。
+普遍方向と全行・列添字は同じ検証コードから再生成でき、数値点だけから
+族全体に沿う二次変形の存在を推測していない。
+
+以下では式\eqref{eq:product-doubleline-regular-p-B-universal-jets}を用いて
+\emph{相対的に}残余イデアルを決定する。
+実際の群・尺度・$s$ パラメーターから微分が独立な十六変数を選び、
+$\beta_4$ を通る形式的滑らかな実Poisson族 $S$ を得る。
+普遍方向 $\delta(s),\eta(s)$ を群・尺度で移すと、$S$ 上で一様に
+式\eqref{eq:product-doubleline-regular-p-B-universal-jets}を満たす二次横断変形を得る。
+$[D(4)\mid\delta_0]$ の階数十七から、これらの一次方向は全接空間を尽くす。
+
+階数六十七の全線型部に形式的陰関数定理を適用する。
+$S$ を $\zeta=0$ とし、$\zeta$ の一次・二次係数を上の普遍変形に一致させれば、
+全完備局所環は
+\[
+ \CC[[t_1,\ldots,t_{16},\zeta]]/I
+\]
+と表され、式\eqref{eq:product-doubleline-regular-p-B-universal-jets}から
+$I\subset(\zeta^3)$ となる。
+一方、式\eqref{eq:product-doubleline-regular-p-B-cubic-certificates}の最後の階数により、
+正規方向を消去した残余式の一つの $\zeta^3$ 係数は単元である。
+従って $I=(\zeta^3)$ であり、式\eqref{eq:product-doubleline-regular-p-B-triple-ring}を得る。
+普遍方向の分母と選択小行列式が非零である開部分でも同じ議論が成り立つ。
+
+被約局所環は正則十六次元で、通過する被約既約成分は一つだけである。
+掃引像は既約であり、$D(4)$ の階数から局所次元十六を持つので、
+その閉包はこの成分そのものに等しい。
+これにより $\mathcal T_{\mathrm{dl}}^{(3)}$ の成分性と一般局所環が確定する。
+\end{proof}
+
+\begin{proof}[交換不変性と相異性]
+式\eqref{eq:product-doubleline-regular-p-B-canonical}の $c$ の係数を $W$、
+定数項を $Z$ に戻したものを $\beta_{s;Z,W}$ と書く。
+$s\ne0,2$ とし、$\tau=(2-s)/s^2$ と置く。
+因子交換と両因子の射影変換を合わせた
+\[
+ \Theta_s(a,b,c,d)
+ =\left(\frac\tau c,\frac{d+1}{c},\frac{s-2}{a},\frac{(s-2)b}{a}\right)
+\]
+は、この開集合で合法な自己同型である。全六係数について
+\begin{equation}\label{eq:product-doubleline-regular-p-B-exchange}
+ -\frac1{s^2}(\Theta_s)_*\beta_s
+   =\beta_{1/s;\,-\tau,\,1/s^2}
+\end{equation}
+が成り立つ。右辺は既に全帰属した主部に属する。
+従って交換した族の稠密開部分は $\mathcal T_{\mathrm{dl}}^{(3)}$ に属し、
+閉性と交換の対合性から成分全体が交換不変となる。
+
+他の認定済み成分のうち、一般点で滑らかな成分と一般横断長さ二の成分は、
+この一般局所環の型によって区別される。
+横断長さ四の交換対とも長さが異なる。
+長さ三の既存交換対 $\mathcal Q_x^{(3)},\mathcal Q_y^{(3)}$ は
+十七次元で、一般横断環は $\CC[[z,w]]/(z,w)^2$ である。
+これは埋込み次元二の非Gorenstein環であり、今回の十六次元成分の
+$\CC[[\zeta]]/(\zeta^3)$ とは異なる。
+従って他の全ての認定済み成分と相異なる。
+\end{proof}
+
+\paragraph{検証範囲。}
+対応する検証コードは、全 $\mathsf B$ 表の二つの閉点部分への分解、
+主部の全パラメーターのJacobi恒等式と大域性、一般点の合法な正規化、
+$\mathbb Q(s)$ 上の全Jacobi核と二次横断変形、
+式\eqref{eq:product-doubleline-regular-p-B-cubic-certificates}の階数と小行列式、
+全核方向による二次補正変更に対する三次余核類の不変性、
+および式\eqref{eq:product-doubleline-regular-p-B-exchange}を厳密に確認する。
+これは一般完備局所環の証明であり、全ての特殊値で同じ横断長さを主張しない。

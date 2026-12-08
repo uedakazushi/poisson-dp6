@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.47. 最小最高次係数と比例する P の全帰属。
+% 2026-12-08 / v0.49. 最小最高次係数と一次係数の全正常化。
 \subsection{最小最高次係数と比例する一次係数}
 \label{sec:product-doubleline-highest-lzero}
 
@@ -7,6 +7,39 @@
 全純粋係数を保持したまま二つの簡単な族へ還元できる。
 以下の主張は、固定切片の外へ出る実際のPoisson変形を含めて
 既知成分への帰属を結論する。
+
+\begin{lemma}[最小最高次に可換な一次係数の全正常化]
+\label{lem:product-doubleline-highest-P-normal-forms}
+$A=a$、$U|_{a=0}=0$、$L=0$、$v_K=\partial_d$ とする。
+$[K,P]=0$ を満たす一次係数は、これらの条件を保つsourceとtargetの
+射影変換によって、次の五つのいずれかへ移る：
+\[
+ v_P=0,\quad c\partial_c,\quad c\partial_d,\quad
+ \partial_c,\quad\partial_c+c\partial_d.
+\]
+\end{lemma}
+\begin{proof}
+中心化環の全四次元は
+$v_P=(\alpha+\lambda c)\partial_c+(\gamma+\delta c)\partial_d$
+である。$\lambda\ne0$ の場合は
+\S\ref{sec:product-doubleline-highest-semisimple-p}冒頭の実座標変換により
+$c\partial_c$ へ移る。
+$\lambda=0$ なら、まずsource平行移動 $b'=b+\gamma$ によって
+定数 $K$ 成分を消す。$\alpha=\delta=0$ なら $P=0$ である。
+他の場合には $b$ を固定し、次の座標尺度を使う：
+\[
+\begin{array}{c|ccc|c}
+ \text{条件}&a'&c'&d'&v_{P'}\\\hline
+ \alpha\delta\ne0&\alpha\delta a&\delta c&\alpha\delta d&
+       \partial_{c'}+c'\partial_{d'}\\
+ \alpha\ne0,\ \delta=0&\alpha a&c&\alpha d&\partial_{c'}\\
+ \alpha=0,\ \delta\ne0&a&\delta c&d&c'\partial_{d'}
+\end{array}
+\]
+いずれも係数が非零である場合にだけ使う可逆変換であり、
+第一純粋係数は $a'$、最高次係数は $\partial_{d'}$ のままである。
+全場合を分けたので、零係数を除外していない。
+\end{proof}
 
 \begin{proposition}[最小最高次係数に比例する一次係数の全帰属]
 \label{prop:product-doubleline-highest-minimal-proportional}

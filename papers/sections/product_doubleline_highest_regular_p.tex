@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.48. 正則Pの全閉点入力と開軌道成分。
+% 2026-12-08 / v0.49. 正則Pの全閉点入力と開軌道成分。
 \subsection{正則冪零な横係数の全閉点入力と開軌道成分}
 \label{sec:product-doubleline-highest-regular-p}
 
@@ -315,17 +315,16 @@ $\mathcal Z$ 対は一方の純粋係数が恒等的に零である。
 次元または一般混合階数の異なる認定済み成分とも一致しない。
 \end{proof}
 
-\begin{remark}[帰属済み部分と残る入力]
+\begin{remark}[全閉点表と成分帰属の役割]
 \label{rem:product-doubleline-regular-p-membership-status}
 全三十四係数の閉点は本節の表で尽くした。
-成分帰属を結論したのは、$\lambda\mu\ne0$ の二次曲線型、$\mathsf L$ の三枝、
+本節では、$\lambda\mu\ne0$ の二次曲線型、$\mathsf L$ の三枝、
 $\mathsf A$ の $r=0,4f=y^2$ という主枝、および
-$\mathsf A,\alpha=-1/2$ の開軌道成分である。
-この段階では、$\mathsf A$ の $\alpha=0,r=0,f$ 任意という追加枝、
-$\mathsf B$、$\mathsf C$ の全帰属は未完である。
-特に本節を正則 $P$ の全成分帰属定理として引用しない。
-特殊値を保持した最小の再開入力は
-式\eqref{eq:product-doubleline-regular-p-zero-conditions}である。
+$\mathsf A,\alpha=-1/2$ の開軌道成分を帰属させた。
+$\mathsf A$ の追加枝と $\mathsf B,\mathsf C$ は後続の成分構成と実退化で処理し、
+系\ref{cor:product-doubleline-regular-p-exhaustive}が全閉点の帰属を総括する。
+式\eqref{eq:product-doubleline-regular-p-zero-conditions}の例外値も全て含む。
+全閉点表の係数消去と全Poisson概型での成分帰属は、別の証明として示している。
 \end{remark}
 
 \nolinkurl{check_product_doubleline_highest_regular_p.py} は

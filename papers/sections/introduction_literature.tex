@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.48. 先行研究の仮定と本稿の寄与。
+% 2026-12-08 / v0.49. 先行研究の仮定と本稿の寄与。
 
 \subsection{先行研究と適用範囲}
 \label{sec:introduction-literature}
@@ -53,6 +53,14 @@ Okumura \cite[Theorem 1.2]{Okumura2020} および Pym の Exercise 5.17 は
 Matviichuk--Pym--Schedler \cite[Theorems 1.2--1.3]{MPS2021}は、
 正規交叉極因子を持つlog symplectic構造の形式変形を周期と平滑化層から記述し、
 共鳴する場合には単項式間の方程式を与える。
+特に\cite[Example 6.25]{MPS2021}は、非コンパクトな六次元対数余接束上で、
+周期を固定した形式変形のファイバーに $ab^{n+1}=0$ という方程式を与える。
+$a$ が単元となる枝では、一変数の高冪による非被約型が既に現れる。
+従って本稿の $\mathcal T_{\mathrm{dl}}^{(3)}$ の横断環が
+$\CC[[\zeta]]/(\zeta^3)$ となるという環の形自体を新規性とはしない。
+本稿で証明する対象は、固定射影多様体 $\PP^2\times\PP^2$ の
+全八十四変数Jacobi概型の既約成分と、その一般点の全完備局所環であり、
+同例の固定周期ファイバーとは区別する。
 同論文のTheorem 1.4は $\PP^4$ のSNC軌跡と交わる四十成分を扱う。
 本稿の $\PP^2\times\PP^2$ 上の最小境界の十八式、および非半単純gradingを含む
 片側アフィン全切片の帰属との具体的な同定は未確認である。
@@ -62,6 +70,10 @@ Matviichuk--Pym--Schedler \cite[Theorems 1.2--1.3]{MPS2021}は、
 定理\ref{thm:product-doubleline-resonance-constant-component}・
 \ref{thm:product-doubleline-resonance-zero-components}の長さ三・四の成分の一般Pfaffianは
 重複直線因子を持つため、その一般点に同論文の正規交叉極因子の仮定を直接適用しない。
+$\mathcal T_{\mathrm{dl}}^{(3)}$ と $\mathcal O_{x,y}^{\mathrm{dc},(2)}$ の一般Pfaffianにも
+重複因子があり、$\mathcal R_{\mathrm{cc}}$ では余次元二に四枝が会合する
+（注意\ref{rem:product-concurrent-concurrent-nonnc}）。
+これらの一般点へ正規交叉の仮定を直接適用することもできない。
 同様に、定理\ref{thm:product-doubleline-highest-mixed-double-components}の
 $\mathcal E_{x,y}^{\mathrm{ns}}$ の一般Pfaffianにも重複因子がある。
 ここでは分離性を仮定せず、普遍横断核と非零二次障害から一般二重構造を決定する。

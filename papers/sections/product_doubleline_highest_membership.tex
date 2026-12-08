@@ -1,0 +1,257 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.49. 正則Pの残余族の帰属。
+\subsection{正則冪零な横係数の残余族の帰属}
+\label{sec:product-doubleline-highest-membership}
+
+本節では表\eqref{eq:product-doubleline-regular-p-zero-table}の
+残余族を既知成分へ帰属させる。各族の一般値と追加枝を区別し、
+全パラメーターの閉性を用いる箇所では既約性と稠密開集合を明記する。
+
+\begin{proposition}[$\mathsf A_0$ の全帰属]
+\label{prop:product-doubleline-regular-p-A0-membership}
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とし、
+\begin{equation}\label{eq:product-doubleline-regular-p-A0-family}
+ \mathsf A_0(F,z,w)
+ =\bigl(a,0,a(a+2c),a,z+wc+a(b+c),c^2+F\bigr)
+ \qquad(F,z,w\in\CC)
+\end{equation}
+と置く。この全族は $\mathcal F_4$ に属する。
+特に表\eqref{eq:product-doubleline-regular-p-zero-table}の
+$\mathsf A$ の $\alpha=r=0$ という追加枝も全て帰属する。
+\end{proposition}
+\begin{proof}
+まず $w\ne0$ とする。自己同型
+\[
+ (a',b',c',d')=(a/w,b/w,c/w,d/w^2)
+\]
+と全体の $w$ 倍により、式\eqref{eq:product-doubleline-regular-p-A0-family}は
+$\mathsf A_0(F/w^2,z/w^2,1)$ に移る。
+従って $w=1$ を扱えばよい。
+
+$r,k,t$ をパラメーターとし、
+\[
+ \delta=2+rt,\qquad \Delta=\delta^2-t^2,\qquad q=k+td
+\]
+と置く。次の補助式を用いる：
+\[
+ \rho=\delta-t^2b,\quad
+ \tau=1-rtb+a\left(1-\frac{2\delta}{\Delta}\right),\quad
+ \upsilon=a+1-t^2b^2,\quad
+ \nu=r+t\left(b(\tau-1)+\frac{2a}{\Delta}\right).
+\]
+六係数で実際の代数族を
+\begin{equation}\label{eq:product-doubleline-regular-p-A0-curve}
+ \begin{aligned}
+ \Xi^{ab}_{r,k,t}&=\frac{a\{\rho^2-t^2(a+1-\delta b)^2\}}{\Delta},&
+ \Xi^{ac}_{r,k,t}&=at(tc\tau+q\rho),\\
+ \Xi^{ad}_{r,k,t}&=a(a+c\rho+tq\tau),&
+ \Xi^{bc}_{r,k,t}&=a+t(c\nu+q\upsilon),\\
+ \Xi^{bd}_{r,k,t}&=ab+c\upsilon+q\nu,&
+ \Xi^{cd}_{r,k,t}&=c^2-q^2.
+ \end{aligned}
+\end{equation}
+と定める。これは見かけの $t$ の極を相殺した表示であり、
+全六係数の共通分母は $\Delta$ だけである。
+$\Delta|_{t=0}=4$ なので全ての $r,k$ について $t=0$ へ正則に延び、
+\begin{equation}\label{eq:product-doubleline-regular-p-A0-limit}
+ \Xi_{r,k,0}=\mathsf A_0(-k^2,kr,1)
+\end{equation}
+となる。
+
+この曲線が $\mathcal F_4$ の実際の点から来ることを確認する。
+二つの射影行列
+\[
+ S_t=\begin{pmatrix}
+ \delta+t&t&-t(\delta+t)\\
+ \delta-t&-t&t(\delta-t)\\
+ 0&1&0
+ \end{pmatrix},\qquad
+ T_{t,k}=\begin{pmatrix}k&1&t\\-k&1&-t\\1&0&0\end{pmatrix}
+\]
+の行列式はそれぞれ $-2t\Delta,-2t$ である。
+式\eqref{eq:product-ss-universal-family}に
+\[
+ (\lambda,\kappa,\mu,u,v,w)
+ =(t-rt-1,rt+t+1,t-rt-2,1,1,rt+t+2)
+\]
+を代入し、その $-2t$ 倍を $(S_t,T_{t,k})$ によって逆向きに押すと、
+正確に式\eqref{eq:product-doubleline-regular-p-A0-curve}を得る。
+従って $t\Delta\ne0$ では $\Xi_{r,k,t}\in\mathcal F_4$ である。
+これは命題\ref{prop:product-doubleline-regular-p-A-main-membership}の曲線で
+$\alpha=rt$ とし、さらに $d'=d-k/t$ という標的平行移動を施したものでもある。
+全Jacobi式と、$\Delta\Xi_{r,k,t}$ の大域性は記号のまま直接検証できる。
+式\eqref{eq:product-doubleline-regular-p-A0-limit}と閉性により
+$\mathsf A_0(-k^2,kr,1)\in\mathcal F_4$ を得る。
+
+任意の $F\ne0$ に対し $k^2=-F$ となる $k\ne0$ を選び、$r=z/k$ とすれば、
+任意の $z$ を実現できる。従って $Fw\ne0$ の全点は $\mathcal F_4$ に属する。
+この条件は $(F,z,w)$ の既約な三次元パラメーター空間の稠密開集合であり、
+式\eqref{eq:product-doubleline-regular-p-A0-family}は全空間上の多項式族である。
+再び閉性により $F=0$ または $w=0$ の全ての特殊値も帰属する。
+元の $\mathsf A,\alpha=r=0$ の一次係数 $y$ は
+$c'=c+y/2,d'=d+yc/2+y^2/8$ によって消せる。
+このとき $(F,z,w)=(f-y^2/4,z_{\mathrm{old}}-wy/2,w)$ となるので、
+追加枝全体を覆う。
+\end{proof}
+
+\begin{proposition}[$\mathsf C$ の主枝の帰属]
+\label{prop:product-doubleline-regular-p-C-main-membership}
+表\eqref{eq:product-doubleline-regular-p-zero-table}の $\mathsf C$ 族において、
+$\mu\ne0$、
+\[
+ r=\frac{(1-\mu)y}{2\mu},\qquad f=\frac{y^2}{4\mu}
+\]
+とした四パラメーター族の閉包を $\mathsf C_{\rm main}$ とする。
+この全閉包は $\mathcal B^\triangle$ に属する。
+特に $\mu\ne-1$ の全閉点、$\mu=0$ における任意の $r,z,w$、
+および $\mu=-1,r=-y,4f=-y^2$ の全点を含む。
+この命題に含まれない $\mathsf C$ の入力は
+\[
+ \mu=-1,\qquad r=-y,\qquad f\text{ 任意}
+\]
+という追加枝だけである。
+その枝は系\ref{cor:product-doubleline-regular-p-C-exceptional-membership}により
+$\mathcal R_{\mathrm{cc}}$ へ帰属する。
+\end{proposition}
+\begin{proof}
+$\mathsf C$ の二つの残式を $E_1,E_2$ とすると
+\[
+ E_1=2\mu r-(1-\mu)y,\qquad
+ E_2=2(\mu+1)f-y(y+r),
+\]
+\[
+ 2\mu E_2+yE_1=(\mu+1)(4\mu f-y^2)
+\]
+である。従って $\mu\ne0,-1$ では表示の有理グラフになる。
+$\mu=0$ では $y=f=0$、$r,z,w$ は任意であり、
+\[
+ \mu=\tau,\qquad y=\frac{2\tau r}{1-\tau},\qquad
+ f=\frac{\tau r^2}{(1-\tau)^2}
+\]
+という実際のPoisson族の $\tau=0$ の極限に含まれる。
+$\mu=-1$ では $r=-y$ だけが残り、主枝との交わりは $4f=-y^2$ である。
+この分解は特殊値の除算による取り落としを含まない。
+主枝は既約な四パラメーター有理グラフの閉包である。
+
+主枝上の点
+\begin{equation}\label{eq:product-doubleline-regular-p-C-test-point}
+ \zeta=\bigl(a,0,a(a+c),a-3c,
+                 c-d+a(b+c)-2bc,3c^2\bigr)
+\end{equation}
+を考える。これは $\mu=3,y=r=f=z=0,w=1$ に対応する。
+式\eqref{eq:product-triangle-borel-family}の族を $\Phi_{t,s,r}$ と書く。
+次の射影行列を用いる：
+\[
+ S_\varepsilon=
+ \begin{pmatrix}0&1&0\\1&-\varepsilon/3&\varepsilon\\
+                 1&\varepsilon/3&-\varepsilon\end{pmatrix},\qquad
+ T_\varepsilon=
+ \begin{pmatrix}0&-1&-\varepsilon\\1&0&0\\0&-1&\varepsilon\end{pmatrix}.
+\]
+双方の行列式は $2\varepsilon$ である。
+対応する積自己同型を $\phi_\varepsilon$ とし、
+双ベクトルの逆押出しを $\phi_\varepsilon^*$ と書いて
+\[
+ \Gamma_\varepsilon
+   =2\varepsilon\,\phi_\varepsilon^*
+                  \Phi_{3,-2-2\varepsilon,-1}
+\]
+と置く。$\varepsilon\ne0$ ではこれは $\mathcal B^\triangle$ の実際の点である。
+射影変換のJacobi行列による六係数の計算では、分母の
+$\varepsilon$ は全て消え、$\Gamma_\varepsilon$ は
+$\varepsilon$ に関して次数四以下の大域双ベクトルになる。
+両純粋係数は具体的に
+\[
+ A_\varepsilon=a\left(1-\varepsilon^2(b-a/3)^2\right),\qquad
+ B_\varepsilon=(3+2\varepsilon)(c^2-\varepsilon^2d^2)
+\]
+であり、全六係数で $\Gamma_0=\zeta$ が成り立つ。
+従って閉性から $\zeta\in\mathcal B^\triangle$ である。
+この議論は接方向の形式的積分ではなく、既存のPoisson族の
+射影変換を用いた代数的な退化である。
+
+$\zeta$ における全八十四変数のJacobi微分は厳密有理数上で階数六十七であり、
+全接空間次元は十七である。列ごとに分母を払った非零小行列式の一つは
+mod $101$ で $48$ である。
+定理\ref{thm:product-triangle-minimal-affine-components}により
+$\mathcal B^\triangle$ は十七次元の既約成分だから、
+$\zeta$ の局所次元は十七、全局所環は正則である。
+従って $\zeta$ を通る既約成分は $\mathcal B^\triangle$ だけである。
+既約な主枝の像の閉包は $\zeta$ を含むので、全体がこの成分に入る。
+\end{proof}
+
+\begin{corollary}[正則一次係数の全閉点帰属]
+\label{cor:product-doubleline-regular-p-exhaustive}
+$A=a$、$U|_{a=0}=0$、$L=0$、
+$v_K=\partial_d$、$v_P=\partial_c+c\partial_d$ を満たす
+全大域Poisson閉点は、本稿で認定した既約成分の和に属する。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:product-doubleline-regular-p-closed-point-table}の表は
+全三十四係数から導いた必要十分条件である。
+$\lambda\mu\ne0$ の二次曲線型と $\mathsf L$ は帰属済みである。
+$\lambda=0$ の残る全閉点は、次の表によって覆われる。
+\[
+\begin{array}{c|l|l}
+ \text{族}&\text{部分}&\text{帰属先}\\\hline
+ \mathsf A&r=0,\ 4f=y^2&\mathcal F_4\\
+ \mathsf A&\alpha=r=0&\mathcal F_4\\
+ \mathsf A&\alpha=-1/2&\mathcal O_x^{\mathrm{dc}}\\
+ \mathsf B&y=sq,\ r=(1-s)q&\mathcal T_{\mathrm{dl}}^{(3)}\\
+ \mathsf B&s=2&\mathcal O_x^{\mathrm{dc},(2)}\\
+ \mathsf C&\text{主枝の閉包}&\mathcal B^\triangle\\
+ \mathsf C&\mu=-1&\mathcal R_{\mathrm{cc}}
+\end{array}
+\]
+第一・第三行は命題\ref{prop:product-doubleline-regular-p-A-main-membership}と
+定理\ref{thm:product-doubleline-regular-p-open-orbit}、
+第二・第六行は本節の二命題による。
+第四・第五・第七行は、それぞれ
+定理\ref{thm:product-doubleline-regular-p-B-triple-component}、
+定理\ref{thm:product-doubleline-regular-p-B-extra-components}、
+系\ref{cor:product-doubleline-regular-p-C-exceptional-membership}による。
+各行は全パラメーターの閉性または合法な全係数変換によって証明したものであり、
+零係数や表の例外値を取り除いていない。
+\end{proof}
+
+\begin{theorem}[二重直線の零境界の全帰属]
+\label{thm:product-doubleline-zero-boundary-exhaustive}
+第一純粋係数が $A=a$ で、混合係数が $U|_{a=0}=0$ を満たす
+全ての大域Poisson閉点は、本稿で認定した既約成分の和に属する。
+最高次係数 $K,L$ と第二純粋係数の全十係数を許し、
+最高次零や可換性を追加仮定しない。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:product-doubleline-zero-full-equations}の全表示を用いる。
+最高次束の構造定理と正則型・共通核型の不存在により、
+系\ref{cor:product-doubleline-highest-four-inputs}の四入力で尽くされる。
+最高次零は系\ref{cor:product-doubleline-zero-affine-exhaustive}、
+比例して $L\ne0$ の場合は
+系\ref{cor:product-doubleline-highest-proportional-exhaustive}、
+独立共通像型は定理\ref{thm:product-doubleline-highest-image-exhaustive}により帰属する。
+
+$L=0$、$K$ が最小冪零の場合は、
+補題\ref{lem:product-doubleline-highest-P-normal-forms}の中心化環の全正常化を用いる。
+$P\in\CC K$ は命題\ref{prop:product-doubleline-highest-minimal-proportional}により帰属する。
+残る四型のうち、半単純型は
+系\ref{cor:product-doubleline-highest-semisimple-p-exhaustive}、
+垂直最小型は定理\ref{thm:product-doubleline-highest-vertical-p-exhaustive}による。
+正則型は直前の系で尽くした。
+水平最小型は命題\ref{prop:product-doubleline-highest-horizontal-p-reduction}によって、
+既帰属部分または正則型の群・尺度掃引閉包に属する。
+認定済み既約成分の有限和は閉じているため、この閉包も帰属する。
+正則型の帰属証明は水平最小型の未解決点へ戻っておらず、依存は循環しない。
+\end{proof}
+
+\begin{remark}[全帰属の範囲]
+零境界の全閉点帰属は、固定零境界部分概型の被約性や準素分解を主張しない。
+定数・一次の最小非零境界 $U|_{a=0}=E_{10},bE_{10}$ の全補完も
+この定理の仮定には含まれない。
+\end{remark}
+
+\paragraph{再現。}
+\nolinkurl{check_product_doubleline_highest_membership.py} は
+$\mathsf A_0$ の全正規化と極のない六係数、$\mathcal F_4$ からの逆押出し、
+$\mathsf C$ 主枝の例外値を含む分解、$\mathcal B^\triangle$ からの実退化と
+中心点の全Jacobi階数六十七を厳密に確認する。
+全零境界の結論は、これらと本文で明記した各還元・帰属定理を合わせたものである。

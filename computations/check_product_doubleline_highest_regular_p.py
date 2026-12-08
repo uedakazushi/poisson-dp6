@@ -1,10 +1,12 @@
 """Regular nilpotent P: complete closed-point equations and an open-orbit pair.
 
-2026-12-08 / v0.48. Python 3 + SymPy.  All 34 coefficients of D,C,H,B
+2026-12-08 / v0.49. Python 3 + SymPy.  All 34 coefficients of D,C,H,B
 are retained before the linear reduction.  The three residual families
 are complete closed-point inputs. Component membership is established for
 the conic cases, all nonzero-lambda cases, the A main branch and the
-displayed double-line/concurrent open orbit; A0, B and C remain inputs.
+displayed double-line/concurrent open orbit. The remaining A0, B and C
+families are assigned by highest_membership, highest_cubic and
+highest_exceptional, together with the manuscript proofs.
 """
 import argparse
 import sympy as s

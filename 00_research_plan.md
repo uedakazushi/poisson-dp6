@@ -1,12 +1,12 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-08 / v0.48。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-08 / v0.49。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と現在地
 
 **最優先目標は、複素数上の P²×P² の Poisson 概型の被約既約成分の完全分類。** 各成分の構成・次元・一般点の局所構造・相異性と、既知成分の和が全閉点を覆う尽性を証明する。自己同型商、量子化、全ての特殊点の局所環は、主分類への寄与に応じて扱う。滑らかな次数6模型を対象とし、特異・錐型は現段階の対象外。
 
-認定済み成分は **少なくとも92**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は84。一般点で滑らかな成分は74、一般横断二重は14、横断長3と長4は各2成分である。17次元の成分は29。92を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
+認定済み成分は **少なくとも96**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は88。一般点で滑らかな成分は75、一般横断二重は16、横断長3は3、長4は2成分である。17次元の成分は30、16次元は46。96を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
 
 未知成分があれば一般rank4・非SNCで、両純粋三次式は各々「零または三一次式の積（重複可）」となる範囲に限られる。全rank2、被約既約pure、二次曲線＋直線pureは帰属済み。これを使って探索範囲を絞る。
 
@@ -14,13 +14,13 @@
 
 | 優先 | 入力・最初の作業 | 達成基準と再開先 |
 |---|---|---|
-| 1 | 二重直線零境界の正則P=∂c+c∂d。全34係数を解いた有限表から、A族のα=r=0追加枝、B族、C族を扱う。まずAの追加枝と、B/Cの一般二重直線pureの正常形を既存成分へ同定する | 全例外値を保持した帰属または新成分認定。半単純Pと垂直最小Pは全帰属、水平最小Pはこの正則型の掃引閉包へ還元済み。[具体入力](notes/product_line_boundaries.md#doubleline-highest)、`prop:product-doubleline-regular-p-closed-point-table` |
+| 1 | 二重直線の非零最小境界。まず `U|a=0=E10`、次に `bE10` とし、全48混合係数・第二pure全10係数へJacobi式を代入して線型核を取る | 全例外値を保持した帰属または新成分認定。零境界・正則境界・独立共通核/共通像境界は再探索しない。[全補完入力](notes/product_line_boundaries.md#doubleline-minimal-boundary)、`prop:product-doubleline-minimal-five-inputs` |
 | 2 | 三角形のR,S同時非零：無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解を既知成分へ帰属させるか、実族と全Jacobi微分で新成分を認定する。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
 | 3 | P0の一般支持：mixed6では両側の括弧像が全sl3となる非Lie型を扱う。mixed7では最小冪零以外の跡直交元をJordan型で分ける | 最大放物支持を持つ全mixed6はMへ帰属済み。余次元一障害と外積核で残る支持対を絞る。mixed4/5の残部も保持する。[純混合ノート](notes/product_pure_zero.md#general-support)、原稿 `thm:product-puremixed-parabolic-membership` |
 
-全最高次束は相互積零となり、正則最高次と独立共通核は不存在、比例L≠0と独立共通像は全帰属した。L=0、最小Kの非比例P四型も全34係数から解き、半単純型と垂直最小型を全帰属、水平最小型を正則Pの掃引閉包へ移した。正則PのL三枝を正則・共通核境界へ、A主枝をF4へ帰属した。このため零境界の残る帰属問題を、正則Pの有限表へ集約する。新たなE_x/y^nsは17次元・一般二重・mixed3でPfaffianが両因子に分離しない。O_x/y^dcは16次元・一般点滑らか・mixed4の開軌道成分で、一般pureが二重直線／共点三直線となる。全体の尽性は未完であり、92を総数と予想しない。
+二重直線の零境界は最高次係数を含め全帰属した。最高次束の相互積零・四入力への還元、Pの全正常化、正則Pの有限表と全例外枝を合わせた結論であり、最高次を零に固定した切片だけの主張ではない。A0はF4からの実射影退化、C主部はB^triangleからの実退化で帰属する。B主部から交換不変16次元三重成分T_dl^(3)、Bのs=2追加枝から一般二重の16次元開軌道対O_x/y^dc,(2)、Cのμ=−1追加枝から交換不変17次元滑らか成分R_ccを得た。これで最優先課題を非零最小境界の全補完へ移す。
 
-二重直線の最小境界E10/bE10の全補完、三角形の一般三境界、共点・三重直線型の尽性も残る。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使い、非被約局所構造には実族全体の普遍横断方向と相対二次障害を合わせる。有限体の階数だけから有理数上の上界を推測しない。
+三角形の一般三境界、共点・三重直線型の尽性も残る。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使う。非被約局所環には族全体に沿う横断変形と余核障害を合わせ、固定点での補正の失敗を真の障害と混同しない。全体の尽性は未完であり、96を総数と予想しない。
 
 局所環は分類を助ける特殊点から調べる。ω0の全三枝・被約完備環・非零平方零元、Ξ0の局所次元17・同じB^△上の少なくとも二形式枝は確定済み。ω0の全準素分解、Ξ0の残る枝と冪零層、Casimir全局所環は未完。Ξ0の接錐上界の残余平面・直線は実枝として数えない。[局所構造ノート](notes/product_local_geometry.md) を参照する。
 
@@ -30,13 +30,13 @@
 
 | 範囲 | 確定したこと | 参照先 |
 |---|---|---|
-| 全成分の下界と一般局所環 | 92成分。N、N^(4)、N^ham、N^dl、E^tr、E^dl、E^nsの交換対14成分は一般二重。Q^(3)、Q^(4)の交換対は横断長3・4。残る74成分は一般点滑らか | [原稿案内](papers/README.md)、`cor:product-components` |
+| 全成分の下界と一般局所環 | 96成分。一般滑らか75、一般二重16、長3はQ^(3)交換対とT_dl^(3)の3成分、長4はQ^(4)交換対。長3の二種類の環を区別する | [原稿案内](papers/README.md)、`cor:product-components` |
 | 全rank2 | 一般rank2の8成分の尽性。全rank2点の既知成分への帰属 | [rank2ノート](notes/product_rank_two.md)、`cor:product-eight-ranktwo-components` |
 | 一方pureが被約既約 | 滑らか・節点・尖点を含め全帰属。Hの全滑らか三次ファイバーとJの構成 | [楕円・Casimirノート](notes/product_elliptic_and_casimir.md)、`thm:product-integral-pure-exhaustive` |
 | 二次曲線＋直線pure | 割線・接線、全モノドロミー・水平残余を含め全帰属 | [二次曲線ノート](notes/product_conic_reduction.md)、`thm:product-conic-line-pure-exhaustive` |
 | 三角形境界 | 全一境界、全定数二境界、S=0またはR=0の全片側アフィン切片を帰属。最小Qの全gradingを含む | [直線境界ノート](notes/product_line_boundaries.md) |
-| 二重直線境界 | 正則境界、最小共通核・共通像の全補完、最高次零・比例L≠0・独立共通像を全帰属。L=0では半単純Pと垂直最小Pを全帰属、水平最小Pを正則Pの掃引閉包へ還元 | [直線境界ノート](notes/product_line_boundaries.md)、正則Pの `eq:product-doubleline-regular-p-zero-conditions` |
-| 非分離二重・開軌道成分 | E_x/y^nsは17次元の一般二重、O_x/y^dcは16次元の一般滑らか開軌道。全概型の成分性と既出成分との相異性を証明 | [非分離二重成分](papers/sections/product_doubleline_highest_mixed_double.tex)、[正則Pと開軌道](papers/sections/product_doubleline_highest_regular_p.tex) |
+| 二重直線境界 | 正則境界、最小共通核・共通像の全補完、最高次を含む零境界の全閉点を帰属。非零最小境界E10/bE10は未完 | [直線境界ノート](notes/product_line_boundaries.md)、`thm:product-doubleline-zero-boundary-exhaustive` |
+| 零境界からの新しい成分 | T_dl^(3)は16次元・一変数三重、O_x/y^dc,(2)は16次元二重開軌道、R_ccは17次元滑らか・両pure共点三直線。E_x/y^nsとO_x/y^dcも保持 | [三次障害](papers/sections/product_doubleline_highest_cubic.tex)、[追加枝の成分](papers/sections/product_doubleline_highest_exceptional.tex) |
 | 三角形／零pureの成分 | Z_x/y^(△,3)、Z_x/y^(△,4)は16次元・一般点滑らか・一般rank4。比例最高次の残余ρ、χはその二重直線境界 | [成分の構成](papers/sections/product_triangle_zero_pure_components.tex)、`thm:product-triangle-zero-pure-components` |
 | P0と特殊点 | P0は少なくとも4成分。所定の片側aff1⊕aff1のmixed4を帰属。mixed6の最大放物支持は全てMへ帰属し、Mは因子交換不変。mixed7の跡直交元は非最小冪零。特殊点の局所構造は上記 | [純混合](notes/product_pure_zero.md)・[局所構造](notes/product_local_geometry.md) |
 | 他の次数6模型 | 曲面S6はA7。Fl(3)は被約5成分13,10,8,8,7で全体は非被約。三重積は指定外部版の8成分を監査 | [模型・旗ノート](notes/models_and_flag.md) |
@@ -50,7 +50,7 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式まで監査済みで、GIT・量子化は範囲外。未公表他研究の結果を無条件に使わず、必要な版・仮定を模型ノートで確認する。
 
-本版では、非比例Pの四型の全係数還元、半単純・垂直最小型の全帰属、水平最小型の正則型への実変形、および新しい二対四成分を証明した。四つの数学的単位を独立読解し、対応する四checkerを厳密実行した。E^nsでは普遍横断核と66/17/18/67の証明書から全一般完備局所環を決定し、O^dcでは全Jacobi階数68と実軌道次元16の一致から滑らかな成分性を証明する。固定切片の冪零構造、全閉点還元、全概型での成分帰属を区別する。全既存定理・計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
+本版では正則Pの全残余族を独立に点検し、A0/C主部の全射影変換、B主部の普遍二次横断変形と三次障害、B追加枝の二次障害、C追加枝を覆う普遍Poisson族と滑らかな成分性を厳密に検証した。T_dl^(3)では全十七核方向による二次補正変更も監査し、相対残余イデアルが(ζ³)となることを確認した。全零境界の尽性は各還元と帰属を合わせた論理的帰結で、固定零境界部分概型の準素分解を主張しない。全既存定理・計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
 
 検証入口の構文・CLI・import依存・文書リンクの静的監査、組版と数学的検証の詳しい状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
 
