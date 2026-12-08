@@ -48,6 +48,31 @@ def integer_columns(matrix):
     return [[int(x) for x in row] for row in result.tolist()]
 
 
+def mixed_degeneracy_factors():
+    x0, x1, x2, y0, y1, y2 = s.symbols('x0 x1 x2 y0 y1 y2')
+    F3 = x2*x2*(t*y2-y0)+2*x0*x0*y2
+    F4 = (v-1)*x2*x2*(t*y2-y0)+2*v*x0*x2*y1-2*x0*x0*y2
+    for F in (F3, F4):
+        coefficients = [s.diff(F, y) for y in (y0, y1, y2)]
+        assert s.gcd_list(coefficients) == 1
+        base.zero([F.subs({x0: 0, x2: 0})]+[
+            s.diff(F, z).subs({x0: 0, x2: 0})
+            for z in (x0, x1, x2, y0, y1, y2)])
+    local_variables = (x0, x2, y1, y2)
+    for F, expected in ((F3, -x2*x2), (F4, -(v-1)*x2*x2)):
+        quadratic = sum(coefficient*s.prod(z**power for z, power in zip(local_variables, monomial))
+                        for monomial, coefficient in s.Poly(F.subs(y0, 1), *local_variables).terms()
+                        if sum(monomial) == 2)
+        assert s.expand(quadratic-expected) == 0
+    rule = {a: x1/x0, b: x2/x0, c: y1/y0, d: y2/y0}
+    q4 = (y0+t*y2)**2-4*v*v*t*y1*y1/(v-1)
+    for pi, wanted in ((rho_family(), u*x1*y1*(y0+t*y2)*F3),
+                       (chi_family(), x1*q4*F4/(v-1))):
+        pf = pi[0, 1]*pi[2, 3]-pi[0, 2]*pi[1, 3]+pi[0, 3]*pi[1, 2]
+        assert s.cancel(x0**3*y0**3*pf.subs(rule, simultaneous=True)-wanted) == 0
+    print('Bihomogeneous (2,1) primitive factors and their singular locus: PASS')
+
+
 def certify(name, pi, parameter, expected_mixed, minors, show=False):
     base.zero([s.cancel(q) for q in base.jacobi(pi)])
     # Multiplying by v-1 clears all parameter denominators on the chi chart.
@@ -103,6 +128,7 @@ def main():
     args = parser.parse_args()
     certify('rho', rho_family(), u, 3, (23, 34, 35), args.certificates)
     certify('chi', chi_family(), v, 4, (13, 94, 17), args.certificates)
+    mixed_degeneracy_factors()
     print('Four smooth 16-dimensional components and boundary membership: '
           'exact certificates PASS; geometric distinctness is proved in the manuscript.')
 

@@ -149,6 +149,33 @@ $\mathcal R_{u,0}=\rho_u$、$\mathcal X_{v,0}=\chi_v$ である。
 境界点自身の局所環を一般点の局所環と同一視することはしていない。
 \end{proof}
 
+\begin{remark}[混合した特異退化因子]
+\label{rem:product-triangle-zero-pure-degeneracy}
+二族の一般退化因子には、それぞれ次の双次数 $(2,1)$ の因子が現れる：
+\[
+ F_3=x_2^2(ty_2-y_0)+2x_0^2y_2,
+\]
+\[
+ F_4=(v-1)x_2^2(ty_2-y_0)+2vx_0x_2y_1-2x_0^2y_2.
+\]
+式\eqref{eq:product-triangle-zero-pure-rho-pf}、
+\eqref{eq:product-triangle-zero-pure-chi-pf}の双斉次化は、非零定数倍を除いて
+\[
+ x_1y_1(y_0+ty_2)F_3,\qquad
+ x_1\left((y_0+ty_2)^2-\frac{4v^2t}{v-1}y_1^2\right)F_4
+\]
+である。$F_3,F_4$ を $y_0,y_1,y_2$ の一次式と見ると、
+$\CC[x_0,x_2]$ に属する係数は共通因子を持たない。
+従ってGaussの補題により、それぞれ既約である。
+一方、各式と全偏微分は $x_0=x_2=0$ 上で消えるので、
+各既約因子は $\{[0:1:0]\}\times\PP^2$ に沿って特異である。
+さらに $F_3$ では $y=[1:1:0]$、$F_4$ では $y=[1:0:0]$ を取ると、
+他の因子は単元であり、$x_1=y_0=1$ の局所表示の最低次項は
+それぞれ $-x_2^2$、$-(v-1)x_2^2$ となる。
+従って一般退化因子は、自己交叉を許した意味でも正規交叉ではない。
+純粋三次式の三角形性だけから、全退化因子が単純正規交叉であるとは結論できない。
+\end{remark}
+
 \nolinkurl{check_product_triangle_zero_pure_components.py} は、
 普遍Jacobi式・大域性・混合階数上界・Pfaffianと、上表の厳密階数および交換を検証する。
 \texttt{--certificates} で非零小行列式の添字も表示する。

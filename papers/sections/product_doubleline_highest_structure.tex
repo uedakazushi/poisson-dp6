@@ -1,6 +1,6 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.47. 最高次束の冪零性、最小入力、共通核型の排除。
-\subsection{最高次係数の冪零束と独立な共通核型の排除}
+% 2026-12-08 / v0.47. 最高次束の冪零性、共通核型の排除、共通像型の全帰属。
+\subsection{最高次係数の冪零束と独立型の分類}
 \label{sec:product-doubleline-highest-structure}
 
 式\eqref{eq:product-doubleline-zero-full-ansatz}の最高次係数には、
@@ -236,6 +236,180 @@ Pfaffian $aB-v_U\wedge v_V$ は零となる。
 系\ref{cor:product-all-ranktwo-membership}を適用する。
 \end{proof}
 
+\begin{theorem}[共通像最高次入力の全帰属]
+\label{thm:product-doubleline-highest-image-exhaustive}
+$A=a$、$U|_{a=0}=0$、$(K,L)=(E_{10},E_{12})$ を満たす
+全ての大域Poisson閉点は、本稿の認定済み成分に属する。
+この入力では、第二純粋三次式が三一次式の非零の積となることはない。
+第二純粋係数が零の場合は一般Poisson階数二である。
+\end{theorem}
+\begin{proof}[全線型入力と合法な正規化]
+最高次の五つの線型条件
+$[K,P]=0$、$[D,K]+[K,H]+[L,P]=0$、$[D,L]+[L,H]=0$、$q_K=q_L=0$
+の全解を先に記す。$F,G,J$ を $d$ の多項式とし、
+\begin{equation}\label{eq:product-doubleline-highest-image-linear}
+\begin{aligned}
+ B&=F+cG+c^2J,&\deg F&\le3,\quad\deg G\le2,\quad\deg J\le1,\\
+ G&=g_0+g_1d+g_2d^2,&J&=j_0+j_1d,\\
+ v_H&=\bigl(\alpha+(h+g_2d)c+2j_1c^2,\ G+2cJ\bigr),\\
+ E:=v_D-v_H&=(e-Tc,-dT),&v_P&=(S,T),\\
+ S&=p+qd,&T&=r+sd
+\end{aligned}
+\end{equation}
+となる。ここで $\alpha,e$ は任意のアフィン一次式であり、全体で十八パラメーターである。
+実際、$[K,P]=0$ は $v_P=(S,T)$ を与え、
+$q_L=q_K=0$ は $(v_H)_d=B_c$、$(v_D)_d=B_c-dT$ を与える。
+射影場の第二成分に $c^2$ 項がないので $B$ の $c^3$ 係数は零となり、
+射影場の二次係数の対応が表示の $v_H$ を与える。
+残る二行列式は $E$ を表示の形に定める。
+従って最初から $B$ の因子型を制限した線型解ではない。
+
+$C_c=(v_C)_c,C_d=(v_C)_d$ と書く。
+三つの純粋式は
+\begin{equation}\label{eq:product-doubleline-highest-image-three-pure}
+ C_d=\mathcal L_{v_P}B+E\wedge v_P,\qquad
+ \mathcal L_{v_D}B=dC_d,\qquad
+ \mathcal L_{v_H}B=2dC_d
+\end{equation}
+である。以下ではこれらと二つの場の残差
+\[
+ R_1=[v_D,v_C]+v_H,\qquad
+ R_2=[v_D,v_P]+[v_K,v_C]+2v_K
+\]
+を用いる。行列と射影場の括弧の符号により、いずれも零である。
+
+$B$ の同次化が三一次式の非零の積であると仮定する。
+$c^3$ 係数が零なので、この三直線の少なくとも一本は
+共通像点 $[0:1:0]$ を通る。重複も数えたこの点を通る直線の数によって、
+$c$ に関する次数は零、一、二のいずれかとなる。
+一次の場合は $B=G(d)(c+\ell(d))$、二次の場合は
+$B=J(d)(c+\ell_1(d))(c+\ell_2(d))$ と書け、各 $\ell_i$ はアフィン一次式である。
+targetの $c'=c+\ell(d),d'=d$ は $(K,L)$ を変えないので、
+一次の場合は $B=cG$、二次の場合は $B=Jc^2+F$ としてよい。
+
+二次の場合で $j_0\ne0$ なら $\mu=j_1/j_0$ として
+\begin{equation}\label{eq:product-doubleline-highest-image-mobius}
+ c'=\frac{c}{1+\mu d},\qquad d'=\frac{d}{1+\mu d}
+\end{equation}
+というtargetの射影変換を行う。そのJacobianは $(1+\mu d)^{-3}$ であり、
+反標準係数 $B$ は
+\[
+ j_0(c')^2+(1-\mu d')^3F\!\left(\frac{d'}{1-\mu d'}\right)
+\]
+へ移る。第二項も次数三以下の多項式である。
+この変換は $K$ を $K-\mu L$ へ移し、$L$ を保つので、
+sourceの剪断 $a'=a,b'=b-\mu a$ で順序付き対を元へ戻せる。
+従って二次の場合は $B=jc^2+F$ または $B=jdc^2+F$、$j\ne0$ で尽くされる。
+$\mu=0$ の恒等変換も含み、$j_0=0$ は後者へ直接入る。
+
+これらのtarget変更とsource剪断を全て行った後に、sourceの平行移動 $b'=b+p$ を用いる。
+その係数変換は
+\[
+ (C,D,H,P,K,L)\longmapsto
+ (C-pH+p^2L,D-pL,H-2pL,P-pK,K,L)
+\]
+なので、$B$ と最高次対を保ったまま $S=qd$ とできる。
+以下の三場合では、常にこの最後の正規化を施してある。
+\end{proof}
+
+\begin{proof}[$c$ 次数零と一]
+$B=F(d)$ は命題\ref{prop:product-doubleline-highest-image-one-variable}により
+$B=0$ を強制するので、現在の非零の仮定に反する。
+
+$B=cG(d)$、$G\ne0$ とする。表示\eqref{eq:product-doubleline-highest-image-linear}で
+$F=J=0$ と置き、式\eqref{eq:product-doubleline-highest-image-three-pure}の最初から
+\[
+ C_d=W+cQ,\qquad
+ W=S(G+dT)+eT,\quad Q=TG'-sG-T^2
+\]
+を得る。ここで $'$ は $d$ 微分である。
+$\mathcal L_{v_H}B=\alpha G$ なので最後の純粋式から $Q=0$ を得る。
+また $2q_D-q_H=0$ は
+\[
+ G(\alpha+2e)+2cR=0,\qquad R=(r+2sd)G-dTG'
+\]
+となるから、$\alpha=-2e$、$R=0$ である。
+定数係数と次の二恒等式を合わせると
+\[
+ T(G-dT)=R+dQ=0,\qquad
+ (e+dS)(G+dT)=dW+eG=0
+\]
+を得る。もし $G+dT=0$ なら最初の式から $T^2=0$ となり、$G=0$ に反する。
+従って $e=-dS$ である。$S=qd$、$\deg e\le1$ より $q=e=0$、従って $W=C_d=0$ となる。
+ところが $(v_D)_d=G-dT$ は $c$ に依存しないので、
+$C_d=0$ の下で $(R_1)_d=G$ である。これも $G\ne0$ に矛盾する。
+\end{proof}
+
+\begin{proof}[$B=jc^2+F(d)$、$j\ne0$]
+$C_d$ を与える純粋式の $c^2$ 係数は $-js$ である。
+射影場の第二成分には $c^2$ 項がないので $s=0$ となり、
+次に $q_H$ の $c^2$ 係数から $h=0$ を得る。
+このとき
+\[
+ v_H=(\alpha,2jc),\quad
+ E=(e-rc,-rd),\quad v_P=(S,r),\qquad
+ C_d=W+cQ
+\]
+であり、
+\[
+ W=r(dS+F'+e),\qquad Q=2jS-r^2.
+\]
+三純粋式の係数比較は
+\[
+ W=0,\qquad j(\alpha+F')=dQ,\qquad 2je+dQ=0
+\]
+を与える。$S=qd$ と $\deg e\le1$ より
+\[
+ q=0,\qquad e=\frac{r^2}{2j}d,\qquad C_d=-r^2c.
+\]
+大域射影場の形から $C_c=x_0+x_1c+x_2d$ である。
+$\alpha=\alpha_0+\beta d$ と書くと、残る二つの純粋関係は
+\[
+ \alpha+F'+\frac{r^2}{j}d=0,\qquad
+ r\left(F'+\frac{r^2}{2j}d\right)=0
+\]
+である。第一式の微分に $r$ を掛け、第二式の微分を引けば
+$Z:=r(\beta+r^2/(2j))=0$ となる。この操作では $r$ による除算をしていない。
+一方、平坦残差の二係数は
+\[
+ (R_2)_c=x_1+2-Z,\qquad [c](R_1)_d=2j(1-x_1)
+\]
+となる。従って
+\[
+ 0=2j(R_2)_c+[c](R_1)_d+2jZ=6j
+\]
+となり矛盾する。ここで $[c]$ は $\CC[d][c]$ における係数を意味する。
+\end{proof}
+
+\begin{proof}[$B=jdc^2+F(d)$、$j\ne0$ と全帰属]
+$C_d$ を与える純粋式の $c^2$ 係数は $jr$ なので、射影場の形から $r=0$ となる。
+この後 $q_H$ の $c^2$ 係数は $jdh$ なので $h=0$ である。
+従って $v_P=(qd,sd)$ であり、
+\[
+ C_d=W+(2jq-s^2)d^2c,\qquad
+ W=s(qd^3+dF'-F+de)
+\]
+を得る。射影場の全次数は二以下なので $2jq=s^2$ であり、
+$q_H$ の $c$ 定数係数から $W=0$ を得る。
+従って $C_d=0$、$C_c=x_0+x_1c+x_2d$ である。
+このとき
+\[
+ (R_1)_d=2jd(c-C_c)
+\]
+なので $C_c=c$ となる。しかし $v_P$ と $(v_D)_d$ は原点で零だから
+\[
+ (R_2)_c\big|_{c=d=0}=1+2=3
+\]
+となり、最後の場合も矛盾する。
+
+以上により、非零の第二純粋三次式が三一次式の積となる場合は排除された。
+非零三次式の残る型は、被約既約三次式または滑らかな二次曲線と直線の積である。
+従って定理\ref{thm:product-integral-pure-exhaustive}、
+\ref{thm:product-conic-line-pure-exhaustive}により帰属する。
+$B=0$ は命題\ref{prop:product-doubleline-highest-image-one-variable}で一般階数二となり、
+その帰属も既に得ている。これで共通像入力の全閉点を尽くした。
+\end{proof}
+
 \nolinkurl{check_product_doubleline_highest_structure.py} は、
 全四十八行列係数の跡恒等式、source剪断と六純粋残差の変換、
 共通核型の全三十四変数に対する線型核の次元 $34-22=12$、
@@ -244,4 +418,7 @@ Pfaffian $aB-v_U\wedge v_V$ は零となる。
 特殊化した点やGr\"obner基底計算には依存しない。
 また共通像型の $\partial_cB=0$ 切片では、全二十八変数の線型核の次元
 $28-15=13$ と、$T^2=0$、$B=0$、Pfaffian消滅の係数恒等式を確認する。
-共通像型の $\partial_cB\ne0$ の全帰属は、この命題では扱っていない。
+全共通像入力では全三十四変数の線型核の次元 $34-16=18$、
+source平行移動、target射影変換の反標準Jacobianと順序付き対のsource補償、
+および $c$ 次数一・二における三つの矛盾を全パラメーター恒等式として確認する。
+三一次因子の幾何的な場合分けと、残る純粋型の帰属には本文で引用した定理を用いる。

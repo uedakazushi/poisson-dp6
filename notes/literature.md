@@ -35,7 +35,7 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 
 Lima–Pereira, *A characterization of diagonal Poisson structures*, [arXiv:1312.3596v2](https://arxiv.org/abs/1312.3596v2)（2014-12-08版、出版DOI 10.1112/blms/bdu074）の一次本文Theorems 1–2を確認した。Theorem 1は偶数次元4以上・Picard群が巡回のFano多様体と被約SNC退化因子を仮定し、Theorem 2はP^n（n≥3）の対角型の成分性を述べる。P²×P²の全成分分類や、ここで得た重複退化因子を持つ六成分への直接の適用ではない。検索で同一結果が見つからなかったことを新規性の証明とせず、新規性未確認を保持する。
 
-Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlおよびC^tr・E^tr・E^dl・Q^(3)・Q^(4)の一般Pfaffianは重複直線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
+Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlおよびC^tr・E^tr・E^dl・Q^(3)・Q^(4)の一般Pfaffianは重複直線因子を持つため直接の適用対象ではない。Z_x/y^(△,3/4)の一般Pfaffianにも既約な(2,1)因子があり、指定点の最低次項が二重一次式となるので正規交叉ではない（原稿 `rem:product-triangle-zero-pure-degeneracy`）。2026-12-08に同一次本文§1.2の正規交叉極因子近傍という適用範囲を再確認したが、同理論による近接成分との同定は未確認である。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
 
 関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
 

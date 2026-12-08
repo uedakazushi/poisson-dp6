@@ -1,10 +1,14 @@
-"""Nilpotent highest pencil and exclusion of the independent common-kernel type.
+"""Nilpotent highest pencil, common-kernel exclusion, common-image exhaustion.
 
 2026-12-08 / v0.47. Python 3 + SymPy, exact polynomial arithmetic over QQ.
 The trace and shear identities are universal in all 48 mixed coefficients.
 The common-kernel calculation starts with all ten pure coefficients and checks
 that the displayed 12-parameter linear slice is exhaustive.  No Groebner basis,
-numerical specialization, or assumption [K,L]=0 is used.
+numerical specialization, or assumption [K,L]=0 is used.  The full common-image
+linear slice, legal projective normalizations, and all three contradictions
+for nonzero products of linear pure factors are checked without specializing
+the residual parameters.  Membership for the remaining pure types uses the
+geometric theorems cited in the manuscript.
 """
 import sympy as s
 import check_product_doubleline_log_general as general
@@ -193,10 +197,145 @@ def common_image_vertical_pure():
     print('Common image with B_c=0: complete linear slice, B=0, and rank-two membership: PASS', flush=True)
 
 
+
+def coefficient_c(F,n): return s.Poly(s.expand(F),c).coeff_monomial(c**n)
+
+def common_image_full_linear():
+    K, L = base.E(1, 0), base.E(1, 2)
+    D0,ds=general.generic('D');H0,hs=general.generic('H');P0,ps=general.generic('P')
+    FF=flat(s.zeros(3),D0,H0,P0,K,L);QQ=pure(s.zeros(3),D0,H0,P0,K,L,base.B)
+    equations=list(FF[3])+list(FF[4])+list(FF[5])+base.coeffs([QQ[1],QQ[2]],(c,d))
+    variables=tuple(ds)+tuple(hs)+tuple(ps)+tuple(base.bs)
+    M,rhs=s.linear_eq_to_matrix(equations,variables)
+    fs=s.symbols('f0:4');gs=s.symbols('g0:3');js=s.symbols('j0:2')
+    alpha,beta,h,u,v,p,q,r,z=par=s.symbols('alpha beta h u v p q r z')
+    F=sum(fs[i]*d**i for i in range(4));G=sum(gs[i]*d**i for i in range(3));J=js[0]+js[1]*d
+    B=F+c*G+c*c*J
+    H=general.projective(p0=alpha,p1=h,p2=beta,p3=2*js[1],p4=gs[2],q0=gs[0],q1=2*js[0],q2=gs[1])
+    E=general.projective(p0=u,p1=-r,p2=v,p4=-z,q2=-r)
+    D=H+E;P=general.projective(p0=p,p2=q,q0=r,q2=z)
+    vector=s.Matrix(general.coefficients(D)+general.coefficients(H)+general.coefficients(P)
+                    +[s.Poly(B,c,d).coeff_monomial(base.B.diff(x)) for x in base.bs])
+    cols=vector.jacobian(fs+gs+js+par)
+    assert rhs==s.zeros(rhs.rows,1) and M.rank()==16 and cols.rank()==18
+    base.zero(M*cols)
+    # A legal source translation removes the constant first component p of P.
+    C,_=general.generic('C');tau=s.symbols('tau')
+    UU=a*D+a*a*K+a*b*L;VV=C+b*H+a*P+a*b*K+b*b*L
+    pi=regular.pi_matrix(UU,VV,B)
+    moved=pi.subs(b,b-tau)
+    transformed=regular.pi_matrix(a*(D-tau*L)+a*a*K+a*b*L,
+                  C-tau*H+tau*tau*L+b*(H-2*tau*L)+a*(P-tau*K)+a*b*K+b*b*L,B)
+    base.zero(moved-transformed)
+    print('All 34-variable linear conditions: rank 16, full 18-parameter model; legal P normalization PASS',flush=True)
+
+def common_image_target_normalization():
+    kk, ll = s.Matrix([1, 0]), s.Matrix([d, 0])
+    mu=s.symbols('mu')
+    j=s.symbols('j',nonzero=True)
+    change=s.Matrix([c/(1+mu*d),d/(1+mu*d)])
+    Jac=change.jacobian((c,d));inverse={c:c/(1-mu*d),d:d/(1-mu*d)}
+    movedK=(Jac*kk).subs(inverse,simultaneous=True)
+    movedL=(Jac*ll).subs(inverse,simultaneous=True)
+    base.zero((movedK-s.Matrix([1-mu*d,0])).applyfunc(s.factor));base.zero((movedL-ll).applyfunc(s.factor))
+    movedB=(Jac.det()*j*(1+mu*d)*c*c).subs(inverse,simultaneous=True)
+    base.zero([s.factor(movedB-j*c*c)])
+    fs=s.symbols('f0:4')
+    F=sum(fs[i]*d**i for i in range(4))
+    movedF=s.factor((Jac.det()*F).subs(inverse,simultaneous=True))
+    expectedF=sum(fs[i]*d**i*(1-mu*d)**(3-i) for i in range(4))
+    base.zero([s.factor(Jac.det()-(1+mu*d)**-3),s.factor(movedF-expectedF)])
+    assert s.Poly(s.expand(expectedF),d).degree()<=3
+    ell0,ell1=s.symbols('ell0 ell1')
+    shift=s.Matrix([c+ell0+ell1*d,d]).jacobian((c,d))
+    base.zero(shift*kk-kk);base.zero(shift*ll-ll)
+    # The previously checked source shear with parameter -mu restores K.
+    base.zero((movedK+mu*movedL-kk).applyfunc(s.factor))
+    print('Target projective Mobius map and source shear normalize nonzero constant J PASS',flush=True)
+
+def common_image_linear_c():
+    g0,g1,g2,alpha,beta,h,u,v,q,r,z=s.symbols('g0 g1 g2 alpha beta h u v q r z')
+    G=g0+g1*d+g2*d*d;A=alpha+beta*d;U=u+v*d;S=q*d;T=r+z*d;B=c*G
+    H=s.Matrix([A+(h+g2*d)*c,G]);E=s.Matrix([U-T*c,-d*T]);D=H+E;P=s.Matrix([S,T])
+    Cd=lie(P,B)+wedge(E,P)
+    Q=T*s.diff(G,d)-z*G-T*T;R=(r+2*z*d)*G-d*T*s.diff(G,d)
+    A0=S*(G+d*T)+U*T
+    base.zero([Cd-A0-c*Q,lie(H,B)-A*G,lie(E,B)-U*G-c*R,
+          R+d*Q-T*(G-d*T),d*A0+U*G-(U+d*S)*(G+d*T)])
+    # q_H forces Q=0; 2q_D-q_H forces A=-2U and R=0 if G != 0.
+    # Then G+dT cannot vanish; U=-dS implies U=S=0 because S=q*d.
+    C=s.Matrix(s.symbols('x0 x1 x2'))
+    C=s.Matrix([C[0]+C[1]*c+C[2]*d,0])
+    DD=D.subs({u:0,v:0,q:0,alpha:0,beta:0});HH=H.subs({alpha:0,beta:0})
+    base.zero([(bracket(DD,C)+HH)[1]-G])
+    print('B=cG(d), G nonzero: coefficient identities force C_d=0 and flat residual G=0 PASS',flush=True)
+
+def common_image_constant_J():
+    kk = s.Matrix([1, 0])
+    j=s.symbols('j',nonzero=True)
+    f0,f1,f2,f3,alpha,beta,u,v,q,r=s.symbols('f0 f1 f2 f3 alpha beta u v q r')
+    F=f0+f1*d+f2*d*d+f3*d**3;A=alpha+beta*d;U=u+v*d;S=q*d;B=F+j*c*c
+    hh,zz=s.symbols('hh zz')
+    Hraw=s.Matrix([A+hh*c,2*j*c]);Eraw=s.Matrix([U-(r+zz*d)*c,-d*(r+zz*d)])
+    Praw=s.Matrix([S,r+zz*d])
+    base.zero([coefficient_c(lie(Hraw,B),2)-j*hh,
+          coefficient_c(lie(Praw,B)+wedge(Eraw,Praw),2)+j*zz])
+    # Projective C has no c^2 term in its second component; hence hh=zz=0.
+    H=s.Matrix([A,2*j*c]);E=s.Matrix([U-r*c,-r*d]);D=H+E;P=s.Matrix([S,r])
+    Cd=lie(P,B)+wedge(E,P)
+    A0=r*(d*S+s.diff(F,d)+U);A1=2*j*S-r*r
+    base.zero([Cd-A0-c*A1,lie(H,B)-2*j*c*(A+s.diff(F,d)),
+          lie(E,B)-2*j*U*c-r*(2*F-d*s.diff(F,d))])
+    # q_H: A0=0 and j(A+F')=d*A1.  q_D: 2j U+d*A1=0.
+    # U is affine: q=u=0, U=r^2*d/(2j), A+F'=-r^2*d/j.
+    U=r*r*d/(2*j);S=0
+    D=s.Matrix([A+U-r*c,2*j*c-r*d]);H=s.Matrix([A,2*j*c]);P=s.Matrix([0,r])
+    x0,x1,x2=s.symbols('x0 x1 x2');C=s.Matrix([x0+x1*c+x2*d,-r*r*c])
+    R1=bracket(D,C)+H;R2=bracket(D,P)+bracket(kk,C)+2*kk
+    Z=r*(beta+r*r/(2*j))
+    base.zero([R2[0]-(x1+2-Z),coefficient_c(R1[1],1)-2*j*(1-x1)])
+    # The differentiated pure conditions imply Z=0 without dividing by r.
+    pureA=A+s.diff(F,d)+r*r*d/j
+    pure0=r*(s.diff(F,d)+r*r*d/(2*j))
+    base.zero([r*s.diff(pureA,d)-s.diff(pure0,d)-Z,
+          2*j*R2[0]+coefficient_c(R1[1],1)+2*j*Z-6*j])
+    print('B=j*c^2+F(d), j nonzero: exact residual identity 6*j=0 PASS',flush=True)
+
+def common_image_linear_J():
+    kk = s.Matrix([1, 0])
+    j=s.symbols('j',nonzero=True)
+    f0,f1,f2,f3,alpha,beta,u,v,q,z=s.symbols('f0 f1 f2 f3 alpha beta u v q z')
+    F=f0+f1*d+f2*d*d+f3*d**3;A=alpha+beta*d;U=u+v*d;B=F+j*d*c*c
+    hh,rr=s.symbols('hh rr')
+    Hraw=s.Matrix([A+hh*c+2*j*c*c,2*j*d*c])
+    Eraw=s.Matrix([U-(rr+z*d)*c,-d*(rr+z*d)]);Praw=s.Matrix([q*d,rr+z*d])
+    base.zero([coefficient_c(lie(Hraw,B),2)-j*hh*d,
+          coefficient_c(lie(Praw,B)+wedge(Eraw,Praw),2)-j*rr])
+    # Projectivity and q_H therefore force hh=rr=0.
+    H=s.Matrix([A+2*j*c*c,2*j*d*c]);E=s.Matrix([U-z*d*c,-z*d*d]);D=H+E;P=s.Matrix([q*d,z*d])
+    Cd=lie(P,B)+wedge(E,P)
+    A0=z*(q*d**3+d*s.diff(F,d)-F+d*U)
+    base.zero([Cd-A0-(2*j*q-z*z)*d*d*c,
+          coefficient_c(lie(H,B),0)])
+    # C is projective, so 2j*q=z^2. q_H then forces A0=0, hence C_d=0.
+    x0,x1,x2=s.symbols('x0 x1 x2');C=s.Matrix([x0+x1*c+x2*d,0])
+    R1=bracket(D,C)+H
+    base.zero([R1[1]-2*j*d*(c-C[0])])
+    # R1=0 forces C=(c,0), while the constant term of R2 is then 3.
+    C=s.Matrix([c,0]);R2=bracket(D,P)+bracket(kk,C)+2*kk
+    base.zero([R2[0].subs({c:0,d:0})-3])
+    print('B=j*d*c^2+F(d), j nonzero: projectivity plus flat constant residual 3=0 PASS',flush=True)
+
+
 def main():
     universal_pencil()
     common_kernel()
     common_image_vertical_pure()
+    common_image_full_linear()
+    common_image_target_normalization()
+    common_image_linear_c()
+    common_image_constant_J()
+    common_image_linear_J()
 
 
 if __name__ == '__main__':

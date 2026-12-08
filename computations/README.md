@@ -96,13 +96,13 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### doubleline / 二重直線の境界と全補完
 
-正則冪零、最小共通核・共通像、零境界の全留数還元。最小留数の非零T四入力を含め、最高次零の零境界は全帰属済み。一般横断長3・4は普遍横断方向と相対二次障害から全完備局所環を認定する。最高次K,Lを保つ全必要十分式から冪零束、正則元・独立共通核型の排除、四入力への還元を検証する。L≠0の比例枝は階数二・二次曲線＋直線・三角形／零pureの成分へ帰属し、L=0の最小枝ではP∈CKを帰属させる。四入力への還元と、各入力の残る補完・全帰属を区別する。
+正則冪零、最小共通核・共通像、零境界の全留数還元。最小留数の非零T四入力を含め、最高次零の零境界は全帰属済み。一般横断長3・4は普遍横断方向と相対二次障害から全完備局所環を認定する。最高次K,Lを保つ全必要十分式から冪零束、正則元・独立共通核型の排除、四入力への還元を検証する。L≠0の比例枝は階数二・二次曲線＋直線・三角形／零pureの成分へ帰属し、L=0の最小枝ではP∈CKを帰属させる。独立共通像型も全帰属し、最高次零境界に残るのはL=0の非比例Pである。境界束の補完とは区別する。
 
 `python computations/run_checks.py --dry-run doubleline` で実行内容を表示する。
 
 | 実行コマンド | 検証内容 | 役割・対応 |
 |---|---|---|
-| `python computations/check_product_doubleline_highest_structure.py` | 全48係数の跡恒等式、実source剪断と六行列・六純粋残差の変換、独立共通核の全34変数→12変数の線型核と明示的単位証明書、共通像でB_c=0の全線型切片・B=0・階数二。四入力への還元には正則型排除と本文の線型代数を合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_structure.tex) |
+| `python computations/check_product_doubleline_highest_structure.py` | 全48係数の跡恒等式、実source剪断と六行列・六純粋残差の変換、独立共通核の全34変数→12変数の線型核と明示的単位証明書、共通像の全34変数→18変数、反標準射影変換とsource補償、三一次積のc次数別の矛盾・B=0の階数二。四入力への還元には正則型排除と本文の線型代数を合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_structure.tex) |
 | `python computations/check_product_doubleline_highest_regular.py` | L全八係数・B全十係数を保持した正則Kの排除。中心化核の完全性、平行移動・尺度・共役、q=0の非零純粋障害、q≠0の三純粋係数と行列成分から−36=0。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_regular.tex) |
 | `python computations/check_product_doubleline_highest_lzero.py` | L=0・最小K・P∈CKの全C/D/B線型還元、四生成元の残余イデアル、全Jacobi・大域性・Pfaffian、三角形への全六係数変換と定数Fの実変形。非比例Pの三式切片も検証するが、その非零t/z枝の帰属は主張しない。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_lzero.tex) |
 | `python computations/check_product_doubleline_highest_proportional.py` | K=0・最小Lの全十B係数と中心化Sの四型、全係数消去・残余イデアル、階数二／二次曲線型への還元、ρ/χへの全パラメーター座標変換。L≠0・K∈CLの閉点帰属は実剪断と三角形／零pureの成分認定を合わせる。固定切片の冪零構造は結論しない。SymPy使用 | 検証。[本文](../papers/sections/product_doubleline_highest_proportional.tex) |
@@ -394,7 +394,7 @@ python computations/run_checks.py cube --cube-repo /path/to/nc-birat-3folds
 python /path/to/nc-birat-3folds/computations/check_jacobi.py
 ```
 
-現行版で追加した五checker `doubleline_highest_regular`、`doubleline_highest_structure`、`doubleline_highest_lzero`、`doubleline_highest_proportional`、`triangle_zero_pure_components` は全実行を完了した。最高次束の跡・実剪断恒等式、正則型の−36障害、共通核型の完全線型核と明示的単位証明書、共通像でB_c=0の階数二帰属を確認した。L=0・P∈CKの全残余イデアルと実変形、比例最高次の四S型・u=0分岐・十二残余式・全ρ/χ正常化も確認した。三角形／零pureの二普遍族と因子交換は、大域性・全Jacobi・Pfaffian、混合階数3/4、全Jacobi微分68・群方向14・実族方向16を厳密有理数計算で検証し、mod101小行列式はそれぞれ23/34/35と13/94/17である。四つの滑らかな十六次元成分の認定は、これらの計算と本文の実族・相異性の証明を合わせる。
+現行版で追加した五checker `doubleline_highest_regular`、`doubleline_highest_structure`、`doubleline_highest_lzero`、`doubleline_highest_proportional`、`triangle_zero_pure_components` は全実行を完了した。最高次束の跡・実剪断恒等式、正則型の−36障害、共通核型の完全線型核と明示的単位証明書、独立共通像の完全線型核・三一次積の全次数分岐・合法射影変換・階数二帰属を確認した。L=0・P∈CKの全残余イデアルと実変形、比例最高次の四S型・u=0分岐・十二残余式・全ρ/χ正常化も確認した。三角形／零pureの二普遍族と因子交換は、大域性・全Jacobi・Pfaffian、混合階数3/4、全Jacobi微分68・群方向14・実族方向16を厳密有理数計算で検証し、mod101小行列式はそれぞれ23/34/35と13/94/17である。一般Pfaffianの既約(2,1)因子、指定点の非被約接錐による非正規交叉性も確認した。四つの滑らかな十六次元成分の認定は、これらの計算と本文の実族・相異性の証明を合わせる。
 
 全148checkerの構文・import依存・CLI宣言、149コマンド・18群の被覆と参照先を静的に点検した。`run_checks.py --audit` のPASSはこの構成監査であり、数学モジュールの実行や形式証明を意味しない。再利用50本・独立98本・ローカルimport208辺、SymPyを使う129本という数値も、全新規ファイルが揃った状態のASTから数えた。使用環境はPython 3.12.16 / SymPy 1.14.0である。
 

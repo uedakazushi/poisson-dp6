@@ -13,7 +13,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 階数二構造・接葉層・ネット | [階数二の還元とネット](chapters/product_ranktwo.tex) | [階数二の尽性と被約既約純粋型](chapters/product_integral_pure.tex)、`cor:product-eight-ranktwo-components` |
 | 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | `cor:product-puremixed-three-membership`、`thm:product-puremixed-one-sided-affine-support`、`thm:product-puremixed-parabolic-membership`。片側最大放物mixed6を全帰属し、両側非Lie・mixed7の残部を区別する |
 | 二次曲線と直線を持つ純粋型 | [成分と対数接続](chapters/product_conic_components.tex) | [モノドロミー還元](chapters/product_monodromy.tex)から下表の残余型別の節へ進み、[尽性の総括](sections/product_conic_exhaustiveness.tex)の `thm:product-conic-line-pure-exhaustive` に戻る |
-| 三角形・二重直線の残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線境界](chapters/product_doubleline_boundaries.tex) | 三角形の全片側切片は `cor:product-triangle-one-affine-exhaustive`。零境界かつ最高次零は `cor:product-doubleline-zero-affine-exhaustive` で全帰属済み。[最高次束の四入力](sections/product_doubleline_highest_structure.tex)、[比例型の全帰属](sections/product_doubleline_highest_proportional.tex)へ進む。残るのはL=0の非比例Pと独立共通像の∂cB≠0 |
+| 三角形・二重直線の残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線境界](chapters/product_doubleline_boundaries.tex) | 三角形の全片側切片は `cor:product-triangle-one-affine-exhaustive`。零境界かつ最高次零は `cor:product-doubleline-zero-affine-exhaustive` で全帰属済み。[最高次束の四入力](sections/product_doubleline_highest_structure.tex)、[比例型の全帰属](sections/product_doubleline_highest_proportional.tex)へ進む。独立共通像型も全帰属済みで、残るのはL=0の非比例P |
 | 一般非被約構造と特殊点の局所環 | [一般二重成分](chapters/product_supports.tex)、[長3](sections/product_doubleline_resonance_constant.tex)・[長4](sections/product_doubleline_resonance_zero.tex)の成分 | [局所構造の入口](#局所構造を読む入口)を参照。普遍核・相対二次障害から全局所環を決める。接錐の上界・実枝・被約完備環と区別する |
 | 楕円曲線・相対モジュライ | [三次形式上の行列式構成](chapters/product_elliptic.tex) | `thm:product-determinantal-chart`、[三次接続と特異純粋曲線](chapters/product_integral_pure.tex) |
 | 曲面切断と旗三様体 | 主原稿の `sec:cube`、[旗の幾何と延長](chapters/flag_geometry.tex) | [成分構成](chapters/flag_components.tex) → [全五成分の尽性](chapters/flag_exhaustiveness.tex) → [非被約構造](chapters/flag_scheme.tex) |
@@ -39,7 +39,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 自明型の二重水平線 | [product_trivial_double.tex](chapters/product_trivial_double.tex) | 完全微分、全整数共鳴、定数行・両一次行 |
 | 接線付き二次残余・純粋型の尽性 | [product_tangent_residual.tex](chapters/product_tangent_residual.tex) | 二次形式の次数・付値別分類、[全二次曲線型の総括](sections/product_conic_exhaustiveness.tex) |
 | 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む片側アフィン全切片、[三角形／零pureの四成分](sections/product_triangle_zero_pure_components.tex) |
-| 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 正則冪零、最小共通核・共通像の全補完、Ξ0、零境界かつ最高次零の全帰属。最小留数のC^tr・E^tr/E^dl・Q^(3)/Q^(4)成分、最高次束の四入力・正則/共通核不存在・比例型L≠0の全帰属、L=0比例Pの全帰属 |
+| 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 正則冪零、最小共通核・共通像の全補完、Ξ0、零境界かつ最高次零の全帰属。最小留数のC^tr・E^tr/E^dl・Q^(3)/Q^(4)成分、最高次束の四入力・正則/共通核不存在・比例型L≠0の全帰属、L=0比例P・独立共通像型の全帰属 |
 | 成分の一覧と相異性 | [product_components.tex](chapters/product_components.tex) | [成分表と相異性の証明](sections/product_component_catalogue.tex)、`cor:product-components` |
 | 旗の幾何・延長 | [flag_geometry.tex](chapters/flag_geometry.tex) | Cartan構造、断面空間、滑らかな曲面切断への延長 |
 | 旗の成分構成 | [flag_components.tex](chapters/flag_components.tex) | Gaussian低階数支持、放物型、正則冪零affine型 |
@@ -82,4 +82,6 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-v0.47では五つの数学的単位を独立読解し、新五checkerを厳密実行した。最高次束の構造、全係数消去と例外値を含む閉点還元、三角形／零pureの四成分の普遍変形・相補的接空間階数・相異性を確認した。全既存定理・全コードの一括再検証や形式証明ではない。組版・参照・PDF表示の確認結果は、本版の最終組版後にここへ記載する。VS CodeのUI操作は行っていない。個別の再現コマンドは[計算案内](../computations/README.md)に記す。
+v0.47では五つの数学的単位を独立読解し、新五checkerを厳密実行した。最高次束の構造、全係数消去と例外値を含む閉点還元、独立共通像型の全帰属、三角形／零pureの四成分の普遍変形・相補的接空間階数・相異性と退化因子の非正規交叉性を確認した。全既存定理・全コードの一括再検証や形式証明ではない。
+
+LuaLaTeX・latexmkによる主原稿の組版に成功した。PDFは489ページ、しおりは191件で、SyncTeXも生成される。152個のTeXソース、1187個のラベル、24個の引用キーを静的に点検し、入力の欠落・重複ラベル・未定義参照・未解決引用を認めなかった。最終組版ログにLaTeX警告、overfull・underfullはない。概要・主結果・追加証明・成分表の計19ページ（1、8、357–359、450–463）を画像化し、文字・数式・表の表示を目視確認した。全489ページの目視点検やVS CodeのUI操作は行っていない。個別の再現コマンドは[計算案内](../computations/README.md)に記す。
