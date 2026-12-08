@@ -1,0 +1,127 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.47. 最小最高次係数と比例する P の全帰属。
+\subsection{最小最高次係数と比例する一次係数}
+\label{sec:product-doubleline-highest-lzero}
+
+最高次係数が非零でも、一次係数がそれと比例する場合は、
+全純粋係数を保持したまま二つの簡単な族へ還元できる。
+以下の主張は、固定切片の外へ出る実際のPoisson変形を含めて
+既知成分への帰属を結論する。
+
+\begin{proposition}[最小最高次係数に比例する一次係数の全帰属]
+\label{prop:product-doubleline-highest-minimal-proportional}
+式\eqref{eq:product-doubleline-zero-full-ansatz}で
+$L=0$、$K$ は非零最小冪零、$P\in\CC K$ とする。
+この条件を満たす全ての大域Poisson構造は、認定済み成分の有限和に属する。
+第二純粋係数の零性やPoisson階数には追加仮定を置かない。
+
+より具体的には、sourceとtargetの射影変換により
+$P=0$、$v_K=\partial_d$、$v_C=-2d\partial_d$ とした後、
+全解は
+\begin{equation}\label{eq:product-doubleline-highest-proportional-normal}
+ \begin{gathered}
+ F=f_0+f_1c,\qquad R=r_0+r_1c,\qquad
+ v_D=-F\partial_c+R\partial_d,\qquad v_H=2R\partial_d,\qquad B=dF,\\
+ f_i r_j=0\quad(0\le i,j\le1)
+ \end{gathered}
+\end{equation}
+で尽くされる。この正規化された切片の残余係数イデアルは、正確に
+\begin{equation}\label{eq:product-doubleline-highest-proportional-ideal}
+ (f_0r_0,f_0r_1,f_1r_0,f_1r_1)
+ =(f_0,f_1)\cap(r_0,r_1)
+ \subset\CC[f_0,f_1,r_0,r_1]
+\end{equation}
+である。
+\end{proposition}
+
+\begin{proof}[全係数の還元]
+$P=pK$ と書く。source変換 $b'=b+p$ は
+$P'=0$、$C'=C-pH$ とし、$D,H,K,L=0$ を保つ。
+従って初めから $P=0$ としてよい。
+定数target共役で $v_K=\partial_d$ とする。
+純粋式 $q_P=0$ は $v_C\wedge\partial_d=0$ を与える。
+大域射影場の形と $[K,C]=2K$ を合わせると
+\[
+ v_C=(\gamma+\delta c-2d)\partial_d.
+\]
+target変換 $d'=d-(\gamma+\delta c)/2$ は $v_K$ を保ち、
+$v_C=-2d'\partial_{d'}$ とする。以下ではプライムを省略する。
+
+全十係数を持つ $B$ から出発する。
+$q_K=0$ は $v_D^c=-B_d$ であり、$[D,C]=H$ から
+$v_H^c=2dB_{dd}$ を得る。ここでは射影場の符号規約
+$v_{[D,C]}=-[v_D,v_C]$ を用いている。
+従って $q_C=0$ は
+\begin{equation}\label{eq:product-doubleline-highest-proportional-B}
+ -2dB_d+2B+4d^2B_{dd}=0
+\end{equation}
+である。$d^n$ の係数に作用する因子は
+$2(2n-1)(n-1)$ なので、$0\le n\le3$ では $n=1$ だけが残る。
+ゆえに $B=dF(c)$、$\deg F\le2$ である。
+
+$F=f_0+f_1c+f_2c^2$ と書くと、大域射影場の全形は
+\[
+ v_D=-F\partial_c+
+ \bigl(r_0+r_1c+(h-f_2c)d\bigr)\partial_d,
+ \qquad v_H=2(r_0+r_1c)\partial_d
+\]
+となる。残る最高次の行列式
+$[D,K]+[K,H]=0$、すなわち $[K,D-H]=0$ は
+$h=f_2=0$ を強制する。
+これで式\eqref{eq:product-doubleline-highest-proportional-normal}の形を得た。
+
+この表示で $q_D=FR$、$q_H=2FR$ であり、
+$v_{[D,H]}=2FR'\partial_d$ である。
+他の行列式・純粋式は恒等的に零となる。
+$FR$ と $FR'$ の全係数が生成するイデアルは
+式\eqref{eq:product-doubleline-highest-proportional-ideal}である。
+従って条件は必要十分であり、全閉点は $F=0$ または $R=0$ で尽くされる。
+これは正規化された切片のイデアルについての主張であり、
+全Poisson概型の当該点における局所環を記述するものではない。
+\end{proof}
+
+\begin{proof}[成分への帰属]
+六係数を $(ab,ac,ad,bc,bd,cd)$ の順に並べると、正規形は
+\begin{equation}\label{eq:product-doubleline-highest-proportional-six}
+ \pi_{F,R}=
+ \bigl(a,-aF,aR+a^2,0,ab-2d+2bR,dF\bigr).
+\end{equation}
+$F=0$ ではPfaffianが零であり、
+系\ref{cor:product-eight-ranktwo-components}により帰属する。
+
+$R=0$ とする。$f_1\ne0$ なら、targetのアフィン変換
+$c'=f_0+f_1c$ の後で二因子を交換し、全体を $1/f_1$ 倍すると、
+全六係数は
+\begin{equation}\label{eq:product-doubleline-highest-proportional-triangle}
+ \left(ab,ac,0,-\frac{c^2}{f_1},
+       \frac{2b-cd}{f_1},\frac c{f_1}\right)
+\end{equation}
+となる。ここで新しい座標を再び $a,b,c,d$ と書いた。
+第一純粋係数は $ab$、混合場は
+\[
+ U=a(c\partial_c),\qquad
+ V=b\frac{2}{f_1}\partial_d
+     -\frac{1}{f_1}(c^2\partial_c+cd\partial_d)
+\]
+である。従って系\ref{cor:product-triangle-one-affine-exhaustive}の
+$P=R=S=0$ の切片に属する。
+認定済み成分の有限和は射影変換・因子交換・非零スカラー倍で保たれるため、
+元の構造も帰属する。
+
+$f_1=0$ の場合には
+\[
+ F_\varepsilon=f_0+\varepsilon c,\qquad R_\varepsilon=0
+\]
+を式\eqref{eq:product-doubleline-highest-proportional-six}へ代入する。
+これは全 $\varepsilon$ で大域Poisson構造となる多項式族であり、
+$\varepsilon\ne0$ では直前の三角形切片へ帰属する。
+認定済み成分の有限和の閉性から、$\varepsilon=0$ も帰属する。
+この変形は $f_0=0$ を含む。
+\end{proof}
+
+\paragraph{検証範囲。}
+\nolinkurl{computations/check_product_doubleline_highest_lzero.py}は、
+source平行移動とtargetアフィン変換、全八係数の $C,D$ と全十係数の $B$ に対する
+線型核の完全性、残余係数イデアル、全六係数の三角形への変換、
+全パラメーターでの大域性・Jacobi恒等式・Pfaffianを厳密有理数計算で確認する。
+本命題は $P\notin\CC K$ の場合を結論しない。

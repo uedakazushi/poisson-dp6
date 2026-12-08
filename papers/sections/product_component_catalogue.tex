@@ -1,9 +1,9 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.46.
+% 2026-12-08 / v0.47.
 
-\begin{corollary}[少なくとも八十四の成分]
+\begin{corollary}[少なくとも八十八の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の八十四の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の八十八の相異なる既約成分を持つ。
 \begin{longtable}{l|r|r|r}
 族&成分数&アフィン次元&一般混合階数\\\hline
 \endfirsthead
@@ -56,7 +56,9 @@ $\mathcal E_x^{\mathrm{dl}},\mathcal E_y^{\mathrm{dl}}$&2&17&3\\
 $\mathcal Q_x^{(3)},\mathcal Q_y^{(3)}$&2&17&3\\
 $\mathcal Q_x^{(4)},\mathcal Q_y^{(4)}$&2&17&3\\
 $\mathcal B^\triangle$&1&17&5\\
-$\mathcal D^\triangle$&1&16&5
+$\mathcal D^\triangle$&1&16&5\\
+$\mathcal Z_x^{\triangle,3},\mathcal Z_y^{\triangle,3}$&2&16&3\\
+$\mathcal Z_x^{\triangle,4},\mathcal Z_y^{\triangle,4}$&2&16&4\\
 \end{longtable}
 次の十二成分
 \[
@@ -71,13 +73,13 @@ $\mathcal D^\triangle$&1&16&5
 一般横断環は $\mathcal Q_x^{(3)},\mathcal Q_y^{(3)}$ で
 $\CC[[z,w]]/(z,w)^2$、$\mathcal Q_x^{(4)},\mathcal Q_y^{(4)}$ で
 $\CC[[z,w]]/(z^2,w^2)$ であり、それぞれ長さ三と四である。
-他の六十八成分の一般点は滑らかである。
+他の七十二成分の一般点は滑らかである。
 一般の点ごとの階数は
 \[
 \mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},\quad
 \mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}
 \]
-の八成分で二、残る七十六成分で四である。
+の八成分で二、残る八十成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -124,7 +126,7 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
 定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
-十六次元以上の八十一成分とは次元によって区別される。
+十六次元以上の八十五成分とは次元によって区別される。
 定理\ref{thm:product-rankfour-double-components}の
 $\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
 一般混合階数四によって $\mathcal X$ と異なる。
@@ -177,10 +179,14 @@ $\mathcal E_x^{\mathrm{tr}},\mathcal E_y^{\mathrm{tr}},\mathcal E_x^{\mathrm{dl}
 $\mathcal Q_x^{(3)},\mathcal Q_y^{(3)},\mathcal Q_x^{(4)},\mathcal Q_y^{(4)}$ は十七次元であり、
 他の十七次元成分とは一般横断環の長さ三・四によって異なる。
 各交換対の内部では非被約な純粋三次式を持つ側が異なり、長さ三と四の対も一致しない。
-これで八十四成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-triangle-zero-pure-components}の
+$\mathcal Z_{x,y}^{\triangle,3}$、$\mathcal Z_{x,y}^{\triangle,4}$ は十六次元であり、
+一般混合階数三・四、一般Poisson階数四、一方の純粋係数の恒等的零性によって
+他の同次元成分と異なる。交換した二つは非零純粋係数の側で区別される。
+これで八十八成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この八十四成分が全成分を尽くすことは未証明である。
+この八十八成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は

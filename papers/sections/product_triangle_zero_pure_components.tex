@@ -1,0 +1,154 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.47. 三角形／零pureの四つの滑らかな成分。
+\subsection{一方の純粋係数が零となる三角形型の四成分}
+\label{sec:product-triangle-zero-pure-components}
+
+第一純粋曲線が三角形で第二純粋係数が零となる階数四構造から、
+一般混合階数三と四の二つの交換対を構成する。
+二重直線の最高次係数を持つ残余族は、この成分の中で三角形が退化する境界として現れる。
+以下、六係数の順序は $(ab,ac,ad,bc,bd,cd)$ とする。
+
+\begin{equation}\label{eq:product-triangle-zero-pure-boundaries}
+\begin{aligned}
+ \rho_u&=(a,uac,ab,0,b^2-2d,0),\qquad u\in\CC,\\
+ \chi_v&=\left(a,a,a(vc+b),0,
+     b^2-\frac{2v}{v-1}bc+\frac{2}{v-1}d,0\right),\qquad v\ne1.
+\end{aligned}
+\end{equation}
+共通の二次補正と二つの一次方向を
+\begin{equation}\label{eq:product-triangle-zero-pure-directions}
+\begin{aligned}
+ \eta&=(0,-abcd,-abd^2,-b^2cd,-b^2d^2,0),\\
+ \delta_3&=(ab^2,abc,0,b^2c-2cd,-2d^2,0),\\
+ \delta_{4,v}&=\bigl(-(v-1)ab^2,\ abc-mac^2+ad,\ -macd,\\
+ &\hspace{28mm} b^2c-hvbc^2+hcd,\ -hvbcd+hd^2,\ 0\bigr),\\
+ h&=\frac2{v-1},\qquad m=\frac{v(3v+1)}{v-1}
+\end{aligned}
+\end{equation}
+と置く。実際の大域Poisson族は
+\begin{equation}\label{eq:product-triangle-zero-pure-families}
+ \mathcal R_{u,t}=\rho_u+t\delta_3+t^2\eta,\qquad
+ \mathcal X_{v,t}=\chi_v+t\delta_{4,v}+t^2\eta
+\end{equation}
+である。後者のパラメーター空間は $(\CC\setminus\{1\})\times\CC$ であり、
+$v=0,-1$ および $t=0$ を除かない。
+
+\begin{theorem}[三角形／零純粋型の四成分]
+\label{thm:product-triangle-zero-pure-components}
+$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ とし、
+$\mathcal R_{u,t}$、$\mathcal X_{v,t}$ の $G$ と非零スカラー倍による掃引閉包を、
+それぞれ $\mathcal Z_x^{\triangle,3}$、$\mathcal Z_x^{\triangle,4}$ と書く。
+これらと因子交換による
+$\mathcal Z_y^{\triangle,3}$、$\mathcal Z_y^{\triangle,4}$ は、
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ の相異なる十六次元既約成分である。
+一般Poisson階数は四、一般混合階数は上添字の三または四である。
+全Poisson概型は四成分の一般点で滑らかである。
+
+これらの四成分は、本稿の他の八十四成分と異なる。
+全ての $\rho_u$ は $\mathcal Z_x^{\triangle,3}$ に、
+全ての $\chi_v$、$v\ne1$ は $\mathcal Z_x^{\triangle,4}$ に属する。
+ここでは文献上の新規性の最終確認は主張しない。
+\end{theorem}
+
+\begin{proof}[大域性とPoisson恒等式]
+target上の大域射影場を
+\[
+ W_t=tc\partial_c+(1+td)\partial_d,\qquad
+ T_t=(1-td)W_t,
+\]
+\[
+ E_{v,t}=(1+td-mtc^2)\partial_c+(vc-mtcd)\partial_d
+\]
+と置く。$cW_t,dW_t,T_t$ はいずれも大域射影場である。
+二つの族の混合部分は、それぞれ
+\begin{align*}
+ (\mathcal R_{u,t})_{\mathrm{mix}}
+ &=ua\partial_a\wedge c\partial_c
+   +(ab\partial_a+b^2\partial_b)\wedge T_t
+   -2\partial_b\wedge dW_t,\\
+ (\mathcal X_{v,t})_{\mathrm{mix}}
+ &=a\partial_a\wedge E_{v,t}
+   +(ab\partial_a+b^2\partial_b)\wedge T_t
+   -hv b\partial_b\wedge cW_t+h\partial_b\wedge dW_t
+\end{align*}
+となる。sourceの各場も大域射影場であり、混合階数はそれぞれ三、四以下である。
+純粋係数は
+\[
+ (A_3,B_3)=(a(1+tb^2),0),\qquad
+ (A_4,B_4)=(a(1-(v-1)tb^2),0)
+\]
+で、大域三次式を定める。式\eqref{eq:product-triangle-zero-pure-directions}を
+四つのJacobi多項式へ代入すると、全パラメーターで恒等的に零となる。
+特に、一次核方向だけでなく二次補正まで含む実際の族を用いている。
+
+Pfaffianは
+\begin{align}
+ \operatorname{Pf}(\mathcal R_{u,t})
+ &=uac(1+td)\bigl(b^2(td-1)+2d\bigr),
+ \label{eq:product-triangle-zero-pure-rho-pf}\\
+ \operatorname{Pf}(\mathcal X_{v,t})
+ &=a\left((1+td)^2-\frac{4v^2tc^2}{v-1}\right)
+   \left(b^2(td-1)+\frac{2vbc-2d}{v-1}\right)
+ \label{eq:product-triangle-zero-pure-chi-pf}
+\end{align}
+であり、一般に零でない。$t\ne0$ では第一純粋同次式はそれぞれ
+$x_1(x_0^2+tx_2^2)$、$x_1(x_0^2-(v-1)tx_2^2)$ であり、三角形を定める。
+第二純粋係数は族全体とその掃引閉包で零である。
+\end{proof}
+
+\begin{proof}[成分性と一般点の滑らかさ]
+$\mathcal R_{3,1}$ と $\mathcal X_{3,1}$ を使う。
+$J$ を全八十四変数・百六十式のJacobi微分、$G_*$ を十六群方向の行列とする。
+$D$ は群方向に、全体の尺度、$t$、残るパラメーター $u$ または $v$ の微分を加えた行列である。
+厳密有理数計算では
+\[
+\begin{array}{c|rrrr|rrr}
+ &\operatorname{rank}J&\operatorname{rank}G_*&\operatorname{rank}D
+ &\text{混合階数}&\Delta_J&\Delta_G&\Delta_D\\\hline
+ \mathcal R_{3,1}&68&14&16&3&23&34&35\\
+ \mathcal X_{3,1}&68&14&16&4&13&94&17
+\end{array}
+\]
+を得る。右三列は各列の分母を払った行列の、mod $101$ の非零小行列式であり、
+階数上界も有理数上の計算で確認する。整数等式 $JD=0$ も成立する。
+対応する小行列式の行・列は付属コードから再生成できる。
+
+実族と群作用の像の次元は少なくとも十六であり、
+全概型の接空間次元 $84-68=16$ と一致する。
+従って各確認点で全概型は十六次元正則局所環を持ち、通過成分は一つである。
+パラメーター空間と群は既約であるから、掃引閉包はその既約成分に一致する。
+確認点で混合階数が三、四であることと、前段の普遍上界を合わせて一般混合階数を得る。
+因子交換も全概型の自己同型なので、交換した成分にも同じ結論が成り立つ。
+\end{proof}
+
+\begin{proof}[相異性と二重直線境界の帰属]
+同じ $x$ 側の二成分は一般混合階数で異なり、
+$x$ 側と $y$ 側は非零純粋成分の側で異なる。
+本稿の他の八十四成分のうち、十六次元以外のものは次元で区別できる。
+十六次元・混合階数三の既存成分は
+$\mathcal E_{-1,x},\mathcal E_{-1,y}$ と
+$\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$、
+$\mathcal D^{\mathrm{res}}_{x,y},\mathcal T_{x,y},\mathcal U_{x,y},
+\mathcal Y_{x,y},\mathcal Y^\triangle_{x,y},\mathcal O^\triangle_{x,y}$ である。
+最初の二つは一般Poisson階数二であり、残りは一般に両純粋成分が非零である。
+従って $\mathcal Z^{\triangle,3}_{x,y}$ と異なる。
+
+十六次元・混合階数四の既存成分は
+$\mathcal D_{x,y},\mathcal Y^{\triangle,4}_{x,y},\mathcal L^\triangle_{x,y},
+\mathcal K^\triangle$ であり、一般に両純粋成分が非零である。
+これは各表示式から直接分かり、それぞれ
+定理\ref{thm:product-block-components}、
+\ref{thm:product-triangle-one-boundary-components}、
+\ref{thm:product-triangle-common-kernel-component}にも記録されている。
+従って $\mathcal Z^{\triangle,4}_{x,y}$ と異なる。
+他の混合階数を持つ同次元成分との一致もない。
+
+最後に、$t=0$ は族のパラメーター空間に含まれ、
+$\mathcal R_{u,0}=\rho_u$、$\mathcal X_{v,0}=\chi_v$ である。
+従って主張した全境界点が各成分に属する。
+境界点自身の局所環を一般点の局所環と同一視することはしていない。
+\end{proof}
+
+\nolinkurl{check_product_triangle_zero_pure_components.py} は、
+普遍Jacobi式・大域性・混合階数上界・Pfaffianと、上表の厳密階数および交換を検証する。
+\texttt{--certificates} で非零小行列式の添字も表示する。

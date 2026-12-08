@@ -1,0 +1,87 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.47. 全純粋条件による正則最高次係数の排除。
+\subsection{正則冪零の最高次係数は現れない}
+\label{sec:product-doubleline-highest-regular}
+
+最高次を含む零境界の平坦式だけでなく、第二純粋係数の全十係数に対する適合式を使うと、
+正則冪零の最高次係数を排除できる。以下の行列添字は $0,1,2$ とする。
+\begin{theorem}[正則最高次係数の不存在]
+\label{thm:product-doubleline-highest-no-regular}
+命題\ref{prop:product-doubleline-zero-full-equations}の全条件を満たす複素閉点では、
+$K$ は正則冪零ではない。この主張では $L$ の零性・Jordan型・$K$ との独立性を仮定しない。
+\end{theorem}
+\begin{proof}
+$K$ が正則冪零であると仮定する。定数target共役により
+\[
+ N=E_{10}+E_{21},\qquad K=N,\qquad J=\operatorname{diag}(2,0,-2)
+\]
+とできる。$[N,P]=0$ と $\operatorname{tr}P=0$ より $P=pN+qN^2$。
+sourceの平行移動 $a'=a,b'=b+p$ は第一純粋係数 $a$ を保ち、
+\[
+ (C,D,H,P,K,L)\longmapsto
+ (C-pH+p^2L,\ D-pL,\ H-2pL,\ P-pK,\ K,\ L)
+\]
+を与える。従って $p=0$ としてよい。
+$[D,qN^2]+[N,C]=2N$ の全解は
+\begin{equation}\label{eq:product-doubleline-highest-regular-C}
+ C=J+q(DN+ND)_0+uN+vN^2
+\end{equation}
+である。添字 $0$ は跡零部分を表す。
+実際、表示は方程式を満たし、差の核は
+$\operatorname{Cent}_{\mathfrak{sl}_3}(N)=\langle N,N^2\rangle$ である。
+$\exp(xN+yN^2)$ による共役は $u,v$ を $u+2x,v+4y$ へ移すので、
+$u=v=0$ にできる。この共役は $N,P$ を変えない。
+
+$q=0$ とする。このとき $P=0,C=J,H=[D,J]$ であり、
+$[D-H,N]=0$ から $D-H\in\langle N,N^2\rangle$ となる。
+$D\mapsto D-[D,J]$ の全行列成分の重みは $1,1\pm2,1\pm4$ で全て非零なので、
+$D\in\langle N,N^2\rangle$ である。
+しかし純粋式 $q_P=0$ は $v_J\wedge v_N=0$ を要求する。
+射影場は $v_J=(-2c,-4d)$、$v_N=(1,c)$ なので
+\[
+ v_J\wedge v_N=4d-2c^2\ne0
+\]
+となり矛盾する。
+
+$q\ne0$ とする。sourceの $a'=a/q,b'=b$ とtargetの
+$\operatorname{diag}(q^2,q,1)$ による共役の合成により、$K=N,P=N^2$ とできる。
+式\eqref{eq:product-doubleline-highest-regular-C}と同じ中心化群の正規化を用いると
+\begin{equation}\label{eq:product-doubleline-highest-regular-CH}
+ C=J+(DN+ND)_0,\qquad
+ H=D+(LN+NL)_0+tN+rN^2
+\end{equation}
+となる。後者は $[D-H,N]+[L,N^2]=0$ の全解である。
+$D,L$ の全行列成分と $B$ の全十係数は、まだ特殊化していない。
+
+$\beta$ を $B(c,d)$ の $c^2d$ 係数とする。
+$v_{N^2}=(0,1)$ を使うと、二つの純粋式は
+\[
+ q_K=\mathcal L_{v_N}B+v_D\wedge v_N+v_{N^2}\wedge v_L,
+ \qquad
+ q_P=\mathcal L_{v_{N^2}}B+(v_D-v_H)\wedge v_{N^2}+v_C\wedge v_N
+\]
+であり、その次の三係数だけで十分である。
+\begin{equation}\label{eq:product-doubleline-highest-regular-three-coefficients}
+ [c^3]q_P=-D_{02},\qquad
+ [c^3]q_K=\beta-D_{01},\qquad
+ [c^2]q_P=\beta+D_{12}+L_{02}-2.
+\end{equation}
+従って $D_{02}=0$、$D_{01}+D_{12}+L_{02}=2$ である。
+$R_1=[D,C]-H$、$R_2=[D,H]+[L,C]-2L$ と置く。
+式\eqref{eq:product-doubleline-highest-regular-CH}を用いて、上の二関係のもとで
+\begin{equation}\label{eq:product-doubleline-highest-regular-contradiction}
+ (R_1)_{01}+(R_1)_{12}=L_{02}-6,
+ \qquad (R_2)_{02}=-6L_{02}
+\end{equation}
+を得る。従って
+\[
+ 6\bigl((R_1)_{01}+(R_1)_{12}\bigr)+(R_2)_{02}=-36,
+\]
+これは平坦式 $R_1=R_2=0$ と矛盾する。
+係数の零値・共鳴値を除外せず、$q$ に関する二場合で全てを尽くした。
+\end{proof}
+
+\nolinkurl{check_product_doubleline_highest_regular.py} は、
+中心化核の全次元、正規化に使う平行移動・尺度・共役、
+三つの純粋係数と定数 $-36$ の恒等式を有理数上で再現する。
+有限個のサンプル点や、残るパラメーターの非零性には依存しない。

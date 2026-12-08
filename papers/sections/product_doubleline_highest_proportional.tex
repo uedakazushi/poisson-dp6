@@ -1,0 +1,311 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.47. 比例する非零最高次係数の全閉点還元。
+\subsection{比例する最高次係数の全帰属}
+\label{sec:product-doubleline-highest-proportional}
+
+以下は閉点の分類であり、最高次係数を固定した部分概型の
+冪零構造を分類する主張ではない。場の対 $(f,g)$ は
+$f\partial_c+g\partial_d$ を表す。
+
+\begin{theorem}[最小最高次係数の全閉点還元]
+\label{thm:product-doubleline-highest-proportional-reduction}
+式\eqref{eq:product-doubleline-zero-full-ansatz}で
+$K=0$、$L\ne0$ を最小冪零とする。
+全十係数を許した第二純粋係数 $B$ に対する全Poisson閉点は、
+次のいずれかに入る。
+\begin{enumerate}
+ \item Poisson階数が高々二である。
+ \item 第二純粋三次式が滑らかな二次曲線と直線の積である。
+ \item 自己同型と非零定数倍により、次のいずれかになる：
+ \begin{equation}\label{eq:product-doubleline-highest-proportional-models}
+ \begin{aligned}
+ \rho&=(a,ac,ab,0,b^2-2d,0),\\
+ \chi_v&=\left(a,a,a(vc+b),0,
+ b^2-\frac{2v}{v-1}bc+\frac{2}{v-1}d,0\right),
+ \qquad v\in\CC\setminus\{1\}.
+ \end{aligned}
+ \end{equation}
+ ここで六つ組の順序は $(ab,ac,ad,bc,bd,cd)$ である。
+\end{enumerate}
+従って全ての閉点が本稿の認定済み成分へ帰属する。
+第三の場合は、定理\ref{thm:product-triangle-zero-pure-components}の
+$\mathcal Z_x^{\triangle,3}$ または
+$\mathcal Z_x^{\triangle,4}$ に属する。
+\end{theorem}
+
+まず全方程式を、最高次係数の中心化代数に沿って整理する。
+$L=E_{20}$、従って $v_L=\partial_d$ と正常化し、
+$S=D-H$ と置く。行列式は
+\begin{equation}\label{eq:product-doubleline-proportional-flat}
+ [S,L]=0,\quad [D,C]=D-S,\quad
+ [L,C]-[D,S]=2L,\quad [D,P]=[L,P]=0
+\end{equation}
+となる。純粋式のうち二つの線形結合は
+\begin{equation}\label{eq:product-doubleline-proportional-linear-pure}
+ \mathcal L_{v_S}B=v_C\wedge v_L,
+ \qquad B_d+(v_D-v_S)\wedge v_L=0.
+\end{equation}
+残る必要十分条件は
+\begin{equation}\label{eq:product-doubleline-proportional-pure}
+ \begin{gathered}
+ v_P\wedge v_L=0,\qquad
+ \mathcal L_{v_D}B+v_C\wedge v_L=0,\\
+ \mathcal L_{v_C}B+v_C\wedge(v_D-v_S)=0,\qquad
+ \mathcal L_{v_P}B+v_S\wedge v_P=0.
+ \end{gathered}
+\end{equation}
+これは六行列式・六純粋式の可逆な整理であり、係数を捨てていない。
+特に $[L,P]=0$ と $v_P\wedge v_L=0$ から
+\begin{equation}\label{eq:product-doubleline-proportional-P}
+ v_P=(0,p+qc)
+\end{equation}
+となる。
+
+\begin{lemma}[中心化代数内の四つの型]
+\label{lem:product-doubleline-proportional-four-S}
+$[S,L]=0$ ならば
+$v_S=(s_0+s_1c,t_0+t_1c)$ である。
+$L$ を固定する標的自己同型により、$S$ は次のいずれかにできる：
+\begin{equation}\label{eq:product-doubleline-proportional-S-types}
+ (0,t),\qquad (0,c),\qquad (sc,t)\ (s\ne0),\qquad
+ (1,uc)\ (u\in\CC).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\partial_d$ と可換な射影場の全係数を比較すると最初の表示を得る。
+$c'=\alpha c+\beta,d'=d+\gamma c+\delta$、$\alpha\ne0$ は $L$ を固定する。
+$s_1\ne0$ なら $\beta=\alpha s_0/s_1,\gamma=-t_1/s_1$ とすれば
+第三の型になる。$s_1=0,s_0\ne0$ なら
+$\alpha=1/s_0,\beta=0,\gamma=-t_0/s_0$ により第四の型になる。
+$s_0=s_1=0,t_1\ne0$ なら $c'=t_0+t_1c$ により第二の型になる。
+残りが第一の型である。これらは全て射影線形自己同型である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:product-doubleline-highest-proportional-reduction}の証明]
+四つの型を、$B$ の零係数と共鳴値を許して解く。
+
+\paragraph{$S=tL$ の場合.}
+式\eqref{eq:product-doubleline-proportional-linear-pure}より
+$v_C\wedge v_L=tB_d$、$v_D\wedge v_L=-B_d$ なので、
+$E=C+tD$ の場は垂直である。
+式\eqref{eq:product-doubleline-proportional-flat}から
+$[L,E]=2L$、従って $v_E=(0,R(c)-2d)$、$\deg R\le1$ となる。
+$d$ の平行移動と剪断で $v_E=-2d\partial_d$ にできる。
+$D'=D+tL$ と置くと $[D',E]=D'$ であるが、
+$\operatorname{ad}E$ の $\mathfrak{sl}_3$ 上の固有値は $0,2,-2$ である。
+従って $D'=0$、すなわち $D=-tL,H=-2tL$ となる。
+次に $B_d=0$ であり、$C$ の純粋式は $2B=0$ を与える。
+全混合場が垂直なので階数は高々二である。
+
+\paragraph{$v_S=(0,c)$ の場合.}
+式\eqref{eq:product-doubleline-proportional-linear-pure}と
+$[L,C]-[D,S]=2L$ を大域射影場の全係数で解くと、
+\begin{equation}\label{eq:product-doubleline-proportional-M-form}
+ \begin{aligned}
+ v_D&=(p_0+p_1c,r_0+r_1c+2p_1d),\\
+ v_C&=(-p_0c-p_1c^2,q_0+q_1c+(p_0-2)d-p_1cd),\\
+ B&=F(c)-(p_0+p_1c)d,\qquad \deg F\le3
+ \end{aligned}
+\end{equation}
+を得る。残る行列式の係数は $p_1=0,p_0(p_0-1)=0$ を含む。
+$p_0=0$ の場合は $r_0=0,r_1=-1,F=0$ となり、
+全混合場が垂直なので階数は高々二である。
+$p_0=1$ の場合は
+\[
+ r_1=1,\quad q_1=p=q=0,\quad
+ F=q_0+r_0c+c^2.
+\]
+従って $B=q_0+r_0c+c^2-d$ であり、
+その二次斉次化の対称行列の行列式は $-1/4$ である。
+第二純粋三次式は滑らかな二次曲線と直線の積になる。
+
+\paragraph{$v_S=(sc,t)$、$s\ne0$ の場合.}
+式\eqref{eq:product-doubleline-proportional-linear-pure}の全解は
+\begin{equation}\label{eq:product-doubleline-proportional-s-linear}
+ \begin{aligned}
+ B&=f_0+f_1c+f_2d+f_3c^2+f_4cd+f_5cd^2,\\
+ v_D&=(-f_2+(s-f_4)c-2f_5cd,
+       r_0+r_1c+r_2d-2f_5d^2),\\
+ v_C&=(-sf_0+tf_2+tf_4c-sf_2d+sf_3c^2+2tf_5cd,
+       q_0+q_1c+q_2d+sf_3cd+2tf_5d^2).
+ \end{aligned}
+\end{equation}
+線形行列式は $q_2+r_2t=-2$、$r_1=-f_3$ を与える。
+残る行列式の係数 $2f_5(q_2+r_2t-1)=0$ から $f_5=0$、
+純粋式の係数 $-2sf_2=0$ から $f_2=0$ となる。
+対角行列係数から $f_4=r_2=0$、従って $q_2=-2$ となる。
+さらに純粋式に $sf_3(r_1-f_3)=-2sf_3^2=0$ が現れるので、
+閉点では $f_3=r_1=0$ である。
+残りの係数を順に代入すると
+\[
+ f_0=f_1=q_1=p=q=0,\qquad r_0=-t.
+\]
+逆にこれらの代入は全方程式を満たす。従って全解は
+\[
+ v_D=(sc,-t),\quad v_H=(0,-2t),\quad
+ v_C=(0,q_0-2d),\quad B=P=0.
+\]
+$b'=b-t,d'=d-(q_0-t^2)/2$ により
+$(a,sac,ab,0,b^2-2d,0)$ となる。
+さらに $b'=sb,d'=s^2d$ と全体の $1/s$ 倍により $\rho$ になる。
+
+\paragraph{$v_S=(1,uc)$ の場合：高次の消去.}
+この型では $u=0$ も除外しない。
+式\eqref{eq:product-doubleline-proportional-linear-pure}の全解は
+\begin{equation}\label{eq:product-doubleline-proportional-u-linear}
+ \begin{aligned}
+ B&=f_0+f_1c+f_2d+f_3c^2+f_4cd+f_5d^2+f_6c^3+f_7c^2d,\\
+ v_D&=(1-f_2-f_4c-2f_5d-f_7c^2,
+       r_0+r_1c+r_2d-f_7cd),\\
+ v_C&=(f_1+(2f_3+uf_2)c+f_4d+(3f_6+uf_4)c^2
+             +(2f_7+2uf_5)cd,\\
+     &\hspace{18mm}q_0+q_1c+q_2d+(3f_6+uf_4)cd
+             +(2f_7+2uf_5)d^2),\qquad uf_7=0.
+ \end{aligned}
+\end{equation}
+線形行列式は
+\begin{equation}\label{eq:product-doubleline-proportional-u-linear-flat}
+ 2uf_5+f_7=0,\quad
+ 2uf_4+3f_6+ur_2=0,\quad
+ uf_2+q_2+r_1-u+2=0
+\end{equation}
+である。$u\ne0$ なら $f_5=f_7=0$ となり、
+残る純粋式の係数 $2f_4$ と $3f_6^2/u$ から
+$f_4=f_6=r_2=0$ を得る。
+
+$u=0$ では、まず $f_6=f_7=0,q_2=-r_1-2$ となる。
+残る行列式は $r_2=f_4$ を与える。
+$\mu=f_3,v=r_1,x=q_1$ として、残る係数には
+\[
+ \begin{aligned}
+ A_0&=f_4(v-1)+2f_5x,&
+ B_0&=f_5(2\mu+v+3)-f_4^2,\\
+ C_0&=f_5(v-2\mu),&
+ E_0&=2\mu^2+3\mu v+2\mu+2f_4x
+ \end{aligned}
+\]
+が含まれる。恒等式
+\[
+ f_5E_0-f_4A_0-(v-1)B_0+(v+\mu+2)C_0=3f_5
+\]
+から $f_5=0$、さらに $B_0=0$ から閉点で $f_4=0$ となる。
+従って $u=0$ でも $f_4=f_5=f_6=f_7=r_2=0$ である。
+
+\paragraph{$v_S=(1,uc)$ の場合：残る全方程式.}
+$\lambda=f_2,\mu=f_3,y=f_1,f=f_0,r=r_0,v=r_1,x=q_1,z=q_0$ と書くと、
+全閉点は
+\begin{equation}\label{eq:product-doubleline-proportional-u-reduced}
+ \begin{aligned}
+ v_D&=(1-\lambda,r+vc),&
+ v_H&=(-\lambda,r+(v-u)c),\\
+ v_C&=(y+(2\mu+u\lambda)c,
+       z+xc+[u(1-\lambda)-v-2]d),\\
+ B&=f+yc+\lambda d+\mu c^2,&v_P&=(0,p+qc)
+ \end{aligned}
+\end{equation}
+となる。この表示で残る必要十分方程式は次の十二式である：
+\begin{equation}\label{eq:product-doubleline-proportional-u-residual}
+ \begin{gathered}
+ 2\lambda uv+2\mu v-uv+u+v^2+v=0,\\
+ \lambda^2u+2\lambda\mu-\lambda u+\lambda-2\mu=0,\\
+ \lambda ru+\lambda x-ru+rv+r+vy-x=0,\qquad q(\lambda-1)=0,\\
+ -2f\mu-fu+fv+2f+2\lambda z+ry+y^2=0,\\
+ -2\lambda\mu+\lambda u+\lambda v+4\mu=0,\\
+ \lambda(2\lambda u+2\mu-u+v+2)=0,\\
+ 2\lambda\mu u-\lambda u^2+\lambda uv
+     +2\mu^2-3\mu u+3\mu v+2\mu=0,\\
+ \lambda r-\lambda y+2y=0,\\
+ \lambda ru+\lambda uy+2\lambda x+2\mu r+2\mu y-2uy+2vy+2y=0,\\
+ p(\lambda+1)=0,\qquad q(\lambda+1)=0.
+ \end{gathered}
+\end{equation}
+ここで数えると最初の四式、後半の八式を合わせた十二式であり、
+全係数比較による必要十分表示である。
+
+$\lambda,\mu,u,v$ のみを含む五式のイデアルは
+\begin{equation}\label{eq:product-doubleline-proportional-u-elimination}
+ \begin{gathered}
+ \lambda^2u+\lambda u+\lambda+2\mu,\\
+ -\lambda^2u^2+\lambda u^2-\lambda u-uv+u+v^2+v,\\
+ \lambda(v-u),\qquad
+ \lambda(\lambda^2u-\lambda u+\lambda-2)
+ \end{gathered}
+\end{equation}
+で生成される。これは辞書式順序 $\mu>v>\lambda>u$ の
+Gr\"obner基底を、各生成元の非零有理数倍を許して記したものである。
+両向きの剰余が零であることは付属検算で厳密に確認する。
+
+$\lambda\ne0$ なら
+\[
+ v=u=\frac{2-\lambda}{\lambda(\lambda-1)},\qquad
+ \mu=-\frac1{\lambda-1},\qquad \lambda\ne1.
+\]
+従って $\lambda\mu\ne0$ である。
+$B$ の二次斉次化の対称行列の行列式は
+$-\lambda^2\mu/4\ne0$ なので、滑らかな二次曲線と直線の場合に帰着する。
+
+$\lambda=0$ なら $\mu=0$ および
+$v^2+(1-u)v+u=0$ となる。$v=1$ は不可能なので
+\begin{equation}\label{eq:product-doubleline-proportional-u-v}
+ u=\frac{v(v+1)}{v-1}.
+\end{equation}
+残余式から $y=p=q=0$、$f(v-u+2)=0$ を得る。
+$v-u+2=0$ を上の二次式へ代入すると $2=0$ になるので $f=0$ である。
+残る式は $x=r(v-u+1)$ だけであり、全解は
+\begin{equation}\label{eq:product-doubleline-proportional-residual-family}
+ \begin{aligned}
+ v_D&=(1,r+vc),&v_H&=(0,r+(v-u)c),\\
+ v_C&=(0,z+r(v-u+1)c+(u-v-2)d),&B&=P=0,
+ \end{aligned}
+\end{equation}
+となる。$r,z$ は任意である。
+
+$k=2/(v-1)$、$x=r(1-vk)$ と置くと、
+$u-v-2=k$、$v-u=-vk$ である。
+$v\ne0$ なら
+\[
+ c'=c-\frac{r}{vk},\qquad
+ d'=d+\frac{x}{k}c+\frac{z}{k}
+\]
+により $r=z=0$ となり、$\chi_v$ を得る。
+$v=0$ でも、sourceの平行移動を併用して
+\[
+ b'=b+\frac r2,\qquad
+ d'=d-\frac r2c+\frac{r^2}{8}-\frac z2
+\]
+とすれば $\chi_0$ になる。従って特殊値を閉包だけに委ねず、
+全ての閉点を表示した二族へ直接帰着できた。
+
+第一の場合の帰属は全階数二の尽性、第二の場合は
+定理\ref{thm:product-conic-line-pure-exhaustive}による。
+$\rho,\chi_v$ の帰属は
+定理\ref{thm:product-triangle-zero-pure-components}によるので結論を得る。
+\end{proof}
+
+\begin{corollary}[比例する非零最高次係数の全帰属]
+\label{cor:product-doubleline-highest-proportional-exhaustive}
+$A=a$、$U|_{a=0}=0$ とし、$L\ne0$、$K\in\CC L$ とする。
+この条件を満たす全てのPoisson閉点は認定済み成分へ帰属する。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:product-doubleline-highest-nilpencil}と
+定理\ref{thm:product-doubleline-highest-no-regular}により $L$ は最小冪零である。
+$K=sL$ に対して $a'=a,b'=b+sa$ とすると
+\[
+ (C,D,H,P,K,L)\longmapsto
+ (C,D,H,P+s(D-H),K-sL,L).
+\]
+この変換は $A=a$ と $B$ を保ち、$K$ を零にする。
+従って直前の定理を適用できる。
+\end{proof}
+
+\begin{remark}[検算の範囲]
+\nolinkurl{check_product_doubleline_highest_proportional.py} は、
+全十係数からの線形還元、四つの $S$ 型の係数消去、
+式\eqref{eq:product-doubleline-proportional-u-residual}の必要十分性、
+有限イデアル等式、$\rho,\chi_v$ への全パラメーター座標変換を検証する。
+成分の局所認定は
+\nolinkurl{check_product_triangle_zero_pure_components.py} が担当する。
+閉点で $f_3^2=0$ 等から $f_3=0$ とする箇所を含むので、
+本節の消去をそのまま概型論的同型と解釈しない。
+\end{remark}

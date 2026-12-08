@@ -1,12 +1,12 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-08 / v0.46。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-08 / v0.47。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と現在地
 
 **最優先目標は、複素数上の P²×P² の Poisson 概型の被約既約成分の完全分類。** 各成分の構成・次元・一般点の局所構造・相異性と、既知成分の和が全閉点を覆う尽性を証明する。自己同型商、量子化、全ての特殊点の局所環は、主分類への寄与に応じて扱う。滑らかな次数6模型を対象とし、特異・錐型は現段階の対象外。
 
-認定済み成分は **少なくとも84**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は76。一般点で滑らかな成分は68、一般横断二重は12、横断長3と長4は各2成分である。17次元の成分は27。84を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
+認定済み成分は **少なくとも88**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は80。一般点で滑らかな成分は72、一般横断二重は12、横断長3と長4は各2成分である。17次元の成分は27。88を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
 
 未知成分があれば一般rank4・非SNCで、両純粋三次式は各々「零または三一次式の積（重複可）」となる範囲に限られる。全rank2、被約既約pure、二次曲線＋直線pureは帰属済み。これを使って探索範囲を絞る。
 
@@ -14,11 +14,11 @@
 
 | 優先 | 入力・最初の作業 | 達成基準と再開先 |
 |---|---|---|
-| 1 | 二重直線の零境界で最高次K=M6,L=M7を保つ。全48混合係数・全10純粋係数の六行列式と六純粋適合式から、(K,L)≠(0,0)を解く。まず[K,P]=0と[D,L]+[L,H]=0を使って支持を絞り、[K,L]=0は仮定しない | 最高次非零の零境界を既知成分へ帰属させるか、新成分を認定する。最高次零の全Jordan型は全帰属済み。[全入力](papers/sections/product_doubleline_zero_boundary.tex)、`prop:product-doubleline-zero-full-equations` |
+| 1 | 二重直線の零境界で、残る二入力を解く。L=0、最小K=∂dではPを四つの非比例型へ正常化し、まずP=c∂cの三残余枝を扱う。独立共通像(K,L)=(E10,E12)では∂cB≠0を保持する | 既知成分への全帰属または新成分の認定。全最高次束は相互積零、正則・独立共通核は不存在。比例型L≠0、L=0かつP∈CK、共通像で∂cB=0は帰属済み。[具体入力](notes/product_line_boundaries.md#doubleline-highest)、`cor:product-doubleline-highest-four-inputs` |
 | 2 | 三角形のR,S同時非零：無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解を既知成分へ帰属させるか、実族と全Jacobi微分で新成分を認定する。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
 | 3 | P0の一般支持：mixed6では両側の括弧像が全sl3となる非Lie型を扱う。mixed7では最小冪零以外の跡直交元をJordan型で分ける | 最大放物支持を持つ全mixed6はMへ帰属済み。余次元一障害と外積核で残る支持対を絞る。mixed4/5の残部も保持する。[純混合ノート](notes/product_pure_zero.md#general-support)、原稿 `thm:product-puremixed-parabolic-membership` |
 
-最小留数のν=0,T≠0の四入力を全て帰属させ、零境界かつ最高次零の全閉点の帰属を完了したため、最高次を保つ全方程式を優先する。非零Fの二入力はQ^(3)、F=0でT定数はQ^(4)、F=0でT非定数は交換側のE^dlへ属する。Q^(3)とQ^(4)の一般横断環は、それぞれ `C[[z,w]]/(z,w)^2` と `C[[z,w]]/(z^2,w^2)` であり、埋込み次元二の異なる非被約構造である。零境界の全方程式が必要十分であることと、最高次非零の解・成分帰属が未完であることを区別する。
+最高次束の全冪零性と全純粋条件から正則型・独立共通核型を排除し、任意の48混合係数の問題を四入力へ縮約した。比例型L≠0の残余二族は実二次Poisson変形に延び、三角形／零pureの16次元成分Z_x/y^(△,3)、Z_x/y^(△,4)へ入る。四成分は一般点滑らかで、一般mixed階数3・4とpure零の側により相異なる。これにより比例型を完了したので、L=0の非比例Pと独立共通像を優先する。最高次零の全帰属、最小留数のQ^(3)/Q^(4)の一般横断長3・4は保持し、再探索しない。全体の尽性は未完である。
 
 二重直線の最小境界E10/bE10の全補完、三角形の一般三境界、共点・三重直線型の尽性も残る。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使い、非被約局所構造には実族全体の普遍横断方向と相対二次障害を合わせる。有限体の階数だけから有理数上の上界を推測しない。
 
@@ -30,12 +30,13 @@
 
 | 範囲 | 確定したこと | 参照先 |
 |---|---|---|
-| 全成分の下界と一般局所環 | 84成分。N、N^(4)、N^ham、N^dl、E^tr、E^dlの交換対12成分は一般二重。Q^(3)、Q^(4)の交換対は横断長3・4。残る68成分は一般点滑らか | [原稿案内](papers/README.md)、`cor:product-components` |
+| 全成分の下界と一般局所環 | 88成分。N、N^(4)、N^ham、N^dl、E^tr、E^dlの交換対12成分は一般二重。Q^(3)、Q^(4)の交換対は横断長3・4。残る72成分は一般点滑らか | [原稿案内](papers/README.md)、`cor:product-components` |
 | 全rank2 | 一般rank2の8成分の尽性。全rank2点の既知成分への帰属 | [rank2ノート](notes/product_rank_two.md)、`cor:product-eight-ranktwo-components` |
 | 一方pureが被約既約 | 滑らか・節点・尖点を含め全帰属。Hの全滑らか三次ファイバーとJの構成 | [楕円・Casimirノート](notes/product_elliptic_and_casimir.md)、`thm:product-integral-pure-exhaustive` |
 | 二次曲線＋直線pure | 割線・接線、全モノドロミー・水平残余を含め全帰属 | [二次曲線ノート](notes/product_conic_reduction.md)、`thm:product-conic-line-pure-exhaustive` |
 | 三角形境界 | 全一境界、全定数二境界、S=0またはR=0の全片側アフィン切片を帰属。最小Qの全gradingを含む | [直線境界ノート](notes/product_line_boundaries.md) |
-| 二重直線境界 | 正則冪零正常化、最小共通核・共通像の全補完、零境界かつ最高次零の全Jordan型を帰属。最小留数のC^tr、E^tr/E^dl、Q^(3)/Q^(4)の各交換対は17次元。最高次非零は全必要十分式を確定し、解と帰属を残す | [直線境界ノート](notes/product_line_boundaries.md)、`cor:product-doubleline-zero-affine-exhaustive` |
+| 二重直線境界 | 正則境界、最小共通核・共通像の全補完、最高次零を帰属。全最高次束はK²=L²=KL=LK=0、独立共通核は不存在。比例型L≠0、L=0かつP∈CK、共通像の∂cB=0を全帰属 | [直線境界ノート](notes/product_line_boundaries.md)、`cor:product-doubleline-highest-proportional-exhaustive` |
+| 三角形／零pureの成分 | Z_x/y^(△,3)、Z_x/y^(△,4)は16次元・一般点滑らか・一般rank4。比例最高次の残余ρ、χはその二重直線境界 | [成分の構成](papers/sections/product_triangle_zero_pure_components.tex)、`thm:product-triangle-zero-pure-components` |
 | P0と特殊点 | P0は少なくとも4成分。所定の片側aff1⊕aff1のmixed4を帰属。mixed6の最大放物支持は全てMへ帰属し、Mは因子交換不変。mixed7の跡直交元は非最小冪零。特殊点の局所構造は上記 | [純混合](notes/product_pure_zero.md)・[局所構造](notes/product_local_geometry.md) |
 | 他の次数6模型 | 曲面S6はA7。Fl(3)は被約5成分13,10,8,8,7で全体は非被約。三重積は指定外部版の8成分を監査 | [模型・旗ノート](notes/models_and_flag.md) |
 
@@ -48,7 +49,7 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式まで監査済みで、GIT・量子化は範囲外。未公表他研究の結果を無条件に使わず、必要な版・仮定を模型ノートで確認する。
 
-本版では、最小留数の残る四入力の全帰属と、一般横断長3・4を持つ17次元成分の二つの交換対を証明した。普遍核方向と相対二次障害により、横断環を単一点の接錐ではなく実族に沿う全完備局所環として決定している。三つの数学的主題を独立読解し、四つの新checkerを厳密有理数計算と全パラメーター恒等式で実行した。最高次K,Lを保つ零境界の新入力では、全48混合係数・全10純粋係数で全Jacobi式との符号を含む恒等的一致を確認した。全既存定理・全既存計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
+本版では、最高次束の全冪零性、正則型・独立共通核型の不存在、最小最高次の二つの全帰属範囲、三角形／零pureの四成分を証明した。新しい五つの数学的単位を独立読解し、対応する五checkerを厳密実行した。成分認定は全Jacobi階数68と実族微分16の一致、普遍Jacobi式・混合階数上界、既存全成分との相異性を合わせる。正則型の不存在は全係数の三つの純粋係数と三つの行列成分から−36=0を導く。計算的な有限サンプルだけによる全帰属ではない。全既存定理・全既存計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
 
 検証入口の構文・CLI・import依存・文書リンクの静的監査、組版と数学的検証の詳しい状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
 
