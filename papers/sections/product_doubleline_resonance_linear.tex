@@ -1,0 +1,76 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.46. 最小留数の一次F共鳴枝の全帰属。
+\subsection{一次Pfaffian係数の共鳴枝の全帰属}
+\label{sec:product-doubleline-resonance-linear}
+
+命題\ref{prop:product-doubleline-log-minimal-zero-nu-table}の
+$F=fc$、$T=\tau\ne0$ の枝では $Q=(f-1)c$、$L=0$ である。
+以下で $k=f-1$ と書き、$R=r_0+r_1c$、$W=w_0+w_1c$ を任意に保つ。
+この枝を、前節の定数 $F$ 枝と同じ成分へ帰属させる。
+
+\begin{proposition}[一次$F$・非零$T$の全帰属]
+\label{prop:product-doubleline-resonance-linear-membership}
+七パラメーターの六係数を
+\begin{equation}\label{eq:product-doubleline-resonance-linear-enlarged}
+ \Gamma_{k,\tau,\epsilon,R,W}
+ =\bigl(a+\epsilon a^2,\ 0,\ a,
+    kc+\tau a-\epsilon ac,\ R+aW+\epsilon ad,\ c\bigr)
+\end{equation}
+と置く。全てのパラメーターで大域Poisson構造であり、
+その全域は定理\ref{thm:product-doubleline-resonance-constant-component}の
+$\mathcal Q_x^{(3)}$ に含まれる。
+特に $\epsilon=0$ とすると、$F=fc,T\ne0$ の全枝が同じ成分に属する。
+$R,W$ の零係数や $f=1$ を除く必要はない。
+\end{proposition}
+\begin{proof}
+全Jacobi式への代入により恒等的に零となり、
+全パラメーター係数は八十四次元の大域双ベクトル空間に属する。
+またPfaffianは
+\[
+ \operatorname{Pf}(\Gamma)=a\bigl((k+1)c+\tau a\bigr)
+\]
+であり、$\epsilon$ に依存しない。
+これらは \nolinkurl{check_product_doubleline_resonance_linear.py} が
+特殊化せずに検証する多項式恒等式である。
+
+まず稠密開集合 $k\tau\epsilon r_0\ne0$ 上で帰属を示す。
+次の定数を取る。
+\[
+ \alpha=-\frac{k}{\epsilon},\qquad
+ \lambda=-\frac{\epsilon}{\tau},\qquad
+ \beta=-\frac{\alpha}{r_0},\qquad
+ \rho=\beta\epsilon,\qquad
+ \mu=\frac{\beta w_1}{2},\qquad
+ \eta=\beta w_0+\frac{\mu\tau}{\epsilon}.
+\]
+積の射影座標変換をアフィン表示で
+\begin{equation}\label{eq:product-doubleline-resonance-linear-change}
+ a'=\frac{\alpha}{a},\qquad
+ b'=\frac{\beta b}{a},\qquad
+ c'=\lambda c,\qquad
+ d'=\rho d+\mu c+\eta
+\end{equation}
+とし、双ベクトル全体を $-1/(\beta\epsilon)$ 倍する。
+両射影変換の行列は
+\[
+ \begin{pmatrix}0&1&0\\\alpha&0&0\\0&0&\beta\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1&0&0\\0&\lambda&0\\\eta&\mu&\rho\end{pmatrix}
+\]
+であり、行列式はそれぞれ $-\alpha\beta$、$\lambda\rho$ なので可逆である。
+変換後の六係数は、式\eqref{eq:product-doubleline-resonance-constant-enlarged}の
+$\Lambda_{h,e}$ と一致し、パラメーターは
+\[
+ e=-\frac1k,\qquad
+ h=\frac{r_1+w_1k/(2\epsilon)}{r_0\lambda}
+   =-\frac{\tau(2\epsilon r_1+kw_1)}{2\epsilon^2r_0}
+\]
+となる。ここではPfaffianや支持だけを比較しているのではなく、
+座標変換のJacobi行列による六係数全体の一致を使っている。
+
+七パラメーター空間は既約で、$k\tau\epsilon r_0\ne0$ は稠密である。
+式\eqref{eq:product-doubleline-resonance-linear-enlarged}はその全域で多項式的に定義される。
+従って閉集合 $\mathcal Q_x^{(3)}$ への帰属は全パラメーターへ延びる。
+特に座標変換で割ったパラメーターが零になる場合と $\epsilon=0$ の元の枝を全て含む。
+この密度の議論により、例外係数に対して別の正常化を仮定する必要はない。
+\end{proof}

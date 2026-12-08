@@ -1,0 +1,213 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.46. 共鳴枝の長さ三・平方零横断構造。
+\subsection{最小留数の共鳴と長さ三の横断構造}
+\label{sec:product-doubleline-resonance-constant}
+
+前節の $\nu=0,T\ne0$ の枝に対し、
+一般二重成分とは異なる非被約構造を持つ成分を構成する。
+六係数を $(ab,ac,ad,bc,bd,cd)$ の順に並べ、
+二パラメーター族を
+\begin{equation}\label{eq:product-doubleline-resonance-constant-enlarged}
+ \Lambda_{h,e}
+ =\bigl(a+ea^2,\ 0,\ a,\ 1+c+ac,\ b-d+a(1+hc),\ -c\bigr)
+ \qquad(h,e\in\CC)
+\end{equation}
+と置く。
+
+\begin{theorem}[長さ三の平方零横断構造を持つ二成分]
+\label{thm:product-doubleline-resonance-constant-component}
+$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ とし、
+\[
+ \mathcal Q_x^{(3)}
+ =\overline{(G\times\CC^*)\cdot\{\Lambda_{h,e}:h,e\in\CC\}},
+ \qquad
+ \mathcal Q_y^{(3)}=\operatorname{swap}(\mathcal Q_x^{(3)})
+\]
+と定める。
+全ての $\Lambda_{h,e}$ は大域Poisson構造であり、
+この二つの閉集合は全Poisson概型の被約部分の相異なる十七次元既約成分である。
+一般混合階数は三、一般Poisson階数は四である。
+$\mathcal Q_x^{(3)}$ の一般第一純粋曲線は相異なる共点三直線、
+一般第二純粋曲線は二重直線と別線の和であり、$y$ 側では順序が逆になる。
+
+各成分のある稠密開集合の閉点 $\pi$ では
+\begin{equation}\label{eq:product-doubleline-resonance-constant-local-ring}
+ \widehat{\OO}_{\Pois,\pi}
+ \simeq
+ \CC[[s_1,\ldots,s_{17},z_1,z_2]]/(z_1,z_2)^2.
+\end{equation}
+特に一般横断局所環は長さ三、埋込次元二であり、
+$\CC[z]/(z^3)$ ではない。
+同じ完備局所環の表示は、認証点 $\pi_*:=\Lambda_{3,5}$ とその因子交換そのもので成立する。
+この二成分は前節までに認定した成分のいずれとも異なる。
+\end{theorem}
+
+\begin{proof}[大域性と普遍方程式]
+$E_x=a\partial_a+b\partial_b$ と置くと、混合部分は
+\[
+ E_x\wedge\partial_d
+ +\partial_b\wedge\bigl((1+c)\partial_c-d\partial_d\bigr)
+ +(a\partial_b)\wedge\bigl(c\partial_c+(1+hc)\partial_d\bigr)
+\]
+となる。全て射影平面の大域場であり、純粋係数は三次以下なので大域双ベクトルである。
+四つのJacobi多項式は $\mathbb Q[h,e]$ 上で恒等的に零となる。
+これは \nolinkurl{check_product_doubleline_resonance_constant.py} が、
+八十四基底への展開と合わせて確認する。
+また
+\begin{equation}\label{eq:product-doubleline-resonance-constant-pfaffian}
+ \operatorname{Pf}(\Lambda_{h,e})=a\bigl(1+(1-e)ac\bigr)
+\end{equation}
+なので、全パラメーターで一般Poisson階数は四である。
+表示された混合支持から階数は三以下であり、認証点では三である。
+\end{proof}
+
+\begin{proof}[二つの普遍横断方向と全二次障害]
+八十四基底の順序は、
+定理\ref{thm:product-doubleline-log-minimal-four-components}の証明で固定した順序を用い、
+添字は零から始める。
+$J(h,e)$ を全八十四方向のJacobi微分とする。
+次の有限手順で二つの有理係数の方向 $\delta_1(h,e),\delta_2(h,e)$ を一意に定める。
+
+まず $J(3,5)$ の辞書式最初の独立列を選ぶ。
+次にこの列行列の転置の辞書式最初の独立列を選び、
+元の行添字とする。これにより六十五行六十五列の正則小行列を得る。
+第一方向では第三十八座標、第二方向では第五十六座標を一とし、
+その他の選ばれなかった列の座標を零とする。
+選んだ六十五式を $\mathbb Q(h,e)$ 上で解いて、残りの座標を定める。
+その後、残る方程式も含む全百六十式を確認すると
+\begin{equation}\label{eq:product-doubleline-resonance-constant-universal-kernel}
+ J(h,e)\delta_1(h,e)=J(h,e)\delta_2(h,e)=0
+\end{equation}
+が恒等的に成立する。
+両方向の全分母の最小公倍数は $3h(2e-1)$ であり、認証点で非零である。
+検証器の \texttt{universal\_directions()} は、小行列の選択から
+有理式の構成、全式の確認までを外部入力なしで再計算する。
+
+認証点で各方向の分母を払い、整数座標の最大公約数で割った方向を
+$\epsilon_1,\epsilon_2$ とする。
+$D$ を二つのパラメーター微分・尺度方向・十六群方向の行列とし、
+\[
+ O=\bigl[
+ \operatorname{Jac}(\epsilon_1)\ \bigm|\
+ \operatorname{Jac}(\epsilon_1+\epsilon_2)
+       -\operatorname{Jac}(\epsilon_1)-\operatorname{Jac}(\epsilon_2)
+ \ \bigm|\ \operatorname{Jac}(\epsilon_2)\bigr]
+\]
+と置く。厳密有理数計算および整数小行列式は
+\begin{equation}\label{eq:product-doubleline-resonance-constant-certificates}
+ \begin{array}{c|r|r}
+  \text{行列}&\mathbb Q\text{ 上の階数}&\text{小行列式}\bmod101\\\hline
+  J&65&15\\
+  D&17&50\\
+  {[D\mid\epsilon_1\mid\epsilon_2]}&19&68\\
+  {[J\mid O]}&68&82
+ \end{array}
+\end{equation}
+であり、整数上の $JD=0$、$J\epsilon_i=0$ も成立する。
+検証器の \texttt{--certificates} は全行列の小行列の添字、
+普遍方向の構成に用いた行・列、二つの整数方向を出力する。
+有限体の階数だけから有理数上の上界を推測してはいない。
+
+最後の階数は、二次障害写像
+\[
+ \operatorname{Sym}^2\langle\epsilon_1,\epsilon_2\rangle
+       \longrightarrow\operatorname{coker}J
+\]
+が単射であることを表す。
+すなわち三つの横断二次単項式に対応する障害類は全て独立である。
+\end{proof}
+
+\begin{proof}[全完備局所環と成分性]
+$\operatorname{rank}D=17$ により、群・尺度と二パラメーターから十七個を選び、
+$\pi_*$ を通る形式的滑らか十七次元の実際のPoisson族 $S$ を取る。
+式\eqref{eq:product-doubleline-resonance-constant-universal-kernel}の二つの方向を
+群・尺度で移すと、$S$ に沿って全Jacobi微分の核に属する二つの方向を得る。
+式\eqref{eq:product-doubleline-resonance-constant-certificates}の第三行により、
+両方向は $S$ に横断し、横断商で独立である。
+これらの非消滅条件は認証点の近傍で保たれる。
+
+全Jacobi方程式の線型部の階数は六十五なので、
+形式的陰関数定理で六十五変数を消去すると、全完備局所環は
+\[
+ \CC[[s_1,\ldots,s_{17},z_1,z_2]]/I
+\]
+と書ける。$S$ を $z_1=z_2=0$ とし、その上の二つの横断座標方向を
+普遍方向に一致させる。$S$ が実際のPoisson族であることと、
+両横断方向が $S$ 全体でJacobi微分の核に属することから、
+各残余方程式の横断次数零および一次の項は恒等的に消える。
+従って
+\[
+ I\subset(z_1,z_2)^2
+\]
+である。
+
+消去後の横断二次項は、消去に伴う $J$ の像の補正を除いて
+上記の二次障害写像に一致する。
+その階数が三であるため、三つの残余方程式を選び、
+$z_1^2,z_1z_2,z_2^2$ に関する係数行列が原点で可逆となるようにできる。
+各方程式は既に $(z_1,z_2)^2$ に入るので、この三つの単項式の線型結合として、
+係数を形式的冪級数に取って表せる。
+その係数行列は単元行列式を持つため、逆行列を掛ければ
+$(z_1,z_2)^2\subset I$ を得る。
+よって $I=(z_1,z_2)^2$ となり、
+式\eqref{eq:product-doubleline-resonance-constant-local-ring}が従う。
+これは二次接錐だけの決定ではなく、全完備局所環の決定である。
+
+被約局所環は正則十七次元なので、$\pi_*$ を通る被約既約成分は唯一である。
+$\Lambda$ 族の群掃引閉包は既約で $\pi_*$ を含むから、その成分に含まれる。
+一方、実際の十七次元族 $S$ を含むので次元は十七以上であり、
+この唯一の成分そのものに一致する。
+同じ非零小行列式、分母、二次障害の条件を保つ開集合でも証明が成立する。
+従って長さ三の局所構造は成分の稠密開部分で成立する。
+因子交換側も同様である。
+\end{proof}
+
+\begin{proof}[一般純粋曲線と相異性]
+第一純粋三次式は $x_0x_1(x_0+ex_1)$、第二は $-y_0^2y_1$ である。
+$e\ne0$ なら前者は相異なる共点三直線である。
+第二純粋三次式が零または非被約である条件は閉じているので、
+その条件が左右逆となる二成分は一致しない。
+既出の十七次元成分の一般全局所環は、滑らかまたは一般横断二重である。
+従って長さ三・埋込次元二の横断構造を持つ本節の二成分とは異なる。
+その他の既出成分との相異性は次元による。
+\end{proof}
+
+\begin{proposition}[定数$F$の非零共鳴枝の全帰属]
+\label{prop:product-doubleline-resonance-constant-membership}
+式\eqref{eq:product-doubleline-log-minimal-zero-nu-family}において
+\[
+ Q=u+c,\quad L=-1,\quad F=f,\quad T=\tau(c+u-f),\quad
+ R=r_0+r_1c,\quad W=w_0+w_1c
+\]
+とした全ての構造は $\mathcal Q_x^{(3)}$ に属する。
+特に命題\ref{prop:product-doubleline-log-minimal-zero-nu-table}の
+$F=f\ne0,T\ne0$ の枝全体を帰属させる。
+\end{proposition}
+\begin{proof}
+表示は七パラメーターの多項式Poisson族である。
+まず稠密開集合
+\[
+ f\tau\omega\ne0,\qquad \omega=w_0+w_1(f-u)
+\]
+で同定を行う。$z=c+u-f$、$r=r_0+r_1(f-u)$ と置き、
+\[
+ \beta=\tau/\omega,\qquad
+ \mu=-\beta r_1/2,\qquad
+ \eta=-\beta r-\mu f
+\]
+とする。定数の両射影変換
+\begin{equation}\label{eq:product-doubleline-resonance-constant-normalization}
+ a'=\tau a,\quad b'=\beta b,\quad
+ c'=z/f,\quad d'=\beta d+\mu z+\eta
+\end{equation}
+と全体尺度 $1/\beta$ により、六係数は正確に
+\[
+ \Lambda_{h,0},\qquad h=\frac{f(w_1-\tau r_1/2)}{\omega}
+\]
+となる。対応する三行三列行列の行列式は、sourceで $\tau\beta$、
+targetで $\beta/f$ であり、この開集合では共に非零である。
+逆座標を代入した六係数の恒等式は同検証器が全パラメーターで確認する。
+よって稠密開集合は $\mathcal Q_x^{(3)}$ に属する。
+元の七次元パラメーター空間は既約であり、同成分は閉じているので、
+残る全ての零係数・共鳴値も含めて同じ帰属が成立する。
+\end{proof}

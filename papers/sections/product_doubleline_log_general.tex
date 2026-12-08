@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.45. 零境界の全Jordan還元と非最小二型の帰属。
+% 2026-12-08 / v0.46. 零境界の全Jordan還元と非最小二型の帰属。
 \subsection{零境界の非半単純留数と最小冪零型への還元}
 \label{sec:product-doubleline-log-general}
 
@@ -9,7 +9,9 @@
 定理\ref{thm:product-doubleline-log-all-semisimple}で帰属済みである。
 本節では非半単純留数の全Jordan型について必要十分式を求め、
 非零半単純部を持つ型および正則冪零型の全閉点を既知成分へ帰属させる。
-最小冪零型を全係数の方程式へ還元し、後二節で非零横断係数と $\nu=0,T=0$ の全帰属を証明する。
+最小冪零型を全係数の方程式へ還元する。後続の各節で非零横断係数、
+$\nu=0,T=0$、および非零 $T$ の全共鳴方向を処理し、
+系\ref{cor:product-doubleline-zero-affine-exhaustive}でこのアフィン切片の全帰属を得る。
 
 行列 $M\in\mathfrak{sl}_3$ の射影場を $v_M$ と書く。
 本稿の規約では $[v_M,v_N]=-v_{[M,N]}$ である。
@@ -351,14 +353,16 @@ $\langle a\partial_a,\partial_b,a\partial_b\rangle$ に属する。
 次に $t_0=0$ が従う。従って $T=0$ である。
 \end{proof}
 
-\paragraph{残る範囲と検証状態.}
-以上により、零境界かつ $M_6=M_7=0$ の未帰属点は、
-最小冪零型の式\eqref{eq:product-doubleline-log-minimal-equations}へ限定される。
-特に残る候補は、$\nu\ne0$ の七パラメーター表示、または
-$\nu=0$ で $B+Q$ の二変数三次式が非被約あるいは零となる範囲にある。
-ここから既帰属の階数二範囲および上の $\mathcal N_y^{\mathrm{dl}}$ 範囲を除いてよい。
-この残部の全帰属、新成分の不存在、固定切片の被約性は本節では主張しない。
-また、$M_6$ または $M_7$ が非零の零境界は本節の対象外である。
+\paragraph{帰属証明の分担と検証状態.}
+本節の還元により、零境界かつ $M_6=M_7=0$ の帰属証明は、
+最小冪零型の式\eqref{eq:product-doubleline-log-minimal-equations}へ帰着する。
+$\nu\ne0$ の七パラメーター表示、および
+$\nu=0$ で $B+Q$ の二変数三次式が非被約あるいは零となる範囲を、
+後続の各節で全係数を保持して処理する。
+総括の系\ref{cor:product-doubleline-zero-affine-exhaustive}は全閉点の帰属を与えるが、
+固定切片の被約性を主張するものではない。
+$M_6$ または $M_7$ が非零の零境界については、
+命題\ref{prop:product-doubleline-zero-full-equations}の必要十分式からの全帰属が残る。
 
 \nolinkurl{check_product_doubleline_log_general.py} は
 全Jacobi恒等式、各線型核の全次元と基底、各型の残余イデアル、

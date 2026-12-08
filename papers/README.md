@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-08 / v0.45。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-08 / v0.46。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 目的に応じた読む順
 
@@ -8,13 +8,13 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 
 | 目的 | 最初に読む箇所 | 証明へ進む入口 |
 |---|---|---|
-| 研究全体の到達点と未完部分 | 主原稿の `sec:introduction-results`、`sec:open` | [認定済み成分の総括](chapters/product_components.tex)、`cor:product-components`。八十成分の認定と全体の尽性は区別する |
+| 研究全体の到達点と未完部分 | 主原稿の `sec:introduction-results`、`sec:open` | [認定済み成分の総括](chapters/product_components.tex)、`cor:product-components`。八十四成分の認定と全体の尽性は区別する |
 | 大域方程式と成分性の認定 | 主原稿の `sec:product` | [SNC・混合支持・一般二重成分](chapters/product_supports.tex)、[共鳴・Casimir](chapters/product_resonance.tex) |
 | 階数二構造・接葉層・ネット | [階数二の還元とネット](chapters/product_ranktwo.tex) | [階数二の尽性と被約既約純粋型](chapters/product_integral_pure.tex)、`cor:product-eight-ranktwo-components` |
 | 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | `cor:product-puremixed-three-membership`、`thm:product-puremixed-one-sided-affine-support`、`thm:product-puremixed-parabolic-membership`。片側最大放物mixed6を全帰属し、両側非Lie・mixed7の残部を区別する |
 | 二次曲線と直線を持つ純粋型 | [成分と対数接続](chapters/product_conic_components.tex) | [モノドロミー還元](chapters/product_monodromy.tex)から下表の残余型別の節へ進み、[尽性の総括](sections/product_conic_exhaustiveness.tex)の `thm:product-conic-line-pure-exhaustive` に戻る |
-| 三角形・二重直線の残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線境界](chapters/product_doubleline_boundaries.tex) | 三角形の全片側切片は `cor:product-triangle-one-affine-exhaustive`。最小留数のν≠0とν=0,T=0は全帰属済み。`prop:product-doubleline-log-minimal-zero-nu-table` のT≠0四入力へ進む |
-| 一般二重構造と特殊点の局所環 | [一般二重成分](chapters/product_supports.tex) | [局所構造の入口](#局所構造を読む入口)を参照。接錐の上界・実枝・被約完備環・全局所環を区別する |
+| 三角形・二重直線の残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線境界](chapters/product_doubleline_boundaries.tex) | 三角形の全片側切片は `cor:product-triangle-one-affine-exhaustive`。零境界かつ最高次零は `cor:product-doubleline-zero-affine-exhaustive` で全帰属済み。[最高次を保つ全式](sections/product_doubleline_zero_boundary.tex)の `prop:product-doubleline-zero-full-equations` へ進む |
+| 一般非被約構造と特殊点の局所環 | [一般二重成分](chapters/product_supports.tex)、[長3](sections/product_doubleline_resonance_constant.tex)・[長4](sections/product_doubleline_resonance_zero.tex)の成分 | [局所構造の入口](#局所構造を読む入口)を参照。普遍核・相対二次障害から全局所環を決める。接錐の上界・実枝・被約完備環と区別する |
 | 楕円曲線・相対モジュライ | [三次形式上の行列式構成](chapters/product_elliptic.tex) | `thm:product-determinantal-chart`、[三次接続と特異純粋曲線](chapters/product_integral_pure.tex) |
 | 曲面切断と旗三様体 | 主原稿の `sec:cube`、[旗の幾何と延長](chapters/flag_geometry.tex) | [成分構成](chapters/flag_components.tex) → [全五成分の尽性](chapters/flag_exhaustiveness.tex) → [非被約構造](chapters/flag_scheme.tex) |
 | 先行研究と適用仮定 | [先行研究の比較](sections/introduction_literature.tex) | [references.bib](references.bib)。定理番号・適用しない仮定・新規性の未確認点を保持する |
@@ -39,7 +39,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 自明型の二重水平線 | [product_trivial_double.tex](chapters/product_trivial_double.tex) | 完全微分、全整数共鳴、定数行・両一次行 |
 | 接線付き二次残余・純粋型の尽性 | [product_tangent_residual.tex](chapters/product_tangent_residual.tex) | 二次形式の次数・付値別分類、[全二次曲線型の総括](sections/product_conic_exhaustiveness.tex) |
 | 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む片側アフィン全切片 |
-| 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 正則冪零、最小共通核・共通像の全補完、Ξ0、零境界の全Jordan還元、最小留数の六新成分とT≠0の有限入力 |
+| 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 正則冪零、最小共通核・共通像の全補完、Ξ0、零境界かつ最高次零の全帰属。最小留数のC^tr・E^tr/E^dl・Q^(3)/Q^(4)成分、最高次K,Lを保つ全必要十分式 |
 | 成分の一覧と相異性 | [product_components.tex](chapters/product_components.tex) | [成分表と相異性の証明](sections/product_component_catalogue.tex)、`cor:product-components` |
 | 旗の幾何・延長 | [flag_geometry.tex](chapters/flag_geometry.tex) | Cartan構造、断面空間、滑らかな曲面切断への延長 |
 | 旗の成分構成 | [flag_components.tex](chapters/flag_components.tex) | Gaussian低階数支持、放物型、正則冪零affine型 |
@@ -54,6 +54,8 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | N^ham一般点・19次元二重構造 | `thm:product-concurrent-hamiltonian-components` | [Hamilton場の構成](sections/product_concurrent_hamiltonian.tex) |
 | N^dl一般点・17次元二重構造 | `thm:product-doubleline-hamiltonian-components` | [二重直線の構成](sections/product_doubleline_hamiltonian.tex) |
 | E^tr/E^dl一般点・17次元二重構造 | `thm:product-doubleline-log-minimal-four-components` | [最小留数の重根Pfaffian](sections/product_doubleline_log_minimal.tex) |
+| Q^(3)一般点・17次元、横断環 `C[[z,w]]/(z,w)^2` | `thm:product-doubleline-resonance-constant-component` | [定数Fの共鳴と長3の平方零構造](sections/product_doubleline_resonance_constant.tex) |
+| Q^(4)一般点・17次元、横断環 `C[[z,w]]/(z^2,w^2)` | `thm:product-doubleline-resonance-zero-components` | [零Fの共鳴と長4の完全交叉](sections/product_doubleline_resonance_zero.tex) |
 | N^(4)一般点・15次元二重構造 | `thm:product-rankfour-double-components` | [定数接線の零付値型](sections/product_trivial_tangent_constant_line_zero.tex) |
 | 一般SS点 | `thm:product-puremixed-ss-components` | [SS型の二枝](sections/product_puremixed_ss.tex) |
 | ω_(1/2), ω_1 | `thm:product-triangle-minimal-nodes` | [最小境界の通常交叉](sections/product_triangle_resonant_crossings.tex) |
@@ -61,6 +63,8 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | Ξ0 | `thm:product-doubleline-image-local-bound`、`cor:product-image-borel-two-branches` | [局所次元と二形式枝](sections/product_doubleline_image_local.tex)、[大域成分への帰属](sections/product_doubleline_image_final.tex) |
 | 非対数J2接線点 | `thm:product-unipotent-tacnode` | [二次の接触](sections/product_unipotent_lines.tex) |
 | 双対Casimir点 | `prop:product-casimir-obstruction` | [二次・三次障害](sections/product_resonance_casimir.tex)。全局所環の分解は未完 |
+
+Q^(3)、Q^(4)の上添字は一般横断環の長さを表す。[一次Fの全帰属](sections/product_doubleline_resonance_linear.tex)も含め、最小留数のT≠0の四入力は全て帰属済みである。各成分への境界点の帰属から、その点自身の全局所環を一般横断環と同一視しない。
 
 ## 組版・検算
 
@@ -78,6 +82,6 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-v0.45はLuaLaTeXで463頁に組版し、節・小節の182項目を持つ目次とPDFしおりを生成した。概要、最大放物支持の定理、最小留数から得る四つの一般二重成分の証明・検証表、および成分総覧の頁を表示確認した。未定義参照・引用、欠字、はみ出し、重複ラベルはない。既存の旧字体命令 `\rm` に関するクラス警告は1件残る。
+2026-12-08、v0.46をLuaLaTeX・BibTeX・latexmkで全体組版し、474ページのPDFとSyncTeXを生成した。表示対象の目次とPDFしおりは二階層186項目。147個のTeXソース、1128ラベル、24引用キーについて、input欠落・参照切れ・ラベル重複・未定義引用がないことを確認した。最終ログのoverfull/underfull boxもない。概要・主結果・追加した共鳴と零境界の各節・成分表をPopplerで画像化し、日本語、数式、表、改ページを表示確認した。
 
-全143入力ソースがSyncTeXに記録され、1095ラベルと全引用・入力リンクを静的に照合した。VS CodeのUI操作は行っていない。三つの新主題は独立の証明読解と厳密計算を実行したが、全既存定理・全コードの再検証ではない。確認範囲と再現コマンドは[計算案内](../computations/README.md)に記す。
+三つの新しい数学的主題は独立の証明読解を行い、四つの新checkerを厳密実行した。普遍核・相対二次障害、全四入力の帰属、最高次を保つ全Jacobi式との符号を含む一致を確認した。全既存定理・全コードの一括再検証や形式証明ではない。VS CodeのUI操作は行っていない。確認範囲と再現コマンドは[計算案内](../computations/README.md)に記す。

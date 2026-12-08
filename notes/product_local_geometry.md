@@ -1,6 +1,6 @@
 # 四次元積：局所概型・交叉・特殊な代表
 
-2026-12-08 / v0.45。実Poisson変形、真の初期方程式、一般二重構造の証明入力を整理する。
+2026-12-08 / v0.46。実Poisson変形、真の初期方程式、一般非被約構造の証明入力を整理する。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -14,12 +14,40 @@
 | ω0 | 全被約三枝、交叉、全局所イデアルの有理表示、非零平方零元 | 全準素分解と冪零層全体 |
 | 双対Casimir | 全二次障害零、非零三次障害、K_vee/H_x/H_yを通る | 全局所環と全通過成分 |
 | N、N^ham、N^dl、N^(4)、E^tr、E^dl | 一般横断二重構造と普遍横断方向 | 各特殊点の全交叉。単一点の障害だけで一般非被約性を結論しない |
+| Q_x^(3)、Q_y^(3) | 一般横断長さ三、平方零極大イデアル・埋込次元二、非Gorenstein | 元の共鳴切片やε=0境界自身の全局所環 |
+| Q_x^(4)、Q_y^(4) | 一般横断長さ四、二つの平方による完全交叉・Gorenstein | 元の定数T切片やε=0境界自身の全局所環 |
 
 以下では代表点、普遍横断式、実族、反例として使える支持条件を保持する。成分の構成と証明全文はリンク先の原稿を正本とする。
 
+<a id="resonance-length-three-four"></a>
+
+## 二方向の横断変形と長さ三・四の一般局所環
+
+最小留数のν=0,T≠0から得るQ^(3)、Q^(4)の交換対四成分は、いずれも17次元・一般mixed3・一般rank4である。x側の一般pureは被約共点三直線／二重直線＋別線で、y側では逆になる。族・全四入力の帰属は[最小留数ノート](product_line_boundaries.md#doubleline-minimal-residue)。認定済み84成分のうち、一般滑らかな成分は68、一般二重は12、長さ三と四は各2であり、17次元成分は27ある。全成分表は主原稿を正本とする。
+
+S=C[[s1,…,s17]]として、一般点の全完備局所環は次の通りである。
+
+| 成分 | 全完備局所環 | 横断環のHilbert関数 | 代数的性質 |
+|---|---|---|---|
+| Q_x^(3)、Q_y^(3) | S[[z,w]]/(z,w)² | (1,2) | Cohen–Macaulay、非Gorenstein、非局所完全交叉 |
+| Q_x^(4)、Q_y^(4) | S[[z,w]]/(z²,w²) | (1,2,1) | Cohen–Macaulay、Gorenstein、余次元二の局所完全交叉 |
+
+前者はS上で基底1,z,wを持ち、横断環のsocleが〈z,w〉の二次元となる。後者は基底1,z,w,zwを持ち、socleは〈zw〉の一次元である。従って長さの違いだけでなく、一般局所環のGorenstein性と完全交叉性も異なる。長さ三を一変数のC[z]/(z³)と同一視しない。
+
+証明の共通入口は、実際の17次元族Sに沿う二つの普遍横断核方向と全Jacobi微分である。認証点における階数・小行列式は次の通り。
+
+| 成分 | 認証点 | rank(J,D,[D,δ0,δ1],[J,二次障害]) | 対応する小行列式 mod101 |
+|---|---|---|---|
+| Q_x^(3) | Λ_(h,e)の(h,e)=(3,5) | 65,17,19,68 | 15,50,68,82 |
+| Q_x^(4) | ψ_(v,ε)の(v,ε)=(3,1) | 65,17,19,67 | 18,77,81,5 |
+
+長さ三では普遍横断核からI⊂(z,w)²を得て、三つの独立な二次障害により逆包含を証明する。長さ四では、二次障害の像が族S全体で正確に二次元であることを確認し、二次部分を(z²+αzw,w²)にする。これが全三次単項式を含むことと相対Nakayamaから高次・追加方程式を除き、z'=z+αw/2で(z'²,w²)を得る。一点だけの二次階数から、s_i zwのような追加関係がないとは結論できない。
+
+十分な証明、普遍方向の完全な指定、分母、整数方向は[長さ三の原稿](../papers/sections/product_doubleline_resonance_constant.tex)の `thm:product-doubleline-resonance-constant-component` と[長さ四の原稿](../papers/sections/product_doubleline_resonance_zero.tex)の `thm:product-doubleline-resonance-zero-components` を参照する。再現は `check_product_doubleline_resonance_constant.py --certificates` と `check_product_doubleline_resonance_zero.py --certificates`。両認証点そのものでも表示した全完備局所環が成立するが、帰属を証明した元のε=0切片の全点へ同じ局所環を移してはいない。
+
 ## 最小留数の重根Pfaffianと四つの十七次元一般二重成分
 
-E_x^tr、E_x^dlと交換の四成分は17次元・一般mixed3・一般rank4で、一般全完備局所環はC[[s1,…,s17,z]]/(z²)である。元の全族と次に解く切片は[最小留数ノート](product_line_boundaries.md#doubleline-minimal-residue)、十分な証明と普遍横断方向は[原稿](../papers/sections/product_doubleline_log_minimal.tex)の thm:product-doubleline-log-minimal-four-components に置く。
+E_x^tr、E_x^dlと交換の四成分は17次元・一般mixed3・一般rank4で、一般全完備局所環はC[[s1,…,s17,z]]/(z²)である。元の全族と関連する全帰属切片は[最小留数ノート](product_line_boundaries.md#doubleline-minimal-residue)、十分な証明と普遍横断方向は[原稿](../papers/sections/product_doubleline_log_minimal.tex)の thm:product-doubleline-log-minimal-four-components に置く。
 
 認証用の2パラメーター族は、trでは(a,0,a,uc+vc²,(2u+vc)(d−b)+ac,2c³−uc−vc²)、dlでは(a,0,a,kc(c−1),1+k(c−1)(d−b)+ac,c(c−1)(fc−k))。認証点はそれぞれ(u,v)=(2,1)、(f,k)=(2,3)。両方で全J66、群・尺度・実族D17、普遍横断δ付加18、二次障害付加67となる。mod101小行列式はtrが72/51/4/47、dlが68/38/52/19。
 
@@ -80,7 +108,7 @@ f=b−a²とし、pureをA=f、B=c²/2−4kd、混合場を u=(c/2+2ka, ac+3d/2+
 
 Pfaffianは(3/2)(ac+d+2kb)²で、同次式は(3/2)x0 y0(x1 y1+x0 y2+2kx2 y0)²となる。k≠0で双一次因子は滑らか。両pureは二次曲線＋接線、一般混合rankは6である。単純固有値への射影は P=(1,−4ka,4ka²−2kb)^t(1,0,0)、原始行はℓ=(1,0,0)、m=(2kb,a,1)、相対指数r=3/2である。射影は非定数で次数二となり、定数射影の分類では検出できない。
 
-ξ_1における全Jacobi微分69と実際のG軌道微分15の相補小行列式はmod101で33/80、整数上でJD=0である。これにより全概型で滑らかな十五次元点と成分性を認定する。次元十六以上の七十七成分とは次元で、十五次元のN_x^(4),N_y^(4)とは一般mixed6対4で区別する。混合rank6は係数行列全体をQQ上でも確認した。原稿は product_order_two_linear_double.tex、再現は `check_product_order_two_linear_double.py --certificates`。成分の追加と全体の尽性は別である。
+ξ_1における全Jacobi微分69と実際のG軌道微分15の相補小行列式はmod101で33/80、整数上でJD=0である。これにより全概型で滑らかな十五次元点と成分性を認定する。次元十六以上の八十一成分とは次元で、十五次元のN_x^(4),N_y^(4)とは一般mixed6対4で区別する。混合rank6は係数行列全体をQQ上でも確認した。原稿は product_order_two_linear_double.tex、再現は `check_product_order_two_linear_double.py --certificates`。成分の追加と全体の尽性は別である。
 
 P²×P²の標準アフィン開集合上のξ_1について、A=a,F=b−a²,T=c+4a,H=ac+d+2bが多項式座標系であり、括弧は{A,F}=F,{A,T}=T/2,{A,H}=3H/2,{F,T}=H、残り二つは零となる。三次元Heisenberg代数に重み1,1/2,3/2の導分を加えた四次元可解Lie代数の双対である。H≠0は一つのシンプレクティック葉、H=0のrank零部分概型は被約直線F=T=H=0。rank2葉の第一積分はT≠0でF/T²である（prop:product-double-flag-linear-model）。この多項式同型は因子ごとの射影同型ではないため、固定コンパクト化の成分分類を別の問題に置き換えない。Lie–Poisson一般構成はPym2018 Remark3.7で確認し、この具体的コンパクト化・成分認定との関係を区別する。
 
@@ -147,7 +175,7 @@ N_xは点pの可換U_p、U_p不変二変数三次形式4次元、U_p⊗sl3の16�
 
 二次障害の4錐のうち、Gamma2のD≠0部分は実際の三次初項D(z0−z6),D(z1−z8)で除かれる。残るGamma0/Gamma1/Gamma3は全点が実Poisson族へ持ち上がり、任意の素イデアルによる商の分数体での全場合分けと、最後の単元行列式−2(u−1)(u+v−2)から、被約完備環は滑らか13変数×三錐の和と決定される。三枝はO_y^△（16次元）、F3（17次元）、B^△（17次元）へ正確に対応する。横断局所型は順にA3、3×2階数一錐、2×2行列式錐×A1。被約成分の二者交叉は次元15,13,16、三重交叉は13で、16次元の交叉だけ行列式錐の特異点を持つ。
 
-全局所環にはD≠0,D²=0が成立する。恒等式2D²=D(D−E)+sD(alpha−u)−rD(beta−v)が平方零性を与え、二次障害錐Gamma2上の点が全二次障害を消す一方D=−1となることが非零性を与える。これは通過三成分の一般点での滑らかさと両立する特殊な非被約性であり、一般横断二重の十二成分とは別の特殊点現象である。形式的切片と準素分解を混同しない。全準素分解・冪零層全体は未決。全証明、補正行列、実族、交叉は [全三枝と平方零元](../papers/sections/product_triangle_zero_lifting.tex)、二次入力は [二次障害](../papers/sections/product_triangle_zero_obstruction.tex)。再現は check_product_triangle_zero_lifting.py。
+全局所環にはD≠0,D²=0が成立する。恒等式2D²=D(D−E)+sD(alpha−u)−rD(beta−v)が平方零性を与え、二次障害錐Gamma2上の点が全二次障害を消す一方D=−1となることが非零性を与える。これは通過三成分の一般点での滑らかさと両立する特殊な非被約性であり、一般横断二重・長さ三・長さ四の成分の一般構造とは別の特殊点現象である。形式的切片と準素分解を混同しない。全準素分解・冪零層全体は未決。全証明、補正行列、実族、交叉は [全三枝と平方零元](../papers/sections/product_triangle_zero_lifting.tex)、二次入力は [二次障害](../papers/sections/product_triangle_zero_obstruction.tex)。再現は check_product_triangle_zero_lifting.py。
 
 <a id="xi0"></a>
 

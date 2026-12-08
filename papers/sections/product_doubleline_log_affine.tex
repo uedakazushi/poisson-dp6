@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.44. 零境界の正則半単純アフィン切片。
+% 2026-12-08 / v0.46. 零境界の正則半単純アフィン切片。
 \subsection{零境界における正則半単純アフィン切片}
 \label{sec:product-doubleline-log-affine}
 
@@ -84,14 +84,16 @@ $\pi_\varepsilon\in\mathcal S\cup\mathcal Z_{TT}\cup\mathcal Z_{TC}$ を得る�
 この議論から落ちない。
 \end{proof}
 
-\begin{remark}[残る零境界]
+\begin{remark}[零境界の帰属範囲]
 この定理は、最高次係数が零で留数が正則半単純である全切片の帰属である。
 定理\ref{thm:product-doubleline-log-all-semisimple}は、零を含む全半単純な $D$ へこれを拡張する。
 定理\ref{thm:product-doubleline-log-mixed-Jordan}と
 定理\ref{thm:product-doubleline-log-regular-nilpotent}で、非零半単純部を持つ非半単純留数と
-正則冪零留数も全帰属する。最高次零で残る範囲は
-命題\ref{prop:product-doubleline-log-minimal-equations}の最小冪零型へ還元される。
-$M_6,M_7$ の少なくとも一方が非零となる零境界は別に残る。
+正則冪零留数も全帰属する。最小冪零型は
+命題\ref{prop:product-doubleline-log-minimal-equations}の必要十分式と後続の共鳴解析により処理し、
+系\ref{cor:product-doubleline-zero-affine-exhaustive}で最高次零の全閉点を帰属させる。
+$M_6,M_7$ の少なくとも一方が非零となる零境界は、
+命題\ref{prop:product-doubleline-zero-full-equations}に必要十分式を与えるが、全帰属は残る。
 \nolinkurl{check_product_doubleline_log_affine.py}は、
 全十係数 $B$ に対するJacobi表示、剪断、実際の三角形への変形を
 有理係数の多項式恒等式として検証する。

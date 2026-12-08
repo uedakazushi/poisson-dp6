@@ -1,12 +1,12 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-08 / v0.45。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-08 / v0.46。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本書と [AGENTS.md](AGENTS.md) を読み、下表から今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と現在地
 
 **最優先目標は、複素数上の P²×P² の Poisson 概型の被約既約成分の完全分類。** 各成分の構成・次元・一般点の局所構造・相異性と、既知成分の和が全閉点を覆う尽性を証明する。自己同型商、量子化、全ての特殊点の局所環は、主分類への寄与に応じて扱う。滑らかな次数6模型を対象とし、特異・錐型は現段階の対象外。
 
-認定済み成分は **少なくとも80**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は72。12成分は一般横断二重、他の68成分は一般点で滑らかである。80を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
+認定済み成分は **少なくとも84**。一般Poisson階数2の成分は正確に8、認定済みの一般階数4成分は76。一般点で滑らかな成分は68、一般横断二重は12、横断長3と長4は各2成分である。17次元の成分は27。84を総数の予想として固定しない。全rank≤2点の帰属、rank≤2閉部分概型そのものの成分・冪零構造、両pureを零に固定した部分概型P0の成分数は別の主張である。
 
 未知成分があれば一般rank4・非SNCで、両純粋三次式は各々「零または三一次式の積（重複可）」となる範囲に限られる。全rank2、被約既約pure、二次曲線＋直線pureは帰属済み。これを使って探索範囲を絞る。
 
@@ -14,11 +14,13 @@
 
 | 優先 | 入力・最初の作業 | 達成基準と再開先 |
 |---|---|---|
-| 1 | 二重直線の最小留数D=∂d：ν=0、T≠0の低次数共鳴枝から始める。F=fc、F=f、F=0の明示式を保ち、R,Wは任意一次式のまま扱う | 最高次零の零境界残部を尽くす。ν≠0とν=0,T=0は全帰属済み。[有限入力](notes/product_line_boundaries.md#doubleline-minimal-residue)、原稿 `prop:product-doubleline-log-minimal-zero-nu-table` |
+| 1 | 二重直線の零境界で最高次K=M6,L=M7を保つ。全48混合係数・全10純粋係数の六行列式と六純粋適合式から、(K,L)≠(0,0)を解く。まず[K,P]=0と[D,L]+[L,H]=0を使って支持を絞り、[K,L]=0は仮定しない | 最高次非零の零境界を既知成分へ帰属させるか、新成分を認定する。最高次零の全Jordan型は全帰属済み。[全入力](papers/sections/product_doubleline_zero_boundary.tex)、`prop:product-doubleline-zero-full-equations` |
 | 2 | 三角形のR,S同時非零：無限遠が対数的な六行列・六三次式で、P=Q=0も保持し、R,Sの比例・独立可換・非可換を分ける | 全係数解を既知成分へ帰属させるか、実族と全Jacobi微分で新成分を認定する。片側が零の全切片は再探索しない。[具体入力](notes/product_line_boundaries.md#triangle-next)、原稿 `cor:product-triangle-one-affine-exhaustive` |
 | 3 | P0の一般支持：mixed6では両側の括弧像が全sl3となる非Lie型を扱う。mixed7では最小冪零以外の跡直交元をJordan型で分ける | 最大放物支持を持つ全mixed6はMへ帰属済み。余次元一障害と外積核で残る支持対を絞る。mixed4/5の残部も保持する。[純混合ノート](notes/product_pure_zero.md#general-support)、原稿 `thm:product-puremixed-parabolic-membership` |
 
-最小留数の非零横断係数とT=0の全域から六つの十七次元成分を得たため、残るT≠0の有限共鳴表を優先する。この表の全閉点表示と全成分への帰属は区別し、次は実変形または全Jacobi微分で帰属を決める。二重直線の最高次非零・最小境界E10/bE10、三角形の一般三境界、共点・三重直線型の尽性は、この有限入力から広げる。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使い、一般二重構造には普遍横断方向と非零二次障害を合わせる。有限体の階数だけから有理数上の上界を推測しない。
+最小留数のν=0,T≠0の四入力を全て帰属させ、零境界かつ最高次零の全閉点の帰属を完了したため、最高次を保つ全方程式を優先する。非零Fの二入力はQ^(3)、F=0でT定数はQ^(4)、F=0でT非定数は交換側のE^dlへ属する。Q^(3)とQ^(4)の一般横断環は、それぞれ `C[[z,w]]/(z,w)^2` と `C[[z,w]]/(z^2,w^2)` であり、埋込み次元二の異なる非被約構造である。零境界の全方程式が必要十分であることと、最高次非零の解・成分帰属が未完であることを区別する。
+
+二重直線の最小境界E10/bE10の全補完、三角形の一般三境界、共点・三重直線型の尽性も残る。各入力では零係数・共鳴値・純粋係数比を保持する。成分認定には実族の幾何・全Jacobi微分・相異性を使い、非被約局所構造には実族全体の普遍横断方向と相対二次障害を合わせる。有限体の階数だけから有理数上の上界を推測しない。
 
 局所環は分類を助ける特殊点から調べる。ω0の全三枝・被約完備環・非零平方零元、Ξ0の局所次元17・同じB^△上の少なくとも二形式枝は確定済み。ω0の全準素分解、Ξ0の残る枝と冪零層、Casimir全局所環は未完。Ξ0の接錐上界の残余平面・直線は実枝として数えない。[局所構造ノート](notes/product_local_geometry.md) を参照する。
 
@@ -28,12 +30,12 @@
 
 | 範囲 | 確定したこと | 参照先 |
 |---|---|---|
-| 全成分の下界と一般局所環 | 80成分。N、N^(4)、N^ham、N^dl、E^tr、E^dlの交換対12成分は一般二重。他の68成分は一般点滑らか | [原稿案内](papers/README.md)、`cor:product-components` |
+| 全成分の下界と一般局所環 | 84成分。N、N^(4)、N^ham、N^dl、E^tr、E^dlの交換対12成分は一般二重。Q^(3)、Q^(4)の交換対は横断長3・4。残る68成分は一般点滑らか | [原稿案内](papers/README.md)、`cor:product-components` |
 | 全rank2 | 一般rank2の8成分の尽性。全rank2点の既知成分への帰属 | [rank2ノート](notes/product_rank_two.md)、`cor:product-eight-ranktwo-components` |
 | 一方pureが被約既約 | 滑らか・節点・尖点を含め全帰属。Hの全滑らか三次ファイバーとJの構成 | [楕円・Casimirノート](notes/product_elliptic_and_casimir.md)、`thm:product-integral-pure-exhaustive` |
 | 二次曲線＋直線pure | 割線・接線、全モノドロミー・水平残余を含め全帰属 | [二次曲線ノート](notes/product_conic_reduction.md)、`thm:product-conic-line-pure-exhaustive` |
 | 三角形境界 | 全一境界、全定数二境界、S=0またはR=0の全片側アフィン切片を帰属。最小Qの全gradingを含む | [直線境界ノート](notes/product_line_boundaries.md) |
-| 二重直線境界 | 正則冪零正常化、最小共通核・共通像の全補完を帰属。最高次零の零境界は最小留数ν=0,T≠0へ絞る。C^tr交換対は滑らか17次元、E^tr/E^dl交換対は一般二重17次元 | [直線境界ノート](notes/product_line_boundaries.md) |
+| 二重直線境界 | 正則冪零正常化、最小共通核・共通像の全補完、零境界かつ最高次零の全Jordan型を帰属。最小留数のC^tr、E^tr/E^dl、Q^(3)/Q^(4)の各交換対は17次元。最高次非零は全必要十分式を確定し、解と帰属を残す | [直線境界ノート](notes/product_line_boundaries.md)、`cor:product-doubleline-zero-affine-exhaustive` |
 | P0と特殊点 | P0は少なくとも4成分。所定の片側aff1⊕aff1のmixed4を帰属。mixed6の最大放物支持は全てMへ帰属し、Mは因子交換不変。mixed7の跡直交元は非最小冪零。特殊点の局所構造は上記 | [純混合](notes/product_pure_zero.md)・[局所構造](notes/product_local_geometry.md) |
 | 他の次数6模型 | 曲面S6はA7。Fl(3)は被約5成分13,10,8,8,7で全体は非被約。三重積は指定外部版の8成分を監査 | [模型・旗ノート](notes/models_and_flag.md) |
 
@@ -46,9 +48,9 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式まで監査済みで、GIT・量子化は範囲外。未公表他研究の結果を無条件に使わず、必要な版・仮定を模型ノートで確認する。
 
-本版では、最小留数の全ν≠0族をC_x^trへ帰属させ、その交換を含む二つの滑らかな17次元成分を認定した。ν=0,T=0では全五正常形を帰属し、分離Pfaffianの重根型から四つの一般横断二重17次元成分を認定した。単一点の障害に加え、稠密な実族全体の普遍横断一次方向を用いている。純混合の片側最大放物支持は、全48係数・既約核束・Mへの実Poisson一次族により全帰属した。三checkerの厳密有理数計算と全パラメーター恒等式を再実行し、担当を分けて証明を独立読解した。全既存定理・全既存計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
+本版では、最小留数の残る四入力の全帰属と、一般横断長3・4を持つ17次元成分の二つの交換対を証明した。普遍核方向と相対二次障害により、横断環を単一点の接錐ではなく実族に沿う全完備局所環として決定している。三つの数学的主題を独立読解し、四つの新checkerを厳密有理数計算と全パラメーター恒等式で実行した。最高次K,Lを保つ零境界の新入力では、全48混合係数・全10純粋係数で全Jacobi式との符号を含む恒等的一致を確認した。全既存定理・全既存計算の一括再検証、形式証明器による確認はしていない。全体の尽性と文献上の新規性は未確定。
 
-検証入口の全139checker・140コマンド・18群について、構文・CLI・import依存・文書リンクを静的監査した。組版と数学的検証の詳しい状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
+検証入口の構文・CLI・import依存・文書リンクの静的監査、組版と数学的検証の詳しい状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。通常の組版は `latexmk papers/poisson-dp6.tex`、LuaLaTeX・LuaTeX-ja・latexmk・BibTeXを用い、PDFとSyncTeXは `build/`。日本語パッケージとフォントを含むTeX Live環境が必要。著者欄は空。2026-12-08のcollaborator照会でshinnosukeokawaは公開repoのreadのみと確認し、共同編集権限の根拠とはしない。
 
 ## 一般の研究運営原則と保存許可（研究固有方針とは別）
 

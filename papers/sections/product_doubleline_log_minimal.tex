@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.45. 最小留数の零ν枝と四つの一般二重成分。
+% 2026-12-08 / v0.46. 最小留数の零ν枝と四つの一般二重成分。
 \subsection{最小留数の重根型と四つの十七次元二重成分}
 \label{sec:product-doubleline-log-minimal}
 
@@ -309,15 +309,21 @@ $\mathcal E_x^{\mathrm{dl}}$ に属する。
 $R,W$ と全ての零係数・共鳴値を保持している。
 \end{proof}
 
-\paragraph{本節で残す非零$T$枝.}
-$\nu=0$ のうち本節で全帰属を主張しないのは、
-表\eqref{eq:product-doubleline-log-minimal-five-table}の後二行の非零共鳴方向と、
-式\eqref{eq:product-doubleline-log-minimal-zero-F}である。
-それぞれ $R,W$ は任意の一次式のまま残る。
-これらを新しい四成分の一部と推測してはいない。
+\paragraph{非零$T$枝と分離Pfaffianの障害.}
+表\eqref{eq:product-doubleline-log-minimal-five-table}の後二行の非零共鳴方向は、
+命題\ref{prop:product-doubleline-resonance-constant-membership}と
+\ref{prop:product-doubleline-resonance-linear-membership}により全て
+$\mathcal Q_x^{(3)}$ に属する。
+式\eqref{eq:product-doubleline-log-minimal-zero-F}の定数 $T$ は
+定理\ref{thm:product-doubleline-resonance-zero-components}で
+$\mathcal Q_x^{(4)}$ へ、非定数 $T$ は
+命題\ref{prop:product-doubleline-resonance-zero-linear-membership}で
+$\mathcal E_y^{\mathrm{dl}}$ へ帰属する。
+いずれも $R,W$ の任意一次係数と全ての零係数を保持する。
+非零 $F$ の共鳴を本節の分離Pfaffianの族だけで処理することはできない。
 例えば $F=fc$、$T=t\ne0$、$f-k=1$ では
 Pfaffian $a(fc+at)$ が二因子に関して分離しないので、
 式\eqref{eq:product-doubleline-log-minimal-two-pfaffians}の群掃引閉包への帰属は成立しない。
 ここでは分離する $(3,3)$ 切断の集合がSegre埋め込みの閉像であり、
 両因子の射影変換で保たれることを用いている。
-必要十分な正常形、全帰属が確定した範囲、新成分認定を区別している。
+この障害が、非分離Pfaffianを持つ $\mathcal Q^{(3)}$ の構成を必要とする。

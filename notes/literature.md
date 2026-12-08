@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-08 / v0.45。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-08 / v0.46。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -35,7 +35,7 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 
 Lima–Pereira, *A characterization of diagonal Poisson structures*, [arXiv:1312.3596v2](https://arxiv.org/abs/1312.3596v2)（2014-12-08版、出版DOI 10.1112/blms/bdu074）の一次本文Theorems 1–2を確認した。Theorem 1は偶数次元4以上・Picard群が巡回のFano多様体と被約SNC退化因子を仮定し、Theorem 2はP^n（n≥3）の対角型の成分性を述べる。P²×P²の全成分分類や、ここで得た重複退化因子を持つ六成分への直接の適用ではない。検索で同一結果が見つからなかったことを新規性の証明とせず、新規性未確認を保持する。
 
-Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlおよびC^tr・E^tr・E^dlの一般Pfaffianは重複直線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
+Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlおよびC^tr・E^tr・E^dl・Q^(3)・Q^(4)の一般Pfaffianは重複直線因子を持つため直接の適用対象ではない。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
 
 関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
 
@@ -60,4 +60,4 @@ Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifold
 
 CPV2009：Cukierman–Pereira–Vainsencher, Stability of foliations induced by rational maps, Ann. Fac. Sci. Toulouse (6)18(4)(2009),685–715, DOI 10.5802/afst.1221, arXiv:0709.4072。[出版版](https://www.numdam.org/item/10.5802/afst.1221.pdf) のTheorem1.2・§1.5はP^r上で1≤q≤r−2の有理写像由来葉層の成分性を扱い、§§4–5はパラメーター化とGrassmann多様体からの射影を扱う。本稿の積上のΓ同型・全Poisson概型での19次元成分性は直接の適用ではない。構成一般の既知性と今回の厳密成分認定を区別する。
 
-関連する一般非被約moduli：da Costa–Lizarbe–Pereira, Bulletin des Sciences Mathématiques174(2022),103092、DOI 10.1016/j.bulsci.2021.103092、arXiv:2102.10608v2, Introduction§1.3 Tables3–4。Pnの次数三・余次元一葉層の成分についてで、今回のP²×P²のPoisson概型へ直接適用しない。八十成分・二重構造・全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。
+関連する一般非被約moduli：Raphael Constant da Costa–Ruben Lizarbe–Jorge Vitório Pereira, *Codimension one foliations of degree three on projective spaces*, Bulletin des Sciences Mathématiques174(2022),103092、[DOI](https://doi.org/10.1016/j.bulsci.2021.103092)、[arXiv:2102.10608v2](https://arxiv.org/abs/2102.10608v2)（2021-12-10版）。一次本文Introduction §1.3（arXiv版p.2）は、有理第一積分を持たない一般元を持つ18成分のうち12が一般被約、6が一般非被約であることを述べる。2026-12-08に同箇所を確認し、巻・年・記事番号は出版社ページおよび[著者の業績一覧](https://w3.impa.br/~jvp/artigos.html)と照合した。対象はPnの次数三・余次元一葉層であり、P²×P²の全Poisson概型へ直接適用しない。本稿ではQ^(3)の横断環C[[z,w]]/(z,w)²とQ^(4)のC[[z,w]]/(z²,w²)を決定しているが、一般非被約成分の存在一般を新規性とはしない。八十四成分、長さ2・3・4の一般構造、全ファイバー・切片・構造定理・三次障害の文献上の新規性は未確認。引用キーは `daCostaLizarbePereira2022`。

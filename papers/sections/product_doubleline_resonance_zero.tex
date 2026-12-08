@@ -1,0 +1,279 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.46. 零F共鳴の全帰属と一般横断長四の二成分。
+\subsection{零Pfaffian残余と横断長四の二成分}
+\label{sec:product-doubleline-resonance-zero}
+
+式\eqref{eq:product-doubleline-log-minimal-zero-nu-family}の記法を用いる。
+$F=0$ の二つの非零$T$枝は異なる成分へ帰属する。
+定数$T$枝からは新たな一般横断長四の成分が生じ、
+非定数$T$枝は因子交換後の既存の一般二重成分に属する。
+
+$R=r_0+r_1c$、$W=w_0+w_1c$ とし、八パラメーターの双ベクトルを
+六係数で
+\begin{equation}\label{eq:product-doubleline-resonance-zero-pencil}
+ \begin{split}
+ \Psi_{u,v,\tau,\epsilon,R,W}
+ =\bigl(&a(1+\epsilon a),\ 0,\ a,\
+ u+vc+a(\tau+\epsilon vc),\\
+ &R-(1+v)(d-b)+a(W-\epsilon vd),\ -u-vc\bigr)
+ \end{split}
+\end{equation}
+と定める。全パラメーターを零も含む複素数上で動かす。
+
+\begin{theorem}[一般横断長四の十七次元二成分]
+\label{thm:product-doubleline-resonance-zero-components}
+式\eqref{eq:product-doubleline-resonance-zero-pencil}は全パラメーターで
+大域Poisson構造を与える。$G=\mathrm{PGL}_3\times\mathrm{PGL}_3$ として
+\[
+ \mathcal Q_x^{(4)}=
+ \overline{(G\times\CC^*)\cdot\{\Psi_{u,v,\tau,\epsilon,R,W}\}},
+ \qquad
+ \mathcal Q_y^{(4)}=\operatorname{swap}(\mathcal Q_x^{(4)})
+\]
+と置く。これらは全Poisson概型の被約部分の相異なる十七次元既約成分である。
+一般混合階数は三、一般Poisson階数は四であり、
+各成分の稠密開部分の閉点$\pi$で
+\begin{equation}\label{eq:product-doubleline-resonance-zero-ring}
+ \widehat{\OO}_{\Pois,\pi}
+ \simeq\CC[[s_1,\ldots,s_{17},z,w]]/(z^2,w^2)
+\end{equation}
+となる。従って上添字$(4)$は一般横断環の長さ四を表す。
+$x$側の一般第一純粋三次曲線は相異なる共点三直線、
+一般第二純粋三次曲線は二重直線と別線であり、$y$側では左右が逆になる。
+
+特に、$\nu=F=0$、$T=\tau\ne0$の全定数共鳴枝
+\begin{equation}\label{eq:product-doubleline-resonance-zero-constant-membership}
+ \Pi(u+vc,-1-v,0,\tau;R,W)
+\end{equation}
+は$\mathcal Q_x^{(4)}$に属する。
+\end{theorem}
+\begin{proof}[大域族と二つの普遍横断方向]
+全混合項は次の三つのtarget大域場を用いて書ける。
+\[
+ D=\partial_d,\qquad
+ C=(u+vc)\partial_c+(R-(1+v)d)\partial_d,\qquad
+ P=(\tau+\epsilon vc)\partial_c+(W-\epsilon vd)\partial_d.
+\]
+source側の混合係数は$aD$および$C+(1+v)bD+aP$であり、
+大域八十四基底への展開と全Jacobi恒等式は多項式恒等式として成立する。
+混合階数は三以下であり、Pfaffianは
+\begin{equation}\label{eq:product-doubleline-resonance-zero-pfaffian}
+ \operatorname{Pf}(\Psi)=a^2(\tau-\epsilon u)
+\end{equation}
+である。
+
+二パラメーター部分族
+\begin{equation}\label{eq:product-doubleline-resonance-zero-normal}
+ \psi_{v,\epsilon}=
+ \bigl(a+\epsilon a^2,0,a,
+ vc+a+\epsilon vac,\ -(1+v)(d-b)+ac-\epsilon vad,\ -vc\bigr)
+\end{equation}
+を取り、認証点を$(v,\epsilon)=(3,1)$とする。
+$J(v,\epsilon)$を全八十四変数のJacobi微分とする。
+八十四基底と零から始まる添字は
+式\eqref{eq:product-doubleline-log-minimal-universal-tangent}の構成と同じものを用いる。
+次の表で指定した座標以外を零として二つの方向$\delta_0,\delta_1$を定義する。
+\begin{equation}\label{eq:product-doubleline-resonance-zero-directions}
+ \begin{array}{c|c|c}
+ i&(\delta_0)_i&(\delta_1)_i\\\hline
+ 5&0&-2/(\epsilon v)\\
+ 7&-1/(\epsilon v^2)&-1/(\epsilon^2v^3)\\
+ 10&0&-1/(\epsilon v)\\
+ 15&-1/(\epsilon v)&-1/(\epsilon^2v^2)\\
+ 18&0&-(3v+1)/(\epsilon v)\\
+ 23&-(3v+1)/(\epsilon v)&-(3v+1)/(\epsilon^2v^2)\\
+ 40&1/\epsilon&1/(\epsilon^2v)\\
+ 41&0&(v+1)/(\epsilon v)\\
+ 50&3/(\epsilon v)&3/(\epsilon^2v^2)\\
+ 54&0&-3/(\epsilon v)\\
+ 56&1&0\\
+ 57&0&1
+ \end{array}
+\end{equation}
+全百六十式への代入により、係数体$\mathbb Q(v,\epsilon)$上で
+\[
+ J\delta_0=J\delta_1=0
+\]
+が成立する。分母に現れる因子$\epsilon,v$は認証点で非零である。
+\end{proof}
+
+\begin{proof}[普遍二次障害の階数二]
+二次写像$\operatorname{Jac}$とその偏極を用い、
+\[
+ q_{00}=\operatorname{Jac}(\delta_0),\quad
+ q_{01}=\operatorname{Jac}'_{\delta_0}(\delta_1),\quad
+ q_{11}=\operatorname{Jac}(\delta_1)
+\]
+と置く。全Jacobi微分の像による商で、恒等式
+\begin{equation}\label{eq:product-doubleline-resonance-zero-obstruction}
+ [q_{01}]=\frac{3(v+1)}{2\epsilon v}[q_{00}]
+\end{equation}
+が成立し、$[q_{00}],[q_{11}]$は認証点近傍で一次独立である。
+従って二次障害の像は普遍的に二次元である。
+
+この有理式恒等式の検証手順も有限に指定できる。
+認証点で$J$の辞書式最初の独立六十五列を選んで列行列$A$とし、
+$A$の転置の辞書式最初の独立六十五列を元の行添字$I$とする。
+$A_I$は認証点で可逆である。
+$Q=(q_{00},q_{01},q_{11})$に対し
+\[
+ \overline Q=Q-A(A_I)^{-1}Q_I
+\]
+を係数体上で計算すると、
+その第二列は第一列の$3(v+1)/(2\epsilon v)$倍となる。
+認証点では、零から始まる第七十六行の第一成分は零で第三成分は非零、
+第百三十七行の第一成分は非零となるので、残る二列は独立である。
+全係数恒等式は\nolinkurl{check_product_doubleline_resonance_zero.py}が再計算する。
+
+認証点での二つのパラメーター微分、十六群方向、尺度方向の行列を$\mathsf D$とする。
+整数方向$\eta_0=9\delta_0$、$\eta_1=27\delta_1$を用いると、
+その三つの二次項の列行列
+\[
+ \mathsf Q=\bigl(\operatorname{Jac}(\eta_0),\,
+ \operatorname{Jac}'_{\eta_0}(\eta_1),\,\operatorname{Jac}(\eta_1)\bigr)
+\]
+に対し、厳密有理数計算と整数小行列式は次の通りである。
+\begin{equation}\label{eq:product-doubleline-resonance-zero-certificates}
+ \begin{array}{c|r|r}
+ \text{行列}&\mathbb Q\text{上の階数}&\text{小行列式}\bmod101\\\hline
+ J&65&18\\
+ \mathsf D&17&77\\
+ {[\mathsf D\mid\eta_0\mid\eta_1]}&19&81\\
+ {[J\mid\mathsf Q]}&67&5
+ \end{array}
+\end{equation}
+$J\mathsf D=J\eta_0=J\eta_1=0$も厳密に成立する。
+認証点の混合階数は三である。
+検証器の\texttt{--certificates}は全小行列の行・列添字を出力する。
+\end{proof}
+
+\begin{proof}[全局所環と成分性]
+$\operatorname{rank}\mathsf D=17$から、群・尺度・二パラメーターの実族の中に、
+認証点を通る形式的滑らかな十七次元部分族$S$を選ぶ。
+二つの普遍方向を群作用で移すと、$S$上の全Jacobi核の方向を与え、
+式\eqref{eq:product-doubleline-resonance-zero-certificates}により$S$に横断する。
+六十五変数を形式的陰関数定理で消去し、$S$を$z=w=0$とすると、全局所環は
+\[
+ R/I,\qquad R=\CC[[s_1,\ldots,s_{17},z,w]],\qquad I\subset(z,w)^2
+\]
+と書ける。最後の包含は、$S$が実際のPoisson族であり、二つの横断方向が
+$S$の全点でJacobi核に入ることによる。
+
+$\mathfrak m=(z,w)$とする。
+普遍関係\eqref{eq:product-doubleline-resonance-zero-obstruction}から、
+残余方程式の$\mathfrak m$二次部分が生成する加群は$\CC[[s_1,\ldots,s_{17}]]$上で階数二であり、
+適切な基底で
+\[
+ q_1=z^2+\alpha zw,\qquad q_2=w^2,\qquad
+ \alpha=\frac{3(v+1)}{2\epsilon v}
+\]
+となる。ここで$v,\epsilon$は$S$に引き戻した正則関数である。
+認証点では$\alpha=2$である。
+二次部分が$q_1,q_2$となる二つの残余方程式$f_1,f_2$を選び、$I_2=(f_1,f_2)$と置く。
+この二次正則列は全三次単項式を含むので
+\[
+ \mathfrak m^3\subset I_2+\mathfrak m^4
+\]
+である。有限生成$R/I_2$加群$(\mathfrak m^3+I_2)/I_2$にNakayamaの補題を適用すると、
+$\mathfrak m^3\subset I_2$となる。
+他の全残余方程式の二次部分は$q_1,q_2$の線型結合だから、
+その組合せの$f_1,f_2$を引いた差は$\mathfrak m^3$に入り、従って$I=I_2$である。
+また$f_i-q_i\in\mathfrak m^3$と$\mathfrak m^3\subset(q_1,q_2)$より
+$I_2=(q_1,q_2)$となる。
+最後に$z'=z+\alpha w/2$と置くと
+\[
+ (q_1,q_2)=((z')^2,w^2)
+\]
+であり、式\eqref{eq:product-doubleline-resonance-zero-ring}を得る。
+ここでは一点の二次障害の階数だけでなく、$S$上の普遍階数二を用いており、
+$s_i zw$のような追加方程式も排除している。
+
+この局所環の被約部分は正則十七次元であり、認証点を通る成分は唯一である。
+全八パラメーター族の群掃引閉包は既約で、この点を含む。
+従って唯一の通過成分に含まれ、実十七次元部分族を持つので成分そのものに一致する。
+二パラメーター部分族の掃引も同じ理由で稠密であり、
+上の非零小行列式を保つ開部分上で同じ全局所環の証明が成立する。
+因子交換側も同様である。
+\end{proof}
+
+\begin{proof}[相異性と全定数共鳴枝]
+一般純粋三次式は
+\[
+ x_0x_1(x_0+\epsilon x_1),\qquad -y_0^2(uy_0+vy_1)
+\]
+である。非被約純粋曲線を持つ側によって$x$側と$y$側を区別できる。
+一般横断長四という性質は、一般点が滑らか、または一般横断二重である既存成分、
+および定理\ref{thm:product-doubleline-resonance-constant-component}の横断長三の二成分から区別する。
+異なる次元の成分とも一致しない。
+さらに本族の全Pfaffianは両因子に関して分離し、
+この閉条件も横断長三の族の一般元との違いを与える。
+
+式\eqref{eq:product-doubleline-resonance-zero-constant-membership}は
+式\eqref{eq:product-doubleline-resonance-zero-pencil}の$\epsilon=0$そのものである。
+全八パラメーター掃引が$\mathcal Q_x^{(4)}$に含まれることを既に示したので、
+$u,v,R,W$の零値や特殊値を除かず全定数共鳴枝の帰属が従う。
+この境界上の点自身の全局所環を一般横断長四と主張するものではない。
+\end{proof}
+
+$F=0$ の全解のうち、$T$ が非定数である枝は、
+$c$ のアフィン変換後に
+\begin{equation}\label{eq:product-doubleline-resonance-zero-linear}
+ \pi=\Pi(kc,-1,0,\tau c;\,r_0+r_1c,w_0+w_1c),
+ \qquad \tau\ne0
+\end{equation}
+と書ける。$k,r_0,r_1,w_0,w_1$ の零値を除外しない。
+
+\begin{proposition}[零$F$・非定数$T$枝の全帰属]
+\label{prop:product-doubleline-resonance-zero-linear-membership}
+式\eqref{eq:product-doubleline-resonance-zero-linear}の全ての点は
+$\mathcal E_y^{\mathrm{dl}}$ に属する。
+\end{proposition}
+\begin{proof}
+まず $k\ne0$ とする。
+因子交換後の双ベクトルを $-1/k$ 倍し、第二因子に射影座標変換
+\[
+ c'=\frac{c}{k+\tau c},\qquad
+ d'=\frac{kd}{k+\tau c}
+\]
+を施す。同次座標では
+\[
+ [y_0:y_1:y_2]\longmapsto
+ [ky_0+\tau y_1:y_1:ky_2]
+\]
+であり、その行列式は $k^2\ne0$ である。
+従って表示したアフィン式の分母が零となる点も含め、
+これは積全体の正則自己同型である。
+
+変更後の変数を再び $a,b,c,d$ と書く。
+全六係数に連鎖律を適用すると、得られる双ベクトルは
+$\Pi(Q',L',F',0;R',W')$ であり、
+\begin{equation}\label{eq:product-doubleline-resonance-zero-inversion}
+ \begin{aligned}
+ Q'&=\frac{c(1-\tau c)}{k},&
+ L'&=\frac{1-\tau c}{k},&
+ F'&=\frac{\tau c^2(1-\tau c)}{k},\\
+ R'&=\frac{r_0}{k}+\left(w_0-\frac{\tau r_0}{k}\right)c,&
+ W'&=\frac{r_1}{k}+\left(w_1-\frac{\tau r_1}{k}\right)c.
+ \end{aligned}
+\end{equation}
+特に $T'=0$ であり、$F'$ は有限の二重根とそれと異なる有限単根を持つ。
+よって定理\ref{thm:product-doubleline-log-minimal-four-components}の
+$\mathcal E_x^{\mathrm{dl}}$ に属する。
+因子交換を戻すと $\pi\in\mathcal E_y^{\mathrm{dl}}$ を得る。
+
+$k=0$ の点では、$\tau,r_0,r_1,w_0,w_1$ を固定して $k$ を変数とする。
+式\eqref{eq:product-doubleline-resonance-zero-linear}は全ての $k$ で
+大域Poisson構造を与える多項式族であり、非零 $k$ の全点が
+$\mathcal E_y^{\mathrm{dl}}$ に属する。
+この成分の閉性から $k=0$ の点も同じ成分に属する。
+ここでは $R,W$ の係数や他の共鳴値を一切除外していない。
+\end{proof}
+
+\begin{remark}
+\nolinkurl{check_product_doubleline_resonance_zero.py} は、
+全パラメーターのJacobi恒等式、大域八十四基底への展開、
+射影変換とその逆、式\eqref{eq:product-doubleline-resonance-zero-inversion}の
+全六係数を厳密に検算する。
+非定数$T$枝の帰属は新成分の認定ではなく、既存の一般二重成分への全閉点の帰属である。
+また、特殊化した点自身の全局所環が一般二重環になるとは主張しない。
+\end{remark}

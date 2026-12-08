@@ -1,0 +1,112 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-08 / v0.46. 零境界アフィン切片の尽性と最高次非零の全入力。
+\subsection{零境界アフィン切片の尽性と残る最高次係数}
+\label{sec:product-doubleline-zero-boundary}
+
+\begin{corollary}[零境界アフィン切片の全帰属]
+\label{cor:product-doubleline-zero-affine-exhaustive}
+第一純粋係数を $A=a$ とし、
+式\eqref{eq:product-doubleline-regular-global}で
+$U|_{a=0}=0$ および $M_6=M_7=0$ とする。
+この条件を満たす全ての大域Poisson構造は、
+本稿で認定した成分のいずれかに属する。
+第二純粋係数の零性、留数のJordan型、全ての共鳴値を許す。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:product-doubleline-log-general-reduction}により
+$U=aD,V=C+bH+aP$ と書ける。
+半単純な $D$ は零を含めて
+定理\ref{thm:product-doubleline-log-all-semisimple}で帰属済みである。
+非零半単純部を持つ非半単純型と正則冪零型は、
+定理\ref{thm:product-doubleline-log-mixed-Jordan}、
+定理\ref{thm:product-doubleline-log-regular-nilpotent}を用いる。
+
+残る最小冪零型では、$\nu\ne0$ は
+系\ref{cor:product-doubleline-log-nonzero-exhaustive}で帰属する。
+$\nu=0,T=0$ は
+系\ref{cor:product-doubleline-log-minimal-zero-T-membership}で帰属済みである。
+$T\ne0$ の四入力は
+命題\ref{prop:product-doubleline-log-minimal-zero-nu-table}により尽くされ、
+$F=fc$、$F=f$ は長さ三の成分、
+$F=0,T$ 定数は長さ四の成分、
+$F=0,T$ 非定数は一般二重成分へ帰属する。
+これらの帰属は直前の三節で、全ての零係数と例外値を含めて証明した。
+従って全Jordan型の全閉点を覆う。
+\end{proof}
+
+\begin{remark}[長さ三・四の局所代数の相違]
+\label{rem:product-doubleline-resonance-local-algebra}
+横断Artin環 $A_3=\CC[[z,w]]/(z,w)^2$ は基底 $1,z,w$ を持ち、
+socleは $(z,w)$ の二次元空間である。従ってGorensteinでなく、
+余次元二の定義イデアルに三つの極小生成元を要するので局所完全交叉でもない。
+一方 $A_4=\CC[[z,w]]/(z^2,w^2)$ は基底 $1,z,w,zw$ を持ち、
+socleは $\CC zw$ である。$z^2,w^2$ は正則列なので完全交叉でありGorensteinである。
+どちらもArtin環上の十七変数形式冪級数環を一般完備局所環に持つためCohen--Macaulayである。
+従って $\mathcal Q^{(3)}$ と $\mathcal Q^{(4)}$ の差は横断長さだけではない。
+これらの記述は一般点についてであり、各成分上の全ての特殊点へ同じ局所環を主張しない。
+\end{remark}
+
+この系では最高次零の仮定を外していない。
+残る零境界を調べるため、最高次係数を保った必要十分式を明記する。
+$K=M_6,L=M_7$ とし、$C,D,H,P,K,L\in\mathfrak{sl}_3$ を定数行列として
+\begin{equation}\label{eq:product-doubleline-zero-full-ansatz}
+ U=aD+a^2K+abL,\qquad
+ V=C+bH+aP+abK+b^2L
+\end{equation}
+と書く。第二純粋係数 $B(c,d)$ は次数三以下の全十係数を保持する。
+
+\begin{proposition}[最高次を保つ零境界の全方程式]
+\label{prop:product-doubleline-zero-full-equations}
+$A=a$、$U|_{a=0}=0$ の全大域混合成分は
+式\eqref{eq:product-doubleline-zero-full-ansatz}で尽くされる。
+これがPoissonとなるための必要十分条件は、次の六行列式
+\begin{equation}\label{eq:product-doubleline-zero-full-flat}
+ \begin{aligned}
+ [D,C]&=H,& [D,P]+[K,C]&=2K,\\
+ [D,H]+[L,C]&=2L,&[K,P]&=0,\\
+ [D,K]+[K,H]+[L,P]&=0,&[D,L]+[L,H]&=0
+ \end{aligned}
+\end{equation}
+と、次の六つの純粋適合式である。
+ここで $v_M$ は行列 $M$ の射影場、
+$\mathcal L_vB=v(B)-B\operatorname{div}v$ とする。
+\begin{equation}\label{eq:product-doubleline-zero-full-pure}
+ \begin{aligned}
+ q_D&:=\mathcal L_{v_D}B+v_C\wedge v_L=0,\\
+ q_K&:=\mathcal L_{v_K}B+v_D\wedge v_K+v_P\wedge v_L=0,\\
+ q_L&:=\mathcal L_{v_L}B+v_H\wedge v_L=0,\\
+ q_C&:=\mathcal L_{v_C}B+v_C\wedge v_H=0,\\
+ q_P&:=\mathcal L_{v_P}B+(v_D-v_H)\wedge v_P+v_C\wedge v_K=0,\\
+ q_H&:=\mathcal L_{v_H}B+2v_C\wedge v_L=0.
+ \end{aligned}
+\end{equation}
+この表示は必要十分な入力であり、$(K,L)\ne(0,0)$ の全解や成分帰属を
+結論するものではない。
+\end{proposition}
+\begin{proof}
+零境界は式\eqref{eq:product-doubleline-regular-global}の $M_2=M_4=0$ と同値なので、
+表示は全四十八混合係数を保っている。
+source二方向を含むJacobi式は
+$a(U_a+V_b)-U-[U,V]=0$ であり、
+$a$ で共通因子を除いた後の $1,a,b,a^2,ab,b^2$ の係数が
+式\eqref{eq:product-doubleline-zero-full-flat}になる。
+$ab^2[K,L]$ と $ab^2[L,K]$ は相殺するため、
+ここから $[K,L]=0$ を追加してはならない。
+
+残る二つのJacobi係数は、それぞれ
+\[
+ aq_D+a^2q_K+abq_L,\qquad
+ q_C+aq_P+bq_H+abq_K+b^2q_L
+\]
+である。従って全ての $a,b,c,d$ 係数の消滅は、表示の六純粋式と同値である。
+\nolinkurl{check_product_doubleline_zero_boundary.py} は、
+四十八混合係数と十純粋係数を特殊化せず、
+大域八十四基底への所属および四つのJacobi多項式との恒等的一致を確認する。
+$K=L=0$ を代入すると、命題\ref{prop:product-doubleline-log-general-reduction}の
+全方程式に戻る。
+\end{proof}
+
+次に残るのは、この必要十分式の $(K,L)\ne(0,0)$ の閉点と、
+境界束 $E_{10}$ または $bE_{10}$ の全補完である。
+零境界アフィン切片の尽性、最高次を含む方程式の必要十分性、
+二重直線型全体の尽性は区別する。
