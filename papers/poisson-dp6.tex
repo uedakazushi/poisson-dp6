@@ -1,4 +1,4 @@
-% 2026-12-08 / v0.53. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-09 / v0.54. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月8日 \quad v0.53（研究草稿）}
+\date{2026年12月9日 \quad v0.54（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -38,20 +38,22 @@
 次数6曲面のPoisson概型と、三重積・旗三様体の滑らかな曲面切断に対する延長も扱う。
 
 四次元積 $\PP^2\times\PP^2$ では、八十四変数と百六十本のJacobi二次式を用い、
-少なくとも百四の相異なる被約既約成分を認定する。
-一般階数二の成分は正確に八つであり、既知の一般階数四成分は九十六である。
+少なくとも百六の相異なる被約既約成分を認定する。
+一般階数二の成分は正確に八つであり、既知の一般階数四成分は九十八である。
 十六成分に沿う一般完備局所環は一変数の平方零方向を持つ二重構造となり、
 四成分は横断環 $\CC[[z,w]]/(z,w)^2$、
 さらに二成分は横断環 $\CC[[z,w]]/(z^2,w^2)$ を持つ。
 これらは長さ三と四であり、前者は非完全交叉、後者は完全交叉である。
 また一成分は横断環 $\CC[[\zeta]]/(\zeta^3)$ を持つ。
-他の八十一成分の一般点は滑らかである。特殊点では通常交叉、二次の接触、
+他の八十三成分の一般点は滑らかである。特殊点では通常交叉、二次の接触、
 および一般点が滑らかな三成分の交叉における非零平方零元を記述する。
 
 全階数二構造と、少なくとも一方の純粋零曲線が被約既約三次、
 滑らかな二次曲線と直線の和、または二重直線と別線の和である全構造を認定済み成分へ帰属させる。
-三角形では交差係数が片側だけのアフィン二境界切片を、非半単純なgradingも含めて尽くす。
-一方の純粋係数が零で他方が三角形となる十六次元の四成分を構成する。
+三角形では少なくとも一本の境界直線の逆像がPoisson因子となる全構造を帰属させる。
+両側交差係数が非零なら可換な最小冪零対に限られ、全係数の有限正常形を得る。
+一方の純粋係数が零で他方が三角形となる十六次元の六成分を構成し、
+そのうち混合階数五の交換対は群と尺度の開軌道を持つ。
 二重直線の零境界では、最高次係数と第二純粋係数を全て保持して全閉点を帰属させる。
 零境界では最高次束の相互積零性と有限正常形、正則一次係数の全例外枝を用い、
 零係数・共鳴値を除外しない。
@@ -97,15 +99,15 @@ Fujitaによる分類とKuznetsov--Prokhorovの定理
 
 \subsection{中心結果と証明済みの範囲}
 \label{sec:introduction-results}
-四次元積について、系\ref{cor:product-components}は少なくとも百四の相異なる既約成分を与える。
+四次元積について、系\ref{cor:product-components}は少なくとも百六の相異なる既約成分を与える。
 次元別の個数は次の通りである。
 \[
 \begin{array}{c|rrrrrrr}
  \text{アフィン次元}&22&20&19&18&17&16&15\\\hline
- \text{認定済み成分数}&2&3&8&4&30&54&3
+ \text{認定済み成分数}&2&3&8&4&30&56&3
 \end{array}
 \]
-一般階数二の成分は正確に八つであり、他の既知九十六成分の一般階数は四である
+一般階数二の成分は正確に八つであり、他の既知九十八成分の一般階数は四である
 （系\ref{cor:product-eight-ranktwo-components}）。
 十六成分の一般完備局所環は
 $\CC[[t_1,\ldots,t_d,z]]/(z^2)$ となり、$d=22,19,16,15$ に各二成分、$d=17$ に八成分ある。
@@ -135,7 +137,7 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 \]
 となる（定理\ref{thm:product-doubleline-constant-two-cubic-components}）。
 これは埋込次元二の横断長さ三であり、長さ三の成分は合計五つある。
-他の八十一成分は全Poisson概型の一般点で滑らかである。
+他の八十三成分は全Poisson概型の一般点で滑らかである。
 混合階数は $\mathfrak{sl}_3\otimes\mathfrak{sl}_3$ の係数行列の階数であり、
 多様体上の点ごとのPoisson階数とは異なる。
 
@@ -146,12 +148,20 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 従って未帰属点があれば、各純粋三次式は零、相異なる非共点三直線、
 相異なる共点三直線、三重直線の四型に限られる
 （系\ref{cor:product-remaining-pure-four-types}）。
-百四は成分数の下界であり、総数の予想として固定しない。
+百六は成分数の下界であり、総数の予想として固定しない。
 
-この残余範囲では、三角形の全対数型・全一境界型・定数二境界切片、
-さらに交差係数が片側だけのアフィン二境界切片全体を帰属させる
-（系\ref{cor:product-triangle-one-affine-exhaustive}）。
-最小定数境界では非対角の共鳴と二つの非半単純gradingを全て含む。
+この残余範囲では、三角形の少なくとも一本の境界直線の逆像が
+Poisson因子となる全構造を帰属させる
+（系\ref{cor:product-triangle-poisson-boundary-exhaustive}）。
+無限遠をその境界に選んだ全アフィン表示では、両側交差係数がともに非零なら
+相互積零の最小冪零対となる（定理\ref{thm:product-triangle-cross-minimal-commuting}）。
+共通核型は第二純粋係数が滑らかな二次曲線と直線となり、残りは全 $P,Q$ を保った
+八正常族で尽くされる（定理\ref{thm:product-triangle-commuting-cross-normalforms}）。
+比例型の共鳴軸は十六次元・一般混合階数五の滑らかな開軌道成分
+$\mathcal Z_{x,y}^{\triangle,5}$ を与える
+（定理\ref{thm:product-triangle-zero-pure-five-components}）。
+共通像型の例外軸には第一純粋係数を $ab-\varepsilon t$ とする実Poisson pencilがあり、
+全特殊値を含め二次曲線型の既証尽性へ帰着する。
 二重直線では正則冪零正常化、最小共通核・共通像入力の全補完、
 および最高次係数を含む零境界の全閉点を帰属させる
 （定理\ref{thm:product-doubleline-zero-boundary-exhaustive}）。
@@ -210,7 +220,7 @@ $\mathsf L$ の三枝は全帰属し、$\mathsf A$ の主枝は $\mathcal F_4$ �
 開軌道成分 $\mathcal O_{x,y}^{\mathrm{dc}}$ を認定する
 （定理\ref{thm:product-doubleline-highest-mixed-double-components}、
 \ref{thm:product-doubleline-regular-p-open-orbit}）。
-三角形の両側交差係数が非零の入力も未完である。
+三角形の三境界すべてが非対数的な全係数入力は未完である。
 両純粋成分を零に固定した部分概型にも少なくとも四成分を認定するが、
 その成分数と全Poisson概型の成分数は区別する。
 純混合支持の余次元一部分空間に対する括弧像の次元差は高々二である
@@ -514,7 +524,7 @@ $u,v$は非零なので両条件はそれぞれ$[A,u]=0$と$[B,v]=0$に同値。
 \begin{question}
 $\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾何的に記述し、
 各成分の次元、一般点の局所構造、成分交叉を決定せよ。
-系\ref{cor:product-components}の百四成分が全てかは未決であり、
+系\ref{cor:product-components}の百六成分が全てかは未決であり、
 この数を総数の予想として固定しない。
 
 全階数二点、被約既約な純粋三次を持つ全点、二次曲線と直線の純粋型、
@@ -527,15 +537,17 @@ $\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾
 \]
 の四型に限られる。この残余範囲を尽くすことが主分類の核心である。
 
-三角形では、全対数型・全一境界型・定数二境界型、および
-無限遠が対数的で交差する一次係数の一方が零である全切片を帰属させた。
-次の入力は $A=ab$、
+三角形では、少なくとも一本の境界直線の逆像がPoisson因子である全構造を
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}で帰属させた。
+残る入力は $A=ab$、
 \[
- U=aA_0+P+bR,\qquad V=bH+Q+aS,\qquad R\ne0,\quad S\ne0
+ U=aA_0+P+bR+a^2K+abL,\qquad
+ V=bH+Q+aS+abK+b^2L
 \]
-である。全六行列・六純粋三次式を保ち、
-順序付き四係数 $(P,R,Q,S)$ を、sourceの実射影変換によるものだけで同一視する。
-無限遠も非対数的な一般三境界は別に残る。
+であり、順序付き境界束 $(P,R),(Q,S),(K,L)$ は全て非零である。
+定理\ref{thm:product-triangle-pure-finite-reduction}の全十行列・八純粋三次式を保ち、
+各冪零束をsourceの実射影変換によるものだけで同一視する。
+$K=L=0$ で証明した交差対の相互積零性をこの全系へは流用しない。
 共点三直線と三重直線についても、既認定の成分を持つことと
 その純粋型全体の尽性を区別する。
 既約純粋三次の次数三以下というゲージ上界は、

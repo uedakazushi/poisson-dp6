@@ -1,0 +1,265 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-09 / v0.54. 両側交差係数の全帰属と一般mixed5の二成分。
+
+\subsection{両側交差係数の全帰属と零純粋型の混合階数五成分}
+\label{sec:product-triangle-cross-membership}
+
+前節の有限正常形を大域Poisson概型の成分へ帰属させる。
+比例型の例外軸は、第二純粋係数が零で一般混合階数が五となる
+新しい二つの交換成分を与える。
+他の正常形は、既出の三角形／零純粋型成分、
+全階数二の帰属、または二次曲線と直線への実Poisson変形で扱う。
+以下の六係数は $(ab,ac,ad,bc,bd,cd)$ の順である。
+
+\begin{theorem}[零純粋型の混合階数五成分]
+\label{thm:product-triangle-zero-pure-five-components}
+\begin{equation}\label{eq:product-triangle-zero-pure-five-point}
+ \zeta_5=\bigl(ab,\ ac-bc^2-d,\ -bcd,\
+       -c(ac+b-d),\ -d(ac+2b-d),\ 0\bigr)
+\end{equation}
+とし、$G=\operatorname{PGL}_3\times\operatorname{PGL}_3$ と置く。
+\[
+ \mathcal Z_x^{\triangle,5}
+   =\overline{(G\times\CC^*)\cdot\zeta_5},\qquad
+ \mathcal Z_y^{\triangle,5}=\iota_*\mathcal Z_x^{\triangle,5}
+\]
+は、被約Poisson概型の相異なる十六次元既約成分である。
+一般Poisson階数は四、一般混合階数は五であり、
+全Poisson概型は両成分の一般点で滑らかである。
+$x$ 側の一般第一純粋曲線は三角形、第二純粋係数は恒等的に零であり、
+$y$ 側では両者を交換する。
+これらは本稿で既に認定した全成分と異なる。
+
+式\eqref{eq:product-triangle-proportional-cross-normal}の
+$x=2/3,w=0$ における全例外軸
+\[
+ P=-tE_{12},\qquad Q=-tE_{02},\qquad t\in\CC
+\]
+と、$x=-2/3,w=0$ における全例外軸
+\[
+ P=-tE_{02},\qquad Q=tE_{12}
+\]
+は $\mathcal Z_x^{\triangle,5}$ に属する。
+\end{theorem}
+
+\begin{proof}
+前節の比例型で $x=2/3,w=0,t=1$ とした点が
+式\eqref{eq:product-triangle-zero-pure-five-point}である。
+全パラメーター $t$ で四つのJacobi多項式は恒等的に零である。
+$t=1$ のPfaffianは
+\begin{equation}\label{eq:product-triangle-zero-pure-five-pfaffian}
+ d\bigl(a^2c^2+2abc-2acd-b^2c^2-2bd+d^2\bigr)\ne0
+\end{equation}
+であり、大域八十四座標で混合行列の階数は五である。
+
+$J$ を全八十四変数のJacobi微分、$G_*$ を十六個の群方向、
+$D$ を群方向と全体尺度方向を合わせた行列とする。
+整数係数の点 $\zeta_5$ とその因子交換において、厳密有理数計算は
+\[
+\begin{array}{c|rrr|rrr}
+ &\operatorname{rank}J&\operatorname{rank}G_*&\operatorname{rank}D
+ &\Delta_J&\Delta_G&\Delta_D\\\hline
+ \zeta_5&68&15&16&37&8&8\\
+ \iota_*\zeta_5&68&15&16&25&16&85
+\end{array}
+\]
+を与える。右三列は mod $101$ の非零小行列式であり、
+上界も有理数上で確認する。整数等式 $JD=0$ が成立する。
+従って十六次元の群・尺度軌道の閉包は、
+全概型の接空間次元 $84-68=16$ と同じ次元を持つ。
+両点の局所環は正則であり、各軌道閉包は既約成分となる。
+混合階数の上界は軌道閉包に保たれ、軌道上で五なので一般混合階数は五である。
+
+同じ十六次元・一般混合階数五の既出成分は
+$\mathcal P_{x,y}^{\triangle}$、$\mathcal Q_{x,y}^{\triangle}$、
+$\mathcal D^{\triangle}$ であり、それぞれ一般に両純粋係数が非零である。
+従って第二純粋係数が恒等的に零となる
+$\mathcal Z_x^{\triangle,5}$ とは異なる。
+他の既出成分とは次元または一般混合階数で区別できる。
+交換した二成分は、どちらの純粋係数が恒等的に零かによって異なる。
+
+第一例外軸の $t\ne0$ は、sourceの同時尺度変換
+$(a,b)\mapsto(ta,tb)$ により全て $\zeta_5$ と同じ
+$G\times\CC^*$ 軌道に属する。
+第二例外軸への全六係数の同定は
+\[
+ \Phi(a,b;c,d)=(b,a;-c,-d),\qquad -\Phi_*
+\]
+で与えられる。
+軌道閉包の閉性により $t=0$ も両軸に含められる。
+\end{proof}
+
+\paragraph{同次部分の帰属.}
+$P=Q=0$ とした共通像型と比例型をそれぞれ
+$\mathsf I_x$、$\mathsf R_{x,w}$ と書く。
+すなわち前者は式\eqref{eq:product-triangle-image-cross-normal}、
+後者は式\eqref{eq:product-triangle-proportional-cross-normal}の表示を用いる。
+
+\begin{proposition}[同次正常族と既存の零純粋型成分]
+\label{prop:product-triangle-cross-homogeneous-membership}
+全ての $x,w\in\CC$ に対して
+\[
+ \mathsf I_x\in\mathcal Z_x^{\triangle,4},\qquad
+ \mathsf R_{x,w}\in\mathcal Z_x^{\triangle,3}
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+定理\ref{thm:product-triangle-zero-pure-components}の実族
+$\mathcal X_{v,t}$、$\mathcal R_{u,t}$ と、全六係数で射影同定する。
+
+まず $v\ne0,1$ とし、$t=1/(v-1)$ と置く。
+$\mathcal X_{v,t}$ にsource射影変換
+\[
+ (a,b)\longmapsto\left(\frac{b-1}{a},\frac{b+1}{a}\right)
+\]
+と全体尺度 $-1/2$ を施す。
+targetの同次座標を $Y=(1,c,d)^t$ とし、さらに
+\begin{equation}\label{eq:product-triangle-image-cross-projectivity}
+ T_v=\begin{pmatrix}
+ (v-1)^2&0&-3(v-1)\\
+ v-1&-2v&1\\
+ -(v-1)&-2v&-1
+ \end{pmatrix}
+\end{equation}
+による射影変換を施すと、全六係数は
+\[
+ \mathsf I_{2/(3(v-1))}
+\]
+に一致する。$\det T_v\ne0$ は上の範囲で成立する。
+この同定では第二純粋係数は零のままであり、第一純粋係数は正確に $ab$ となる。
+混合部分の四つの行列係数は、target共役とsourceの係数変換の後、
+順に
+\[
+ \operatorname{diag}(x,-1-2x,1+x),\quad
+ \operatorname{diag}(-x,-x-1,1+2x),\quad E_{01},\quad E_{02}
+\]
+となる。従ってこれは支持だけの比較ではない。
+$x=2/(3(v-1))$ は $x$ の直線の稠密開集合を覆う。
+$\mathsf I_x$ は $x$ の多項式族なので、成分の閉性により全ての $x$ を得る。
+
+比例型では $\mathcal R_{u,-1}$ に、source射影変換
+\[
+ (a,b)\longmapsto\left(\frac{\sqrt{-1}(b-1)}{a},\frac{b+1}{a}\right),
+\]
+targetの射影変換
+\begin{equation}\label{eq:product-triangle-proportional-cross-projectivity}
+ T_3=\begin{pmatrix}1&0&3\\-\sqrt{-1}&0&\sqrt{-1}\\0&2&0\end{pmatrix},
+\end{equation}
+および全体尺度 $-1/2$ を施す。
+全六係数は正確に $\mathsf R_{-u/3,0}$ に一致する。
+従って $w=0$ の全直線は $\mathcal Z_x^{\triangle,3}$ に入る。
+$x\ne0$ では
+\[
+ T=I-\frac{w}{3x}E_{21}
+\]
+が $E_{01}$ と $H_{\mathrm i}$ を固定し、
+$C=\operatorname{diag}(x,x,-2x)+wE_{21}$ を対角行列へ移す。
+従ってこの稠密開集合でも帰属が成立する。
+全 $(x,w)$ の族が多項式族であることと閉性から、
+$x=0$ の非半単純係数も含めた主張を得る。
+\end{proof}
+
+\begin{proposition}[共通像型の例外軸の実変形]
+\label{prop:product-triangle-cross-image-pencil}
+式\eqref{eq:product-triangle-image-cross-normal}の
+$x=-1/3$ における二つの例外軸は、既出成分の和に属する。
+\end{proposition}
+
+\begin{proof}
+第一軸 $P=-tE_{02},Q=tE_{12}$ は
+\[
+ \pi_t=(ab,\ tcd-bc^2,\ ad+td^2-bcd,\
+           -bc+td-acd,\ -ad^2,\ 0)
+\]
+と書ける。次の全二変数族を考える：
+\begin{equation}\label{eq:product-triangle-cross-image-conic-pencil}
+ \pi_{t,\varepsilon}
+  =\pi_t+\varepsilon(-t,0,-c,c^2,cd,0).
+\end{equation}
+各係数は大域双ベクトルを定め、四つのJacobi多項式は
+$t,\varepsilon$ の全値で恒等的に零となる。
+第一純粋同次式は
+\[
+ x_0(x_1x_2-\varepsilon t x_0^2)
+\]
+であり、$\varepsilon t\ne0$ では滑らかな二次曲線とその割線である。
+従って定理\ref{thm:product-conic-line-pure-exhaustive}により、
+この稠密開集合は既出成分の有限和に属する。
+その有限和の閉性により、全 $t,\varepsilon$、特に元の全例外軸も帰属する。
+
+第二軸 $P=-tE_{21},Q=-tE_{01}$ への同定は
+\[
+ (a,b;c,d)\longmapsto(b,a;-d,-c),\qquad\text{全体尺度 }-1
+\]
+で与えられる。従って第二軸にも同じ結論が成り立つ。
+一次のJacobi核だけを実変形とみなさず、
+式\eqref{eq:product-triangle-cross-image-conic-pencil}の全恒等式を使っている。
+\end{proof}
+
+\begin{theorem}[無限遠が対数的な三角形型の全帰属]
+\label{thm:product-triangle-infinity-log-exhaustive}
+第一純粋係数が $ab$ であり、混合係数が
+\[
+ U=aA_0+P+bR,\qquad V=bH+Q+aS
+\]
+と書ける全大域Poisson構造は、本稿で認定した既約成分の和に属する。
+$P,Q,R,S$ の零・非零、第二純粋係数、Poisson階数に追加仮定を課さない。
+\end{theorem}
+
+\begin{proof}
+$R=0$ または $S=0$ なら、系\ref{cor:product-triangle-one-affine-exhaustive}を用いる。
+両者が非零の場合は、定理\ref{thm:product-triangle-cross-minimal-commuting}と
+定理\ref{thm:product-triangle-commuting-cross-normalforms}により、
+共通核型・共通像型・比例型の有限正常族へ移せる。
+これらの還元は全十係数の第二純粋係数と全 $P,Q$ を保持する。
+
+共通核型の第二純粋式は
+式\eqref{eq:product-triangle-kernel-cross-normal}の
+$B=3(h-1)cd+ec^3$、$3(h-1)e=1$ である。
+二つの係数はともに非零なので、滑らかな二次曲線と割線を与え、
+定理\ref{thm:product-conic-line-pure-exhaustive}により全補完が帰属する。
+
+共通像型の同次族は
+命題\ref{prop:product-triangle-cross-homogeneous-membership}により
+$\mathcal Z_x^{\triangle,4}$ に入る。
+$x=-1/3$ の二例外軸は
+命題\ref{prop:product-triangle-cross-image-pencil}で処理した。
+$x=-2/3$ の全追加係数はPfaffianが零なので、全階数二の既存尽性を使う。
+
+比例型の同次族は
+命題\ref{prop:product-triangle-cross-homogeneous-membership}により
+$\mathcal Z_x^{\triangle,3}$ に入る。
+$x=\pm2/3,w=0$ の二例外軸は
+定理\ref{thm:product-triangle-zero-pure-five-components}により
+$\mathcal Z_x^{\triangle,5}$ に入る。
+$x=w=0$ の全追加係数はやはりPfaffianが零である。
+有限正常形の表の全行を尽くしたので、主張が従う。
+\end{proof}
+
+\begin{corollary}[一つのPoisson境界を持つ全三角形型]
+\label{cor:product-triangle-poisson-boundary-exhaustive}
+一方の純粋零曲線が三角形であり、その三辺の少なくとも一つ $L$ について
+$L\times\PP^2$ が全Poisson構造のPoisson部分多様体であるとする。
+因子交換の場合も含め、その構造は本稿で認定した成分の和に属する。
+\end{corollary}
+
+\begin{proof}
+純粋三角形の三辺を射影変換で並べ替え、指定された辺を無限遠へ移す。
+第一純粋係数を $ab$ に規格化すると、
+無限遠に沿うPoisson性は式\eqref{eq:product-triangle-UV}の
+$M_6=M_7=0$ と同値である。
+従って直前の定理を適用できる。
+\end{proof}
+
+\begin{remark}[帰属と残る範囲]
+この結果は全閉点の帰属であり、固定三角形切片の被約性を主張しない。
+三つの辺全てが非対数的である三角形型は、別の入力として残る。
+新しい成分の文献上の新規性も、本稿の内部での相異性とは区別する。
+\end{remark}
+
+\nolinkurl{check_product_triangle_cross_membership.py} は、
+既存二族との全係数同定、例外軸の実Poisson pencil、
+新しい交換対の全Jacobi・群方向・尺度方向と混合階数を再生成する。
+\texttt{--certificates} で非零小行列式の行・列を表示する。

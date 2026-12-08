@@ -1,0 +1,191 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-09 / v0.54. 可換な両側交差係数の全閉点還元。
+
+\subsection{可換な両側交差係数の有限正常形}
+\label{sec:product-triangle-commuting-cross}
+
+第一pureを $ab$ とし、無限遠境界が対数的な表示
+\[
+ U=aA+P+bR,\qquad V=bH+Q+aS
+\]
+を用いる。本節では $R,S\ne0$ および $[R,S]=0$ を仮定する。
+$P,Q$ は初めから任意の $\mathfrak{sl}_3$ の元とし、
+第二pure $B$ の全十係数を残す。
+順序付き対を変える抽象的な $\mathrm{GL}_2$ 作用は使わない。
+
+\begin{theorem}[可換交差対の全閉点還元]
+\label{thm:product-triangle-commuting-cross-normalforms}
+上記の全Poisson閉点は、第二pureが滑らかな二次曲線と直線の和となるものと、
+以下の八つの正常族で覆われる。
+前者は定理\ref{thm:product-conic-line-pure-exhaustive}により既出成分へ帰属する。
+後者では全て $B=0$ である。
+
+共通像型を
+\begin{equation}\label{eq:product-triangle-image-cross-normal}
+ R=E_{01},\quad S=E_{02},\quad
+ A=\operatorname{diag}(x,-1-2x,1+x),\quad
+ H=\operatorname{diag}(-x,-x-1,1+2x)
+\end{equation}
+とし、比例型を
+\begin{equation}\label{eq:product-triangle-proportional-cross-normal}
+\begin{gathered}
+ R=S=E_{01},\quad
+ A=C/2-H_{\rm i},\quad H=C/2+H_{\rm i},\\
+ C=\operatorname{diag}(x,x,-2x)+wE_{21},\qquad
+ H_{\rm i}=\operatorname{diag}(2/3,-1/3,-1/3)
+\end{gathered}
+\end{equation}
+とする。表の全パラメーターは零値も許す。
+\[
+\begin{array}{c|c|c|c}
+ \text{型}&\text{制約}&P&Q\\\hline
+ \text{共通像}&x\in\CC&0&0\\
+ \text{共通像}&x=-2/3&\alpha E_{01}+\beta E_{02}
+                            &\delta E_{01}+\eta E_{02}\\
+ \text{共通像}&x=-1/3&-tE_{02}&tE_{12}\\
+ \text{共通像}&x=-1/3&-tE_{21}&-tE_{01}\\\hline
+ \text{比例}&x,w\in\CC&0&0\\
+ \text{比例}&x=w=0&\alpha E_{01}+\beta E_{02}
+                            &\delta E_{01}+\eta E_{02}\\
+ \text{比例}&x=2/3,\ w=0&-tE_{12}&-tE_{02}\\
+ \text{比例}&x=-2/3,\ w=0&-tE_{02}&tE_{12}
+\end{array}
+\]
+第二行と第六行は全てPoisson階数二である。
+この表は全閉点の被覆であり、固定切片の根基性や、各正常族が相異なる成分となることは主張しない。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:product-triangle-cross-minimal-commuting}より
+$R,S$ はともに階数一かつ二乗零であり、$[H,A]=0$ である。
+以下では全十係数の $B$ に対する四式
+\begin{equation}\label{eq:product-triangle-cross-homogeneous-cubic}
+ L_AB=X_R\wedge X_S,\quad L_HB=-X_R\wedge X_S,\quad
+ L_RB=(X_A-X_H)\wedge X_R,\quad
+ L_SB=(X_H-X_A)\wedge X_S
+\end{equation}
+を、残る平坦性式および $P,Q$ の純粋適合式と合わせて使う。
+
+独立な可換対では共通像または共通核を持ち、
+順序付き対そのものをtarget共役で、順に
+$(E_{01},E_{02})$ または $(E_{01},E_{21})$ とできる。
+比例対ではsource対角変換が $(R,S)$ に互いに逆数の尺度を掛け、
+target共役が両者に共通の非零尺度を掛けるので、$R=S=E_{01}$ とできる。
+いずれも実際の射影変換である。
+
+\paragraph{独立な共通像.}
+二つのgrading条件の全解は
+\[
+ A=\begin{pmatrix}x&p&q\\0&-1-2x&r\\0&0&1+x\end{pmatrix},\qquad
+ H=\begin{pmatrix}h&u&v\\0&h-1&0\\0&w&1-2h\end{pmatrix}
+\]
+である。$[H,A]=0$ と式\eqref{eq:product-triangle-cross-homogeneous-cubic}の
+全係数イデアルは正確に
+\[
+ h=-x,\quad r=w=0,\quad p=(3x+1)u,\quad v=(3x+1)q,\quad B=0
+\]
+で生成される。
+$T=I+uE_{01}-qE_{02}$ による共役は $R,S$ を保って
+式\eqref{eq:product-triangle-image-cross-normal}を与える。
+パラメーターによる除算はない。
+
+この正常化の後、全 $P,Q$ の残余イデアルは
+\[
+ P=\alpha E_{01}+\beta E_{02}+\gamma E_{21},\qquad
+ Q=\delta E_{01}+\eta E_{02}+\zeta E_{12}
+\]
+および
+\begin{equation}\label{eq:product-triangle-image-cross-constant-ideal}
+\begin{gathered}
+ \gamma=(3x+2)\delta,\quad
+ (3x+2)\alpha=(3x+2)\eta=0,\quad (3x+2)\beta+\zeta=0,\\
+ (3x+1)\zeta=0,\quad
+ (3x+1)(3x+2)\delta=0,\quad \zeta\delta=0
+\end{gathered}
+\end{equation}
+に一致する。
+ここでは $[Q,P]=0$、残る二つの平坦性式、$P,Q$ に関する二つの純粋適合式を
+全て課している。
+$x\notin\{-1/3,-2/3\}$ では $P=Q=0$、
+$x=-2/3$ では任意の共通像対、$x=-1/3$ では
+$P=-tE_{02}-uE_{21}$、$Q=tE_{12}-uE_{01}$、$tu=0$ を得る。
+これが表の最初の四行である。
+
+\paragraph{独立な共通核.}
+$R=E_{01},S=E_{21}$ とする。grading条件の全解を
+\[
+ A=\begin{pmatrix}x&p&0\\0&(1-x)/2&0\\r&z&(-1-x)/2\end{pmatrix},\qquad
+ H=\begin{pmatrix}h&u&v\\0&h-1&0\\0&q&1-2h\end{pmatrix}
+\]
+と書くと、全係数イデアルは
+\[
+ r=v=0,\quad x=2h-1,\quad p=(3h-2)u,\quad q=(3h-2)z,
+\]
+\[
+ B=3(h-1)cd+3(1-h)zc^2+3(h-1)uc^2d+\ell c^3,
+ \qquad 3(h-1)\bigl(\ell+3(h-1)uz\bigr)=1
+\]
+に等しい。
+$T=I+uE_{01}-zE_{21}$ は $R,S$ を保ち、パラメーターの除算なしに
+\begin{equation}\label{eq:product-triangle-kernel-cross-normal}
+\begin{gathered}
+ A=\operatorname{diag}(2h-1,1-h,-h),\quad
+ H=\operatorname{diag}(h,h-1,1-2h),\\
+ B=3(h-1)cd+e c^3,\qquad 3(h-1)e=1
+\end{gathered}
+\end{equation}
+へ移す。従って第二pureは、斉次座標 $(z_0:c:d)$ で
+$c(3(h-1)z_0d+ec^2)$ となる。
+二次因子の対称行列の行列式は $-9e(h-1)^2/4\ne0$ である。
+残る $P,Q$ が何であっても、一方のpureが滑らかな二次曲線と直線を含むので、
+既知の全帰属定理を適用できる。
+
+\paragraph{比例する最小冪零対.}
+$R=S=N=E_{01}$ とする。式\eqref{eq:product-triangle-cross-homogeneous-cubic}の
+最後の二式から $X_{H-A}\wedge X_N=0$ を得る。
+$K=(H-A)/2$ は $[K,N]=N$ を満たすので、その全形は
+\[
+ K=D(t)+uE_{01}+vE_{02}+zE_{21},\qquad
+ D(t)=\operatorname{diag}((t+1)/3,(t-2)/3,(1-2t)/3)
+\]
+である。外積は $c^2((1-t)d+zc)$ なので $t=1,z=0$ であり、
+$I+uE_{01}+vE_{02}$ によって $K=H_{\rm i}$ とできる。
+$C=A+H$ は $N,H_{\rm i}$ と可換だから、
+式\eqref{eq:product-triangle-proportional-cross-normal}の全二変数形を得る。
+四つの純粋適合式の全十係数イデアルは $B=0$ そのものである。
+
+$x\ne0$ では $I-wE_{21}/(3x)$ によって $w=0$ とできる。
+$w=0$ の全 $P,Q$ 残余イデアルは
+\[
+ P=\alpha E_{01}+\beta E_{02}+\gamma E_{12},\qquad
+ Q=\delta E_{01}+\eta E_{02}+\zeta E_{12}
+\]
+と
+\begin{equation}\label{eq:product-triangle-proportional-cross-constant-ideal}
+ 2\gamma=3x\eta,\quad x\alpha=x\delta=0,\quad
+ 3x\beta=2\zeta,\quad (3x+2)\zeta=0,\quad x(3x-2)\eta=0
+\end{equation}
+で生成される。
+従って $x=0,2/3,-2/3$ とその補集合に分ければ表の比例型を得る。
+$x=0,w\ne0$ では $N,H_{\rm i}$ を保つ対角共役によって $w=1$ とでき、
+全残余イデアルは $P=Q=0$ である。
+これは $x=0$ の冪零 $C$ を捨てた議論ではない。
+
+表の全族は大域八十四座標に属し、全Jacobi式を恒等的に満たす。
+第二行と第六行では全target場が各点で同じ動径方向を向くので
+混合部分の行列式が零となる。
+$B=0$ と合わせてPfaffianは零であり、第一pure $ab\ne0$ から一般階数二である。
+各係数イデアルの等号と全Jacobi恒等式は
+\nolinkurl{check_product_triangle_commuting_cross.py} が $\mathbb Q$ 上で再生成する。
+\end{proof}
+
+\begin{remark}[二つずつの例外軸の同一視]
+\label{rem:product-triangle-cross-axis-exchanges}
+表の共通像の二例外軸は
+$\Phi(a,b;c,d)=(b,a;-d,-c)$ と全体尺度 $-1$ で移り合う。
+比例型の二例外軸は $\Phi(a,b;c,d)=(b,a;-c,-d)$ と尺度 $-1$ で移り合う。
+いずれも全六係数の恒等式である。
+さらにsourceの共通拡大 $(a,b)\mapsto(\lambda a,\lambda b)$ は
+$A,H,R,S$ を保って $P,Q$ を $\lambda$ 倍するので、
+各例外軸の非零点は単一軌道となる。
+\end{remark}

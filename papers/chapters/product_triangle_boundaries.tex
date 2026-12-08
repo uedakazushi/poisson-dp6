@@ -1,12 +1,14 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.47.
+% 2026-12-09 / v0.54.
 
 \section{三角形純粋成分の境界・帰属と局所環}
 \label{sec:chapter-product-triangle-boundaries}
 全Jacobi方程式を有限行列系へ還元し、対数型、一境界型、定数二境界型、
 片側アフィン切片の順に扱う。共鳴点の局所環と、非半単純なgradingも含む
-片側アフィン切片全体の閉点帰属を含む。
-一方の純粋係数が零となる三角形型の四成分と、その二重直線への退化も構成する。
+片側アフィン切片全体の閉点帰属を含む。続いて両側交差対の最小性・可換性と
+全係数正常形を証明し、少なくとも一本のPoisson境界直線を持つ全構造を尽くす。
+一方の純粋係数が零となる三角形型の六成分を構成する。
+混合階数三・四の四成分では二重直線への退化も扱う。
 
 \input{sections/product_triangle_pure_reduction}
 \input{sections/product_triangle_log_membership}
@@ -22,3 +24,7 @@
 \input{sections/product_triangle_minimal_affine}
 \input{sections/product_triangle_minimal_diagonal}
 \input{sections/product_triangle_minimal_resonant}
+
+\input{sections/product_triangle_cross_nilpotents}
+\input{sections/product_triangle_commuting_cross}
+\input{sections/product_triangle_cross_membership}

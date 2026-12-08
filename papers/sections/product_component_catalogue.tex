@@ -1,9 +1,9 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.53.
+% 2026-12-09 / v0.54.
 
-\begin{corollary}[少なくとも百四の成分]
+\begin{corollary}[少なくとも百六の成分]
 \label{cor:product-components}
-$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の百四の相異なる既約成分を持つ。
+$\Pois(\PP^2\times\PP^2)_{\mathrm{red}}$ は、少なくとも次の百六の相異なる既約成分を持つ。
 \begin{longtable}{l|r|r|r}
 族&成分数&アフィン次元&一般混合階数\\\hline
 \endfirsthead
@@ -68,6 +68,7 @@ $\mathcal B^\triangle$&1&17&5\\
 $\mathcal D^\triangle$&1&16&5\\
 $\mathcal Z_x^{\triangle,3},\mathcal Z_y^{\triangle,3}$&2&16&3\\
 $\mathcal Z_x^{\triangle,4},\mathcal Z_y^{\triangle,4}$&2&16&4\\
+$\mathcal Z_x^{\triangle,5},\mathcal Z_y^{\triangle,5}$&2&16&5\\
 \end{longtable}
 次の十六成分
 \[
@@ -89,13 +90,13 @@ $\mathcal O_x^{\mathrm{dc},2,(3)},\mathcal O_y^{\mathrm{dc},2,(3)}$ の
 また、$\mathcal T_{\mathrm{dl}}^{(3)}$ の一般横断環は
 $\CC[[\zeta]]/(\zeta^3)$ で、長さ三・埋込み次元一である。
 従って長さ三の成分は合計五つで、二種類の横断環を持つ。
-他の八十一成分の一般点は滑らかである。
+他の八十三成分の一般点は滑らかである。
 一般の点ごとの階数は
 \[
 \mathcal N_x,\mathcal N_y,\mathcal E_{2,x},\mathcal E_{2,y},\quad
 \mathcal E_{-1,x},\mathcal E_{-1,y},\mathcal R_\triangle,\mathcal P_{\mathrm{net}}
 \]
-の八成分で二、残る九十六成分で四である。
+の八成分で二、残る九十八成分で四である。
 \end{corollary}
 \begin{proof}
 各成分性と一般点の局所構造は上の諸定理で証明した。
@@ -142,7 +143,7 @@ $\mathcal Q_{\mathrm{sr}},\mathcal Q_{\mathrm{rs}}$ の一般混合階数は三�
 定理\ref{thm:product-nonlie-support-components}の$\mathcal Y_x,\mathcal Y_y$ は、一般混合階数三で片側の支持がLie部分代数でないことにより、同じ次元・混合階数・Poisson階数の既存成分から区別される。
 二成分の間は、三角形となる純粋曲線の因子によって区別される。
 定理\ref{thm:product-double-flag-component}の $\mathcal X$ は十五次元であり、
-十六次元以上の百一成分とは次元によって区別される。
+十六次元以上の百三成分とは次元によって区別される。
 定理\ref{thm:product-rankfour-double-components}の
 $\mathcal N_x^{(4)},\mathcal N_y^{(4)}$ も十五次元であり、
 一般混合階数四によって $\mathcal X$ と異なる。
@@ -231,10 +232,16 @@ $\mathcal O_{x,y}^{\mathrm{dc},-3},\mathcal O_{x,y}^{\mathrm{dc},3/2}$ は
 $\mathcal O_{x,y}^{\mathrm{dc},2,(3)}$ は十六次元・一般横断長さ三・埋込次元二であり、
 一般点滑らか、横断二重、一変数三重の十六次元成分と全て異なる。
 交換対の内部では一般純粋型の順序が異なる。
-これで百四成分の相異性が従う。点ごとの階数は各構成の式から分かる。
+定理\ref{thm:product-triangle-zero-pure-five-components}の
+$\mathcal Z_{x,y}^{\triangle,5}$ は十六次元・一般混合階数五であり、
+同次元・同混合階数の既存 $\mathcal P_{x,y}^{\triangle}$、
+$\mathcal Q_{x,y}^{\triangle}$、$\mathcal D^{\triangle}$ とは
+一方の純粋係数の恒等的零性で異なる。
+交換対の内部は零となる純粋係数の側で区別される。
+これで百六成分の相異性が従う。点ごとの階数は各構成の式から分かる。
 \end{proof}
 \begin{remark}
-この百四成分が全成分を尽くすことは未証明である。
+この百六成分が全成分を尽くすことは未証明である。
 二次曲線と直線の系\ref{cor:product-conic-line-multiple-square-eigenvalues}、
 指定した半単純対称性切片の系\ref{cor:product-semisimple-slice-exhaustive}、
 共点三直線の冪単残余に対する系\ref{cor:product-unipotent-squarefree-nonlog-normalform}は
