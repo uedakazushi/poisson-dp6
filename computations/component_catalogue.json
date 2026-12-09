@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "v0.55",
-  "date": "2026-12-09",
+  "version": "v0.57",
+  "date": "2026-12-10",
   "scope": "Pois(P2 x P2)_red",
   "count_status": "lower_bound",
   "catalogue_source": {
@@ -440,18 +440,22 @@
       "poisson_rank": 4,
       "mixed_rank": 8,
       "generic_local_type": "smooth",
-      "swap_id": null,
+      "swap_id": "k_s",
       "zero_pure_sides": [],
       "proof_refs": [
         {
           "path": "papers/sections/product_casimir_components.tex",
           "label": "thm:product-same-casimir-component"
+        },
+        {
+          "path": "papers/sections/product_casimir_components.tex",
+          "label": "cor:product-casimir-exchange"
         }
       ],
       "checkers": [
         "computations/check_product_casimir_components.py"
       ],
-      "metadata_note": "因子交換の像は本索引では未確認。成分性や一般不変量の未確認を意味しない。"
+      "metadata_note": "因子交換不変性は cor:product-casimir-exchange で全線型族の係数恒等式から証明。"
     },
     {
       "id": "k_vee",
@@ -460,18 +464,22 @@
       "poisson_rank": 4,
       "mixed_rank": 8,
       "generic_local_type": "smooth",
-      "swap_id": null,
+      "swap_id": "k_vee",
       "zero_pure_sides": [],
       "proof_refs": [
         {
           "path": "papers/sections/product_casimir_components.tex",
           "label": "thm:product-dual-casimir-component"
+        },
+        {
+          "path": "papers/sections/product_casimir_components.tex",
+          "label": "cor:product-casimir-exchange"
         }
       ],
       "checkers": [
         "computations/check_product_casimir_components.py"
       ],
-      "metadata_note": "因子交換の像は本索引では未確認。成分性や一般不変量の未確認を意味しない。"
+      "metadata_note": "因子交換不変性は cor:product-casimir-exchange で全線型族の係数恒等式から証明。"
     },
     {
       "id": "h_x",

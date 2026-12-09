@@ -1,0 +1,253 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.57. 三つの二次元平方零境界束の配置。
+
+\subsection{三つの二次元平方零境界束の配置}
+\label{sec:product-triangle-squarezero-configurations}
+
+本節では第一純粋式を $A=ab$ とし、
+$(M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)$ と書く。
+三境界束 $\langle P,R\rangle,\langle Q,S\rangle,\langle K,L\rangle$ は
+全て二次元で、その全元は平方零であると仮定する。
+従って六行列は全て非零であり、補題\ref{lem:product-triangle-minimal-hexagon}の
+相互零積条件を満たす。
+$V=\CC^3$ とし、共通像型と共通核型の二次元空間をそれぞれ
+\[
+ I(u)=u\otimes u^\perp,\qquad
+ C(\gamma)=\ker\gamma\otimes\gamma
+ \quad(0\ne u\in V,\ 0\ne\gamma\in V^*)
+\]
+と表す。いずれも二次元なので、これらは包含ではなく空間全体の表示である。
+
+三角形の頂点の射影的置換により三つの境界束を任意に置換できる。
+具体的に $(a',b')=(b/a,1/a)$ は第一純粋式を $a'b'$ に保ち、八行列を
+\[
+ (A_0,H,P,Q,R,S,K,L)\longmapsto
+ (H-A_0,-A_0,S,-K,Q,-L,-R,-P)
+\]
+へ移す。また $(a',b')=(b,a)$ と双ベクトル全体の符号変更は
+\[
+ (A_0,H,P,Q,R,S,K,L)\longmapsto
+ (-H,-A_0,-Q,-P,-S,-R,-L,-K)
+\]
+を与える。従って以下の配置の選び方と端点の交換は、実際のsource変換で実現される。
+
+\begin{lemma}[同型の三束の像または核]
+\label{lem:product-triangle-squarezero-three-images}
+三境界束が全て共通像型であれば、その三つの共通像直線は独立である。
+全て共通核型であれば、三つの共通核を定める共変ベクトルは独立である。
+ここでPoisson条件のうち、行列方程式だけで結論が従う。
+\end{lemma}
+
+\begin{proof}
+共通像を $\CC u_0,\CC u_1,\CC u_2$ とする。
+異なる像を持つ非零階数一行列が相互零積なら、両者の核は
+二つの像の張る平面に一致する。
+従って三直線が相異なるが従属するなら、各境界対の二つの行列は
+同じ像と同じ核を持ち、比例してしまう。
+ちょうど二つの像が一致する場合も、第三の境界対の二つの核が一致し、比例する。
+いずれも二次元性に反する。
+
+三つの像が全て一致すると、六行列は同じ空間 $W=I(u)$ に入り、互いの積は零である。
+$F_{01}=F_{02}=0$ と $\langle P,R\rangle=W$ より
+$\operatorname{ad}(H)|_W=1$、
+$F_{10}=F_{20}=0$ と $\langle Q,S\rangle=W$ より
+$\operatorname{ad}(A_0)|_W=-1$ となる。
+従って $F_{21}=0$ は
+\[
+ [H-A_0,K]+K=3K=0
+\]
+を与え、$K\ne0$ に反する。残るのは独立な三像だけである。
+
+共通核の場合の同じ結論は、行列方程式に
+$\theta(M)=-M^t$ を施して上の議論を適用する。
+$\theta$ はLie代数自己同型なので、各平坦性係数は
+$F_{ij}\mapsto-F_{ij}^t$ と変換される。
+この操作を第二因子の射影変換、または八つの三次式を含むPoisson方程式全体の
+自己同型と主張しているのではない。
+\end{proof}
+
+\begin{lemma}[異なる像を持つ混在配置の排除]
+\label{lem:product-triangle-squarezero-mixed-distinct}
+二つの共通像型境界束と一つの共通核型境界束があるとき、
+二つの共通像は一致する。
+双対に、二つの共通核型境界束と一つの共通像型境界束があるとき、
+二つの共通核は一致する。
+ここでも行列方程式だけで結論が従う。
+\end{lemma}
+
+\begin{proof}
+最初の二境界を $I(u),I(v)$、第三を $C(\gamma)$ とし、$u,v$ が独立であると仮定する。
+$P,Q$ の相互零積より、その核は $\langle u,v\rangle$ に一致する。
+$R,L$ と $S,K$ の相互零積は $\gamma(u)=\gamma(v)=0$ を与えるので、
+$\ker\gamma=\langle u,v\rangle$ である。
+$R$ は $P$ と独立だから $R(v)\ne0$ であり、$RL=0$ は $\operatorname{Im}L=\CC u$ を強制する。
+同様に $\operatorname{Im}K=\CC v$ となる。
+従ってtarget共役だけで
+\[
+ \begin{gathered}
+ P=pE_{02},\quad R=rE_{01}+u_1E_{02},\quad
+ Q=qE_{12},\quad S=sE_{10}+v_1E_{12},\\
+ K=kE_{12},\quad L=\ell E_{02},\qquad pqrsk\ell\ne0
+ \end{gathered}
+\]
+と書ける。$u_1,v_1$ は零を含む任意の係数である。
+$F_{01}=0$ の $(0,0),(0,1),(1,2)$ 成分から
+$H_{20}=H_{21}=H_{10}=0$ を得る。
+$F_{10}=0$ の $(1,0),(1,1)$ 成分から
+$(A_0)_{20}=(A_0)_{21}=0$ を得て、
+$F_{12}=0$ の $(1,2)$ 成分から $(A_0)_{10}=0$ を得る。
+従って $H,A_0$ は上三角である。
+しかし $F_{11}$ の対角成分は
+\[
+ sr\operatorname{diag}(-1,1,0)
+\]
+となり、$sr\ne0$ に反する。
+双対の主張は、前補題と同じく行列方程式への $\theta$ の適用で従う。
+\end{proof}
+
+\begin{lemma}[一致する像または核を持つ混在配置の排除]
+\label{lem:product-triangle-squarezero-mixed-coincident}
+三つの二次元平方零境界束のうち、二つが共通像型で同じ像を持ち、
+残る一つが共通核型であるPoisson構造は存在しない。
+二つの共通核型が同じ核を持ち、残る一つが共通像型である場合も存在しない。
+\end{lemma}
+
+\begin{proof}
+まず二つの共通像型を最初の二境界に置く。
+第三境界の共変ベクトルは共通像を零に写すので、target共役により
+\[
+ \begin{gathered}
+ P=pE_{01}+uE_{02},\quad R=rE_{01}+wE_{02},\quad
+ Q=qE_{01}+vE_{02},\quad S=sE_{01}+tE_{02},\\
+ K=kE_{02}+hE_{12},\quad L=\ell E_{02}+jE_{12}
+ \end{gathered}
+\]
+と書ける。三つの順序付き係数行列の行列式は非零である。
+端の零積条件は
+\[
+ rj=sh=0
+\]
+となる。
+
+境界のgrading恒等式から $H,A_0$ は共通像 $\CC e_0$ を保つ。
+$F_{01},F_{02}$ の $E_{01}$ 係数を独立な $P,R$ について比較すると
+$H_{21}=0$、$H_{00}-H_{11}=1$ を得る。
+同様に $F_{10},F_{20}$ と $Q,S$ の独立性から
+$(A_0)_{21}=0$、$(A_0)_{00}-(A_0)_{11}=-1$ を得る。
+従って両行列は上三角である。
+$G=H-A_0$ と書くと $G_{00}-G_{11}=2$ であり、
+$F_{21},F_{12}$ の $E_{12}$ 係数と $(h,j)\ne(0,0)$ から
+$G_{11}-G_{22}=-1$、従って $G_{00}-G_{22}=1$ となる。
+
+$h,j$ がともに非零なら $r=s=0$ であり、同じ二つの行列式の $E_{02}$ 係数は
+\[
+ 2k+hG_{01}=0,\qquad 2\ell+jG_{01}=0
+\]
+となる。これらは $kj-\ell h=0$ を与え、第三束の二次元性に反する。
+残る場合は、上記の実際のsource交換により $h\ne0,j=0$ としてよい。
+このとき $s=0$ である。
+全平坦性方程式を係数ごとに比較すると、次の表示を得る。
+\begin{equation}
+ \label{eq:product-triangle-mixed-coincident-flat}
+ \begin{gathered}
+ P=pE_{01}+uE_{02},\quad R=rE_{01}+wE_{02},\quad Q=qE_{01}+vE_{02},\\
+ S=qhE_{02},\quad K=kE_{02}+hE_{12},\quad L=\frac{rh}{2}E_{02},\\
+ H=\operatorname{diag}(2/3,-1/3,-1/3)-\frac{k}{h}E_{01}+zE_{02},\\
+ A_0=\operatorname{diag}(-1/3,2/3,-1/3)+\frac{k}{h}E_{01}
+       +\left(ph+\frac{kv}{hq}\right)E_{02}+\frac{v}{q}E_{12},\\
+ qhr\ne0,\qquad pw-ur\ne0.
+ \end{gathered}
+\end{equation}
+消去に用いる非零量を明確にするため、導出を述べる。
+$L\in I(e_0)$ なので $F_{01}=F_{02}=0$ は
+$\operatorname{ad}(H)|_{I(e_0)}=1$ を与え、$H$ の対角と $H_{12}=0$ を定める。
+$F_{21}$ の $E_{12}$ 係数は $(A_0)_{11}-(A_0)_{22}=1$ を与え、
+既に得た $(A_0)_{00}-(A_0)_{11}=-1$ とトレース零条件から $A_0$ の対角が定まる。
+$F_{20}$ の $E_{02}$ 係数は $t=qh$ を、$F_{12}$ の $E_{02}$ 係数は
+$\ell=rh/2$ を与える。従って $q,h,r$ は非零である。
+$F_{10}$ の $E_{02}$ 係数は $(A_0)_{12}=v/q$ を定める。
+残る $F_{21},F_{11}$ の $E_{01},E_{02}$ 係数が表示の三つの非対角成分を定め、
+$H_{02}=z$ は自由である。これらの表示を代入すると全ての $F_{ij}$ が零となる。
+$p,u,w,v,k,z$ について零を除外していない。
+
+任意の第二純粋三次式 $B$ に対して
+$\mathcal E_B=cB_c+dB_d-3B$ と置く。
+式\eqref{eq:product-triangle-mixed-coincident-flat}の $T_2,T_3$ は
+\[
+ T_2=(pc+ud)\left(d\left(c+\frac vq d\right)-\mathcal E_B\right),
+ \qquad
+ T_3=-(qc+vd)\mathcal E_B.
+\]
+$P\ne0$ と $q\ne0$ により二つの一次式は非零である。
+従って $T_2=T_3=0$ は
+$\mathcal E_B=d(c+vd/q)=0$ を強制し、矛盾する。
+これで共通像が一致する混在配置を排除した。
+
+共通核が一致する混在配置では、行列方程式にだけ $\theta$ を使うと、
+全ての平坦な解は式\eqref{eq:product-triangle-mixed-coincident-flat}の
+八行列の負転置として表せる。
+三次式の検証は、この表示へ直接行う。
+実際のtarget射影変換
+\begin{equation}
+ \label{eq:product-triangle-mixed-coincident-dual-change}
+ g=\begin{pmatrix}
+ 1&0&0\\ k/h&1&0\\ -z-vk/(hq)&-v/q&1
+ \end{pmatrix}
+\end{equation}
+による共役は、この負転置表示を $k=v=z=0$ の表示へ移す。
+ここで $u,w$ はそれぞれ $u-vp/q,w-vr/q$ に置き換わり、
+$pw-ur\ne0$ は保たれる。
+変換後の必要な第二因子ベクトル場は
+\[
+ X_{A_0}=-c\partial_c-ph\partial_d,\quad
+ X_H=c\partial_c+d\partial_d,\quad
+ X_Q=-q\partial_c,\quad X_S=-qh\partial_d,\quad
+ X_K=-hc\partial_d.
+\]
+従って全三次式のうち二つは
+\[
+ T_3=q(-d+ph-B_c),\qquad T_5=qh(3c-B_d).
+\]
+$q h\ne0$ より $B_c=-d+ph$、$B_d=3c$ となるが、混合偏微分は
+それぞれ $-1$ と $3$ となり一致しない。従ってこの場合もPoisson補完は存在しない。
+負転置をPoisson方程式全体の対称性として用いてはいない。
+\end{proof}
+
+\begin{theorem}[三つの二次元平方零境界束の全配置]
+\label{thm:product-triangle-three-two-dimensional-boundaries}
+第一純粋成分が三角形であるPoisson構造について、
+三つの境界束が全て二次元で、その全元が平方零であるとする。
+このとき三束は全て共通像型で像直線が独立であるか、
+全て共通核型で核を定める共変ベクトルが独立である。
+従って実際のtarget共役により、その六つの順序付き行列は
+\[
+ P=pE_{02},\quad R=rE_{01},\quad Q=qE_{12},\quad S=sE_{10},\quad
+ K=kE_{20},\quad L=\ell E_{21},\qquad prqsk\ell\ne0
+\]
+またはこの六式の $E_{ij}$ を $E_{ji}$ に置き換えた表示を持つ。
+二つの表示はそれぞれ独立に得られる正常形であり、
+負転置による大域Poisson構造の同一視は含まない。
+第一の場合は $\mathcal K_\vee$、第二の場合は $\mathcal K_{\mathrm s}$ に属する。
+従ってこの条件を満たす全閉点は認定済み成分へ帰属する。
+\end{theorem}
+
+\begin{proof}
+同型の三束は補題\ref{lem:product-triangle-squarezero-three-images}による。
+型が混在する場合には、三つのうち二つが同型である。
+補題\ref{lem:product-triangle-squarezero-mixed-distinct}と
+補題\ref{lem:product-triangle-squarezero-mixed-coincident}が全ての混在配置を排除する。
+独立な像または核に対する順序付き正常形は
+注意\ref{rem:product-triangle-three-common-images}による。
+全係数の補完と成分帰属は、以下の
+定理\ref{thm:product-triangle-squarezero-image}と
+定理\ref{thm:product-triangle-squarezero-kernel}でそれぞれ独立に示す。
+\end{proof}
+
+\paragraph{検算範囲.}
+\nolinkurl{computations/check_product_triangle_squarezero_configurations.py} は、
+実際のsource境界置換、混在配置の零積と排除に用いる係数、
+式\eqref{eq:product-triangle-mixed-coincident-flat}の全平坦性、
+任意の十係数の第二純粋式に対する三次式の矛盾、
+および式\eqref{eq:product-triangle-mixed-coincident-dual-change}の実共役を検算する。
+配置の幾何学的尽性と、非零条件の下での消去の必要性は上の証明による。
+本節は三束の全てが二次元である範囲を扱い、一次元境界束を含む場合の全帰属は本節では主張しない。

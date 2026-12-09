@@ -1,0 +1,123 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.57. 独立な三共通核を持つ平方零境界の全帰属。
+
+\subsection{独立な三共通核を持つ平方零境界と標準対角Casimir成分}
+\label{sec:product-triangle-squarezero-kernel}
+
+記号を式\eqref{eq:product-triangle-UV}に合わせ、
+$(M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)$ と書く。
+本節では三つの境界束が二次元共通核型であり、
+三つの共通核平面を定める共変ベクトルが一次独立である場合を扱う。
+境界データの正常化は注意\ref{rem:product-triangle-three-common-images}による。
+
+\begin{theorem}[三つの独立な共通核の全補完]
+\label{thm:product-triangle-squarezero-kernel}
+第一純粋成分が $A=ab$ であり、三境界束が上の条件を満たすとする。
+第二因子の射影座標変換により
+\[
+ P=pE_{20},\quad R=rE_{10},\quad Q=qE_{21},\quad
+ S=sE_{01},\quad K=kE_{02},\quad L=\ell E_{12},
+ \qquad prqsk\ell\ne0
+\]
+と書くと、全Poisson条件は次の表示に必要十分である。
+\begin{equation}
+\label{eq:product-triangle-squarezero-kernel-family}
+\begin{gathered}
+ k=-\frac{rs}{p},\qquad \ell=-\frac{rs}{q},\qquad
+ u=\frac{qr}{p},\qquad v=\frac{ps}{q},\qquad B=cd,\\
+ A_0=\frac13\operatorname{diag}(2u+v-1,-u+v+2,-u-2v-1),\\
+ H=\frac13\operatorname{diag}(u-v-2,u+2v+1,-2u-v+1).
+\end{gathered}
+\end{equation}
+この全族は、定理\ref{thm:product-same-casimir-component}の
+十七次元成分 $\mathcal K_{\mathrm s}$ に属する。
+第二純粋式は当初十係数を持つ任意の三次式としており、
+他の混合係数やPoisson階数への追加仮定は置かない。
+\end{theorem}
+
+\begin{proof}
+まず全係数の必要条件を求める。
+以下では $F_{ij}$ は式\eqref{eq:product-triangle-flat-ten}の曲率係数である。
+$F_{10}=F_{20}=0$ の非対角成分と $q,s\ne0$ から
+\[
+ (A_0)_{02}=(A_0)_{12}=(A_0)_{10}=(A_0)_{20}=0
+\]
+を得る。同様に $F_{01}=F_{02}=0$ と $p,r\ne0$ から
+\[
+ H_{02}=H_{12}=H_{01}=H_{21}=0
+\]
+となる。さらに $F_{21}=0$ は
+$H_{20}=(A_0)_{20}=0$、$H_{10}=(A_0)_{10}=0$、
+$(A_0)_{21}=H_{21}=0$ を与え、$F_{12}=0$ は $(A_0)_{01}=H_{01}=0$ を与える。
+従って $A_0,H$ はともに対角行列である。
+このとき
+\[
+ F_{11}=\operatorname{diag}(kp+rs,-\ell q-rs,\ell q-kp)
+\]
+だから $kp=\ell q=-rs$ である。
+
+$A_0=\operatorname{diag}(\alpha,\beta,-\alpha-\beta)$、
+$H=\operatorname{diag}(\gamma,\delta,-\gamma-\delta)$ と書く。
+残る四つの境界係数は
+\[
+ \alpha+2\beta=1+v,\qquad -\alpha+\beta=1-u,\qquad
+ -2\gamma-\delta=1-u,\qquad -\gamma+\delta=1+v
+\]
+を与え、その唯一の解が式\eqref{eq:product-triangle-squarezero-kernel-family}である。
+この表示を代入すると十個の行列方程式は全て恒等的に成立する。
+ここまでの除算は非零を仮定した六つの境界係数と非零有理数によるものだけである。
+
+次に第二純粋式 $B$ の十係数を保って
+式\eqref{eq:product-triangle-cubic-eight}を使うと、
+\[
+ T_2=p(\partial_dB-c),\qquad T_4=r(\partial_cB-d)
+\]
+となる。従って $B=cd+\beta_0$ であり、
+この表示に対して $T_5=3s\beta_0c$ だから $\beta_0=0$ となる。
+$B=cd$ のとき残る六つの三次式も恒等的に零となる。
+これで必要性と十分性を共に示した。
+
+成分帰属を実際の射影変換で示す。
+第二因子の対角変換
+\[
+ g=\operatorname{diag}\left(1,\frac qp,\frac sq\right)
+\]
+は、順序付き六係数を
+\[
+ (p,r,q,s,k,\ell)\longmapsto(v,u,v,v,-u,-u)
+\]
+へ移し、$A_0,H$ および第二純粋式 $cd$ を保つ。
+一方、定理\ref{thm:product-same-casimir-component}の線型族
+$t\pi_{\mathrm s}+\rho r_{\mathrm s}+\eta h_{\mathrm s}$ に対して
+\[
+ t=\frac{u+v}{2},\qquad \rho=\frac{u-v}{2},\qquad \eta=1-\rho
+\]
+と置き、第二因子の循環置換
+\[
+ C=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}
+\]
+を施す。その八つの混合行列は
+\[
+ \begin{gathered}
+ A_0=\operatorname{diag}(t-\eta/3,2\eta/3,-t-\eta/3),\\
+ H=\operatorname{diag}(-2\eta/3,t+\eta/3,-t+\eta/3),\\
+ P=(t-\rho)E_{20},\quad R=(t+\rho)E_{10},\quad Q=(t-\rho)E_{21},\\
+ S=(t-\rho)E_{01},\quad K=-(t+\rho)E_{02},\quad L=-(t+\rho)E_{12}
+ \end{gathered}
+\]
+である。両純粋係数は $\rho+\eta=1$ により $ab,cd$ である。
+従ってこれらは $g_*\pi$ の全係数と一致し、
+\[
+ g_*\pi=C_*\bigl(t\pi_{\mathrm s}+\rho r_{\mathrm s}+\eta h_{\mathrm s}\bigr)
+ \in\mathcal K_{\mathrm s}
+\]
+を得る。$\mathcal K_{\mathrm s}$ の群不変性から $\pi$ 自身も同じ成分に属する。
+この同定では転置を第二因子の幾何学的変換として用いていない。
+\end{proof}
+
+\paragraph{検算範囲.}
+\nolinkurl{computations/check_product_triangle_squarezero_kernel.py} は、
+全平坦性方程式の非対角消去、残る対角条件、十係数の $B$ の還元、
+全パラメーターでの四つのJacobi式、および上の実際の対角変換・循環置換による
+既存Casimir族との全係数一致を有理数上で検証する。
+三共通核が従属する配置や低次元の境界束は、本定理の仮定には含めない。

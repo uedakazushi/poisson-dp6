@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-06 / v0.10. Casimir点を含む標準r行列成分。
+% 2026-12-10 / v0.57. Casimir点を含む標準r行列成分と因子交換。
 \subsection{二つの対角作用から生じる十七次元成分}
 \label{sec:product-casimir-standard}
 
@@ -171,6 +171,24 @@ $B=(u+v)cd\partial_c\wedge\partial_d$ であり、Pfaffianは
 多項式環の一意分解によりこの閉集合には属さない。
 従って $\mathcal K_{\mathrm s}$ と $\mathcal K_\vee$ は異なる。
 既存の十七次元三成分とは混合階数で、残りとは次元で区別できる。
+\end{proof}
+
+\begin{corollary}[二つのCasimir成分の因子交換不変性]
+\label{cor:product-casimir-exchange}
+因子交換 $\iota(x,y)=(y,x)$ は、$\mathcal K_{\mathrm s}$ と
+$\mathcal K_\vee$ のそれぞれを保つ。
+\end{corollary}
+\begin{proof}
+全六係数の表示から
+\[
+ \iota_*(\pi_C,r_\vee,h_\vee)=(-\pi_C,-r_\vee,h_\vee),\qquad
+ \iota_*(\pi_{\mathrm s},r_{\mathrm s},h_{\mathrm s})
+ =(-\pi_{\mathrm s},r_{\mathrm s},h_{\mathrm s})
+\]
+となる。従って $L_\vee,L_{\mathrm s}$ はそれぞれ保たれる。
+因子交換は $G$ の二因子を交換するから、それぞれの群掃引の閉包も保たれる。
+この六つの基底恒等式は
+\nolinkurl{check_product_casimir_components.py} が既存の因子交換関数で検証する。
 \end{proof}
 
 \paragraph{修正古典Yang--Baxter方程式との正確な関係。}

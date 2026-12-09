@@ -1,0 +1,209 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.57. 両端係数が非零な一次元平方零境界の全帰属。
+
+\subsection{両端係数が非零な一次元平方零境界}
+\label{sec:product-triangle-squarezero-line}
+
+三角形の正則境界の全帰属後に残る平方零境界のうち、
+一次元束の二つの順序付き係数がともに非零な場合を扱う。
+境界束の抽象的な基底変更によって係数を消すことはしない。
+
+\begin{theorem}[一次元平方零境界の両端非零部分]
+\label{thm:product-triangle-squarezero-line-two-endpoints}
+第一純粋成分が三角形である大域Poisson構造について、
+式\eqref{eq:product-triangle-UV}の記号を
+\[
+ (M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)
+\]
+とする。三つの境界束 $\langle P,R\rangle$、$\langle Q,S\rangle$、
+$\langle K,L\rangle$ の全元が平方零であり、
+\[
+ P=pF,\qquad R=rF,\qquad F\ne0,\qquad pr\ne0
+\]
+と書けると仮定する。
+このとき一般Poisson階数は二であるか、または
+$Q=S=0$ もしくは $K=L=0$ である。
+従って全ての閉点が認定済み成分の和に属する。
+
+特に未帰属の三角形入力で一次元の境界束が現れるなら、
+その二つの順序付き係数の一方は零である。
+この主張は閉点の帰属であり、係数概型の被約性は結論しない。
+\end{theorem}
+
+\begin{proof}
+\emph{第一段階：境界の正常化と横方向の排除。}
+$Q=S=0$ または $K=L=0$ なら結論は直ちに成立するので、以下では他の二境界束も非零とする。
+$F^2=0$ と $F\ne0$ より $F$ は階数一であり、targetの共役で
+$F=E_{02}$ とできる。実際のsource座標変換
+\[
+ a'=a/p,\qquad b'=rb/p
+\]
+は第一純粋係数 $ab$ を $a'b'$ に保ち、順序付き対を $(P,R)=(F,F)$ に移す。
+以後は添字を省き、この正常形で考える。
+
+境界の四行列式から
+\[
+ [Q,F]=[L,F]=0,\qquad [H,F]=F
+\]
+を得る。$F$ の中心化代数とgrading方程式の全解を求め、
+$Q,L$ が冪零であることを使うと
+\[
+ Q=qE_{01}+uF+vE_{12},\qquad
+ L=\ell E_{01}+wF+tE_{12},\qquad qv=\ell t=0,
+\]
+\[
+ H=\begin{pmatrix}h+1&b&g\\0&-2h-1&e\\0&0&h\end{pmatrix}
+\]
+と書ける。
+二つの三次式の差は
+\[
+ T_2-T_4=X_{Q+L-H}\wedge X_F
+ =-(3h+1)cd^2+(e-v-t)d^3.
+\]
+従って $h=-1/3$、$e=v+t$ である。
+$Z=bE_{01}+(g+be)F$ に対し $Z^2=0$ であり、$I+Z$ によるtarget共役は
+$F$ を保って $H$ を
+\[
+ H=D+(v+t)E_{12},\qquad
+ D=\operatorname{diag}(2/3,-1/3,-1/3)
+\]
+へ移す。この操作は $Q,L$ の表示の型と $v,t$ を保つ。
+
+$F_{11}$ の $(2,0),(1,0)$ 成分から $(A_0)_{20}=(A_0)_{10}=0$ を得る。
+次に $F_{11}-F_{10}-F_{12}$ の $(1,2)$ 成分を比較すると $v=t$ である。
+$v\ne0$ と仮定すると、$qv=\ell t=0$ より $q=\ell=0$。
+$F_{10},F_{12}$ の $(1,1)$ 成分から $(A_0)_{21}=0$ となり、
+三行列式の $(0,1)$ 成分から $S_{21}=K_{21}=(A_0)_{01}=0$ となる。
+全十係数の $B$ に対して $T_2=0$ を課すと
+\[
+ B=(v-(A_0)_{12})d^2-((A_0)_{00}+2(A_0)_{11})cd+B_3,
+\]
+ただし $B_3$ は任意の斉次三次式である。
+さらに $F_{10},F_{12}$ の $(1,2)$ 成分から
+\[
+ S_{10}=((A_0)_{00}+2(A_0)_{11}+1)v,\qquad
+ K_{10}=((A_0)_{00}+2(A_0)_{11}-1)v.
+\]
+これらを $T_0$ の $d^2$ 係数に代入すると $-3v=0$ となり矛盾する。
+この係数恒等式に $u,w$ その他のパラメーターによる除法はない。
+従って必ず $v=t=0$ であり、
+\begin{equation}
+\label{eq:product-triangle-squarezero-line-image-normal}
+ H=D,\quad P=R=F,\quad
+ Q=qE_{01}+uF,\quad L=\ell E_{01}+wF
+\end{equation}
+に至る。
+\emph{第二段階：二次元商と全帰属。}
+三行列式の同じ成分から
+\[
+ (A_0)_{10}=(A_0)_{20}=S_{10}=S_{20}=K_{10}=K_{20}=0.
+\]
+$S^2=K^2=0$ より、閉点では $S_{00}=K_{00}=0$ である。
+従って $V=\CC e_0\oplus W$ に関して
+\[
+ A_0=\begin{pmatrix}\alpha&\mathbf r\\0&C\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&\mathbf s\\0&Y\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&\mathbf k\\0&Z\end{pmatrix},
+ \quad \operatorname{tr}Y=\operatorname{tr}Z=0.
+\]
+ここで $Y^2=Z^2=YZ=ZY=0$ である。
+最後の相互積零は補題\ref{lem:product-triangle-minimal-hexagon}を使う。
+$F_{20},F_{21}$ の商 $W$ 上の式は
+\begin{equation}
+\label{eq:product-triangle-squarezero-line-opposite-weights}
+ [Y,C]=Y,\qquad [Z,C]=-Z.
+\end{equation}
+二次元上の二つの非零平方零行列が相互積零なら、
+各々の像と核は同じ直線であり、両行列は比例する。
+しかし式\eqref{eq:product-triangle-squarezero-line-opposite-weights}は
+非零な比例行列に異なる重みを与えるため、$Y,Z$ の少なくとも一方は零である。
+
+$x=(c,d)^t$ とし、二行二列行列 $C'$ に対して
+\[
+ \Delta_{C'}(x)=\det(x,C'x),\qquad
+ \Delta_A=\Delta_C,\quad \Delta_S=\Delta_Y,\quad \Delta_K=\Delta_Z
+\]
+と置く。また $\mathbf q(x)=qc+ud$、$\boldsymbol\ell(x)=\ell c+wd$ と書く。
+$X_F=-dx$、$X_H=-x$ であるから、全十係数の $B$ に対して
+\[
+ T_2=d(3B-cB_c-dB_d-\Delta_A)
+\]
+となる。次数ごとの比較と $T_1=0$ は正確に
+\begin{equation}
+\label{eq:product-triangle-squarezero-line-pure-quotient}
+ B=B_2+B_3,\qquad B_2=\Delta_A,\qquad
+ B_3=-d(\Delta_S+\Delta_K)
+\end{equation}
+を与える。さらに $T_3,T_7$ は
+\begin{equation}
+\label{eq:product-triangle-squarezero-line-row-identities}
+ \mathbf q(x)\Delta_A=d\Delta_S,\qquad
+ \boldsymbol\ell(x)\Delta_A=d\Delta_K
+\end{equation}
+である。これらは $\CC[c,d]$ の恒等式であり、$B$ の形を事前には制限していない。
+
+まず $\Delta_A\ne0$ とする。
+$Z\ne0$ なら $Y=0$ なので、
+式\eqref{eq:product-triangle-squarezero-line-row-identities}から $\mathbf q=0$、すなわち $Q=0$。
+このとき $S$ の像は $\CC e_0$ に含まれ、$T_5$ は
+\[
+ 2\mathbf s(x)\Delta_A=0
+\]
+となる。従って $S=0$ であり、$Q=S=0$ を得る。
+同様に $Y\ne0$ なら $Z=0$、$L=0$ であり、$T_6=2\mathbf k(x)\Delta_A=0$ から $K=0$。
+$Y=Z=0$ の場合には同じ議論を両側に適用する。
+従って $\Delta_A\ne0$ なら、必ず別のPoisson境界が存在する。
+
+最後に $\Delta_A=0$ とする。二次元上ではこの条件は $C$ がスカラー行列であることと同値である。
+式\eqref{eq:product-triangle-squarezero-line-row-identities}より
+$\Delta_S=\Delta_K=0$ なので、トレース零性により $Y=Z=0$ となる。
+式\eqref{eq:product-triangle-squarezero-line-pure-quotient}から $B=0$。
+全八行列の射影ベクトル場は、第二因子のアフィン座標で全て $x=(c,d)^t$ に比例する。
+従って混合二ベクトルの二方向の外積は零であり、
+$\pi\wedge\pi=0$ となる。第一純粋成分は非零なので一般Poisson階数は二である。
+
+一般階数二の全帰属には系\ref{cor:product-all-ranktwo-membership}を、
+別のPoisson境界を持つ場合には系\ref{cor:product-triangle-poisson-boundary-exhaustive}を適用する。
+これで全ての閉点の帰属が従う。
+\end{proof}
+
+\begin{corollary}[三角形の未帰属入力に必要な零端点]
+\label{cor:product-triangle-squarezero-endpoint-reduction}
+第一純粋成分が三角形である未帰属の閉点があれば、実際のsource射影変換、
+target共役と双ベクトル全体の非零スカラー倍により
+\[
+ A=ab,\qquad P=E_{02},\qquad R=0
+\]
+とできる。他の二つの境界束は非零で、その全元は平方零である。
+さらに $A_0,S,K$ と第二純粋式 $B$ の全係数を残したまま、必要条件として
+\begin{equation}
+\label{eq:product-triangle-squarezero-endpoint-input}
+\begin{gathered}
+ H=\begin{pmatrix}h&h_{01}&h_{02}\\0&1-2h&h_{12}\\0&0&h-1\end{pmatrix},\\
+ Q=qE_{01}+uE_{02}+vE_{12},\qquad qv=0,\qquad
+ L=\ell E_{01}+wE_{02}
+\end{gathered}
+\end{equation}
+を課せる。この表示だけをPoisson条件の十分条件とはしない。
+\end{corollary}
+\begin{proof}
+零境界と正則境界の全帰属により、三束は非零で全元が平方零である。
+定理\ref{thm:product-triangle-three-two-dimensional-boundaries}により、
+少なくとも一つは一次元である。
+その境界を $a=0$ に置き、直前の定理により二つの端係数の一方は零である。
+三角形の頂点置換で端点を交換し、source尺度とtarget共役で $P=E_{02},R=0$ にする。
+
+$F_{00}=F_{01}=F_{02}=0$ は
+$[Q,P]=[L,P]=0$、$[H,P]=P$ を与える。
+中心化代数と $Q^2=L^2=0$ から $Q$ の表示を得る。
+$L$ も同じ三項表示を持つが、$T_4=X_P\wedge X_L=0$ の $d^3$ 係数が
+その $E_{12}$ 係数を消す。grading式が表示の $H$ を与える。
+全残余方程式は依然として十行列式と八三次式である。
+\end{proof}
+
+\paragraph{検算範囲と残る一次元入力。}
+\nolinkurl{computations/check_product_triangle_squarezero_line.py} は、
+中心化代数とgrading、実source変換とtarget共役、全十係数からの
+$T_0[d^2]=-3v$ の障害、二次元商上の全恒等式を有理数上で検証する。
+平方零元の閉点での消滅、二次元商上の幾何学的議論、成分への帰属は本文の証明に属する。
+$pr=0$ の一次元束は本定理に含めず、順序付きの零端点を持つ残余入力として保持する。

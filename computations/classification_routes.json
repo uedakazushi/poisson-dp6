@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.56",
+  "version": "v0.57",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -33,7 +33,11 @@
         "conic_line",
         "double_line",
         "triangle_poisson_boundary",
-        "triangle_regular_boundary"
+        "triangle_regular_boundary",
+        "triangle_squarezero_two_dimensional",
+        "triangle_squarezero_line_two_endpoints",
+        "triangle_squarezero_endpoint_independent",
+        "triangle_squarezero_endpoint_proportional"
       ],
       "groups": [
         "components"
@@ -43,7 +47,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "三つの非零境界束が全て平方零である三角形の残部を最優先とし、P0・共点三直線・三重直線の残部を保持する。"
+      "next_step": "三角形の残余P=E02、R=L=0の41係数全補完を最優先とする。P0・共点三直線・三重直線の残部も保持する。"
     },
     {
       "id": "rank_two",
@@ -228,11 +232,126 @@
       }
     },
     {
+      "id": "triangle_squarezero_two_dimensional",
+      "title": "三つの二次元平方零境界束",
+      "condition": "一方pureが三角形で、三つの境界束の全元が平方零、各束が二次元。",
+      "status": "exhausted",
+      "conclusion": "共通像三束の像が独立な配置、または共通核三束の共変ベクトルが独立な配置に限る。全補完はそれぞれK_vee、K_sへ実target変換で同定される。混在型・従属型は不存在。負転置をPoisson対称性とする議論ではない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_squarezero_configurations.tex",
+          "label": "thm:product-triangle-three-two-dimensional-boundaries"
+        },
+        {
+          "path": "papers/sections/product_triangle_squarezero_image.tex",
+          "label": "thm:product-triangle-squarezero-image"
+        },
+        {
+          "path": "papers/sections/product_triangle_squarezero_kernel.tex",
+          "label": "thm:product-triangle-squarezero-kernel"
+        }
+      ],
+      "depends_on": [],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_squarezero_configurations.py",
+        "computations/check_product_triangle_squarezero_image.py",
+        "computations/check_product_triangle_squarezero_kernel.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
+      "id": "triangle_squarezero_line_two_endpoints",
+      "title": "一次元平方零境界束の両端非零部分",
+      "condition": "三角形の三つの境界束の全元が平方零で、いずれかがP=pF,R=rF、F非零、pr非零へ実source置換できる。",
+      "status": "exhausted",
+      "conclusion": "一般Poisson階数二、または別の境界束が零となる。全十第二pure係数を保持したため、追加の純粋型仮定なしに全閉点が帰属する。零端点はこの領域に含めない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_squarezero_line.tex",
+          "label": "thm:product-triangle-squarezero-line-two-endpoints"
+        }
+      ],
+      "depends_on": [
+        "rank_two",
+        "triangle_poisson_boundary"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_squarezero_line.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
+      "id": "triangle_squarezero_endpoint_independent",
+      "title": "零端点と独立な最高次端係数",
+      "condition": "全境界束が平方零で、A=ab、P=E02、R=0、LがPと独立。",
+      "status": "exhausted",
+      "conclusion": "Q=S=0、またはK,Lがともに非零で比例する。零・共鳴値を保つ全係数の分岐から全閉点が既知成分に帰属する。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_squarezero_endpoint.tex",
+          "label": "thm:product-triangle-squarezero-endpoint-independent"
+        }
+      ],
+      "depends_on": [
+        "triangle_poisson_boundary",
+        "triangle_squarezero_line_two_endpoints"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_squarezero_endpoint.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
+      "id": "triangle_squarezero_endpoint_proportional",
+      "title": "零端点の隣接係数が非零比例",
+      "condition": "全三角形境界束が平方零でP非零、R=0、L=λP、λ非零。",
+      "status": "exhausted",
+      "conclusion": "全共鳴値と全十第二pure係数を保持し、別のPoisson境界、滑らかな二次曲線と割線、第二三角形のPoisson辺のいずれかを得る。全閉点が既認定成分に属する。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_squarezero_endpoint_proportional.tex",
+          "label": "thm:product-triangle-squarezero-endpoint-proportional-nonzero"
+        }
+      ],
+      "depends_on": [
+        "triangle_poisson_boundary",
+        "conic_line"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_squarezero_endpoint_proportional.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
       "id": "triangle_three_nonlog",
       "title": "三角形の三境界全てが非対数的な入力",
       "condition": "A=ab、U=aA0+P+bR+a²K+abL、V=bH+Q+aS+abK+b²Lで、(P,R),(Q,S),(K,L)がそれぞれ(0,0)と異なる。全64混合＋10第二pure係数。",
       "status": "partial",
-      "conclusion": "十行列・八三次式がPoisson条件と必要十分。正則元を含む境界束があれば全帰属。残り得る点は三束が非零かつ全元平方零で、共通像・共通核・比例型に限る。六つの隣接行列対の相互積零は必要条件であり、全帰属は未完。",
+      "conclusion": "十行列・八三次式がPoisson条件と必要十分。正則境界、三つの二次元平方零束、一次元平方零束の両端非零部分、零端点で隣接係数L非零の全入力は帰属。残る点は実変換でP=E02、R=L=0、K非零とできる。さらにtr(PK)=0、すなわちPK=0またはKP=0が必要。Q,S非同時零と全平方零条件を保つ41係数の全補完は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_triangle_pure_reduction.tex",
@@ -257,10 +376,30 @@
         {
           "path": "papers/sections/product_triangle_regular_reduction.tex",
           "label": "rem:product-triangle-three-common-images"
+        },
+        {
+          "path": "papers/sections/product_triangle_squarezero_line.tex",
+          "label": "cor:product-triangle-squarezero-endpoint-reduction"
+        },
+        {
+          "path": "papers/sections/product_triangle_squarezero_endpoint.tex",
+          "label": "cor:product-triangle-squarezero-endpoint-proportional-L"
+        },
+        {
+          "path": "papers/sections/product_triangle_squarezero_endpoint_proportional.tex",
+          "label": "cor:product-triangle-squarezero-two-zero-endpoints"
+        },
+        {
+          "path": "papers/sections/product_triangle_squarezero_endpoint_proportional.tex",
+          "label": "lem:product-triangle-squarezero-opposite-trace"
         }
       ],
       "depends_on": [
-        "triangle_regular_boundary"
+        "triangle_regular_boundary",
+        "triangle_squarezero_two_dimensional",
+        "triangle_squarezero_line_two_endpoints",
+        "triangle_squarezero_endpoint_independent",
+        "triangle_squarezero_endpoint_proportional"
       ],
       "groups": [
         "triangle"
@@ -272,7 +411,7 @@
         "path": "notes/product_line_boundaries.md",
         "anchor": "triangle-next"
       },
-      "next_step": "三つの二次元共通像束の像が独立な開配置を六つの非零係数で正常化し、A0,Hと全Bを解く。双対共通核型、像の従属、共通像・核の混在、比例束、零端点を保持する。RS=SR=0は仮定しない。"
+      "next_step": "P=E02、R=L=0を全方程式へ代入。PK=0とKP=0を交叉も含めて分け、Q=qE01+uE02+vE12、qv=0の全分岐と非零Kの位置を、全H grading・A0,S,K・全十B係数を保持して解く。"
     },
     {
       "id": "pure_zero",

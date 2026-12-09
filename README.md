@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-10 / v0.56。日本語LuaLaTeXの研究草稿と、研究を継続・検証するための現行資料。正本はこのリポジトリの `main`。
+2026-12-10 / v0.57。日本語LuaLaTeXの研究草稿と、研究を継続・検証するための現行資料。正本はこのリポジトリの `main`。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読み、[分類地図](notes/classification_map.md)から今回扱う領域を選んでください。** 定理・成分・検算は安定したIDとTeXラベルで検索できます。
 
@@ -15,16 +15,16 @@
 | 旗三様体Fl(3) | 被約5成分、次元13,10,8,8,7。全概型は非被約 | 冪零層と成分交叉の全構造 |
 | 三重積(P1)^3 | 指定外部版の8成分、次元13,10×3,9×4を独立監査 | 外部入力と監査範囲は模型ノートに固定 |
 
-P²×P²では全rank≤2に加え、一方のpureが被約既約三次、滑らかな二次曲線＋直線、二重直線＋別線となる全構造を帰属させています。三角形では少なくとも一本の境界直線の逆像がPoisson因子なら全帰属です。さらに、**一つでも境界束が正則冪零元を含む全構造の帰属**を証明しました。一次元正則型、二つの三角化可能型、非三角化型を全係数で尽くし、最後の一パラメーター族は第一pureを `ab+ε` とする実Poisson pencilで帰属させます。[成分表](papers/sections/product_component_catalogue.tex)の106成分と一般局所環は保持します。
+P²×P²では全rank≤2に加え、一方のpureが被約既約三次、滑らかな二次曲線＋直線、二重直線＋別線となる全構造を帰属させています。三角形では少なくとも一本の境界直線の逆像がPoisson因子なら全帰属です。さらに、**一つでも境界束が正則冪零元を含む全構造の帰属**を証明しました。一次元正則型、二つの三角化可能型、非三角化型を全係数で尽くしています。さらに、**三つの平方零境界束が全て二次元なら、全補完は共通像型のCasimir成分K_veeまたは共通核型のK_sに属する**ことを証明しました。一次元平方零束の両端係数が非零な場合も、階数二または別のPoisson境界へ全帰属します。[成分表](papers/sections/product_component_catalogue.tex)の106成分と一般局所環は保持します。
 
-**106は下界であり、総成分数の予想ではありません。** 全体の尽性と文献上の新規性の網羅的確認は未了です。未帰属点の各pureは零・三角形・相異なる共点三直線・三重直線の四型に限られます。三角形の残部は、三つの非零境界束がすべて平方零行列だけからなる場合です。次は[共通像・共通核・比例最小型の完全入力](notes/product_line_boundaries.md#triangle-next)を扱います。
+**106は下界であり、総成分数の予想ではありません。** 全体の尽性と文献上の新規性の網羅的確認は未了です。未帰属点の各pureは零・三角形・相異なる共点三直線・三重直線の四型に限られます。三角形の未帰属入力は、三束が非零かつ平方零で、少なくとも一束が零端点を持つ一次元型に限ります。零端点でLが非零な場合も全帰属し、次は実座標変換で `P=E02, R=L=0` とした[零端点の完全入力](notes/product_line_boundaries.md#triangle-next)を扱います。
 
 ## 目的別の入口
 
 | 目的 | 入口 |
 |---|---|
 | 研究の優先順位・達成基準・保存方針 | [00_research_plan.md](00_research_plan.md) |
-| 分類済み領域・残部・証明方法を選ぶ | [classification_map.md](notes/classification_map.md)、[15領域の索引](computations/classification_routes.json) |
+| 分類済み領域・残部・証明方法を選ぶ | [classification_map.md](notes/classification_map.md)、[19領域の索引](computations/classification_routes.json) |
 | 106成分を不変量で検索し、定理・検算へ進む | [成分索引](computations/component_catalogue.json)、[検索CLI](computations/research_index.py) |
 | 新候補のJacobi・階数・軌道を診断する | [候補診断CLI](computations/inspect_product_candidate.py)、[使い方](computations/README.md#candidate-inspection) |
 | 公表用原稿・証明を読む | [papers/README.md](papers/README.md) → [poisson-dp6.tex](papers/poisson-dp6.tex) |
@@ -53,6 +53,6 @@ latexmk papers/poisson-dp6.tex
 
 ## 確認と保存
 
-v0.56では三角形の正則境界束の全帰属と、残る平方零境界の必要条件を追加しました。全64混合係数と全10第二pure係数を出発点とし、零・共鳴値を落とさない線型消去と実Poisson変形を用いています。確認の範囲は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記します。全既存数学計算の一括再実行や形式証明ではありません。
+v0.57では三つの二次元平方零束の全配置・全補完と、両端非零な一次元平方零束、零端点でLが非零な場合の全帰属を追加しました。全64混合係数と全10第二pure係数を出発点とし、実射影変換による二つの既存Casimir成分との同定と、二次元商上の反対重みを用いています。両Casimir成分の因子交換不変性も全線型族で確認しました。確認の範囲は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記します。全既存数学計算の一括再実行や形式証明ではありません。
 
 LuaLaTeX・latexmk・既存のLaTeX Workshop設定を使用し、PDFとSyncTeXは `build/` に出力します。通常コミットで `main` に保存し、研究の区切りにはresearch-hub-okawaを更新します。PDF・キャッシュ・中間物をGitで追跡せず、現行資料へ旧版や作業履歴を追加しません。

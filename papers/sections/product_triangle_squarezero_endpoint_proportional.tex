@@ -1,0 +1,226 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.57. 零端点と非零比例する隣接係数。
+
+\subsection{零端点と非零比例する隣接係数}
+\label{sec:product-triangle-squarezero-endpoint-proportional}
+
+\begin{theorem}[非零比例する隣接係数の全帰属]
+\label{thm:product-triangle-squarezero-endpoint-proportional-nonzero}
+第一純粋式が $A=ab$ であり、三つの境界束の全元が平方零である
+大域Poisson構造を考える。順序付き係数が
+\[
+ P\ne0,\qquad R=0,\qquad L=\lambda P,\qquad \lambda\ne0
+\]
+を満たせば、その閉点は認定済み成分の和に属する。
+第二純粋式、残りの $Q,S,K$ および一般Poisson階数に追加仮定は置かない。
+\end{theorem}
+
+\begin{proof}
+\emph{平坦性と全純粋係数の還元。}
+target共役で $P=F=E_{02}$ とする。
+$K,L$ の張る平方零空間と $L=\lambda F\ne0$ より $KF=FK=0$。
+また $F_{00}=0$ より $[Q,F]=0$ である。
+中心化代数を求め、$Q,K$ の冪零性を用いると
+\[
+ Q=qE_{01}+uF+vE_{12},\qquad
+ K=kE_{01}+mF+nE_{12},\qquad qv=kn=0
+\]
+と書ける。$F_{01}=0$ は $[H,F]=F$ を与え、
+$F_{12}=0$ と $\lambda\ne0$ は $[A_0,F]=2F$ を与える。
+従って $F_{11}=0$ は $[H,A_0]=0$ となる。
+
+全十係数の第二純粋三次式を $B$ とする。
+$T_7-\lambda T_2=0$ は $X_{A_0+H}\wedge X_F=0$ に同値である。
+$[A_0+H,F]=3F$ と併せると
+\[
+ A_0+H=3D+bE_{01}+gF,
+ \qquad D=\operatorname{diag}(2/3,-1/3,-1/3)
+\]
+となる。$I+(bE_{01}+gF)/3$ による実target共役は $F$ を保ち、
+この和を $3D$ に移す。
+$[A_0,A_0+H]=0$ より、変換後の $A_0$ は $D$ と可換である。
+従って全ての解を
+\begin{equation}
+ \label{eq:product-triangle-endpoint-proportional-normal}
+ \begin{gathered}
+ A_0=\operatorname{diag}\left(\frac{\tau+4}{3},
+                 \frac{-2\tau-2}{3},\frac{\tau-2}{3}\right)+\alpha E_{12},
+ \qquad H=3D-A_0,\\
+ P=F,\quad R=0,\quad L=\lambda F,\quad
+ Q=qE_{01}+uF+vE_{12},\quad K=kE_{01}+mF+nE_{12}
+ \end{gathered}
+\end{equation}
+へ移せる。ここで $S$ にはまだ形の制限を置いていない。
+$\tau,\alpha$ の全値を保持する。
+
+$\mathcal E=c\partial_c+d\partial_d$ と置く。
+任意の十係数の $B$ に対し、二つの三次式恒等式は
+\[
+ T_2=d\bigl((3-\mathcal E)B-\tau cd+\alpha d^2\bigr),
+ \qquad
+ T_0+T_1=3\bigl((2-\mathcal E)B+(n-\lambda v)d^3\bigr)
+\]
+となる。次数ごとに比較すると、定数項・一次項は消え、
+\begin{equation}
+ \label{eq:product-triangle-endpoint-proportional-pure}
+ B=d\bigl(\tau c-\alpha d+\beta d^2\bigr),
+ \qquad \beta=n-\lambda v
+\end{equation}
+を得る。
+
+$F_{10}=0$ は
+\[
+ S_{20}=0,\qquad S_{21}=-(\tau+3)q,\qquad
+ S_{10}=(1-\tau)v,\qquad S_{00}-S_{22}=3u-\alpha q
+\]
+を与える。$F_{21}-\lambda F_{10}$ の $E_{01},E_{02},E_{12}$ 係数と、
+$F_{20}$ の $(1,0),(2,1)$ 成分は、さらに
+\begin{equation}
+ \label{eq:product-triangle-endpoint-proportional-constraints}
+ \begin{gathered}
+ -2\tau k+\lambda(\tau+3)q=0,\qquad
+ 2\alpha k+\lambda(3u-\alpha q)=0,\\
+ (2\tau+1)n+\lambda(1-\tau)v=0,\\
+ (1-\tau^2)v=0,\qquad (\tau+1)(\tau+3)q=0
+ \end{gathered}
+\end{equation}
+を与える。以下ではこれらの必要条件だけで全帰属を示す。
+従って表示のパラメーター全体がPoisson解であるという十分性は主張しない。
+
+\emph{全パラメーターの帰属。}
+まず $\tau\notin\{-3,-1,1\}$ とする。
+式\eqref{eq:product-triangle-endpoint-proportional-constraints}より $q=v=0$ なので、
+$Q=uF$ は $K$ と可換である。
+$F_{20}=0$ は $(\operatorname{ad}(A_0)+1)S=0$ となるが、
+$\mathfrak{sl}_3$ 上で
+\[
+ \det(\operatorname{ad}(A_0)+1)
+ =-3(1-\tau^2)\bigl(1-(\tau+2)^2\bigr)\ne0.
+\]
+従って $S=0$、さらに $F_{10}=0$ より $-3uF=0$ となり、$Q=0$ である。
+別のPoisson境界を持つので、系\ref{cor:product-triangle-poisson-boundary-exhaustive}が適用される。
+この議論は、$\tau=0$ で $\alpha\ne0$ の非半単純な行列も含む。
+
+残る $\tau\in\{-3,-1,1\}$ を扱う。
+$v\ne0$ なら $\tau=\pm1$ であり、第三の係数式から
+\[
+ \beta=-\lambda v\quad(\tau=1),\qquad
+ \beta=\lambda v\quad(\tau=-1)
+\]
+となる。従って $\tau\beta\ne0$。
+第二純粋式の斉次化は
+\[
+ y_2\bigl(\tau y_0y_1-\alpha y_0y_2+\beta y_2^2\bigr)
+\]
+であり、二次式のHessian行列式は $-2\beta\tau^2\ne0$。
+$y_2=0$ への制限は $\tau y_0y_1$ なので、滑らかな二次曲線と割線の和である。
+定理\ref{thm:product-conic-line-pure-exhaustive}により帰属する。
+
+$v=0$ なら $2\tau+1\ne0$ より $n=0$、従って $\beta=0$ である。
+$\tau\ne0$ なので第二純粋曲線は
+\[
+ y_0y_2(\tau y_1-\alpha y_2)=0
+\]
+という三角形である。
+$q\ne0$ のとき、最初の二つの係数式は $u=-\alpha q/\tau$ を与え、
+\[
+ Q=q\,e_0\otimes\ell,\qquad
+ \ell=(0,1,-\alpha/\tau)
+\]
+と書ける。
+$QS=0$ より $\ell S=0$。
+また $\ell$ は $A_0,H$ の共通左固有ベクトルであり、
+$P,K,L,Q$ の像は $\CC e_0\subset\ker\ell$ に含まれる。
+従って全八行列の射影ベクトル場が直線 $\ell=0$ に接し、第二純粋式もこの直線を因子に持つ。
+この直線の逆像はPoisson因子であり、因子を交換して
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}を適用できる。
+
+最後に $q=v=0$ とする。$\tau\ne0$ より $k=0$、さらに $u=0$ なので $Q=0$。
+$F_{10}=0$ は $[S,F]=0$ を与える。
+$S$ が冪零であることから $S$ も $E_{01},F,E_{12}$ の線型結合であり、上三角である。
+他の七行列も全て上三角なので、第二三角形の辺 $y_2=0$ の逆像がPoisson因子となる。
+同じ系を適用して帰属する。以上で全場合を尽くした。
+\end{proof}
+
+\begin{corollary}[未帰属の三角形に残る二つの零端点]
+\label{cor:product-triangle-squarezero-two-zero-endpoints}
+第一純粋式が三角形である未帰属のPoisson閉点があれば、実際のsource射影変換、
+target共役、双ベクトル全体の非零尺度により
+\[
+ A=ab,\qquad P=E_{02},\qquad R=L=0,\qquad K\ne0
+\]
+とできる。このとき $(Q,S)\ne(0,0)$ であり、三つの境界束の全元は平方零である。
+必要条件として $H,Q$ は式\eqref{eq:product-triangle-squarezero-endpoint-input}の表示を持つ。
+$A_0,S,K$ の各八係数、$H$ の四係数、$Q$ の三係数、$B$ の十係数を保持した
+四十一係数の残余系を、定理\ref{thm:product-triangle-pure-finite-reduction}の全方程式で解くことが残る。
+四十一は制約を課す前の表示の係数数であり、解空間の次元ではない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:product-triangle-squarezero-endpoint-reduction}で $P=E_{02},R=0$ にする。
+定理\ref{thm:product-triangle-squarezero-endpoint-independent}により $L=\lambda P$ であり、
+前定理により $\lambda=0$ である。零境界の全帰属から $K\ne0$、$(Q,S)\ne(0,0)$ を得る。
+\end{proof}
+
+\begin{lemma}[二つの零端点に残る跡直交性]
+\label{lem:product-triangle-squarezero-opposite-trace}
+第一純粋式が $A=ab$ であり、$R=L=0$、$P^2=K^2=0$ を満たす
+大域Poisson構造では $\operatorname{tr}(PK)=0$ である。
+$Q,S$ と第二純粋式には追加の仮定を置かない。
+\end{lemma}
+
+\begin{proof}
+$\kappa=\operatorname{tr}(PK)\ne0$ と仮定する。
+階数一表示 $P=u\otimes\alpha$、$K=v\otimes\beta$ では
+$\kappa=\alpha(v)\beta(u)$ である。
+$u,v$ は独立であり、$\ker\alpha\cap\ker\beta$ は
+$\langle u,v\rangle$ と交わらない直線である。
+$e_0=u$、$e_2=v/\alpha(v)$ と、その共通核の非零ベクトル $e_1$ を基底に選ぶと、
+実際のtarget共役により
+\[
+ P=F=E_{02},\qquad K=\kappa E_{20}
+\]
+となる。
+
+$A_0$ の全八係数と $B$ の全十係数を保ち、$T_2=T_6=0$ を課す。
+$\kappa\ne0$ により第二式を $\kappa$ で割ると、必要十分な二つの三次式は
+\[
+ \mathcal L_{X_F}B-X_{A_0}\wedge X_F=0,\qquad
+ \mathcal L_{X_{E_{20}}}B+X_{A_0}\wedge X_{E_{20}}=0.
+\]
+十八未知係数に関する有理数係数線型系の階数は十二であり、
+全解は六つの任意の係数 $u_0,\ldots,u_5$ によって
+\[
+ A_0=
+ \begin{pmatrix}
+ u_1/3&u_4&2u_2\\
+ 0&-2u_1/3&0\\
+ 2u_0&u_3&u_1/3
+ \end{pmatrix},
+ \qquad
+ B=c(u_0+u_1d+u_2d^2+u_3c+u_4cd+u_5c^2)
+\]
+と表される。
+$F_{01}=F_{21}=0$ は
+$[H,F]=F$、$[H-A_0,E_{20}]=-E_{20}$ を与えるので、全grading行列は
+\[
+ H=\begin{pmatrix}h+1&u_4&2u_2\\0&-2h-1&0\\0&0&h\end{pmatrix}
+\]
+となる。
+一方、$R=L=0$ であるから $F_{11}=[H,A_0]+[K,F]$ であり、
+その $(2,0),(0,0)$ 成分はそれぞれ
+\[
+ -2u_0,\qquad 4u_0u_2-\kappa
+\]
+である。両者の消滅は $\kappa=0$ を強制し、仮定に反する。
+\end{proof}
+
+\paragraph{検算範囲と零比例係数。}
+\nolinkurl{computations/check_product_triangle_squarezero_endpoint_proportional.py} は、
+全gradingと実共役、全十純粋係数の次数恒等式、
+$S$ の未制限の八係数から得る平坦性の必要条件、随伴作用の行列式、
+第二純粋曲線のHessianとPoisson直線の不変性を確認する。
+補題\ref{lem:product-triangle-squarezero-opposite-trace}については、
+全十八係数の線型系の階数十二と全解、gradingの階数七と全解、
+最後の二つの平坦性係数を確認する。
+$\lambda=0$ は $F_{12}$ の情報が失われるため本定理の証明には含めず、
+$P=F,R=L=0$、$\operatorname{tr}(FK)=0$ の残余入力として保持する。

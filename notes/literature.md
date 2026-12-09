@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.56。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.57。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -35,7 +35,7 @@ Losik–Michor–Popov, *On polarizations in invariant theory*, J. Algebra 301 (
 
 関連するcompatible rational brackets：Faybusovich–Gekhtman, Physics Letters A272(4) (2000),236–244, DOI 10.1016/S0375-9601(00)00445-X、arXiv:nlin/0006045, Proposition3.1。k=0はAtiyah–Hitchin括弧。weighted k>0が固定s=0の簡約へ降りることや、今回の追加三方向との同一性は未確認。
 
-対角作用についてはDonin–Gurevich, *Quantum orbits of R-matrix type*, Lett.Math.Phys.35(1995),263–276、DOI10.1007/BF00761298、arXiv:hep-th/9411034v1の§1式(2)、§2 Proposition2を確認。対称余随伴軌道のKKSとr行列のpencilは既知構成。Gurevich–Panyushev, Duke Math.J.73(1994),249–255の [MPI/93-38原稿](https://archive.mpim-bonn.mpg.de/3605/1/preprint_1993_38.pdf) §2式(7)、§3 Theorem1/Proposition3の対称性判定を確認した。Gekhtman–Shapiro–Vainshtein, Moscow Math.J.12(2012),293–312、arXiv:1101.0015v2 Proposition3.1と§5.2は非零修正項を持つr行列とSL3のCremmer–Gervais式を記す。これらの分類を全XのPoisson概型分類に読み替えない。
+対角作用についてはDonin–Gurevich, *Quantum orbits of R-matrix type*, Lett.Math.Phys.35(1995),263–276、DOI10.1007/BF00761298、arXiv:hep-th/9411034v1の§1式(2)、§2 Proposition2を確認。対称余随伴軌道のKKSとr行列のpencilは既知構成。Gurevich–Panyushev, Duke Math.J.73(1994),249–255の [MPI/93-38原稿](https://archive.mpim-bonn.mpg.de/3605/1/preprint_1993_38.pdf) §2式(7)、§3 Theorem1/Proposition3の対称性判定を確認した。Gekhtman–Shapiro–Vainshtein, Moscow Math.J.12(2012),293–312、arXiv:1101.0015v2 Proposition3.1と§5.2は非零修正項を持つr行列とSL3のCremmer–Gervais式を記す。これらの分類を全XのPoisson概型分類に読み替えない。 三つの二次元平方零境界束の全補完は、現行原稿の `thm:product-triangle-three-two-dimensional-boundaries` と共通像・共通核の二定理でK_vee/K_sへ実射影同定した。これは境界条件から既存族を認識する結果であり、Casimir族自体の新規構成とはしない。この認識・尽性の先行性は未確認。
 
 Lima–Pereira, *A characterization of diagonal Poisson structures*, [arXiv:1312.3596v2](https://arxiv.org/abs/1312.3596v2)（2014-12-08版、出版DOI 10.1112/blms/bdu074）の一次本文Theorems 1–2を確認した。Theorem 1は偶数次元4以上・Picard群が巡回のFano多様体と被約SNC退化因子を仮定し、Theorem 2はP^n（n≥3）の対角型の成分性を述べる。P²×P²の全成分分類や、ここで得た重複退化因子を持つ六成分への直接の適用ではない。検索で同一結果が見つからなかったことを新規性の証明とせず、新規性未確認を保持する。
 

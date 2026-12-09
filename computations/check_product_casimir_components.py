@@ -1,6 +1,7 @@
 """Exact certificates for the two Casimir standard-r components.
 
-Uses only Python's standard library and check_product.py. All coefficient
+2026-12-10 / v0.57. Uses the existing sparse polynomial and factor-exchange
+helpers. All coefficient
 identities are over Z; nonzero minors modulo 101 provide rank lower bounds.
 """
 from itertools import combinations
@@ -8,6 +9,7 @@ from check_product import (BASIS, VX, VY, add, mul, wedge, sum_objects,
     jacobi, jacobi_derivative, casimir_example, coordinates, analyze,
     rank_certificate, derivative_matrix, parameter_matrix, mon, ZERO, variable,
     vector_sum, det_mod, lie_derivative)
+from check_product_triangle_ranktwo import swap_factors
 
 
 def standard_dual_family():
@@ -59,7 +61,16 @@ def expected_same_pfaffian(t,u,v):
     return {e:(u-v)*co for e,co in mul(q1,mul(q2,q3)).items() if (u-v)*co}
 
 
+def factor_exchange():
+    for family, signs in ((standard_dual_family(), (-1, -1, 1)),
+                          (standard_same_family(), (-1, 1, 1))):
+        for point, sign in zip(family, signs):
+            assert swap_factors(point) == sum_objects([(sign, point)])
+    print('Both Casimir linear families and their component closures are exchange-invariant')
+
+
 def main(show=False):
+    factor_exchange()
     family=standard_dual_family()
     assert all(not jacobi(p) for p in family)
     assert all(not jacobi_derivative(family[i],family[j])

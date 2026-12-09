@@ -1,39 +1,50 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-10 / v0.56。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-10 / v0.57。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 <a id="triangle-next"></a>
 
-## 次の三角形入力：三つの非零平方零境界束
+## 次の三角形入力：一次元平方零束の零端点
 
-**少なくとも一本がPoisson境界となる全三角形構造、および一つでも正則冪零元を含む境界束を持つ全構造は帰属済み。** 正則境界の総括は[全帰属と残部](../papers/sections/product_triangle_regular_reduction.tex)、`thm:product-triangle-regular-boundary-exhaustive`。未帰属点があれば、A=abの全表示
-
-\[
- U=aA_0+P+bR+a^2K+abL,\qquad
- V=bH+Q+aS+abK+b^2L
-\]
-
-で、三つの順序付き境界対 `(P,R)`、`(Q,S)`、`(K,L)` が全て非零となり、各束の全元は平方零である。全64混合係数と全10第二pure係数、[全十行列・八三次式](../papers/sections/product_triangle_pure_reduction.tex)を残す。境界対が非零であることと、六行列がそれぞれ非零であることは異なる。
-
-残る束は、一次元の最小冪零型と二次元の共通像・共通核型に限る。各行列の二乗が零であり、さらに
+少なくとも一本がPoisson境界となる場合、正則冪零元を含む境界束がある場合、三つの平方零束が全て二次元の場合、一次元平方零束の両端係数が非零の場合は全帰属した。[二つの零端点への還元](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)の `cor:product-triangle-squarezero-two-zero-endpoints` により、未帰属点があれば実際のsource射影変換・target共役・全体尺度で
 
 \[
- PR=RP=QS=SQ=KL=LK=PQ=QP=SK=KS=LR=RL=0
+ A=ab,\qquad P=E_{02},\qquad R=L=0,\qquad K\ne0,
 \]
-
-が必要である。初めの三対は境界束の階数一性から、後の三対は角の平坦性と可換な階数一冪零行列の相互積零性から従う。正本は `lem:product-triangle-minimal-hexagon`。非隣接対RS、PK、QLの積にはこの結論を適用しない。これらは残余Poisson条件の一部であり、必要十分条件ではない。
-
-具体的な最初の開配置として、三つの境界束が二次元共通像型で、その像直線が独立な場合を取る。実際のtarget射影変換で三像を座標軸へ移すと
 
 \[
- P=pE_{02},\quad R=rE_{01},\quad
- Q=qE_{12},\quad S=sE_{10},\quad
- K=kE_{20},\quad L=\ell E_{21},\qquad prqsk\ell\ne0
+ U=aA_0+P+a^2K,\qquad V=bH+Q+aS+abK
 \]
 
-に限られる。六つの順序付き係数を保持して、全十行列式からA0,Hのgradingを解き、八三次式で全Bを求める。双対の共通核型は転置表示になる。像の従属、像・核の混合、比例束、零端点は別の残余配置として落とさない。空間の抽象GL2基底変更をsource座標変更と同一視しない。
+にできる。三つの境界束は非零で全元が平方零である。他の二束の零係数や一次元性も保持する。
+
+最初に使う必要条件は次の全表示である。
+
+\[
+ H=\begin{pmatrix}h&h_{01}&h_{02}\\0&1-2h&h_{12}\\0&0&h-1\end{pmatrix},\qquad
+ Q=qE_{01}+uE_{02}+vE_{12},\quad qv=0,\qquad
+ L=0.
+\]
+
+A0,S,Kは各八係数、Hは四係数、Qは三係数、第二pure Bは十係数を保つので、出発する表示は41係数である。これは制約を解く前の係数数であり、解空間の次元ではない。全Poisson条件は依然として[十行列・八三次式](../papers/sections/product_triangle_pure_reduction.tex)。上の表示に加え、S²=K²=0、QS=SQ=KL=LK=SK=KS=0と各束の平方零性を課す。R=L=0という本入力では、[跡直交性の補題](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)、`lem:product-triangle-squarezero-opposite-trace` によりtr(PK)=0も必要である。非零の平方零P,Kは階数一なので、これはPK=0またはKP=0と同値である。両積の同時消滅は仮定しない。
+
+LがPと独立な場合は[独立端係数](../papers/sections/product_triangle_squarezero_endpoint.tex)で、Lが非零比例する場合は[非零比例係数](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)で全帰属した。従って `cor:product-triangle-squarezero-two-zero-endpoints` により現在の入力をR=L=0へ絞る。
+
+**最初の作業：** PK=0とKP=0を交叉も含めて分け、Qのqv=0とKの位置関係を全S係数を保って解く。Hの固有値の共鳴を事前に除かず、全gradingと全十B係数を使う。境界束の抽象GL2基底変更をsource変換として利用しない。
+
+### 帰属した三二次元束と両端非零一次元束
+
+[三二次元束の配置](../papers/sections/product_triangle_squarezero_configurations.tex)は、同型三束の像・核の従属と、像型・核型の混在を全て排除する。混在の双対型は負転置を全Poisson系の対称性とせず、実target変換後の条件 `B_c=−d+ph, B_d=3c` の混合微分矛盾から排除する。
+
+| 残る配置 | 全補完と帰属の入口 |
+|---|---|
+| 三つの独立な共通像 | [全補完](../papers/sections/product_triangle_squarezero_image.tex)。kp=ell q=−rs、u=qr/p、v=ps/q、B=(1+u−v)cd。実target対角変換diag(1,p/q,q/s)と循環置換でK_veeへ全係数同定。B=0も含む |
+| 三つの独立な共通核 | [全補完](../papers/sections/product_triangle_squarezero_kernel.tex)。同じ積条件とu,vでB=cd。実target対角変換diag(1,q/p,s/q)と循環置換でK_sへ同定 |
+| 一次元束P=pF,R=rF、pr≠0 | [全帰属](../papers/sections/product_triangle_squarezero_line.tex)。全十B係数と二次元商の反対gradingから、rank2または別のPoisson境界が必ず現れる |
+
+二つのCasimir成分は因子交換でそれぞれ保たれる（`cor:product-casimir-exchange`）。一般不変量が一致したという診断だけで帰属を結論したものではない。証明は原稿へ置き、ここでは再利用するパラメーターと入口だけを保持する。
 
 ### 帰属済みの正則境界と再利用する実変形
 

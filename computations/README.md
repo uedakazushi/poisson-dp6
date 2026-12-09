@@ -1,8 +1,8 @@
 # 数式検証の入口
 
-2026-12-10 / v0.56。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-10 / v0.57。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
-現行checkerは169本、実行コマンドは170ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
+現行checkerは175本、実行コマンドは176ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
 ## 分類・成分・証明を検索する
 
@@ -19,7 +19,7 @@ python computations/research_index.py proof thm:product-triangle-zero-pure-five-
 
 `components` は成分の**一般不変量**を一致検索する。任意の点の帰属候補をこの一致検索で除外しない。`component` は構成・一般局所環の証明と正規実行コマンドを表示し、`route` は適用条件・全帰属の状態・主要依存・次の入力を表示する。どちらもcheckerを実行しない。
 
-[component_catalogue.json](component_catalogue.json) は106個の個別成分、[classification_routes.json](classification_routes.json) は14の主要領域を記録する。成分を追加・訂正するときは原稿を先に直し、索引を合わせて `--audit` で照合する。`swap_id: null` は索引上の交換像未確認、空の `zero_pure_sides` は確認済み零恒等式の記録がないことを意味する。一般非零性や成分性の未確認という意味へ読み替えない。
+[component_catalogue.json](component_catalogue.json) は106個の個別成分、[classification_routes.json](classification_routes.json) は19の主要領域を記録する。成分を追加・訂正するときは原稿を先に直し、索引を合わせて `--audit` で照合する。`swap_id: null` は索引上の交換像未確認、空の `zero_pure_sides` は確認済み零恒等式の記録がないことを意味する。一般非零性や成分性の未確認という意味へ読み替えない。
 
 <a id="candidate-inspection"></a>
 
@@ -61,7 +61,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 | 再開する問題 | 最初に見る実行群 | 注意する範囲 |
 |---|---|---|
-| 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの六成分と境界族を加え、R,S同時非零を含む全アフィン切片は帰属済み。三本すべてが非対数的な境界を次に扱う |
+| 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの六成分と境界族を加え、R,S同時非零を含む全アフィン切片は帰属済み。残る零端点P=E02,R=L=0の全補完を次に扱う |
 | 二重直線型の全帰属と局所構造 | `doubleline` | 定数E10の三留数型を含め全境界・全補完を帰属。非零境界の全十行列・八純粋式、実族、全Jacobi微分を使う |
 | 固定pure零と一般mixed支持 | `puremixed` | 固定部分概型の成分と全概型の成分を区別する |
 | ω0、Ξ0、SS、τ、Casimirの局所構造 | `local` | 一次接空間、初期方程式による上界、実枝、全完備環を区別する。最小留数の一般横断長3・4は `doubleline` の共鳴checkerを使う |
@@ -72,19 +72,19 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 ## 環境・依存・コードの役割
 
-数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く165本のうち、ローカルimport依存も含めて147本がSymPyを使い、18本は標準ライブラリだけで動く。数学checkerには追加データや保存済みCAS出力を必要とする実装はない。新しい検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
+数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く174本のうち、ローカルimport依存も含めて156本がSymPyを使い、18本は標準ライブラリだけで動く。数学checkerには追加データや保存済みCAS出力を必要とする実装はない。新しい検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
 
-169本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。67本は他のcheckerからも再利用され、残る102本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは277辺で循環はなく、完全重複ファイルはない。
+175本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。70本は他のcheckerからも再利用され、残る105本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは290辺で循環はなく、完全重複ファイルはない。
 
 | 共通入口 | 主な役割 | 直接参照するchecker数 |
 |---|---|---:|
-| [check_product.py](check_product.py) | 84大域基底、160 Jacobi係数、Schouten括弧、群・族の微分、mod101の非零小行列式 | 61 |
-| [check_product_order_two_pencil_tangent.py](check_product_order_two_pencil_tangent.py) | アフィン4×4行列、全64混合＋10第二pure係数、係数抽出・消去 | 26 |
+| [check_product.py](check_product.py) | 84大域基底、160 Jacobi係数、Schouten括弧、群・族の微分、mod101の非零小行列式 | 63 |
+| [check_product_order_two_pencil_tangent.py](check_product_order_two_pencil_tangent.py) | アフィン4×4行列、全64混合＋10第二pure係数、係数抽出・消去 | 28 |
 | [check_product_net.py](check_product_net.py) | Gaussian写像、双一次基底、net・接場の係数計算 | 19 |
 | [check_product_doubleline_log_general.py](check_product_doubleline_log_general.py) | sl3射影場、交換子・外積・純粋作用、全大域性・残余イデアル・線型核の検証 | 15 |
 | [check_product_doubleline_regular.py](check_product_doubleline_regular.py) | 二重直線の正則入力と行列／辞書表示の変換 | 8 |
 | [check_product_puremixed_rankthree.py](check_product_puremixed_rankthree.py) | sl3支持、括弧と外積核、八正常族 | 7 |
-| [check_product_triangle_one_boundary.py](check_product_triangle_one_boundary.py) | 三角形の一境界と最小冪零の表示 | 8 |
+| [check_product_triangle_one_boundary.py](check_product_triangle_one_boundary.py) | 三角形の一境界と最小冪零の表示 | 9 |
 
 全依存を固定表として二重管理せず、`run_checks.py --deps <ファイル名>` が直接・推移依存と参照元をASTから表示する。checkerの実行時にはPythonが依存を読み込むので、依存先の主実行を事前に実行しておく必要はない。共通関数・基底を変えた場合は、この依存表示から影響する証明を選ぶ。
 
@@ -121,7 +121,7 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### triangle / 三角形の境界と最小入力
 
-全三角形Jacobi系と、少なくとも一本のPoisson境界直線を持つ全アフィン切片。最小Qの非対角・非半単純gradingとR,S同時非零を含む。三角形／零pureのmixed3/4/5の六つの滑らかな十六次元成分と、その実変形・射影同定を検証する。三本すべてが非対数的な境界の全帰属は未完である。
+全三角形Jacobi系と、少なくとも一本のPoisson境界直線を持つ全アフィン切片。最小Qの非対角・非半単純gradingとR,S同時非零を含む。三角形／零pureのmixed3/4/5の六つの滑らかな十六次元成分と、その実変形・射影同定を検証する。正則境界、三つの二次元平方零束、一次元平方零束の両端非零部分は帰属済み。未完入力はP=E02,R=L=0の零端点へ還元した。
 
 `python computations/run_checks.py --dry-run triangle` で実行内容を表示する。
 
@@ -138,13 +138,19 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 | `python computations/check_product_triangle_one_boundary.py` | 二次元・正則型と最小冪零共鳴型の全係数分類、六成分の普遍Jacobi/Pf・68/16証明書・Lie包絡、F3への同定。SymPy使用 | 検証・共通。[本文1](../papers/sections/product_triangle_minimal_exhaustion.tex) / [本文2](../papers/sections/product_triangle_one_boundary.tex) |
 | `python computations/check_product_triangle_minimal.py` | 最小冪零一次元型の全grading、比例二係数、全対角・非半単純係数イデアル、F3への実Poisson変形、全一境界型の尽性。SymPy使用 | 検証・共通。[本文](../papers/sections/product_triangle_minimal_exhaustion.tex) |
 | `python computations/check_product_triangle_log_membership.py` | 可換二平面五型・一生成元全Jordan型の三次不変核、四Cartan同時変形、全順序付き係数、正則冪零型の割線変形と非退化性。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_log_membership.tex) |
-| `python computations/check_product_triangle_pure_reduction.py` | 全64混合＋10第二pure係数のJacobiと十行列・八三次式の恒等的一致、三境界冪零束、五正常空間、全対数型と重み式。正則境界の帰属は下記三checkerの証明と合わせる。全平方零の非対数三束は未完。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_pure_reduction.tex) |
+| `python computations/check_product_triangle_pure_reduction.py` | 全64混合＋10第二pure係数のJacobiと十行列・八三次式の恒等的一致、三境界冪零束、五正常空間、全対数型と重み式。正則境界の帰属は下記三checkerの証明と合わせる。平方零の残余入力は下記六checkerの証明と合わせてP=E02,R=L=0へ還元。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_pure_reduction.tex) |
 | `python computations/check_product_triangle_regular_line.py` | 一次元正則束の順序付き端点制約、実頂点置換、全26係数の線型解、明示係数によるK=L=0。閉点の平方零消去を含む。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_regular_line.tex) |
 | `python computations/check_product_triangle_regular_triangular.py` | 二つの上三角正則束の全係数消去、非定数を割らない分岐、別のPoisson境界と全三パラメータconic族、全四Jacobiと二次形式の行列式。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_regular_triangular.tex) |
 | `python computations/check_product_triangle_regular_nontriangular.py` | 非三角化型の実SL2正常化、定数pivotの階数21/15/17、全残余理想、全z,εでab+εを持つ実Poisson pencilと二例外点。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_regular_nontriangular.tex) |
 | `python computations/check_product_triangle_cross_nilpotents.py` | R,S同時非零で最小・可換・相互積零となる構造定理。全gradingと全十B係数、正則型の閉点還元、非可換最小対の定数2証明書を再生成する。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_cross_nilpotents.tex) |
 | `python computations/check_product_triangle_commuting_cross.py` | 共通核の二次曲線型と、B=0の八正常族。全A/H/Bと全十六P/Q係数のQQイデアル等号、除算不要の共役、全共鳴・零係数・非半単純C、大域性・全Jacobi・rank2と例外軸の交換。SymPy使用 | 検証・共通。[本文](../papers/sections/product_triangle_commuting_cross.tex) |
 | `python computations/check_product_triangle_cross_membership.py --certificates` | 同次族と既存Z3/4の射影同定、共通像例外軸の全(t,ε)実Poisson pencil、新Z5交換対の全J68・G15・群尺度16、mixed5、非零Pfaffianと小行列式。全アフィン帰属は有限正常形の証明と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_cross_membership.tex) |
+| `python computations/check_product_triangle_squarezero_configurations.py` | 三つの二次元平方零束の実source置換、従属・混在配置の全分岐、同像混在の平坦正規形、image型とkernel型の直接三次式障害。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_squarezero_configurations.tex) |
+| `python computations/check_product_triangle_squarezero_image.py` | 独立な共通像三束の全平坦条件、全十B係数の解、全JacobiとK_veeへの実target対角・循環変換。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_squarezero_image.tex) |
+| `python computations/check_product_triangle_squarezero_kernel.py` | 独立な共通核三束の全平坦条件、全十B係数の解、全Jacobi・PfaffianとK_sへの実target同定。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_squarezero_kernel.tex) |
+| `python computations/check_product_triangle_squarezero_line.py` | 両端非零の一次元平方零束の全grading、全十B係数と三次障害、二次元商の反対重み、rank2または別のPoisson境界への全帰属。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_squarezero_line.tex) |
+| `python computations/check_product_triangle_squarezero_endpoint.py` | P=E02,R=0でL独立な全入力の定数pivot、零・共鳴値、三次障害とK=0の全係数消去証明書。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_squarezero_endpoint.tex) |
+| `python computations/check_product_triangle_squarezero_endpoint_proportional.py` | L=λP・λ非零の全grading、全十B係数の次数恒等式、未制限Sからの必要条件、共鳴値・随伴行列式と第二pure型またはPoisson直線による帰属。R=L=0の跡非直交対は全18係数の線型解と二成分の矛盾で排除。SymPy使用 | 検証。[本文](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex) |
 
 ### doubleline / 二重直線の境界と全補完
 
@@ -454,7 +460,7 @@ Gaussian支持、affine/放物/零因子構造、尽性と全概型の非被約�
 ## 外部入力と確認状態
 
 
-現行v0.56では、三角形の正則境界三checkerと全係数還元checkerを全実行し、全てPASSを確認した。順序付き境界係数、全十B係数と最高次係数を保持した消去、零・共鳴値を落とさない分岐、実Poisson pencilと二次曲線への帰属を確認する。対応する原稿の四型の網羅性と、実射影変換・target共役・全体尺度だけによる正常化も独立に読解する。実行・組版の確定結果は[原稿案内](../papers/README.md#現行版の確認状態)に集約する。
+現行v0.57では、平方零境界の配置・共通像・共通核・両端非零一次元束・零端点でL独立・非零比例の六checkerと、因子交換の恒等式を追加したCasimir checkerを対象とする。全十B係数、順序付き端点、零・共鳴値を保持し、実source/target変換と閉点の消去を区別する。実行・論理点検・組版の確定結果は[原稿案内](../papers/README.md#現行版の確認状態)に集約する。
 
 106成分索引・候補診断・変更影響の検算選択を継続利用する。既に確認したζ5はJ/G/G×尺度=68/15/16・mixed5、分離例は60/12/13・mixed0、零例の接次元は84である。有理数入力の検証と不正入力の拒否、特殊化を許す候補条件を維持する。今回新しい成分の認定や全既存checkerの一括再実行は行わない。
 

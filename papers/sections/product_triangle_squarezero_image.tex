@@ -1,0 +1,128 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.57. 独立な三共通像を持つ平方零境界の全帰属。
+
+\subsection{独立な三共通像を持つ平方零境界と双対Casimir成分}
+\label{sec:product-triangle-squarezero-image}
+
+記号を式\eqref{eq:product-triangle-UV}に合わせ、
+$(M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)$ と書く。
+三つの境界束が二次元共通像型であり、その共通像直線が一次独立である場合を扱う。
+注意\ref{rem:product-triangle-three-common-images}の正常化は、
+この場合に六つの順序付き係数を全て保つ表示を与える。
+
+\begin{theorem}[三つの独立な共通像の全補完]
+\label{thm:product-triangle-squarezero-image}
+第一純粋成分を $A=ab$ とし、三境界束が上の条件を満たすとする。
+第二因子の射影座標変換により
+\[
+ P=pE_{02},\quad R=rE_{01},\quad Q=qE_{12},\quad
+ S=sE_{10},\quad K=kE_{20},\quad L=\ell E_{21},
+ \qquad prqsk\ell\ne0
+\]
+と書くと、全Poisson条件は次の表示に必要十分である。
+\begin{equation}
+\label{eq:product-triangle-squarezero-image-family}
+\begin{gathered}
+ k=-\frac{rs}{p},\qquad \ell=-\frac{rs}{q},\qquad
+ u=\frac{qr}{p},\qquad v=\frac{ps}{q},\qquad B=(1+u-v)cd,\\
+ A_0=\frac13\operatorname{diag}(1+2u+v,-2-u+v,1-u-2v),\\
+ H=\frac13\operatorname{diag}(2+u-v,-1+u+2v,-1-2u-v).
+\end{gathered}
+\end{equation}
+全ての $p,q,r,s\ne0$ に対してこの表示はPoisson構造を与え、
+その全族は定理\ref{thm:product-dual-casimir-component}の
+十七次元成分 $\mathcal K_\vee$ に属する。
+第二純粋式を十係数の任意の三次式から求めた結論であり、
+$1+u-v=0$ によって第二純粋成分が零になる場合も含む。
+\end{theorem}
+
+\begin{proof}
+まず $A_0,H$ は全八係数を持つ任意のトレース零行列とする。
+全平坦性方程式\eqref{eq:product-triangle-flat-ten}を用いる。
+$F_{10}=F_{20}=0$ の四成分から
+\[
+ (A_0)_{01}=(A_0)_{20}=(A_0)_{21}=(A_0)_{02}=0
+\]
+を得る。同様に $F_{01}=F_{02}=0$ は
+\[
+ H_{20}=H_{21}=H_{10}=H_{12}=0
+\]
+を与える。この段階で $A_0$ の残る非対角成分は
+$(A_0)_{10},(A_0)_{12}$、$H$ のそれは $H_{01},H_{02}$ である。
+$F_{21}$ の $(0,0),(1,0),(2,1)$ 成分は順に
+$kH_{02},-k(A_0)_{12},-kH_{01}$ であり、
+$F_{12}$ の $(2,0)$ 成分は $\ell(A_0)_{10}$ である。
+$k\ell\ne0$ だから残る四成分も消え、$A_0,H$ はともに対角行列となる。
+
+このとき
+\[
+ F_{11}=\operatorname{diag}(-kp-rs,\ell q+rs,kp-\ell q)
+\]
+より $kp=\ell q=-rs$ を得る。
+$A_0=\operatorname{diag}(\alpha_0,\alpha_1,\alpha_2)$、
+$H=\operatorname{diag}(\eta_0,\eta_1,\eta_2)$ と書くと、
+$F_{01},F_{02},F_{10},F_{20}$ の残る成分は
+\[
+ \eta_0-\eta_2=1+u,\qquad \eta_0-\eta_1=1-v,
+ \qquad \alpha_1-\alpha_2=-1+v,\qquad \alpha_1-\alpha_0=-1-u
+\]
+を与える。トレース零条件と合わせた唯一の解が
+式\eqref{eq:product-triangle-squarezero-image-family}の対角表示である。
+これを代入すると残る全ての行列方程式も成立する。
+ここまでの除算は仮定した非零係数と非零有理数によるものだけである。
+
+$\beta=1+u-v$ と置く。
+第二純粋式の全十係数を保ったまま八三次式
+\eqref{eq:product-triangle-cubic-eight}を計算すると、
+\[
+ T_3=qd(\partial_c B-\beta d),\qquad
+ T_6=k(\partial_d B-\beta c)
+\]
+となる。多項式環は整域なので $B=\beta cd+\beta_0$ を得る。
+この表示に対して $T_2=3p\beta_0d$ であり、$\beta_0=0$ となる。
+$B=\beta cd$ を代入すると全八三次式が恒等的に零となる。
+これで表示の必要性と十分性を示した。
+
+帰属は既存Casimir族との全係数一致で示す。
+第二因子の実際の対角変換
+\[
+ g=\operatorname{diag}\left(1,\frac pq,\frac qs\right)
+\]
+は、順序付き境界係数を
+\[
+ (p,r,q,s,k,\ell)\longmapsto(v,u,v,v,-u,-u)
+\]
+へ移す。$A_0,H$ は対角行列なので変わらず、
+第二純粋式 $\beta cd$ も保たれる。
+定理\ref{thm:product-dual-casimir-component}の線型族
+$t\pi_C+\rho r_\vee+\eta h_\vee$ に対して
+\[
+ t=\frac{u+v}{2},\qquad \rho=\frac{v-u}{2},\qquad \eta=1-\rho,
+ \qquad C=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}
+\]
+と置く。第二因子に循環置換 $C$ を施した八行列は
+\[
+ \begin{gathered}
+ A_0=\operatorname{diag}(t+\eta/3,-2\eta/3,-t+\eta/3),\\
+ H=\operatorname{diag}(2\eta/3,t-\eta/3,-t-\eta/3),\\
+ P=(t+\rho)E_{02},\quad R=(t-\rho)E_{01},\quad Q=(t+\rho)E_{12},\\
+ S=(t+\rho)E_{10},\quad K=-(t-\rho)E_{20},\quad L=-(t-\rho)E_{21}
+ \end{gathered}
+\]
+であり、両純粋係数は $(\rho+\eta)ab=ab$ と
+$(\eta-\rho)cd=(1+u-v)cd$ である。
+従って
+\[
+ g_*\pi=C_*\bigl(t\pi_C+\rho r_\vee+\eta h_\vee\bigr)
+ \in\mathcal K_\vee.
+\]
+$\mathcal K_\vee$ の群不変性から元の構造も同じ成分に属する。
+この一致は $\beta=0$ でも成立し、その値を除外しない。
+\end{proof}
+
+\paragraph{検算範囲.}
+\nolinkurl{computations/check_product_triangle_squarezero_image.py} は、
+十二個の非対角消去式、残る対角条件、任意の十係数の第二純粋式の消去、
+全パラメーターの四Jacobi式と、実際の射影変換による既存Casimir族との
+全八行列・両純粋係数の一致を検証する。
+像が従属する配置や低次元の境界束は本定理の仮定に含めない。
