@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.60。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.61。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -21,7 +21,9 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 
 ## 四次元積の一次資料と適用範囲
 
-Douglas–Repka, *The subalgebras of A2*, J. Pure Appl. Algebra 220(6) (2016), 2389–2413、DOI [10.1016/j.jpaa.2015.11.011](https://doi.org/10.1016/j.jpaa.2015.11.011)、[著者一次原稿 arXiv:1509.00932v2](https://arxiv.org/abs/1509.00932v2)（2024-08-18改訂）のTheorems 5.2・6.8・6.9（PDF pp.5, 26–32）を2026-12-10に確認した。複素sl3の部分代数を内部自己同型まで分類しており、本稿で使う四・五次元Lie部分代数の実埋込み分類は既知である。五次元では、Borelとsl2⋉C²の点型・直線型の二つの埋込みが該当し、本稿は必要部分の独立証明も載せる。これに対し、任意のPoisson支持は最初からLieとは仮定できない。全mixed4のP0^4∪M帰属、任意mixed5支持の片側Borel還元とM帰属、片側Borelの全40係数からの二正常族、Casimirのmixed5境界のK_s∩M帰属は別のPoisson主張であり、文献上の先行性は未確認である。書誌キーは `DouglasRepka2016`。改訂本文を使い、2016年刊行時の本文と同一内容と推定しない。
+六次元支持の構造定理は `thm:product-puremixed-ranksix-membership`。任意六平面の跡直交pencil、共線中心の退化曲線、外積像の次数別下界、実支持の超平面障害を用いる。最初からLie部分代数を分類する既知結果から任意のPoisson支持への還元を推定しない。証明は本文に記し、全パラメーター恒等式を二つの専用checkerで確認した。この構造定理・帰属の文献上の先行性は未確認であり、新規性の確定には別途一次資料の調査が必要である。
+
+Douglas–Repka, *The subalgebras of A2*, J. Pure Appl. Algebra 220(6) (2016), 2389–2413、DOI [10.1016/j.jpaa.2015.11.011](https://doi.org/10.1016/j.jpaa.2015.11.011)、[著者一次原稿 arXiv:1509.00932v2](https://arxiv.org/abs/1509.00932v2)（2024-08-18改訂）のTheorems 5.2・6.8・6.9（PDF pp.5, 26–32）を2026-12-10に確認した。複素sl3の部分代数を内部自己同型まで分類しており、本稿で使う四・五次元Lie部分代数の実埋込み分類は既知である。五次元では、Borelとsl2⋉C²の点型・直線型の二つの埋込みが該当し、本稿は必要部分の独立証明も載せる。これに対し、任意のPoisson支持は最初からLieとは仮定できない。全mixed4のP0^4∪M帰属、任意mixed5支持の片側Borel還元とM帰属、任意mixed6支持の片側最大放物還元とM帰属、片側Borelの全40係数からの二正常族、Casimirのmixed5境界のK_s∩M帰属は別のPoisson主張であり、文献上の先行性は未確認である。書誌キーは `DouglasRepka2016`。改訂本文を使い、2016年刊行時の本文と同一内容と推定しない。
 
 Lombardo–Mikhailov, *Reduction Groups and Automorphic Lie Algebras*, Commun. Math. Phys. 258 (2005), 179–202、DOI [10.1007/s00220-005-1334-5](https://doi.org/10.1007/s00220-005-1334-5)、[著者公開の刊行版PDF](https://eprints.maths.manchester.ac.uk/892/1/Reduction_groups.pdf)のTheorem 2.3（p.183、PDF p.6）を2026-12-10に確認した。sl(N,C), N>2 の自己同型は共役または負転置と共役の合成である。この既知記述を、括弧像三次元の五平面から得られる対合自己同型へ適用し、固定空間三次元なら対称跡零行列型へ帰着する。本稿は根空間による短い説明も収録する。PDF表紙の2007年はMIMS公開版の識別であり、論文の刊行年2005年とは区別する。書誌キーは `LombardoMikhailov2005`。任意五平面の括弧像のgap、外積像の下界、およびそれらのPoisson支持への適用の新規性は別途未確認である。
 

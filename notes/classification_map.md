@@ -1,6 +1,6 @@
 # 分類範囲と証明を選ぶ地図
 
-2026-12-10 / v0.60。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
+2026-12-10 / v0.61。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
 
 <a id="coverage"></a>
 
@@ -22,7 +22,7 @@
 | 三角形の全束平方零で、P=E02,R=0かつL非零 | L独立とL非零比例を全帰属。零端点統括への還元段階 | [独立端係数](../papers/sections/product_triangle_squarezero_endpoint.tex)、[非零比例](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)、`cor:product-triangle-squarezero-two-zero-endpoints` |
 | 両pureが零、mixed≤4 | 全閉点を帰属。mixed4はP0_4∪M、左右支持のLie性も結論として従う | [混合階数四の全帰属](../papers/sections/product_puremixed_resonant_support.tex)、`thm:product-puremixed-rankfour-membership` |
 | 両pureが零、mixed5 | 全閉点がMへ帰属。少なくとも一方がBorelとなり、反対側は非Lieでもよい | [五次元支持の全帰属](../papers/sections/product_puremixed_rankfive_structure.tex)、`thm:product-puremixed-rankfive-membership` |
-| 両pureが零、mixed6で片側が最大放物 | 全閉点がMへ帰属 | [最大放物支持](../papers/sections/product_puremixed_parabolic.tex)、`thm:product-puremixed-parabolic-membership` |
+| 両pureが零、mixed6 | 全閉点がMへ帰属。少なくとも一方が最大放物となり、反対側は非Lieでもよい | [六次元支持の全帰属](../papers/sections/product_puremixed_ranksix_geometry.tex)、`thm:product-puremixed-ranksix-membership` |
 | 両pureが零、上記以外 | 固定部分概型P0は少なくとも4成分、全体は未完 | [純混合支持](product_pure_zero.md#general-support) |
 | 相異なる共点三直線、または三重直線 | 既知成分と指定族はあるが、純粋型全体の尽性は未完 | [残る境界入力](product_line_boundaries.md#doubleline-next) |
 
@@ -34,7 +34,7 @@
 
 | 第一pure ＼ 第二pure | 零 | 共点三直線 | 三重直線 |
 |---|---|---|---|
-| 零 | mixed≤5、片側最大放物 mixed6は帰属済み。P0全体は未完 | 未完 | 未完 |
+| 零 | mixed≤6の全閉点は帰属済み。P0全体は未完 | 未完 | 未完 |
 | 共点三直線 | 未完 | 未完 | 未完 |
 | 三重直線 | 未完 | 未完 | 未完 |
 
@@ -79,7 +79,7 @@ P0は `A=B=0` を課した64変数の部分概型である。P0の成分性、�
 | mixed≤3 | 一般Poisson階数4はCartan型とSS型へ全帰属し、一般階数2以下の既証分類と合わせて全閉点を処理 | 全境界の局所環は別問題 |
 | mixed4 | 支持に仮定なく全閉点がP0_4∪Mへ帰属。左右支持はともにLieで、一側の導来次元は2 | 固定P0の根基性や全成分交叉の局所環は別問題 |
 | mixed5 | 任意支持から少なくとも一方がBorelへ還元され、全点がMへ帰属。両側非Borelは存在しない | 固定P0の概型構造や全境界の局所環は別問題。反対側のLie性は結論しない |
-| mixed6 | 括弧像が不足する支持は最大放物型で、その全テンソルはMに帰属 | 両支持の括弧像がsl3全体となる非Lie型 |
+| mixed6 | 全点で少なくとも一側が最大放物となり、全てMに帰属。両側q=8は存在しない | 固定P0の全概型構造や全境界の局所環は別問題。反対側非Lieの実例がある |
 | mixed7 | 跡直交元をZ,WとするとZ²≠0、W²≠0 | 半単純・非半単純を含む全Jordan型。Z,Wの冪零性は仮定しない |
 | mixed8 | 一般mixed8の既知成分M・P0_8と具体例がある | これらの存在から全mixed8層の帰属やP0全体の尽性は導かない |
 
@@ -87,7 +87,9 @@ P0は `A=B=0` を課した64変数の部分概型である。P0の成分性、�
 
 全mixed5では、[小括弧像の分類](../papers/sections/product_puremixed_five_bracket.tex)、[全Jacobiの支持障害](../papers/sections/product_puremixed_five_exclusions.tex)、[外積像の下界と全帰属](../papers/sections/product_puremixed_rankfive_structure.tex)を組み合わせる。任意五平面のq≥3、q≠4、k≥5と相互不等式を用い、q=3はBorel、両側q=5は二つの最終正常形のJacobi矛盾により排除する。Borel支持での全40係数正常化とMへの全パラメーター変形は既存の `thm:product-puremixed-borel-membership` に置く。これらは既存成分への帰属であり、106成分および固定P0の四成分という下界を増やさない。
 
-次の入力には[支持の必要十分条件](product_pure_zero.md#general-support)、`prop:product-puremixed-support-jacobi` を用いる。mixed6の両側全括弧像・非Lie支持を優先し、外積核と全可逆係数同型も保持する。mixed7の残るJordan型、mixed8全層も未完である。mixed7の既知例には `Z³=−I` となる代表があり、正則冪零だけへ絞る根拠にはならない。
+全mixed6では、[最大共線三空間を含む支持](../papers/sections/product_puremixed_ranksix_collinear.tex)と[跡直交pencilの退化曲線](../papers/sections/product_puremixed_ranksix_geometry.tex)を用いる。両側q=8ならk≤7となり、外積核とGrassmannianの交わりから四つの幾何分岐を得る。実共役正常化・次数別外積像・最小冪零直交元による超平面障害で全分岐を排除し、少なくとも一側を最大放物へ還元する。その後は既存の `thm:product-puremixed-parabolic-membership` を使う。全閉点の帰属であり、106成分とP0の四成分の下界は不変である。
+
+次の入力には[支持の必要十分条件](product_pure_zero.md#general-support)、`prop:product-puremixed-support-jacobi` を用いる。mixed7の残る全Jordan型を優先し、外積核と全可逆係数同型を保持する。mixed8全層も未完である。mixed7の既知例には `Z³=−I` となる代表があり、正則冪零だけへ絞る根拠にはならない。
 
 <a id="proof-methods"></a>
 

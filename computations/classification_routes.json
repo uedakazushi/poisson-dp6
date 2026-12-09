@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.60",
+  "version": "v0.61",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -49,7 +49,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "両pure零のP0では、両側の括弧像がsl3であるmixed6の非Lie支持を最優先とする。mixed7の跡直交元Z²≠0、mixed8全層も、全可逆係数同型Fと必要十分外積核条件を保って扱う。共点三直線・三重直線の残部も保持する。"
+      "next_step": "両pure零のP0では、跡直交元Z²≠0を持つmixed7を最優先とし、半単純・非半単純の全Jordan型と全可逆係数同型Fを保つ。mixed8全層、共点三直線・三重直線の残部も保持する。"
     },
     {
       "id": "rank_two",
@@ -495,7 +495,7 @@
       "title": "両pure零の部分概型P0",
       "condition": "A=B=0。全64混合係数。",
       "status": "partial",
-      "conclusion": "P0は少なくとも4成分。mixed≤5の全閉点と片側最大放物mixed6は帰属済み。全mixed4はP0_4∪Mに入り両支持Lie、全mixed5はMに入り少なくとも一方Borelとなる。mixed5の反対側は非Lieでもよい。既存成分への帰属であり、全Poisson成分数の下界106とP0の既知4成分は不変。P0全体とmixed6以上の残余は未完。",
+      "conclusion": "P0は少なくとも4成分。mixed≤6の全閉点は帰属済み。全mixed4はP0_4∪Mに入り両支持Lie、全mixed5は少なくとも一方Borel、全mixed6は少なくとも一方最大放物となり、後二層は全てMへ帰属する。mixed5/6の反対側は非Lieでもよい。全Poisson成分数の下界106とP0の既知4成分は不変。P0全体とmixed7/8の一般支持は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_components.tex",
@@ -528,6 +528,10 @@
         {
           "path": "papers/sections/product_puremixed_rankfive_structure.tex",
           "label": "thm:product-puremixed-rankfive-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "thm:product-puremixed-ranksix-membership"
         }
       ],
       "depends_on": [],
@@ -545,13 +549,15 @@
         "computations/check_product_puremixed_borel.py",
         "computations/check_product_puremixed_five_bracket.py",
         "computations/check_product_puremixed_five_exclusions.py",
-        "computations/check_product_puremixed_rankfive_structure.py"
+        "computations/check_product_puremixed_rankfive_structure.py",
+        "computations/check_product_puremixed_ranksix_collinear.py",
+        "computations/check_product_puremixed_ranksix_geometry.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "全支持の必要十分外積核条件を用い、両側全括弧像のmixed6非Lie支持を優先する。跡直交元Z²≠0のmixed7、mixed8全層と全P0の未証明範囲を保持する。"
+      "next_step": "全支持の必要十分外積核条件を用い、跡直交元Z²≠0のmixed7を優先する。Z,Wの全Jordan型と全可逆係数同型Fを保持し、mixed8全層と全P0の未証明範囲も扱う。"
     },
     {
       "id": "pure_zero_rank4",
@@ -747,10 +753,10 @@
     },
     {
       "id": "pure_zero_nonlie6",
-      "title": "純混合mixed6の両側非Lie支持",
+      "title": "純混合mixed6の両側全括弧像支持の不存在",
       "condition": "A=B=0、混合階数6で、左右支持S,Tがともに[S,S]=[T,T]=sl3を満たす。",
-      "status": "open",
-      "conclusion": "不足括弧像を持つ支持は最大放物型に限られ、その全テンソルはMへ帰属済み。残る両側全括弧像の非Lie型の全帰属は未完。",
+      "status": "exhausted",
+      "conclusion": "両側q=8なら相互Jacobi条件からk≤7となる。跡直交pencilの退化曲線の四分岐を、共線三空間、共通余核、最小冪零直交元、直線上の共通像に分け、次数別外積下界と超平面障害で全て排除する。従ってこの条件の実Poisson支持対は存在しない。片側だけが非Lieとなるmixed6は存在する。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_large_support.tex",
@@ -763,6 +769,22 @@
         {
           "path": "papers/sections/product_puremixed_parabolic.tex",
           "label": "thm:product-puremixed-parabolic-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "thm:product-puremixed-ranksix-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "prop:product-puremixed-six-degeneracy-branches"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_collinear.tex",
+          "label": "thm:product-puremixed-ranksix-collinear-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "prop:product-puremixed-six-dual-nilpotent-obstruction"
         }
       ],
       "depends_on": [],
@@ -771,13 +793,63 @@
       ],
       "checkers": [
         "computations/check_product_puremixed_large_support.py",
+        "computations/check_product_puremixed_parabolic.py",
+        "computations/check_product_puremixed_ranksix_collinear.py",
+        "computations/check_product_puremixed_ranksix_geometry.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "rank-six"
+      }
+    },
+    {
+      "id": "pure_zero_rank6",
+      "title": "純混合mixed6の最大放物還元と全帰属",
+      "condition": "A=B=0、混合係数行列の階数6。支持のLie性や一般Poisson階数に追加仮定なし。",
+      "status": "exhausted",
+      "conclusion": "全閉点の少なくとも一側が六次元最大放物支持となり、全てMへ帰属する。不足括弧像の実支持は最大放物であり、残る両側q=8は退化曲線の四分岐と外積・超平面障害によって存在しない。反対側が非Lieで(q,k)=(8,10)となる実例も含む。成分数の下界106および固定P0の4成分を増やさない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "thm:product-puremixed-ranksix-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_collinear.tex",
+          "label": "thm:product-puremixed-ranksix-collinear-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "prop:product-puremixed-six-common-cokernel"
+        },
+        {
+          "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
+          "label": "prop:product-puremixed-six-line-image-wedge"
+        },
+        {
+          "path": "papers/sections/product_puremixed_large_support.tex",
+          "label": "thm:product-puremixed-six-deficient-support"
+        },
+        {
+          "path": "papers/sections/product_puremixed_parabolic.tex",
+          "label": "thm:product-puremixed-parabolic-membership"
+        }
+      ],
+      "depends_on": [
+        "pure_zero_nonlie6"
+      ],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_ranksix_collinear.py",
+        "computations/check_product_puremixed_ranksix_geometry.py",
+        "computations/check_product_puremixed_large_support.py",
         "computations/check_product_puremixed_parabolic.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
-        "anchor": "general-support"
-      },
-      "next_step": "各支持の全余次元一部分空間に対する括弧像低下≤2を利用し、外積核の必要十分条件と組み合わせる。"
+        "anchor": "rank-six"
+      }
     },
     {
       "id": "pure_zero_rank7",

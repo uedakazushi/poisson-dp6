@@ -1,0 +1,335 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.61. 六平面の跡直交pencilと共線中心の退化曲線。
+\subsection{六次元支持の跡直交pencilと退化曲線}
+\label{sec:product-puremixed-ranksix-geometry}
+
+混合階数六で左右の括弧像が共に $\mathfrak{sl}_3$ となる場合、
+命題\ref{prop:product-puremixed-support-jacobi}から両側の外積像は七次元以下となる。
+この条件を、任意の六平面の跡直交二平面と、
+そのpencilが定める共線中心の退化集合を用いて調べる。
+支持のLie閉性は仮定しない。
+
+以下、$V=\CC^3$、$\mathfrak g=\mathfrak{sl}(V)$ とし、
+$S\subset\mathfrak g$ を六次元部分空間、
+$D=S^\perp=\langle P,Q\rangle$ を跡形式による直交二平面とする。
+ここで $P,Q$ は独立な跡零行列である。
+点 $[p]\in\PP(V)$ に対する最大共線空間と、その双対の三空間を
+\[
+ \mathfrak h_p=\{(p\alpha)_0:\alpha\in V^*\},\qquad
+ \mathfrak h^\alpha=\{(v\alpha)_0:v\in V\}
+ \quad(\alpha\ne0)
+\]
+と書く。後者については外積零を仮定しない。
+
+\begin{lemma}[共線中心と跡直交二平面]
+\label{lem:product-puremixed-six-collinear-incidence}
+任意の $p\ne0$ に対して
+\begin{equation}\label{eq:product-puremixed-six-collinear-dimension}
+ \dim(S\cap\mathfrak h_p)=3-\dim\langle Pp,Qp\rangle
+\end{equation}
+である。従って $\mathfrak h_p\subset S$ は $Pp=Qp=0$ と同値である。
+また $\mathfrak h^\alpha\subset S$ は $\alpha P=\alpha Q=0$ と同値である。
+\end{lemma}
+\begin{proof}
+$\alpha\mapsto(p\alpha)_0$ は三次元空間 $V^*$ からの単射であり、
+$P,Q$ の跡零性から
+\[
+ \operatorname{tr}(P(p\alpha)_0)=\alpha(Pp),\qquad
+ \operatorname{tr}(Q(p\alpha)_0)=\alpha(Qp)
+\]
+となる。この二つの線型条件の階数が式の右辺を与える。
+双対の主張も $\operatorname{tr}(P(v\alpha)_0)=\alpha(Pv)$ から従う。
+\end{proof}
+
+\begin{lemma}[階数一行列からなる線型空間]
+\label{lem:product-puremixed-six-rankone-matrix-space}
+線型空間 $L\subset\operatorname{Hom}(A,B)$ の全元が階数一以下なら、
+その全像は同じ直線に含まれるか、全核は同じ余次元一部分空間を含む。
+\end{lemma}
+\begin{proof}
+$L=0$ なら明らかである。非零の $u\alpha\in L$ を固定する。
+任意の階数一行列 $v\beta\in L$ について、その和も階数一以下なので、
+$u,v$ または $\alpha,\beta$ のいずれかが従属である。
+従って $L$ は、像が $\CC u$ に含まれる行列空間と、
+核が $\ker\alpha$ を含む行列空間との和集合に入る。
+線型空間の既約性から一方に含まれる。
+\end{proof}
+
+\begin{proposition}[外積像七次元以下の六平面の四分岐]
+\label{prop:product-puremixed-six-degeneracy-branches}
+$\dim S=6$、$k_S=\operatorname{rank}\omega_S\le7$ とする。
+このとき次の少なくとも一つが成立する。
+\begin{enumerate}
+ \item ある $p\ne0$ に対して $Pp=Qp=0$、すなわち $\mathfrak h_p\subset S$ である。
+ \item ある $\alpha\ne0$ に対して $\alpha P=\alpha Q=0$、すなわち $\mathfrak h^\alpha\subset S$ である。
+ \item $D$ は非零の階数一行列を含む。その行列は跡零なので平方零である。
+ \item ある二平面 $H\subset V$ と直線 $\CC u\subset V$ に対して、
+ $P|_H,Q|_H$ は独立な線型写像であり、その像は共に $\CC u$ に含まれる。
+\end{enumerate}
+第四の場合には、実際の同時射影共役と $D$ の基底選択によって、
+全ての係数を保持した次のいずれかの表示にできる。
+\begin{equation}\label{eq:product-puremixed-six-moving-line-normalforms}
+\begin{array}{c|c|c}
+ &P&Q\\\hline
+ u\notin H
+ &E_{01}+v_1E_{10}+v_2E_{20}
+ &E_{02}+w_1E_{10}+w_2E_{20}\\
+ u\in H
+ &\operatorname{diag}(-1,1,0)+v_1E_{10}+v_2E_{20}
+ &E_{12}+w_1E_{10}+w_2E_{20}
+\end{array}
+\end{equation}
+ここで $v_1,v_2,w_1,w_2$ は任意の複素数であり、
+いずれも $H=\langle e_1,e_2\rangle$ としている。
+これらの分岐の排他性は主張しない。
+\end{proposition}
+\begin{proof}[退化集合が曲線を含むこと]
+$K_S=\ker\omega_S$ とすると $\dim K_S\ge15-7=8$ である。
+Pl\"ucker空間 $\PP(\bigwedge^2S)=\PP^{14}$ において
+\[
+ Z=\PP(K_S)\cap\operatorname{Gr}(2,S)
+\]
+は次元一以上である。実際、両者の次元は七以上と八である。
+$Z$ の各点は外積零の二平面であり、
+補題\ref{lem:product-collinear-support}から一意な中心を持つ。
+従って入射集合
+\[
+ I=\{([p],W)\in\PP(V)\times\operatorname{Gr}(2,S):
+                     W\subset S\cap\mathfrak h_p\}
+\]
+も次元一以上である。
+
+第一の分岐が起こらないと仮定する。
+このとき式\eqref{eq:product-puremixed-six-collinear-dimension}より
+$\dim(S\cap\mathfrak h_p)\le2$ なので、$I\to\PP(V)$ の各ファイバーは
+空または一点である。
+その像は、次元一以上の閉集合
+\[
+ C_D=\{[p]\in\PP(V):\dim\langle Pp,Qp\rangle\le1\}
+\]
+である。従って三次元体積形式を固定して
+\[
+ c_D(p)=(Pp)\wedge(Qp)\in\bigwedge^2V
+\]
+の三つの二次成分を取ると、その共通零点集合は曲線を含む。
+\end{proof}
+
+\begin{proof}[二次成分の共通因子と二つの制限写像]
+まず $c_D\equiv0$ とする。
+$p\mapsto[Pp,Qp]$ は、階数一以下の $3\times2$ 行列からなる線型空間を定める。
+補題\ref{lem:product-puremixed-six-rankone-matrix-space}の共通核型は、
+一定の係数 $(a,b)\ne(0,0)$ について $aP+bQ=0$ を意味し、
+$P,Q$ の独立性に反する。
+従って共通像型であり、$P,Q$ の全像が同じ直線に入る。
+その直線を零にする非零共変ベクトルを取れば、第二の分岐を得る。
+
+次に $c_D$ の成分の少なくとも一つが非零とする。
+その三成分の最大公約因子は、曲線を含む共通零点集合を持つことから、次数一または二である。
+次数二の場合は $c_D(p)=f(p)\gamma$ と書け、
+体積形式により $\gamma$ を一定の非零共変ベクトルとみなせる。
+$f(p)\ne0$ の稠密開集合で
+$\gamma(Pp)=\gamma(Qp)=0$ であるから、線型性により
+$\gamma P=\gamma Q=0$ が恒等的に成立する。再び第二の分岐である。
+この議論は $f$ の既約性を要しない。
+
+次数一の場合は、その零化二平面を $H\subset V$ とする。
+全ての $p\in H$ に対して $Pp,Qp$ が従属なので、
+線型行列空間 $\{[Pp,Qp]:p\in H\}$ に同じ補題を適用する。
+共通核型なら、ある $0\ne R=aP+bQ\in D$ が $H$ 全体を零に写す。
+従って $R$ の階数は一であり、第三の分岐となる。
+共通像型なら $\operatorname{im}P|_H,\operatorname{im}Q|_H\subset\CC u$ である。
+この二写像が従属であれば同じ第三の分岐に戻り、
+独立であれば第四の分岐となる。
+\end{proof}
+
+\begin{proof}[第四分岐の実座標表示]
+$H=\langle e_1,e_2\rangle$ とし、まず $u\notin H$ なら $u=e_0$ とする。
+独立な二つの制限写像の共変因子は $H^*$ の基底なので、
+$D$ の基底を選ぶことで $P|_H=e_0e_1^*$、$Q|_H=e_0e_2^*$ とできる。
+未指定の $e_0$ 列を加え、跡零条件を課すと、
+式\eqref{eq:product-puremixed-six-moving-line-normalforms}の第一行を得る。
+$u\in H$ なら $u=e_1$ とし、同様に
+$P|_H=e_1e_1^*$、$Q|_H=e_1e_2^*$ とできる。
+跡零条件から $P$ の $(0,0)$ 成分は $-1$、$Q$ の同成分は零となり、第二行を得る。
+零パラメーターを除いたり、一般点に限定したりする操作は用いていない。
+\end{proof}
+
+\begin{proposition}[跡直交pencilの最小冪零元による障害]
+\label{prop:product-puremixed-six-dual-nilpotent-obstruction}
+純混合Poissonテンソルの六次元実支持 $S$ が $[S,S]=\mathfrak g$ を満たすとする。
+このとき $S^\perp$ は非零の階数一行列を含まない。
+\end{proposition}
+\begin{proof}
+そのような行列を $N=u\ell$ とすると、跡零性から $\ell(u)=0$ である。
+点 $[u]$ の安定化放物代数を $\mathfrak p_u$ と書けば、
+$Xu\in\CC u$ に対して
+$\operatorname{tr}(NX)=\ell(Xu)=0$ であるから
+\[
+ S\subset N^\perp,\qquad \mathfrak p_u\subset N^\perp,\qquad
+ \dim N^\perp=7.
+\]
+両六平面の交わりは五次元以上である。
+$S=\mathfrak p_u$ ならその括弧像は五次元なので、$[S,S]=\mathfrak g$ に反する。
+従って $H=S\cap\mathfrak p_u$ は五次元超平面である。
+放物代数のLevi因子は $\mathfrak{gl}_2$、冪零根基は二次元なので
+$\dim[\mathfrak p_u,\mathfrak p_u]=3+2=5$ であり、
+\[
+ \dim[H,H]\le5,\qquad
+ \dim[S,S]-\dim[H,H]\ge3.
+\]
+これは実支持に対する命題\ref{prop:product-puremixed-hyperplane-bracket}に反する。
+$H$ 自体を別のPoissonテンソルの実支持と仮定する必要はない。
+\end{proof}
+
+\begin{proposition}[共通余核型の小さい外積像]
+\label{prop:product-puremixed-six-common-cokernel}
+六平面 $S$ がある $\mathfrak h^\alpha$ を含み、$k_S\le7$ を満たすなら、
+$S$ は点または直線の安定化放物代数である。
+この命題ではPoisson支持であることを仮定しない。
+\end{proposition}
+\begin{proof}
+$\alpha=e_0^*$ とし、アフィン座標を $x=(a,b)^t$ とする。
+$\mathfrak h^\alpha$ の場は、二つの平行移動とEuler場 $x$ の線型包である。
+一般の射影場を
+\[
+ v+Bx-x\ell(x),\qquad v\in\CC^2,\ B\in\operatorname{Mat}_2,
+ \ \ell\in(\CC^2)^*
+\]
+と書く。二次部分への $S$ の射影の階数を $m\in\{0,1,2\}$ とする。
+$m=0$ なら $S$ は全アフィン場の六次元空間、すなわち直線安定化放物代数である。
+
+$m=2$ では、二次部分の核は四次元なので、その線型部分は
+$\CC I_2+\CC A$、$0\ne A\in\mathfrak{sl}_2$ である。
+二つの補方向の場は、定数項を除いて
+\[
+ B_1x-a x,\qquad B_2x-b x
+\]
+と書ける。係数行列 $B_1,B_2$ には仮定を置かない。
+平行移動同士とEuler場との外積は全アフィン一次式の三次元空間を張る。
+平行移動と上の二場との外積は、その二次斉次部分に全二次式を含む。
+従って次数二以下の像は少なくとも六次元である。
+さらに $Ax$ と二つの補方向との外積の三次部分は
+\[
+ a F_A(x),\qquad b F_A(x),\qquad F_A(x)=\det(x,Ax)
+\]
+となる。$A\ne0$ なので $F_A\ne0$ であり、この二式は独立である。
+従って $k_S\ge6+2=8$ となり、仮定に反する。
+
+$m=1$ では、線型部分の核は
+$\CC I_2+U$、$U\subset\mathfrak{sl}_2$ は二平面である。
+補方向を $B_0x-x\ell(x)$、$B_0\in\mathfrak{sl}_2$、$\ell\ne0$ と取る。
+$A\mapsto F_A$ は $\mathfrak{sl}_2$ と二変数二次式の空間との線型同型である。
+$U$ の基底を $A_1,A_2$ とすると、三次斉次部分には
+$\ell F_{A_1},\ell F_{A_2}$ という独立な二式がある。
+低次の像は全アフィン一次式を含み、さらに二次部分には
+\[
+ F_{A_1},\ F_{A_2},\ \ell a,\ \ell b,\ F_{B_0}
+\]
+を含む。最初の二式はEuler場と $A_i x$ の外積、中央二式は平行移動と補方向、
+最後はEuler場と補方向の外積から得られる。
+$k_S\le7$ なら、この二次式空間の次元は二でなければならない。
+従って
+\[
+ \{F_A:A\in U\}=\ell\langle a,b\rangle,
+ \qquad F_{B_0}\in\{F_A:A\in U\}.
+\]
+よって $B_0\in U$ であり、補方向から除ける。
+また $\ell(u)=0$ を満たす非零 $u\in\CC^2$ に対し
+$F_A(u)=0$、すなわち $Au\in\CC u$ が全 $A\in U$ で成立する。
+従って $S$ の全場は無限遠の点 $[0:u]$ を保つ。
+$S$ は六次元なので、その点の安定化放物代数と一致する。
+\end{proof}
+
+\begin{proposition}[直線上の共通像型の外積下界]
+\label{prop:product-puremixed-six-line-image-wedge}
+式\eqref{eq:product-puremixed-six-moving-line-normalforms}の第一行では、
+全四パラメーターが零なら $S$ は点安定化放物代数であり、
+それ以外なら $k_S\ge8$ である。
+第二行では全パラメーターで $k_S\ge8$ である。
+\end{proposition}
+\begin{proof}[共通像が直線の外にある場合]
+跡直交条件を解くと、$S$ の場は全線型場 $Bx$ と
+\[
+ Q_1=-a x+t_1,\qquad Q_2=-b x+t_2,
+ \qquad t_1=(-v_1,-w_1)^t,\quad t_2=(-v_2,-w_2)^t
+\]
+の線型包である。
+線型場同士の外積は全二次式を張る。
+線型場と $Q_1,Q_2$ の外積の三次部分は全三次式を張る。
+例えば $b\partial_a,a\partial_b$ との外積から
+$a^3,a^2b,ab^2,b^3$ が得られる。
+従って、二次以下の三次元像と三次部分の四次元像がある。
+さらにEuler場と各 $Q_i$ との外積は純粋な一次式 $\det(x,t_i)$ である。
+$t_1,t_2$ の少なくとも一つが非零なら、これにより $k_S\ge3+4+1=8$ となる。
+両者が零なら、$S$ は原点を保つ全射影場であり、点安定化放物代数である。
+\end{proof}
+
+\begin{proof}[共通像が直線上にある場合]
+$J=\tfrac12\operatorname{diag}(-1,1,0)$、
+$K=\tfrac13\operatorname{diag}(1,1,-2)$ と置く。
+跡直交条件を直接解くと、$S$ の基底は
+\[
+ K,\ E_{10},\ E_{20},\ E_{12},\
+ X=E_{01}-v_1J-w_1E_{21},\
+ Y=E_{02}-v_2J-w_2E_{21}
+\]
+である。最初の四つの場は
+$(0,-b),(1,0),(0,1),(b,0)$ であり、$X,Y$ の二次部分はそれぞれ $-a x,-b x$ である。
+$E_{10}\wedge E_{20}$ と $K\wedge E_{10}$ は定数 $1$ と一次式 $b$ を与える。
+平行移動と $X,Y$ の外積の二次部分は全二次式を張る。
+$K\wedge X,K\wedge Y,E_{12}\wedge Y$ の三次部分は、符号を除いて
+$a^2b,ab^2,b^3$ である。
+次数による濾過から
+\[
+ k_S\ge1+1+3+3=8
+\]
+となる。これは四パラメーターの値に依存しない。
+\end{proof}
+
+\begin{theorem}[混合階数六の最大放物還元と全帰属]
+\label{thm:product-puremixed-ranksix-membership}
+$\pi\in\mathcal P_0$ の混合係数行列の階数を六とする。
+このとき二つの実支持の少なくとも一方は六次元最大放物部分代数であり、
+$\pi\in\mathcal M$ である。
+\end{theorem}
+\begin{proof}
+実支持を $S,T$ とする。
+定理\ref{thm:product-puremixed-six-deficient-support}により、
+各支持は最大放物部分代数か、括弧像が全 $\mathfrak{sl}_3$ となる非Lie型である。
+どちらかが最大放物型なら、
+定理\ref{thm:product-puremixed-parabolic-membership}から帰属も従う。
+従って残る $q_S=q_T=8$ の場合を考える。
+支持Jacobi条件から
+\[
+ q_S+k_T\le15,\qquad q_T+k_S\le15
+\]
+であり、$k_S,k_T\le7$ である。
+
+命題\ref{prop:product-puremixed-six-degeneracy-branches}の四分岐を $S$ に適用する。
+$\mathfrak h_p\subset S$ なら、
+定理\ref{thm:product-puremixed-ranksix-collinear-membership}により
+少なくとも一方の支持が最大放物型となり、仮定に反する。
+$\mathfrak h^\alpha\subset S$ なら、
+命題\ref{prop:product-puremixed-six-common-cokernel}から $S$ 自身が最大放物型となる。
+跡直交二平面が最小冪零元を含む場合は
+命題\ref{prop:product-puremixed-six-dual-nilpotent-obstruction}で排除される。
+残る直線上の共通像型も、
+命題\ref{prop:product-puremixed-six-line-image-wedge}により最大放物型または $k_S\ge8$ となり、
+どちらも仮定と両立しない。
+従って両側が非Lie型の場合は存在せず、結論を得る。
+\end{proof}
+
+\begin{remark}[仮定と検証範囲]
+結論は混合係数行列の階数六についての全閉点帰属であり、
+左右双方が最大放物型となるとは主張しない。
+実際、既存モノポール族には反対側が非Lieで外積像十次元となる点がある。
+七次元支持にはこの定理を適用せず、跡直交元 $Z^2\ne0$ の残余入力を保持する。
+
+\nolinkurl{check_product_puremixed_ranksix_geometry.py} は、
+跡直交表示、退化曲線の座標恒等式、共通余核型の全graph係数を保持した次数別外積、
+直線上の共通像型の二正常族と普遍小行列式を厳密計算する。
+任意の六平面を四分岐へ尽くす入射幾何・最大公約因子の議論と、
+括弧像の超平面障害は本文の証明である。
+有限計算だけから任意支持の尽性を推定していない。
+本構造還元と全帰属の文献上の新規性は未確認であり、形式証明器による確認も行っていない。
+\end{remark}

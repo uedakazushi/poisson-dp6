@@ -1,12 +1,12 @@
 # 研究ノートの入口
 
-2026-12-10 / v0.60。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
+2026-12-10 / v0.61。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
 
-三角形pureを持つ全Poisson閉点に加え、純混合mixed≤5の全閉点も帰属済みである。[mixed4](product_pure_zero.md#rank-four)はP0_4∪Mに入り、左右ともLie支持となる。[mixed5](product_pure_zero.md#rank-five)は少なくとも一方がBorelとなり、全点がMに入る。mixed5の反対側は非Lieでもよい。片側最大放物のmixed6もMに帰属する。次の主入力は、[P0の一般支持](product_pure_zero.md#general-support)のうち両括弧像がsl3であるmixed6の非Lie支持である。
+三角形pureを持つ全Poisson閉点に加え、純混合mixed≤6の全閉点も帰属済みである。[mixed4](product_pure_zero.md#rank-four)はP0_4∪Mに入り、左右ともLie支持となる。[mixed5](product_pure_zero.md#rank-five)は少なくとも一方がBorel、[mixed6](product_pure_zero.md#rank-six)は少なくとも一方が最大放物となり、いずれも全点がMに入る。mixed5/6の反対側は非Lieでもよい。次の主入力は、[P0の一般支持](product_pure_zero.md#general-support)のうち跡直交元Z²≠0を持つmixed7であり、mixed8全層も未完として保持する。
 
 ## 分類範囲と再開入力の選択
 
-P²×P²では少なくとも106成分を認定しているが、全体の尽性は未完である。一般rank2は正確に8、認定済み一般rank4は98。純混合mixed4/5の結果は既存成分への帰属であり、この下界を増やさない。固定P0の既知四成分とその尽性も区別する。成分の証明は[原稿の成分表](../papers/sections/product_component_catalogue.tex)の `cor:product-components`、個別の不変量・構成定理・検算は[成分索引](../computations/component_catalogue.json)から検索できる。
+P²×P²では少なくとも106成分を認定しているが、全体の尽性は未完である。一般rank2は正確に8、認定済み一般rank4は98。純混合mixed4/5/6の結果は既存成分への帰属であり、この下界を増やさない。固定P0の既知四成分とその尽性も区別する。成分の証明は[原稿の成分表](../papers/sections/product_component_catalogue.tex)の `cor:product-components`、個別の不変量・構成定理・検算は[成分索引](../computations/component_catalogue.json)から検索できる。
 
 [分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る三pure型の対応表、主要な証明依存、再利用できる方法を置く。最優先の[P0の一般支持](product_pure_zero.md#general-support)と[共点・三重直線](product_line_boundaries.md#doubleline-next)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
 
@@ -15,7 +15,7 @@ P²×P²では少なくとも106成分を認定しているが、全体の尽性
 | 主題 | 保持する知識・用途 |
 |---|---|
 | [三直線・非被約pureの境界](product_line_boundaries.md) | 三角形pureの全帰属・五正常形、全アフィン帰属とZ^(△,5)、二重直線型の全尽性と全定数E10の有限模型、既存の帰属・再利用できる変形 |
-| [純混合部分概型と一般支持](product_pure_zero.md) | P0の四成分、mixed≤5の全帰属、mixed5の片側Borel構造と反対側非Lieの例、片側最大放物mixed6、残る一般支持と中間混合階数の実例 |
+| [純混合部分概型と一般支持](product_pure_zero.md) | P0の四成分、mixed≤6の全帰属、mixed5のBorel還元・mixed6の最大放物還元、反対側非Lieの例、一般六平面の低括弧超平面に関する障害、残るmixed7/8 |
 | [局所概型と特殊点](product_local_geometry.md) | 共鳴値−3/3/2/2の六成分、ϑの実直線・局所次元17・接錐の台、一般横断長さ三・四の相違、一般二重構造、Xi0の二形式枝と残余上界、ω0の三枝と平方零元、Casimir障害、通常交叉・tacnode |
 | [階数二・ネット・代数的障害](product_rank_two.md) | 全rank2の構造還元、非被約pureの安定ネット、790次元の二次関係の差、共変量から接場を作れない反例 |
 | [二次曲線＋直線とモノドロミー](product_conic_reduction.md) | 完了した有限入力の正常形、全整数共鳴、移動射影・水平枠、原始次数四の障害 |
@@ -25,7 +25,7 @@ P²×P²では少なくとも106成分を認定しているが、全体の尽性
 
 ## 共通規約と確認状態
 
-未帰属pureは零・共点三直線・三重直線の三型に限られる。両pure零ではmixed≤5と片側最大放物mixed6の全閉点を処理した。四平面のKlein幾何に加え、五平面ではJordan閉性、Cartan三形式、外積核とGrassmannianの交わり、全非正則な括弧直交空間を使う。正常化後も相手の全係数を保持し、独立性を失う枝を区別する。有限正常形の検算を幾何的尽性の代用にせず、成分帰属には実Poisson変形または既約族と滑らかな通過点の一意性を用いる。106成分索引・候補診断・変更影響に応じた検算選択を維持し、索引監査、論理点検、数学計算の実行を区別する。
+未帰属pureは零・共点三直線・三重直線の三型に限られる。両pure零ではmixed≤6の全閉点を処理した。四平面のKlein幾何、五平面のJordan閉性とCartan三形式、六平面の跡直交pencilと退化曲線を、それぞれ外積核・Grassmannian・実支持の超平面障害と組み合わせる。正常化後も相手やgraphの全係数を保持し、独立性を失う枝を区別する。有限正常形の検算を幾何的尽性の代用にせず、成分帰属には実Poisson変形または既約族と滑らかな通過点の一意性を用いる。未完成のflattening補題案は[純混合ノート](product_pure_zero.md#rank-six)に置き、今回の帰属証明には使わない。106成分索引・候補診断・変更影響に応じた検算選択を維持し、索引監査、論理点検、数学計算の実行を区別する。
 
 四次元積の大域空間は H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3。Jacobi値域は80⊕80で、全160二次式は独立、疎展開は2480項である。基底・Schouten符号・ターゲット座標は原稿 `prop:product-certificates` と `computations/check_product.py` に固定する。`--full-model` は全式、`--certificates` は非零小行列式の行・列添字を再生成する。
 
@@ -33,6 +33,6 @@ P²×P²では少なくとも106成分を認定しているが、全体の尽性
 
 保持する数学的検証では三角形の両側交差対の最小性・可換性、全十B係数と全P,Qによる八正常族、実射影同定と実Poisson pencilを点検した。Z^(△,5)の交換対はJ68・G15・群と尺度16・mixed5であり、全84方向の直接座標Jacobiでも階数を照合した。少なくとも一本のPoisson境界直線を持つ全切片の帰属は、片側切片と新しい全場合分けを合わせた結論である。全二重直線型と六つの共鳴成分・一般局所環の既存証明と検証は現行原稿・計算索引に保持する。証明・独立読解・厳密計算を合わせた確認であり、全既存定理の一括再検証や形式証明ではない。
 
-五次元支持の再現資産は five_bracket、five_exclusions、rankfive_structure の三checkerである。最終実行・論理点検・組版の確認状態は[原稿案内](../papers/README.md#現行版の確認状態)と[計算案内](../computations/README.md)に集約する。保持する既存確認は、純混合の rankfour_structure、resonant_support、collinear_four、borel、parabolic と、doubleline_log_nonzero、doubleline_log_minimal、doubleline_hamiltonian、triangle_minimal_diagonal、doubleline_log_semisimple、doubleline_image_local、doubleline_image_final の全係数恒等式・必要な厳密階数・原稿の独立読解である。Xi0の帰属は実Poisson曲線の全係数同定で証明され、局所次元17と二形式枝の確認はそれとは独立である。既存全成分の全計算を一括で再実行したとの主張ではない。使用環境の確認値はPython3.12.16 / SymPy1.14.0。形式証明器は未使用で、文献上の新規性の網羅的確認は未完である。
+六次元支持の再現資産は ranksix_collinear、ranksix_geometry の二checkerである。最終実行・論理点検・組版の確認状態は[原稿案内](../papers/README.md#現行版の確認状態)と[計算案内](../computations/README.md)に集約する。保持する既存確認は、純混合の five_bracket、five_exclusions、rankfive_structure、rankfour_structure、resonant_support、collinear_four、borel、parabolic と、doubleline_log_nonzero、doubleline_log_minimal、doubleline_hamiltonian、triangle_minimal_diagonal、doubleline_log_semisimple、doubleline_image_local、doubleline_image_final の全係数恒等式・必要な厳密階数・原稿の独立読解である。Xi0の帰属は実Poisson曲線の全係数同定で証明され、局所次元17と二形式枝の確認はそれとは独立である。既存全成分の全計算を一括で再実行したとの主張ではない。使用環境の確認値はPython3.12.16 / SymPy1.14.0。形式証明器は未使用で、文献上の新規性の網羅的確認は未完である。
 
 コード実行、証明読解、参照の静的検査、LuaLaTeX組版、PDF表示確認は別々の確認状態として扱う。個別の再現対象と依存関係は[計算索引](../computations/README.md)を使う。旧会話・旧bundle・探索pickle・全試行ログを再開の前提にしない。

@@ -1,0 +1,216 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.61. 最大共線三空間を含む六次元支持の帰属。
+\subsection{最大共線三空間を含む六次元支持}
+\label{sec:product-puremixed-ranksix-collinear}
+
+本節では、六次元支持の一方が最大共線三空間を含む場合を扱う。
+この仮定から、少なくとも一方の支持が最大放物型であることを示す。
+最大共線三空間を含む側そのものがLie部分代数になるとは限らない。
+末尾には、反対側だけが最大放物型となる具体例も記す。
+
+記号 $q_S=\dim[S,S]$、$k_S=\operatorname{rank}\omega_S$ を用い、
+実際の射影共役により $p=[e_0]$ とする。以下を固定する。
+\[
+ \begin{gathered}
+ H=\tfrac13\operatorname{diag}(2,-1,-1),\qquad
+ K=\operatorname{diag}(0,1,-1),\qquad D_i=(E_{ii})_0\quad(i=1,2),\\
+ P=E_{01},\quad Q=E_{02},\quad U=E_{12},\quad V=E_{21},\quad
+ R=E_{10},\quad T=E_{20},\qquad
+ \mathfrak h_p=\langle H,P,Q\rangle.
+ \end{gathered}
+\]
+任意の跡零行列は、$\mathfrak h_p$ を法として一意に
+\begin{equation}\label{eq:product-puremixed-ranksix-collinear-quotient}
+ \begin{pmatrix}0&0\\ v&B\end{pmatrix},
+ \qquad v\in\CC^2,\quad B\in\mathfrak{sl}_2
+\end{equation}
+と書ける。ここで $B$ は下側二次ブロックである。
+$S\supset\mathfrak h_p$ が六平面であるとき、
+\[
+ \rho:S/\mathfrak h_p\longrightarrow\CC^2,
+ \qquad [X]\longmapsto Xp\bmod\CC p
+\]
+をこの表示の $v$ により定める。
+
+\begin{lemma}[二つの移動方向を持つ六平面]
+\label{lem:product-puremixed-ranksix-collinear-moving}
+$S\subset\mathfrak{sl}_3$ を六次元線型部分空間とし、
+$\mathfrak h_p\subset S$、$\operatorname{rank}\rho=2$ とする。
+このとき $q_S=8$、$k_S\ge8$ である。
+さらに、$p$ を保つ定数射影共役により、$S$ は次のいずれかと書ける。
+\begin{equation}\label{eq:product-puremixed-ranksix-collinear-normalforms}
+ \begin{aligned}
+ S_{\mathrm{s}}(\beta,\gamma)
+   &=\langle H,P,Q,K,R+\beta V,T+\gamma U\rangle,\\
+ S_{\mathrm{n}}(\beta,\delta)
+   &=\langle H,P,Q,U,R+\beta V,T+\delta V\rangle,
+ \end{aligned}
+ \qquad \beta,\gamma,\delta\in\CC.
+\end{equation}
+この表示はパラメータ間の共役関係の一意性を主張しない。
+Poisson条件も仮定していない。
+\end{lemma}
+\begin{proof}
+$\ker\rho$ は一次元である。
+その非零元は、表示\eqref{eq:product-puremixed-ranksix-collinear-quotient}において
+下側 $\mathfrak{sl}_2$ の非零行列 $Z$ である。
+ブロック対角行列による実際の射影共役と $Z$ の尺度変更で、
+$Z=K$ または $Z=U$ とできる。
+$\rho$ の二つの標準基底の持ち上げを選び、
+\[
+ X=R+B_X,\qquad Y=T+B_Y,\qquad B_X,B_Y\in\mathfrak{sl}_2
+\]
+とする。この時点で、八つの括弧
+\[
+ [H,P],\ [H,Q],\ [H,X],\ [H,Y],\
+ [P,X],\ [Q,Y],\ [P,Y],\ [Q,X]
+\]
+は独立である。最初の四つは $P,Q,-R,-T$ であり、
+残りの四つは $\langle P,Q\rangle$ を法として
+$E_{00}-E_{11},E_{00}-E_{22},-V,-U$ となるからである。
+従って $q_S=8$ である。
+
+正常化が抽象的な基底変更だけに依存しないことを明記する。
+$u=(u_1,u_2)$ に対して $g=I+u_1P+u_2Q$ と置くと、
+$g$ は $p$ と $\mathfrak h_p$ を保つ。
+その共役作用は上記の商表示で
+\begin{equation}\label{eq:product-puremixed-ranksix-collinear-unipotent}
+ (v,B)\longmapsto\bigl(v,B-(vu)_0\bigr),\qquad
+ (vu)_0=vu-\tfrac12(uv)I_2
+\end{equation}
+となる。
+
+$Z=K$ の場合、$K$ 成分を差し引いて
+\[
+ B_X=\alpha U+\beta V,\qquad B_Y=\gamma U+\delta V
+\]
+としてよい。$u_1=\delta,u_2=\alpha$ と取ると、
+共役後の商表示は
+\[
+ X\equiv R+\beta V-\tfrac\delta2K,\qquad
+ Y\equiv T+\gamma U+\tfrac\alpha2K\pmod{\mathfrak h_p}.
+\]
+再び $K$ 成分を差し引けば、第一の正常形を得る。
+$Z=U$ の場合は、$U$ 成分を差し引いて
+\[
+ B_X=\alpha K+\beta V,\qquad B_Y=\gamma K+\delta V
+\]
+とする。$u_1=2\alpha,u_2=-2\gamma$ と取ると
+\[
+ X\equiv R+\beta V+2\gamma U,\qquad
+ Y\equiv T+(\delta-2\alpha)V\pmod{\mathfrak h_p}.
+\]
+$U$ 成分を差し引き、パラメータ名を付け直すと第二の正常形を得る。
+
+外積階数の評価には、アフィン座標 $(a,b)$ における射影場
+\[
+ \begin{gathered}
+ H=(-a,-b),\quad P=(-a^2,-ab),\quad Q=(-ab,-b^2),\\
+ K=(a,-b),\quad U=(b,0),\quad V=(0,a),\quad R=(1,0),\quad T=(0,1)
+ \end{gathered}
+\]
+を用いる。第一の正常形で $X=R+\beta V$、$Y=T+\gamma U$ とすると、
+次の八つの外積を得る。
+\[
+ \begin{array}{c|c@{\qquad}c|c}
+  \omega(H,K)&2ab&\omega(P,K)&2a^2b\\
+  \omega(Q,K)&2ab^2&\omega(P,Y)&\gamma ab^2-a^2\\
+  \omega(Q,X)&b^2-\beta a^2b&\omega(H,Y)&\gamma b^2-a\\
+  \omega(H,X)&b-\beta a^2&\omega(X,Y)&1-\beta\gamma ab
+ \end{array}
+\]
+左から右、上から下の順にこれら八式を並べ、
+行に単項式 $ab,a^2b,ab^2,a^2,b^2,a,b,1$ を取った係数行列の行列式は $8$ である。
+従って全てのパラメータで $k_S\ge8$ である。
+
+第二の正常形で $X=R+\beta V$、$Y=T+\delta V$ とすると、
+同様に次の八式を得る。
+\[
+ \begin{array}{c|c@{\qquad}c|c}
+  \omega(H,U)&b^2&\omega(P,U)&ab^2\\
+  \omega(Q,U)&b^3&\omega(H,X)&b-\beta a^2\\
+  \omega(P,X)&ab-\beta a^3&\omega(H,Y)&-a-\delta a^2\\
+  \omega(P,Y)&-a^2-\delta a^3&\omega(X,Y)&1+\delta a
+ \end{array}
+\]
+同じ順序で、行に単項式 $b^2,ab^2,b^3,b,ab,a,a^2,1$ を取った係数行列の行列式は $1$ である。
+選ばなかった $a^3$ などの係数はこの小行列に影響しない。
+従ってこの場合も、パラメータの零・非零によらず $k_S\ge8$ を得る。
+\end{proof}
+
+\begin{theorem}[最大共線三空間を含む混合階数六の帰属]
+\label{thm:product-puremixed-ranksix-collinear-membership}
+混合階数六の純混合Poissonテンソルの一方の支持 $S$ が、
+ある最大共線三空間 $\mathfrak h_p$ を含むとする。
+このとき、少なくとも一方の支持は点または直線の安定化代数であり、
+テンソルは既知成分 $\mathcal M$ に属する。
+特に、両支持について $q_S=q_{T'}=8$、$k_S,k_{T'}\le7$ となる残余の場合には、
+いずれの支持も最大共線三空間を含まない。
+\end{theorem}
+\begin{proof}
+他方の支持を $T'$ とし、$\rho$ の階数によって分ける。
+$\rho=0$ なら $S$ は点 $p$ の安定化代数に含まれ、
+双方が六次元なので一致する。
+
+$\operatorname{rank}\rho=1$ なら、$\ker\rho$ の逆像
+\[
+ S_0=S\cap\mathfrak p_p
+     =\mathfrak h_p+W_0,\qquad W_0\subset\mathfrak{sl}_2,\quad\dim W_0=2
+\]
+は $S$ の五次元超平面である。ここで $\mathfrak p_p$ は点 $p$ の安定化代数である。
+この五平面について、直接
+\[
+ [S_0,S_0]\subset\langle P,Q\rangle+[W_0,W_0],\qquad q_{S_0}\le3
+\]
+を得る。
+実際の支持 $S$ に対する命題\ref{prop:product-puremixed-hyperplane-bracket}から
+$q_S-q_{S_0}\le2$ なので、$q_S\le5<8$ となる。
+定理\ref{thm:product-puremixed-six-deficient-support}により、$S$ は最大放物型である。
+ここで $S_0$ 自身をPoisson支持とは仮定していない。
+
+$\operatorname{rank}\rho=2$ なら、前補題から $k_S\ge8$ である。
+命題\ref{prop:product-puremixed-support-jacobi}により
+\[
+ q_{T'}+k_S\le\binom62=15,
+ \qquad q_{T'}\le7<8.
+\]
+従って、今度は相手の支持 $T'$ が
+定理\ref{thm:product-puremixed-six-deficient-support}により最大放物型となる。
+どの場合も定理\ref{thm:product-puremixed-parabolic-membership}から
+テンソルの $\mathcal M$ 帰属が従う。
+残余の場合の排除も、同じ議論から直ちに従う。
+\end{proof}
+
+\begin{remark}[最大共線三空間を含む非Lie支持の実例]
+\label{rem:product-puremixed-ranksix-collinear-nonlie}
+共線三空間を含む側のLie閉性は結論にできない。
+源と相手の順序付き基底をそれぞれ
+\[
+ \begin{aligned}
+ (X_1,\ldots,X_6)&=(D_1,D_2,U,V,R,T),\\
+ (Y_1,\ldots,Y_6)&=(2D_1,-2D_2,-P,-Q,-Q/2+2R-2V,-P+U+4T)
+ \end{aligned}
+\]
+とし、$\pi=\sum_{i=1}^6 X_i\otimes Y_i$ と置く。
+これは式\eqref{eq:product-puremixed-parabolic-line-ss}の
+直線安定化・半単純標構の四パラメータ族で
+$(z_0,z_1,z_2,z_3)=(0,1,1,0)$ とした点であり、全Jacobiを満たす。
+両基底は独立なので混合階数は六である。
+源の支持は直線安定化代数で $(q,k)=(5,6)$ だが、相手の支持は
+\[
+ \langle Y_1,\ldots,Y_6\rangle
+ =S_{\mathrm{s}}(-1,1/4)
+ =\langle H,P,Q,K,R-V,T+U/4\rangle
+\]
+であり、$(q,k)=(8,10)$ となる。
+外積階数十は、前補題の八式に
+$\omega(P,R-V)=ab+a^3$ と
+$\omega(Q,T+U/4)=-ab+b^3/4$ を加えれば直接分かる。
+従って相手側は $\mathfrak h_p$ を含む非Lie支持である。
+この例は $\mathcal M$ に属するので、上の帰属定理と整合する。
+\end{remark}
+
+再現コード \texttt{check\_product\_puremixed\_ranksix\_collinear.py} は、
+全源パラメータについての括弧像の包含、八括弧の非零定数小行列式、
+実際の冪単共役の式、二つの正常形の普遍八次小行列式、および末尾の例の全Jacobiを検算する。
+支持のJacobi必要条件と不足括弧像の分類は、引用した命題・定理による。

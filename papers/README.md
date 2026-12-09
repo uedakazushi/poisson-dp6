@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-10 / v0.60。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-10 / v0.61。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 定理・成分・適用範囲を検索する
 
@@ -17,7 +17,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 研究全体の到達点と未完部分 | 主原稿の `sec:introduction-results`、`sec:open` | [認定済み成分の総括](chapters/product_components.tex)、`cor:product-components`。百六成分の認定と全体の尽性は区別する |
 | 大域方程式と成分性の認定 | 主原稿の `sec:product` | [SNC・混合支持・一般二重成分](chapters/product_supports.tex)、[共鳴・Casimir](chapters/product_resonance.tex) |
 | 階数二構造・接葉層・ネット | [階数二の還元とネット](chapters/product_ranktwo.tex) | [階数二の尽性と被約既約純粋型](chapters/product_integral_pure.tex)、`cor:product-eight-ranktwo-components` |
-| 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | `thm:product-puremixed-rankfour-membership` により全mixed4がP0_4∪M、`thm:product-puremixed-rankfive-membership` により全mixed5が少なくとも片側BorelとなりMへ帰属。rank3全帰属・片側最大放物mixed6も保持し、残る両側全括弧像の非Lie mixed6・mixed7/8と区別する |
+| 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | 全mixed4はP0_4∪M、全mixed5/6はMへ帰属。mixed5は少なくとも一側Borel、mixed6は `thm:product-puremixed-ranksix-membership` により少なくとも一側最大放物となる。rank3以下と合わせmixed≤6を処理し、残るmixed7/8とP0全体の尽性を区別する |
 | 二次曲線と直線を持つ純粋型 | [成分と対数接続](chapters/product_conic_components.tex) | [モノドロミー還元](chapters/product_monodromy.tex)から下表の残余型別の節へ進み、[尽性の総括](sections/product_conic_exhaustiveness.tex)の `thm:product-conic-line-pure-exhaustive` に戻る |
 | 三直線型の尽性と残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線の全尽性](sections/product_doubleline_exhaustiveness.tex) | 二重直線＋別線は `thm:product-doubleline-pure-exhaustive` で全帰属。定数E10の[半単純](sections/product_doubleline_constant_semisimple_remainder.tex)・[平行移動](sections/product_doubleline_constant_translation.tex)・[Jordan](sections/product_doubleline_minimal_constant_exceptional.tex)は全閉点を覆う。三角形は[全尽性の総括](sections/product_triangle_exhaustiveness.tex)、`thm:product-triangle-pure-exhaustive`で全閉点を帰属。Poisson境界・正則境界・二次元平方零三束・一次元束から、最後の二つの零端点の五正常形までを尽くす。未帰属pureは零・共点三直線・三重直線に限り、次の優先入力は両pure零の一般支持 |
 | 一般非被約構造と特殊点の局所環 | [一般二重成分](chapters/product_supports.tex)、[長3](sections/product_doubleline_resonance_constant.tex)・[長4](sections/product_doubleline_resonance_zero.tex)の成分 | [局所構造の入口](#局所構造を読む入口)を参照。普遍核・相対二次障害から全局所環を決める。接錐の上界・実枝・被約完備環と区別する |
@@ -32,7 +32,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 主題 | 統括ソース | 主な内容・証明入口 |
 |---|---|---|
 | SNC・支持・二重成分 | [product_supports.tex](chapters/product_supports.tex) | [SNCと混合階数二支持](sections/product_snc_supports.tex)、[従属支持](sections/product_dependent_supports.tex)、Hamilton場と二重直線の一般二重成分 |
-| 純混合 | [product_puremixed.tex](chapters/product_puremixed.tex) | rank3全帰属、SS型、固定pure零成分、一般支持、余次元一障害、片側最大放物mixed6。[一般mixed4の構造](sections/product_puremixed_rankfour_structure.tex)、[Borel正常族](sections/product_puremixed_borel.tex)、[共線三空間を含む四支持](sections/product_puremixed_collinear_four.tex)、[Lie4分類と全mixed4帰属](sections/product_puremixed_resonant_support.tex)、[五平面の括弧像](sections/product_puremixed_five_bracket.tex)、[五支持のJacobi障害](sections/product_puremixed_five_exclusions.tex)、[外積下界と全mixed5帰属](sections/product_puremixed_rankfive_structure.tex) |
+| 純混合 | [product_puremixed.tex](chapters/product_puremixed.tex) | rank3全帰属、SS型、固定pure零成分、一般支持、余次元一障害。[一般mixed4の構造](sections/product_puremixed_rankfour_structure.tex)、[Borel正常族](sections/product_puremixed_borel.tex)、[共線三空間を含む四支持](sections/product_puremixed_collinear_four.tex)、[Lie4分類と全mixed4帰属](sections/product_puremixed_resonant_support.tex)、[五平面の括弧像](sections/product_puremixed_five_bracket.tex)、[五支持のJacobi障害](sections/product_puremixed_five_exclusions.tex)、[全mixed5帰属](sections/product_puremixed_rankfive_structure.tex)、[共線三空間を含む六支持](sections/product_puremixed_ranksix_collinear.tex)、[退化曲線と全mixed6帰属](sections/product_puremixed_ranksix_geometry.tex) |
 | 共鳴・Casimir | [product_resonance.tex](chapters/product_resonance.tex) | [共鳴・双一次零因子・モノポールと障害](sections/product_resonance_casimir.tex)、二つの対角作用 |
 | 行列式・相対モジュライ | [product_elliptic.tex](chapters/product_elliptic.tex) | 楕円成分、Picard群、座標変更の自然性 |
 | rank2・ネット | [product_ranktwo.tex](chapters/product_ranktwo.tex) | 一方pure零、双pure、安定葉層、被約・非被約ネット |
@@ -97,18 +97,20 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-現行v0.60では、両pureが零で混合階数五である全Poisson閉点について、少なくとも一方の支持がBorelとなり、既存モノポール成分Mに帰属することを証明した。統括定理は `thm:product-puremixed-rankfive-membership` であり、支持のLie閉性や一般Poisson階数を仮定しない。任意五平面の外積階数k≥5、括弧像次元q≥3とq=4の不存在、q=3の四正常形、q=5の放物超平面化を組み合わせる。両側q=5なら両側k=5となり、二つの最終アフィン正常形が全Jacobi条件で排除される。
+現行v0.61では、両pureが零で混合階数六である全Poisson閉点について、少なくとも一方の支持が最大放物部分代数となり、既存モノポール成分Mに帰属することを証明した。統括定理は `thm:product-puremixed-ranksix-membership` であり、支持のLie閉性や一般Poisson階数を仮定しない。両側の括弧像がsl3なら外積像は七次元以下となることを使い、跡直交pencilの退化曲線から四分岐を得て全て排除する。
 
-Borel支持の全40 target係数の正常化とMへの帰属は、既存の `thm:product-puremixed-borel-membership` を用いる。これは一般mixed5の構造定理へ逆依存しない。反対側が非Lieとなる実例もBorel正常族に含まれるので、mixed4の両支持Lieという結論をmixed5へ延長していない。mixed4全体のP0_4∪Mへの帰属、mixed3の全正常族と帰属、片側最大放物mixed6の全帰属も保持する。
+最大共線三空間を含む側では実際の射影共役で全正常族を扱い、共通余核型と直線上の共通像型では全graph係数を保って次数別の外積像を評価する。最小冪零直交元の分岐は、最大放物代数との五次元交わりに対する括弧像低下で排除する。超平面自体を別のPoisson支持と仮定していない。少なくとも一方が最大放物となった後の帰属は、既存の全48係数解と `thm:product-puremixed-parabolic-membership` による。
 
-新規の三checkerは `puremixed_five_bracket`、`puremixed_five_exclusions`、`puremixed_rankfive_structure` であり、すべて実行して全項目PASSを確認した。有限正常形の括弧・外積・Jordan積、六支持型の全40 target係数Jacobiとの同値、放物超平面の全係数による次数別外積像と非零小行列式を厳密計算した。六支持型について、全Jacobiと抽出条件の係数空間は順に86・78・106・98・90・90次元で一致する。
+これにより純混合mixed≤6の全閉点を処理した。mixed4全体のP0_4∪Mへの帰属と両支持Lie、mixed5全体のMへの帰属と少なくとも一方Borel、mixed3以下の全帰属も保持する。mixed5/6では反対側が非Lieとなる実例がある。六次元の例では一方の(q,k)=(5,6)、他方の(q,k)=(8,10)を厳密に確認しており、両支持Lieとは結論していない。
 
-全体静的監査もPASSであり、185 checker・186コマンド・18群、106成分・24分類領域、192 TeXソース・1581ラベル・27使用文献キーを照合した。Python構文、CLI・import依存、原稿の参照、成分索引と分類経路の証明・checkerリンクの整合を確認している。静的監査自体は数学checkerを実行しない。
+新規の二checkerは `puremixed_ranksix_collinear` と `puremixed_ranksix_geometry` であり、統合担当による再実行でも全項目PASSを確認した。普遍括弧像、実unipotent共役、外積の八次小行列式8/1、全graph係数を含む次数別外積像、跡直交表示、例の全Jacobiを検算する。五次元支持の三checkerを含む既存の検証も保持するが、全既存数学checkerを今回一括で再実行したとの主張ではない。
 
-独立AIによる論理点検では、q=3分類のS∩[S,S]のイデアル性、六次元放物代数の商の正常化、対合自己同型から対称型への帰着を別担当が読解した。任意五平面のk≥5について、Grassmannianと外積核の交わり、共線二平面の入射集合、階数一行列空間、二次式の一次倍空間の次元を用いた証明も別担当が確認した。任意支持への尽性と有限正常形の計算を区別し、四平面を別のPoisson支持とみなす推論は用いていない。これらは証明読解と厳密計算の確認であり、形式証明器や人間の査読による確認ではない。
+全体静的監査もPASSであり、187 checker・188コマンド・18群、106成分・25分類領域、194 TeXソース・1598ラベル・27使用文献キーを照合した。Python構文、CLI・import依存、原稿の参照、成分索引と分類経路の証明・checkerリンクの整合を確認している。静的監査自体は数学checkerを実行しない。
 
-全Poisson概型の106成分と既存の一般局所環、固定P0の既知四成分を保持し、成分数の下界は増やしていない。rank≤2全点、三角形・二重直線＋別線・二次曲線＋直線・被約既約三次の一方pureを持つ全点も帰属済みである。未帰属の各pureは零・相異なる共点三直線・三重直線に限られ、pure零では両側の括弧像がsl3のmixed6、跡直交元Z²≠0のmixed7、mixed8全層が残る。全Poisson概型とP0の成分数の確定、全局所環の決定には至っていない。全既存数学checkerの一括再実行は行っていない。自己同型群などの既知結果を一次資料と比較し、今回のPoisson構造還元・帰属の文献上の新規性の網羅的確認は未完である。
+独立した三担当のAIによる証明読解と統合担当の確認を行った。論理点検では、入射集合から退化曲線を得る次元論、二次minorsのgcdによる全分岐、二つの制限写像の正常化、最小冪零元の直交障害を別担当が読解した。共線三空間を含む場合の実共役と半単純・冪零両型、移動方向が一つまたは二つの場合の論理も独立に確認した。任意支持への尽性と有限正常形の厳密計算を区別している。これらは証明読解と計算の確認であり、形式証明器や人間の査読による確認ではない。ノートに保持したflatteningの二補題案は未完成で、今回の証明には使わない。
 
-v0.60のLuaLaTeX・latexmk組版を実行し、626ページ・232しおりのPDFとSyncTeXを生成した。最終ログで未定義参照・引用、重複ラベル、Missing character、Overfull/Underfull boxはいずれも零である。既存のnamerefによるlabel再定義警告とltjsarticleの旧形式のフォント命令に関する警告は残る。表紙と新しい三節（PDF pp.74–83）の画像を確認し、数式・表・定理の表示に欠けを認めなかった。全626ページの目視や全既存数学計算の再実行を意味しない。
+全Poisson概型の106成分と既存の一般局所環、固定P0の既知四成分を保持し、成分数の下界は増やしていない。rank≤2全点、三角形・二重直線＋別線・二次曲線＋直線・被約既約三次の一方pureを持つ全点も帰属済みである。未帰属の各pureは零・相異なる共点三直線・三重直線に限られ、pure零では跡直交元Z²≠0のmixed7を最優先とし、mixed8全層も残る。全Poisson概型とP0の成分数の確定、全局所環の決定、今回のPoisson構造還元・帰属の文献上の新規性の網羅的確認には至っていない。
+
+v0.61のLuaLaTeX・latexmk組版を実行し、633ページ・234しおりのPDFとSyncTeXを生成した。最終ログで未定義参照・引用、重複ラベル、Missing character、Overfull/Underfull box、LaTeX errorはいずれも零である。既存のnamerefによるlabel再定義警告とltjsarticleの旧形式のフォント命令に関する警告は残る。表紙と新しい二節（PDF pp.83–90）の画像を確認し、数式・表・定理の表示に欠けを認めなかった。統括定理は5.79、PDF p.90にある。全633ページの目視や全既存数学計算の再実行を意味しない。
 
 PDFとSyncTeXの出力先は `build/`。日本語パッケージ・フォントを含むTeX Live環境が必要であり、VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。
