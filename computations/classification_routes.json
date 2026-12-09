@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.59",
+  "version": "v0.60",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -49,7 +49,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "両pure零のP0では、両側ともBorelでないmixed5支持を最優先とする。両側全括弧像のmixed6、mixed7の跡直交元を、全可逆係数同型Fと必要十分外積核条件を保って解く。共点三直線・三重直線とmixed8全層の残部も保持する。"
+      "next_step": "両pure零のP0では、両側の括弧像がsl3であるmixed6の非Lie支持を最優先とする。mixed7の跡直交元Z²≠0、mixed8全層も、全可逆係数同型Fと必要十分外積核条件を保って扱う。共点三直線・三重直線の残部も保持する。"
     },
     {
       "id": "rank_two",
@@ -495,7 +495,7 @@
       "title": "両pure零の部分概型P0",
       "condition": "A=B=0。全64混合係数。",
       "status": "partial",
-      "conclusion": "P0は少なくとも4成分。mixed≤4の全閉点、片側Borel mixed5、片側最大放物 mixed6は帰属済み。全mixed4はP0_4∪Mに入り、両支持のLie性も結論として従う。新成分の認定ではなく全Poisson成分数の下界106は不変。P0全体の尽性とmixed8全層の帰属は未完。",
+      "conclusion": "P0は少なくとも4成分。mixed≤5の全閉点と片側最大放物mixed6は帰属済み。全mixed4はP0_4∪Mに入り両支持Lie、全mixed5はMに入り少なくとも一方Borelとなる。mixed5の反対側は非Lieでもよい。既存成分への帰属であり、全Poisson成分数の下界106とP0の既知4成分は不変。P0全体とmixed6以上の残余は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_components.tex",
@@ -524,6 +524,10 @@
         {
           "path": "papers/sections/product_puremixed_borel.tex",
           "label": "thm:product-puremixed-borel-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankfive_structure.tex",
+          "label": "thm:product-puremixed-rankfive-membership"
         }
       ],
       "depends_on": [],
@@ -538,13 +542,16 @@
         "computations/check_product_puremixed_resonant_support.py",
         "computations/check_product_puremixed_collinear_four.py",
         "computations/check_product_puremixed_support_reduction.py",
-        "computations/check_product_puremixed_borel.py"
+        "computations/check_product_puremixed_borel.py",
+        "computations/check_product_puremixed_five_bracket.py",
+        "computations/check_product_puremixed_five_exclusions.py",
+        "computations/check_product_puremixed_rankfive_structure.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "全支持の必要十分外積核条件を用い、両側非Borelのmixed5を優先する。両側全括弧像のmixed6、跡直交元Z²≠0のmixed7、mixed8全層と全P0の未証明範囲を保持する。"
+      "next_step": "全支持の必要十分外積核条件を用い、両側全括弧像のmixed6非Lie支持を優先する。跡直交元Z²≠0のmixed7、mixed8全層と全P0の未証明範囲を保持する。"
     },
     {
       "id": "pure_zero_rank4",
@@ -596,7 +603,7 @@
       "title": "片側Borel支持を持つ純混合mixed5の全帰属",
       "condition": "A=B=0、混合階数5で、左右の少なくとも一方の支持が五次元Borel代数。相手支持のLie性は仮定しない。",
       "status": "exhausted",
-      "conclusion": "全40係数Jacobi系から二つの全2パラメーター正常族へ還元され、各点は最大放物型またはその既帰属境界への全パラメーターPoisson変形を持つ。全閉点がMに入り、同表現Casimirのt=±u≠0境界はK_s∩Mに属する。一般mixed5支持がBorelになるとは結論しない。",
+      "conclusion": "片側Borelの全40係数Jacobi系から二つの全2パラメーター正常族へ還元され、各点は最大放物型またはその既帰属境界への全パラメーターPoisson変形を持つ。全閉点がMに入り、同表現Casimirのt=±u≠0境界はK_s∩Mに属する。任意mixed5から片側Borelを得る構造還元は別の統括定理で証明する。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_borel.tex",
@@ -624,11 +631,60 @@
       }
     },
     {
+      "id": "pure_zero_rank5",
+      "title": "純混合mixed5のBorel還元と全帰属",
+      "condition": "A=B=0、混合係数行列の階数5。支持のLie性や一般Poisson階数に追加仮定なし。",
+      "status": "exhausted",
+      "conclusion": "全閉点の少なくとも一側がBorel支持となり、全てMへ帰属する。任意五平面のk≥5、q≥3、q≠4からq=3/5へ絞る。q=3の四正常形は実JacobiによりBorelだけが残り、両側q=5は放物超平面の二最終正常形を排除して不存在となる。反対側非Lieの実例を含み、両支持Lieとは主張しない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_rankfive_structure.tex",
+          "label": "thm:product-puremixed-rankfive-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankfive_structure.tex",
+          "label": "lem:product-puremixed-five-wedge-lower"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_bracket.tex",
+          "label": "prop:product-puremixed-five-bracket-gap"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_bracket.tex",
+          "label": "thm:product-puremixed-five-bracket-three-normalforms"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankfive_structure.tex",
+          "label": "prop:product-puremixed-five-bracket-five-parabolic"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_exclusions.tex",
+          "label": "thm:product-puremixed-five-bracket-three-borel"
+        }
+      ],
+      "depends_on": [
+        "pure_zero_borel5"
+      ],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_five_bracket.py",
+        "computations/check_product_puremixed_five_exclusions.py",
+        "computations/check_product_puremixed_rankfive_structure.py",
+        "computations/check_product_puremixed_borel.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "rank-five"
+      }
+    },
+    {
       "id": "pure_zero_mixed45",
-      "title": "純混合mixed4の全帰属とmixed5の残余支持",
+      "title": "純混合mixed4/5の全支持の帰属",
       "condition": "A=B=0、混合テンソル階数4または5。",
-      "status": "partial",
-      "conclusion": "mixed4は支持に仮定なくP0_4∪Mへ全帰属し、左右支持はともにLieとなる。mixed5は片側がBorelならMへ全帰属する。両側ともBorelでない一般mixed5支持と全係数同型の帰属が残る。",
+      "status": "exhausted",
+      "conclusion": "mixed4は支持に仮定なくP0_4∪Mへ全帰属し、左右支持はともにLieとなる。mixed5は少なくとも一方がBorelとなり全てMへ帰属するが、反対側は非Lieでもよい。両層の全閉点帰属であり、固定P0全体の根基性や全成分分類を結論しない。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_support_reduction.tex",
@@ -649,11 +705,27 @@
         {
           "path": "papers/sections/product_puremixed_borel.tex",
           "label": "thm:product-puremixed-borel-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankfive_structure.tex",
+          "label": "thm:product-puremixed-rankfive-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankfive_structure.tex",
+          "label": "lem:product-puremixed-five-wedge-lower"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_bracket.tex",
+          "label": "prop:product-puremixed-five-bracket-gap"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_exclusions.tex",
+          "label": "thm:product-puremixed-five-bracket-three-borel"
         }
       ],
       "depends_on": [
         "pure_zero_rank4",
-        "pure_zero_borel5"
+        "pure_zero_rank5"
       ],
       "groups": [
         "puremixed"
@@ -663,13 +735,15 @@
         "computations/check_product_puremixed_resonant_support.py",
         "computations/check_product_puremixed_collinear_four.py",
         "computations/check_product_puremixed_support_reduction.py",
-        "computations/check_product_puremixed_borel.py"
+        "computations/check_product_puremixed_borel.py",
+        "computations/check_product_puremixed_five_bracket.py",
+        "computations/check_product_puremixed_five_exclusions.py",
+        "computations/check_product_puremixed_rankfive_structure.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
-      },
-      "next_step": "両側ともBorelでないmixed5支持について、括弧像と外積核の分解可能元を比較し、全可逆係数同型Fを保って必要十分Jacobi条件を解く。"
+      }
     },
     {
       "id": "pure_zero_nonlie6",

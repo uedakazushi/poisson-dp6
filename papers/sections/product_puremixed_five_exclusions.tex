@@ -1,0 +1,322 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.60. 五次元支持の全Jacobi障害と最大共線支持の還元。
+\subsection{五次元支持のJacobi障害と共線支持}
+\label{sec:product-puremixed-five-exclusions}
+
+本節では、五次元の候補支持に対して相手側の五つの跡零行列を任意に保ち、
+全四十係数のJacobi条件から実際のPoisson支持になり得ない型を排除する。
+最初に括弧像三次元の支持をBorel型へ絞り、最大共線三空間を含む一般五平面にも適用する。
+続いて非可解Lie支持の二つの埋込みと、二つのアフィン五平面を排除する。
+後者二型が一般の残余支持を尽くすことは、次節の構造還元で別に証明する。
+
+行列の射影場への写像を省略し、$\omega(A,B)$ を同じ因子の射影場の外積とする。
+異なる因子の場の外積は $A\otimes B$ と略記する。
+括弧は行列交換子として計算する。以下の表示を固定する。
+\[
+ \begin{gathered}
+ H=\tfrac13\operatorname{diag}(2,-1,-1),\qquad
+ K=\operatorname{diag}(0,1,-1),\qquad D_i=(E_{ii})_0\quad(i=1,2),\\
+ P=E_{01},\quad Q=E_{02},\quad U=E_{12},\quad V=E_{21},\quad
+ R=E_{10},\quad T=E_{20}.
+ \end{gathered}
+\]
+
+\subsubsection{括弧像三次元と最大共線三空間}
+
+\begin{theorem}[括弧像三次元の実五次元支持]
+\label{thm:product-puremixed-five-bracket-three-borel}
+両純粋係数が零で混合階数が五であるPoissonテンソルの少なくとも一方の支持が
+括弧像三次元を持つなら、その支持はBorel代数であり、テンソルは既知成分 $\mathcal M$ に属する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:product-puremixed-five-bracket-three-normalforms}の四型を考える。
+対称型では $k_S=10$ であり、相手の五平面 $T'$ の $q_{T'}\ge3$ と
+命題\ref{prop:product-puremixed-support-jacobi}の $q_{T'}+k_S\le10$ に反する。
+
+残る非Lie二型では、源をそれぞれ同定理の順序付き基底に取り、
+相手側の全五行列を $A,B,C,D,E$ と書く。
+混合階数五なので、この五行列は独立である。
+点型 $S_{\mathrm{pt}}=\langle H,P,Q,U,V\rangle$ では、
+全Jacobiは次と同値である。
+\begin{equation}\label{eq:product-puremixed-five-block-point-jacobi}
+\begin{gathered}
+ \omega(A,B)+\omega(C,E)=0,\qquad
+ \omega(A,C)+\omega(B,D)=0,\qquad \omega(D,E)=0,\\
+ [A,D]=[A,E]=[B,D]=[B,E]=[C,D]=[C,E]=[D,E]=0.
+\end{gathered}
+\end{equation}
+第一行は源の括弧像 $\langle P,Q,K\rangle$ の三係数である。
+第二行は、源の七つの非零外積
+\[
+ b^2,-a^2,ab^2,-a^3,b^3,-a^2b,ab
+\]
+が独立であることから従う。
+従って相手側の全支持が非零行列 $D$ の中心化代数に入り、
+その次元は高々四なので矛盾する。
+
+直線型 $S_{\mathrm{line}}=\langle H,R,T,U,V\rangle$ の全条件は
+\begin{equation}\label{eq:product-puremixed-five-block-line-jacobi}
+\begin{gathered}
+ \omega(A,B)+\omega(C,D)=0,\qquad
+ \omega(A,C)+\omega(B,E)=0,\qquad \omega(D,E)=0,\\
+ [A,B]=[C,D],\qquad[A,C]=[B,E],\qquad
+ [A,D]=[A,E]=[B,C]=[D,E]=0
+\end{gathered}
+\end{equation}
+となる。特に外積の二次項 $b^2,-a^2,ab$ の係数から
+$[A,D]=[A,E]=[D,E]=0$ を得る。
+補題\ref{lem:product-slthree-centralizer-pairs}により
+$\mathfrak z(\langle D,E\rangle)=\langle D,E\rangle$ なので、
+$A\in\langle D,E\rangle$ となり、再び独立性に反する。
+この二つの排除にはJacobiの第二成分だけで十分である。
+
+従って支持はBorel型に限られ、
+定理\ref{thm:product-puremixed-borel-membership}によりテンソルは $\mathcal M$ に属する。
+\end{proof}
+
+\begin{proposition}[最大共線三空間を含む実五次元支持]
+\label{prop:product-puremixed-five-collinear-borel}
+混合階数五の純混合Poissonテンソルの一方の支持 $S$ が、
+ある最大共線三空間 $\mathfrak h_p$ を含むとする。
+このとき $S$ は点 $p$ を保ち、Borel部分代数である。
+従ってテンソルは $\mathcal M$ に属する。
+\end{proposition}
+\begin{proof}
+実際の射影共役で $p=[e_0]$ とする。
+$\mathfrak h_p=\langle H,P,Q\rangle$ を法とする任意の元は、
+唯一の $v\in\CC^2$ と下側二次ブロック $B\in\mathfrak{sl}_2$ により
+\[
+ \begin{pmatrix}0&0\\v&B\end{pmatrix}
+\]
+と表示できる。
+二次元商 $S/\mathfrak h_p$ から $\CC^2$ への写像を $\rho$ とし、
+この $v$ を対応させる。
+
+まず $\operatorname{rank}\rho=1$ とする。
+核の非零方向を $Y$、もう一方を $X$ と取る。
+点を保つ $Y$ に対しては
+\[
+ [\mathfrak h_p+\CC Y,\mathfrak h_p+\CC Y]=\langle P,Q\rangle
+\]
+であり、次元は二である。
+一方、$Xp\notin\CC p$ なので、実際の $p$ 安定化群と
+$\mathfrak h_p$ 成分の差引きにより $X=R+B_X$、
+$B_X\in\mathfrak{sl}_2$ とできる。
+この場合、$[H,P],[H,Q],[H,X],[P,X],[Q,X]$ は独立であり、
+\[
+ \dim[\mathfrak h_p+\CC X,\mathfrak h_p+\CC X]=5.
+\]
+従って $q_S\ge5$ であり、超平面 $\mathfrak h_p+\CC Y$ への
+括弧像の低下が三以上となる。
+これは命題\ref{prop:product-puremixed-hyperplane-bracket}に反する。
+
+次に $\operatorname{rank}\rho=2$ とする。
+同様の実共役と成分の差引きにより
+\[
+ X=R+B_X,\qquad Y=T+B_Y,\qquad B_X,B_Y\in\mathfrak{sl}_2
+\]
+としてよい。以下の八括弧は $\mathfrak{sl}_3$ の基底となる。
+\[
+ [H,P],\ [H,Q],\ [H,X],\ [H,Y],\ [P,X],\ [Q,Y],\ [P,Y],\ [Q,X].
+\]
+実際、最初の二つは $P,Q$、次の二つは $-R,-T$ であり、
+残る四つは $\langle P,Q\rangle$ を法として
+$E_{00}-E_{11},E_{00}-E_{22},-V,-U$ となる。
+従って $q_S=8$ だが、超平面 $\mathfrak h_p+\CC X$ の括弧像は五次元なので、
+再び三の低下が生じて矛盾する。
+
+以上より $\rho=0$、すなわち $S$ は $p$ を保つ。
+このとき $S=\mathfrak h_p+W$、$W\subset\mathfrak{sl}_2$ は二平面であり、
+\[
+ [S,S]\subset\langle P,Q\rangle+[W,W],\qquad q_S\le2+1=3.
+\]
+補題\ref{lem:product-puremixed-five-bracket-lower}と合わせて $q_S=3$ となり、
+前定理からBorel性と帰属が従う。
+
+ここでは $S$ 内の四平面をPoisson支持と仮定していない。
+四平面に使ったのは、その括弧像の直接計算と、
+実際の五次元支持 $S$ に対する余次元一の必要条件だけである。
+\end{proof}
+
+\subsubsection{非可解Lie支持と二つのアフィン五平面}
+
+\begin{lemma}[共線三平面の中心化障害]
+\label{lem:product-puremixed-five-collinear-obstruction}
+三つの独立な大域射影場 $A,B,C$ について、
+\[
+ \omega(A,B)=\omega(A,C)=\omega(B,C)=0,\qquad
+ [A,B]=[A,C]=0
+\]
+が同時に成立することはない。
+\end{lemma}
+\begin{proof}
+外積零の条件と最大共線空間の分類から
+$\langle A,B,C\rangle=\mathfrak h_p$ となる。
+交換子条件は $A\in\mathfrak z(\mathfrak h_p)$ を意味するが、
+$\mathfrak z(\mathfrak h_p)=0$ である。
+実際、$p=e_0$ として $H,P,Q$ の三つを全て中心化する
+跡零三次行列は零だけである。これは $A\ne0$ に反する。
+\end{proof}
+
+\begin{lemma}[五次元Lie部分代数の表示]
+\label{lem:product-puremixed-five-lie-normalforms}
+五次元Lie部分代数は、定数射影共役によりBorel代数、または
+\[
+ \mathfrak s_{\mathrm{point}}=\langle K,U,V,P,Q\rangle,\qquad
+ \mathfrak s_{\mathrm{line}}=\langle K,U,V,R,T\rangle
+\]
+のいずれかとなる。
+後二者は $\mathfrak{sl}_2\ltimes\CC^2$ の異なる二つの埋込みである。
+これは既知分類\cite[Theorems~5.2,~6.9]{DouglasRepka2016}の五次元部分である。
+\end{lemma}
+\begin{proof}
+可解ならLieの定理と次元比較からBorel代数になる。
+非可解なら、Levi因子は $\mathfrak{sl}_2$、根基は二次元である。
+根基が自明 $\mathfrak{sl}_2$ 加群なら中心化代数の次元が二以上となるが、
+標準三次元表現上の二つの $\mathfrak{sl}_2$ 埋込みでは中心化次元は零または一なので不可能である。
+従って根基は標準二次元加群であり、
+$\bigwedge^2\CC^2\to\CC^2$ の同変写像が零であることから可換である。
+
+標準三次元空間上のLevi因子の表現が既約なら、
+$\mathfrak{sl}_3$ の随伴表現は三次元と五次元の既約加群に分かれるので、
+二次元の根基を含められない。
+従って実共役によりLevi因子は下側二次ブロック $\langle K,U,V\rangle$ である。
+その随伴表現の標準二次元加群は、上側行空間 $\langle P,Q\rangle$ と
+左側列空間 $\langle R,T\rangle$ の二つである。
+その直和内の二次元部分加群は
+\[
+ \langle\lambda P+\mu T,\ \lambda Q-\mu R\rangle,
+ \qquad [\lambda:\mu]\in\PP^1
+\]
+と書ける。二基底の括弧は $-3\lambda\mu H$ である。
+根基の可換性から $\lambda\mu=0$ となり、表示した二型だけが残る。
+二つの冪零根基の全像の和の次元は一と二であるから、射影共役では異なる。
+\end{proof}
+
+\begin{proposition}[非可解五次元Lie支持の排除]
+\label{prop:product-puremixed-five-special-affine-exclusion}
+混合階数五の純混合Poissonテンソルの支持は、
+$\mathfrak s_{\mathrm{point}}$ と $\mathfrak s_{\mathrm{line}}$ のいずれにも
+定数射影共役ではない。
+従って、片側の五次元支持がLie部分代数なら、その支持はBorel代数であり、
+テンソルは $\mathcal M$ に属する。
+\end{proposition}
+\begin{proof}
+前補題に表示した順序の源基底に対する相手側の係数を
+任意の $A,B,C,D,E$ とする。
+混合階数五なら、これら五つの場は独立である。
+源のLevi因子の括弧
+\[
+ [K,U]=2U,\qquad[K,V]=-2V,\qquad[U,V]=K
+\]
+は根基を含む括弧の係数と混ざらない。
+従ってJacobi条件の第一成分から
+$\omega(A,B)=\omega(A,C)=\omega(B,C)=0$ を得る。
+
+源のアフィン座標を $(a,b)$ とすると、Levi因子の三つの場は
+$(a,-b),(b,0),(0,a)$ で、その三外積は $b^2,a^2,ab$ である。
+点型では残る外積は全て三次または零であり、
+直線型では全て一次以下である。
+従って第二Jacobi成分の二次係数から
+$[A,B]=[A,C]=[B,C]=0$ が単独で従う。
+補題\ref{lem:product-puremixed-five-collinear-obstruction}に矛盾する。
+最後の結論は前補題と既存のBorel帰属定理から従う。
+\end{proof}
+
+\begin{proposition}[アフィン五平面の型Aの排除]
+\label{prop:product-puremixed-five-affine-a-exclusion}
+混合階数五の純混合Poissonテンソルの支持は
+\[
+ S_A=\langle U,V,D_2,R,T\rangle
+     =\langle E_{12},E_{21},(E_{22})_0,E_{10},E_{20}\rangle
+\]
+に定数射影共役ではない。
+\end{proposition}
+\begin{proof}
+この順序の源基底に対する相手側の係数を、任意の独立な $A,B,C,D,E$ とする。
+第一Jacobi成分の必要十分条件は
+\begin{equation}\label{eq:product-puremixed-five-affine-a-exterior}
+ \omega(A,B)=\omega(A,C)=\omega(B,C)=\omega(A,E)=0,\qquad
+ \omega(B,D)+\omega(C,E)=0
+\end{equation}
+である。
+また源の場は $(b,0),(0,a),(0,b),(1,0),(0,1)$ なので、
+順に $i<j$ として取った十個の外積は
+\[
+ ab,\ b^2,\ 0,\ b,\ 0,\ -a,\ 0,\ -b,\ 0,\ 1
+\]
+となる。
+従って第二Jacobi成分の必要十分条件は
+\begin{equation}\label{eq:product-puremixed-five-affine-a-brackets}
+ [A,B]=[A,C]=0,\qquad[A,E]=[C,D],\qquad
+ [B,D]=[D,E]=0
+\end{equation}
+である。最初の三外積と二交換子だけで
+補題\ref{lem:product-puremixed-five-collinear-obstruction}に矛盾する。
+\end{proof}
+
+\begin{proposition}[アフィン五平面の型Bの排除]
+\label{prop:product-puremixed-five-affine-b-exclusion}
+混合階数五の純混合Poissonテンソルの支持は
+\[
+ S_B=\langle D_1,U,V,D_2,R\rangle
+     =\langle(E_{11})_0,E_{12},E_{21},(E_{22})_0,E_{10}\rangle
+\]
+に定数射影共役ではない。
+\end{proposition}
+\begin{proof}
+表示した順序の源基底に対して、任意の独立な $A,B,C,D,E$ を相手側の係数とする。
+$L=A-D$ と置く。源の括弧像の基底を $U,V,K,R,T$ と取れば、
+第一Jacobi成分の全条件は
+\begin{equation}\label{eq:product-puremixed-five-affine-b-exterior}
+ \omega(L,B)=\omega(L,C)=\omega(B,C)=\omega(A,E)=\omega(C,E)=0
+\end{equation}
+となる。
+$L,B,C,E$ は四つの独立な大域場である。
+最初の三条件から $L,B,C$ は同時に共線となり、
+$\omega(C,E)=0$ から $E$ も同じ階数一の分布に入る。
+これは補題\ref{lem:product-puremixed-collinear-dimension}の次元三以下の上界に反する。
+この排除には第一Jacobi成分だけで十分である。
+
+全係数の検算のために第二成分も記す。
+源の場は $(a,0),(b,0),(0,a),(0,b),(1,0)$ で、十外積は
+\[
+ 0,\ a^2,\ ab,\ 0,\ ab,\ b^2,\ 0,\ 0,\ -a,\ -b
+\]
+である。従って第二Jacobi成分は
+\begin{equation}\label{eq:product-puremixed-five-affine-b-brackets}
+ [A,C]=0,\qquad[A,D]+[B,C]=0,\qquad
+ [B,D]=[C,E]=[D,E]=0
+\end{equation}
+と同値である。
+\end{proof}
+
+\begin{remark}[全係数検算と尽性の分担]
+\nolinkurl{check_product_puremixed_five_exclusions.py} は、
+六つの表示支持について相手側の全四十係数を保持し、
+全Jacobi係数と源の括弧・外積から得る有限系の係数イデアルを比較する。
+両者の二次式線型包とその和の有理数上の次元は次の通りであり、
+各行で三つが等しいので分母を入れないイデアルの等号となる。
+\[
+\begin{array}{c|c|c|c}
+ \text{支持}&q_S&k_S&\text{三つの係数空間の次元}\\\hline
+ S_{\mathrm{pt}}&3&7&86/86/86\\
+ S_{\mathrm{line}}&3&6&78/78/78\\
+ \mathfrak s_{\mathrm{point}}&5&7&106/106/106\\
+ \mathfrak s_{\mathrm{line}}&5&6&98/98/98\\
+ S_A&5&5&90/90/90\\
+ S_B&5&5&90/90/90
+\end{array}
+\]
+さらに、最大共線三空間を含む場合の全補方向係数について、
+安定化超平面の括弧像次元二、非安定化超平面の次元五、
+独立な二方向が点を動かす場合の次元八を確認する。
+後二者には定数小行列式 $1,-1$ を用いる。
+$\mathfrak z(\mathfrak h_p)=0$ と、非可解Lie型の二つの根基の混合graphの括弧も検算する。
+
+括弧像三次元の任意五平面の分類は前節、
+型A・Bが残る全支持を尽くすための構造還元は次節の証明による。
+本節の有限計算だけから任意五平面の分類を推定していない。
+Lie部分代数の分類は既知結果であり、
+ここでの具体的Jacobi障害と共線支持の還元の文献上の新規性は未確認である。
+\end{remark}

@@ -1,0 +1,224 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.60. 任意のmixed5をBorel支持へ還元する。
+
+\subsection{五次元支持の外積下界と混合階数五の帰属}
+\label{sec:product-puremixed-rankfive-structure}
+
+本節では、任意の五平面の外積像の下界を証明した後、
+括弧像五次元の場合を最大放物部分代数内の超平面へ還元する。
+この二つの幾何的還元と前二節の有限型排除を合わせると、
+混合係数行列の階数五の全Poisson点について、少なくとも一方の実支持がBorelとなる。
+
+\begin{lemma}[五平面の外積像の下界]
+\label{lem:product-puremixed-five-wedge-lower}
+任意の五次元部分空間 $S\subset H^0(\PP^2,T_{\PP^2})$ に対して
+$k_S=\operatorname{rank}\omega_S\ge5$ である。
+\end{lemma}
+\begin{proof}
+$K=\ker\omega_S\subset\bigwedge^2S$ と置き、$k_S\le4$ を仮定する。
+$\dim K\ge6$ なので、Pl\"ucker空間 $\PP(\bigwedge^2S)=\PP^9$ 内で
+\[
+ Z=\PP(K)\cap\operatorname{Gr}(2,S)
+\]
+は次元二以上である。実際、二つの射影部分多様体の次元は五以上と六である。
+$Z$ の点は、外積が零となる $S$ 内の二平面である。
+補題\ref{lem:product-collinear-support}により、各二平面 $W\in Z$ には
+$W\subset\mathfrak h_p$ となる一意な $p\in\PP^2$ が対応する。
+従って閉じた入射集合
+\[
+ I=\{(p,W)\in\PP^2\times\operatorname{Gr}(2,S):W\subset S\cap\mathfrak h_p\}
+\]
+は次元二以上である。
+
+まず、全ての $p$ に対して $\mathfrak h_p\not\subset S$ と仮定する。
+このとき $\dim(S\cap\mathfrak h_p)\le2$ なので、
+$I\to\PP^2$ の各ファイバーは空または一点である。
+従って一般の $p$ に対し $\dim(S\cap\mathfrak h_p)=2$ となる。
+$V=\CC^3$、$Q=\mathfrak{sl}_3/S$ と置くと、写像
+\[
+ M(p):V^*\longrightarrow Q,\qquad
+ \alpha\longmapsto (p\alpha)_0\bmod S
+\]
+の階数は一般の $p$ で一以下であり、多項式性から全ての $p$ で一以下である。
+$p$ に関して線型なので、$\{M(p):p\in V\}$ は階数一以下の行列からなる線型空間である。
+そのような線型空間は、全像が同じ直線に入るか、全核が同じ余次元一の空間を含む。
+この二型は、階数一の二行列 $u\alpha,v\beta$ の和が階数一以下なら
+$u,v$ または $\alpha,\beta$ のいずれかが従属であることから直ちに従う。
+前者は、全ての $(p\alpha)_0$ の商像が三次元の $Q$ を張ることと矛盾する。
+後者では共通核 $L\subset V^*$ を二次元に取れ、
+\[
+ \{A_0:A\in V\otimes L\}\subset S
+\]
+となる。しかし $V\otimes L$ は六次元でスカラー行列を含まないため、
+左辺は六次元であり、$\dim S=5$ と矛盾する。
+
+従ってある $p$ に対して $\mathfrak h_p\subset S$ である。
+$S=\mathfrak h_p+\langle Y_1,Y_2\rangle$ と書く。
+同次座標 $x\in V$ により
+\[
+ F_Y(x)=\det(p,x,Yx)\in H^0(\PP^2,\mathcal I_p(2))
+\]
+と置くと、$Y\mapsto F_Y$ の核は $\mathfrak h_p$ である。
+これは、$F_Y=0$ が $Y$ の射影場が $p$ を中心とする共線方向に沿う条件であること、
+または $p=e_0$ とする直接計算から従う。
+従って二つの二次式 $F_{Y_1},F_{Y_2}$ は独立である。
+$\mathfrak h_p$ と各 $Y_i$ の外積は
+$F_{Y_i}\,H^0(\PP^2,\mathcal O(1))$ を張る。
+独立な二次式 $F,G$ に対して、二つの三次元空間
+$F H^0(\mathcal O(1))$ と $G H^0(\mathcal O(1))$ の交わりは高々一次元である。
+実際、一次式 $\ell,m$ の関係 $\ell F=mG$ は、
+$F,G$ の共通因子の次数が一の場合だけ非零となり、その際にも関係はスカラー倍を除いて一意である。
+従って $k_S\ge3+3-1=5$ となり、仮定に反する。
+\end{proof}
+
+\begin{proposition}[括弧像五次元の放物超平面化]
+\label{prop:product-puremixed-five-bracket-five-parabolic}
+$\dim S=q_S=5$ とする。このとき $S$ は、点安定化型または直線安定化型の
+最大放物部分代数の超平面である。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:product-puremixed-five-bracket-gap}により、まず
+$[S,S]^\perp=\{(p\alpha)_0:\alpha\in(\CC^3)^*\}$ の場合を考える。
+跡形式で直交補空間を取ると
+\[
+ [S,S]=\{X\in\mathfrak{sl}_3:Xp=0\}
+\]
+となる。$U=Sp$、$m=\dim U$、$K=\{Y\in S:Yp=0\}$ と置くと、
+$\dim K=5-m$ である。$X\in S$ と $Y\in K$ に対して
+$[X,Y]p=0$ なので $Y(Xp)=0$、従って $KU=0$ である。
+$m=3$ なら $K=0$ となり、$\dim K=2$ と矛盾する。
+$m=2$ なら、二平面を零に写す跡零行列の空間の次元は二なので、
+$\dim K=3$ と矛盾する。
+$m=1$ で $U\ne\CC p$ なら、$K$ は $\langle p,U\rangle$ を零に写すため
+$\dim K\le2$ となり、$\dim K=4$ と矛盾する。
+従って $Sp\subset\CC p$ であり、$S$ は点安定化放物代数の超平面である。
+もう一つの型は転置により直線安定化放物代数へ帰着する。
+\end{proof}
+
+\begin{lemma}[点安定化側の外積下界]
+\label{lem:product-puremixed-five-point-wedge}
+点安定化放物代数に含まれる五平面で $q_S=5$ なら $k_S\ge6$ である。
+\end{lemma}
+\begin{proof}
+点を $[1:0:0]$ とし、$x=(a,b)^t$ と書く。
+この放物代数のベクトル場は $Bx-x\ell(x)$
+（$B\in\operatorname{Mat}_2$、$\ell\in(\CC^2)^*$）である。
+二次部分からなる二次元冪零根基を $N$ と置く。
+$m=\dim(S\cap N)$ は一または二である。
+
+$m=2$ なら $S=V\oplus N$、$V\subset\operatorname{Mat}_2$ は三平面である。
+$I_2\in V$ なら $\dim[V,V]\le1$ となり、$q_S\le1+2=3$ に反する。
+従って $V\to\operatorname{Mat}_2/\CC I_2$ は同型である。
+写像 $B\mapsto\det(x,Bx)$ はこの商を二変数二次式の空間と同一視するので、
+$N\wedge V$ は全ての三次式を張り、次元四である。
+$V\wedge V$ は二次式を与え、その像の次元は二以上である。
+実際、三次元の行列空間 $V$ は可逆行列を含む
+（二次行列の行列式零集合の線型部分空間は高々二次元）ので、
+三つの独立な線型ベクトル場の一般評価階数は二となる。
+その外積像が一次元なら、固定された非零の線型結合が全評価の核となってしまう。
+次数の相違により、$k_S\ge4+2=6$ を得る。
+
+$m=1$ なら $S\to\operatorname{Mat}_2$ は全射である。
+$S\cap N$ の非零元を $-x\ell(x)$ とする。
+これと任意の持上げ $Bx-x\ell_B(x)$ の外積は
+$-\ell(x)\det(x,Bx)$ であり、三次式の三次元空間を張る。
+一方、持上げ同士の外積の二次斉次部分は $\det(Bx,Cx)$ であり、
+$B,C$ を動かすと二次式の全三次元空間を張る。
+次数による濾過から $k_S\ge3+3=6$ である。
+\end{proof}
+
+\begin{proposition}[直線安定化側の最小外積像]
+\label{prop:product-puremixed-five-affine-normalforms}
+直線安定化放物代数に含まれる五平面で $q_S=k_S=5$ なら、
+アフィン変換による実際の射影共役によって次の二型のいずれかとなる。
+$D_i=(E_{ii})_0$ と書くと、
+\[
+ S_A=\langle E_{12},E_{21},D_2,E_{10},E_{20}\rangle,
+ \qquad
+ S_B=\langle D_1,E_{12},E_{21},D_2,E_{10}\rangle.
+\]
+\end{proposition}
+\begin{proof}
+ベクトル場を $Bx+v$（$B\in\operatorname{Mat}_2$、$v\in\CC^2$）と書き、
+平行移動イデアルを $N$ とする。再び $m=\dim(S\cap N)\in\{1,2\}$ と分ける。
+
+$m=2$ なら $S=V\oplus N$、$\dim V=3$ であり、$q_S=5$ から $I_2\notin V$ となる。
+$V=\{B:\operatorname{tr}(CB)=0\}$、$\operatorname{tr}C\ne0$ と書く。
+$N\wedge N$ は定数を、$N\wedge V$ は全ての一次式を張る。
+後者が一次元以下なら、ある非零 $x_0$ に対して $Bx_0=0$ が全 $B\in V$ で成立し、
+$\dim V\le2$ となるためである。
+従って $k_S=5$ は、$V\wedge V$ の二次式像の次元が二となることと同値である。
+
+$C=\operatorname{diag}(c_1,c_2)$ の場合、
+$V$ の基底は $E_{12},E_{21},\operatorname{diag}(c_2,-c_1)$ と取れ、
+三外積はスカラーと符号を除いて $ab,c_1b^2,c_2a^2$ となる。
+$c_1+c_2\ne0$ なので、像が二次元となるのは $c_1c_2=0$ の場合に限る。
+非対角Jordan型 $C=\left(\begin{smallmatrix}c&1\\0&c\end{smallmatrix}\right)$、$c\ne0$ では、
+基底 $E_{12},\operatorname{diag}(1,-1),I_2-2cE_{21}$ の三外積は
+$-b^2,b^2-2cab,2ab-2ca^2$ であり、三次元である。
+従って $C$ は階数一の半単純行列で、$C=\operatorname{diag}(1,0)$ と正規化できる。
+これが $S_A$ を与える。
+
+$m=1$ なら $S\cap N=\CC e_1$ とでき、$S\to\operatorname{Mat}_2$ は全射である。
+$e_1$ 方向の定数を除いて、持上げは
+\[
+ Bx+f(B)e_2\qquad(B\in\operatorname{Mat}_2)
+\]
+と一意的に書ける。ここで $f$ は線型汎関数である。
+$e_1$ との外積は $B_{21}a+B_{22}b+f(B)$ である。
+$f\notin\langle B_{21},B_{22}\rangle$ なら、これらは全アフィン一次式の三次元空間を張る。
+他方、持上げ同士の外積の二次部分は全二次式を張るので、$k_S\ge6$ となる。
+従って $f(B)=B_{21}u+B_{22}v$ と書ける。
+座標原点を $-(u,v)^t$ へ移せば、この第二成分の定数項は消える。
+残る第一成分の定数項は $e_1$ で除けるので、$S=S_B$ を得る。
+両正常形が $q=k=5$ を満たすことは表示された五ベクトル場の直接計算でも分かる。
+\end{proof}
+
+\begin{theorem}[混合階数五のBorel還元と帰属]
+\label{thm:product-puremixed-rankfive-membership}
+$\pi\in\mathcal P_0$ の混合係数行列の階数を五とする。
+このとき二つの五次元実支持の少なくとも一方はBorel部分代数であり、
+$\pi\in\mathcal M$ である。
+\end{theorem}
+\begin{proof}
+実支持を $S,T$ とする。支持Jacobi条件により
+\[
+ q_S+k_T\le10,\qquad q_T+k_S\le10
+\]
+である。補題\ref{lem:product-puremixed-five-bracket-lower}と
+補題\ref{lem:product-puremixed-five-wedge-lower}から
+$3\le q_S,q_T\le5$ となる。
+命題\ref{prop:product-puremixed-five-bracket-gap}により四は生じない。
+
+いずれかの括弧像次元が三なら、
+定理\ref{thm:product-puremixed-five-bracket-three-borel}によりその支持はBorelである。
+残る場合は $q_S=q_T=5$ であり、上の二不等式から $k_S=k_T=5$ を得る。
+命題\ref{prop:product-puremixed-five-bracket-five-parabolic}と
+補題\ref{lem:product-puremixed-five-point-wedge}により、両支持は直線安定化側に限られる。
+命題\ref{prop:product-puremixed-five-affine-normalforms}から、各支持は $S_A$ または $S_B$ である。
+しかし命題\ref{prop:product-puremixed-five-affine-a-exclusion}と
+命題\ref{prop:product-puremixed-five-affine-b-exclusion}は、
+どちらも階数五の実支持とならないことを示す。
+従って両側の括弧像が五次元の場合は存在しない。
+少なくとも一方がBorelとなったので、
+定理\ref{thm:product-puremixed-borel-membership}を適用して $\pi\in\mathcal M$ を得る。
+\end{proof}
+
+\begin{remark}[結論の範囲と再現]
+これは混合係数行列の階数五についての全帰属であり、
+四次元多様体上のPoissonテンソルの点ごとの階数を五とする主張ではない。
+片側Borelの正常形では他方の支持がLie部分代数とならない場合もある。
+実際、式\eqref{eq:product-puremixed-borel-normal-families}の $\pi_{\mathrm{ss}}(0,1)$ の第二支持は
+\[
+ T=\langle D_0,D_1,E_{02},E_{10},-E_{12}+E_{20}\rangle,
+ \qquad D_0=(E_{00})_0
+\]
+であり、$[D_0,-E_{12}+E_{20}]=-E_{20}\notin T$ である。
+従って「両支持がLie」という階数四の系は階数五へ一般化しない。
+\nolinkurl{check_product_puremixed_rankfive_structure.py} は、
+放物超平面の次数別外積像、二次ブロックのJordan型、二つの最終正常形を厳密計算する。
+任意五平面の外積下界と放物超平面への尽性は本文の幾何的証明であり、
+有限標本だけからの推定ではない。形式証明器による確認は行っていない。
+既に本稿で証明したBorel支持帰属を含め、
+Poisson構造還元・帰属の文献上の新規性は未確認である。
+\end{remark}

@@ -1,0 +1,199 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.60. 任意五平面の小さい括弧像と実支持の制約。
+
+\subsection{五次元支持の小さい括弧像}
+\label{sec:product-puremixed-five-bracket}
+
+本節では $\mathfrak g=\mathfrak{sl}_3(\CC)$ の任意の五次元線型部分空間 $S$ に対し、
+$q_S=\dim[S,S]$ と $k_S=\operatorname{rank}\omega_S$ を調べる。
+$[S,S]$ は括弧の線型包を意味し、$S$ のLie閉性は仮定しない。
+特に、$S$ 内の四平面を別のPoissonテンソルの実支持とみなすことはしない。
+跡形式による直交補空間を上付き $\perp$ で表す。
+
+\begin{lemma}[五平面の括弧像の下界]
+\label{lem:product-puremixed-five-bracket-lower}
+$\dim S=5$ なら $q_S\ge3$ である。
+\end{lemma}
+\begin{proof}
+$q_S\le2$ なら、任意の $X\in S$ に対して
+$\operatorname{rank}(\operatorname{ad}X|_S)\le2$、従って
+$\dim(S\cap\mathfrak z(X))\ge3$ である。
+正則元の中心化代数は二次元なので、$S$ の全元が非正則となる。
+これは補題\ref{lem:product-slthree-nonregular-subspaces}の次元三以下という上界に反する。
+\end{proof}
+
+\begin{proposition}[括弧像四次元の不存在と五次元時の直交空間]
+\label{prop:product-puremixed-five-bracket-gap}
+五平面 $S\subset\mathfrak g$ の括弧像次元は四にならない。
+さらに $q_S=5$ なら、$[S,S]^\perp$ は三次元の全非正則空間であり、
+ある $p\ne0$ または $\alpha\ne0$ に対して
+\[
+ [S,S]^\perp=\{(p\beta)_0:\beta\in(\CC^3)^*\},\qquad
+ [S,S]^\perp=\{(v\alpha)_0:v\in\CC^3\}
+\]
+のいずれかである。
+\end{proposition}
+\begin{proof}
+$B=[S,S]$、$D=B^\perp$ と置く。
+任意の $Z\in D$ に対して、$S$ はKirillov交代形式
+\[
+ \Omega_Z(X,Y)=\operatorname{tr}(Z[X,Y])
+\]
+について等方的である。
+$Z$ が正則ならこの形式の根基は $\mathfrak z(Z)$、次元二であり、
+その商は六次元symplectic空間となる。
+五次元等方空間 $S$ は根基全体を含まなければならないので、
+$\mathfrak z(Z)\subset S$、特に $Z\in S$ である。
+従って $D$ が一つでも正則元を含めば、正則元の稠密性から $D\subset S$ となる。
+
+このときCartan三形式
+\[
+ c(X,Y,Z)=\operatorname{tr}(X[Y,Z])
+\]
+の $S$ への制限は、一つの引数が $D$ に属すれば零である。
+この三形式は交代的なので、$\bigwedge^3(S/D)$ 上の形式へ降りる。
+$\dim D\ge3$ なら $\dim(S/D)\le2$ であり、従って $c|_{S^3}=0$ となる。
+これは $[S,S]\subset S^\perp$、従って $q_S\le3$ を意味する。
+
+$q_S=4$ なら $\dim D=4$ であり、
+補題\ref{lem:product-slthree-nonregular-subspaces}から $D$ は正則元を含む。
+上の矛盾によりこの場合は存在しない。
+$q_S=5$ では $\dim D=3$ であり、同じ矛盾により $D$ は正則元を含まない。
+同補題の等号の場合が、主張した二型を与える。
+\end{proof}
+
+\subsubsection{括弧像三次元の全正常形}
+
+以下では
+\[
+ H=\tfrac13\operatorname{diag}(2,-1,-1),\qquad
+ \mathfrak t=\{\text{対角跡零行列}\}
+\]
+と置く。
+
+\begin{theorem}[括弧像三次元の五平面]
+\label{thm:product-puremixed-five-bracket-three-normalforms}
+$\dim S=5$、$q_S=3$ とする。定数射影共役により $S$ は次の四型のいずれかとなる。
+\begin{equation}\label{eq:product-puremixed-five-bracket-three-normalforms}
+\begin{array}{c|c|c}
+ \text{型}&S&k_S\\\hline
+ \mathfrak b&\mathfrak t+\langle E_{01},E_{12},E_{02}\rangle&5\\
+ S_{\mathrm{pt}}&\langle H,E_{01},E_{02},E_{12},E_{21}\rangle&7\\
+ S_{\mathrm{line}}&\langle H,E_{10},E_{20},E_{12},E_{21}\rangle&6\\
+ S_{\mathrm{sym}}&\{X\in\mathfrak g:X^t=X\}&10
+\end{array}
+\end{equation}
+後ろの三型はLie部分代数ではない。
+\end{theorem}
+\begin{proof}[Jordan閉性と生成Lie代数]
+補題\ref{lem:product-slthree-nonregular-subspaces}により、$S$ は正則元を含む。
+正則な $X\in S$ に対し、$q_S=3$ から
+$\dim(S\cap\mathfrak z(X))\ge2$ となるので、$\mathfrak z(X)\subset S$ である。
+従って $(X^2)_0\in S$ となり、多項式性と稠密性からこれは全ての $X\in S$ に成立する。
+偏極すると、$J=\CC I_3+S$ はJordan積
+$X\circ Y=(XY+YX)/2$ について閉じた六次元部分空間である。
+
+$B=[S,S]$ と置く。恒等式
+\[
+ [[X,Y],Z]=4\{X\circ(Y\circ Z)-Y\circ(X\circ Z)\}
+\]
+から $[B,S]\subset S$ を得る。Jacobi恒等式により $[B,B]\subset B$ も成り立つ。
+従って $L=S+B$ はLie部分代数であり、$I=S\cap B$ は $L$ のイデアルである。
+$d=\dim I$ とすれば $\dim L=8-d$ であり、$0\le d\le3$ である。
+\end{proof}
+
+\begin{proof}[$d=3$ と $d=1$]
+$d=3$ なら $S$ 自身が五次元Lie部分代数となる。
+これが非可解なら、Levi因子は $\mathfrak{sl}_2$、可解根基は二次元である。
+根基が標準二次元 $\mathfrak{sl}_2$ 加群なら導来代数は全 $S$ となり、$q_S=3$ に反する。
+根基が二つの自明表現の和なら、$\mathfrak{sl}_2$ の中心化代数が二次元以上になる。
+しかし三次元表現は既約型または二次元標準表現と自明表現の和であり、
+$\mathfrak{sl}_3$ 内の中心化次元はそれぞれ零または一である。
+従って $S$ は可解である。Lieの定理による上三角化と次元比較から $S=\mathfrak b$ となる。
+
+$d=1$ なら $L$ は七次元Lie部分代数である。
+命題\ref{prop:product-puremixed-large-support-bracket}より
+$[L,L]=\mathfrak g$ となるが、これはLie閉性と両立しない。
+従ってこの場合は存在しない。
+\end{proof}
+
+\begin{proof}[$d=2$]
+この場合 $L$ は六次元Lie部分代数である。
+補題\ref{lem:product-puremixed-six-deficient-normalforms}を $L$ に適用すると、
+括弧像七次元の八型はLie閉性に反するので、$L$ は最大放物代数である。
+その二次元冪零根基を $N$ とする。
+$L/N\cong\mathfrak{gl}_2$ であり、$N$ はその $\mathfrak{sl}_2$ 部分に対する標準二次元加群、
+中心に対して非零重みを持つ。
+
+二次元イデアル $I$ の $L/N$ への像は、零または中心直線でなければならない。
+中心直線を含む場合は $[I,N]=N$ から $N\subset I$ となり、次元二と非零の商像が矛盾する。
+従って $I=N$ である。
+$V=S/N$ と $C=B/N$ は、$\mathfrak{gl}_2$ の三平面と直線であり、
+\[
+ \mathfrak{gl}_2=V\oplus C,\qquad[V,V]=C
+\]
+を満たす。$V$ が中心を含まなければ $V\to\mathfrak{sl}_2$ が同型となり、
+その括弧像は三次元となるので矛盾する。
+従って $V=\CC I_2+U$、$\dim U=2$、$U\subset\mathfrak{sl}_2$ と書ける。
+
+非零 $c\in[U,U]=C$ は跡形式について $U$ と直交するので $U=c^\perp$ である。
+$C\cap V=0$ から $\operatorname{tr}(c^2)\ne0$ となり、$c$ は半単純である。
+従って実際の二次ブロックの共役により $U=\langle E_{12},E_{21}\rangle$ とできる。
+点安定化型と直線安定化型について、それぞれ $S_{\mathrm{pt}}$ と $S_{\mathrm{line}}$ を得る。
+ここでは $S$ が $N$ を含むため、商の逆像を取る際に追加のgraph係数は残らない。
+\end{proof}
+
+\begin{proof}[$d=0$]
+$\mathfrak g=B\oplus S$ であり、$B$ 上で $+1$、$S$ 上で $-1$ となる写像 $\theta$ は
+上の三括弧包含から $\mathfrak g$ の対合自己同型である。
+$\mathfrak{sl}_3$ の自己同型は内的自己同型、または
+負転置と内的自己同型の合成である\cite[Theorem~2.3]{LombardoMikhailov2005}。
+この記述は根空間からも確認できる。
+まずCartan部分代数の像を同時対角化し、$A_2$ の六根の置換を
+置換行列と負転置で戻す。Cartan上で恒等的となった自己同型は
+$E_{ij}\mapsto c_{ij}E_{ij}$ と作用し、
+$c_{ij}c_{jk}=c_{ik}$ と $c_{ij}c_{ji}=1$ より対角行列の共役になる。
+
+内的対合 $\operatorname{Ad}_g$ なら $g^2$ はスカラーである。
+非自明な場合の固有空間分解は $(1,2)$ なので、固定代数の次元は
+$1^2+2^2-1=4$ となり、$\dim B=3$ に反する。
+外的な場合は $\theta(X)=-gX^tg^{-1}$ と書け、$\theta^2=1$ から $g^t=\pm g$ となる。
+三次の可逆交代行列は存在しないので $g$ は対称である。
+複素数上の合同変換で $g=hh^t$ と書けば、$h$ による共役の後に
+$\theta(X)=-X^t$ となる。
+従って $S=S_{\mathrm{sym}}$ を得る。
+
+各正常形の括弧を取ると、$S\cap[S,S]$ の次元は表の順に $3,2,2,0$ である。
+最後の三型はこの値が三未満なのでLieではない。
+外積階数は次の直接計算で得られる。
+\end{proof}
+
+\begin{proof}[外積像の階数]
+アフィン座標を $(a,b)$ とする。
+$S_{\mathrm{pt}}$ の表示基底に対する十外積は、組合せを辞書式に並べると
+\[
+ (0,0,b^2,-a^2,0,ab^2,-a^3,b^3,-a^2b,ab)
+\]
+であり、像は七次元である。
+$S_{\mathrm{line}}$ では
+\[
+ (b,-a,b^2,-a^2,1,0,a,-b,0,ab)
+\]
+となり、像は六次元である。
+Borel型の外積像は $\langle ab,a^2b,b^2,ab^2,b^3\rangle$ である。
+対称型では $\operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1)$ と
+$E_{01}+E_{10},E_{02}+E_{20},E_{12}+E_{21}$ をこの順に基底に取る。
+十外積を辞書式の順に列に並べ、単項式を
+$(1,b,b^2,b^3,a,ab,ab^2,a^2,a^2b,a^3)$ の順に行に並べた係数行列の行列式は $-81$ である。
+従って $k_S=10$ となる。この十次行列式は再現コードでも有理数体上で確認する。
+\end{proof}
+
+\begin{remark}[検算と依存]
+\nolinkurl{check_product_puremixed_five_bracket.py} は、四正常形の括弧像・Jordan閉性・
+生成Lie代数・交わり・外積像を厳密計算する。
+実Poisson支持における二つの非Lie放物型の排除は、次節で相手の全係数を保持して扱う。
+任意五平面への尽性、Cartan三形式による括弧像四次元の排除、
+対合自己同型による対称型への帰着は本文の証明であり、有限標本の計算から推定していない。
+自己同型群の記述は既知結果である。この五平面の構造還元とPoisson支持への適用の
+文献上の新規性は未確認である。
+\end{remark}

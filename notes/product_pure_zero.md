@@ -1,12 +1,12 @@
 # 四次元積：純混合部分概型と一般支持
 
-2026-12-10 / v0.59。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
+2026-12-10 / v0.60。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 ## 次に使う入力
 
-P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。[全mixed4](#rank-four)はP0_4∪Mへ帰属し、左右支持のLie閉性も結論として従う。低混合階数の既証結果と合わせてmixed≤4の全閉点は処理済みである。[片側Borelを持つmixed5](#borel-five)と、片側最大放物を持つmixed6もMへ帰属する。次の優先入力は両側ともBorelでない一般mixed5支持、両括弧像がsl3全体であるmixed6、跡直交元がZ²≠0を満たすmixed7であり、mixed8全層も未完として保持する。[括弧像・外積核の必要十分条件](#general-support)と余次元一の括弧像障害を組み合わせて扱う。mixed7のZ自身の冪零性は仮定しない。mixed5/6/7の実例があるので、その層を空として除かない。一方だけpure零のco-Higgs再記述と、両pure零の全支持問題も区別する。
+P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。[全mixed4](#rank-four)はP0_4∪M、[全mixed5](#rank-five)はMへ帰属する。mixed4では左右ともLie支持、mixed5では少なくとも一方がBorel支持となる。mixed5の反対側は非Lieでもよい。低混合階数の既証結果と合わせてmixed≤5の全閉点は処理済みである。片側最大放物を持つmixed6もMへ帰属する。次の優先入力は両括弧像がsl3全体であるmixed6、跡直交元がZ²≠0を満たすmixed7、およびmixed8全層である。[括弧像・外積核の必要十分条件](#general-support)と余次元一の括弧像障害を組み合わせて扱う。mixed7のZ自身の冪零性は仮定しない。mixed6/7の実例があるので、その層を空として除かない。一方だけpure零のco-Higgs再記述と、両pure零の全支持問題も区別する。
 
 ## 三一次式の積または零の純粋成分を持つ階数四への着手
 
@@ -50,7 +50,7 @@ M(k)=\begin{pmatrix}
 
 とする全係数Poisson変形がある。detM=−στ(1−αk)(δ−βγk)であり、k=0が元の全AA、一般k≠0がSS型となる。これにより全八族の被約閉包はSS型の閉包と等しく、pure零・mixed3・一般rank4の被約層は15次元既約である。SS支持の正規化群は各3次元、二つの支持軌道の次元は計10、固定支持の係数ファイバーは5次元である。証明は [全正常族の共通閉包](../papers/sections/product_puremixed_degeneration.tex)、再現は `check_product_puremixed_degeneration.py`。
 
-mixed≤2で一般rank4の場合は可換支持をCartanへ変形してZ_TTへ入る。mixed4の全帰属は下記で扱う。未完なのはmixed≥5の残余支持、SS閉包の境界の全局所環、およびF3∩F4の全構造である。`check_product_puremixed_rankthree.py --tangent-spaces` は全八標本の接空間計算を保持する。
+mixed≤2で一般rank4の場合は可換支持をCartanへ変形してZ_TTへ入る。mixed4/5の全帰属は下記で扱う。未完なのはmixed≥6の残余支持、SS閉包の境界の全局所環、およびF3∩F4の全構造である。`check_product_puremixed_rankthree.py --tangent-spaces` は全八標本の接空間計算を保持する。
 
 SS族の(α,β,γ,δ,ζ)=(2,3,7,11,17)では、全Jacobi階数66、接空間18、正常族とG作用による実微分の階数15である。添字を0始まりとした標準84基底の三横断方向をΔ0=7e2+6e5+6e18+3e22、Δ1=e73、Δ2=−6e11−7e43+3e76+6e79と取ると、二次障害写像は定数倍を除いてx1(x0−x2)となる。非零障害をJへ添加した階数は67、小行列式は33 mod101であり、他の五つの二次組合せと実族方向との交叉はimJに入ることをQQ上で確認した。--ss-obstruction が再生成する。この計算自体は二次障害の決定である。全SS型のF3/F4帰属と一般SS点の全局所通常交叉は、上の実node族による独立の証明で確定した。表示した標準84基底の二次障害は、別座標での接空間計算を再現する入力として保持する。
 
@@ -109,17 +109,39 @@ Lie側の導来次元二という条件で残る実際の埋込みは次の四�
 (\Lambda^2F^{\mathsf t})(\operatorname{im}b_T^*)\subset K_S
 \]
 
-と必要十分に同値である。これはSchouten括弧の(1,2)と(2,1)の二直和成分をそれぞれ零とする条件で、支持自体がLieであるという仮定を用いない。特にrank(b_S)+rank(ω_T)≤r(r−1)/2、および左右交換した不等式が必要である。r=4では右辺6となり、上記の全支持還元と帰属を与える。r≥5では、この条件を満たす全支持対と全可逆Fの帰属が残る。
+と必要十分に同値である。これはSchouten括弧の(1,2)と(2,1)の二直和成分をそれぞれ零とする条件で、支持自体がLieであるという仮定を用いない。特にrank(b_S)+rank(ω_T)≤r(r−1)/2、および左右交換した不等式が必要である。r=4,5ではこの相互条件と各支持の幾何を組み合わせて全帰属を得る。r≥6では、この条件を満たす全支持対と全可逆Fの帰属が残る。
 
 高次元支持には追加の制約がある。[S,S]を括弧の線型包とすると、dim S≥7では[S,S]=sl3である。跡形式の直交元Zが非零ならSはΩ_Z(X,Y)=tr(Z[X,Y])に関して等方的となるが、非零Zの中心化次元は2または4なので等方次元は高々6となるためである。dim S=6で括弧像が不足する場合、Zはdiag(1,1,−2)またはE01へ共役・尺度変換でき、Sはその四次元中心化代数を含み、商は四次元symplectic空間のLagrangian二平面となる。これは固定Zに対して必要十分である（prop:product-puremixed-large-support-bracket）。
 
-**中間混合階数は実在する。** 同表現Casimir族Ψ_(t,u)=tπ_s+u(r_s−h_s)は両pure零・全パラメーターPoissonで、混合行列式は−(t−u)³(t+u)³(3t²+u²)。非零のt=±uではmixed5、3t²+u²=0ではmixed7、他の非零点ではmixed8となる。u≠0ではPf=2u(a−c)(ad−bc)((t+u)b+(u−t)d)が非零なので一般Poisson階数4である。t=±u≠0はBorel支持を持ち、下記の帰属からK_s∩Mに入る。Mの四パラメーター族の混合行列式はh⁵(hy²+xz²)であり、π_M*とπ_M*+π_M2はそれぞれ有理係数mixed6/7、原点でPf=1となる。mixed6の初期点は左支持がLie、右支持が非Lieであり、mixed7では両支持が必ず非Lieとなる。既知成分内の実例であって、各階数層全体の帰属ではない。全証明・再現は [一般純混合支持](../papers/sections/product_puremixed_support_reduction.tex) と check_product_puremixed_support_reduction.py。
+**中間混合階数は実在する。** 同表現Casimir族Ψ_(t,u)=tπ_s+u(r_s−h_s)は両pure零・全パラメーターPoissonで、混合行列式は−(t−u)³(t+u)³(3t²+u²)。非零のt=±uではmixed5、3t²+u²=0ではmixed7、他の非零点ではmixed8となる。u≠0ではPf=2u(a−c)(ad−bc)((t+u)b+(u−t)d)が非零なので一般Poisson階数4である。t=±u≠0はBorel支持を持ち、下記の帰属からK_s∩Mに入る。Mの四パラメーター族の混合行列式はh⁵(hy²+xz²)であり、π_M*とπ_M*+π_M2はそれぞれ有理係数mixed6/7、原点でPf=1となる。mixed6の初期点は左支持がLie、右支持が非Lieであり、mixed7では両支持が必ず非Lieとなる。mixed5全層のMへの帰属は下の構造定理によるが、mixed6/7のこれらの実例だけから各層全体の帰属は導けない。全証明・再現は [一般純混合支持](../papers/sections/product_puremixed_support_reduction.tex) と check_product_puremixed_support_reduction.py。
+
+<a id="rank-five"></a>
+
+## 純混合階数五の全支持と全帰属
+
+**A=B=0、mixed5の全Poisson構造は少なくとも一方にBorel支持を持ち、全てMに属する。** 任意の左右五平面から始め、支持のLie性や一般Poisson階数を仮定しない。統括は [混合階数五の構造と全帰属](../papers/sections/product_puremixed_rankfive_structure.tex) の `thm:product-puremixed-rankfive-membership` である。mixed4の結果と合わせ、純混合mixed≤5の全閉点は処理済みとなる。全Poisson概型の106成分、固定P0の四成分という既知下界は増やさない。
+
+構造還元では、任意五平面について外積階数k≥5、括弧像次元q≥3を証明する。外積の下界では、k≤4を仮定すると外積核の射影化とGr(2,S)の交わりが二次元以上となる。共線二平面の中心pを用いた入射集合から、Sがどのh_pも含まなければ、商sl3/Sへの写像α↦(pα)_0が全pで階数一以下となる。この線型行列空間の共通像型・共通核型は、それぞれ商の次元三、Sの次元五に反する。従ってあるh_pを含むが、その二つの補方向との外積は、独立な二次式F,Gの一次式倍FH0(O(1))+GH0(O(1))を張り、その次元が五以上となる。有限標本の外積階数を一般化する議論ではない。
+
+括弧像の側は [五平面の小括弧像](../papers/sections/product_puremixed_five_bracket.tex) にまとめた。q=4はKirillov形式とCartan三形式の降下によって存在しない。q=3ではCI+SがJordan閉となり、S+[S,S]とそのイデアルS∩[S,S]から、Borel、点放物内の非Lie型、転置の直線型、全対称跡零行列の四型を得る。外積階数は順に5,7,6,10である。実Poisson支持では、対称型は相互次元不等式に反し、二つの非Lie放物型はtargetの独立性と中心化代数の次元に反する。従ってq=3の実支持はBorelに限る。
+
+相互不等式q_S+k_T≤10とq_T+k_S≤10から、実支持のqは3または5である。両側がBorelでないと仮定すれば、両側q=5、k=5となる。q=5の括弧直交三空間は全非正則で、共通像型または共通核型に限られるため、支持は点または直線の最大放物代数の超平面に入る。点型はk≥6で排除され、直線型のk=5は二つの実正常形に還元される。どちらも全target係数を保持したJacobi条件から、共線場空間の次元または中心化代数と独立性が矛盾する。これで両側非Borelの可能性がなくなり、既存のBorel全帰属を適用できる。排除の詳細は [五次元支持のJacobi障害](../papers/sections/product_puremixed_five_exclusions.tex) に置く。
+
+**両支持がLieであるというmixed4の性質は、mixed5には延長できない。** 下記のBorel正常族π_ss(τ,q)の(τ,q)=(0,1)では、反対側支持は
+
+\[
+ T=\langle D_0,D_1,E_{02},E_{10},-E_{12}+E_{20}\rangle
+\]
+
+である。ここでD0=diag(2,−1,−1)/3、D1=diag(−1,2,−1)/3とする。[D0,−E12+E20]=−E20はTに属さないため、Tは非Lieである。この例はBorel側の全正常族の一員なので大域Poisson性とmixed5を満たす。一般の線型五平面がBorelになるのでもなく、全Jacobiの相互条件から少なくとも一側のBorel性を得ている。
+
+再現は `check_product_puremixed_five_bracket.py`、`check_product_puremixed_five_exclusions.py`、`check_product_puremixed_rankfive_structure.py`。任意支持の幾何・正常化の尽性と、有限正常形・全40係数Jacobi・普遍恒等式の検算を区別する。構造定理の新規性の網羅的な文献確認、P0全体の尽性、全境界の局所環は未完である。
 
 <a id="borel-five"></a>
 
-## 片側Borel支持を持つ混合階数五の全帰属
+## Borel支持に正常化した後の全解
 
-**A=B=0、mixed5で左右の少なくとも一方が五次元Borel代数なら、全てMに属する。** 相手支持のLie性は仮定しない。証明は [Borel支持](../papers/sections/product_puremixed_borel.tex) の `thm:product-puremixed-borel-membership` である。
+一般支持の還元で少なくとも一側がBorelになることを得た後は、[Borel支持](../papers/sections/product_puremixed_borel.tex) の `thm:product-puremixed-borel-membership` を使う。この定理は片側支持だけを固定し、相手支持のLie性を仮定せず全解をMへ帰属させる。
 
 第一支持を標準Borelにして、相手の五つの跡零行列U,V,X,Y,Zの全40係数を保持する。全Jacobiは三つの外積式と五つの括弧式に等しい。独立共線二平面⟨U,X⟩、⟨V,Y⟩の像点p,qは異なり、[V,⟨U,X⟩]=0から共変平面とVの制約が得られる。p=e0,q=e1に正常化した後、同時対角係数λ≠0とλ=0の二場合で尽くされる。実際の両因子の共役で最初の四場を固定し、Zの全8係数の階数6の非斉次線型系を解くと、半単純型π_ss(τ,q)と冪零型π_nil(τ,ω)という二つの全2パラメーター族となる。全パラメーターでmixed5を保ち、軌道パラメーターの一意性は主張しない。
 
@@ -127,7 +149,7 @@ Lie側の導来次元二という条件で残る実際の埋込みは次の四�
 
 同表現Casimirのmixed5境界Ψ_(1,1)は、第二因子の実射影変換と尺度により−2π_ss(0,0)に一致する。因子交換でt=−u側も扱えるので、両境界はK_s∩Mに属する（`cor:product-puremixed-borel-casimir-boundary`）。再現は `check_product_puremixed_borel.py`。全40係数Jacobi同値、実共役、二つの全線型解、全パラメーター変形、Casimir境界の全係数等号を厳密確認する。
 
-一般の五次元線型支持がBorelになるとは証明していない。未帰属のmixed5入力は両側ともBorelでない支持とその全可逆係数同型であり、この残部を次に調べる。
+Borel正常化と全帰属は一般支持の還元より先に独立に成立しており、混合階数五の統括定理への逆依存はない。一般支持の構造、実Jacobiによる排除、正常化後の全係数解、Mへの帰属という四段階を区別する。
 
 
 ## 余次元一の括弧像障害とmixed6/7の絞り込み
@@ -154,4 +176,4 @@ mixed7の支持を跡形式でS=Z⊥と書くと、**Z²≠0** が必要であ�
 
 直線型核束は既知のMの滑らかな点π_M*を含む。点型核束の代表Π_ptには、Π_pt+tΔという実Poisson一次族があり、t=1で正確にπ_M*+π_M1へ入る。端点の全Jacobi／M実族の微分が65／19で相補的なので唯一の通過成分がMであり、既約一次族の全体、続いて既約核束の全体がMへ帰属する。Π_pt自身もJ65で、帰属を証明した後に滑らかさを得る。単なる端点の所属と閉性だけではこの結論は出ない。
 
-再現は `check_product_puremixed_parabolic.py`。全48係数同値、全4正常核、rank落ちのイデアル、普遍Jacobi、既存族との等号、65／19の証明書を含む。各正常形の全係数と零枝は原稿に置く。したがって残るmixed6支持は両側とも非Lieかつ括弧像sl3全体に限られる。両側非Borelのmixed5、mixed7、mixed8全層、P0全体の尽性は未完である。
+再現は `check_product_puremixed_parabolic.py`。全48係数同値、全4正常核、rank落ちのイデアル、普遍Jacobi、既存族との等号、65／19の証明書を含む。各正常形の全係数と零枝は原稿に置く。したがって残るmixed6支持は両側とも非Lieかつ括弧像sl3全体に限られる。このmixed6残余、mixed7、mixed8全層、P0全体の尽性は未完である。
