@@ -1,0 +1,226 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.56. 三角形境界の上三角正則冪零束。
+
+\subsection{上三角化可能な正則冪零境界束の全帰属}
+\label{sec:product-triangle-regular-triangular}
+
+式\eqref{eq:product-triangle-UV}において
+\[
+ (M_0,M_1,M_2,M_3,M_4,M_5,M_6,M_7)
+   =(A_0,H,P,Q,R,S,K,L)
+\]
+と書く。ここでは第二純粋式の十係数と残りの全混合係数を保持し、
+$\langle P,R\rangle$ が二次元で正則冪零元を含み、
+同時上三角化可能な二型を尽くす。
+$D=\operatorname{diag}(1,0,-1)$、$N=E_{01}+E_{12}$、$F=E_{02}$ と置く。
+
+\begin{lemma}[正則束の固定旗と順序付き係数]
+\label{lem:product-triangle-regular-flag-boundary}
+$\langle P,R\rangle$ が $\langle E_{01},E_{12}\rangle$ または
+$\langle N,F\rangle$ であるとする。
+境界の平坦性方程式は $Q,L$ が狭義上三角、$H$ が対角成分 $D$ を持つ
+上三角行列であることを強制する。さらに次が成り立つ。
+\begin{enumerate}
+ \item $P=\alpha E_{01}+\beta E_{12}$、
+ $R=\gamma E_{01}+\delta E_{12}$、
+ $\Delta=\alpha\delta-\beta\gamma\ne0$ なら、
+ \begin{equation}\label{eq:product-triangle-chain-boundary}
+ Q=uP+qF,\quad L=wR+\ell F,\quad
+ H=D+wP+uR+zF.
+ \end{equation}
+ 二つの三次式 $T_2=T_4=0$ は $\beta\delta=0$ を含意する。
+ \item $P=\alpha N+\beta F$、$R=\gamma N+\delta F$、$\Delta\ne0$ なら
+ $\alpha\gamma=0$ である。実際のsource座標変換とtarget共役により
+ $P=F,R=N$ にでき、この表示では
+ \begin{equation}\label{eq:product-triangle-central-boundary}
+ Q=(q-1)E_{01}+qE_{12}+uF,\quad
+ H=D+xN+zF,\quad L=wN+\ell F.
+ \end{equation}
+\end{enumerate}
+ここでsource座標変換は三角形を保つものであり、境界束の抽象的な
+$\mathrm{GL}_2$ 基底変更をsource変換と同一視していない。
+\end{lemma}
+
+\begin{proof}
+一般の $t\ne0$ では $P+tR$ は正則冪零で、
+$\ker(P+tR)\subset\ker(P+tR)^2$ は標準の固定旗である。
+$[H+t^{-1}Q+tL,P+tR]=P+tR$ より grading 行列はこの旗を保ち、
+三つの対角成分は $1,0,-1$ となる。
+$t$ に関する恒等式から $H,Q,L$ の主張を得る。
+第一の場合、残る四つの境界交換子方程式を $E_{02}$ 成分で解けば
+式\eqref{eq:product-triangle-chain-boundary}となる。
+$h_{cd}$ を $B$ の $cd$ 係数とすると、$T_2,T_4$ の $d^2$ 係数はそれぞれ
+\[
+ \beta(h_{cd}-2(A_0)_{00}-(A_0)_{11}),\qquad
+ \delta(h_{cd}-2(A_0)_{00}-(A_0)_{11}+2)
+\]
+であり、両方が非零なら矛盾する。
+
+第二の場合、grading 行列の $(0,1)$ 成分と $(1,2)$ 成分の差は
+\[
+ -\frac{\beta+t\delta}{\alpha+t\gamma}
+\]
+である。一方この差は $t^{-1},1,t$ の線型結合なので、
+$\alpha\gamma\ne0$ なら $t=-\alpha/\gamma\in\CC^*$ における極が矛盾する。
+分子はそこで $-\Delta/\gamma\ne0$ である。
+sourceの置換 $(a,b)\mapsto(a/b,1/b)$ と双ベクトル全体の符号変更は
+$A=ab$ を保ち、順序対を $(P,R)\mapsto(-R,-P)$ と変える。
+従って $P$ を $F$ の非零倍にできる。
+対角target共役、$\exp(vE_{01})$ による共役とsourceの対角変換で
+$P=F,R=N$ にする。
+この共役は $N\mapsto N+vF,F\mapsto F$ なので、$R$ の $F$ 係数も除ける。
+四つの境界方程式を解けば式\eqref{eq:product-triangle-central-boundary}を得る。
+\end{proof}
+
+\begin{theorem}[非可換上三角正則束は別のPoisson境界を持つ]
+\label{thm:product-triangle-noncommuting-regular-pencil}
+$\langle P,R\rangle$ が $\langle E_{01},E_{12}\rangle$ に共役なら、
+第一三角形の別の境界直線の逆像がPoisson因子となる。
+従ってこの条件を満たす全閉点は認定済み成分に属する。
+\end{theorem}
+
+\begin{proof}
+補題より $\beta\delta=0$ であり、必要なら実際のsourceの境界置換を行って
+$\beta=0$ とする。$\Delta\ne0$ より $\alpha\delta\ne0$ なので、
+targetの対角共役だけで $P=E_{01},R=tE_{01}+E_{12}$ とできる。
+$t=0$ も含め、以下の比較で $t$ による除算はしない。
+式\eqref{eq:product-triangle-chain-boundary}のもとで $T_2=T_4=0$ を
+全十係数について比較すると $q=0$ となり、残る表示は
+\begin{equation}\label{eq:product-triangle-chain-pure-linear}
+\begin{split}
+ A_0&=\begin{pmatrix}
+ h+4/3&2w-ut+2n&z+m\\
+ -2r&-h-2/3&-u-k\\
+ 0&0&-2/3
+ \end{pmatrix},\\
+ B&=rd+kd^2+jd^3+hcd+mcd^2+nc^2d+\frac t3c^3.
+\end{split}
+\end{equation}
+これは全線型解である。$F_{10}=F_{11}=0$ の $(2,1),(1,0),(2,2)$ 成分等から
+$r=0$、$S$ は上三角となり、
+\[
+ S_{00}=(h+7/3)u+k/3,\quad
+ S_{11}=-(h+2/3)u+k/3,\quad S_{12}=-u(k+u)
+\]
+を得る。境界束 $\langle Q,S\rangle$ の冪零性により $S$ の対角成分は零なので
+\[
+ (2h+3)u=0,\qquad k=(h-1)u.
+\]
+$F_{20}=[Q,K]+[S,A_0]-S$ の $(1,2)$ 成分は
+$-h(h-1)u^2$ である。$u\ne0$ なら $h=-3/2$ となり、これは
+$-15u^2/4\ne0$ という矛盾を与える。従って $u=k=0$、特に $Q=0$ である。
+さらに $S=sE_{01}+yF$ と書け、$F_{20}=0$ は
+\[
+ (2h+3)s=0,\qquad (h+3)y=0
+\]
+を与える。$T_5=0$ の $c^2d,cd^2$ 係数は
+$(2h+1)s,(2h+1)y$ なので $s=y=0$ である。
+従って $Q=S=0$ となり、$b=0$ の逆像がPoisson因子である。
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}を適用する。
+\end{proof}
+
+\begin{theorem}[可換正則束の例外族と二次曲線への帰属]
+\label{thm:product-triangle-commuting-regular-pencil}
+$\langle P,R\rangle$ が $\langle N,F\rangle$ に共役する全閉点は、
+第一三角形のPoisson境界を持つか、実際のsource変換・target共役と
+双ベクトル全体の非零スカラー倍の後、
+次の三パラメータ族に属する。
+\begin{equation}\label{eq:product-triangle-central-conic-family}
+\begin{split}
+ P&=F,\qquad R=N,\qquad Q=-E_{01}+uF,\\
+ A_0&=\operatorname{diag}(0,1,-1)+uE_{01}-2uE_{12}
+               +\frac{z-3u^2}{2}F,\\
+ H&=D-uN+zF,\qquad S=-\ell F,\\
+ K&=2\ell(E_{12}+uF),\qquad L=\ell F,\\
+ B&=d\left(ud+\left(\ell+\frac{u(u^2+z)}2\right)d^2
+       -c-\frac{3u^2+z}{2}cd+uc^2\right).
+\end{split}
+\end{equation}
+全ての $u,z,\ell\in\CC$ でこれはPoisson構造を定める。
+$\ell\ne0$ なら第二純粋式は滑らかな二次曲線とそれに二点で交わる直線の積であり、
+$\ell=0$ なら $K=L=0$ である。
+従って本定理の全閉点は認定済み成分に属する。
+\end{theorem}
+
+\begin{proof}
+補題により $P=F,R=N$ として式\eqref{eq:product-triangle-central-boundary}を用いる。
+$T_2=T_4=0$ の全線型解は
+\begin{equation}\label{eq:product-triangle-central-pure-linear}
+\begin{split}
+ A_0&=\begin{pmatrix}
+ h+1&2n-u&z+m+w\\
+ -2r&-h&-u-k\\
+ 0&0&-1
+ \end{pmatrix},\\
+ B&=rd+kd^2+jd^3+hcd+mcd^2+nc^2d.
+\end{split}
+\end{equation}
+$F_{10}=F_{11}=F_{12}=0$ は $r=0$ と $S,K$ の上三角性を含意し、
+さらに
+\[
+ (h+1)(q-1)=0,\qquad (h-2)q=0
+\]
+を与える。従って $(q,h)=(0,-1),(1,2)$ の二場合だけである。
+$S,K$ は各境界束に属する冪零行列なので対角成分は零である。
+残る線型比較は、両場合で
+\[
+ w=0,\quad x=-u,\quad k=n=-hu,
+\]
+および
+\begin{equation}\label{eq:product-triangle-central-SK}
+\begin{split}
+ S&=(s-2m+3hu^2+hz)E_{01}+sE_{12}+yF,\\
+ K&=(v+(h-1)\ell)E_{01}+vE_{12}+fF
+\end{split}
+\end{equation}
+を与える。これらの消去では非定数パラメータによる除算はしていない。
+
+$(q,h)=(1,2)$ の場合、$F_{21}$ の $(1,2),(0,1),(0,2)$ 成分は順に
+\[
+ 3v,\qquad -3(\ell+v),\qquad 2\ell u+6uv-f
+\]
+である。従って $v=\ell=f=0$、すなわち $K=L=0$ であり、
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}に帰属する。
+
+$(q,h)=(0,-1)$ の場合、$F_{20}$ の $(1,2)$ 成分と $T_0$ の $cd^2$ 係数から
+\[
+ s=0,\qquad 2m+3u^2+z=0
+\]
+を得る。次に $F_{20}$ の $(0,2)$ 成分と $F_{21}$ の $(0,1),(0,2)$ 成分は
+\[
+ v+2y=0,\qquad v=2\ell,\qquad f=2\ell u
+\]
+を強制し、$T_0$ の $d^3$ 係数から
+\[
+ j=\ell+\frac{u(u^2+z)}2
+\]
+を得る。これは式\eqref{eq:product-triangle-central-conic-family}である。
+逆にこの表示を十個の行列方程式と八個の三次式方程式に代入すれば全て零となる。
+
+第二純粋式を斉次化して $y_2Q_2(y_0,y_1,y_2)$ と書くと、
+二次形式 $Q_2$ の対称行列は
+\[
+ \begin{pmatrix}
+ 0&-1/2&u/2\\
+ -1/2&u&-(3u^2+z)/4\\
+ u/2&-(3u^2+z)/4&\ell+u(u^2+z)/2
+ \end{pmatrix}
+\]
+で、その行列式は $-\ell/4$ である。
+$y_2=0$ 上の制限は $y_1(uy_1-y_0)$ なので二つの交点は常に相異なる。
+$\ell\ne0$ では定理\ref{thm:product-conic-line-pure-exhaustive}を適用でき、
+$\ell=0$ では第一三角形の無限遠境界がPoisson因子である。
+\end{proof}
+
+\begin{corollary}[上三角正則二次元束の全帰属]
+\label{cor:product-triangle-triangular-regular-exhaustive}
+一方の純粋式が三角形で、その境界束の一つが二次元、同時上三角化可能、かつ
+正則冪零元を含むなら、そのPoisson構造は認定済み成分の和に属する。
+\end{corollary}
+
+\paragraph{検算範囲.}
+\nolinkurl{computations/check_product_triangle_regular_triangular.py} は既存の全係数
+Jacobi系・Lie微分・外積を再利用し、二つの線型消去、分岐に使った係数恒等式、
+例外三パラメータ族の全Jacobi式と二次形式の行列式を有理数上で確認する。
+境界束の幾何学的な正常化と既知成分への帰属は上の証明による。
+係数概型の被約性や形式証明器による検証は主張しない。

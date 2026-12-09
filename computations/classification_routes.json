@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "v0.55",
-  "date": "2026-12-09",
+  "version": "v0.56",
+  "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
     "exhausted": "条件を満たす全閉点の認定済み成分への帰属が証明済み。概型構造の完了を意味しない。",
@@ -32,7 +32,8 @@
         "integral_pure",
         "conic_line",
         "double_line",
-        "triangle_poisson_boundary"
+        "triangle_poisson_boundary",
+        "triangle_regular_boundary"
       ],
       "groups": [
         "components"
@@ -42,7 +43,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "三角形の三境界全てが非対数的な全入力を最優先とし、P0・共点三直線・三重直線の残部を保持する。"
+      "next_step": "三つの非零境界束が全て平方零である三角形の残部を最優先とし、P0・共点三直線・三重直線の残部を保持する。"
     },
     {
       "id": "rank_two",
@@ -186,11 +187,52 @@
       }
     },
     {
+      "id": "triangle_regular_boundary",
+      "title": "三角形で正則冪零元を含む境界束",
+      "condition": "一方pureが三角形で、三境界の少なくとも一つの行列束が正則冪零元を含む。一次元型も二次元型も含む。",
+      "status": "exhausted",
+      "conclusion": "四つの正則束型を全係数で尽くし、全閉点が認定済み成分に属する。他の境界・第二pure・一般Poisson階数に追加仮定なし。非三角化型は実際に存在し、その全一パラメーター族をab+εの実Poisson pencilで帰属。新成分数や係数概型の被約性は主張しない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_regular_reduction.tex",
+          "label": "thm:product-triangle-regular-boundary-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_triangle_regular_line.tex",
+          "label": "thm:product-triangle-regular-line-exclusion"
+        },
+        {
+          "path": "papers/sections/product_triangle_regular_triangular.tex",
+          "label": "cor:product-triangle-triangular-regular-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_triangle_regular_nontriangular.tex",
+          "label": "thm:product-triangle-nontriangular-boundary-exhaustive"
+        }
+      ],
+      "depends_on": [
+        "triangle_poisson_boundary",
+        "conic_line"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_regular_line.py",
+        "computations/check_product_triangle_regular_triangular.py",
+        "computations/check_product_triangle_regular_nontriangular.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
       "id": "triangle_three_nonlog",
       "title": "三角形の三境界全てが非対数的な入力",
       "condition": "A=ab、U=aA0+P+bR+a²K+abL、V=bH+Q+aS+abK+b²Lで、(P,R),(Q,S),(K,L)がそれぞれ(0,0)と異なる。全64混合＋10第二pure係数。",
-      "status": "open",
-      "conclusion": "十行列・八三次式がPoisson条件と必要十分。三境界束の全元は冪零。一次元2型・二次元5型の空間への還元はあるが、順序付き係数と全相対係数を保った全解・全帰属は未完。",
+      "status": "partial",
+      "conclusion": "十行列・八三次式がPoisson条件と必要十分。正則元を含む境界束があれば全帰属。残り得る点は三束が非零かつ全元平方零で、共通像・共通核・比例型に限る。六つの隣接行列対の相互積零は必要条件であり、全帰属は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_triangle_pure_reduction.tex",
@@ -203,9 +245,23 @@
         {
           "path": "papers/sections/product_triangle_pure_reduction.tex",
           "label": "rem:product-triangle-pencil-coefficients"
+        },
+        {
+          "path": "papers/sections/product_triangle_regular_reduction.tex",
+          "label": "cor:product-triangle-minimal-boundary-reduction"
+        },
+        {
+          "path": "papers/sections/product_triangle_regular_reduction.tex",
+          "label": "lem:product-triangle-minimal-hexagon"
+        },
+        {
+          "path": "papers/sections/product_triangle_regular_reduction.tex",
+          "label": "rem:product-triangle-three-common-images"
         }
       ],
-      "depends_on": [],
+      "depends_on": [
+        "triangle_regular_boundary"
+      ],
       "groups": [
         "triangle"
       ],
@@ -216,7 +272,7 @@
         "path": "notes/product_line_boundaries.md",
         "anchor": "triangle-next"
       },
-      "next_step": "正則冪零を含む境界束から始め、一次元正則型と二次元の鎖型・可換正則型・非三角化型で順序付き係数を残し、全方程式へ代入する。K=L=0の可換性を全系へ流用しない。"
+      "next_step": "三つの二次元共通像束の像が独立な開配置を六つの非零係数で正常化し、A0,Hと全Bを解く。双対共通核型、像の従属、共通像・核の混在、比例束、零端点を保持する。RS=SR=0は仮定しない。"
     },
     {
       "id": "pure_zero",

@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-09 / v0.54。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.56。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -22,6 +22,8 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 ## 四次元積の一次資料と適用範囲
 
 Pym, *Constructions and classifications of projective Poisson varieties*, Lett. Math. Phys.108(2018),573–632、[出版社一次本文](https://link.springer.com/article/10.1007/s11005-017-0984-5)、DOI10.1007/s11005-017-0984-5、Proposition2.2・§2.2・Figure2を確認した。2026-12-09には[arXiv一次本文](https://arxiv.org/pdf/1701.08852)の同命題とFigure2を再照合した。平面Poisson構造と三次曲線の対応、古典的な九つの曲線型は既知の背景である。本稿の二重直線＋別線の尽性と、三角形でPoisson境界直線を持つ全構造の帰属は、P²×P²の混合係数と他方の全pureを含む補完の帰属であり、この曲線型の分類から直接従うものではない。Z_x/y^(△,5)の混合階数5・滑らかな16次元開軌道成分の先行性も未確認である。共鳴値−3,3/2,2の六成分と一般局所環の先行性は未確認。検索で直接一致する結果が見つからないことを新規性の証明としない。
+
+Losik–Michor–Popov, *On polarizations in invariant theory*, J. Algebra 301 (2006), 406–424、DOI [10.1016/j.jalgebra.2005.07.008](https://doi.org/10.1016/j.jalgebra.2005.07.008)、[著者の一次PDF](https://www.mat.univie.ac.at/~michor/polariz.pdf)のTheorem 3.16の証明・式(49)（pp.422–423）とCorollary 3.17（p.424）を2026-12-10に確認した。式(49)は本稿と同じ `〈E01+E12,E10−E21〉` を掲載し、全元の冪零性と非三角化可能性を示す。従ってこの行列束の存在は既知である。本稿の追加部分は、三角形境界としてこの束を持つ全64混合＋10第二pure系の補完を尽くし、実Poisson pencilで既認定成分の和へ帰属させることにある。一次元正則束と二つの三角化可能正則束の全補完も含め、このPoisson帰属定理の文献上の先行性は未確認である。書誌キーは `LosikMichorPopov2006`。
 
 局所格子の入力はCompoint–Corel, *Stable flags, trivializations and regular connections*, Pacific J. Math.263(2)(2013),283–352、DOI10.2140/pjm.2013.263.283。[出版社PDF](https://msp.org/pjm/2013/263-2/pjm-v263-n2-p.pdf)の§4.2、Proposition52・Lemma54（pp.332–333）を確認した。対数格子と留数安定旗の対応、半単純部分と冪零部分それぞれへの安定性は既知入力である。本稿は必要な冪単対数の延長を有限商上のJordan分解から直接証明し、CとLのmeridianがT,T⁻²であることからP²上の一定中心化環へ還元する。そのPoisson分類への適用と全帰属は別の論証であり、新規性の網羅的確認は未了である。
 

@@ -1,4 +1,4 @@
-% 2026-12-09 / v0.55. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-10 / v0.56. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月9日 \quad v0.55（研究草稿）}
+\date{2026年12月10日 \quad v0.56（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -51,7 +51,11 @@
 全階数二構造と、少なくとも一方の純粋零曲線が被約既約三次、
 滑らかな二次曲線と直線の和、または二重直線と別線の和である全構造を認定済み成分へ帰属させる。
 三角形では少なくとも一本の境界直線の逆像がPoisson因子となる全構造を帰属させる。
-両側交差係数が非零なら可換な最小冪零対に限られ、全係数の有限正常形を得る。
+その境界を無限遠に選んだアフィン表示では、両側交差係数が非零なら
+可換な最小冪零対に限られ、全係数の有限正常形を得る。
+さらに、境界束の一つが正則冪零元を含む場合を全て帰属させる。
+順序付きの全係数を保った四型の解析と、非三角化型の実Poisson pencilを用いる。
+未帰属の三角形入力があれば、三境界束は全て非零かつ全元が平方零である。
 一方の純粋係数が零で他方が三角形となる十六次元の六成分を構成し、
 そのうち混合階数五の交換対は群と尺度の開軌道を持つ。
 二重直線の零境界では、最高次係数と第二純粋係数を全て保持して全閉点を帰属させる。
@@ -162,6 +166,19 @@ $\mathcal Z_{x,y}^{\triangle,5}$ を与える
 （定理\ref{thm:product-triangle-zero-pure-five-components}）。
 共通像型の例外軸には第一純粋係数を $ab-\varepsilon t$ とする実Poisson pencilがあり、
 全特殊値を含め二次曲線型の既証尽性へ帰着する。
+
+三角形の境界束が正則冪零元を含む場合は、
+定理\ref{thm:product-triangle-regular-boundary-exhaustive}で全閉点を帰属させる。
+一次元正則型、二つの三角化可能な二次元型、非三角化型を尽くし、
+他方の全純粋係数と最高次混合係数を制限しない。
+非三角化型の全三角形族には、第一純粋式を $ab+\epsilon$ とする
+実Poisson pencil \eqref{eq:product-triangle-nontriangular-conic-pencil}がある。
+従って未帰属点では三つの非零境界束の全元が平方零であり、
+六つの隣接境界行列の相互積が零となる
+（系\ref{cor:product-triangle-minimal-boundary-reduction}、
+補題\ref{lem:product-triangle-minimal-hexagon}）。
+これは残部を狭める定理であり、平方零境界全体の帰属を意味しない。
+
 二重直線では正則冪零正常化、最小共通核・共通像入力の全補完、
 および最高次係数を含む零境界の全閉点を帰属させる
 （定理\ref{thm:product-doubleline-zero-boundary-exhaustive}）。
@@ -539,15 +556,19 @@ $\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾
 
 三角形では、少なくとも一本の境界直線の逆像がPoisson因子である全構造を
 系\ref{cor:product-triangle-poisson-boundary-exhaustive}で帰属させた。
+さらに、定理\ref{thm:product-triangle-regular-boundary-exhaustive}により、
+正則冪零元を含む境界束を持つ全入力も帰属した。
 残る入力は $A=ab$、
 \[
  U=aA_0+P+bR+a^2K+abL,\qquad
  V=bH+Q+aS+abK+b^2L
 \]
-であり、順序付き境界束 $(P,R),(Q,S),(K,L)$ は全て非零である。
-定理\ref{thm:product-triangle-pure-finite-reduction}の全十行列・八純粋三次式を保ち、
-各冪零束をsourceの実射影変換によるものだけで同一視する。
-$K=L=0$ で証明した交差対の相互積零性をこの全系へは流用しない。
+であり、順序付き境界束 $(P,R),(Q,S),(K,L)$ は全て非零で、全元が平方零である。
+共通像・共通核・比例最小型を、零端点と従属する像の配置も含めて扱う。
+補題\ref{lem:product-triangle-minimal-hexagon}の六つの隣接対の相互零積を用い、
+定理\ref{thm:product-triangle-pure-finite-reduction}の全十行列・八純粋三次式を保つ。
+各境界束の順序付き係数と、実際のsource射影変換・target共役を区別する。
+$K=L=0$ で証明した非隣接交差対 $RS=SR=0$ はこの全系へ流用しない。
 共点三直線と三重直線についても、既認定の成分を持つことと
 その純粋型全体の尽性を区別する。
 既約純粋三次の次数三以下というゲージ上界は、

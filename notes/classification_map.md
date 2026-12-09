@@ -1,6 +1,6 @@
 # 分類範囲と証明を選ぶ地図
 
-2026-12-09 / v0.55。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
+2026-12-10 / v0.56。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
 
 <a id="coverage"></a>
 
@@ -15,14 +15,15 @@
 | 一方pureが滑らかな二次曲線＋直線 | 割線・接線、全モノドロミーと全水平残余を全帰属 | [二次曲線型の総括](../papers/sections/product_conic_exhaustiveness.tex)、`thm:product-conic-line-pure-exhaustive` |
 | 一方pureが二重直線＋別線 | 全境界・全最高次係数・全第二pureを全帰属 | [二重直線型の総括](../papers/sections/product_doubleline_exhaustiveness.tex)、`thm:product-doubleline-pure-exhaustive` |
 | 一方pureが三角形で、少なくとも一辺の逆像がPoisson因子 | 全帰属。因子交換・全零係数・全P,Qを含む | [三角形の全アフィン帰属](../papers/sections/product_triangle_cross_membership.tex)、`cor:product-triangle-poisson-boundary-exhaustive` |
+| 一方pureが三角形で、少なくとも一束が正則冪零元を含む | 一次元正則型と二次元三型の全帰属。最高次係数・他方pureに仮定なし | [正則境界の総括](../papers/sections/product_triangle_regular_reduction.tex)、`thm:product-triangle-regular-boundary-exhaustive` |
 | 両pureが零 | 部分的に帰属。固定部分概型P0は少なくとも4成分、全体は未完 | [純混合支持](product_pure_zero.md#general-support) |
 | 相異なる共点三直線、または三重直線 | 既知成分と指定族はあるが、純粋型全体の尽性は未完 | [残る境界入力](product_line_boundaries.md#doubleline-next) |
 
-初めの四つの尽性を合わせた `cor:product-remaining-pure-four-types` により、未帰属点の各pureは零・三角形・相異なる共点三直線・三重直線の四型に限る。三角形のPoisson境界定理が、この残部をさらに狭める。これは新成分が各型に存在するという主張ではない。106成分の相異性と一般局所環は[成分表](../papers/sections/product_component_catalogue.tex)に集約する。
+初めの四つの尽性を合わせた `cor:product-remaining-pure-four-types` により、未帰属点の各pureは零・三角形・相異なる共点三直線・三重直線の四型に限る。三角形のPoisson境界定理と正則境界定理が、この残部をさらに狭める。これは新成分が各型に存在するという主張ではない。106成分の相異性と一般局所環は[成分表](../papers/sections/product_component_catalogue.tex)に集約する。
 
 ### 残る四型の組合せ
 
-`未完` は型全体の帰属が未証明であること、`△条件付き` は三角形因子の少なくとも一辺がPoisson境界なら帰属済みであることを表す。どのセルでも一般Poisson階数2以下は既に帰属している。
+`未完` は型全体の帰属が未証明であること、`△条件付き` は三角形因子の少なくとも一辺がPoisson境界、または少なくとも一束が正則冪零元を含めば帰属済みであることを表す。どのセルでも一般Poisson階数2以下は既に帰属している。
 
 | 第一pure ＼ 第二pure | 零 | 三角形 | 共点三直線 | 三重直線 |
 |---|---|---|---|---|
@@ -31,7 +32,7 @@
 | 共点三直線 | 未完 | △条件付き | 未完 | 未完 |
 | 三重直線 | 未完 | △条件付き | 未完 | 未完 |
 
-両pureが三角形なら、いずれかの因子で一本でもPoisson境界があれば帰属する。残り得る点では両因子の全境界が非対数的でなければならない。この表は層の既約性や新成分数を予測するものではない。
+両pureが三角形なら、いずれかの因子で一本でもPoisson境界があれば帰属する。残り得る点では両因子の全境界が非対数的であり、全境界束の全元が平方零でなければならない。この表は層の既約性や新成分数を予測するものではない。
 
 <a id="triangle-input"></a>
 
@@ -56,13 +57,13 @@ V=bH+Q+aS+abK+b^2L
 
 必要十分式は[全係数還元](../papers/sections/product_triangle_pure_reduction.tex)の `eq:product-triangle-flat-ten` と `eq:product-triangle-cubic-eight`。三つの境界束の全元が冪零であることは必要条件であり、これだけでJacobi条件は尽くされない。
 
-正則冪零を含む束から始める場合、一次元の正則型と、二次元の
+正則冪零を含む四つの境界型は[全帰属定理](../papers/sections/product_triangle_regular_reduction.tex)で尽くした。現在の残部では、全六行列が平方零であり、
+
 \[
-\langle E_{01},E_{12}\rangle,\quad
-\langle E_{01}+E_{12},E_{02}\rangle,\quad
-\langle E_{01}+E_{12},E_{10}-E_{21}\rangle
+PR=RP=QS=SQ=KL=LK=PQ=QP=SK=KS=LR=RL=0
 \]
-を扱う。一次元なら二係数、二次元なら四係数と可逆条件を保つ。残る最小冪零の共通像・共通核・比例型も落とさない。束を張る空間の基底変更と、sourceの許された射影変換は同じではない。
+
+が必要となる。各束は一次元最小冪零型、二次元共通像型、二次元共通核型に限られる。この必要条件を全Poisson条件と取り違えない。最初は三つの二次元共通像束の像が独立な開配置を、六つの非零係数を残して解く。双対共通核型、像の従属、像・核の混在、比例束、零端点を別途保持する。束を張る空間の抽象GL2基底変更と、sourceの許された射影変換は同じではない。
 
 `K=L=0` の全アフィン切片は帰属済みなので再探索しない。その切片での `RS=SR=0` を全系へ流用もしない。全系のgrading式には `[Q,K]`、`[L,P]` が加わる。具体的な変数・再利用できるpencilは[境界ノート](product_line_boundaries.md#triangle-next)を参照する。
 

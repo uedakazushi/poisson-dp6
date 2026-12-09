@@ -1,0 +1,164 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.56. 一次元正則境界束の全係数排除。
+
+\subsection{一次元正則境界束は別のPoisson境界を持つ}
+\label{sec:product-triangle-regular-line}
+
+三角形の境界束が正則冪零元を含んでも、その二係数が独立とは限らない。
+ここではこの一次元型を、他の二境界および第二純粋成分の係数を制限せずに扱う。
+以下の帰結は閉点についての主張であり、対応する係数概型の非被約構造の消滅は主張しない。
+
+\begin{theorem}[一次元正則境界束の帰属]
+\label{thm:product-triangle-regular-line-exclusion}
+第一純粋成分が三角形である大域Poisson構造について、
+三境界の一つの行列束が一次元で、その非零元が正則冪零であるとする。
+このとき、別の境界直線の逆像がPoisson因子となる。
+従って、この入力の全閉点は
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}の認定済み成分の和に属する。
+特に、三境界すべてが非対数的な場合には一次元正則境界束は現れない。
+\end{theorem}
+
+\begin{proof}
+第一純粋成分を $ab$ とし、式\eqref{eq:product-triangle-UV}の行列を
+\[
+ (M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)
+\]
+と書く。実際の三角形の頂点置換と第二因子の共役により、指定した境界を $a=0$ とし、
+\[
+ P=pN,\qquad R=rN,\qquad N=E_{01}+E_{12},\qquad (p,r)\ne(0,0)
+\]
+とできる。他の行列と第二純粋成分 $B$ は全て保持する。
+境界恒等式\eqref{eq:product-triangle-boundary-pencils}は
+\[
+ (p+rt)\bigl([H+t^{-1}Q+tL,N]-N\bigr)=0
+\]
+を与える。非零多項式 $p+rt$ を消去して係数比較すると
+\[
+ [H,N]=N,\qquad [Q,N]=[L,N]=0
+\]
+を得る。
+$D=\operatorname{diag}(1,0,-1)$ と置くと、$N$ の $\mathfrak{sl}_3$ 内の中心化代数は
+$\langle N,N^2\rangle$ であるから
+\[
+ H=D+hN+h_2N^2,\quad Q=qN+q_2N^2,\quad L=\ell N+\ell_2N^2.
+\]
+$\exp(hN+\frac12h_2N^2)$ による第二因子の共役で $H=D$ とでき、
+この共役は $N,Q,L$ を固定する。
+
+\paragraph{順序付き二係数の端点への制限.}
+式\eqref{eq:product-triangle-cubic-eight}の $rT_2-pT_4=0$ は
+\[
+ (r^2Q+p^2L-prD)\wedge N=0
+\]
+となる。ここで行列の外積は対応する射影ベクトル場の外積を表す。
+直接計算により
+\[
+ N^2\wedge N=d^3,\qquad D\wedge N=d(2d-c^2)
+\]
+であるから
+\begin{equation}
+ \label{eq:product-triangle-regular-line-endpoints}
+ pr=0,\qquad r^2q_2+p^2\ell_2=0.
+\end{equation}
+これは束の抽象的基底変更ではなく、Poisson方程式による制約である。
+
+$p=0,r\ne0$ の場合には、実際の頂点置換
+\[
+ [x_0:x_1:x_2]\longmapsto[x_2:x_1:x_0],\qquad
+ (a,b)\longmapsto(u,v)=(a/b,1/b)
+\]
+を使い、双ベクトル全体を $-1$ 倍する。
+第一純粋成分は再び $uv$ となり、$u=0$ 上の第一混合行列は
+$-vP-R$ である。従って順序付き境界対は $(P,R)\mapsto(-R,-P)$ となる。
+その後の $a\mapsto a/p$ によって非零の第一係数を $N$ にできる。
+必要なら上記の中心化共役を再び施し、以下では
+\begin{equation}
+ \label{eq:product-triangle-regular-line-normalized}
+ P=N,\qquad R=0,\qquad H=D,\qquad
+ Q=qN+q_2N^2,\qquad L=\ell N
+\end{equation}
+とする。最後の式は\eqref{eq:product-triangle-regular-line-endpoints}による。
+
+\paragraph{無限遠境界の第二係数.}
+$T_2=0$ は $\mathcal L_NB=A_0\wedge N$ であり、$T_7=0$ と合わせると
+\[
+ \ell(A_0+D)\wedge N=0
+\]
+を得る。
+写像 $C\mapsto X_C\wedge X_N$ の $\mathfrak{sl}_3$ 上の核は $\langle N\rangle$ である。
+これは $X_N=(d-c^2)\partial_c-cd\partial_d$ に対する係数比較で分かる。
+従って $\ell\ne0$ なら $A_0=-D+zN$ である。
+ところが $F_{12}=0$ は
+\[
+ [D,\ell N]+[\ell N,A_0]+\ell N=3\ell N=0
+\]
+となり矛盾する。よって $L=0$ である。
+
+\paragraph{無限遠境界の第一係数.}
+残る $K$ を消すために、全方程式のうち
+\begin{equation}
+ \label{eq:product-triangle-regular-line-linear}
+ [D,A_0]+[K,N]=0,\qquad
+ \mathcal L_DB+N\wedge K=0,\qquad
+ \mathcal L_NB-A_0\wedge N=0
+\end{equation}
+を用いる。これらは $F_{11},T_1,T_2$ であり、$A_0,K$ の各八係数と
+$B$ の十係数に対する線型方程式である。
+十個の三次単項式で係数比較すると、全解は八個の任意のスカラー
+$x,y,z,u,v,w,t,k$ によって
+\begin{equation}
+ \label{eq:product-triangle-regular-line-eight}
+ \begin{gathered}
+ A_0=\begin{pmatrix}z+t&x+w&u\\-v&-z-2t&-w\\0&v&t\end{pmatrix},\qquad
+ K=\begin{pmatrix}-(2x+w)/3&-2u+k&-3y\\
+                   0&(x+2w)/3&k\\v&0&(x-w)/3\end{pmatrix},\\
+ B=xd^2+yd^3+zcd+ucd^2+v(c^2-d)+wc^2d+tc^3
+ \end{gathered}
+\end{equation}
+と書ける。この表示には $B$ の係数を先に零と置く操作はない。
+
+さらに
+\[
+ F=[D,K]+[K,A_0]+K,\qquad
+ T=\mathcal L_{A_0}B+2N\wedge K,\qquad
+ T'=\mathcal L_KB+A_0\wedge K
+\]
+と置く。これらはそれぞれ $F_{21},T_0,T_6$ である。
+$[c^id^j]T$ を単項式の係数と書くと
+\[
+ [c]T=-3v^2
+\]
+であり、閉点では $v=0$ である。この代入後に
+\[
+ (F)_{00}=-(2x+w)/3,\qquad (F)_{11}=(x+2w)/3
+\]
+となる。ここだけの添字は行列の行・列であり、従って $x=w=0$ である。
+続いて $[cd^2]T=4u$ から $u=0$ を得る。
+これら四変数を零とした後は
+\[
+ (F)_{12}=k(z+3t+2),\qquad [c^2d]T'=2k(z+3t)
+\]
+であり、その差から $k=0$ となる。
+残る係数は
+\[
+ (F)_{02}=3y(z-3),\qquad [d^3]T=3y(t+2),\qquad
+ [c^3]T=-3t(z+2t).
+\]
+$y\ne0$ なら最初の二式から $z=3,t=-2$ となり、第三の係数は $-6$ である。
+これは矛盾なので $y=0$ である。従って
+\[
+ K=0,\qquad A_0=\operatorname{diag}(z+t,-z-2t,t),\qquad
+ B=zcd+tc^3,\qquad t(z+2t)=0.
+\]
+この導出で $Q,S$ に追加の仮定を課していない。
+結局 $K=L=0$ であり、無限遠の境界直線の逆像はPoisson因子である。
+指定した $a=0$ の境界束は非零だから、得られた境界は別のものである。
+最後の成分帰属は系\ref{cor:product-triangle-poisson-boundary-exhaustive}による。
+\end{proof}
+
+\paragraph{検証範囲.}
+\nolinkurl{computations/check_product_triangle_regular_line.py} は、中心化代数とgrading、
+順序付き係数の制約、実際の頂点置換、外積写像の核、全26係数の線型方程式の解空間、
+および上で使った消去係数を有理数上で検算する。
+非被約係数概型の還元や新しい既約成分の認定は行わない。
+本定理は全三境界非対数型の候補を減らすものであり、既認定成分数を変更しない。

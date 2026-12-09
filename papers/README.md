@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-09 / v0.55。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-10 / v0.56。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 定理・成分・適用範囲を検索する
 
@@ -44,7 +44,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 位数二型 | [product_order_two.tex](chapters/product_order_two.tex) | 定数・移動する水平直線、射影、全位数二分岐 |
 | 自明型の二重水平線 | [product_trivial_double.tex](chapters/product_trivial_double.tex) | 完全微分、全整数共鳴、定数行・両一次行 |
 | 接線付き二次残余・純粋型の尽性 | [product_tangent_residual.tex](chapters/product_tangent_residual.tex) | 二次形式の次数・付値別分類、[全二次曲線型の総括](sections/product_conic_exhaustiveness.tex) |
-| 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む全アフィン切片、[混合階数3/4の四成分](sections/product_triangle_zero_pure_components.tex)、[混合階数5の交換対と全帰属](sections/product_triangle_cross_membership.tex) |
+| 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む全アフィン切片、[混合階数3/4の四成分](sections/product_triangle_zero_pure_components.tex)、[混合階数5の交換対と全帰属](sections/product_triangle_cross_membership.tex)、[正則境界四型の全帰属と最小境界への還元](sections/product_triangle_regular_reduction.tex) |
 | 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 全境界の十行列・八純粋式、bE10の全rank2還元、E10の三C型の全帰属。半単純の三共鳴値−3,3/2,2から六成分、全II⊂R_cc・ϑの局所次元17。O^(dc,J)滑らか開軌道対を保持。正則冪零、最小共通核・共通像の全補完、Ξ0、最小留数のC^tr・E^tr/E^dl・Q^(3)/Q^(4)、最高次束の四入力とPの全正常化、E^ns・O^dc・T_dl^(3)・O^dc,(2)・R_cc、最高次を含む零境界の全尽性、最後に二重直線＋別線pureの全尽性 |
 | 成分の一覧と相異性 | [product_components.tex](chapters/product_components.tex) | [成分表と相異性の証明](sections/product_component_catalogue.tex)、`cor:product-components` |
 | 旗の幾何・延長 | [flag_geometry.tex](chapters/flag_geometry.tex) | Cartan構造、断面空間、滑らかな曲面切断への延長 |
@@ -97,10 +97,12 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-v0.55は分類・成分・検算の入口を整理した版である。旧成分数の記述、最大放物支持と三角形アフィン切片の古い未解決記述を現行の定理へ統一し、mixed7では跡直交元Z²≠0であって冪零性を仮定しないことを明記した。数学的到達点の106成分と既存の十分な証明は保持する。
+現行v0.56では、三角形の正則冪零境界を含む全入力の帰属を追加した。一次元正則型、非可換上三角型、可換正則型、非三角化型の全係数解析を行い、他の境界・最高次係数・第二pureに追加仮定を置かない。全三境界が非対数的でも正則束を持つ例は存在し、全帰属の主張を非存在と混同しない。
 
-v0.54では三角形の両側交差係数の構造定理、全十B係数と全P,Qによる八正常族、全帰属とZ^(△,5)の交換対を点検した。対応する三checkerを全実行し、全Jacobi・大域性・合法な射影同定・実Poisson pencil・厳密QQ階数を確認した。正則・非可換交差対の排除、全P,Qの係数イデアル、新成分の全84方向Jacobi・群方向は、既存の括弧helperを使わない直接座標計算でも照合した。全二重直線型の尽性と共鳴値−3/3/2/2の六成分・一般局所環の既存検証も保持する。閉点の帰属は全特殊点の局所環を決めるものではなく、全既存計算の一括再検証や形式証明ではない。
+一次元型の明示係数消去、二上三角型の零・共鳴値を保持した分岐、非三角化型の定数pivotと残余理想を独立に読解した。可換正則型の例外三パラメータ族と、非三角化型の実Poisson pencilは、別の全84基底の疎多項式計算と直接四座標Jacobi計算でも確認した。六つの最小境界行列の相互積零は手計算の構造補題であり、全残余系の解ではない。
 
-現行v0.55はLuaLaTeX・latexmkで566頁・211ブックマークのPDFまで組版し、表題・修正した分類範囲・成分表・未解決問題を含む8頁を画像で確認した。171個のTeXソース、1433ラベル、使用中の24文献キーについて、重複ラベル・参照切れ・入力欠落・未定義文献を認めない。最終ログにOverfull/Underfull box、未定義参照、欠落文字はない。namerefのlabel再定義通知とltjsarticleの旧書体コマンドの非推奨警告は残る。計算ランナーの静的監査は166 checker・167コマンド・18群、成分索引106項目と分類索引14領域を確認した。新しい候補診断ではζ5・分離例・零例、有理数入力と不正入力を検証し、変更影響による選択実行では交差冪零対のcheckerを実行してPASSとなった。全checkerの数学的再実行ではない。
+106成分、一般局所環、三角形Poisson境界・二重直線全帰属の既存証明と検算資産を保持する。今回の追加は新しい成分認定を含まない。主張の論理点検・厳密計算・静的参照監査・組版を区別し、全既存数学checkerの一括再実行、形式証明器、人間の査読を実施したとは扱わない。
+
+追加した正則境界の三checkerと、全64混合＋10第二pure係数の全還元checkerを実行し、全項目PASSを確認した。静的監査は169 checker・170コマンド・18群、106成分・15分類領域、175 TeXソース・1463ラベル・25使用文献キーを照合し、構文・依存・入力・文献・参照に欠落を認めない。LuaLaTeX・latexmkによる全体組版は577頁・215ブックマークで完了し、SyncTeXを生成した。最終ログに未定義参照・未定義文献・欠字・Overfull・Underfullはない。表題、新しい正則境界四節、残る完全分類の問題を含む8頁（1, 405, 408, 409, 411, 412, 413, 574頁）を画像で確認した。namerefによるlabel定義の置換と旧字体指定 `\rm` の警告は残る。
 
 PDFとSyncTeXの出力先は `build/`。日本語パッケージ・フォントを含むTeX Live環境が必要であり、VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。

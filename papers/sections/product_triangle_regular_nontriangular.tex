@@ -1,0 +1,166 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.56. 非三角化可能な正則境界束の全係数分類と帰属。
+
+\subsection{非三角化可能な正則境界束の全帰属}
+\label{sec:product-triangle-regular-nontriangular}
+
+式\eqref{eq:product-triangle-UV}の記号を
+\[
+ (M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)
+\]
+と書く。第一純粋式は $A=ab$ とし、第二純粋式の十係数および
+指定する境界以外の混合係数に制限を加えない。
+$N=E_{01}+E_{12}$、$J=E_{10}-E_{21}$、$D=\operatorname{diag}(1,0,-1)$ とする。
+
+\begin{theorem}[非三角化可能な正則境界束]
+\label{thm:product-triangle-nontriangular-boundary-exhaustive}
+一つの第一境界の行列束が $\langle N,J\rangle$ に共役であるとする。
+その境界を $a=0$ とすれば、第二因子の射影変換と
+三角形を保つ第一因子の射影変換により、順序付き対を $P=N,R=J$ とできる。
+この正常化の下で、全Poisson構造は次の表示に必要十分に与えられる：
+\begin{equation}
+ \label{eq:product-triangle-nontriangular-normalform}
+ \begin{gathered}
+ A_0=\operatorname{diag}(h+z-1,-2h-z+1,h),\qquad H=(z-1)D,\\
+ P=N,\quad R=J,\quad Q=(z-2)E_{02},\quad L=-zE_{20},\\
+ S=z(2-z)E_{12},\qquad K=z(2-z)E_{10},\qquad
+ B=cd+hc^3,\\
+ h(2h+z-1)=0,\qquad hz(z-2)=0.
+ \end{gathered}
+\end{equation}
+従って、解は $h=0$ の全 $z\in\CC$ の族と、
+$(h,z)=(1/2,0),(-1/2,2)$ の二点である。
+これらの全閉点は認定済み既約成分の和に属する。
+ここでの表示は全解を覆う正常族であり、異なるパラメーターの
+射影同型を全て識別する主張ではない。
+\end{theorem}
+
+\begin{proof}
+\emph{順序付き対の正常化。}
+行列束の抽象的な基底変更をsourceの座標変更と同一視せず、
+実際の射影変換を使う。第二因子の
+$I+tE_{02}$、$I+tE_{20}$、$\operatorname{diag}(t,1,t^{-1})$ による共役は、
+それぞれ
+\[
+ (N,J)\longmapsto(N,J-tN),\quad
+ (N-tJ,J),\quad(tN,t^{-1}J)
+\]
+を与える。従って行列束の係数空間の $\mathrm{SL}_2$ は
+第二因子の射影変換で実現される。
+$P=\alpha N+\beta J$、$R=\gamma N+\delta J$ とし、
+$\Delta=\alpha\delta-\beta\gamma\ne0$ とする。
+係数行列 $C=\left(\begin{smallmatrix}\alpha&\gamma\\\beta&\delta\end{smallmatrix}\right)$ に対して
+$\operatorname{diag}(1,\Delta)C^{-1}\in\mathrm{SL}_2$ を適用すると、
+順序付き対は $(N,\Delta J)$ になる。
+続いて実際のsource座標変更 $a'=a,b'=\Delta b$ により $(N,J)$ を得る。
+この変更は第一純粋式 $ab$ を保ち、他の全係数は変換後も自由である。
+
+\emph{全係数の消去。}
+境界に属する四つの行列式 $F_{00}=F_{01}=F_{02}=F_{03}=0$ は、
+一般の $H,Q,L\in\mathfrak{sl}_3$ に対して
+\begin{equation}
+ \label{eq:product-triangle-nontriangular-boundary-grading}
+ H=uJ+wN+(z-1)D,\qquad Q=uN+(z-2)N^2,\qquad L=wJ+zJ^2
+\end{equation}
+に必要十分である。これは二十四未知係数の定数係数線型系であり、階数は二十一である。
+続いて $T_2=T_4=0$ の係数を比較すると
+\begin{equation}
+ \label{eq:product-triangle-nontriangular-two-cubics}
+ \begin{gathered}
+ A_0=\begin{pmatrix}
+ h+z-1&-q+2w&0\\
+ -3p-u&-2h-z+1&-3q+2w\\
+ 0&p+u&h
+ \end{pmatrix},\\
+ B=c(d+pc+qcd+hc^2)
+ \end{gathered}
+\end{equation}
+を得る。$A_0$ の八係数と $B$ の全十係数に関する系の階数は十五であり、
+$p,q,h$ の三係数が全自由係数である。
+
+次に $F_{10}=F_{11}=F_{12}=0$ を、$S,K$ の十六係数と $p,q$ に関する線型系として解く。
+その結果は $p=q=0$ と
+\begin{equation}
+ \label{eq:product-triangle-nontriangular-cross-linear}
+ \begin{gathered}
+ S=\begin{pmatrix}
+ hu+2u&-k+2uw&wz+2w\\
+ -u^2&-2hu-uz+u&-k+2uw-z^2+2z\\
+ 0&u^2&hu+uz-3u
+ \end{pmatrix},\\
+ K=\begin{pmatrix}
+ hw+wz+w&w^2&0\\
+ -k-z^2+2z&-2hw-wz+w&w^2\\
+ uz-4u&k&hw-2w
+ \end{pmatrix}
+ \end{gathered}
+\end{equation}
+である。この消去には十七個の非零有理数のpivotだけを用い、
+$u,w,z,h$ の多項式で割らない。
+例えば非零pivotを順に
+\[
+ -1,1,1,-1,-1,3,1,-1,1,-1,-1,3,2,1,-1,-1,-2
+\]
+と選べる。従って特殊値の解を失わず、残る自由係数は $k=K_{21}$ の一つだけである。
+上の表示へ代入すると
+\[
+ T_7=-2(c^2w+2dw+2u)
+\]
+だから $u=w=0$ となる。
+
+残る十行列・八三次式の全係数が生成する理想は、
+\[
+ f=k+h(2h+z-1),\quad g=k(h+z-1),\quad
+ t=h\{k+z(z-2)\},\quad v=k\{k+z(z-2)\}
+\]
+で生成される。ここで
+\[
+ k=kf-v+(z-1-2h)g
+\]
+は多項式恒等式である。従ってこの理想は
+\[
+ (k,\ h(2h+z-1),\ hz(z-2))
+\]
+に等しい。これは式\eqref{eq:product-triangle-nontriangular-normalform}の
+必要性と十分性を同時に与える。
+
+\emph{全族の成分帰属。}
+$h\ne0$ の二点では、$z=0$ なら $K=L=0$、
+$z=2$ なら $Q=S=0$ であり、
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}から帰属する。
+$h=0$ の族を $\pi_z$ と書く。
+六係数の順を $(ab,ac,ad,bc,bd,cd)$ として、大域双ベクトル
+\begin{equation}
+ \label{eq:product-triangle-nontriangular-conic-pencil}
+ \delta_z=(1,0,-1,z,az+c,z),\qquad
+ \Pi_{z,\epsilon}=\pi_z+\epsilon\delta_z
+\end{equation}
+を取る。$\delta_z$ の混合行列は
+\[
+ U_\delta=-E_{20},\qquad V_\delta=zE_{10}+E_{21}+azE_{20}
+\]
+なので大域性が分かる。
+四つの直接Jacobi式を展開すると、
+\[
+ [\pi_z,\pi_z]=[\pi_z,\delta_z]=[\delta_z,\delta_z]=0
+\]
+が $z$ の全値で恒等的に成立する。
+このpencilの第一純粋式は
+\[
+ x_0(x_1x_2+\epsilon x_0^2)
+\]
+である。$\epsilon\ne0$ なら二次曲線は滑らかであり、
+$x_0=0$ と二つの相異なる点で交わる。
+従って定理\ref{thm:product-conic-line-pure-exhaustive}の全帰属を適用できる。
+認定済みの有限個の既約成分の和は閉集合なので、
+$\epsilon\to0$ によって全 $z$ について $\pi_z$ の帰属を得る。
+このpencilは $z$ による除算を含まず、$z=0,2$ を含む全特殊値で有効である。
+\end{proof}
+
+\paragraph{検証範囲。}
+\nolinkurl{computations/check_product_triangle_regular_nontriangular.py} は、
+順序付き対の正常化、上の三段階の全線型系と定数pivot、残余理想の一致、
+全パラメーターでの実Poisson pencilを有理数上で確認する。
+第二純粋式や最高次混合係数を零と仮定した計算ではない。
+この定理は非三角化可能な二次元正則束を持つ場合の全帰属であり、
+他の境界束の型やPoisson概型全体の尽性を単独で主張するものではない。

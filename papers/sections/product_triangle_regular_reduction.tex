@@ -1,0 +1,102 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.56. 正則境界の帰属と最小冪零境界への還元。
+
+\subsection{正則境界を含む全入力の帰属と残る最小冪零六行列}
+\label{sec:product-triangle-regular-reduction}
+
+\begin{theorem}[正則冪零元を含む三角形境界の全帰属]
+\label{thm:product-triangle-regular-boundary-exhaustive}
+第一純粋成分が三角形である大域Poisson構造について、
+三境界の行列束の少なくとも一つが正則冪零元を含むなら、
+その閉点は認定済み既約成分の有限和に属する。
+第二純粋成分、他の境界の係数、Poisson階数に追加の仮定は置かない。
+この主張は、全三境界が非対数的な場合に正則境界が存在しないという意味ではない。
+\end{theorem}
+
+\begin{proof}
+指定した境界を $a=0$ とする。
+補題\ref{lem:product-triangle-nilpotent-pencil}によれば、
+正則冪零元を含む二次元以下の境界束は
+\[
+ \langle N\rangle,\qquad
+ \langle E_{01},E_{12}\rangle,\qquad
+ \langle N,N^2\rangle,\qquad
+ \langle N,E_{10}-E_{21}\rangle
+\]
+の四型のいずれかに共役である。
+一次元型は定理\ref{thm:product-triangle-regular-line-exclusion}、
+二つの三角化可能な二次元型は
+系\ref{cor:product-triangle-triangular-regular-exhaustive}、
+三角化不能型は定理\ref{thm:product-triangle-nontriangular-boundary-exhaustive}による。
+各結果は束の順序付き係数を保持し、実際のsource射影変換、target共役、
+および双ベクトル全体の非零スカラー倍によって還元している。
+従ってこの場合分けは全入力を尽くす。
+\end{proof}
+
+\begin{corollary}[未帰属の三角形入力に残る境界型]
+\label{cor:product-triangle-minimal-boundary-reduction}
+第一純粋成分が三角形である未帰属の閉点があれば、その三境界束は全て非零で、
+各束の全行列は階数一以下の冪零行列である。
+従って各境界束は、一次元最小冪零型、二次元共通像型、二次元共通核型のいずれかに限る。
+この必要条件だけで成分帰属またはPoisson条件の十分性は主張しない。
+\end{corollary}
+
+\begin{proof}
+境界束が零なら系\ref{cor:product-triangle-poisson-boundary-exhaustive}が適用される。
+非零束に階数二の元があれば、その元は正則冪零であり前定理が適用される。
+残る型の分類は補題\ref{lem:product-triangle-nilpotent-pencil}による。
+\end{proof}
+
+\begin{lemma}[最小冪零境界の六つの相互零積]
+\label{lem:product-triangle-minimal-hexagon}
+第一純粋成分が三角形であるPoisson構造について、三つの非零境界束
+$\langle P,R\rangle,\langle Q,S\rangle,\langle K,L\rangle$ の全元が
+階数一以下の冪零行列であるとする。このとき
+\begin{equation}
+ \label{eq:product-triangle-minimal-hexagon}
+ \begin{gathered}
+ P^2=R^2=Q^2=S^2=K^2=L^2=0,\\
+ PR=RP=RL=LR=LK=KL=KS=SK=SQ=QS=QP=PQ=0.
+ \end{gathered}
+\end{equation}
+すなわち順序 $P,R,L,K,S,Q$ で巡回する六つの隣接対は、互いの像を零に写す。
+各対の一方が零の場合や、二行列が比例する場合も含む。
+非隣接対についてはこの主張から零積を結論しない。
+\end{lemma}
+
+\begin{proof}
+階数一の冪零行列は平方零である。
+階数一行列を $X=u\otimes\alpha$、$Y=v\otimes\beta$ と書く。
+$X,Y$ が独立で、$X+Y$ も階数一以下なら、$u,v$ と $\alpha,\beta$ の
+両方が独立であることはできない。従って共通像または共通核を持つ。
+冪零性は $\alpha(u)=\beta(v)=0$ を与え、共通像の場合にも共通核の場合にも
+$XY=YX=0$ となる。比例する場合には $X^2=0$ から同じ結論を得る。
+零行列を含む場合は直ちに成立する。
+これを三つの境界束へ適用して $PR=RP=QS=SQ=KL=LK=0$ を得る。
+
+一方、平坦性の三つの端係数は $[Q,P]=[S,K]=[L,R]=0$ である。
+一般に階数一以下の冪零行列 $X,Y$ が可換なら $XY=YX=0$ である。
+実際、積が非零ならその像はそれぞれ $\operatorname{Im}X$ と $\operatorname{Im}Y$ だから、
+可換性により両者が一致する。しかし $X$ は自分の像を零に写すため $XY=0$ となり矛盾する。
+従って端係数から残り三つの相互零積を得る。
+\end{proof}
+
+\begin{remark}[独立な三共通像を持つ開部分]
+\label{rem:product-triangle-three-common-images}
+上の三境界束が全て二次元で共通像型であり、その三つの共通像が
+$\mathbf C^3$ の独立な直線であるとする。
+第二因子の共役によりこれらを順に $\mathbf C e_0,\mathbf C e_1,\mathbf C e_2$ とすると、
+補題の零積から
+\[
+ P=pE_{02},\quad R=rE_{01},\quad Q=qE_{12},\quad
+ S=sE_{10},\quad K=kE_{20},\quad L=\ell E_{21},
+ \qquad prqsk\ell\ne0
+\]
+となる。例えば $P,Q$ の共通核は $\langle e_0,e_1\rangle$ であり、
+他の二つの端係数も同様に座標平面を核として強制する。
+この表示では六つの順序付き係数を保持する。
+三つの共通核を定める共変ベクトルが独立な共通核型では、
+同じ六式の $E_{ij}$ を $E_{ji}$ に置き換えた表示となる。
+これは境界データの正常化であり、残る行列方程式・三次式の解または成分帰属ではない。
+零係数、比例する隣接対、共通像・共通核の混在や依存する像の配置は、全系を解く際に別途保持する。
+\end{remark}

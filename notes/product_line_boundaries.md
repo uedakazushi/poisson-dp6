@@ -1,23 +1,69 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-09 / v0.55。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-10 / v0.56。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 <a id="triangle-next"></a>
 
-## 次の三角形入力：三本すべてが非対数的な境界
+## 次の三角形入力：三つの非零平方零境界束
 
-**少なくとも一本の境界直線の逆像がPoisson因子となる全三角形構造は帰属済み。** 次は A=ab の全表示
+**少なくとも一本がPoisson境界となる全三角形構造、および一つでも正則冪零元を含む境界束を持つ全構造は帰属済み。** 正則境界の総括は[全帰属と残部](../papers/sections/product_triangle_regular_reduction.tex)、`thm:product-triangle-regular-boundary-exhaustive`。未帰属点があれば、A=abの全表示
 
 \[
  U=aA_0+P+bR+a^2K+abL,\qquad
  V=bH+Q+aS+abK+b^2L
 \]
 
-で、三つの順序付き境界束 `(P,R)`、`(Q,S)`、`(K,L)` が全て非零の場合を扱う。全64混合係数と全10第二pure係数、[全十行列・八三次式](../papers/sections/product_triangle_pure_reduction.tex)を残す。各束の全線型結合は冪零である。最初に正則冪零元を含む束を選び、一次元の正則型と、二次元の `〈E01,E12〉`、`〈E01+E12,E02〉`、非三角化型 `〈E01+E12,E10−E21〉` を扱う。一次元では二係数、二次元では四係数と可逆条件を保って境界gradingの線型式を解く。一つの束の一般点にしか正則元がない場合も、順序付き係数を捨てない。次に共通像・共通核・比例最小型へ進む。
+で、三つの順序付き境界対 `(P,R)`、`(Q,S)`、`(K,L)` が全て非零となり、各束の全元は平方零である。全64混合係数と全10第二pure係数、[全十行列・八三次式](../papers/sections/product_triangle_pure_reduction.tex)を残す。境界対が非零であることと、六行列がそれぞれ非零であることは異なる。
 
-この五つの二次元束の分類は空間の分類であり、sourceの許された射影変換の分類ではない。抽象GL2によって境界の相対係数を捨てない。K=L=0の切片で得た交差対の相互積零性を、最高次係数が非零の全系へ流用しない。全系では `[S,A0]−S` に `[Q,K]`、`[H,R]−R` に `[L,P]` が加わる。
+残る束は、一次元の最小冪零型と二次元の共通像・共通核型に限る。各行列の二乗が零であり、さらに
+
+\[
+ PR=RP=QS=SQ=KL=LK=PQ=QP=SK=KS=LR=RL=0
+\]
+
+が必要である。初めの三対は境界束の階数一性から、後の三対は角の平坦性と可換な階数一冪零行列の相互積零性から従う。正本は `lem:product-triangle-minimal-hexagon`。非隣接対RS、PK、QLの積にはこの結論を適用しない。これらは残余Poisson条件の一部であり、必要十分条件ではない。
+
+具体的な最初の開配置として、三つの境界束が二次元共通像型で、その像直線が独立な場合を取る。実際のtarget射影変換で三像を座標軸へ移すと
+
+\[
+ P=pE_{02},\quad R=rE_{01},\quad
+ Q=qE_{12},\quad S=sE_{10},\quad
+ K=kE_{20},\quad L=\ell E_{21},\qquad prqsk\ell\ne0
+\]
+
+に限られる。六つの順序付き係数を保持して、全十行列式からA0,Hのgradingを解き、八三次式で全Bを求める。双対の共通核型は転置表示になる。像の従属、像・核の混合、比例束、零端点は別の残余配置として落とさない。空間の抽象GL2基底変更をsource座標変更と同一視しない。
+
+### 帰属済みの正則境界と再利用する実変形
+
+| 正則元を含む境界束 | 全帰属の理由・証明 |
+|---|---|
+| 一次元正則型 | 順序付き係数の積pr=0から、実頂点置換後にK=L=0。[証明](../papers/sections/product_triangle_regular_line.tex) |
+| 二次元の鎖型 `〈E01,E12〉` | 全零・共鳴値を保持して別のPoisson境界を強制。[証明](../papers/sections/product_triangle_regular_triangular.tex) |
+| 二次元の可換正則型 `〈N,N²〉` | Poisson境界、または第二pureが滑らかな二次曲線＋直線。[証明](../papers/sections/product_triangle_regular_triangular.tex) |
+| 二次元の非三角化型 `〈N,J〉` | 全正常形は下記の一パラメーター族と二点。実Poisson pencilにより全帰属。[証明](../papers/sections/product_triangle_regular_nontriangular.tex) |
+
+N=E01+E12、J=E10−E21、D=diag(1,0,−1)とする。非三角化型の三角形族π_zは
+
+\[
+\begin{gathered}
+ A_0=\operatorname{diag}(z-1,1-z,0),\quad H=(z-1)D,\quad
+ P=N,\ R=J,\ Q=(z-2)E_{02},\ L=-zE_{20},\\
+ S=z(2-z)E_{12},\quad K=z(2-z)E_{10},\quad B=cd
+\end{gathered}
+\]
+
+である。六係数を(ab,ac,ad,bc,bd,cd)の順に書くと
+
+\[
+ \delta_z=(1,0,-1,z,az+c,z),\qquad
+ \Pi_{z,\varepsilon}=\pi_z+\varepsilon\delta_z
+\]
+
+は全z,εで実際にPoissonであり、ε≠0では第一pure `x0(x1x2+εx0²)` が滑らかな二次曲線＋割線となる。既知成分の有限和の閉性でε=0も帰属する。z=0,2を除算で除かない。全84基底でδ_zの非零係数は `{0:1,29:−1,36:z,39:1,53:z,74:z}`。点の接方向だけを実変形の代用にしない。
+
+K=L=0の全アフィン切片で得た交差対RS=SR=0を全系へ流用しない。現在の平方零残部で成立する積零条件は、上の六つの隣接対に限って証明したものである。全系では `[S,A0]−S` に `[Q,K]`、`[H,R]−R` に `[L,P]` が加わる。
 
 ### 完了した全アフィン切片と再利用できる帰属
 
