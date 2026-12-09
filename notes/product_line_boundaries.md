@@ -1,14 +1,16 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-10 / v0.57。未完の主分類を再開するための入力を先頭に置き、帰属済みの切片を後にまとめる。
+2026-12-10 / v0.58。三角形型の全帰属と再利用する正常形・変形を整理し、未完の共点・三重直線型の入力を区別する。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 <a id="triangle-next"></a>
 
-## 次の三角形入力：一次元平方零束の零端点
+## 三角形pureの全帰属と最後の五正常形
 
-少なくとも一本がPoisson境界となる場合、正則冪零元を含む境界束がある場合、三つの平方零束が全て二次元の場合、一次元平方零束の両端係数が非零の場合は全帰属した。[二つの零端点への還元](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)の `cor:product-triangle-squarezero-two-zero-endpoints` により、未帰属点があれば実際のsource射影変換・target共役・全体尺度で
+[三角形型の統括定理](../papers/sections/product_triangle_exhaustiveness.tex) `thm:product-triangle-pure-exhaustive` により、一方のpureが三角形なら全Poisson閉点が認定済み成分へ帰属する。他方pure、境界のPoisson性、一般Poisson階数に追加仮定はない。十分な証明は原稿に置き、ここには再利用する還元と障害だけを残す。
+
+Poisson境界、正則冪零束、三二次元平方零束、両端非零の一次元束、零端点で非零な隣接係数の順に処理すると、最終入力は
 
 \[
  A=ab,\qquad P=E_{02},\qquad R=L=0,\qquad K\ne0,
@@ -18,21 +20,34 @@
  U=aA_0+P+a^2K,\qquad V=bH+Q+aS+abK
 \]
 
-にできる。三つの境界束は非零で全元が平方零である。他の二束の零係数や一次元性も保持する。
+となる。三束は全元が平方零である。全Poisson条件は[十行列・八三次式](../papers/sections/product_triangle_pure_reduction.tex)を保つ。Hの全grading、Qの冪零中心化条件を先に解いた表示は41係数を持つが、これは制約前の係数数であり、解空間の次元ではない。
 
-最初に使う必要条件は次の全表示である。
+[跡直交性](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex) `lem:product-triangle-squarezero-opposite-trace` によってtr(PK)=0となる。非零平方零行列は階数一なので、これはPK=0またはKP=0を意味する。[五正常形の補題](../papers/sections/product_triangle_zeroend_proportional.tex) `lem:product-triangle-zeroend-five-pairs` は実target共役だけで次を尽くす。
+
+| K | 全係数の帰結・有用な障害 |
+|---|---|
+| E10 | T2=T6の全18係数線型系は階数12。二つのF11係数を使うとT0のd²係数が2となり矛盾 |
+| E21 | 同じ階数12の消去後、T0のc²d係数が−2となり矛盾 |
+| κE02、κ≠0 | Q=S=B=0。P,Kを固定する共役でA0=2diag(2/3,−1/3,−1/3)、Hは下記全族 |
+| E01 | A0,H,Bの全26係数線型系は階数17。定数係数の四恒等式でB=0、別の四恒等式でQ=S=0 |
+| E12 | 同じ全26係数系は階数18。B=d(αc+βd+γcd+δd²)、αδ−βγ=−1が必要 |
+
+比例型の全補完は
 
 \[
- H=\begin{pmatrix}h&h_{01}&h_{02}\\0&1-2h&h_{12}\\0&0&h-1\end{pmatrix},\qquad
- Q=qE_{01}+uE_{02}+vE_{12},\quad qv=0,\qquad
- L=0.
+ H=\begin{pmatrix}h+1&0&0\\0&-2h-1&z\\0&0&h\end{pmatrix},\qquad
+ \kappa\ne0,\quad h,z\in\mathbb C
 \]
 
-A0,S,Kは各八係数、Hは四係数、Qは三係数、第二pure Bは十係数を保つので、出発する表示は41係数である。これは制約を解く前の係数数であり、解空間の次元ではない。全Poisson条件は依然として[十行列・八三次式](../papers/sections/product_triangle_pure_reduction.tex)。上の表示に加え、S²=K²=0、QS=SQ=KL=LK=SK=KS=0と各束の平方零性を課す。R=L=0という本入力では、[跡直交性の補題](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)、`lem:product-triangle-squarezero-opposite-trace` によりtr(PK)=0も必要である。非零の平方零P,Kは階数一なので、これはPK=0またはKP=0と同値である。両積の同時消滅は仮定しない。
+で、全パラメーターでPoissonとなる。独立共通核型では第二pureの斉次化が
 
-LがPと独立な場合は[独立端係数](../papers/sections/product_triangle_squarezero_endpoint.tex)で、Lが非零比例する場合は[非零比例係数](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)で全帰属した。従って `cor:product-triangle-squarezero-two-zero-endpoints` により現在の入力をR=L=0へ絞る。
+\[
+ y_2(\alpha y_0y_1+\beta y_0y_2+\gamma y_1y_2+\delta y_2^2)
+\]
 
-**最初の作業：** PK=0とKP=0を交叉も含めて分け、Qのqv=0とKの位置関係を全S係数を保って解く。Hの固有値の共鳴を事前に除かず、全gradingと全十B係数を使う。境界束の抽象GL2基底変更をsource変換として利用しない。
+となる。括弧内のHessian行列式は2α。α≠0なら滑らかな二次曲線＋割線、α=0ならβγ=1なので二重直線＋別線となり、既証尽性へ帰着する。この表示を満たす全パラメーターがPoissonであるとは主張しない。
+
+証明は[比例型](../papers/sections/product_triangle_zeroend_proportional.tex)、[非可換型](../papers/sections/product_triangle_zeroend_noncommuting.tex)、[独立可換型](../papers/sections/product_triangle_zeroend_commuting.tex)を参照する。全線型系は定数pivotで解き、共鳴値による除算を避ける。負転置をPoisson系の対称性と仮定しない。二つの非可換型を排除した後で初めてPK=KP=0を結論できる。
 
 ### 帰属した三二次元束と両端非零一次元束
 
@@ -74,7 +89,7 @@ N=E01+E12、J=E10−E21、D=diag(1,0,−1)とする。非三角化型の三角�
 
 は全z,εで実際にPoissonであり、ε≠0では第一pure `x0(x1x2+εx0²)` が滑らかな二次曲線＋割線となる。既知成分の有限和の閉性でε=0も帰属する。z=0,2を除算で除かない。全84基底でδ_zの非零係数は `{0:1,29:−1,36:z,39:1,53:z,74:z}`。点の接方向だけを実変形の代用にしない。
 
-K=L=0の全アフィン切片で得た交差対RS=SR=0を全系へ流用しない。現在の平方零残部で成立する積零条件は、上の六つの隣接対に限って証明したものである。全系では `[S,A0]−S` に `[Q,K]`、`[H,R]−R` に `[L,P]` が加わる。
+K=L=0の全アフィン切片で得た交差対RS=SR=0を全系へ流用しない。平方零の還元段階で最初に使う積零条件は六つの隣接対であり、非隣接対の性質には別の証明が必要である。全系では `[S,A0]−S` に `[Q,K]`、`[H,R]−R` に `[L,P]` が加わる。
 
 ### 完了した全アフィン切片と再利用できる帰属
 
@@ -411,7 +426,7 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 
 両族のG×C*掃引閉包は16次元成分Z_x^(△,3)、Z_x^(△,4)であり、因子交換で四成分となる。一般mixed階数は3・4、一般Poisson階数は4、一般点は全Poisson概型で滑らか。u=v=3,t=1では全J68、群14、実族16。第一pureはt≠0で三角形、第二pureは族全体で零。相異性は一般mixed階数、一般rank、pure零の側を用いて既存同次元成分と比較している。t=0が残余ρ、χそのものなので帰属は実際の閉包による。個々の境界点の全局所環は別の問題である。一般退化因子には既約な双次数(2,1)因子があり、sourceの一点上のP²に沿って特異となる。指定点の局所最低次項が二重一次式なので、自己交叉を許す正規交叉でもない。純粋曲線が三角形であることと全Pfaffian因子の正規交叉性を区別する。
 
-定数最小境界E10と三角形の全アフィン切片は全帰属した。未完の入力は[三角形の三非対数境界](#triangle-next)と[P0の一般支持](product_pure_zero.md#general-support)へ分ける。
+定数最小境界E10と三角形の全アフィン切片は全帰属した。三角形の三非対数境界も[統括定理](../papers/sections/product_triangle_exhaustiveness.tex)で帰属した。未完の入力は[P0の一般支持](product_pure_zero.md#general-support)と共点・三重直線型である。
 
 <a id="doubleline-next"></a>
 
@@ -430,7 +445,7 @@ Xi0の共通像帰属は完了している。残る局所枝・冪零層は[局�
 
 第一pureをA=abとした全64混合係数と第二pureの全10係数は、[純粋三角形の還元](../papers/sections/product_triangle_pure_reduction.tex) の thm:product-triangle-pure-finite-reduction により、10個の跡零行列方程式と8個のtarget三次式、すなわち80+80個のscalar生成式へ必要十分に還元される。三つの境界ではそれぞれ、非対数の最高係数をなす二行列の全線型結合が冪零となる。非零空間は一次元二型または二次元五型で覆えるが、行列対の基底変更係数を固定して消してはいけない。
 
-全境界で対数的な場合は、可換二行列と、それらが保存する第二pureという必要十分条件になる。その全解はS∪Z_TT∪Z_TCへ帰属した（thm:product-triangle-log-exhaustive）。可換二平面の五型と各不変三次式を同時にCartan・三角形へ変形し、一生成元の全Jordan型では正則冪零の場合を二次曲線＋割線へ変形する。非半単純・B=0・低Poisson階数も含む。証明は [全対数型の帰属](../papers/sections/product_triangle_log_membership.tex)、再現は `check_product_triangle_log_membership.py`。非対数型の全解・全成分帰属は未完であり、この有限系を三角形型全体の全帰属と呼ばない。第一pureの規格化は全体のスカラー倍を伴い、第二pureと混合部分の相対係数は保持する。再現は `check_product_triangle_pure_reduction.py`。
+全境界で対数的な場合は、可換二行列と、それらが保存する第二pureという必要十分条件になる。その全解はS∪Z_TT∪Z_TCへ帰属した（thm:product-triangle-log-exhaustive）。可換二平面の五型と各不変三次式を同時にCartan・三角形へ変形し、一生成元の全Jordan型では正則冪零の場合を二次曲線＋割線へ変形する。非半単純・B=0・低Poisson階数も含む。証明は [全対数型の帰属](../papers/sections/product_triangle_log_membership.tex)、再現は `check_product_triangle_log_membership.py`。非対数型も後続の境界分岐と五正常形の解析で全帰属し、`thm:product-triangle-pure-exhaustive` に統括した。有限系の導出自体と、その全閉点の帰属証明は区別する。第一pureの規格化は全体のスカラー倍を伴い、第二pureと混合部分の相対係数は保持する。再現は `check_product_triangle_pure_reduction.py`。
 
 ## 両純粋三角形の非Lie支持二成分
 

@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-10 / v0.57。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-10 / v0.58。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 定理・成分・適用範囲を検索する
 
@@ -19,7 +19,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 階数二構造・接葉層・ネット | [階数二の還元とネット](chapters/product_ranktwo.tex) | [階数二の尽性と被約既約純粋型](chapters/product_integral_pure.tex)、`cor:product-eight-ranktwo-components` |
 | 固定pure零部分概型と一般支持 | [純混合構造](chapters/product_puremixed.tex) | `cor:product-puremixed-three-membership`、`thm:product-puremixed-one-sided-affine-support`、`thm:product-puremixed-parabolic-membership`。片側最大放物mixed6を全帰属し、両側非Lie・mixed7の残部を区別する |
 | 二次曲線と直線を持つ純粋型 | [成分と対数接続](chapters/product_conic_components.tex) | [モノドロミー還元](chapters/product_monodromy.tex)から下表の残余型別の節へ進み、[尽性の総括](sections/product_conic_exhaustiveness.tex)の `thm:product-conic-line-pure-exhaustive` に戻る |
-| 三直線型の尽性と残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線の全尽性](sections/product_doubleline_exhaustiveness.tex) | 二重直線＋別線は `thm:product-doubleline-pure-exhaustive` で全帰属。定数E10の[半単純](sections/product_doubleline_constant_semisimple_remainder.tex)・[平行移動](sections/product_doubleline_constant_translation.tex)・[Jordan](sections/product_doubleline_minimal_constant_exceptional.tex)は全閉点を覆う。三角形は少なくとも一本のPoisson境界直線を持つ全切片が完了し、正則境界・二次元平方零三束・一次元束の両端非零部分・零端点のL非零部分も帰属。次はP=E02,R=L=0 |
+| 三直線型の尽性と残る入力 | [三角形境界](chapters/product_triangle_boundaries.tex)、[二重直線の全尽性](sections/product_doubleline_exhaustiveness.tex) | 二重直線＋別線は `thm:product-doubleline-pure-exhaustive` で全帰属。定数E10の[半単純](sections/product_doubleline_constant_semisimple_remainder.tex)・[平行移動](sections/product_doubleline_constant_translation.tex)・[Jordan](sections/product_doubleline_minimal_constant_exceptional.tex)は全閉点を覆う。三角形は[全尽性の総括](sections/product_triangle_exhaustiveness.tex)、`thm:product-triangle-pure-exhaustive`で全閉点を帰属。Poisson境界・正則境界・二次元平方零三束・一次元束から、最後の二つの零端点の五正常形までを尽くす。未帰属pureは零・共点三直線・三重直線に限り、次の優先入力は両pure零の一般支持 |
 | 一般非被約構造と特殊点の局所環 | [一般二重成分](chapters/product_supports.tex)、[長3](sections/product_doubleline_resonance_constant.tex)・[長4](sections/product_doubleline_resonance_zero.tex)の成分 | [局所構造の入口](#局所構造を読む入口)を参照。普遍核・相対二次障害から全局所環を決める。接錐の上界・実枝・被約完備環と区別する |
 | 楕円曲線・相対モジュライ | [三次形式上の行列式構成](chapters/product_elliptic.tex) | `thm:product-determinantal-chart`、[三次接続と特異純粋曲線](chapters/product_integral_pure.tex) |
 | 曲面切断と旗三様体 | 主原稿の `sec:cube`、[旗の幾何と延長](chapters/flag_geometry.tex) | [成分構成](chapters/flag_components.tex) → [全五成分の尽性](chapters/flag_exhaustiveness.tex) → [非被約構造](chapters/flag_scheme.tex) |
@@ -44,7 +44,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 位数二型 | [product_order_two.tex](chapters/product_order_two.tex) | 定数・移動する水平直線、射影、全位数二分岐 |
 | 自明型の二重水平線 | [product_trivial_double.tex](chapters/product_trivial_double.tex) | 完全微分、全整数共鳴、定数行・両一次行 |
 | 接線付き二次残余・純粋型の尽性 | [product_tangent_residual.tex](chapters/product_tangent_residual.tex) | 二次形式の次数・付値別分類、[全二次曲線型の総括](sections/product_conic_exhaustiveness.tex) |
-| 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む全アフィン切片、[混合階数3/4の四成分](sections/product_triangle_zero_pure_components.tex)、[混合階数5の交換対と全帰属](sections/product_triangle_cross_membership.tex)、[正則境界四型の全帰属](sections/product_triangle_regular_reduction.tex)、[平方零二次元三束](sections/product_triangle_squarezero_configurations.tex)、[両端非零一次元束](sections/product_triangle_squarezero_line.tex)、[零端点の残余還元](sections/product_triangle_squarezero_endpoint_proportional.tex) |
+| 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む全アフィン切片、[混合階数3/4の四成分](sections/product_triangle_zero_pure_components.tex)、[混合階数5の交換対と全帰属](sections/product_triangle_cross_membership.tex)、[正則境界四型の全帰属](sections/product_triangle_regular_reduction.tex)、[平方零二次元三束](sections/product_triangle_squarezero_configurations.tex)、[両端非零一次元束](sections/product_triangle_squarezero_line.tex)、[零端点と跡直交性](sections/product_triangle_squarezero_endpoint_proportional.tex)、[五正常形と比例対](sections/product_triangle_zeroend_proportional.tex)、[非可換二型の排除](sections/product_triangle_zeroend_noncommuting.tex)、[独立可換二型の帰属](sections/product_triangle_zeroend_commuting.tex)、[三角形全体の尽性](sections/product_triangle_exhaustiveness.tex) |
 | 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 全境界の十行列・八純粋式、bE10の全rank2還元、E10の三C型の全帰属。半単純の三共鳴値−3,3/2,2から六成分、全II⊂R_cc・ϑの局所次元17。O^(dc,J)滑らか開軌道対を保持。正則冪零、最小共通核・共通像の全補完、Ξ0、最小留数のC^tr・E^tr/E^dl・Q^(3)/Q^(4)、最高次束の四入力とPの全正常化、E^ns・O^dc・T_dl^(3)・O^dc,(2)・R_cc、最高次を含む零境界の全尽性、最後に二重直線＋別線pureの全尽性 |
 | 成分の一覧と相異性 | [product_components.tex](chapters/product_components.tex) | [成分表と相異性の証明](sections/product_component_catalogue.tex)、`cor:product-components` |
 | 旗の幾何・延長 | [flag_geometry.tex](chapters/flag_geometry.tex) | Cartan構造、断面空間、滑らかな曲面切断への延長 |
@@ -97,12 +97,16 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-現行v0.57では、三つの二次元平方零境界束の全配置・全補完、両端非零の一次元平方零束、零端点P=E02,R=0でLが独立または非零比例する全入力を帰属した。共通像型はK_vee、共通核型はK_sへ全係数の実target変換で同定する。両Casimir成分の因子交換不変性も証明した。未帰属入力はP=E02,R=L=0へ絞る。
+現行v0.58では、一方の純粋曲線が相異なる非共点三直線、すなわち三角形である全Poisson閉点の帰属を完了した。第二pure・一般Poisson階数・境界のPoisson性に追加仮定を置かない。統括定理は `thm:product-triangle-pure-exhaustive`、最後の二つの零端点の定理は `thm:product-triangle-zeroend-exhaustive` である。
 
-混在配置の排除、双対型を直接の純粋式で扱う論理、共通像・共通核の全係数同定、両端非零束の全十B係数と二次元商の反対重みを独立に点検した。零端点の分岐は全共鳴値と零係数を保持し、L独立の定数pivotと多項式消去、L非零比例の随伴固有値と第二pureの幾何を用いる。R=L=0における跡直交性の補題も、全18係数の線型解と最後の二つの平坦性係数を独立計算で確認した。
+三つの二次元平方零束の共通像型K_vee・共通核型K_sへの全係数同定、混在・従属配置の排除、両Casimir成分の因子交換不変性、一次元束の両端非零部分、零端点でL独立・非零比例の場合の証明と検算を保持する。これらと跡直交性による還元の後、R=L=0に残るP,Kを実target共役で五正常形へ分類した。非可換二型は全線型解に残る定数障害で不存在、比例型と独立共通像型はQ=S=B=0、独立共通核型は第二pureが滑らかな二次曲線＋割線または二重直線＋別線となる。全値を既知の尽性定理へ帰属させて統合する。
 
-106成分と既存の一般局所環を保持し、今回は成分数を増やしていない。閉点の帰属、原稿の証明、独立点検、計算、形式証明を区別する。全既存数学checkerの一括再実行、形式証明器、人間の査読を実施したとは扱わない。
+今回追加した原稿の五正常形の尽性、実際の基底選択、全A0/H係数と全十B係数を保持する線型消去、共鳴値を失わない定数係数の恒等式、既知の純粋型分類の適用を独立AI点検した。計算については二つの零端点の比例型・非可換型・独立可換型の三checkerを実行し、全項目PASSを確認した。独立な座標計算では既存の射影場・外積・Lie作用のhelperを使わず、全係数の階数十二・十七・十八の線型系、定数障害と消去恒等式、比例型の任意パラメーターでの直接四座標Jacobiを再計算した。線型系の全解を得ることと、その必要条件の全パラメーターがPoisson解であることは区別し、後者を述べる比例型では十分性も検算した。
 
-平方零境界の六checkerと、因子交換を加えたCasimir checkerを全実行し、全項目PASSを確認した。静的監査は175 checker・176コマンド・18群、106成分・19分類領域、181 TeXソース・1498ラベル・25使用文献キーを照合し、構文・依存・入力・文献・参照に欠落を認めない。LuaLaTeX・latexmkによる全体組版は592頁・221ブックマークで完了し、SyncTeXを生成した。最終ログに未定義参照・未定義文献・欠字・Overfull・Underfullはない。表題、新しい平方零境界の六節、跡直交性補題、残る完全分類の問題を含む11頁（1, 415, 417, 418, 420, 422, 425, 427, 428, 429, 589頁）を画像で確認した。namerefによるlabel定義の置換と旧字体指定 `\rm` の警告は残る。
+106成分と既存の一般局所環を保持し、今回は成分数を増やしていない。未帰属の各pureは零・相異なる共点三直線・三重直線に限られるが、全Poisson概型の成分数の確定や全局所環の決定には至っていない。原稿上の証明、今回の独立AI点検、厳密計算、形式証明を区別する。全既存数学checkerの一括再実行、形式証明器、人間の査読を実施したとは扱わない。文献上の新規性の網羅的確認は未完である。
+
+静的監査は178 checker・179コマンド・18群、106成分・21分類領域、185 TeXソース・1516ラベル・25使用文献キーを照合し、構文・依存・入力・文献・参照に欠落を認めない。LuaLaTeX・latexmkによる全体組版は599頁・225ブックマークで完了し、SyncTeXを生成した。最終ログに未定義参照・未定義文献・欠字・Overfull・Underfullはない。表題、新しい五正常形・三分岐証明・統括定理、残余三型の系、未解決問題を含む11頁（1, 430, 431, 432, 433, 434, 435, 436, 437, 572, 597頁）を画像で確認した。namerefによるlabel定義の置換と旧字体指定 `\rm` の警告は残る。
+
+集約証明の依存先も点検し、共通核型が使う二重直線の尽性が、新しい零端点・全三角形の尽性に依存しないことを確認した。P0の再開ノートでは、一般点の2×2混合評価階数と全点の階数、8×8混合係数階数を明確に区別し、全点での階数2という解釈を否定する大域Poisson例を保存した。その例の四Jacobi式と境界での階数低下も直接計算した。これはノートの説明の訂正であり、既証の成分帰属の結論を変えない。
 
 PDFとSyncTeXの出力先は `build/`。日本語パッケージ・フォントを含むTeX Live環境が必要であり、VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。

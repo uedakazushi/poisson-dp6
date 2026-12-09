@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.36. 三角形純粋成分の全係数系と境界還元。
+% 2026-12-10 / v0.58. 三角形純粋成分の全係数系と境界還元。
 
 \subsection{三角形純粋成分の全係数系と境界の冪零行列束}
 \label{sec:product-triangle-pure-reduction}
@@ -11,10 +11,10 @@
 第二純粋成分との係数比をさらに規格化することはしない。
 本節の結果は全係数を保持する必要十分方程式系と、
 その境界条件による有限個の正常族への還元である。
-三境界すべてが非対数的な方程式系の全解および全体の成分帰属は未完である。
-ただし、正則冪零元を含む境界束を持つ全入力の帰属は
-定理\ref{thm:product-triangle-regular-boundary-exhaustive}で得る。
-少なくとも一本が対数的な場合の帰属は系\ref{cor:product-triangle-poisson-boundary-exhaustive}で得る。
+この全係数系を、Poisson境界、正則境界、平方零境界の順に解析し、
+全閉点の成分帰属を定理\ref{thm:product-triangle-pure-exhaustive}で総括する。
+正則冪零元を含む境界束には定理\ref{thm:product-triangle-regular-boundary-exhaustive}を、
+少なくとも一本が対数的な場合には系\ref{cor:product-triangle-poisson-boundary-exhaustive}を用いる。
 
 $E_{ij}$ の添字を $0,1,2$ とし、$M\in\mathfrak{sl}_3$ に対して
 $Y=(1,c,d)^t$、$MY=(w_0,w_1,w_2)^t$ と置く。
@@ -256,15 +256,16 @@ $B=\sum_{p+q\le3}b_{pq}c^pd^q$ に対する条件は、全ての $(p,q)$ と $i=
 また第一純粋成分が三角形であるだけでは、全退化因子の単純正規交差性は従わない。
 従ってSNCの場合の成分帰属を、第一純粋成分の形だけから適用することはできない。
 
-\paragraph{検算と残る課題.}
+\paragraph{検算と全帰属への接続.}
 \nolinkurl{computations/check_product_triangle_pure_reduction.py} は
 64個の混合係数と十個の第二純粋係数を独立な記号として、
 四つの全Jacobi式と上の十行列・八三次式の恒等的な一致を有理数上で確認する。
 三境界の交換子恒等式、無限遠座標変換、冪零行列束の五表示と正常化恒等式、
 全対数型および対角型の係数条件も確認する。
 幾何学的な尽性は上の証明によるものであり、形式証明器による検証ではない。
-残る核心は、系\ref{cor:product-triangle-minimal-boundary-reduction}の
-非零平方零境界三束のうち、
-系\ref{cor:product-triangle-squarezero-endpoint-reduction}に残る
-$P=E_{02},R=L=0$ の零端点入力を、特殊枝を失わず解いて全成分帰属を示すことである。
-全対数型の帰属は定理\ref{thm:product-triangle-log-exhaustive}で完了する。
+平方零境界の解析は系\ref{cor:product-triangle-minimal-boundary-reduction}から始め、
+二次元三束と一次元束を経て $P=E_{02},R=L=0$ の入力へ還元する。
+この零端点の全帰属は定理\ref{thm:product-triangle-zeroend-exhaustive}で得られ、
+定理\ref{thm:product-triangle-pure-exhaustive}が全三角形型を覆う。
+全対数型に対するより具体的な帰属先は定理\ref{thm:product-triangle-log-exhaustive}に記す。
+これらは閉点の帰属であり、全係数イデアルの根基性や全特殊点の局所環は結論しない。

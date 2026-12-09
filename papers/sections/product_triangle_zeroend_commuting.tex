@@ -1,0 +1,147 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.58. 二つの零端点と独立可換対の全帰属。
+
+\subsection{二つの零端点と独立な可換平方零対}
+\label{sec:product-triangle-zeroend-commuting}
+
+本節では $A=ab$、$R=L=0$ とし、
+第一純粋式の係数 $A$ と行列 $A_0$ を区別する。
+
+\begin{theorem}[独立可換端点の全帰属]
+\label{thm:product-triangle-zeroend-commuting}
+三つの境界束の全元が平方零である大域Poisson構造について、
+$R=L=0$ とし、$P,K$ は線型独立で $PK=KP=0$ を満たすとする。
+実際のtarget射影変換により $P=E_{02}$ としたとき、次の二つの場合に限られる。
+\begin{enumerate}
+\item 共通像型では $K=E_{01}$ とでき、$B=0$、$Q=S=0$ が必要である。
+\item 共通核型では $K=E_{12}$ とでき、第二純粋式は
+\begin{equation}
+ \label{eq:product-triangle-zeroend-commuting-kernel-pure}
+ B=d(\alpha c+\beta d+\gamma cd+\delta d^2),
+ \qquad \alpha\delta-\beta\gamma=-1
+\end{equation}
+を満たす。$\alpha\ne0$ なら滑らかな二次曲線と割線の和、
+$\alpha=0$ なら二重直線と別線の和を零因子に持つ。
+\end{enumerate}
+従ってこれらの全閉点は認定済み成分の和に属する。
+第二純粋式の係数や一般Poisson階数に追加仮定は置かない。
+\end{theorem}
+
+\begin{proof}
+まず $F=E_{02}$ とする。$P^2=0$、$P\ne0$ より、target共役で $P=F$ とできる。
+$[K,F]=0$ のトレース零中心化代数は
+\[
+ \begin{pmatrix}t&k&m\\0&-2t&n\\0&0&t\end{pmatrix}
+\]
+である。その三乗の跡は $-6t^3$ であるから、閉点上の冪零性により $t=0$。
+$K^2=0$ は $kn=0$ を与える。
+独立性により $(k,n)\ne(0,0)$ なので、共通像型 $k\ne0,n=0$ と
+共通核型 $k=0,n\ne0$ が全てである。
+それぞれ
+\[
+ \operatorname{diag}(1,k,1)\bigl(I+(m/k)E_{12}\bigr),\qquad
+ \operatorname{diag}(1,1/n,1)\bigl(I-(m/n)E_{01}\bigr)
+\]
+による共役は $F$ を固定し、$K$ を $E_{01}$ または $E_{12}$ に移す。
+従って束の抽象的な基底変更を使わず、順序付きの $P,K$ をこの二型に正常化できる。
+
+両型に共通して、平坦性と第二純粋式の方程式から
+\begin{equation}
+ \label{eq:product-triangle-zeroend-commuting-linear-input}
+ [H,F]=F,\qquad [H-A_0,K]=-K,\qquad
+ \mathcal L_{X_F}B-X_{A_0}\wedge X_F=0,\qquad
+ \mathcal L_{X_K}B+X_{A_0}\wedge X_K=0
+\end{equation}
+を用いる。これは $A_0,H$ の各八係数と $B$ の全十係数に関する線型系である。
+以下の解消は有理数の定数pivotだけで行い、gradingの固有値差や未知係数を除算しない。
+
+\emph{共通像型。}
+$K=E_{01}$ とする。式\eqref{eq:product-triangle-zeroend-commuting-linear-input}の
+係数行列の階数は十七であり、その全解は
+\begin{equation}
+ \label{eq:product-triangle-zeroend-commuting-image-linear}
+ \begin{gathered}
+ A_0=\begin{pmatrix}1-t&x&z\\0&(t-1)/2&0\\0&0&(t-1)/2\end{pmatrix},\qquad
+ H=\begin{pmatrix}(1-t)/2&y&w\\0&t&0\\0&0&-(t+1)/2\end{pmatrix},\\
+ B=b_3d^3+b_6cd^2+b_8c^2d+b_9c^3
+ \end{gathered}
+\end{equation}
+である。$X_F\wedge X_K=0$ より $T_0=\mathcal L_{X_{A_0}}B$、
+$T_1=\mathcal L_{X_H}B$ であり、係数抽出を $[c^id^j]$ で表すと
+\[
+\begin{aligned}
+ [d^3](T_1+T_0)&=-3b_3,&
+ [cd^2]T_1&=-b_6,\\
+ [c^2d](T_1-T_0)&=b_8,&
+ [c^3](T_1-2T_0)&=3b_9.
+\end{aligned}
+\]
+従って $t$ の全値で $B=0$ である。
+
+$F_{00}=F_{30}=0$ は $[Q,F]=[S,E_{01}]=0$ を与える。
+両中心化代数の三乗の跡を用い、$Q,S$ の冪零性から
+\[
+ Q=qE_{01}+uF+vE_{12},\qquad
+ S=rE_{01}+\zeta F+jE_{21}
+\]
+と書ける。$F_{10}$ の $(1,2)$ 成分は $-v$、$F_{20}$ の $(2,1)$ 成分は $-j$ なので
+$v=j=0$ となる。この代入後、残る式は定数係数の恒等式
+\[
+\begin{aligned}
+ [c^2d]T_3-(F_{10})_{01}&=3q,&
+ [cd^2]T_3-(F_{10})_{02}&=3u,\\
+ [c^2d]T_5-(F_{20})_{01}&=3r,&
+ [cd^2]T_5-(F_{20})_{02}&=3\zeta
+\end{aligned}
+\]
+を満たす。従って $Q=S=0$ である。
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}により全点が帰属する。
+
+\emph{共通核型。}
+$K=E_{12}$ とする。式\eqref{eq:product-triangle-zeroend-commuting-linear-input}の
+階数は十八であり、その全解は
+\begin{equation}
+ \label{eq:product-triangle-zeroend-commuting-kernel-linear}
+ \begin{gathered}
+ A_0=\begin{pmatrix}-\alpha/3&-2\nu&-\gamma\\-2\mu&-\alpha/3&-\beta\\0&0&2\alpha/3\end{pmatrix},\qquad
+ H=\begin{pmatrix}\alpha/3+1&-2\nu&h_2\\0&-2\alpha/3-1&h_5\\0&0&\alpha/3\end{pmatrix},\\
+ B=d(\mu+\beta d+\delta d^2+\alpha c+\gamma cd+\nu c^2)
+ \end{gathered}
+\end{equation}
+である。$[K,F]=0$ より $F_{11}=[H,A_0]$ であり、
+$T_0=\mathcal L_{X_{A_0}}B+2d^3$ である。
+全係数で次の恒等式を得る。
+\[
+\begin{aligned}
+ (F_{11})_{10}+[d]T_0&=4\mu,\\
+ (F_{11})_{01}-[c^2d]T_0&=-4\nu,\\
+ [d^3]T_0&=2(\alpha\delta-\beta\gamma+1).
+\end{aligned}
+\]
+従って $\mu=\nu=0$ であり、式\eqref{eq:product-triangle-zeroend-commuting-kernel-pure}を得る。
+この必要条件の導出は $Q,S$ の形を事前に制限せずに成立する。
+
+第二純粋式の斉次化は
+\[
+ y_2\bigl(\alpha y_0y_1+\beta y_0y_2+\gamma y_1y_2+\delta y_2^2\bigr)
+\]
+である。括弧内の二次式のHessian行列式は
+$2\alpha(\beta\gamma-\alpha\delta)=2\alpha$ である。
+$\alpha\ne0$ なら滑らかであり、$y_2=0$ への制限は $\alpha y_0y_1$ だから割線である。
+従って定理\ref{thm:product-conic-line-pure-exhaustive}を適用できる。
+$\alpha=0$ なら $\beta\gamma=1$ なので、第二純粋式は
+\[
+ y_2^2(\beta y_0+\gamma y_1+\delta y_2)
+\]
+となり、二重直線と別線の和である。
+この場合には定理\ref{thm:product-doubleline-pure-exhaustive}を適用する。
+以上で両型の全閉点が帰属した。
+\end{proof}
+
+\paragraph{検算範囲。}
+\nolinkurl{computations/check_product_triangle_zeroend_commuting.py} は、
+順序付き係数を保つ実target共役、中心化代数、全二十六係数の線型系の
+階数十七・十八と全解、共鳴値を落とさない定数係数の消去恒等式、
+第二純粋式のHessianと退化型を有理数上で確認する。
+必要条件の表示全体がPoisson解であるとは主張せず、
+閉点での冪零性と既知の尽性定理への適用は本文の証明による。

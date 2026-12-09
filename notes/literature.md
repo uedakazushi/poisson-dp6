@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.57。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.58。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -21,7 +21,7 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 
 ## 四次元積の一次資料と適用範囲
 
-Pym, *Constructions and classifications of projective Poisson varieties*, Lett. Math. Phys.108(2018),573–632、[出版社一次本文](https://link.springer.com/article/10.1007/s11005-017-0984-5)、DOI10.1007/s11005-017-0984-5、Proposition2.2・§2.2・Figure2を確認した。2026-12-09には[arXiv一次本文](https://arxiv.org/pdf/1701.08852)の同命題とFigure2を再照合した。平面Poisson構造と三次曲線の対応、古典的な九つの曲線型は既知の背景である。本稿の二重直線＋別線の尽性と、三角形でPoisson境界直線を持つ全構造の帰属は、P²×P²の混合係数と他方の全pureを含む補完の帰属であり、この曲線型の分類から直接従うものではない。Z_x/y^(△,5)の混合階数5・滑らかな16次元開軌道成分の先行性も未確認である。共鳴値−3,3/2,2の六成分と一般局所環の先行性は未確認。検索で直接一致する結果が見つからないことを新規性の証明としない。
+Pym, *Constructions and classifications of projective Poisson varieties*, Lett. Math. Phys.108(2018),573–632、[出版社一次本文](https://link.springer.com/article/10.1007/s11005-017-0984-5)、DOI10.1007/s11005-017-0984-5、Proposition2.2・§2.2・Figure2を確認した。2026-12-10に[arXiv一次本文](https://arxiv.org/pdf/1701.08852)の同命題とFigure2を再照合した。平面Poisson構造と三次曲線の対応、古典的な九つの曲線型は既知の背景である。本稿の二重直線＋別線の尽性と、境界のPoisson性を仮定しない三角形pureの全構造の帰属は、P²×P²の混合係数と他方の全pureを含む補完の帰属であり、この曲線型の分類から直接従うものではない。Z_x/y^(△,5)の混合階数5・滑らかな16次元開軌道成分の先行性も未確認である。共鳴値−3,3/2,2の六成分と一般局所環の先行性は未確認。検索で直接一致する結果が見つからないことを新規性の証明としない。
 
 Losik–Michor–Popov, *On polarizations in invariant theory*, J. Algebra 301 (2006), 406–424、DOI [10.1016/j.jalgebra.2005.07.008](https://doi.org/10.1016/j.jalgebra.2005.07.008)、[著者の一次PDF](https://www.mat.univie.ac.at/~michor/polariz.pdf)のTheorem 3.16の証明・式(49)（pp.422–423）とCorollary 3.17（p.424）を2026-12-10に確認した。式(49)は本稿と同じ `〈E01+E12,E10−E21〉` を掲載し、全元の冪零性と非三角化可能性を示す。従ってこの行列束の存在は既知である。本稿の追加部分は、三角形境界としてこの束を持つ全64混合＋10第二pure系の補完を尽くし、実Poisson pencilで既認定成分の和へ帰属させることにある。一次元正則束と二つの三角化可能正則束の全補完も含め、このPoisson帰属定理の文献上の先行性は未確認である。書誌キーは `LosikMichorPopov2006`。
 
@@ -30,6 +30,8 @@ Losik–Michor–Popov, *On polarizations in invariant theory*, J. Algebra 301 (
 明示Weierstrass行列Mのu=0の場合は既知である。Ishitsuka, *An algorithm to obtain linear determinantal representations of smooth plane cubics over finite fields*, JSIAM Letters8(2016),69–72、DOI10.14495/jsiaml.8.69、[出版元PDF](https://www.jstage.jst.go.jp/article/jsiaml/8/0/8_69/_pdf)、Remark4（pp70–71）にGalinatの表示として掲載される。原式と巻頁・DOIを確認した。余核とηの符号は本稿の列ベクトル規約で直接決め、既知の行列式表示と今回の単純極接続・Jacobi恒等式・全帰属を区別する。
 
 特異既約曲線の線型行列式分解には、Beauville, *Determinantal Hypersurfaces*, Michigan Math. J.48(2000),39–64、[著者PDF](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)、Proposition1.11を用いる。この命題は一般ACM層に対するもので、特異曲線上の線束にも適用できる。非自明次数零線束のH⁰/H¹消滅と、曲線の場合のACM条件を確認した。Proposition3.1の滑らかさを外したと見なすのではない。
+
+Okumura, *SNC Log Symplectic Structures on Fano Products*, Canadian Mathematical Bulletin63(4)(2020),891–900、DOI [10.4153/S0008439520000120](https://doi.org/10.4153/S0008439520000120)、[出版社一次PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C63844DFDB98B80EC154ECF7F059B60B/S0008439520000120a.pdf/snc_log_symplectic_structures_on_fano_products.pdf)のTheorem1.2（p.892）を2026-12-10に確認した。同定理は各Fano因子のPicard数1・次元3以上と、全退化因子が被約SNCであることを仮定する。P²×P²は因子次元の仮定を満たさず、一方のpureが三角形という条件だけでは全退化因子のSNC性も保証しない。本稿の `thm:product-triangle-pure-exhaustive` は他方pure・混合係数・全退化因子にその仮定を置かない全閉点帰属であり、この既知SNC定理の直接適用ではない。五正常形と全補完の尽性の先行性はなお未確認である。
 
 直接使う一次資料はPym2018 Proposition 5.14 / Example 5.7、Okumura2020 Theorem 1.2の仮定、FKMM1999 §1.2と2015訂正。Pym・Okumuraの原文と適用範囲は確認済みである。Pymのmonopole例の次元表記は使わず、[モノポール構成](product_elliptic_and_casimir.md#bilinear-divisor)の簡約で四次元の式を直接導出する。Gotoの原論文の書誌はDOI 10.1090/conm/309/05342（2002、Contemporary Mathematics 309、69–84）で確認したが本文は未取得。
 

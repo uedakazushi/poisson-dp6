@@ -1,0 +1,129 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.58. 三角形純粋型の全閉点帰属。
+
+\subsection{三角形純粋型の全帰属}
+\label{sec:product-triangle-exhaustiveness}
+
+三つの境界束の零・正則冪零・平方零という場合分けを合わせ、
+第一純粋式が三角形である全入力の閉点帰属を結論する。
+まず、平方零境界の還元で最後に現れる二つの零端点を処理する。
+記号は
+\[
+ (M_0,\ldots,M_7)=(A_0,H,P,Q,R,S,K,L)
+\]
+とし、第二純粋式 $B$ の十係数を全て保持する。
+
+\begin{theorem}[二つの零端点を持つ平方零境界の尽性]
+\label{thm:product-triangle-zeroend-exhaustive}
+第一純粋式が $A=ab$ である大域Poisson構造について、
+三つの境界束 $\langle P,R\rangle$、$\langle Q,S\rangle$、
+$\langle K,L\rangle$ の全元が平方零であり、$R=L=0$ とする。
+この構造の閉点は、本稿で認定した既約成分の和に属する。
+$P,K$ の非零性、第二純粋式、一般Poisson階数には追加仮定を置かない。
+\end{theorem}
+
+\begin{proof}
+$P=0$、$K=0$、または $(Q,S)=(0,0)$ なら、少なくとも一つの境界束が零である。
+その境界直線の逆像はPoisson因子なので、
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}を適用できる。
+従って以下では $P,K\ne0$ としてよい。
+
+平方零性と補題\ref{lem:product-triangle-squarezero-opposite-trace}から
+\[
+ P^2=K^2=0,\qquad \operatorname{tr}(PK)=0
+\]
+を得る。補題\ref{lem:product-triangle-zeroend-five-pairs}により、
+実際のtarget共役で $P=F=E_{02}$ とした上で、$K$ は次の五型に限られる。
+\[
+\begin{array}{c|l}
+ K&\text{全Poisson解についての帰結}\\\hline
+ E_{10}&\text{不存在}\\
+ E_{21}&\text{不存在}\\
+ E_{01}&Q=S=B=0\\
+ E_{12}&\text{第二純粋曲線が二次曲線と割線、または二重直線と別線}\\
+ \kappa F\ (\kappa\ne0)&Q=S=B=0
+\end{array}
+\]
+最初の二型は定理\ref{thm:product-triangle-zeroend-noncommuting-exclusion}が排除する。
+比例型は定理\ref{thm:product-triangle-zeroend-proportional}、
+独立な可換二型は定理\ref{thm:product-triangle-zeroend-commuting}による。
+$Q=S=0$ の場合は再びPoisson境界の全帰属を使う。
+共通核型では、式\eqref{eq:product-triangle-zeroend-commuting-kernel-pure}の
+$\alpha\delta-\beta\gamma=-1$ が第二純粋式の非零性と上記二型への分類を保証し、
+定理\ref{thm:product-conic-line-pure-exhaustive}または
+定理\ref{thm:product-doubleline-pure-exhaustive}を適用できる。
+五型は順序付き対 $(P,K)$ の実際の同時共役による尽性であり、
+境界束の抽象的な基底変更や負転置を同値変換として使っていない。
+これで全場合を尽くした。
+\end{proof}
+
+\begin{theorem}[三角形純粋型の尽性]
+\label{thm:product-triangle-pure-exhaustive}
+$X=\PP^2\times\PP^2$ 上のPoisson構造について、
+少なくとも一方の純粋成分が非零で、その零因子が相異なる非共点三直線の和であるとする。
+この構造は、系\ref{cor:product-components}で認定した既約成分の和に属する。
+Poisson階数、他方の純粋成分、境界直線の逆像のPoisson性、
+混合係数の最高次に追加仮定は置かない。
+\end{theorem}
+
+\begin{proof}
+必要なら因子を交換し、第一因子の射影変換と双ベクトル全体の非零尺度により
+$A=ab$ とする。定理\ref{thm:product-triangle-pure-finite-reduction}は、
+全六十四混合係数と全十第二純粋係数について、三つの境界束の全元が冪零であることを与える。
+以下で、境界束の次元と順序付き端係数に関する全ての場合を扱う。
+
+\emph{零境界または正則冪零元を含む境界。}
+いずれかの境界束が零なら、
+系\ref{cor:product-triangle-poisson-boundary-exhaustive}により帰属する。
+いずれかの束が正則冪零元を含むなら、
+定理\ref{thm:product-triangle-regular-boundary-exhaustive}により帰属する。
+従って残る三束は全て非零であり、各元は階数一以下の冪零行列、すなわち平方零行列である。
+
+\emph{三つとも二次元の平方零境界。}
+三束が全て二次元なら、
+定理\ref{thm:product-triangle-three-two-dimensional-boundaries}が全配置を尽くす。
+その全補完は $\mathcal K_\vee$ または $\mathcal K_{\mathrm s}$ に属する。
+従って残る場合には、少なくとも一つの境界束が一次元である。
+
+\emph{一次元境界とその零端点。}
+実際のsource射影変換でその辺を $a=0$ に移すと、
+ある非零平方零行列 $F$ に対し $P=pF,R=rF$、$(p,r)\ne(0,0)$ と書ける。
+$pr\ne0$ なら、定理\ref{thm:product-triangle-squarezero-line-two-endpoints}により帰属する。
+一方の係数が零なら、辺の端点を交換するsource射影変換とtarget共役により
+$P=E_{02},R=0$ とできる。
+これは系\ref{cor:product-triangle-squarezero-endpoint-reduction}の正常化であり、
+境界束の抽象的な基底変更ではない。
+
+この正常化の下で $L\notin\CC P$ なら、
+定理\ref{thm:product-triangle-squarezero-endpoint-independent}により帰属する。
+$L=\lambda P$、$\lambda\ne0$ なら、
+定理\ref{thm:product-triangle-squarezero-endpoint-proportional-nonzero}により帰属する。
+残る $L=0$ の場合は、直前の
+定理\ref{thm:product-triangle-zeroend-exhaustive}の仮定そのものである。
+従ってこの場合も帰属する。
+
+以上は零境界、正則境界、全二次元平方零境界、一次元境界の両端非零・一端零、
+さらに残る $L$ の独立・非零比例・零の全てを覆う。
+認定済み成分の有限和は両因子の自己同型、全体尺度、因子交換で保たれるため、
+最初の変換を戻して結論を得る。
+\end{proof}
+
+\begin{remark}[二重直線型への依存と閉点尽性の範囲]
+共通核型の $\alpha=0$ では、
+定理\ref{thm:product-doubleline-pure-exhaustive}を第二純粋因子に適用した。
+同定理の証明は、二重直線型の正則境界と五つの非正則入力の全補完から成り、
+そこで三角形型へ移す枝には、既証の全対数型、一境界型、定数二境界型、
+片側アフィン型の帰属と、明示的に構成した三角形成分族だけを用いている。
+具体的な尽性入力は定理\ref{thm:product-triangle-log-exhaustive}、
+定理\ref{thm:product-triangle-one-boundary-complete}、
+定理\ref{thm:product-triangle-constant-two-boundaries}、
+系\ref{cor:product-triangle-one-affine-exhaustive}であり、
+本節の零端点・全三角形の尽性には依存しない。
+従って二重直線型を経由する上の証明に循環はない。
+二重直線の節に置いた純粋型残余の系は、本定理を使う帰結であり、
+ここでの入力には用いていない。
+
+本節の結論は全Poisson閉点の成分帰属である。
+固定三角形純粋型の係数概型の被約性、全成分の交叉、特殊点の完備局所環は結論しない。
+また、三角形純粋成分を持たない残余全体の尽性とは区別する。
+\end{remark}

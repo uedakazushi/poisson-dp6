@@ -1,0 +1,135 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.58. 二つの零端点に残る五つの対と比例型の全補完。
+
+\subsection{二つの零端点の行列対と比例型}
+\label{sec:product-triangle-zeroend-proportional}
+
+系\ref{cor:product-triangle-squarezero-two-zero-endpoints}と
+補題\ref{lem:product-triangle-squarezero-opposite-trace}の残余入力を扱う。
+第一純粋式は $A=ab$、$R=L=0$ であり、
+$P,K$ は非零平方零行列で $\operatorname{tr}(PK)=0$ を満たす。
+まずこの二つの行列を、実際のtarget共役だけで分類する。
+
+\begin{lemma}[跡直交な平方零対の五正常形]
+\label{lem:product-triangle-zeroend-five-pairs}
+$P,K\in\mathfrak{sl}_3(\CC)$ が非零で
+$P^2=K^2=0$、$\operatorname{tr}(PK)=0$ を満たすとする。
+同時共役により $P=E_{02}$ とした上で、$K$ は次のいずれかにできる。
+\[
+ E_{10},\qquad E_{21},\qquad E_{01},\qquad E_{12},\qquad
+ \kappa E_{02}\quad(\kappa\ne0).
+\]
+最初の二つはそれぞれ $PK=0, KP\ne0$ と $PK\ne0,KP=0$、
+次の二つは独立な共通像対と共通核対、最後は比例対である。
+\end{lemma}
+\begin{proof}
+三次元の非零平方零行列は階数一なので
+$P=u\otimes\alpha$、$K=v\otimes\beta$ と書ける。
+$\alpha(u)=\beta(v)=0$ であり、跡条件は
+$\alpha(v)\beta(u)=0$ である。
+
+$PK=0,KP\ne0$ のとき、$\alpha(v)=0$、$\beta(u)\ne0$ である。
+$e_0=u$、$e_1=\beta(u)v$ とし、
+$\alpha(e_2)=1$、$\beta(e_2)=0$ を満たす $e_2$ を選ぶ。
+この基底では $Pe_2=e_0$、$Ke_0=e_1$ だけが非零なので、
+$(P,K)=(E_{02},E_{10})$ となる。
+
+$PK\ne0,KP=0$ のとき、$\alpha(v)\ne0$、$\beta(u)=0$ である。
+$e_0=u$、$e_2=v/\alpha(v)$ とし、
+$\alpha(e_1)=0$、$\beta(e_1)=1/\alpha(v)$ を満たす $e_1$ を選ぶ。
+この基底では $Pe_2=e_0$、$Ke_1=e_2$ だけが非零なので、
+$(P,K)=(E_{02},E_{21})$ となる。
+いずれの場合も $\alpha,\beta$ が独立であるため、指定したベクトルを選べる。
+
+最後に $PK=KP=0$ とする。
+像直線が等しいなら $P=u\otimes\alpha$、$K=u\otimes\gamma$ と書く。
+$\alpha,\gamma$ が比例すれば $K=\kappa P$ である。
+独立なら $e_0=u$ とし、
+\[
+ \alpha(e_1)=0,\quad\gamma(e_1)=1,\qquad
+ \alpha(e_2)=1,\quad\gamma(e_2)=0
+\]
+となる基底を選ぶと $(P,K)=(E_{02},E_{01})$ である。
+像直線が異なるなら $u,v$ は独立で、両者は $\ker\alpha\cap\ker\beta$ に入る。
+従って $\beta=t\alpha$、$t\ne0$ である。
+$e_0=u$、$e_1=tv$、$\alpha(e_2)=1$ となる基底では
+$(P,K)=(E_{02},E_{12})$ となる。
+全て基底の選択による同時共役であり、行列の転置や境界束の抽象的な基底変更を使わない。
+\end{proof}
+
+\begin{theorem}[二つの零端点の比例対の全補完]
+\label{thm:product-triangle-zeroend-proportional}
+第一純粋式が $A=ab$ であり、
+\[
+ P=F=E_{02},\qquad R=L=0,\qquad K=\kappa F,\qquad\kappa\ne0
+\]
+となる大域Poisson構造を考える。
+$A_0,H,Q,S$ と第二純粋式 $B$ に追加の仮定を置かなくても、
+必ず $Q=S=B=0$ である。
+さらに、$P,K$ を固定する実際のtarget共役で、その全補完は
+\begin{equation}
+\label{eq:product-triangle-zeroend-proportional-normal}
+ A_0=2D,\qquad
+ H=\begin{pmatrix}h+1&0&0\\0&-2h-1&z\\0&0&h\end{pmatrix},
+ \qquad D=\operatorname{diag}(2/3,-1/3,-1/3)
+\end{equation}
+と表せる。$h,z\in\CC$ は任意である。
+全ての閉点は認定済み成分の和に属する。
+\end{theorem}
+\begin{proof}
+まず $A_0,H,Q,S$ は各八係数、$B$ は全十係数を持つものとして扱う。
+$F_{01}=F_{21}=0$ の差から
+\[
+ [H,F]=F,\qquad [A_0,F]=2F
+\]
+を得る。$F_{00}=F_{30}=0$ は $[Q,F]=[S,F]=0$ を与え、
+$F_{11}=0$ は $[H,A_0]=0$ を与える。
+一方、二つの純粋方程式は
+\[
+ T_2=\mathcal L_{X_F}B-X_{A_0}\wedge X_F=0,\qquad
+ \frac{T_6}{\kappa}=\mathcal L_{X_F}B+X_{A_0}\wedge X_F=0
+\]
+である。その和差により
+\[
+ \mathcal L_{X_F}B=0,\qquad X_{A_0}\wedge X_F=0.
+\]
+grading条件と第二式を解くと
+\[
+ A_0=2D+bE_{01}+gF
+\]
+となる。この表示は $A_0$ の全八係数から得る全解である。
+$Z=(bE_{01}+gF)/2$ と置くと $Z^2=0$ であり、
+実際のtarget変換 $I+Z$ は $P,K$ を固定して $A_0$ を $2D$ へ移す。
+以下この変換後の座標を用いる。
+
+$F_{10}=F_{20}=0$ と $[Q,F]=[S,F]=0$ は
+\[
+ (\operatorname{ad}(2D)+1)Q=0,\qquad
+ (\operatorname{ad}(2D)+1)S=0
+\]
+を与える。
+$\operatorname{ad}(2D)$ の固有値は $0,2,-2$ なので、
+$\operatorname{ad}(2D)+1$ は可逆である。その $\mathfrak{sl}_3$ 上の行列式は $9$ である。
+従って $Q=S=0$ となる。
+
+$X_F=-d(c\partial_c+d\partial_d)$ であるから
+\[
+ \mathcal L_{X_F}B=d(3-c\partial_c-d\partial_d)B=0
+\]
+は $B$ が斉次三次式であることを意味する。
+一方 $T_0=\mathcal L_{X_{2D}}B=-2B=0$ なので、$B=0$ である。
+$[H,F]=F$ と $[H,2D]=0$ の全解は
+式\eqref{eq:product-triangle-zeroend-proportional-normal}である。
+この表示を全十行列式・八純粋式へ代入すると恒等的に零となるため、全ての $h,z$ が実際の補完を与える。
+
+$Q=S=0$ により三角形の一辺の逆像がPoisson因子である。
+従って系\ref{cor:product-triangle-poisson-boundary-exhaustive}を適用すると全閉点の帰属が従う。
+一般Poisson階数やこの切片の概型構造について、追加の結論は主張しない。
+\end{proof}
+
+\paragraph{検算範囲。}
+\nolinkurl{computations/check_product_triangle_zeroend_proportional.py} は、
+五正常形の積の型、全行列・全純粋係数を保った方程式の和差、
+十八係数に対する階数十二の線型消去と全解、実target共役、随伴作用の行列式 $9$、
+$H$ の全gradingと任意パラメーターでの全Jacobi条件を検証する。
+五正常形の尽性は上の基底選択の証明による。

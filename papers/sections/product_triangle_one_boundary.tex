@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.38. 一境界非対数の行列束と混合階数三・四の六成分。
+% 2026-12-10 / v0.58. 一境界非対数の行列束と混合階数三・四の六成分。
 
 \subsection{三角形の一境界非対数型と混合階数四の四成分}
 \label{sec:product-triangle-one-boundary}
@@ -254,7 +254,7 @@ $L_PB=X_{A_0}\wedge X_P$ が表示の三係数を一意に定める。
 従って全解が $\lambda_x$ であり、証明を終える。
 \end{proof}
 
-\paragraph{検算と残る範囲.}
+\paragraph{検算と適用範囲.}
 \nolinkurl{computations/check_product_triangle_one_boundary.py} は
 全grading行列の線型解、全十係数の不変三次式空間、
 式\eqref{eq:product-triangle-one-boundary-regular-five}の全イデアル、
@@ -263,7 +263,9 @@ $L_PB=X_{A_0}\wedge X_P$ が表示の三係数を一意に定める。
 非零小行列式を再生成し、\texttt{--certificates} で行・列の添字も表示する。
 ここで得た尽性は、一境界非対数型のうち二次元行列束または正則冪零方向を持つ範囲である。
 最小冪零行列一つが張る一次元境界空間は後続の議論で扱う。
-二境界以上が非対数的な場合、および新成分の境界・交叉の全局所概型は別に残る。
+二境界以上が非対数的な場合の閉点帰属は
+定理\ref{thm:product-triangle-pure-exhaustive}に含まれる。
+成分の境界・交叉の全局所概型は、閉点の帰属とは別の問題として残る。
 
 \subsection{最小冪零境界からの非Lie支持二成分}
 \label{sec:product-triangle-minimal-components}

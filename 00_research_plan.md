@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-10 / v0.57。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-10 / v0.58。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と達成基準
 
@@ -8,19 +8,20 @@
 
 現在は少なくとも106成分。一般Poisson階数2の成分は正確に8、認定済み一般階数4は98。一般滑らか83、横断二重16、長さ3が5、長さ4が2である。**106は下界であり、総数の予想として固定しない。** 全体の尽性と文献上の新規性は未確定。
 
-全rank≤2点、一方pureが被約既約三次・滑らかな二次曲線＋直線・二重直線＋別線となる全構造は帰属済み。三角形では少なくとも一本の境界直線の逆像がPoisson因子なら全帰属した。さらに、いずれかの境界束が正則冪零元を含む全構造を帰属した。三つの平方零境界束が全て二次元なら共通像・共通核の独立配置だけが可能で、それぞれK_vee・K_sに全帰属する。一次元平方零束の両端が非零な場合も全帰属した。三角形の残部は、三束が非零かつ平方零で、一次元束に零端点がある場合に限る。さらにP=E02、R=0の下でLが非零な全補完も帰属し、残部はR=L=0である。未帰属点があれば一般rank4・非SNCで、各pureは零・三角形・相異なる共点三直線・三重直線の四型に限る。
+全rank≤2点、一方pureが被約既約三次・滑らかな二次曲線＋直線・二重直線＋別線・三角形となる全構造は帰属済み。三角形の尽性は [統括定理](papers/sections/product_triangle_exhaustiveness.tex) `thm:product-triangle-pure-exhaustive` にまとめた。他方pure、最高次混合係数、境界直線のPoisson性、一般Poisson階数に追加仮定を置かない。未帰属点があれば一般rank4・非SNCであり、各pureは**零・相異なる共点三直線・三重直線の三型**に限る（`cor:product-remaining-pure-three-types`）。これは全閉点の帰属であり、固定pure切片の概型構造の決定ではない。
 
 ## 2. 再開する入力と優先順位
 
 | 優先 | 入力・最初の作業 | 達成基準・入口 |
 |---|---|---|
-| 1 | 三角形の零端点を持つ一次元平方零束。実変換でA=ab、P=E02、R=L=0、K非零。tr(PK)=0よりPK=0またはKP=0。QはE02の冪零中心化元、Hは[H,E02]=E02の全grading。A0,S,Kと第二pureの全係数を保つ | 全係数解の帰属または新成分認定。[具体入力](notes/product_line_boundaries.md#triangle-next)、検索ID `triangle_three_nonlog` |
-| 2 | P0の一般支持。mixed4/5、両側の括弧像がsl3のmixed6、跡直交元Z²≠0のmixed7を扱う。Zの冪零性は仮定しない | [支持の必要十分条件](notes/product_pure_zero.md#general-support)、検索ID `pure_zero`。片側最大放物mixed6はMへ帰属済み。mixed8の既知例・成分も全層の尽性とは区別する |
-| 3 | 共点三直線と三重直線。A=ab(a−b)、A=1の全64+10係数から、pure型を保つ実射影変換で境界束を正常化する | 型全体の帰属。[境界の比較](notes/product_line_boundaries.md#doubleline-next)、検索ID `concurrent_lines`、`triple_line` |
+| 1 | P0の一般支持。mixed4/5、両側の括弧像がsl3のmixed6、跡直交元Z²≠0のmixed7を扱う。Zの冪零性は仮定しない | [支持の必要十分条件](notes/product_pure_zero.md#general-support)、検索ID `pure_zero`。片側最大放物mixed6はMへ帰属済み。mixed8の既知例・成分も全層の尽性とは区別する |
+| 2 | 共点三直線と三重直線。A=ab(a−b)、A=1の全64+10係数から、pure型を保つ実射影変換で境界束を正常化する | 型全体の帰属。[境界の比較](notes/product_line_boundaries.md#doubleline-next)、検索ID `concurrent_lines`、`triple_line` |
 
-三つの二次元平方零束は、従属配置と混在を排除し、二つのCasimir族への全係数同定で処理した。一次元束の両端非零部分も帰属したため、優先入力をP=E02、R=0の零端点へ絞る。LがPと独立な全入力、およびL=λPでλ非零な全入力も帰属した。R=L=0ではtr(PK)非零が全純粋式と平坦性に矛盾することも証明した。次はPK=0またはKP=0の二分岐と、Qの共通像・共通核分岐を分け、零係数とHの共鳴値を保って全方程式を解く。具体的な41係数の必要条件と再開入力は[境界ノート](notes/product_line_boundaries.md#triangle-next)にある。
+三角形の最終入力P=E02、R=L=0は、跡直交な平方零対(P,K)の五正常形を実target共役で尽くして処理した。非可換二型は定数矛盾、比例型と独立共通像型は別のPoisson境界、独立共通核型は第二pureの二次曲線＋割線または二重直線＋別線へ帰着する。これで三角形の全境界分岐が閉じたため、元の第二優先だったP0を次の主入力とする。元の目標である全成分尽性は、上の三pure型の組合せに残る。
 
-各入力で零係数・全共鳴値・相対係数を保持する。K=L=0の三角形切片の可換性を全系へ流用せず、rank2の外積条件をrank4へ流用しない。成分認定には実族の幾何・全Jacobi微分・相異性を合わせる。
+最初に `prop:product-puremixed-support-jacobi` の必要十分条件を読み、既知の片側aff1⊕aff1支持と最大放物支持を除いたmixed4/5の支持対について、外積核・括弧像・全可逆係数同型を同時に制約する。支持の抽象Lie同型だけで実射影同値や成分帰属を判定しない。mixed6/7/8を捨てず、低い混合階数で見つけた制約が他の層へ適用できるかを仮定付きで確認する。
+
+各入力で零係数・全共鳴値・相対係数を保持する。三角形のK=L=0切片の可換性を別の全系へ流用せず、rank2の外積条件をrank4へ流用しない。成分認定には実族の幾何・全Jacobi微分・相異性を合わせる。
 
 特殊点の全局所環は[局所構造ノート](notes/product_local_geometry.md)と検索ID `special_local_rings`から必要な点だけを選ぶ。ϑの局所次元と接錐台、Ξ0の同一成分上の二形式枝、ω0の被約三枝と平方零元を、全形式枝・全準素分解・全冪零層の決定と混同しない。曲面S6・旗Fl(3)・三重積は[模型ノート](notes/models_and_flag.md)に分ける。
 
@@ -30,9 +31,9 @@
 
 | 探すもの | 入口・コマンド |
 |---|---|
-| 条件付きの全帰属と未解決入力 | `python computations/research_index.py routes`、`route triangle_three_nonlog` |
+| 条件付きの全帰属と未解決入力 | `python computations/research_index.py routes`、`route pure_zero`。三角形の完了範囲は `route triangle_pure` |
 | 106成分の一般不変量・構成定理 | `python computations/research_index.py components --dimension 16 --mixed-rank 5`、`component z_triangle_5_x` |
-| 定理の正確な所在 | `python computations/research_index.py proof cor:product-components`。安定TeXラベルを使う |
+| 定理の正確な所在 | `python computations/research_index.py proof thm:product-triangle-pure-exhaustive`。安定TeXラベルを使う |
 | 84有理数係数の新候補を診断 | `python computations/inspect_product_candidate.py --example zeta5 --linearization --candidates`。任意入力は同CLIのJSON形式 |
 | 共通コードを変更した影響 | `python computations/run_checks.py --affected check_product_triangle_one_boundary.py`。既定はコマンド表示のみ |
 | 索引・原稿・コードの整合性 | `python computations/run_checks.py --audit`。数学checkerは実行しない |
@@ -50,7 +51,7 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式の監査を保持する。GIT・量子化は範囲外。
 
-現行版では106成分と既存の一般局所環を保持し、三つの二次元平方零境界束の全帰属を加えた。混在配置の双対型は負転置をPoisson対称性とせず、実際のtarget変換後の三次式で別々に排除する。共通像型はK_vee、共通核型はK_sの全線型族へ実射影同定し、両成分の因子交換不変性も証明した。一次元平方零束の両端非零部分は、二次元商の反対gradingと全十B係数の恒等式から帰属する。零端点でL独立の全分岐と、L=λP・λ非零の全共鳴値も帰属した。残るR=L=0の入力を現行資料だけから再開できる形にした。今回の論理点検・厳密計算・索引監査・組版の状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。全既存証明・数学計算の一括再検証や形式証明ではない。
+現行版では106成分と既存の一般局所環を保持し、三角形pureの全閉点帰属を証明した。五正常形・比例型の全補完・非可換二型の排除・独立可換二型の帰属を本文と三つのcheckerに収めた。行列式、定数pivotによる全係数消去、共鳴値を落とさない恒等式を厳密計算し、射影場とJacobi式を座標から再定義した別実装でも照合した。統括証明では二重直線型の既証尽性を使うが、逆向きに三角形全尽性へ依存しないことを該当証明で確認した。今回の論理点検・厳密計算・索引監査・組版の実施状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。全既存証明・数学計算の一括再検証や形式証明ではない。
 
 通常の組版は `latexmk papers/poisson-dp6.tex`。LuaLaTeX・LuaTeX-ja・latexmk・BibTeXと日本語フォントを用い、PDFとSyncTeXは `build/` に出力する。著者欄は空。2026-12-10のcollaborator再照会でshinnosukeokawaのwriteを確認した。READMEに記載された大川・植田の共同研究として、現行の公開範囲を維持し、研究内容の保存後に共有hubを更新する。個々の論文の著者や公表合意を権限から推定しない。
 

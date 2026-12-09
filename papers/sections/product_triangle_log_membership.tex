@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-07 / v0.36. 三角形sourceの全対数型の成分帰属。
+% 2026-12-10 / v0.58. 三角形sourceの全対数型の成分帰属。
 
 \subsection{三角形sourceの全対数型の帰属}
 \label{sec:product-triangle-log-membership}
@@ -35,7 +35,8 @@ $D_MF$ の $y_0=1$ への制限が第二純粋双ベクトルのLie微分に一�
 に属する。ここで $T$ は三角形、$C$ は滑らかな二次曲線と割線の和であり、
 $\mathcal Z_{TC}$ の第一因子が三角形側である。
 第二純粋成分の非零性、行列の半単純性、Poisson一般階数に追加仮定はない。
-この結果は非対数型の尽性を主張しない。
+本定理の帰属先は全対数型についてのものであり、非対数型を含む全体の帰属は
+定理\ref{thm:product-triangle-pure-exhaustive}で総括する。
 \end{theorem}
 
 以下の証明は可換行列対と不変三次式の同時変形を直接構成する。
@@ -230,5 +231,6 @@ $-(\beta+t)y_1(2ty_0+y_1)$ であるから、一般の $t\ne0$ では
 正則冪零型の全 $(\alpha,\beta)$ の割線変形と二次形式の行列式を
 有理数係数の恒等式として確認する。
 これらは本文の全型分類と閉性の議論を支える厳密計算であり、形式証明ではない。
-三角形sourceの全分類に残るのは、
-定理\ref{thm:product-triangle-pure-finite-reduction}の少なくとも一境界で非対数的な型である。
+少なくとも一境界で非対数的な型も、
+定理\ref{thm:product-triangle-pure-finite-reduction}の全係数系から解析し、
+定理\ref{thm:product-triangle-pure-exhaustive}で全閉点を帰属させる。

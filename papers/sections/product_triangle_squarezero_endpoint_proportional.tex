@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-10 / v0.57. 零端点と非零比例する隣接係数。
+% 2026-12-10 / v0.58. 零端点と非零比例する隣接係数。
 
 \subsection{零端点と非零比例する隣接係数}
 \label{sec:product-triangle-squarezero-endpoint-proportional}
@@ -152,7 +152,8 @@ target共役、双ベクトル全体の非零尺度により
 とできる。このとき $(Q,S)\ne(0,0)$ であり、三つの境界束の全元は平方零である。
 必要条件として $H,Q$ は式\eqref{eq:product-triangle-squarezero-endpoint-input}の表示を持つ。
 $A_0,S,K$ の各八係数、$H$ の四係数、$Q$ の三係数、$B$ の十係数を保持した
-四十一係数の残余系を、定理\ref{thm:product-triangle-pure-finite-reduction}の全方程式で解くことが残る。
+四十一係数の系へ還元され、定理\ref{thm:product-triangle-pure-finite-reduction}の全方程式を課す。
+この入力の全帰属は定理\ref{thm:product-triangle-zeroend-exhaustive}で示す。
 四十一は制約を課す前の表示の係数数であり、解空間の次元ではない。
 \end{corollary}
 \begin{proof}
@@ -222,5 +223,6 @@ $S$ の未制限の八係数から得る平坦性の必要条件、随伴作用�
 補題\ref{lem:product-triangle-squarezero-opposite-trace}については、
 全十八係数の線型系の階数十二と全解、gradingの階数七と全解、
 最後の二つの平坦性係数を確認する。
-$\lambda=0$ は $F_{12}$ の情報が失われるため本定理の証明には含めず、
-$P=F,R=L=0$、$\operatorname{tr}(FK)=0$ の残余入力として保持する。
+$\lambda=0$ では $F_{12}$ の情報が失われるため、非零比例係数とは別に扱う。
+$P=F,R=L=0$、$\operatorname{tr}(FK)=0$ への還元から、
+定理\ref{thm:product-triangle-zeroend-exhaustive}が全帰属を与える。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.57",
+  "version": "v0.58",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -16,7 +16,7 @@
       "title": "全Poisson概型の成分分類",
       "condition": "X=P²×P²上の全大域Poisson構造。複素数上。",
       "status": "partial",
-      "conclusion": "少なくとも106成分。一般Poisson階数2は正確に8、認定済み一般階数4は98。未帰属点は一般階数4で、各pureは零・三角形・相異なる共点三直線・三重直線に限る。106は下界で、全体の尽性や全交叉・冪零層は未完。",
+      "conclusion": "少なくとも106成分。一般Poisson階数2は正確に8、認定済み一般階数4は98。三角形純粋型も全帰属し、未帰属点は一般階数4で、各pureは零・相異なる共点三直線・三重直線に限る。106は下界で、全体の尽性や全交叉・冪零層は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_component_catalogue.tex",
@@ -24,7 +24,7 @@
         },
         {
           "path": "papers/sections/product_doubleline_exhaustiveness.tex",
-          "label": "cor:product-remaining-pure-four-types"
+          "label": "cor:product-remaining-pure-three-types"
         }
       ],
       "depends_on": [
@@ -37,7 +37,9 @@
         "triangle_squarezero_two_dimensional",
         "triangle_squarezero_line_two_endpoints",
         "triangle_squarezero_endpoint_independent",
-        "triangle_squarezero_endpoint_proportional"
+        "triangle_squarezero_endpoint_proportional",
+        "triangle_zero_endpoints",
+        "triangle_pure"
       ],
       "groups": [
         "components"
@@ -47,7 +49,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "三角形の残余P=E02、R=L=0の41係数全補完を最優先とする。P0・共点三直線・三重直線の残部も保持する。"
+      "next_step": "両pure零のP0における一般混合支持を最優先とする。mixed4/5、両側非Lie mixed6、mixed7の跡直交元を、全可逆係数行列Fと必要十分外積核条件を保って解く。共点三直線・三重直線とmixed8全層の残部も保持する。"
     },
     {
       "id": "rank_two",
@@ -347,11 +349,57 @@
       }
     },
     {
+      "id": "triangle_zero_endpoints",
+      "title": "三角形の二つの零端点",
+      "condition": "A=ab、P=E02、R=L=0、K非零で、三つの境界束の全元が平方零。第二pureの全十係数を保持。",
+      "status": "exhausted",
+      "conclusion": "跡直交性と実target共役でP,Kを五正常形へ還元。非可換二型は全線型解の定数障害で不存在。共通像型と比例型はQ=S=B=0、共通核型は第二pureが滑らかな二次曲線と割線または二重直線と別線となり、全閉点が既認定成分に属する。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_exhaustiveness.tex",
+          "label": "thm:product-triangle-zeroend-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_triangle_zeroend_proportional.tex",
+          "label": "lem:product-triangle-zeroend-five-pairs"
+        },
+        {
+          "path": "papers/sections/product_triangle_zeroend_proportional.tex",
+          "label": "thm:product-triangle-zeroend-proportional"
+        },
+        {
+          "path": "papers/sections/product_triangle_zeroend_noncommuting.tex",
+          "label": "thm:product-triangle-zeroend-noncommuting-exclusion"
+        },
+        {
+          "path": "papers/sections/product_triangle_zeroend_commuting.tex",
+          "label": "thm:product-triangle-zeroend-commuting"
+        }
+      ],
+      "depends_on": [
+        "triangle_poisson_boundary",
+        "conic_line",
+        "double_line"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [
+        "computations/check_product_triangle_zeroend_proportional.py",
+        "computations/check_product_triangle_zeroend_noncommuting.py",
+        "computations/check_product_triangle_zeroend_commuting.py"
+      ],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
+    },
+    {
       "id": "triangle_three_nonlog",
       "title": "三角形の三境界全てが非対数的な入力",
       "condition": "A=ab、U=aA0+P+bR+a²K+abL、V=bH+Q+aS+abK+b²Lで、(P,R),(Q,S),(K,L)がそれぞれ(0,0)と異なる。全64混合＋10第二pure係数。",
-      "status": "partial",
-      "conclusion": "十行列・八三次式がPoisson条件と必要十分。正則境界、三つの二次元平方零束、一次元平方零束の両端非零部分、零端点で隣接係数L非零の全入力は帰属。残る点は実変換でP=E02、R=L=0、K非零とできる。さらにtr(PK)=0、すなわちPK=0またはKP=0が必要。Q,S非同時零と全平方零条件を保つ41係数の全補完は未完。",
+      "status": "exhausted",
+      "conclusion": "十行列・八三次式がPoisson条件と必要十分。正則境界、三つの二次元平方零束、一次元平方零束の両端非零部分、零端点でL非零の全入力に加え、最後のR=L=0の五正常形も尽くし、全閉点が認定済み成分の有限和へ帰属する。全41係数の残余入力は帰属済み。",
       "proof_refs": [
         {
           "path": "papers/sections/product_triangle_pure_reduction.tex",
@@ -392,6 +440,10 @@
         {
           "path": "papers/sections/product_triangle_squarezero_endpoint_proportional.tex",
           "label": "lem:product-triangle-squarezero-opposite-trace"
+        },
+        {
+          "path": "papers/sections/product_triangle_exhaustiveness.tex",
+          "label": "thm:product-triangle-zeroend-exhaustive"
         }
       ],
       "depends_on": [
@@ -399,7 +451,8 @@
         "triangle_squarezero_two_dimensional",
         "triangle_squarezero_line_two_endpoints",
         "triangle_squarezero_endpoint_independent",
-        "triangle_squarezero_endpoint_proportional"
+        "triangle_squarezero_endpoint_proportional",
+        "triangle_zero_endpoints"
       ],
       "groups": [
         "triangle"
@@ -410,8 +463,32 @@
       "note": {
         "path": "notes/product_line_boundaries.md",
         "anchor": "triangle-next"
-      },
-      "next_step": "P=E02、R=L=0を全方程式へ代入。PK=0とKP=0を交叉も含めて分け、Q=qE01+uE02+vE12、qv=0の全分岐と非零Kの位置を、全H grading・A0,S,K・全十B係数を保持して解く。"
+      }
+    },
+    {
+      "id": "triangle_pure",
+      "title": "相異なる非共点三直線の純粋型の全帰属",
+      "condition": "少なくとも一方の非零pureの零因子が相異なる非共点三直線、すなわち三角形。",
+      "status": "exhausted",
+      "conclusion": "他方pure、Poisson階数、境界のPoisson性に追加仮定なく全閉点が認定済み成分の有限和に属する。Poisson境界、正則冪零束、平方零二次元三束、一次元束と零端点五型を尽くす。閉点の帰属であり、係数概型の根基性や全局所環の決定ではない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_triangle_exhaustiveness.tex",
+          "label": "thm:product-triangle-pure-exhaustive"
+        }
+      ],
+      "depends_on": [
+        "triangle_poisson_boundary",
+        "triangle_three_nonlog"
+      ],
+      "groups": [
+        "triangle"
+      ],
+      "checkers": [],
+      "note": {
+        "path": "notes/product_line_boundaries.md",
+        "anchor": "triangle-next"
+      }
     },
     {
       "id": "pure_zero",

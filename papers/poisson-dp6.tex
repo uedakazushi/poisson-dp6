@@ -1,4 +1,4 @@
-% 2026-12-10 / v0.57. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-10 / v0.58. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月10日 \quad v0.57（研究草稿）}
+\date{2026年12月10日 \quad v0.58（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -49,15 +49,12 @@
 および一般点が滑らかな三成分の交叉における非零平方零元を記述する。
 
 全階数二構造と、少なくとも一方の純粋零曲線が被約既約三次、
-滑らかな二次曲線と直線の和、または二重直線と別線の和である全構造を認定済み成分へ帰属させる。
-三角形では少なくとも一本の境界直線の逆像がPoisson因子となる全構造を帰属させる。
-その境界を無限遠に選んだアフィン表示では、両側交差係数が非零なら
-可換な最小冪零対に限られ、全係数の有限正常形を得る。
-さらに、境界束の一つが正則冪零元を含む場合を全て帰属させる。
-順序付きの全係数を保った四型の解析と、非三角化型の実Poisson pencilを用いる。
-三つの平方零境界束が全て二次元なら、全配置と全補完を二つのCasimir成分へ帰属させる。
-一次元束の両端非零部分と零端点の隣接係数が非零な場合も帰属し、
-未帰属の三角形入力は $P=E_{02},R=L=0$ へ絞られる。
+滑らかな二次曲線と直線の和、二重直線と別線の和、または三角形である全構造を
+認定済み成分へ帰属させる。三角形では、境界のPoisson性や他方の純粋係数に追加仮定を置かない。
+Poisson境界、正則冪零元を含む束、三つの二次元平方零束、一次元束を順に尽くす。
+最後の二つの零端点では、跡直交な平方零行列対を実射影変換による五正常形へ還元する。
+非可換二型は全係数消去の定数矛盾によって排除され、比例型と共通像型にはPoisson境界が現れる。
+共通核型では第二純粋式が二次曲線と割線、または二重直線と別線となり、既証尽性を適用する。
 一方の純粋係数が零で他方が三角形となる十六次元の六成分を構成し、
 そのうち混合階数五の交換対は群と尺度の開軌道を持つ。
 二重直線の零境界では、最高次係数と第二純粋係数を全て保持して全閉点を帰属させる。
@@ -77,7 +74,7 @@
 最小冪零留数に伴う共鳴からは、上記の長さ三・四の十七次元成分を構成する。
 純混合階数六で片側の支持が最大放物部分代数となる全構造は、モノポール成分へ帰属する。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ
-零、相異なる非共点三直線、相異なる共点三直線、三重直線の四型に限られる。
+零、相異なる共点三直線、三重直線の三型に限られる。
 全Poisson概型の成分の尽性は未完である。
 
 証明では、混合支持と平坦接続の幾何、モノドロミーと水平曲線の有限還元、
@@ -148,15 +145,15 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 多様体上の点ごとのPoisson階数とは異なる。
 
 全階数二点の帰属に加え、少なくとも一方の純粋零曲線が被約既約三次、
-滑らかな二次曲線と直線の和、または二重直線と別線の和である全構造を帰属させる
+滑らかな二次曲線と直線の和、二重直線と別線の和、または三角形である全構造を帰属させる
 （定理\ref{thm:product-integral-pure-exhaustive}、
-\ref{thm:product-conic-line-pure-exhaustive}、\ref{thm:product-doubleline-pure-exhaustive}）。
-従って未帰属点があれば、各純粋三次式は零、相異なる非共点三直線、
-相異なる共点三直線、三重直線の四型に限られる
-（系\ref{cor:product-remaining-pure-four-types}）。
+\ref{thm:product-conic-line-pure-exhaustive}、\ref{thm:product-doubleline-pure-exhaustive}、
+\ref{thm:product-triangle-pure-exhaustive}）。
+従って未帰属点があれば、各純粋三次式は零、相異なる共点三直線、三重直線の三型に限られる
+（系\ref{cor:product-remaining-pure-three-types}）。
 百六は成分数の下界であり、総数の予想として固定しない。
 
-この残余範囲では、三角形の少なくとも一本の境界直線の逆像が
+三角形の尽性では、まず少なくとも一本の境界直線の逆像が
 Poisson因子となる全構造を帰属させる
 （系\ref{cor:product-triangle-poisson-boundary-exhaustive}）。
 無限遠をその境界に選んだ全アフィン表示では、両側交差係数がともに非零なら
@@ -191,8 +188,17 @@ $\mathcal K_\vee$、$\mathcal K_{\mathrm s}$ と同定する
 従って未帰属入力には零端点を持つ一次元束が必要である
 （系\ref{cor:product-triangle-squarezero-endpoint-reduction}）。
 さらに独立な端係数と非零比例する端係数を全て帰属し、
-未帰属点を $P=E_{02},R=L=0$ へ還元する
+最終入力を $P=E_{02},R=L=0$ へ還元する
 （系\ref{cor:product-triangle-squarezero-two-zero-endpoints}）。
+跡直交性 $\operatorname{tr}(PK)=0$ から、実target共役による五正常形
+$K=E_{10},E_{21},E_{01},E_{12},\kappa E_{02}$ を得る
+（補題\ref{lem:product-triangle-zeroend-five-pairs}）。
+非可換二型は純粋式の係数 $2$ または $-2$ が零となる矛盾で排除する。
+比例型と共通像型は $Q=S=B=0$ を強制し、共通核型では
+$B=d(\alpha c+\beta d+\gamma cd+\delta d^2)$、
+$\alpha\delta-\beta\gamma=-1$ が必要となる。
+最後の式により、第二純粋式は二次曲線と割線、または二重直線と別線である。
+これで全境界分岐が閉じ、定理\ref{thm:product-triangle-pure-exhaustive}を得る。
 
 二重直線では正則冪零正常化、最小共通核・共通像入力の全補完、
 および最高次係数を含む零境界の全閉点を帰属させる
@@ -252,7 +258,7 @@ $\mathsf L$ の三枝は全帰属し、$\mathsf A$ の主枝は $\mathcal F_4$ �
 開軌道成分 $\mathcal O_{x,y}^{\mathrm{dc}}$ を認定する
 （定理\ref{thm:product-doubleline-highest-mixed-double-components}、
 \ref{thm:product-doubleline-regular-p-open-orbit}）。
-三角形の三境界すべてが非対数的な全係数入力は未完である。
+三角形の三境界すべてが非対数的な全係数入力も、上記の全場合分けによって帰属する。
 両純粋成分を零に固定した部分概型にも少なくとも四成分を認定するが、
 その成分数と全Poisson概型の成分数は区別する。
 純混合支持の余次元一部分空間に対する括弧像の次元差は高々二である
@@ -560,40 +566,21 @@ $\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾
 この数を総数の予想として固定しない。
 
 全階数二点、被約既約な純粋三次を持つ全点、二次曲線と直線の純粋型、
-および二重直線と別線の純粋型は認定済み成分へ帰属している。
-最後の結論は定理\ref{thm:product-doubleline-pure-exhaustive}による。
-従って未知成分の一般点は一般階数四であり、各純粋三次式は
+二重直線と別線の純粋型、および三角形の純粋型は認定済み成分へ帰属している。
+従って系\ref{cor:product-remaining-pure-three-types}により、
+未知成分の一般点は一般階数四であり、各純粋三次式は
 \[
- 0,\quad\text{相異なる非共点三直線},\quad
- \text{相異なる共点三直線},\quad\text{三重直線}
+ 0,\qquad\text{相異なる共点三直線},\qquad\text{三重直線}
 \]
-の四型に限られる。この残余範囲を尽くすことが主分類の核心である。
+の三型に限られる。この残余範囲を尽くすことが主分類の核心である。
 
-三角形では、少なくとも一本の境界直線の逆像がPoisson因子である全構造を
-系\ref{cor:product-triangle-poisson-boundary-exhaustive}で帰属させた。
-さらに、定理\ref{thm:product-triangle-regular-boundary-exhaustive}により、
-正則冪零元を含む境界束を持つ全入力も帰属した。
-残る入力は $A=ab$、
-\[
- U=aA_0+P+bR+a^2K+abL,\qquad
- V=bH+Q+aS+abK+b^2L
-\]
-であり、順序付き境界束 $(P,R),(Q,S),(K,L)$ は全て非零で、全元が平方零である。
-三束が全て二次元の場合、および一次元束の両端非零部分は帰属した。
-従って系\ref{cor:product-triangle-squarezero-endpoint-reduction}により
-$P=E_{02},R=0$ とできる。さらに $L$ が独立な場合と非零比例する場合も帰属したため、
-系\ref{cor:product-triangle-squarezero-two-zero-endpoints}により $R=L=0$、$K\ne0$ へ絞られる。
-$Q$ は $P$ の冪零中心化元であり、$H$ は全grading
-\eqref{eq:product-triangle-squarezero-endpoint-input}を保つ。
-$Q$ の像・核分岐と $K$ の位置を、零交叉と全第二純粋係数を保持して扱う。
-補題\ref{lem:product-triangle-squarezero-opposite-trace}より $\operatorname{tr}(PK)=0$ が必要であり、
-階数一表示を用いれば $PK=0$ または $KP=0$ の二分岐へ分かれる。両積の同時消滅は仮定しない。
-補題\ref{lem:product-triangle-minimal-hexagon}の六つの隣接対の相互零積を用い、
-定理\ref{thm:product-triangle-pure-finite-reduction}の全十行列・八純粋三次式を保つ。
-各境界束の順序付き係数と、実際のsource射影変換・target共役を区別する。
-$K=L=0$ で証明した非隣接交差対 $RS=SR=0$ はこの全系へ流用しない。
-共点三直線と三重直線についても、既認定の成分を持つことと
+三角形型の尽性は定理\ref{thm:product-triangle-pure-exhaustive}で完了した。
+その最終段階では、順序付き端点と全第二純粋係数を保ち、
+定数pivotによる消去で特殊値を失わず五正常形を処理する。
+共点三直線と三重直線については、既認定の成分を持つことと
 その純粋型全体の尽性を区別する。
+それぞれ $A=ab(a-b)$、$A=1$ の全大域混合係数から再開し、
+三角形の $K=L=0$ 切片に固有の非隣接交差対の可換性を流用しない。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
 
@@ -609,7 +596,7 @@ $\mathcal P_0$ の成分数と全Poisson概型の成分数は同一視しない�
 
 \begin{question}
 認定済み成分の特殊点における全完備局所環、冪零層、成分交叉を決定せよ。
-二重直線型の閉点の帰属が完了したことは、この局所問題の解決を意味しない。
+二重直線型・三角形型の閉点の帰属が完了したことは、この局所問題の解決を意味しない。
 $\vartheta$ では局所次元十七と横断接錐の台一本を証明したが、
 被約性、形式枝と通過成分の一意性は未決である。
 $\Xi_0$ では同じ大域成分 $\mathcal B^\triangle$ 上の二つの滑らかな形式枝を認定したが、

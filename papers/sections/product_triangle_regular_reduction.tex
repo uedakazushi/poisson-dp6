@@ -1,7 +1,7 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-10 / v0.56. 正則境界の帰属と最小冪零境界への還元。
+% 2026-12-10 / v0.58. 正則境界の帰属と最小冪零境界への還元。
 
-\subsection{正則境界を含む全入力の帰属と残る最小冪零六行列}
+\subsection{正則境界の全帰属と最小冪零六行列への還元}
 \label{sec:product-triangle-regular-reduction}
 
 \begin{theorem}[正則冪零元を含む三角形境界の全帰属]
@@ -102,5 +102,7 @@ $\mathbf C^3$ の独立な直線であるとする。
 定理\ref{thm:product-triangle-squarezero-kernel}で与える。
 三束が全て二次元の場合の従属配置と型の混在は
 定理\ref{thm:product-triangle-three-two-dimensional-boundaries}で排除する。
-一次元束と零端点は、それらの仮定に含めず別途保持する。
+一次元束は定理\ref{thm:product-triangle-squarezero-line-two-endpoints}と後続の零端点解析で扱う。
+最後の零端点は定理\ref{thm:product-triangle-zeroend-exhaustive}で全帰属し、
+上の必要条件による還元を定理\ref{thm:product-triangle-pure-exhaustive}の尽性へ結び付ける。
 \end{remark}

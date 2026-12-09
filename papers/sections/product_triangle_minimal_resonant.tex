@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-08 / v0.44. 最小定数境界の全gradingと片側アフィン切片の閉点帰属。
+% 2026-12-10 / v0.58. 最小定数境界の全gradingと片側アフィン切片の閉点帰属。
 
 \subsection{最小定数境界の全gradingと片側アフィン切片の尽性}
 \label{sec:product-triangle-minimal-resonant}
@@ -303,13 +303,15 @@ $R=0$ の場合はsourceの $a,b$ を交換し全体を $-1$ 倍すると、
 認定済み成分の有限和はこの作用で保たれるので、同じ結論を得る。
 \end{proof}
 
-\paragraph{再現と残る範囲。}
+\paragraph{再現と全三角形型への接続。}
 \nolinkurl{computations/check_product_triangle_minimal_resonant.py}は、
 全中心化空間と $A_0,Q$ を保つ共役、全 $P,R,B$ の係数イデアルと
 全四Jacobi式の係数イデアルとの等号、非半単純型の九式と四閉点族、
 三つの普遍Poisson変形の大域性と全六係数の対角化、
 例外軌道の射影同定を厳密有理数計算で確認する。
 全対角切片および $t=0,H_{20}\ne0$ の還元は、既存の対応命題とcheckerを入力とする。
-本節で全三角形型を尽くしたとは主張しない。
-上のアフィン入力で $R,S$ がともに非零の場合、より一般の複数非対数境界、
-固定切片の全冪零構造と成分の全交叉は別の問題である。
+本節の片側アフィン切片を、$R,S$ がともに非零の切片と合わせて
+定理\ref{thm:product-triangle-infinity-log-exhaustive}で全帰属させる。
+全境界が非対数的な入力も含めた尽性は
+定理\ref{thm:product-triangle-pure-exhaustive}で得る。
+固定切片の全冪零構造と成分の全交叉は、これらの閉点帰属とは別の問題である。

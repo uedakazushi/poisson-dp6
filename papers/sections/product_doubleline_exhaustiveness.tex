@@ -1,5 +1,5 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-09 / v0.54.
+% 2026-12-10 / v0.58.
 \subsection{二重直線と別線を持つ純粋型の全帰属}
 \label{sec:product-doubleline-exhaustiveness}
 
@@ -62,12 +62,11 @@ $m_7=0$ 部分は\S\ref{sec:product-doubleline-triangular}の五正常族の全�
 \end{proof}
 
 \begin{corollary}[未知成分が現れ得る純粋型]
-\label{cor:product-remaining-pure-four-types}
+\label{cor:product-remaining-pure-three-types}
 本稿で認定した成分の和に属さないPoisson閉点が存在するなら、
-その一般Poisson階数は四であり、各純粋三次式は次の四型のいずれかである：
+その一般Poisson階数は四であり、各純粋三次式は次の三型のいずれかである：
 \[
  0,\qquad
- \text{相異なる非共点三直線の積},\qquad
  \text{相異なる共点三直線の積},\qquad
  \text{一つの一次式の三乗}.
 \]
@@ -80,7 +79,8 @@ $m_7=0$ 部分は\S\ref{sec:product-doubleline-triangular}の五正常族の全�
 既約二次式と一次式の積なら定理\ref{thm:product-conic-line-pure-exhaustive}を適用する。
 複素数上の非零既約二次式は滑らかである。
 残る三一次因子の積では、二つの因子だけが一致する場合を直前の定理が覆う。
-従って相異なる三直線または三重直線だけが残る。
+相異なる三直線が非共点なら、定理\ref{thm:product-triangle-pure-exhaustive}で帰属する。
+従って零、相異なる共点三直線、または三重直線だけが残る。
 これは因子分解型と既帰属定理を合わせた帰結であり、
 残る型の各組合せに未知成分が存在するという主張ではない。
 \end{proof}

@@ -1,20 +1,20 @@
 # 研究ノートの入口
 
-2026-12-10 / v0.57。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
+2026-12-10 / v0.58。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
 
-三つの二次元平方零境界束は全てK_veeまたはK_sへ帰属し、一次元束の両端非零部分も帰属した。三角形の次の入力は `P=E02, R=L=0` の零端点であり、[境界ノート](product_line_boundaries.md#triangle-next)に全grading・中心化条件と、残す係数を置く。
+三角形pureを持つ全Poisson閉点の帰属を証明した。[境界ノート](product_line_boundaries.md#triangle-next)には、最後の五正常形・定数矛盾・共通核型の第二pureの幾何と、再利用できる変形を整理する。次の主入力は[P0の一般支持](product_pure_zero.md#general-support)である。
 
 ## 分類範囲と再開入力の選択
 
 P²×P²では少なくとも106成分を認定しているが、全体の尽性は未完である。一般rank2は正確に8、認定済み一般rank4は98。成分の証明は[原稿の成分表](../papers/sections/product_component_catalogue.tex)の `cor:product-components`、個別の不変量・構成定理・検算は[成分索引](../computations/component_catalogue.json)から検索できる。
 
-[分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る四pure型の対応表、主要な証明依存、再利用できる方法を置く。最優先の[三角形の三非対数境界](product_line_boundaries.md#triangle-next)、[P0の一般支持](product_pure_zero.md#general-support)、[共点・三重直線](product_line_boundaries.md#doubleline-next)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
+[分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る三pure型の対応表、主要な証明依存、再利用できる方法を置く。最優先の[P0の一般支持](product_pure_zero.md#general-support)と[共点・三重直線](product_line_boundaries.md#doubleline-next)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
 
 ## 主題別ノート
 
 | 主題 | 保持する知識・用途 |
 |---|---|
-| [三直線・非被約pureの境界](product_line_boundaries.md) | 三角形の三非対数境界入力、全アフィン帰属とZ^(△,5)、二重直線型の全尽性と全定数E10の有限模型、既存の帰属・再利用できる変形 |
+| [三直線・非被約pureの境界](product_line_boundaries.md) | 三角形pureの全帰属・五正常形、全アフィン帰属とZ^(△,5)、二重直線型の全尽性と全定数E10の有限模型、既存の帰属・再利用できる変形 |
 | [純混合部分概型と一般支持](product_pure_zero.md) | P0の四成分、mixed3の八正常族と共通閉包、一般支持条件、中間混合階数の実例 |
 | [局所概型と特殊点](product_local_geometry.md) | 共鳴値−3/3/2/2の六成分、ϑの実直線・局所次元17・接錐の台、一般横断長さ三・四の相違、一般二重構造、Xi0の二形式枝と残余上界、ω0の三枝と平方零元、Casimir障害、通常交叉・tacnode |
 | [階数二・ネット・代数的障害](product_rank_two.md) | 全rank2の構造還元、非被約pureの安定ネット、790次元の二次関係の差、共変量から接場を作れない反例 |
@@ -25,7 +25,7 @@ P²×P²では少なくとも106成分を認定しているが、全体の尽性
 
 ## 共通規約と確認状態
 
-現行版は三角形の正則境界束を全帰属し、残る三つの平方零境界束の入力へ進む。非三角化型の実Poisson pencilと、六つの境界行列の相互積零条件・共通像開配置は[境界ノート](product_line_boundaries.md#triangle-next)にまとめる。106成分索引・候補診断・変更影響に応じた検算選択を維持し、索引監査、論理点検、今回の数学計算の実行を区別する。
+現行版は三角形pureの全境界分岐を閉じ、未帰属pureを零・共点三直線・三重直線へ絞る。最終五型の原稿証明と三つのcheckerを点検し、射影場・Lie作用・Jacobi式を座標から再定義した別実装でも照合した。106成分索引・候補診断・変更影響に応じた検算選択を維持し、索引監査、論理点検、数学計算の実行を区別する。
 
 四次元積の大域空間は H0(∧²T)=10⊕64⊕10、π=A+R+B、R∈sl3⊗sl3。Jacobi値域は80⊕80で、全160二次式は独立、疎展開は2480項である。基底・Schouten符号・ターゲット座標は原稿 `prop:product-certificates` と `computations/check_product.py` に固定する。`--full-model` は全式、`--certificates` は非零小行列式の行・列添字を再生成する。
 
