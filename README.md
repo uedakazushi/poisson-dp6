@@ -1,5 +1,7 @@
 # Poisson structures on degree-six del Pezzo varieties
 
+**共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
+
 2026-12-09 / v0.55。日本語LuaLaTeXの研究草稿と、研究を継続・検証するための現行資料。正本はこのリポジトリの `main`。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読み、[分類地図](notes/classification_map.md)から今回扱う領域を選んでください。** 定理・成分・検算は安定したIDとTeXラベルで検索できます。
