@@ -1,0 +1,196 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.59.
+
+\subsection{共線三空間を含む四次元支持の帰属}
+\label{sec:product-puremixed-collinear-four}
+
+\begin{theorem}[最大共線支持を含む混合階数四]
+\label{thm:product-puremixed-collinear-four-membership}
+両純粋係数が零で混合階数が四である大域Poisson構造の少なくとも一方の支持が
+最大共線三空間 $\mathfrak h_p$ を含むなら、その構造は既知成分 $\mathcal M$ に属する。
+他方の支持のLie閉性を仮定しない。
+\end{theorem}
+
+\subsubsection{二つの支持型と全Jacobi条件}
+
+以下、$E_{ij}$ の添字を $0,1,2$ とし、
+\[
+ \begin{gathered}
+ H=(E_{00})_0=\tfrac13\operatorname{diag}(2,-1,-1),\qquad D=(E_{11})_0,\\
+ P=E_{01},\quad Q=E_{02},\quad N=E_{12},\quad X=\operatorname{diag}(0,1,-1)
+ \end{gathered}
+\]
+と置く。命題\ref{prop:product-puremixed-four-wedge-three}の最後の証明は、
+実支持 $S=\mathfrak h_p+\mathbb C Z$ に対して $Zp\in\mathbb Cp$ を与える。
+従って $p=e_0$ として $\mathfrak h_p$ の元を $Z$ から引けば、
+$Z$ は下側二次正方ブロックの非零跡零行列に取れる。
+このブロックの共役と基底の定数倍により、支持は
+\[
+ S_{\mathrm{ss}}=\langle H,P,Q,X\rangle,\qquad
+ S_{\mathrm n}=\langle H,P,Q,N\rangle
+\]
+のいずれかである。テンソルを
+\begin{equation}\label{eq:product-collinear-four-tensor}
+ \pi=H\otimes Y_0+P\otimes Y_1+Q\otimes Y_2+Z\otimes Y_3
+\end{equation}
+と書けば、$Y_0,Y_1,Y_2,Y_3$ は独立である。
+
+一般に $Z=\lambda N+\varepsilon X\ne0$ とすると、全Jacobi条件は
+\begin{align}
+ &[Y_0,Y_3]=[Y_1,Y_3]=[Y_2,Y_3]=0,
+ \label{eq:product-collinear-four-centralize}\\
+ &\omega(Y_0-\varepsilon Y_3,Y_1)=0,\qquad
+ \omega(Y_0+\varepsilon Y_3,Y_2)+\lambda\omega(Y_1,Y_3)=0
+ \label{eq:product-collinear-four-wedges}
+\end{align}
+に等しい。実際、$\mathfrak h_{e_0}$ 内の外積は全て零で、
+$H\wedge Z,P\wedge Z,Q\wedge Z$ は非零共通因子にそれぞれ $1,a,b$ を掛けた三つの独立な切断である。
+これが式\eqref{eq:product-collinear-four-centralize}を与える。
+括弧は $[H,P]=P,[H,Q]=Q,[P,Z]=\varepsilon P+\lambda Q,[Q,Z]=-\varepsilon Q$
+であり、残りが式\eqref{eq:product-collinear-four-wedges}である。
+式\eqref{eq:product-collinear-four-centralize}と独立性から
+\[
+ T=\langle Y_0,Y_1,Y_2,Y_3\rangle=\mathfrak z(Y_3),\qquad
+ \dim\mathfrak z(Y_3)=4.
+\]
+従って $Y_3$ は半単純非正則元または最小冪零元である。
+これは他方の支持に後から従う性質であり、初めの仮定ではない。
+
+\subsubsection{半単純な補方向}
+
+まず $Z=X$ とする。$Y_3$ が半単純なら、共役により $Y_3=\nu H$、$\nu\ne0$ とする。
+その中心化代数は下側二次ブロックから得る $\mathfrak{gl}_2$ である。
+二次行列 $B$ を
+\[
+ \iota(B)=\operatorname{diag}(0,B)-\tfrac13\operatorname{tr}(B)I_3
+\]
+によって埋め込めば、対応するアフィン射影場は $B(c,d)^t$ であり、$Y_3$ は $-\nu I_2$ に対応する。
+$Y_0-Y_3,Y_1$ および $Y_0+Y_3,Y_2$ はそれぞれ独立共線対である。
+中心化代数内の独立共線対は、二次行列として共通一次元像を持つ階数一行列対である。
+実際、共線支持補題の $\mathfrak h_p$ とこの中心化代数の交わりが二次元になるには、
+$p$ が下側固有二平面に属する必要があり、その交わりはまさにこの共通像型である。
+従って、$Y_0$ に対応する行列 $B$ は
+$\det(B+\nu I_2)=\det(B-\nu I_2)=0$ を満たす。
+差を取れば $\operatorname{tr}B=0$、積から固有値は $\nu,-\nu$ であり、共役後に $Y_0=\nu X$ とできる。
+
+このとき $Y_1$ は $\iota(E_{11}^{(2)})$ と $E_{12}$ の線型結合、
+$Y_2$ は $\iota(E_{22}^{(2)})$ と $E_{21}$ の線型結合であり、後者の根係数は双方非零である。
+ここで二次行列の添字は $1,2$ とする。
+sourceの実共役 $g=I+uP+vQ$ は
+\[
+ \operatorname{Ad}_gH=H-uP-vQ,\qquad
+ \operatorname{Ad}_gX=X+uP-vQ
+\]
+を満たすので、$Y_1$ の $Y_0-Y_3$ 成分と $Y_2$ の $Y_0+Y_3$ 成分を消せる。
+さらにsource対角共役で二つの根係数を独立に調整し、全体の非零定数倍を取れば、唯一の代表
+\begin{equation}\label{eq:product-collinear-four-ss-representative}
+ \pi_{\mathrm{ss}}=H\otimes X+P\otimes E_{12}+Q\otimes E_{21}+X\otimes H
+\end{equation}
+を得る。この代表は、source基底 $(H,H+D,P,N,Q)$ に対してtarget係数を
+\[
+ (2D,\ 2H,\ N,\ tP,\ E_{21}-\tfrac t2Q)
+\]
+とするPoisson曲線の $t=0$ である。一般の $t\ne0$ では混合階数五でsource支持はBorelであるから、
+定理\ref{thm:product-puremixed-borel-membership}と閉性により $\pi_{\mathrm{ss}}\in\mathcal M$ である。
+$\mathcal M$ は射影自己同型・因子交換・スカラー倍で不変なので、この正常形に帰着する全点も属する。
+
+次に $Y_3$ が最小冪零なら $Y_3=Q$ とできる。その中心化代数は
+\[
+ T=\langle P,Q,D,N\rangle=(U\otimes L)_0,
+ \quad U=\langle e_0,e_1\rangle,\quad L=\langle e_1^*,e_2^*\rangle
+\]
+である。独立共線対の階数一liftを $p\alpha,p\beta$ とすれば、
+$[Q,p\alpha]=[Q,p\beta]=0$ と $\alpha,\beta$ の独立性から
+$p\in U$、$\alpha,\beta\in L$ が従う。
+従ってこの圧縮型では $Y_0\pm Q$ がそれぞれ独立共線対に属するため、
+その階数一liftを二次行列で表示すると、$Y_0=aP+bQ+cD+dN$ に対し
+\[
+ \det\begin{pmatrix}a&b\pm1\\c&d\end{pmatrix}=0.
+\]
+従って $c=0,ad=0$ となる。$d=0$ なら両共線対が同じ $\mathfrak h_{e_0}$ に入り、
+$T$ の次元が三以下になるため不可能である。
+よって $a=0,d\ne0$ であり、$Q$ を保つ共役
+$I-(b/d)P$ と $\operatorname{diag}(d,1,d)$ によって $Y_0=N$ とできる。
+二つの共通像は $e_1-e_0,e_1+e_0$ であり、
+$Y_1=A(D-P)+B(N-Q)$、$Y_2=C(D+P)+F(N+Q)$、$AC\ne0$ と書ける。
+sourceの上記共役で $B,F$ を消し、対角共役で $A,C$ を一にすれば
+\[
+ (Y_0,Y_1,Y_2,Y_3)=(N,D-P,D+P,Q)
+\]
+を得る。共変因子の $e_1^*$ 係数が双方非零であることは四次元独立性から従う。
+この代表に対し、$\alpha=e_1^*$ として
+\begin{align*}
+ Y_0(t)&=N-tP+t^2E_{21},&Y_3(t)&=Q+tH,\\
+ Y_1(t)&=((-e_0+e_1+te_2)\alpha)_0,&
+ Y_2(t)&=((e_0+e_1-te_2)\alpha)_0
+\end{align*}
+を取る。式\eqref{eq:product-collinear-four-centralize}--\eqref{eq:product-collinear-four-wedges}
+を恒等的に満たし、$t\ne0$ では $Y_3(t)$ が半単純非正則である。
+従ってこの型も $\mathcal M$ に入る。
+
+\subsubsection{冪零な補方向と全係数変形}
+
+残る $Z=N$ では、上の二外積条件は
+\[
+ \omega(Y_0,Y_1)=0,\qquad
+ \omega(Y_0,Y_2)+\omega(Y_1,Y_3)=0
+\]
+である。まずtarget中心 $Y_3$ が半単純なら、$\iota$ を用いて $Y_3=\iota(\nu I_2)$、$\nu\ne0$ とする。
+共通像を $e_1$ に正常化すると、最初の対は一次元像を共有する二つの独立な行列である。
+二番目の外積式と互いに素な一次式の整除性から、$Y_0$ の共変因子はこの像を零にする必要がある。
+詳しくは $Y_0=e_1\alpha,Y_1=e_1\beta$ と書けば、
+\[
+ \alpha(x)\det(e_1,Y_2x)+\nu\beta(x)\det(e_1,x)=0
+\]
+であり、独立な $\alpha,\beta$ は互いに素なので $\alpha$ は $\det(e_1,x)$ に比例する。
+従って全解は二次行列表示で
+\[
+ Y_0=\begin{pmatrix}0&a\\0&0\end{pmatrix},\quad
+ Y_1=\begin{pmatrix}u&v\\0&0\end{pmatrix},\quad
+ Y_2=\begin{pmatrix}r&s\\-\nu u/a&-\nu v/a\end{pmatrix},\quad
+ Y_3=\nu I_2,\qquad au\nu\ne0
+\]
+となる。各行列には $\iota$ を適用するものとし、$r,s,v$ は零を含む任意の値である。
+sourceの $Z$ を $N+tX$ とし、targetを
+\begin{equation}\label{eq:product-collinear-four-nil-ss-curve}
+ \begin{split}
+ Y_0(t)&=\begin{pmatrix}-t\nu&a\\0&t\nu\end{pmatrix},\qquad Y_1(t)=Y_1,\\
+ Y_2(t)&=\begin{pmatrix}r&s\\(2t\nu r-\nu u)/a&(2t\nu s-\nu v)/a\end{pmatrix},
+ \qquad Y_3(t)=Y_3
+ \end{split}
+\end{equation}
+と変形する。全係数で二つのJacobi式が成立する。
+一般の $t\ne0$ でsource補方向は半単純であり、基点の四次元独立性は開条件なので、既に処理した型へ変形できる。
+
+最後に $Y_3=Q$ とする。$Y_0,Y_1$ の共通像 $p$ は $U$ 内にある。
+$p=e_0$ なら $Y_3$ も二次元の共通像空間に入り四次元独立性に反するため、
+$Q$ を保つ共役で $p=e_1$ とする。
+$Y_0=aD+bN,Y_1=cD+dN,Y_2=\alpha P+\beta Q+\gamma D+\delta N$ と書けば、
+二番目の外積式は
+\[
+ a\alpha=0,\qquad a\beta+b\alpha+c=0,\qquad b\beta+d=0
+\]
+である。独立性から $\alpha\ne0$、従って $a=0,b\ne0$ となる。
+全解は
+\[
+ (Y_0,Y_1,Y_2,Y_3)=
+ (bN,-b\alpha D-b\beta N,\alpha P+\beta Q+\gamma D+\delta N,Q),
+ \qquad b\alpha\ne0
+\]
+である。ここでもsourceを $Z(t)=N+tX$ とし、
+\begin{align*}
+ Y_0(t)&=bN+tQ,&Y_1(t)&=-b\alpha D-b\beta N,\\
+ Y_2(t)&=(\alpha+2t\gamma/b)P+(\beta+2t\delta/b)Q+\gamma D+\delta N,
+ &Y_3(t)&=Q
+\end{align*}
+とすれば、全係数でJacobi条件を満たす。
+一般点は既に処理した半単純補方向の型に属する。
+全ての曲線は基点で正則であり、使う分母 $a,b$ は実際の階数四条件から非零である。
+以上の四場合で定理を証明した。\qed
+
+\begin{remark}[確認の範囲]
+上の尽性は共線支持と中心化代数の幾何による。
+\nolinkurl{check_product_puremixed_collinear_four.py} は、二支持型の全32係数Jacobi式との係数空間一致、
+sourceの実共役、全係数正常形、三種類の変形とBorelへの曲線を有理数体上で検算する。
+計算だけから尽性や形式的近傍の同型を推定しない。
+\end{remark}

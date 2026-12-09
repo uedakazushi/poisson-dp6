@@ -1,0 +1,284 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.59. 片側Borel支持を持つ純混合階数五の全帰属。
+\subsection{Borel支持を持つ純混合構造の全帰属}
+\label{sec:product-puremixed-borel}
+
+本節では片側の支持だけを五次元Borel代数に固定し、
+相手側の全四十係数を保持して解く。
+二つの共線二平面の位置から二種類の正常形を得て、
+最大放物支持への具体的なPoisson変形により全てを
+十九次元モノポール成分 $\mathcal M$ に帰属させる。
+相手側の支持のLie閉性は仮定しない。
+
+行列の射影場への写像 $\phi$ を省略し、
+$X\otimes Y$ を異なる二因子の場 $\phi(X)\wedge\phi(Y)$ と同一視する。
+次を固定する：
+\[
+ D_0=\frac13\operatorname{diag}(2,-1,-1),\quad
+ D_1=\frac13\operatorname{diag}(-1,2,-1),\quad
+ H=\operatorname{diag}(1,1,-2).
+\]
+標準Borel代数と、それを第一支持に持つテンソルの表示を
+\begin{equation}\label{eq:product-puremixed-borel-tensor}
+ \begin{aligned}
+ \mathfrak b&=\langle D_0,D_0+D_1,E_{01},E_{12},E_{02}\rangle,\\
+ \Pi(U,V,X,Y,Z)
+ &=D_0\otimes U+(D_0+D_1)\otimes V
+        +E_{01}\otimes X+E_{12}\otimes Y+E_{02}\otimes Z
+ \end{aligned}
+\end{equation}
+とする。混合階数五は $U,V,X,Y,Z\in\mathfrak{sl}_3$ の線型独立性と同値である。
+
+\begin{theorem}[片側Borel支持の全帰属]
+\label{thm:product-puremixed-borel-membership}
+両純粋係数が零で混合階数五のPoissonテンソルについて、
+左右の少なくとも一方の支持がBorel代数なら、そのテンソルは $\mathcal M$ に属する。
+
+より具体的に、因子交換、両因子の定数射影変換および非零全体尺度を除き、
+全てのテンソルは次の二族のいずれかで表される：
+\begin{equation}\label{eq:product-puremixed-borel-normal-families}
+ \begin{aligned}
+ \pi_{\mathrm{ss}}(\tau,q)
+  &=\Pi(D_0,D_1,E_{02},E_{10},\tau H-E_{12}+qE_{20}),\\
+ \pi_{\mathrm{nil}}(\tau,\omega)
+  &=\Pi(E_{02},E_{12},D_0,E_{10}-D_1,Z_{\tau,\omega}),\\
+ Z_{\tau,\omega}
+  &=\begin{pmatrix}
+       -2\tau&0&\omega\\
+       -3\tau&\tau&\omega\\
+       -1&0&\tau
+     \end{pmatrix}.
+ \end{aligned}
+\end{equation}
+両族は全てのパラメータに対してPoissonで、混合階数は常に五である。
+この表示について軌道パラメータの一意性は主張しない。
+\end{theorem}
+
+\subsubsection{全四十係数から二つの正常形へ}
+
+\begin{lemma}[Borel型の必要十分な有限系]
+\label{lem:product-puremixed-borel-equations}
+式\eqref{eq:product-puremixed-borel-tensor}がPoissonとなるための必要十分条件は
+\begin{equation}\label{eq:product-puremixed-borel-equations}
+ \begin{gathered}
+ U\wedge X=0,\qquad V\wedge Y=0,\qquad
+ (U+V)\wedge Z+X\wedge Y=0,\\
+ [U,V]=0,\qquad[V,X]=0,\qquad[U+V,Y]=0,\\
+ [V,Z]=[X,Y],\qquad[Y,Z]=0
+ \end{gathered}
+\end{equation}
+である。外積は射影場の外積、括弧は行列交換子として計算してよい。
+\end{lemma}
+\begin{proof}
+第一支持の非零括弧は、対角場による根ベクトルの重みと
+$[E_{01},E_{12}]=E_{02}$ である。
+命題\ref{prop:product-puremixed-support-jacobi}の第一成分は
+式\eqref{eq:product-puremixed-borel-equations}の第一行を与える。
+
+アフィン座標 $(a,b)=(x_1/x_0,x_2/x_0)$ において、第一支持の五つの場は
+\[
+ (-a,-b),\quad(0,-b),\quad(-a^2,-ab),\quad(b,0),\quad(-ab,-b^2)
+\]
+である。これらの外積を用いて第二のJacobi成分の係数を比較すると、
+相異なる単項式 $ab,a^2b,b^2,ab^2,b^3$ の係数は順に
+\[
+ [U,V],\quad-[V,X],\quad[U+V,Y],\quad
+ [X,Y]-[V,Z],\quad-[Y,Z]
+\]
+となる。よって残り五条件が必要十分である。
+$\phi$ は行列交換子に対して反準同型だが、各式では共通の符号だけが変わる。
+\end{proof}
+
+\begin{lemma}[Borel型の全正常形]
+\label{lem:product-puremixed-borel-normalization}
+混合階数五を仮定した式\eqref{eq:product-puremixed-borel-equations}の全解は、
+定理\ref{thm:product-puremixed-borel-membership}に記した許容変換によって
+式\eqref{eq:product-puremixed-borel-normal-families}のいずれかとなる。
+\end{lemma}
+\begin{proof}
+$L=\langle U,X\rangle$ と $M=\langle V,Y\rangle$ は外積零の二平面であり、
+$\dim(L+M)=4$ である。
+補題\ref{lem:product-collinear-support}により、異なる二点 $p,q\in\PP^2$ と
+共変ベクトルの二平面 $A,B\subset(\CC^3)^*$ を用いて
+$L=\phi(pA),M=\phi(qB)$ と書ける。
+実際、$p=q$ なら $L+M\subset\mathfrak h_p$ は三次元以下となる。
+
+$V=\phi(q\beta)$ と書くと、$[V,L]=0$ と $p,q$ の線型独立性から
+\[
+ [p\alpha,q\beta]
+   =p\alpha(q)\beta-q\beta(p)\alpha=0
+ \quad\Longrightarrow\quad
+ A=q^\perp,\qquad\beta(p)=0
+\]
+を得る。ここで $\beta\ne0$ である。
+射影場として零の交換子は跡零のスカラー行列だから零行列であり、
+上式にスカラーの曖昧さはない。
+
+第二因子の定数射影変換によって $p=e_0,q=e_1$ とできる。
+従って、ある係数を用いて
+\[
+ \begin{aligned}
+ U&=aD_0+cE_{02},&V&=bD_1+dE_{12},\\
+ X&=\ell D_0+mE_{02},&Y&=eE_{10}+fD_1+gE_{12}
+ \end{aligned}
+\]
+と書ける。
+$[U+V,Y]=0$ は正確に
+\begin{equation}\label{eq:product-puremixed-borel-frame-constraints}
+ e(b-a)=0,\qquad bg-ce-df=0
+\end{equation}
+である。$e=0$ なら後者から $(f,g)$ は非零ベクトル $(b,d)$ に比例し、
+$Y$ が $V$ に比例してしまう。
+従って $e\ne0$ かつ $a=b=:\lambda$ であり、次の二場合で尽くされる。
+
+\emph{$\lambda\ne0$ の場合。}
+第二因子で
+\[
+ I+\frac c\lambda E_{02}+\frac d\lambda E_{12}
+\]
+により共役すると、$U,V$ はそれぞれ $\lambda D_0,\lambda D_1$ となる。
+同時に $X=\ell D_0+m'E_{02}$、$Y=eE_{10}+fD_1$ となり、
+$m'\ne0$ は $U,X$ の独立性から従う。
+全体尺度 $\lambda^{-1}$ と第二因子の対角共役を用いて
+\[
+ U=D_0,\quad V=D_1,\quad
+ X=\ell D_0+E_{02},\quad Y=E_{10}+oD_1
+\]
+とできる。
+第一因子を順に $I+\ell E_{01}$、$I+oE_{12}$ で共役すると
+$X$ は $E_{02}$、$Y$ は $E_{10}$ となり、$U,V$ は変わらない。
+このとき $Z$ は $Z+\ell Y-oE_{02}$ に置き換わるが、
+$Z$ の八係数にはまだ何の制限も置いていない。
+
+\emph{$\lambda=0$ の場合。}
+$U,V$ の非零性から $cd\ne0$ であり、式\eqref{eq:product-puremixed-borel-frame-constraints}は
+$f=-ce/d$ を与える。
+第二因子の対角共役により
+\[
+ U=E_{02},\quad V=E_{12},\quad
+ X=\ell D_0+mE_{02},\quad
+ Y=n(E_{10}-D_1)+gE_{12},\qquad\ell n\ne0
+\]
+となる。
+第一因子を順に $I+mE_{01}$、$I+gE_{12}$ で共役すれば
+$X=\ell D_0,Y=n(E_{10}-D_1)$ とできる。
+続いて第一因子を $\operatorname{diag}(1,\ell,\ell n)$ で共役すると
+\[
+ U=E_{02},\quad V=E_{12},\quad X=D_0,\quad Y=E_{10}-D_1
+\]
+となる。この変換でも $Z$ は任意の跡零行列のまま扱っている。
+
+最後に、両場合について
+\[
+ Z=\begin{pmatrix}
+ z_0&z_1&z_2\\z_3&z_4&z_5\\z_6&z_7&-z_0-z_4
+ \end{pmatrix}
+\]
+を式\eqref{eq:product-puremixed-borel-equations}へ代入する。
+半単純型の残る条件は
+\[
+ z_1=z_2=z_3=z_7=0,\qquad z_4=z_0,\qquad z_5=-1,
+\]
+冪零型の残る条件は
+\[
+ z_1=z_7=0,\qquad z_0=-2z_4,\qquad
+ z_2=z_5,\qquad z_3=-3z_4,\qquad z_6=-1
+\]
+と同値である。いずれも定数係数で階数六の非斉次線型系であり、
+式\eqref{eq:product-puremixed-borel-normal-families}が全解となる。
+半単純型では $Z$ の $E_{12}$ 係数が $-1$、
+冪零型では $E_{20}$ 係数が $-1$ なので、
+五つの係数場は全パラメータで独立である。
+\end{proof}
+
+\subsubsection{最大放物支持への二つの多項式変形}
+
+\begin{proof}[定理\ref{thm:product-puremixed-borel-membership}の帰属部分の証明]
+まず任意の $(\tau,q)$ を固定し、$\epsilon\in\CC$ に対して
+\[
+ \begin{aligned}
+ P_\epsilon&=\tau H-\epsilon qE_{01}-E_{12}+qE_{20},\\
+ Q_\epsilon&=E_{10}+3\epsilon\tau E_{01}
+                      -\epsilon E_{02}+\epsilon qE_{21},\\
+ \Sigma_\epsilon
+ &=D_0\otimes D_0+(D_0+D_1)\otimes D_1+E_{01}\otimes E_{02}\\
+ &\hspace{1em}+E_{10}\otimes(\epsilon E_{01})
+                  +E_{02}\otimes P_\epsilon+E_{12}\otimes Q_\epsilon
+ \end{aligned}
+\]
+と置く。$\Sigma_0=\pi_{\mathrm{ss}}(\tau,q)$ である。
+全てのパラメータに関して $\Sigma_\epsilon$ はPoissonである。
+実際、
+\[
+ R=E_{10}\otimes E_{01}-qE_{02}\otimes E_{01}
+        +E_{12}\otimes(3\tau E_{01}-E_{02}+qE_{21})
+\]
+と置けば $\Sigma_\epsilon=\pi_{\mathrm{ss}}(\tau,q)+\epsilon R$ であり、
+命題\ref{prop:product-puremixed-support-jacobi}の二つのSchouten成分を用いた直接計算により
+\[
+ [R,R]=0,\qquad[\pi_{\mathrm{ss}}(\tau,q),R]=0
+\]
+を得る。
+$\epsilon\ne0$ なら六つの第二係数は独立である。
+これは二つの対角成分、$E_{02},E_{01},E_{12},E_{10}$ の係数を順に見ればよく、
+対応する六次小行列式は符号を除いて $\epsilon/3$ である。
+従って第一支持は直線 $\PP\langle e_0,e_1\rangle$ の六次元最大放物代数となる。
+定理\ref{thm:product-puremixed-parabolic-membership}より $\Sigma_\epsilon\in\mathcal M$
+であり、$\mathcal M$ の閉性から全ての $\pi_{\mathrm{ss}}(\tau,q)$ が $\mathcal M$ に属する。
+
+次に任意の $(\tau,\omega)$ を固定し、
+\[
+ \begin{aligned}
+ U_\epsilon&=E_{02}+\epsilon D_0,\qquad
+ V_\epsilon=E_{12}+\epsilon D_1,\\
+ Z_\epsilon&=\begin{pmatrix}
+ -2\tau+\epsilon\omega/3&0&\omega\\
+ -3\tau&\tau+\epsilon\omega/3&\omega\\
+ -1+3\epsilon\tau&0&\tau-2\epsilon\omega/3
+ \end{pmatrix},\\
+ T_\epsilon&=\Pi(U_\epsilon,V_\epsilon,D_0,E_{10}-D_1,Z_\epsilon)
+ \end{aligned}
+\]
+と置く。
+式\eqref{eq:product-puremixed-borel-equations}への代入により、
+$T_\epsilon$ は全てのパラメータでPoissonである。
+また $T_0=\pi_{\mathrm{nil}}(\tau,\omega)$ である。
+五つの第二係数のある五次小行列式は $\epsilon=0$ で $-2/3$ となるため、
+固定した任意の $(\tau,\omega)$ に対して一般の $\epsilon$ で混合階数五を保つ。
+$\epsilon\ne0$ では上の正常化の $\lambda\ne0$ の場合に入る。
+従って一般の $\epsilon$ で $T_\epsilon\in\mathcal M$ となり、
+再び閉性から全ての $\pi_{\mathrm{nil}}(\tau,\omega)$ が $\mathcal M$ に属する。
+
+以上と補題\ref{lem:product-puremixed-borel-normalization}で第一支持がBorelの場合を尽くす。
+$\mathcal M$ は射影変換と非零尺度で不変であり、
+定理\ref{thm:product-puremixed-parabolic-membership}によって因子交換でも不変なので、
+第二支持だけがBorelの場合も従う。
+\end{proof}
+
+\begin{corollary}[同表現Casimir族の混合階数五境界]
+\label{cor:product-puremixed-borel-casimir-boundary}
+純混合pencil
+$\Psi_{t,u}=t\pi_{\mathrm s}+u(r_{\mathrm s}-h_{\mathrm s})$ の
+$t=\pm u\ne0$ の点は $\mathcal K_{\mathrm s}\cap\mathcal M$ に属する。
+\end{corollary}
+\begin{proof}
+$\Psi_{1,1}$ の左右の支持はそれぞれ上三角・下三角のBorel代数である。
+より具体的に、$Pe_0=e_2,Pe_1=e_0,Pe_2=e_1$ となる置換行列と
+$g=\operatorname{diag}(1,-1,-1)P$ に対して、係数の直接比較で
+\[
+ (1\otimes\operatorname{Ad}_g)\Psi_{1,1}
+    =-2\pi_{\mathrm{ss}}(0,0)
+\]
+を得る。
+因子交換は $\Psi_{1,1}$ を $-\Psi_{1,-1}$ に移す。
+よって定理と尺度不変性から両境界の $\mathcal M$ への帰属が従う。
+$\mathcal K_{\mathrm s}$ への帰属はpencilの定義による。
+\end{proof}
+
+再現コード \texttt{check\_product\_puremixed\_borel.py} は、
+第二支持の全四十係数を残した全Jacobi式と
+式\eqref{eq:product-puremixed-borel-equations}の二次係数線型包が等しいこと、
+実際の両因子の共役、二つの階数六線型系の全解、
+全パラメータでの二つのPoisson変形、およびCasimir境界の上の恒等式を検証する。
+本節の結論は指定された片側支持型の全点帰属であり、
+一般の五次元線型支持をBorelに限定するものではない。

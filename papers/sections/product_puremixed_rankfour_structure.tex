@@ -1,0 +1,312 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.59. 一般の混合階数四支持を片側Lie支持へ還元する。
+
+\subsection{混合階数四の支持に現れるLie側}
+\label{sec:product-puremixed-rankfour-structure}
+
+本節では両純粋係数が零である全大域Poisson構造を扱う。
+支持のLie閉性を仮定せず、混合階数が四なら少なくとも片側がLie部分代数であることを証明する。
+さらに、その側の全括弧の線型包は二次元に取れる。
+記号は命題\ref{prop:product-puremixed-support-jacobi}に従い、
+$S,T\subset\mathfrak{sl}_3$ を左右支持、$F:S^*\to T$ を係数同型とする。
+
+\subsubsection{四次元行列空間の括弧像}
+
+\begin{lemma}[非正則元だけからなる部分空間]
+\label{lem:product-slthree-nonregular-subspaces}
+$S\subset\mathfrak{sl}_3(\mathbb C)$ の全元が非正則なら $\dim S\le3$ である。
+等号の場合には、ある点 $p$ または共変直線 $\mathbb C\alpha$ に対して
+\[
+ S=\{(p\beta)_0:\beta\in(\mathbb C^3)^*\},\qquad
+ S=\{(q\alpha)_0:q\in\mathbb C^3\}
+\]
+のいずれかである。ここで $(M)_0=M-\operatorname{tr}(M)I/3$ とする。
+\end{lemma}
+\begin{proof}
+非零の非正則跡零三次行列は、Jordan形より、階数一行列の跡零化として一意に表せる。
+一意性は、二つの階数一行列の差が非零スカラー行列になれないことによる。
+
+$S$ に非冪零元 $X$ があれば、その階数一lift $R$ は $\operatorname{tr}R\ne0$ を満たす。
+任意の $Y\in S$ のliftを $T$ とし、$A_t=R+tT$ と置く。
+各 $A_t$ は階数二以下で、その跡零化は非正則である。
+このような行列 $A$ は、階数一以下であるか、または
+\[
+ A^2=\frac{\operatorname{tr}A}{2}A
+\]
+を満たす。実際、非正則性より $A=\lambda I+N$、$\operatorname{rank}N\le1$ と書け、
+$\lambda\ne0$ なら $\det A=0$ から $\operatorname{tr}N=-\lambda$、
+従って $A^2=\lambda A$ と $\operatorname{tr}A=2\lambda$ を得る。
+二条件はそれぞれ閉条件であり、直線 $t\mapsto A_t$ は既約である。
+$t=0$ の $R$ は後者を満たさないので、全ての $A_t$ が階数一以下となる。
+従って $R,T$ は共通像または共通核を持つ。
+$R=p\alpha$ とすれば、各 $Y$ は
+\[
+ \{(p\beta)_0\}\ \cup\ \{(q\alpha)_0\}
+\]
+という二つの三次元線型空間の和集合に入る。
+線型空間 $S$ の既約性から一方に含まれ、次元と等号時の結論を得る。
+
+全ての $X\in S$ が冪零なら、非正則性により階数一以下である。
+線型階数一行列空間は共通像または共通核を持つ。
+実際、非零の $p\alpha$ を固定すれば、任意の元との和も階数一以下なので、
+各元は同じ像または同じ核を持ち、上と同じ二線型空間の和集合・既約性の議論を適用できる。
+前者では $X=p\beta$、$\beta(p)=0$、後者も同様なので次元は高々二である。
+\end{proof}
+
+\begin{lemma}[二平面の中心化代数]
+\label{lem:product-slthree-centralizer-pairs}
+$W\subset\mathfrak{sl}_3$ を二次元部分空間とする。
+$[W,W]=0$ なら $\mathfrak z(W)=W$ であり、$[W,W]\ne0$ なら
+$\dim\mathfrak z(W)\le2$ である。
+\end{lemma}
+\begin{proof}
+まず $W$ が可換とする。正則元 $X$ を含めば、その中心化代数は二次元なので
+$W=\mathfrak z(X)=\mathfrak z(W)$ である。
+正則元を含まない場合、非零半単純非正則元を含むこともできない。
+そのような元を $H=\operatorname{diag}(1,1,-2)$ とすれば、独立な可換元は
+二次元固有空間上で非スカラーに作用し、$H$ との一般の線型結合が正則になるからである。
+従って全元が最小冪零であり、線型階数一空間の二型から、共役の後に
+$W=\langle E_{01},E_{02}\rangle$ または $\langle E_{01},E_{21}\rangle$ とできる。
+この二型の中心化代数を行列成分で解けば、それぞれ $W$ 自身である。
+
+次に $W$ が非可換で、$C=\mathfrak z(W)$ の次元が三以上と仮定する。
+$C$ に正則元 $X$ があれば、$W\subset\mathfrak z(X)$ は可換となり矛盾する。
+従って前補題から $C$ は三次元共通像型または共通核型である。
+共通像型の代表 $\langle(E_{00})_0,E_{01},E_{02}\rangle$ の三元全てと可換な行列は
+スカラー行列であり、跡零条件から零である。共通核型も転置により同じである。
+従って $W\subset\mathfrak z(C)=0$ となり、再び矛盾する。
+\end{proof}
+
+\begin{lemma}[四平面の括弧像の下界]
+\label{lem:product-slthree-four-bracket-lower}
+$\dim S=4$ なら $\dim[S,S]\ge2$ である。
+\end{lemma}
+\begin{proof}
+括弧像が一次元以下なら、各 $X\in S$ について
+$\operatorname{rank}(\operatorname{ad}X|_S)\le1$ であり、
+$\dim(S\cap\mathfrak z(X))\ge3$ である。
+正則元の中心化次元は二なので、$S$ の全元は非正則である。
+前の非正則部分空間の補題に反する。
+\end{proof}
+
+\begin{proposition}[括弧像二次元の四平面はLie]
+\label{prop:product-slthree-four-bracket-two-lie}
+$S\subset\mathfrak{sl}_3$ が四次元で $\dim[S,S]=2$ なら、$S$ はLie部分代数である。
+\end{proposition}
+\begin{proof}
+$B=[S,S]$、$I=\operatorname{im}(b_S^*:B^*\to\bigwedge^2S^*)$ とする。
+二次元空間 $I$ 上のKlein二次式 $\eta\mapsto\eta\wedge\eta$ の階数で場合分けする。
+以下の二形式の正常形は、この二次式の零点から得られる。
+階数零なら二つの独立な分解可能形式は共通一次因子を持つ。
+階数二なら二つの零点は分解可能形式であり、その外積が非零なので相補的な二平面を定める。
+階数一なら唯一の零点を $x_1^*\wedge x_2^*$ とし、もう一つの形式にその倍数を加えてから
+基底を変えることで $x_1^*\wedge x_3^*+x_2^*\wedge x_4^*$ とできる。
+最後の基底変換が可能なのは、外積直交条件により $x_3^*\wedge x_4^*$ 成分が零で、
+残る混合二次行列が非退化形式の条件から可逆となるためである。
+
+階数零なら $I=\langle\alpha\wedge\beta,\alpha\wedge\gamma\rangle$ とできる。
+従って両形式の共通radicalに非零 $Z\in S$ があり、$S\subset\mathfrak z(Z)$ となる。
+中心化次元は高々四なので等号である。
+半単純型の代表 $\operatorname{diag}(1,1,-2)$ の中心化代数は二次行列ブロックであり、
+導来代数はその $\mathfrak{sl}_2$ である。
+最小冪零型 $E_{01}$ の中心化代数は
+$\langle\operatorname{diag}(1,1,-2),E_{01},E_{02},E_{21}\rangle$ であり、
+導来代数は $\langle E_{01},E_{02},E_{21}\rangle$ である。
+いずれも導来次元三となり、矛盾する。
+
+階数二なら、$S$ の基底 $x_1,x_2,x_3,x_4$ と $B$ の基底 $A,B_1$ を選び、
+\[
+ [x_1,x_2]=A,\qquad [x_3,x_4]=B_1,
+\]
+他の四つの括弧は零とできる。
+$W_1=\langle x_1,x_2\rangle$ と $W_2=\langle x_3,x_4\rangle$ は互いを中心化し、それぞれ非可換である。
+二平面の中心化代数の補題より $W_1=\mathfrak z(W_2)$、$W_2=\mathfrak z(W_1)$ である。
+中心化代数はLieなので、両者の直和 $S$ もLieである。
+
+階数一なら、基底を選んで
+\[
+ [x_1,x_2]=A,\qquad [x_1,x_3]=[x_2,x_4]=B_1
+\]
+とし、他の三括弧を零にできる。
+$W=\langle x_3,x_4\rangle$ は可換であり、Jacobi恒等式から
+$[B_1,x_3]=[B_1,x_4]=0$ を得る。
+従って $\mathfrak z(W)=W$ より $B_1=ux_3+vx_4$ と書ける。
+$D_i=\operatorname{ad}(x_i)|_W$ と置けば
+\[
+ D_1=B_1\otimes x_3^*,\qquad D_2=B_1\otimes x_4^*,\qquad
+ [D_1,D_2]=uD_2-vD_1.
+\]
+よってJacobi恒等式は $A-ux_2+vx_1\in\mathfrak z(W)=W$ を与える。
+従って $A\in S$ であり、この場合も全括弧が $S$ に属する。
+\end{proof}
+
+\begin{lemma}[四つの独立な射影場の外積像]
+\label{lem:product-slthree-four-wedge-lower}
+$S\subset H^0(\mathbb P^2,T_{\mathbb P^2})$ が四次元なら、
+$\operatorname{rank}\omega_S\ge3$ である。
+\end{lemma}
+\begin{proof}
+全場が一般点で共線なら、補題\ref{lem:product-collinear-support}の飽和の次元上界から
+$\dim S\le3$ となるため、一般評価階数は二である。
+各点の評価の外積は分解可能な二形式 $\eta_p\in\bigwedge^2S^*$ を与え、その線型包が $\operatorname{im}\omega_S^*$ である。
+この包の次元が二以下なら、その射影像は点または直線である。
+直線の場合は、Klein二次式が稠密な像上で消えるため直線全体で消え、
+$\operatorname{im}\omega_S^*=\langle\alpha\wedge\beta,\alpha\wedge\gamma\rangle$ と書ける。
+従って非零の $X\in S$ が全 $\eta_p$ のradicalに入り、一般評価階数二の開集合で射影場として零となる。
+これは $S$ の大域場への単射性に反する。点の場合も同じである。
+\end{proof}
+
+
+\subsubsection{外積像が三次元となる場合の幾何}
+
+\begin{proposition}[外積像三次元の四平面]
+\label{prop:product-puremixed-four-wedge-three}
+$S\subset H^0(\mathbb P^2,T_{\mathbb P^2})$ を四次元とし、
+$\operatorname{rank}\omega_S=3$ とする。このとき、次のいずれかが成立する。
+\begin{enumerate}
+\item ある $p\in\mathbb P^2$ に対し、最大共線三空間
+$\mathfrak h_p=\{(p\alpha)_0:\alpha\in(\mathbb C^3)^*\}$ が $S$ に含まれる。
+\item 二平面 $U\subset\mathbb C^3$、$L\subset(\mathbb C^3)^*$ によって
+\begin{equation}\label{eq:product-puremixed-four-compression}
+ S=(U\otimes L)_0
+\end{equation}
+と書ける。この場合 $S$ はLie部分代数であり、中心は一次元、導来代数は三次元である。
+また $K_S=\ker\omega_S$ 上のKlein二次式は非退化である。
+\end{enumerate}
+さらに $S$ が純混合Poisson構造の実際の支持なら、第一の場合もLie部分代数となり、
+その導来代数は二次元である。
+\end{proposition}
+\begin{proof}[評価核の平面または二次曲線]
+一般点での評価階数は二であるから、評価核は有理写像
+\[
+ \gamma:\mathbb P^2\dashrightarrow\operatorname{Gr}(2,S)
+\]
+を定める。$S$ の体積形式を一つ選べば、評価の二形式と評価核のPl\"ucker座標は
+固定された線型同型で対応する。従って像の閉包 $\Gamma$ の線型包は平面 $\Pi\cong\mathbb P^2$ である。
+$\operatorname{Gr}(2,S)\subset\mathbb P(\bigwedge^2S)$ はKlein二次超曲面である。
+
+$\Pi$ 全体がこの二次超曲面に含まれる場合、その平面には二型がある。
+評価核が共通直線を含む型では、その非零ベクトルが一般点で零となる大域場を与えるため不可能である。
+残る型では全評価核が固定三空間 $W\subset S$ に含まれる。
+従って $W$ の評価階数は一般点で一以下であり、
+補題\ref{lem:product-collinear-support}から $W=\mathfrak h_p$ となる。
+
+$\Pi$ がKlein二次超曲面に含まれない場合、$\Pi$ との交わりは平面二次曲線である。
+$\Gamma$ は既約で $\Pi$ 全体を張るので、交わりは滑らかな二次曲線であり、$\Gamma$ はその全体である。
+この二次曲線上の異なる二点の二平面は互いに横断的である。
+実際、交わりが非零ならそのPl\"ucker点を結ぶ直線がKlein二次超曲面に入り、
+平面二次曲線の成分になるからである。
+従って $S=\langle u_1,u_2\rangle\oplus\langle v_1,v_2\rangle$ とできる。
+二次曲線のパラメーターと両二平面の基底を選ぶと、そのPl\"uckerベクトルは
+\[
+ s^2u_1\wedge u_2+st\beta+t^2v_1\wedge v_2
+\]
+となる。分解可能性の恒等式を $s,t$ で比較すると、$\beta$ は混合部分に属し、
+$\beta\wedge\beta=-2u_1\wedge u_2\wedge v_1\wedge v_2$ となる。
+従って $\beta$ の対応する二次行列は可逆であり、基底変換により
+\[
+ \beta=u_1\wedge v_2+v_1\wedge u_2
+\]
+とできる。ゆえに二次曲線上の全二平面は
+\[
+ \langle su_1+tv_1,\ su_2+tv_2\rangle
+\]
+で表される。
+
+この表示を評価核の有理写像へ引き戻せば、非定数有理関数 $f$ と
+$S$ の基底 $Z_0,Z_1,W_0,W_1$ を選んで
+\[
+ Z_1=fZ_0,\qquad W_1=fW_0
+\]
+とできる。$Z_0,W_0$ は一般点で線型独立である。
+$f=u/v$ を互いに素な同次形式 $u,v$、共通次数 $k\ge1$ によって表す。
+$uZ_0=vZ_1$ と $uW_0=vW_1$ をベクトル束の局所自明化で比較すると、
+共通因子のないことから
+\[
+ Z_0=vZ,\quad Z_1=uZ,\quad W_0=vW,\quad W_1=uW,
+ \qquad Z,W\in H^0(\mathbb P^2,T_{\mathbb P^2}(-k))
+\]
+を得る。これは各既約因子に沿う整除性であり、余次元二の基点を除外する仮定を要しない。
+Euler列と $H^1(\mathbb P^2,\mathcal O(-k))=0$ から
+$k\ge2$ ではこの切断空間は零、$k=1$ では $\mathbb C^3$ である。
+従って $k=1$ であり、$Z,W$ が張る二平面を $U$、$u,v$ が張る二平面を $L$ とすれば
+式\eqref{eq:product-puremixed-four-compression}を得る。
+
+行列空間 $U\otimes L$ は積について閉じており、階数三のスカラー行列を含まない。
+跡零化は括弧を保つ単射なので、$S$ は四次元Lie部分代数である。
+対合 $L\times U\to\mathbb C$ の階数は一または二である。
+同時射影共役による二つの正常形は
+\[
+ \langle E_{01},E_{02},(E_{11})_0,E_{12}\rangle,\qquad
+ \langle(E_{00})_0,E_{01},E_{10},(E_{11})_0\rangle.
+\]
+第一の中心は $\mathbb C E_{02}$、導来代数は $\langle E_{01},E_{12},E_{02}\rangle$ である。
+第二の中心は $\mathbb C(E_{00}+E_{11})_0$、導来代数は
+$\langle E_{01},E_{10},E_{00}-E_{11}\rangle$ である。
+二次曲線 $\Gamma$ が非退化なので、そのPl\"ucker平面上のKlein形式は非退化である。
+外積核 $K_S$ は、体積形式による同一視の後、その平面の線型空間の直交補空間である。
+六次元Klein形式が非退化であることから、三次元 $K_S$ 上の制限も非退化となる。
+\end{proof}
+
+\begin{proof}[共線三空間を含む実支持]
+$S=\mathfrak h_p+\mathbb C X$ と書く。
+$Xp\notin\mathbb C p$ なら、$[\mathfrak h_p,\mathfrak h_p]$ は二次元であり、
+\[
+ [X,(p\alpha)_0]=(Xp)\alpha-p(\alpha X)
+\]
+の $\mathfrak h_p$ を法とする像は三次元である。
+実際、$q=Xp\notin\mathbb Cp$ に対し $(q\alpha)_0\in\mathfrak h_p$ なら、
+ある $\beta$ について $q\alpha-p\beta$ はスカラー行列となる。
+左辺の階数は二以下なのでスカラーは零であり、像直線が異なることから $\alpha=0$ である。
+従って
+\[
+ \dim[S,S]=5,\qquad \dim[\mathfrak h_p,\mathfrak h_p]=2,
+\]
+となり、命題\ref{prop:product-puremixed-hyperplane-bracket}の差二以下の条件に反する。
+従って $Xp\in\mathbb Cp$ である。
+この場合、上の括弧は常に
+$\mathfrak n_p=\{p\alpha:\alpha(p)=0\}$ に属し、
+$[\mathfrak h_p,\mathfrak h_p]=\mathfrak n_p$ なので
+$[S,S]=\mathfrak n_p\subset S$、$\dim[S,S]=2$ を得る。
+\end{proof}
+
+\begin{theorem}[混合階数四の片側Lie支持への還元]
+\label{thm:product-puremixed-four-one-lie}
+両純粋係数が零で、混合階数が四である大域Poisson構造の左右支持を $S,T$ とする。
+少なくとも一方は導来代数が二次元である四次元Lie部分代数である。
+特に分類を進める際、一方の支持をLie部分代数に正常化してよい。
+他方の支持のLie閉性は結論に含めない。
+\end{theorem}
+\begin{proof}
+$q_S=\dim[S,S]$、$k_S=\operatorname{rank}\omega_S$ と置き、$T$ 側も同様とする。
+前の下界と命題\ref{prop:product-puremixed-support-jacobi}から
+\[
+ q_S,q_T\ge2,\qquad k_S,k_T\ge3,\qquad
+ q_S+k_T\le6,\quad q_T+k_S\le6.
+\]
+従って $q_S,q_T\in\{2,3\}$ である。
+$q_S=2$ または $q_T=2$ なら
+命題\ref{prop:product-slthree-four-bracket-two-lie}を適用して結論を得る。
+
+残る $q_S=q_T=3$ を仮定すると、必ず $k_S=k_T=3$ である。
+前命題の共線三空間を含む実支持は括弧像が二次元なので、両側とも圧縮型となる。
+圧縮型は一次元中心を持つため、$b_S^*$ の三次元像は
+$\bigwedge^2(S/\mathfrak z(S))^*$ である。その全元は分解可能である。
+一方、$K_T$ 上のKlein二次式は非退化である。
+Jacobi条件は、次元から
+\[
+ (\bigwedge^2F)(\operatorname{im}b_S^*)=K_T
+\]
+を強制する。しかし外冪同型は分解可能性を保つので、これは不可能である。
+従って $q_S=q_T=3$ は起こらず、少なくとも一方が二となる。
+\end{proof}
+
+\paragraph{検算と適用範囲。}
+\nolinkurl{computations/check_product_puremixed_rankfour_structure.py} は、
+非正則中心化代数と二つの最小冪零可換平面、圧縮二型の中心・括弧像・外積核、
+共線三空間の一般安定化行列と非安定化行列に対する定数小行列式、
+二形式pencilの三型、および外冪同型のKlein形式の変換則を厳密計算する。
+任意部分空間への尽性、評価核の幾何、整数次数の整除性は本文で証明したものであり、
+有限正常形の検算だけで置き換えない。
+本定理は支持の構造還元であり、四次元Lie支持の全Poisson補完の帰属は別に扱う。
+固定純粋零概型の根基性や全成分数を結論しない。この具体的還元の文献上の新規性は未確認である。

@@ -1,8 +1,8 @@
 # 数式検証の入口
 
-2026-12-10 / v0.58。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-10 / v0.59。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
-現行checkerは178本、実行コマンドは179ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
+現行checkerは182本、実行コマンドは183ある。このうち、`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
 ## 分類・成分・証明を検索する
 
@@ -63,7 +63,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 |---|---|---|
 | 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの六成分と境界族を加え、R,S同時非零を含む全アフィン切片は帰属済み。零端点P=E02,R=L=0の五正常形も尽くし、一方pureが三角形である全閉点を帰属した |
 | 二重直線型の全帰属と局所構造 | `doubleline` | 定数E10の三留数型を含め全境界・全補完を帰属。非零境界の全十行列・八純粋式、実族、全Jacobi微分を使う |
-| 固定pure零と一般mixed支持 | `puremixed` | 固定部分概型の成分と全概型の成分を区別する |
+| 固定pure零と一般mixed支持 | `puremixed` | 一般mixed4をP0_4∪M、片側Borelのmixed5をMへ全帰属。残るmixed5以上の一般支持と固定部分概型の全成分分類を区別する |
 | ω0、Ξ0、SS、τ、Casimirの局所構造 | `local` | 一次接空間、初期方程式による上界、実枝、全完備環を区別する。最小留数の一般横断長3・4は `doubleline` の共鳴checkerを使う |
 | 階数二とネット | `ranktwo`, `net` | 幾何的尽性と係数計算を併用する。補助共変量の零条件だけでnet帰属を推測しない |
 | H/Jと特異三次・相対商 | `elliptic` | 固定pureの接空間と全Jacobi微分、局所の階数認証と全ファイバーの証明を区別する |
@@ -72,18 +72,18 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 ## 環境・依存・コードの役割
 
-数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く177本のうち、ローカルimport依存も含めて159本がSymPyを使い、18本は標準ライブラリだけで動く。数学checkerには追加データや保存済みCAS出力を必要とする実装はない。新しい検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
+数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。外部cube入力を除く181本のうち、ローカルimport依存も含めて163本がSymPyを使い、18本は標準ライブラリだけで動く。数学checkerには追加データや保存済みCAS出力を必要とする実装はない。新しい検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
 
-178本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。70本は他のcheckerからも再利用され、残る108本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは293辺で循環はなく、完全重複ファイルはない。
+182本すべてに直接実行する検証処理があり、純粋な入力専用モジュールはない。71本は他のcheckerからも再利用され、残る111本は他のcheckerから直接importされない。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現在のローカルimportは306辺で循環はなく、完全重複ファイルはない。
 
 | 共通入口 | 主な役割 | 直接参照するchecker数 |
 |---|---|---:|
-| [check_product.py](check_product.py) | 84大域基底、160 Jacobi係数、Schouten括弧、群・族の微分、mod101の非零小行列式 | 63 |
+| [check_product.py](check_product.py) | 84大域基底、160 Jacobi係数、Schouten括弧、群・族の微分、mod101の非零小行列式 | 65 |
 | [check_product_order_two_pencil_tangent.py](check_product_order_two_pencil_tangent.py) | アフィン4×4行列、全64混合＋10第二pure係数、係数抽出・消去 | 28 |
 | [check_product_net.py](check_product_net.py) | Gaussian写像、双一次基底、net・接場の係数計算 | 19 |
 | [check_product_doubleline_log_general.py](check_product_doubleline_log_general.py) | sl3射影場、交換子・外積・純粋作用、全大域性・残余イデアル・線型核の検証 | 15 |
 | [check_product_doubleline_regular.py](check_product_doubleline_regular.py) | 二重直線の正則入力と行列／辞書表示の変換 | 8 |
-| [check_product_puremixed_rankthree.py](check_product_puremixed_rankthree.py) | sl3支持、括弧と外積核、八正常族 | 7 |
+| [check_product_puremixed_rankthree.py](check_product_puremixed_rankthree.py) | sl3支持、括弧と外積核、八正常族 | 11 |
 | [check_product_triangle_one_boundary.py](check_product_triangle_one_boundary.py) | 三角形の一境界と最小冪零の表示 | 9 |
 
 全依存を固定表として二重管理せず、`run_checks.py --deps <ファイル名>` が直接・推移依存と参照元をASTから表示する。checkerの実行時にはPythonが依存を読み込むので、依存先の主実行を事前に実行しておく必要はない。共通関数・基底を変えた場合は、この依存表示から影響する証明を選ぶ。
@@ -216,15 +216,19 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### puremixed / 両pure零と混合支持
 
-固定pure零部分概型、八正常族の帰属、一般支持の条件。固定部分概型と全Poisson概型を区別する。
+固定pure零部分概型、八正常族の帰属、一般支持の条件。一般mixed4では片側Lie支持への構造還元と全補完を合わせ、全点をP0_4∪Mへ帰属する。片側Borelのmixed5もMへ帰属する。固定部分概型と全Poisson概型を区別し、mixed5以上の一般支持の尽性は別入力として残す。
 
 `python computations/run_checks.py --dry-run puremixed` で実行内容を表示する。
 
 | 実行コマンド | 検証内容 | 役割・対応 |
 |---|---|---|
+| `python computations/check_product_puremixed_rankfour_structure.py` | 四平面の括弧像・外積像の下界、圧縮二型の中心・導来代数・Klein核、共線三空間の一般延長、二形式pencilと外冪同型の恒等式。任意支持への尽性は本文の評価核の幾何と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_rankfour_structure.tex) |
+| `python computations/check_product_puremixed_borel.py` | 片側Borelの全40係数Jacobi、実target/source共役、二つの階数6線型系の全解、最大放物型と半単純型への全パラメーターPoisson変形、同表現Casimirのmixed5境界。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_borel.tex) |
+| `python computations/check_product_puremixed_collinear_four.py` | 共線三空間を含む二source型の全32係数Jacobi、実正常化、半単純型の二軌道、冪零型の二全正常族、Borel／半単純支持への全パラメーターPoisson変形。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_collinear_four.tex) |
+| `python computations/check_product_puremixed_resonant_support.py --certificates` | 全Cartan重みと全32係数Jacobi、共鳴型の二次係数線型包52/52/52、階数10線型系・全6パラメーター、aff1直和への明示変形、J0階数48・minor97 mod101。全mixed4帰属は構造・共線・既存aff1の証明と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_resonant_support.tex) |
 | `python computations/check_product_puremixed_parabolic.py --certificates` | 全48係数Jacobi同値、全frame作用、点/直線×ss/nilの4全核・rank落ちイデアル、Mへの実Poisson一次族と65/19・65証明書。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_parabolic.tex) |
 | `python computations/check_product_puremixed_large_support.py` | mixed6の不足括弧像全十型と外積階数、八つの五平面による括弧像低下、冪零中心化群の全変数正常化、mixed7禁止型と既存例。SymPy使用 | 検証・共通。[本文](../papers/sections/product_puremixed_large_support.tex) |
-| `python computations/check_product_puremixed_support_reduction.py --certificates` | 片側支持の全32係数Jacobi、Mの固定pure零45/19証明書、Casimir二変数族の混合階数表、Mのmixed6/7点・支持。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_support_reduction.tex) |
+| `python computations/check_product_puremixed_support_reduction.py --certificates` | 片側支持の全32係数Jacobi、Mの固定pure零45/19証明書、Casimir二変数族の混合階数表、Mのmixed6/7点・支持。SymPy使用 | 検証・共通。[本文](../papers/sections/product_puremixed_support_reduction.tex) |
 | `python computations/check_product_supports.py` | 混合rank2支持の線形全解表、affine一変数例外、共鳴λ=2,−1の核 | 検証。[支持](../papers/sections/product_snc_supports.tex) / [共鳴](../papers/sections/product_resonance_casimir.tex) |
 | `python computations/check_product_puremixed_degeneration.py` | 三つの支持共役、八正常族の全係数Poisson変形、AA→SS変形の行列式・特殊値、SS支持の正規化代数次元。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_degeneration.tex) |
 | `python computations/check_product_puremixed_components.py` | 固定pure部分概型の三成分、SS点、Casimir点の64列Jacobiと実族の相補証明書48/16・55/9、指定aff1⊕aff1支持の全16係数分類。`--certificates`で小行列式。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_components.tex) |
@@ -463,7 +467,9 @@ Gaussian支持、affine/放物/零因子構造、尽性と全概型の非被約�
 ## 外部入力と確認状態
 
 
-現行v0.58では、二つの零端点の比例型・非可換型・独立可換型を扱う三checkerで最後の五正常形を検証する。全A0/H係数と全十B係数を保持した線型解消、実target共役、特殊値を失わない定数係数の消去、既知の純粋型分類への適用を区別する。三角形全体の尽性は[統括定理](../papers/sections/product_triangle_exhaustiveness.tex)の証明依存を読む。主分類の次の優先入力は両pure零の一般混合支持であり、`puremixed` 群と `route pure_zero` から再開する。実行・独立点検・静的監査・組版の確定結果は[原稿案内](../papers/README.md#現行版の確認状態)に集約する。
+現行v0.59では、任意支持の混合階数四について片側の導来代数二次元Lie支持を得る構造定理、四次元Lie部分代数の実埋込み分類、共線三空間を含む二型と共鳴型の全補完を合わせ、全点をP0_4∪Mへ帰属した。左右の支持のLie閉性も結論として従う。片側Borelを持つ混合階数五は、全40係数から二正常族へ落とし、最大放物支持への具体的Poisson変形でMへ帰属した。新しい四checkerを今回実行し、全項目PASSを確認した。独立AIによる論理点検は構造還元、Borel型、共線三空間を含む支持の全正常化・帰属で実施した。共鳴型の既約全族と滑らかな通過点を用いる論証も別担当が本文を確認した。
+
+全mixed4の尽性は[統括定理](../papers/sections/product_puremixed_resonant_support.tex) `thm:product-puremixed-rankfour-membership`、片側Borelの全帰属は[該当節](../papers/sections/product_puremixed_borel.tex) `thm:product-puremixed-borel-membership` を参照する。次の優先入力は非Borelの一般mixed5、両側の括弧像がsl3となるmixed6、跡直交元Z²≠0を持つmixed7、およびmixed8の全層であり、`puremixed` 群と `route pure_zero` から再開する。実行・独立点検・静的監査・組版は別々の状態として[原稿案内](../papers/README.md#現行版の確認状態)に集約する。現行v0.59の全体静的監査はPASSであり、最終組版とPDF確認の状態は原稿案内を参照する。
 
 106成分索引・候補診断・変更影響の検算選択を継続利用する。既に確認したζ5はJ/G/G×尺度=68/15/16・mixed5、分離例は60/12/13・mixed0、零例の接次元は84である。有理数入力の検証と不正入力の拒否、特殊化を許す候補条件を維持する。今回新しい成分の認定や全既存checkerの一括再実行は行わない。
 
@@ -481,7 +487,7 @@ python /path/to/nc-birat-3folds/computations/check_jacobi.py
 
 定数E10の半単純全枝・平行移動型・共鳴値−3/3/2/2の六成分と一般局所環については、対応する三checkerの全実行と独立座標監査を保持する。全二重直線pureの尽性は正則境界の開閉切片と非正則五入力の全補完の論理点検に基づく。これらの既存計算を今回一括再実行したとの主張ではない。
 
-静的構成は `run_checks.py --audit` と `--list` から再生成する。数学checker・コマンドの被覆と依存関係は現行ソースのASTと本表を正本として照合する。`run_checks.py --audit` は構文・依存・CLI・被覆に加え、成分表とJSON、定理ラベル、主要依存、入力・文献・文書リンクを監査する。数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0。この三checkerの既存の全実行と、現行版の静的監査はPASS。
+静的構成は `run_checks.py --audit` と `--list` から再生成する。数学checker・コマンドの被覆と依存関係は現行ソースのASTと本表を正本として照合する。`run_checks.py --audit` は構文・依存・CLI・被覆に加え、成分表とJSON、定理ラベル、主要依存、入力・文献・文書リンクを監査する。数学モジュール実行や形式証明ではない。使用環境はPython 3.12.16 / SymPy 1.14.0。上記の既存実行のPASSを保持するが、現行版の全体静的監査の最終状態は原稿案内を参照する。
 
 
 既存の横断長3・4の検算は、普遍横断二方向、長さ3の三独立二次障害と65/17/19/68、長さ4の相対二次障害の階数2と65/17/19/67を確認している。二つの全完備局所環については本文と検証器の独立読解を行い、相対的な一次消滅、二次係数行列の可逆性またはNakayamaによる高次項の吸収を点検済みである。非零T四入力の実変形・全六係数の射影同定・零係数への帰属、および `doubleline_zero_boundary` の全48+10係数とJacobi式の恒等的一致も確認済みである。

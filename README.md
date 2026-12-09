@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-10 / v0.58。日本語LuaLaTeXの研究草稿と、研究を継続・検証するための現行資料。正本はこのリポジトリの `main`。
+2026-12-10 / v0.59。日本語LuaLaTeXの研究草稿と、研究を継続・検証するための現行資料。正本はこのリポジトリの `main`。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読み、[分類地図](notes/classification_map.md)から今回扱う領域を選んでください。** 定理・成分・検算は安定したIDとTeXラベルで検索できます。
 
@@ -17,14 +17,16 @@
 
 P²×P²では全rank≤2に加え、一方のpureが被約既約三次、滑らかな二次曲線＋直線、二重直線＋別線、または**三角形となる全構造**を帰属させています。[三角形の統括定理](papers/sections/product_triangle_exhaustiveness.tex)は、他方pure・最高次混合係数・境界直線のPoisson性・一般Poisson階数に追加仮定を置きません。最終的な零端点入力は、平方零行列対の五正常形を尽くして処理しました。[成分表](papers/sections/product_component_catalogue.tex)の106成分と一般局所環は保持します。
 
-**106は下界であり、総成分数の予想ではありません。** 未帰属点の各pureは**零・相異なる共点三直線・三重直線の三型**に限られます。全体の尽性と文献上の新規性の網羅的確認は未了です。次は[P0の一般支持](notes/product_pure_zero.md#general-support)を調べます。
+両pureが零の層では、**混合階数4の全構造が既知の P0^4∪M に属する**ことを証明しました。左右の支持は、この階数ではともにLie部分代数になります。片側がBorel部分代数である混合階数5の全構造もMに属します。[全階数4帰属定理](papers/sections/product_puremixed_resonant_support.tex)と[Borel支持の帰属](papers/sections/product_puremixed_borel.tex)を参照してください。P0^4は固定pure零部分概型の16次元成分であり、全Poisson概型の成分数へ追加しません。
+
+**106は下界であり、総成分数の予想ではありません。** 未帰属点の各pureは**零・相異なる共点三直線・三重直線の三型**に限られます。全体の尽性と文献上の新規性の網羅的確認は未了です。次は[P0の一般支持](notes/product_pure_zero.md#general-support)のうち、両側ともBorel型でない混合階数5を優先します。混合階数6・7・8の一般支持も残ります。
 
 ## 目的別の入口
 
 | 目的 | 入口 |
 |---|---|
 | 研究の優先順位・達成基準・保存方針 | [00_research_plan.md](00_research_plan.md) |
-| 分類済み領域・残部・証明方法を選ぶ | [classification_map.md](notes/classification_map.md)、[21領域の索引](computations/classification_routes.json) |
+| 分類済み領域・残部・証明方法を選ぶ | [classification_map.md](notes/classification_map.md)、[23領域の索引](computations/classification_routes.json) |
 | 106成分を不変量で検索し、定理・検算へ進む | [成分索引](computations/component_catalogue.json)、[検索CLI](computations/research_index.py) |
 | 新候補のJacobi・階数・軌道を診断する | [候補診断CLI](computations/inspect_product_candidate.py)、[使い方](computations/README.md#candidate-inspection) |
 | 公表用原稿・証明を読む | [papers/README.md](papers/README.md) → [poisson-dp6.tex](papers/poisson-dp6.tex) |
@@ -53,6 +55,6 @@ latexmk papers/poisson-dp6.tex
 
 ## 確認と保存
 
-v0.58では、三角形の最後の零端点入力を全係数で解き、三角形pure全体の全閉点帰属を証明しました。非可換二型の定数矛盾、比例型の全補完、共通像型のPoisson境界、共通核型の第二pureの幾何を使います。三つの新checkerと独立した座標計算を照合し、確認の範囲を[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記します。全既存数学計算の一括再実行や形式証明ではありません。
+v0.59では、任意の4次元支持を片側のLie支持へ還元し、共線三空間を含む型と共鳴型の全補完を処理して、混合階数4全体の帰属を証明しました。片側Borel型の混合階数5は、全40係数から二正常形に還元し、最大放物型への実Poisson変形で帰属させました。四つの新checker、相互に独立した論理点検、確認状態を[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記します。全既存数学計算の一括再実行や形式証明ではありません。
 
 LuaLaTeX・latexmk・既存のLaTeX Workshop設定を使用し、PDFとSyncTeXは `build/` に出力します。通常コミットで `main` に保存し、研究の区切りにはresearch-hub-okawaを更新します。PDF・キャッシュ・中間物をGitで追跡せず、現行資料へ旧版や作業履歴を追加しません。

@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-10 / v0.58。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-10 / v0.59。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と達成基準
 
@@ -10,16 +10,18 @@
 
 全rank≤2点、一方pureが被約既約三次・滑らかな二次曲線＋直線・二重直線＋別線・三角形となる全構造は帰属済み。三角形の尽性は [統括定理](papers/sections/product_triangle_exhaustiveness.tex) `thm:product-triangle-pure-exhaustive` にまとめた。他方pure、最高次混合係数、境界直線のPoisson性、一般Poisson階数に追加仮定を置かない。未帰属点があれば一般rank4・非SNCであり、各pureは**零・相異なる共点三直線・三重直線の三型**に限る（`cor:product-remaining-pure-three-types`）。これは全閉点の帰属であり、固定pure切片の概型構造の決定ではない。
 
+両pure零のP0では、混合階数4の全閉点がP0^4∪Mへ帰属し、左右支持はいずれもLie部分代数となる（`thm:product-puremixed-rankfour-membership`、`cor:product-puremixed-rankfour-both-lie`）。片側Borelの混合階数5も全てMに帰属する。これらは新しい全概型成分の認定ではなく、既存成分への全閉点帰属であり、P0の全成分尽性や全局所環は未決である。
+
 ## 2. 再開する入力と優先順位
 
 | 優先 | 入力・最初の作業 | 達成基準・入口 |
 |---|---|---|
-| 1 | P0の一般支持。mixed4/5、両側の括弧像がsl3のmixed6、跡直交元Z²≠0のmixed7を扱う。Zの冪零性は仮定しない | [支持の必要十分条件](notes/product_pure_zero.md#general-support)、検索ID `pure_zero`。片側最大放物mixed6はMへ帰属済み。mixed8の既知例・成分も全層の尽性とは区別する |
+| 1 | P0の一般支持。両側非Borelのmixed5を優先し、両側の括弧像がsl3のmixed6、跡直交元Z²≠0のmixed7、mixed8を保持する | [支持の必要十分条件](notes/product_pure_zero.md#general-support)、検索ID `pure_zero`。全mixed4、片側Borel mixed5、片側最大放物mixed6は帰属済み。mixed7ではZの冪零性を仮定せず、mixed8の既知例・成分を全層の尽性と区別する |
 | 2 | 共点三直線と三重直線。A=ab(a−b)、A=1の全64+10係数から、pure型を保つ実射影変換で境界束を正常化する | 型全体の帰属。[境界の比較](notes/product_line_boundaries.md#doubleline-next)、検索ID `concurrent_lines`、`triple_line` |
 
-三角形の最終入力P=E02、R=L=0は、跡直交な平方零対(P,K)の五正常形を実target共役で尽くして処理した。非可換二型は定数矛盾、比例型と独立共通像型は別のPoisson境界、独立共通核型は第二pureの二次曲線＋割線または二重直線＋別線へ帰着する。これで三角形の全境界分岐が閉じたため、元の第二優先だったP0を次の主入力とする。元の目標である全成分尽性は、上の三pure型の組合せに残る。
+三角形pureの全帰属とP0の全mixed4が閉じたため、次の主入力はP0のmixed5一般支持である。元の目標である全成分尽性は、上の三pure型の組合せに残る。mixed4では外積像・括弧像の次元とKlein二次式により、Lie閉性を仮定せず導来次元2の片側Lie支持へ還元できた。この構造定理を高い混合階数へ無条件に延長しない。
 
-最初に `prop:product-puremixed-support-jacobi` の必要十分条件を読み、既知の片側aff1⊕aff1支持と最大放物支持を除いたmixed4/5の支持対について、外積核・括弧像・全可逆係数同型を同時に制約する。支持の抽象Lie同型だけで実射影同値や成分帰属を判定しない。mixed6/7/8を捨てず、低い混合階数で見つけた制約が他の層へ適用できるかを仮定付きで確認する。
+最初に `prop:product-puremixed-support-jacobi` の必要十分条件と `thm:product-puremixed-borel-membership` の適用範囲を読む。mixed5では左右5平面S,Tについて、括弧像qS,qTと外積核KS,KTおよび全可逆係数同型Fを同時に保持し、qS+rankωT≤10と逆向きの条件、各4次元超平面の括弧像低下≤2を用いる。片側がBorelなら既にMへ帰属するので、残りの5次元Lie支持と非Lie支持を分けて制約する。実支持内の4平面を選んでも、その4平面が別のPoissonテンソルの支持とは限らず、mixed4のLie閉性をそのまま適用しない。抽象Lie同型だけで実射影同値や帰属を判定しない。
 
 各入力で零係数・全共鳴値・相対係数を保持する。三角形のK=L=0切片の可換性を別の全系へ流用せず、rank2の外積条件をrank4へ流用しない。成分認定には実族の幾何・全Jacobi微分・相異性を合わせる。
 
@@ -51,7 +53,7 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式の監査を保持する。GIT・量子化は範囲外。
 
-現行版では106成分と既存の一般局所環を保持し、三角形pureの全閉点帰属を証明した。五正常形・比例型の全補完・非可換二型の排除・独立可換二型の帰属を本文と三つのcheckerに収めた。行列式、定数pivotによる全係数消去、共鳴値を落とさない恒等式を厳密計算し、射影場とJacobi式を座標から再定義した別実装でも照合した。統括証明では二重直線型の既証尽性を使うが、逆向きに三角形全尽性へ依存しないことを該当証明で確認した。今回の論理点検・厳密計算・索引監査・組版の実施状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。全既存証明・数学計算の一括再検証や形式証明ではない。
+現行版では106成分と既存の一般局所環を保持し、P0の全mixed4と片側Borel mixed5の全帰属を証明した。一般4平面の構造、最大共線三空間を含む四型、共鳴支持の全6パラメーター族、Borelの全2正常族を本文と四つのcheckerに収めた。全32/40係数Jacobiとの同値、全パラメーターPoisson変形、共鳴点の64列Jacobi階数48と48次小行列式を厳密計算した。構造定理・Borel・共線支持は別担当の論理読解でも点検し、共鳴帰属の滑らかな通過点を用いる論証と全帰属の依存関係を確認した。4次元Lie部分代数の分類自体は既知であり、Douglas–Repkaの一次資料を確認した。新しいPoisson構造定理・帰属定理の文献上の先行性は未確認である。今回の実施状態は[原稿案内](papers/README.md)と[計算案内](computations/README.md)に記す。全既存証明・数学計算の一括再検証や形式証明ではない。
 
 通常の組版は `latexmk papers/poisson-dp6.tex`。LuaLaTeX・LuaTeX-ja・latexmk・BibTeXと日本語フォントを用い、PDFとSyncTeXは `build/` に出力する。著者欄は空。2026-12-10のcollaborator再照会でshinnosukeokawaのwriteを確認した。READMEに記載された大川・植田の共同研究として、現行の公開範囲を維持し、研究内容の保存後に共有hubを更新する。個々の論文の著者や公表合意を権限から推定しない。
 

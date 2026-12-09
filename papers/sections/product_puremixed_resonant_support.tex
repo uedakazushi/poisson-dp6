@@ -1,0 +1,397 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.59. 四次元Lie支持の還元と共鳴支持の全帰属。
+\subsection{四次元Lie支持と混合階数四の全帰属}
+\label{sec:product-puremixed-resonant-support}
+
+本節では混合階数四の純混合テンソルについて、片側の支持が
+Lie部分代数である場合を扱う。四次元Lie部分代数の射影共役分類自体は既知であり、
+Douglas--Repkaの訂正版\cite[Theorems~5.2,~6.8]{DouglasRepka2016}に含まれる。
+ここでは必要な分類を行列で証明し、実際の埋込み型を保ったまま
+Jacobi条件を課す。相手側の支持は最初から制限せず、
+四つの任意の跡零行列の三十二係数を用いる。
+最後に定理\ref{thm:product-puremixed-four-one-lie}と合わせ、
+支持に仮定を置かない混合階数四の全層を
+$\mathcal P^0_4\cup\mathcal M$ へ帰属させる。
+
+\begin{lemma}[四次元Lie部分代数の行列表示]
+\label{lem:product-puremixed-lie-four-normalforms}
+$\mathfrak t\subset\mathfrak{sl}_3$ を対角部分代数、
+$\mathfrak n_+=\langle E_{01},E_{12},E_{02}\rangle$ とする。
+任意の四次元Lie部分代数は、定数射影共役により次のいずれかとなる。
+\begin{equation}\label{eq:product-puremixed-lie-four-normalforms}
+\begin{split}
+ \mathfrak l&=\left\{\begin{pmatrix}R&0\\0&-\operatorname{tr}R\end{pmatrix}
+                       :R\in\mathfrak{gl}_2\right\},\\
+ \mathfrak d_{\mathrm{im}}&=\mathfrak t+\langle E_{01},E_{02}\rangle,\\
+ \mathfrak d_{\mathrm{ker}}&=\mathfrak t+\langle E_{02},E_{12}\rangle,\\
+ \mathfrak s_{[\lambda:\mu]}&=\CC H_{\lambda,\mu}+\mathfrak n_+,
+ \qquad [\lambda:\mu]\in\PP^1,\\
+ H_{\lambda,\mu}&=\frac13\operatorname{diag}
+                    (2\lambda+\mu,\mu-\lambda,-\lambda-2\mu).
+\end{split}
+\end{equation}
+これらの表示に射影共役による重複はなく、最後の族のパラメーターは
+$[\lambda:\mu]$ そのものである。
+$\mathfrak d_{\mathrm{ker}}$ は式\eqref{eq:product-puremixed-affine-support}の
+埋込み $\mathfrak d$ に等しい。
+$\mathfrak d_{\mathrm{im}}$ も抽象的には
+$\mathfrak{aff}_1\oplus\mathfrak{aff}_1$ だが、
+この二つの埋込みは射影共役ではない。
+\end{lemma}
+\begin{proof}
+まず非可解の場合を考える。Levi分解により、四次元のLie代数は
+三次元のLevi因子 $\mathfrak{sl}_2$ と一次元の可解根基の半直和である。
+$\mathfrak{sl}_2$ の一次元表現は自明なので、根基はLevi因子と可換である。
+標準三次元空間をこのLevi因子の表現として見る。
+既約三次元表現なら、その $\mathfrak{sl}_3$ 内の中心化代数は零であり、
+一次元の根基を入れられない。
+従って表現は標準二次元表現と自明一次元表現の直和である。
+その中心化代数は $\CC\operatorname{diag}(1,1,-2)$ であり、
+$\mathfrak l$ を得る。
+
+可解の場合、Lieの定理により上三角化できるので、
+$S\subset\mathfrak b=\mathfrak t+\mathfrak n_+$ としてよい。
+対角成分への射影 $S\to\mathfrak t$ の階数は一または二である。
+一なら $S\cap\mathfrak n_+$ は三次元であり、
+$S=\CC H+\mathfrak n_+$ となる。$H$ の冪零成分を引けば
+$H=H_{\lambda,\mu}$ と書ける。
+
+射影の階数が二の場合、$\lambda,\mu,\lambda+\mu$ が非零かつ相異なる
+対角成分 $H$ を持つ元を $S$ から選ぶ。
+$H$ の固有値も相異なるから、この元は上三角冪単行列による共役で
+対角行列 $H$ にできる。この共役は $\mathfrak b$ を保つ。
+$S$ は $\operatorname{ad}H$ で安定であり、その固有空間分解と
+$S\to\mathfrak t$ の全射性から $\mathfrak t\subset S$ である。
+従って $S\cap\mathfrak n_+$ は三つの根空間のうち二つの和である。
+$[E_{01},E_{12}]=E_{02}$ なので、許される二つの組合せは
+$\langle E_{01},E_{02}\rangle$ と $\langle E_{02},E_{12}\rangle$ だけである。
+
+表示の相異性も実際の行列から分かる。
+$\mathfrak l$ は非可解であり、他の表示は可解である。
+可解な表示に含まれる冪零行列の集合は、
+$\mathfrak d_{\mathrm{im}},\mathfrak d_{\mathrm{ker}}$ では二次元、
+$\mathfrak s_{[\lambda:\mu]}$ では三次元である。
+前二者の冪零行列の像の和はそれぞれ一次元、二次元であり、共役不変である。
+最後の族では冪零行列の集合が $\mathfrak n_+$ なので、
+二つの表示の間の共役は $\mathfrak n_+$ を保つ。
+$\mathfrak n_+$ の共通核と全像の和は標準完全旗を回復するため、
+その共役行列は上三角である。
+上三角共役は $\mathfrak b/\mathfrak n_+$ 上で恒等的に作用するので、
+対角直線 $\CC H_{\lambda,\mu}$ は変わらない。
+最後に $\mathfrak d_{\mathrm{im}}$ の対角部分の基底を
+$\operatorname{diag}(1,-2,1)/3$ と $\operatorname{diag}(1,1,-2)/3$
+に取れば、二つの根ベクトルとの括弧から抽象アフィン直和型も分かる。
+\end{proof}
+
+以下では行列とその射影場を同じ記号で書き、
+異なる因子の場の外積 $\phi(M)\wedge\phi(N)$ を $M\otimes N$ と略記する。
+同じ因子内では通常の行列括弧を用い、
+$\omega(M,N)=\phi(M)\wedge\phi(N)$ と書く。
+行列括弧と射影場括弧の共通の負号は、Jacobiの消滅条件には影響しない。
+
+\begin{lemma}[上三角四次元族の全Jacobi条件]
+\label{lem:product-puremixed-lie-four-jacobi}
+$X=E_{01},Y=E_{12},Z=E_{02}$ とし、
+\[
+ \pi=H_{\lambda,\mu}\otimes A+X\otimes B+Y\otimes C+Z\otimes D
+\]
+と書く。$A,B,C,D\in\mathfrak{sl}_3$ は任意とする。
+このテンソルがPoissonであることは、次の七条件と同値である。
+\begin{equation}\label{eq:product-puremixed-lie-four-jacobi}
+\begin{gathered}
+ \lambda\omega(A,B)=0,\qquad \mu\omega(A,C)=0,\qquad
+ (\lambda+\mu)\omega(A,D)+\omega(B,C)=0,\\
+ \mu[A,B]=0,\qquad (\lambda+\mu)[A,C]=0,\qquad
+ [B,C]-\mu[A,D]=0,\qquad [C,D]=0.
+\end{gathered}
+\end{equation}
+特にこの表示は三つの共鳴値
+$\lambda=0,\mu=0,\lambda+\mu=0$ を含み、いずれの重みも逆元にしていない。
+\end{lemma}
+\begin{proof}
+源の行列括弧は
+\[
+ [H_{\lambda,\mu},X]=\lambda X,\quad
+ [H_{\lambda,\mu},Y]=\mu Y,\quad
+ [H_{\lambda,\mu},Z]=(\lambda+\mu)Z,\quad [X,Y]=Z
+\]
+と零だけなので、命題\ref{prop:product-puremixed-support-jacobi}の第一成分から
+最初の三条件を得る。
+アフィン座標 $(a,b)$ における四つの源の場は
+\[
+ (-\lambda a,-(\lambda+\mu)b),\quad (-a^2,-ab),\quad
+ (b,0),\quad (-ab,-b^2)
+\]
+である。従って順序 $(HX,HY,HZ,XY,XZ,YZ)$ の外積は
+\[
+ -\mu a^2b,\quad (\lambda+\mu)b^2,\quad
+ -\mu ab^2,\quad ab^2,\quad0,\quad-b^3.
+\]
+第二のJacobi成分で四つの相異なる単項式の係数を比較すると残り四条件となる。
+この二成分が零なら全Jacobiが零であるから、十分性も従う。
+\end{proof}
+
+\begin{theorem}[共鳴支持からの全帰属]
+\label{thm:product-puremixed-resonant-support}
+混合階数四の純混合Poisson構造について、少なくとも片側の支持が
+\begin{equation}\label{eq:product-puremixed-resonant-support}
+ \mathfrak s_{[0:1]}=\langle H,X,Y,Z\rangle,\qquad
+ H=\tfrac13\operatorname{diag}(1,1,-2),\quad
+ X=E_{01},\quad Y=E_{12},\quad Z=E_{02}
+\end{equation}
+に定数射影共役であるとする。
+このとき構造全体は $\mathcal P^0_4$ に属する。
+\end{theorem}
+\begin{proof}[全解の正常化]
+第一支持を式\eqref{eq:product-puremixed-resonant-support}に固定する。
+\[
+ \pi=H\otimes A+X\otimes B+Y\otimes C+Z\otimes D
+\]
+の混合階数が四なので、$A,B,C,D$ は線型独立である。
+補題\ref{lem:product-puremixed-lie-four-jacobi}により全条件は
+\begin{equation}\label{eq:product-puremixed-resonant-equations}
+\begin{gathered}
+ \omega(A,C)=0,\qquad \omega(A,D)+\omega(B,C)=0,\\
+ [A,B]=[A,C]=0,\qquad [B,C]=[A,D],\qquad[C,D]=0
+\end{gathered}
+\end{equation}
+となる。独立な $A,C$ は可換な共線二平面を張る。
+補題\ref{lem:product-collinear-support}から、スカラー部分を除いて
+$A=p\alpha,C=p\gamma$ と書ける。
+$[A,C]=p(\alpha(p)\gamma-\gamma(p)\alpha)=0$ と
+$\alpha,\gamma$ の独立性により
+$\alpha(p)=\gamma(p)=0$ である。
+$\alpha,\gamma$ を順序付きの双対基底として使えば、
+第二因子の実際の射影共役で
+\[
+ A=E_{01}=X,\qquad C=E_{02}=Z
+\]
+とできる。この操作は抽象的な支持基底変換ではない。
+
+この正常化後、式\eqref{eq:product-puremixed-resonant-equations}は
+$B,D$ の全十六係数に関する線型系になる。
+$[X,B]=[Z,D]=0$、$[B,Z]=[X,D]$、残る外積条件を順に比較すると、
+全解は次の六パラメーターで表される。
+\begin{equation}\label{eq:product-puremixed-resonant-normal-family}
+ B=\begin{pmatrix}
+ q/3&\beta&\gamma\\
+ 0&q/3&0\\
+ 0&-3r/2&-2q/3
+ \end{pmatrix},\qquad
+ D=\begin{pmatrix}
+ -r/2&\epsilon&\zeta\\
+ 0&r&q\\
+ 0&0&-r/2
+ \end{pmatrix}.
+\end{equation}
+具体的に線型系の階数は十であり、この表示の代入により全条件が零となる。
+混合階数四の条件は $(r,q)\ne(0,0)$ に等しい。
+実際、$r=q=0$ なら $B,D\in\langle X,Z\rangle$ である。
+逆に $A,B,C,D$ を九行四列に並べた行列には、
+$3r^2/2$ と $-q^2/3$ という二つの四次小行列式がある。
+従ってこの源支持を持つ全階数四解は、既約多様体
+\[
+ \operatorname{PGL}_3\times
+ \bigl(\mathbb A^4\times(\mathbb A^2\setminus\{0\})\bigr)
+\]
+から得られる像である。その閉包は $\mathcal P_0$ 内の既約閉集合となる。
+\end{proof}
+\begin{proof}[既存成分への特殊化と通過成分の一意性]
+式\eqref{eq:product-puremixed-resonant-normal-family}の
+$r=0,q=1,\beta=1,\gamma=\epsilon=\zeta=0$ の点を取る。
+そのテンソルは
+\begin{equation}\label{eq:product-puremixed-resonant-smooth-point}
+ \pi_* =H\otimes X+X\otimes H+Y\otimes Z+Z\otimes Y+X\otimes X
+\end{equation}
+である。まずこの点が $\mathcal P^0_4$ に属することを、
+具体的なPoisson族で証明する。
+\[
+ D_0=\tfrac12\operatorname{diag}(1,-1,0),\qquad N_t=X+tD_0
+\]
+と置き、
+\begin{equation}\label{eq:product-puremixed-resonant-degeneration}
+ \pi_t=H\otimes N_t+N_t\otimes H+N_t\otimes N_t
+       +\frac{t^2}{4}H\otimes H
+       +Y\otimes Z+Z\otimes Y-tY\otimes Y
+\end{equation}
+とする。$\pi_0=\pi_*$ であり、この族は $t$ の多項式である。
+$t\ne0$ において
+\[
+ D_+=H/2+N_t/t,\quad D_-=H/2-N_t/t,\quad
+ U_+=Z,\quad U_-=Z-tY
+\]
+と置くと、直接の展開から
+\begin{equation}\label{eq:product-puremixed-resonant-affine-blocks}
+ \pi_t=(t+t^2/2)D_+\otimes D_+
+       +(-t+t^2/2)D_-\otimes D_-
+       +t^{-1}U_+\otimes U_+-t^{-1}U_-\otimes U_-
+\end{equation}
+を得る。二平面 $\langle D_+,U_+\rangle$ と
+$\langle D_-,U_-\rangle$ は各々共線であり、互いに可換で、和は四次元である。
+従って補題\ref{lem:product-puremixed-commuting-collinear-planes}により、
+その和は既知の埋込み $\mathfrak d_{\mathrm{ker}}$ に射影共役である。
+式\eqref{eq:product-puremixed-resonant-affine-blocks}の二つの対角ブロックは
+$t\notin\{0,2,-2\}$ で可逆である。
+定理\ref{thm:product-puremixed-affine-support}により、この非空開集合では
+$\pi_t\in\mathcal P^0_4$ である。
+閉性から $\pi_*\in\mathcal P^0_4$ が従う。
+同時に族全体のJacobi恒等式も従うが、再現コードでは全 $t$ について直接確認する。
+
+次に $\pi_*$ を通る $\mathcal P_0$ の成分が一意であることを確認する。
+固定した八十四基底で、この点の非零係数は
+\[
+ (\pi_*)_{24}=1,\quad(\pi_*)_{49}=-1,\quad
+ (\pi_*)_{59}=1,\quad(\pi_*)_{64}=1,\quad(\pi_*)_{70}=-1
+\]
+だけである。純混合の六十四列に制限した全Jacobi微分 $J_0$ について
+\[
+ \operatorname{rank}_{\mathbb Q}J_0=48,\qquad
+ \det J_{0,\mathrm{minor}}\equiv97\pmod{101}
+\]
+を得る。非零小行列式は四十八次であり、行と列は再現コードの
+\texttt{--certificates} で出力される。
+従って $\dim T_{\pi_*}\mathcal P_0=64-48=16$ である。
+一方、定理\ref{thm:product-puremixed-three-components}から
+$\dim\mathcal P^0_4=16$ であり、既に $\pi_*\in\mathcal P^0_4$ を示した。
+局所次元と接空間次元が一致するので、$\mathcal P_0$ は $\pi_*$ で滑らかであり、
+通過する既約成分は $\mathcal P^0_4$ だけである。
+
+前半で得た全正常族の像の閉包は既約で、$\pi_*$ を含む。
+有限個の既約成分からなる $\mathcal P_0$ では、その閉包は一つの成分に入る。
+通過成分の一意性から、その成分は $\mathcal P^0_4$ である。
+源の射影共役を戻しても $\mathcal P^0_4$ は変わらない。
+また、その定義となるアフィン直和テンソル族は転置と全体の負号で保たれるので、
+因子交換後も同じ結論となる。
+\end{proof}
+
+\begin{theorem}[四次元Lie支持の帰属問題の還元]
+\label{thm:product-puremixed-lie-four-reduction}
+混合階数四の純混合Poisson構造について、少なくとも片側の支持が
+Lie部分代数であるとする。
+このとき、テンソルが $\mathcal P^0_4$ に属するか、
+少なくとも片側の支持が三次元共線空間 $\mathfrak h_p$ を含む。
+より具体的には、補題\ref{lem:product-puremixed-lie-four-normalforms}の源支持に対して
+次の還元が成り立つ。
+\[
+\begin{array}{c|c}
+ \text{源支持}&\text{結論}\\\hline
+ \mathfrak l&\text{相手支持が }\mathfrak h_p\text{ を含む}\\
+ \mathfrak d_{\mathrm{im}}&\text{源支持が }\mathfrak h_{[e_0]}\text{ を含む}\\
+ \mathfrak d_{\mathrm{ker}}&\pi\in\mathcal P^0_4\\
+ \mathfrak s_{[\lambda:\mu]},\ \lambda\mu(\lambda+\mu)\ne0
+     &\text{混合階数四の解は存在しない}\\
+ \mathfrak s_{[1:0]}&\text{源支持が }\mathfrak h_{[e_0]}\text{ を含む}\\
+ \mathfrak s_{[1:-1]}&\text{相手支持が }\mathfrak h_p\text{ を含む}\\
+ \mathfrak s_{[0:1]}&\pi\in\mathcal P^0_4
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+同時に共線となる射影場の線型空間は、
+補題\ref{lem:product-collinear-support}の飽和の証明により
+ある $\mathfrak h_p$ に含まれ、次元は高々三である。
+以下で相手側の四つの場 $A,B,C,D$ は、混合階数四により常に独立である。
+
+$\mathfrak l$ の源基底を
+$\operatorname{diag}(1,-1,0),E_{01},E_{10},\operatorname{diag}(1,1,-2)$ と取る。
+前の三つの括弧は再び三つの独立な $\mathfrak{sl}_2$ 基底を与え、
+最後の基底は全てと可換である。
+第一のJacobi成分から
+$\omega(A,B)=\omega(A,C)=\omega(B,C)=0$ を得る。
+従って独立な三つの場の線型包が $\mathfrak h_p$ に等しい。
+
+$\mathfrak d_{\mathrm{im}}$ は
+$\langle\operatorname{diag}(2,-1,-1),E_{01},E_{02}\rangle
+=\mathfrak h_{[e_0]}$ を含む。
+$\mathfrak d_{\mathrm{ker}}$ は
+定理\ref{thm:product-puremixed-one-sided-affine-support}の仮定そのものである。
+
+残る族には式\eqref{eq:product-puremixed-lie-four-jacobi}を使う。
+$\lambda\mu\ne0$ なら $\omega(A,B)=\omega(A,C)=0$ なので、
+$A,B,C$ は同時に共線となり、その線型包は $\mathfrak h_p$ である。
+さらに $\lambda+\mu\ne0$ なら第三式から $\omega(A,D)=0$ となり、
+四つの独立な場が共線になる。この矛盾により非共鳴値には解がない。
+$\lambda+\mu=0$ なら、既に得た $\mathfrak h_p\subset T$ を結論とする。
+$\mu=0$ なら
+$H_{\lambda,0}=\lambda\operatorname{diag}(2,-1,-1)/3$ なので、
+源が $\mathfrak h_{[e_0]}$ を含む。
+最後に $\lambda=0$ は、源基底の尺度を調整して
+定理\ref{thm:product-puremixed-resonant-support}に帰着する。
+基底尺度の調整は同じ埋込み部分空間を記述し直すだけであり、
+抽象Lie同型を射影共役として用いてはいない。
+\end{proof}
+
+\begin{theorem}[混合階数四の全純混合構造の帰属]
+\label{thm:product-puremixed-rankfour-membership}
+$\pi$ を $\PP^2\times\PP^2$ 上の純混合Poisson構造とし、
+その混合階数が四であるとする。支持のLie閉性や一般Poisson階数について
+追加仮定を置かず、
+\[
+ \pi\in\mathcal P^0_4\cup\mathcal M
+\]
+が成立する。ここで $\mathcal P^0_4$ と $\mathcal M$ は、それぞれ
+定理\ref{thm:product-puremixed-three-components}と
+命題\ref{prop:product-puremixed-monopole-component}の既存成分である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:product-puremixed-four-one-lie}により、因子交換の後に
+第一支持を導来代数二次元の四次元Lie部分代数としてよい。
+補題\ref{lem:product-puremixed-lie-four-normalforms}の各表示で括弧を取ると、
+この条件を満たすものは
+\[
+ \mathfrak d_{\mathrm{im}},\qquad\mathfrak d_{\mathrm{ker}},\qquad
+ \mathfrak s_{[1:0]},\qquad\mathfrak s_{[0:1]}
+\]
+の四型で尽くされる。実際、$\mathfrak l$ の導来代数は
+$\mathfrak{sl}_2$ であり、$\mathfrak s_{[\lambda:\mu]}$ では
+$\lambda\mu\ne0$ なら三つの根ベクトルが全て導来代数に入る。
+
+$\mathfrak d_{\mathrm{ker}}$ の場合は
+定理\ref{thm:product-puremixed-one-sided-affine-support}により
+$\mathcal P^0_4$ に属する。
+$\mathfrak s_{[0:1]}$ の場合は
+定理\ref{thm:product-puremixed-resonant-support}により同じ結論となる。
+残る二型は $\mathfrak h_{[e_0]}$ を含むので、
+定理\ref{thm:product-puremixed-collinear-four-membership}により
+$\mathcal M$ に属する。
+\end{proof}
+
+\begin{corollary}[混合階数四では両支持がLie]
+\label{cor:product-puremixed-rankfour-both-lie}
+純混合Poisson構造の混合階数が四なら、その左右支持はともにLie部分代数である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:product-puremixed-four-one-lie}により、片側を
+$q_S=\dim[S,S]=2$ のLie支持とする。
+外積像次元 $k_S=\operatorname{rank}\omega_S$ は三または四である。
+$k_S=4$ なら支持の必要条件から $q_T\le2$、
+括弧像の下界から $q_T=2$ であり、
+命題\ref{prop:product-slthree-four-bracket-two-lie}により $T$ もLieとなる。
+$k_S=3$ なら命題\ref{prop:product-puremixed-four-wedge-three}を使う。
+圧縮型は導来次元三なので除外され、$S$ はある $\mathfrak h_p$ を含む。
+式\eqref{eq:product-collinear-four-centralize}と四次元独立性から
+$T=\mathfrak z(Y_3)$ となり、この場合もLieである。
+混合階数六・七に対する同じ結論は主張しない。
+\end{proof}
+
+\begin{remark}[帰属の範囲と検算]
+全帰属定理は、任意支持を片側Lie支持へ還元する構造定理、
+共線三空間を含む支持の帰属、既存アフィン直和支持の帰属、
+本節の共鳴支持の帰属を合わせたものである。
+各支持で相手側の全係数を保持しており、
+一般不変量の一致だけで成分を同定していない。
+結論は混合階数四の全閉点の既存成分への帰属であり、
+全Poisson概型に新しい成分を加える主張でも、
+混合階数五以上の尽性や固定純粋零概型の全成分分類でもない。
+
+\nolinkurl{check_product_puremixed_resonant_support.py} は、
+両Cartan重みと相手側三十二係数を保持した全Jacobi恒等式を確認する。
+共鳴支持では全Jacobi係数と式\eqref{eq:product-puremixed-resonant-equations}の
+係数の二次式線型包を有理数上で比較し、双方と和の次元が
+$52,52,52$ であることを確認する。これは分母を入れない係数イデアルの等号である。
+さらに正常化後の十六係数の線型系の階数十、全六パラメーター族のJacobi、
+混合階数四の条件、特殊化族の全Jacobiとアフィン直和表示、
+$\pi_*$ の純混合Jacobi微分の階数と非零小行列式を確認する。
+行列部分代数の分類は既知結果であり、
+本節のPoisson帰属と具体的特殊化について文献上の新規性は未確認である。
+\end{remark}

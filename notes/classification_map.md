@@ -1,6 +1,6 @@
 # 分類範囲と証明を選ぶ地図
 
-2026-12-10 / v0.58。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
+2026-12-10 / v0.59。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
 
 <a id="coverage"></a>
 
@@ -20,7 +20,10 @@
 | 一方pureが三角形で、三つの平方零境界束が全て二次元 | 全配置を尽くし、独立共通像はK_vee、独立共通核はK_sに全帰属 | [配置と全帰属](../papers/sections/product_triangle_squarezero_configurations.tex)、`thm:product-triangle-three-two-dimensional-boundaries` |
 | 一方pureが三角形で、全束平方零かつ一次元束の両端が非零 | rank2または別のPoisson境界へ全帰属 | [一次元束](../papers/sections/product_triangle_squarezero_line.tex)、`thm:product-triangle-squarezero-line-two-endpoints` |
 | 三角形の全束平方零で、P=E02,R=0かつL非零 | L独立とL非零比例を全帰属。零端点統括への還元段階 | [独立端係数](../papers/sections/product_triangle_squarezero_endpoint.tex)、[非零比例](../papers/sections/product_triangle_squarezero_endpoint_proportional.tex)、`cor:product-triangle-squarezero-two-zero-endpoints` |
-| 両pureが零 | 部分的に帰属。固定部分概型P0は少なくとも4成分、全体は未完 | [純混合支持](product_pure_zero.md#general-support) |
+| 両pureが零、mixed≤4 | 全閉点を帰属。mixed4はP0_4∪M、左右支持のLie性も結論として従う | [混合階数四の全帰属](../papers/sections/product_puremixed_resonant_support.tex)、`thm:product-puremixed-rankfour-membership` |
+| 両pureが零、mixed5で片側がBorel | 全閉点がMへ帰属。相手支持のLie性は仮定しない | [Borel支持](../papers/sections/product_puremixed_borel.tex)、`thm:product-puremixed-borel-membership` |
+| 両pureが零、mixed6で片側が最大放物 | 全閉点がMへ帰属 | [最大放物支持](../papers/sections/product_puremixed_parabolic.tex)、`thm:product-puremixed-parabolic-membership` |
+| 両pureが零、上記以外 | 固定部分概型P0は少なくとも4成分、全体は未完 | [純混合支持](product_pure_zero.md#general-support) |
 | 相異なる共点三直線、または三重直線 | 既知成分と指定族はあるが、純粋型全体の尽性は未完 | [残る境界入力](product_line_boundaries.md#doubleline-next) |
 
 階数二・被約既約・二次曲線＋直線・二重直線＋別線・三角形の尽性を合わせた `cor:product-remaining-pure-three-types` により、未帰属点の各pureは零・相異なる共点三直線・三重直線の三型に限る。これは新成分が各型に存在するという主張ではない。106成分の相異性と一般局所環は[成分表](../papers/sections/product_component_catalogue.tex)に集約する。
@@ -31,7 +34,7 @@
 
 | 第一pure ＼ 第二pure | 零 | 共点三直線 | 三重直線 |
 |---|---|---|---|
-| 零 | P0全体は未完 | 未完 | 未完 |
+| 零 | mixed≤4、片側Borel mixed5、片側最大放物 mixed6は帰属済み。P0全体は未完 | 未完 | 未完 |
 | 共点三直線 | 未完 | 未完 | 未完 |
 | 三重直線 | 未完 | 未完 | 未完 |
 
@@ -73,14 +76,16 @@ P0は `A=B=0` を課した64変数の部分概型である。P0の成分性、�
 
 | 入力 | 使える確定結果 | 保持する残部 |
 |---|---|---|
-| mixed≤3、一般Poisson階数4 | Cartan型とSS型の被約局所閉層を尽くし、既存成分へ帰属 | 全境界の局所環は別問題 |
-| mixed4 | 所定のembedded aff1⊕aff1が一方の支持なら全帰属 | 一般支持対。抽象Lie同型だけでは既証定理を適用しない |
-| mixed5 | 実際のPoisson族の例と、全支持の必要十分条件がある | 全支持対と全係数同型の帰属 |
+| mixed≤3 | 一般Poisson階数4はCartan型とSS型へ全帰属し、一般階数2以下の既証分類と合わせて全閉点を処理 | 全境界の局所環は別問題 |
+| mixed4 | 支持に仮定なく全閉点がP0_4∪Mへ帰属。左右支持はともにLieで、一側の導来次元は2 | 固定P0の根基性や全成分交叉の局所環は別問題 |
+| mixed5 | 片側Borelの全40係数解は二つの全正常族に尽くされ、全てMへ帰属 | 両側ともBorelでない一般支持と全可逆係数同型 |
 | mixed6 | 括弧像が不足する支持は最大放物型で、その全テンソルはMに帰属 | 両支持の括弧像がsl3全体となる非Lie型 |
 | mixed7 | 跡直交元をZ,WとするとZ²≠0、W²≠0 | 半単純・非半単純を含む全Jordan型。Z,Wの冪零性は仮定しない |
 | mixed8 | 一般mixed8の既知成分M・P0_8と具体例がある | これらの存在から全mixed8層の帰属やP0全体の尽性は導かない |
 
-再開時は[支持の必要十分条件](product_pure_zero.md#general-support)、`prop:product-puremixed-support-jacobi` から始める。支持の括弧像だけでなく、外積核と全可逆係数同型を保持する。mixed7の既知例には `Z³=−I` となる代表があり、正則冪零だけへ絞る根拠にはならない。
+全mixed4の証明は、[一般四平面の構造](../papers/sections/product_puremixed_rankfour_structure.tex)の `thm:product-puremixed-four-one-lie`、[共線三空間を含む支持](../papers/sections/product_puremixed_collinear_four.tex)の `thm:product-puremixed-collinear-four-membership`、[共鳴型と全帰属](../papers/sections/product_puremixed_resonant_support.tex)へ進む。両支持のLie性は `cor:product-puremixed-rankfour-both-lie` の結論であり、最初の仮定ではない。Borel mixed5の正常化と全パラメーター変形は `thm:product-puremixed-borel-membership` に置く。これらは既存成分への帰属で、106成分の下界を増やさない。
+
+次の入力には[支持の必要十分条件](product_pure_zero.md#general-support)、`prop:product-puremixed-support-jacobi` を用いる。mixed5の両側非Borel支持を優先し、支持の括弧像だけでなく外積核と全可逆係数同型を保持する。mixed6の両側全括弧像、mixed7の残るJordan型、mixed8全層も未完である。mixed7の既知例には `Z³=−I` となる代表があり、正則冪零だけへ絞る根拠にはならない。
 
 <a id="proof-methods"></a>
 

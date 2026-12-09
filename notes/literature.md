@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.58。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.59。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -20,6 +20,8 @@ Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](
 LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
 ## 四次元積の一次資料と適用範囲
+
+Douglas–Repka, *The subalgebras of A2*, J. Pure Appl. Algebra 220(6) (2016), 2389–2413、DOI [10.1016/j.jpaa.2015.11.011](https://doi.org/10.1016/j.jpaa.2015.11.011)、[著者一次原稿 arXiv:1509.00932v2](https://arxiv.org/abs/1509.00932v2)（2024-08-18改訂）、Theorems 5.2・6.8（PDF pp.5, 26–31）を2026-12-10に確認した。複素sl3の部分代数を内部自己同型まで分類しており、本稿で使う4次元Lie部分代数の実埋込み分類は既知である。本稿は必要部分の独立証明も載せる。これに対し、一般の4次元Poisson支持がLieとなる構造定理は最初からLie支持を仮定する分類では扱われず、本稿ではKlein二次式・射影場の評価核・全Jacobiを用いて証明する。全mixed4のP0^4∪M帰属、片側Borel mixed5の全40係数からの二正常族とM帰属、Casimirのmixed5境界のK_s∩Mへの帰属は別のPoisson主張であり、文献上の先行性は未確認である。書誌キーは `DouglasRepka2016`。改訂本文を使い、2016年刊行時の本文と同一内容と推定しない。
 
 Pym, *Constructions and classifications of projective Poisson varieties*, Lett. Math. Phys.108(2018),573–632、[出版社一次本文](https://link.springer.com/article/10.1007/s11005-017-0984-5)、DOI10.1007/s11005-017-0984-5、Proposition2.2・§2.2・Figure2を確認した。2026-12-10に[arXiv一次本文](https://arxiv.org/pdf/1701.08852)の同命題とFigure2を再照合した。平面Poisson構造と三次曲線の対応、古典的な九つの曲線型は既知の背景である。本稿の二重直線＋別線の尽性と、境界のPoisson性を仮定しない三角形pureの全構造の帰属は、P²×P²の混合係数と他方の全pureを含む補完の帰属であり、この曲線型の分類から直接従うものではない。Z_x/y^(△,5)の混合階数5・滑らかな16次元開軌道成分の先行性も未確認である。共鳴値−3,3/2,2の六成分と一般局所環の先行性は未確認。検索で直接一致する結果が見つからないことを新規性の証明としない。
 

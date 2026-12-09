@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.58",
+  "version": "v0.59",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -49,7 +49,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "両pure零のP0における一般混合支持を最優先とする。mixed4/5、両側非Lie mixed6、mixed7の跡直交元を、全可逆係数行列Fと必要十分外積核条件を保って解く。共点三直線・三重直線とmixed8全層の残部も保持する。"
+      "next_step": "両pure零のP0では、両側ともBorelでないmixed5支持を最優先とする。両側全括弧像のmixed6、mixed7の跡直交元を、全可逆係数同型Fと必要十分外積核条件を保って解く。共点三直線・三重直線とmixed8全層の残部も保持する。"
     },
     {
       "id": "rank_two",
@@ -495,7 +495,7 @@
       "title": "両pure零の部分概型P0",
       "condition": "A=B=0。全64混合係数。",
       "status": "partial",
-      "conclusion": "P0は少なくとも4成分。一般rank4・mixed≤3層、所定の片側embedded aff1⊕aff1を持つmixed4、片側最大放物mixed6は帰属済み。P0の成分数と全Poisson概型の成分数は異なる。既知mixed8成分・実例からmixed8全層の尽性は導かない。",
+      "conclusion": "P0は少なくとも4成分。mixed≤4の全閉点、片側Borel mixed5、片側最大放物 mixed6は帰属済み。全mixed4はP0_4∪Mに入り、両支持のLie性も結論として従う。新成分の認定ではなく全Poisson成分数の下界106は不変。P0全体の尽性とmixed8全層の帰属は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_components.tex",
@@ -512,6 +512,18 @@
         {
           "path": "papers/sections/product_puremixed_parabolic.tex",
           "label": "thm:product-puremixed-parabolic-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "thm:product-puremixed-rankfour-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "cor:product-puremixed-rankfour-both-lie"
+        },
+        {
+          "path": "papers/sections/product_puremixed_borel.tex",
+          "label": "thm:product-puremixed-borel-membership"
         }
       ],
       "depends_on": [],
@@ -521,28 +533,82 @@
       "checkers": [
         "computations/check_product_puremixed_components.py",
         "computations/check_product_puremixed_degeneration.py",
-        "computations/check_product_puremixed_parabolic.py"
+        "computations/check_product_puremixed_parabolic.py",
+        "computations/check_product_puremixed_rankfour_structure.py",
+        "computations/check_product_puremixed_resonant_support.py",
+        "computations/check_product_puremixed_collinear_four.py",
+        "computations/check_product_puremixed_support_reduction.py",
+        "computations/check_product_puremixed_borel.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "左右支持S,Tと同型F:S*→Tの必要十分外積核条件を用いる。mixed4/5、両側非Lie mixed6、mixed7を優先し、全P0・mixed8の未証明範囲も保持する。"
+      "next_step": "全支持の必要十分外積核条件を用い、両側非Borelのmixed5を優先する。両側全括弧像のmixed6、跡直交元Z²≠0のmixed7、mixed8全層と全P0の未証明範囲を保持する。"
     },
     {
-      "id": "pure_zero_mixed45",
-      "title": "純混合の一般mixed4/5支持",
-      "condition": "A=B=0、混合テンソル階数4または5。",
-      "status": "open",
-      "conclusion": "指定embedded aff1⊕aff1を少なくとも一方の支持とするmixed4は全帰属。抽象Lie代数型だけでは仮定を代用できない。一般の支持対、mixed5全層の尽性は未完。",
+      "id": "pure_zero_rank4",
+      "title": "純混合の一般mixed4支持の全帰属",
+      "condition": "A=B=0、混合テンソル階数4。支持のLie性や一般Poisson階数に追加仮定なし。",
+      "status": "exhausted",
+      "conclusion": "全閉点がP0_4∪Mに属する。任意四平面の括弧像・外積核の下界とKlein幾何から片側が導来次元2のLie支持となり、四つの実埋込み型を全係数で帰属させる。左右支持は結果としてともにLieとなる。固定P0全体の成分分類・根基性は結論しない。",
       "proof_refs": [
         {
-          "path": "papers/sections/product_puremixed_support_reduction.tex",
-          "label": "prop:product-puremixed-support-jacobi"
+          "path": "papers/sections/product_puremixed_rankfour_structure.tex",
+          "label": "thm:product-puremixed-four-one-lie"
         },
         {
-          "path": "papers/sections/product_puremixed_support_reduction.tex",
-          "label": "thm:product-puremixed-one-sided-affine-support"
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "thm:product-puremixed-rankfour-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "cor:product-puremixed-rankfour-both-lie"
+        },
+        {
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "thm:product-puremixed-resonant-support"
+        },
+        {
+          "path": "papers/sections/product_puremixed_collinear_four.tex",
+          "label": "thm:product-puremixed-collinear-four-membership"
+        }
+      ],
+      "depends_on": [
+        "pure_zero_borel5"
+      ],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_rankfour_structure.py",
+        "computations/check_product_puremixed_resonant_support.py",
+        "computations/check_product_puremixed_collinear_four.py",
+        "computations/check_product_puremixed_support_reduction.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "rank-four"
+      }
+    },
+    {
+      "id": "pure_zero_borel5",
+      "title": "片側Borel支持を持つ純混合mixed5の全帰属",
+      "condition": "A=B=0、混合階数5で、左右の少なくとも一方の支持が五次元Borel代数。相手支持のLie性は仮定しない。",
+      "status": "exhausted",
+      "conclusion": "全40係数Jacobi系から二つの全2パラメーター正常族へ還元され、各点は最大放物型またはその既帰属境界への全パラメーターPoisson変形を持つ。全閉点がMに入り、同表現Casimirのt=±u≠0境界はK_s∩Mに属する。一般mixed5支持がBorelになるとは結論しない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_borel.tex",
+          "label": "thm:product-puremixed-borel-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_borel.tex",
+          "label": "lem:product-puremixed-borel-normalization"
+        },
+        {
+          "path": "papers/sections/product_puremixed_borel.tex",
+          "label": "cor:product-puremixed-borel-casimir-boundary"
         }
       ],
       "depends_on": [],
@@ -550,13 +616,60 @@
         "puremixed"
       ],
       "checkers": [
-        "computations/check_product_puremixed_support_reduction.py"
+        "computations/check_product_puremixed_borel.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "borel-five"
+      }
+    },
+    {
+      "id": "pure_zero_mixed45",
+      "title": "純混合mixed4の全帰属とmixed5の残余支持",
+      "condition": "A=B=0、混合テンソル階数4または5。",
+      "status": "partial",
+      "conclusion": "mixed4は支持に仮定なくP0_4∪Mへ全帰属し、左右支持はともにLieとなる。mixed5は片側がBorelならMへ全帰属する。両側ともBorelでない一般mixed5支持と全係数同型の帰属が残る。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-support-jacobi"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankfour_structure.tex",
+          "label": "thm:product-puremixed-four-one-lie"
+        },
+        {
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "thm:product-puremixed-rankfour-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_resonant_support.tex",
+          "label": "cor:product-puremixed-rankfour-both-lie"
+        },
+        {
+          "path": "papers/sections/product_puremixed_borel.tex",
+          "label": "thm:product-puremixed-borel-membership"
+        }
+      ],
+      "depends_on": [
+        "pure_zero_rank4",
+        "pure_zero_borel5"
+      ],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_rankfour_structure.py",
+        "computations/check_product_puremixed_resonant_support.py",
+        "computations/check_product_puremixed_collinear_four.py",
+        "computations/check_product_puremixed_support_reduction.py",
+        "computations/check_product_puremixed_borel.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "括弧像と外積核、その分解可能元を比較して支持対を絞り、全可逆係数行列Fを解く。"
+      "next_step": "両側ともBorelでないmixed5支持について、括弧像と外積核の分解可能元を比較し、全可逆係数同型Fを保って必要十分Jacobi条件を解く。"
     },
     {
       "id": "pure_zero_nonlie6",
