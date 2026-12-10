@@ -24,7 +24,7 @@
 | 2 | 三重直線 A=1。独立共通核最高次の六変数族Φ0の実変形を求める。零・比例・独立共通像の三最高次入力も全係数で補完する | 型全体の帰属。[三重直線入力](notes/product_line_boundaries.md#tripleline-input)、検索ID `triple_line`。Φ0はmixed8・rank4の具体点と全行列を保持。接次元20と実族微分16の差だけから新成分を推測しない |
 | 3 | 固定P0の五成分交叉とD0の開軌道外を、混合階数と支持の退化で層別する | 一般横断環A6は確定済み。[純混合ノート](notes/product_pure_zero.md)と[局所構造](notes/product_local_geometry.md)から特定の交叉を選ぶ。全体の尽性への寄与に応じて扱う副課題 |
 
-最初の具体作業はB=0の零対で、dim〈P,C,K〉=1に残る非共鳴四変数族と共鳴八変数・二式の入力を扱う。原稿 `prop:product-concurrent-zero-center-dependent-inputs` と検算コードから再生成し、三角形・二重直線・被約既約pureへの実Poisson変形を探す。独立境界の全B^triangle帰属、比例対の二つのpencil、共通核のr行列縮約を再利用できる。B≠0ではH(a)=D+aK、J(a)=P+a(C−D)によりU=J+aH、V=Q+aS+bH、[H,J]=0から全第二pure式へ進む。
+最初の具体作業はB=0の零対で、dim〈P,C,K〉=1に残る非共鳴四変数族と共鳴八変数・二式の入力を扱う。原稿 `prop:product-concurrent-zero-center-dependent-inputs` と検算コードから再生成し、三角形・二重直線・被約既約pureへの実Poisson変形を探す。独立境界のrank4族の全B^triangle帰属、比例対の二つのpencil、共通核のr行列縮約を再利用できる。B≠0ではH(a)=D+aK、J(a)=P+a(C−D)によりU=J+aH、V=Q+aS+bH、[H,J]=0から全第二pure式へ進む。
 
 三角形pureと両pure零の全帰属が閉じたため、主入力を共点三直線・三重直線へ移す。元の全成分尽性は、各pureが零・共点三直線・三重直線である組合せのうち、零／零を除いた五型（因子交換を除く）に残る。固定P0の被約五成分とD0の一般横断環は確定したので、残る交叉・特殊点局所構造を副課題に置く。
 
