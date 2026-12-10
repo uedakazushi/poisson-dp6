@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.66",
+  "version": "v0.67",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -1053,7 +1053,7 @@
       "title": "相異なる共点三直線の純粋型",
       "condition": "少なくとも一方pureが相異なる共点三直線。第一pureはA=a(a−1)へ正常化し、全64混合＋10第二pure係数を保つ。",
       "status": "partial",
-      "conclusion": "共点の非零混合対は独立共通像・独立共通核・比例の全型で既知成分へ帰属。共通核の最後のπ_tは全K_vee。従って未帰属点はR=L=0。B=0ではP,C,Kが共線冪零二平面に入り一境界が零、線型包二次元は全帰属、一次元は二正常入力へ縮約。B≠0の零対と合わせて全体は未完。",
+      "conclusion": "共点の非零混合対は全帰属。さらに共点三直線／零pureも全帰属し、従属四変数族はI_y、共鳴主閉包はC_x^tr、二例外族は二重直線へのpencilで処理する。未帰属点はR=L=0かつB≠0に限る。",
       "proof_refs": [
         {
           "path": "papers/sections/product_concurrent_hamiltonian.tex",
@@ -1102,6 +1102,18 @@
         {
           "path": "papers/sections/product_concurrent_zero_center.tex",
           "label": "prop:product-concurrent-zero-center-dependent-inputs"
+        },
+        {
+          "path": "papers/sections/product_concurrent_zero_center.tex",
+          "label": "thm:product-concurrent-zero-simple-membership"
+        },
+        {
+          "path": "papers/sections/product_concurrent_zero_center.tex",
+          "label": "thm:product-concurrent-zero-center-resonant-membership"
+        },
+        {
+          "path": "papers/sections/product_concurrent_zero_center.tex",
+          "label": "cor:product-concurrent-zero-pure-exhaustive"
         }
       ],
       "depends_on": [
@@ -1123,13 +1135,15 @@
         "computations/check_product_concurrent_common_kernel_input.py",
         "computations/check_product_concurrent_kernel_deformation.py",
         "computations/check_product_concurrent_proportional.py",
-        "computations/check_product_concurrent_zero_center.py"
+        "computations/check_product_concurrent_zero_center.py",
+        "computations/check_product_concurrent_zero_simple_membership.py",
+        "computations/check_product_concurrent_zero_resonant_membership.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
         "anchor": "concurrent-input"
       },
-      "next_step": "零対R=L=0のうちB=0・境界一次元の非共鳴四変数族と共鳴八変数二式を扱う。全表示はzero-center命題とノートに置く。次にB≠0の全係数を解く。U=0を仮定せず、既知成分への実Poisson変形を求める。"
+      "next_step": "零対R=L=0、B≠0の全係数を解く。相手も共点三直線なら因子交換により両共点対を零とできる。三重直線では最高次の相互積零四入力を併用する。全十行列・八三次式を保ちU=0を仮定しない。"
     },
     {
       "id": "triple_line",

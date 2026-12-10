@@ -1,6 +1,6 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-10 / v0.66。三角形型の全帰属と再利用する正常形・変形を整理し、未完の共点・三重直線型の入力を区別する。
+2026-12-10 / v0.67。三角形型の全帰属と再利用する正常形・変形を整理し、未完の共点・三重直線型の入力を区別する。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -437,7 +437,7 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 | 三角形 A=ab | 境界のPoisson性や第二pureに仮定を加えず全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 二重直線 A=a | 全境界・最高次・第二pureを含め全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 両pure零 | 全閉点を全Poisson既知成分へ帰属。固定P0の被約五成分も確定 | D0の一般横断環は長さ6と確定。残る五成分交叉と特殊点局所環 |
-| 共点三直線 A=a(a−1) | 共点の非零対を全帰属。零対B=0は境界二次元なら全帰属 | 零対のB=0従属境界とB≠0 |
+| 共点三直線 A=a(a−1) | 非零の共点対と、共点三直線／零pureを全帰属 | 零対R=L=0かつB≠0 |
 | 三重直線 A=1 | 最高次の相互積零性、独立共通核の二正常族と四変数族の全帰属 | 共通核の六変数族Φ0と、零・比例・独立共通像の全補完 |
 
 <a id="concurrent-input"></a>
@@ -460,7 +460,7 @@ V=Q+aS+b(D+aK)+b^2L
 | 独立共通像 | 全閉点がC_concに帰属。x=−Q20=S10は必ず非零 | この型は完了。全係数の定数pivot消去と境界冪零性からx=0は排除される |
 | 独立共通核 | 全四正常族を帰属。三族は二重直線型、π_tは全K_vee | [正常形と変形](#concurrent-kernel-residual)を再利用 |
 | 非零比例対 | 六P型と全比率を保持して全帰属 | [全帰属定理](../papers/sections/product_concurrent_proportional.tex)。ρの既知16次元成分の記号同定は任意の副課題 |
-| 零対R=L=0 | B=0なら境界は共線冪零で一境界零、独立二境界は全帰属 | [従属境界二入力](#concurrent-zero-center)とB≠0。R_cc等の既知点も含むのでU=0を仮定しない |
+| 零対R=L=0 | B=0は独立境界・従属二入力とも全帰属 | [非零第二pureの入力](#concurrent-zero-center)。R_cc等の既知点も含むのでU=0を仮定しない |
 
 独立共通像の全帰属は [空性命題](../papers/sections/product_concurrent_common_image.tex) `prop:product-concurrent-common-image-parabolic-empty` と既存の六係数族の全帰属を合わせる。r=m8、z=m22−m7に対しx=r²が得られ、境界冪零性によりp=k=0となる。残余Jacobi式は (zr+1)(4zr−3)=0 を含むのでr=0は不可能である。この排除はsource正常化より前で、消去の除算は非零有理数に限る。再現は `check_product_concurrent_common_image.py`。
 
@@ -572,18 +572,15 @@ q_0=(1,a,b)Q_0(1,c,d)^t.
 
 <a id="concurrent-zero-center"></a>
 
-### 零対の構造と残る二つの従属境界入力
+### 共点三直線／零pureの全帰属と再利用する変形
 
-**R=L=0だけでU=0とはしない。** B=0ならP,C,Kは同じ共線冪零二平面に入り、相互積は全て零、三境界P,K,P+C+Kの少なくとも一つが零になる。証明は `thm:product-concurrent-zero-center-boundaries`。境界置換でK=0とできる。
+**共点三直線／零pureの全閉点は帰属済み。** `cor:product-concurrent-zero-pure-exhaustive` が非零共点対と零対を統合する。R=L=B=0ではP,C,Kは共線冪零二平面に入り、一境界が零となる。独立境界のrank4族は全B^triangleへ入る。証明は[零対の原稿](../papers/sections/product_concurrent_zero_center.tex)を正本とする。
 
-dim〈P,C,K〉=2ではP=E01,C=E02へ実共役し、全閉点はrank≤2か四変数のrank4族となる。後者は**全てB^triangle**に属する。既知の三角形族Φ_(t,s,r)にt=εT,s=1+εS,r=1/εと実射影変換・尺度εを施すと、全六係数がε=0まで多項式で延びる。全パラメーターを保持した証明と式は [零対の原稿](../papers/sections/product_concurrent_zero_center.tex)、`thm:product-concurrent-zero-center-independent-membership` に集約する。
+従属四変数族sigmaの全六係数は `eq:product-concurrent-zero-center-sigma`。互換方向は `(−q1*a²/2,0,−a,0,(k−1)ac−b,c)` で、全パラメーターの大域Poisson pencilとなる。一般変形を因子交換・尺度・実射影変換でI_xの六変数族へ同定し、閉性により元の全sigmaはI_yに入る。q1=0を除外しない。再現は `check_product_concurrent_zero_simple_membership.py`。
 
-dim〈P,C,K〉=1の未帰属入力は `prop:product-concurrent-zero-center-dependent-inputs` の二型である。
+共鳴八変数二式は `eq:product-concurrent-zero-center-tau`。T=θ(θ+1)、x=v−θq、y=w−θr、ell=λ−1で `kx+Th=ky+T*ell=0` と書く。主開k≠0の閉包と、k=θ=0、k=0・θ=−1の二A6で全閉点を覆う。後二者は実三境界置換で交換され、第二pureを `t(h+(λ−1)d)` とする普遍pencilで全帰属する。主閉包は既知C_x^trの滑らかな点ω_(2,3,0)を含み、J67/D17・minor34/3と既約性から全C_x^trへ帰属する。主閉包の根基性や固定切片の概型同型は主張しない。再現は `check_product_concurrent_zero_resonant_membership.py --certificates`。
 
-- 非共鳴型：座標(a,b,u,v)で六係数は `(a(a−1),1,0,(2a−1)u+q0+q1v,h+kv,0)`。q0,q1,h,kは任意。実三角形変形または既知のPoisson因子付き族との同定を最初に試す。
-- 共鳴型：P=E01,C=−P,K=0。U=(1−a)P,V=Q+aS+bDの八変数・二式の正常形を上記命題から用いる。二式は `k(v−θq)+θh(θ+1)=0`、`k(w−θr)+θ(λ−1)(θ+1)=0`。k=0とθ=0,−1を含め、一般値だけで解かない。
-
-B≠0の零対も未完である。非零pureが共点三直線または三重直線の場合を、相手の全係数を保持して解く。全境界零の枝は既に帰属済みなので、上の従属入力をそれと混同しない。
+**残る入力はR=L=0、B≠0。** Bが共点三直線の場合は因子交換により相手の共点対も零とできる。Bが三重直線の場合は最高次の相互積零四入力を併用する。H(a)=D+aK、J(a)=P+a(C−D)の可換性と、全十行列・八三次式を出発点とする。R=L=0からU=0を仮定してはいけない。
 
 <a id="tripleline-input"></a>
 

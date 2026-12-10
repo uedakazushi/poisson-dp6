@@ -1,24 +1,24 @@
 # 研究ノートの入口
 
-2026-12-10 / v0.66。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
+2026-12-10 / v0.67。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
 
 三角形pureを持つ全Poisson閉点に加え、**両pure零の全Poisson閉点も帰属済み**である。統括は `cor:product-puremixed-all-membership`。[mixed4](product_pure_zero.md#rank-four)はP0_4∪M、[mixed5](product_pure_zero.md#rank-five)・[mixed6](product_pure_zero.md#rank-six)・[mixed7](product_pure_zero.md#rank-seven)はMへ入り、[mixed8](product_pure_zero.md#rank-eight)はM∪P0_8に入る。一般Poisson階数二以下とmixed≤3の既証結果を合わせて全閉点を覆う。全Poisson概型の次の主入力は[共点三直線・三重直線](product_line_boundaries.md#doubleline-next)である。
 
 **固定pure零部分概型P0は正確に五つの既約成分を持つ。** M19、P0_2 16、P0_4 16、[両側放射支持D0（13次元）](product_pure_zero.md#fixed-pure-components)、P0_8 9である。D0に沿って一般非被約で、一般接次元17・横断接次元4となり、他四成分は一般に滑らかである。D0の一般横断環は四変数・九二次関係の長さ6、Hilbert関数(1,4,1)のGorenstein環と確定した。残る五成分の交叉・開軌道外の局所構造を副課題として整理し、全Poisson概型の認定成分数106へ加算しない。
 
-[共点三直線](product_line_boundaries.md#concurrent-input)の非零混合対は全帰属済みで、残部は零対に限る。B=0では境界行列が一つの共線冪零二平面に入り、独立二境界は全帰属、従属境界は二つの具体入力へ縮約した。[三重直線の最高次束](product_line_boundaries.md#tripleline-input)は相互積零四入力へ還元済みで、独立共通核型は既知成分と未帰属六変数族Φ0に限る。全体の尽性と部分領域の決着を区別する。
+[共点三直線](product_line_boundaries.md#concurrent-input)の非零混合対と、共点三直線／零pureの全閉点は帰属済み。零対B=0の従属四変数族は全I_y、共鳴入力の主閉包は全C_x^tr、二例外枝は二重直線への普遍pencilで処理した。共点型の残部はR=L=0かつB≠0。[三重直線の最高次束](product_line_boundaries.md#tripleline-input)は相互積零四入力へ還元済みで、独立共通核型は既知成分と未帰属六変数族Φ0に限る。全体の尽性と部分領域の決着を区別する。
 
 ## 分類範囲と再開入力の選択
 
 P²×P²では少なくとも106成分を認定しているが、全体の尽性は未完である。一般rank2は正確に8、認定済み一般rank4は98。純混合の全帰属は既存成分への帰属であり、この下界を増やさない。固定P0の五成分尽性とD0の一般非被約性は、全Poisson概型の成分数とは別の結論である。成分の証明は[原稿の成分表](../papers/sections/product_component_catalogue.tex)の `cor:product-components`、個別の不変量・構成定理・検算は[成分索引](../computations/component_catalogue.json)から検索できる。
 
-[分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る三pure型の対応表、主要な証明依存、再利用できる方法を置く。共点の[独立共通核型の全帰属](product_line_boundaries.md#concurrent-kernel-residual)と、その双対Casimir縮約は再利用可能な構成として保持する。未完入力は[零対](product_line_boundaries.md#concurrent-zero-center)と三重直線の各残部である。最優先の[共点・三重直線](product_line_boundaries.md#doubleline-next)と、副課題の[固定P0低階数層](product_pure_zero.md#fixed-pure-components)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
+[分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る三pure型の対応表、主要な証明依存、再利用できる方法を置く。共点の[独立共通核型の全帰属](product_line_boundaries.md#concurrent-kernel-residual)と、その双対Casimir縮約は再利用可能な構成として保持する。未完入力は[非零第二pureをもつ零対](product_line_boundaries.md#concurrent-zero-center)と三重直線の各残部である。最優先の[共点・三重直線](product_line_boundaries.md#doubleline-next)と、副課題の[固定P0低階数層](product_pure_zero.md#fixed-pure-components)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
 
 ## 主題別ノート
 
 | 主題 | 保持する知識・用途 |
 |---|---|
-| [三直線・非被約pureの境界](product_line_boundaries.md) | 共点型の非零対の全帰属・零対の構造と残余入力、三重直線の共通核最高次二正常族、三角形pureの全帰属、二重直線型の全尽性、再利用できる正常形と変形 |
+| [三直線・非被約pureの境界](product_line_boundaries.md) | 共点型の非零対・共点／零pureの全帰属と非零第二pureの残部、三重直線の共通核最高次二正常族、三角形pureの全帰属、二重直線型の全尽性、再利用できる正常形と変形 |
 | [純混合部分概型と一般支持](product_pure_zero.md) | 全purezeroの全Poisson既知成分への帰属、mixed7のGL3表示・全Jacobi、mixed8の片側二成分と反対側剛性、三次代数束、固定P0の正確な五成分、D0（13次元）の長さ6一般横断環、残る交叉・特殊点局所環 |
 | [局所概型と特殊点](product_local_geometry.md) | 共鳴値−3/3/2/2の六成分、ϑの実直線・局所次元17・接錐の台、固定P0のD0の長さ6横断環、一般横断長さ三・四の相違、一般二重構造、Xi0の二形式枝と残余上界、ω0の三枝と平方零元、Casimir障害、通常交叉・tacnode |
 | [階数二・ネット・代数的障害](product_rank_two.md) | 全rank2の構造還元、非被約pureの安定ネット、790次元の二次関係の差、共変量から接場を作れない反例 |

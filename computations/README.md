@@ -1,6 +1,6 @@
 # 数式検証の入口
 
-2026-12-10 / v0.66。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-10 / v0.67。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
 現行のchecker・実行コマンド・群と参照関係は下記の静的監査で照合する。最終確認値は[原稿案内](../papers/README.md#現行版の確認状態)に記す。`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
@@ -123,7 +123,7 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### concurrent_triple / 共点三直線・三重直線の全係数還元
 
-一般Poisson階数を制限せず全64混合＋10第二pure係数を扱う。共点の非零混合対を全帰属し、零対B=0の境界構造、独立境界の全帰属と従属境界の二残余入力を得る。三重直線では最高次対を相互積零の四入力へ還元し、独立共通核型は既知成分と未帰属六変数族に限る。純粋型全体の尽性は未完。
+一般Poisson階数を制限せず全64混合＋10第二pure係数を扱う。共点の非零混合対を全帰属し、零対B=0の境界構造、独立境界と従属境界の全帰属を得る。共点三直線／零pureの全閉点帰属は完了。三重直線では最高次対を相互積零の四入力へ還元し、独立共通核型は既知成分と未帰属六変数族に限る。純粋型全体の尽性は未完。
 
 `python computations/run_checks.py --dry-run concurrent_triple` で実行内容を表示する。
 
@@ -137,10 +137,11 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 | `python computations/check_product_tripleline_regular_pencil.py --certificates` | 全74係数Jacobi、実GL2、42変数線型核、三上三角正則型の−3矛盾、例外型の二平方式とBezout8。非零小行列式の厳密値729,−6561,−6561,177147。相互積零四入力は本文の幾何と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_tripleline_squarezero_reduction.tex) |
 | `python computations/check_product_concurrent_common_kernel_input.py` | 共点×三重のπ_tの普遍Jacobi・大域性・三Pfaffian因子、指定点のmixed/J/群尺度族階数、三Casimir互換性・Lie微分恒等式・双対対角r表示。K_vee帰属と追加実変形は下記deformation。SymPy使用 | 再利用する構成の検証。[ノート](../notes/product_line_boundaries.md#concurrent-kernel-residual) |
 | `python computations/check_product_concurrent_common_kernel_reduction.py` | 独立共通核の全64+10係数からの消去、零枝16/46の269節点算術証明書による1再生、非零枝の正確な残余イデアル、四点・両r符号・全四族の六係数同定。SymPy使用 | 全閉点還元。[本文](../papers/sections/product_concurrent_common_kernel.tex)、[必要証明書](product_concurrent_kernel_zero_certificate.json) |
-
 | `python computations/check_product_concurrent_kernel_deformation.py --certificates` | 全tの双対Casimir表示、標準r行列の二変数多項式縮約、全Jacobi・大域性・純粋係数、t=1,2の全J67と実族D17、JD=0、小行列式46/12・42/12。SymPy使用 | 全K_vee帰属。[本文](../papers/sections/product_concurrent_common_kernel.tex) |
 | `python computations/check_product_concurrent_proportional.py --certificates` | 比率を保持する六P型、二非可換型の線型矛盾、三小残余の全パラメーター消去、二A3族と実pencil、全J68/D16とJ65。固定切片の根基性は結論しない。SymPy使用 | 非零比例対の全帰属。[本文](../papers/sections/product_concurrent_proportional.tex) |
-| `python computations/check_product_concurrent_zero_center.py` | R=L=B=0の境界構造、正則生成元の排除、全独立境界の線型核と残余イデアル、四変数B^triangle族の普遍Jacobiと全射影退化、従属境界の正確な二正常入力。後者の帰属は未完。SymPy使用 | 構造・部分全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
+| `python computations/check_product_concurrent_zero_center.py` | R=L=B=0の境界構造、正則生成元の排除、全独立境界の線型核と残余イデアル、四変数B^triangle族の普遍Jacobiと全射影退化、従属境界の正確な二正常入力。帰属は下記二checkerと本文を参照。SymPy使用 | 構造・部分全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
+| `python computations/check_product_concurrent_zero_simple_membership.py` | 四変数sigma族の全パラメーターPoisson pencil、84大域基底への展開、因子交換・尺度・両因子射影変換によるI_x族との全六係数一致。閉性で全I_y帰属。SymPy使用 | 全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
+| `python computations/check_product_concurrent_zero_resonant_membership.py --certificates` | 共鳴八変数二式の主開集合と零枝の極限、二例外A6の実交換・普遍pencil、主閉包のC_x^tr同定と滑らかな通過点J67/D17・minor34/3。SymPy使用 | 全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
 | `python computations/check_product_tripleline_common_kernel.py --certificates` | 全最高次42係数の核と26次minor1458、P/Q消去の16次minor−1458、第二pure零・共点型の矛盾、実GL2と二不変量、二正常族、全四変数C_conc変形、未帰属六変数族の指定点階数。SymPy使用 | 全補完と一方の帰属。[本文](../papers/sections/product_tripleline_common_kernel.tex) |
 
 ### triangle / 三角形の境界と最小入力

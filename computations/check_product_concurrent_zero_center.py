@@ -1,10 +1,11 @@
 """Concurrent zero-center / zero-second-pure structure and independent branch.
 
-2026-12-10 / v0.66. Python 3 + SymPy; exact rational arithmetic.
+2026-12-10 / v0.67. Python 3 + SymPy; exact rational arithmetic.
 The zero-center B=0 wedge equations, boundary reductions, independent
 normal form, and the all-parameter B^triangle degeneration are checked.
 The support lemma and the UFD argument remain geometric proofs in the text.
-This does not prove membership for the dependent boundary branches or B != 0.
+Dependent membership is checked separately by the simple/resonant membership
+checkers. This structural checker makes no claim for B != 0.
 """
 import sympy as s
 import check_product_concurrent_pure_reduction as full
@@ -158,7 +159,7 @@ def independent_family(q0, q1, s0, s1):
 
 
 def dependent_remainder():
-    """Exact inputs retained for future membership; no membership claim here."""
+    """Exact inputs used by the separate dependent-membership checkers."""
     q0, q1, hh, kk = s.symbols('q0 q1 hh kk')
     sigma = matrix([a*(a-1), 1, 0, (2*a-1)*c+q0+q1*d, hh+kk*d, 0])
     globality(sigma)

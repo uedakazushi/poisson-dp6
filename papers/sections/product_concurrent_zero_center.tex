@@ -1,6 +1,6 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-10 / v0.66. 共点零対・第二純粋零の構造と独立境界の全帰属。
-\subsection{共点の零対と第二純粋係数が零の場合}
+% 2026-12-10 / v0.67. 共点三直線と第二純粋零の全閉点帰属。
+\subsection{共点三直線と第二純粋零の全帰属}
 \label{sec:product-concurrent-zero-center}
 
 本節では式\eqref{eq:product-concurrent-UV}で
@@ -191,11 +191,12 @@ $S,T$ の零値や共鳴値を除いておらず、四変数族も全て帰属�
 階数二以下の枝は既存の全帰属定理で処理される。
 \end{proof}
 
-\begin{proposition}[依存する境界の二つの残余入力]
+\begin{proposition}[従属する境界の二正常入力]
 \label{prop:product-concurrent-zero-center-dependent-inputs}
 $R=L=B=0$、$\dim\langle P,C,K\rangle=1$ とする。
 階数二以下の既帰属点を除くと、全閉点は次の二入力で覆われる。
-ここでは二入力の全帰属は主張しない。
+両入力の全帰属は後続の定理\ref{thm:product-concurrent-zero-simple-membership}と
+定理\ref{thm:product-concurrent-zero-center-resonant-membership}で示す。
 \begin{enumerate}
  \item 座標 $(a,b,u,v)$ における任意の四変数族
  \begin{equation}\label{eq:product-concurrent-zero-center-sigma}
@@ -259,12 +260,248 @@ $\gamma=-1$ の全平坦式を、$D,Q,S$ の二十四係数について線型消
 二乗係数から閉点へ移ったので、この表示を元の固定切片の概型同型とはしていない。
 \end{proof}
 
-\paragraph{残る範囲と検算.}
-本節は $B=0$ を仮定する。$R=L=0$ だけから $U=0$ を推論してはいない。
-$\dim\langle P,C,K\rangle\le1$ の全帰属と、$B\ne0$ の零対の全補完は
-この二定理に含まれない。全て零の枝は
-定理\ref{thm:product-concurrent-logarithmic-membership}で帰属済みである。
-\nolinkurl{computations/check_product_concurrent_zero_center.py} は、
-正則境界を排除する係数、二次行列の全条件、独立境界の全線型核と残余イデアル、
-四変数族の普遍Jacobi、全六係数の射影変換と実退化を有理数上で検証する。
-原稿の閉点分類と実退化による帰属を、固定切片全体の根基性や局所環の決定とは区別する。
+\begin{theorem}[従属境界の四変数族の帰属]
+\label{thm:product-concurrent-zero-simple-membership}
+式\eqref{eq:product-concurrent-zero-center-sigma}の全四変数族は、
+定理\ref{thm:product-doubleline-minimal-components}の成分
+$\mathcal I_y$ に属する。$q_0,q_1,h,k$ に追加条件はない。
+\end{theorem}
+\begin{proof}
+本証明ではtarget座標 $(u,v)$ を $(c,d)$ と書く。
+六係数の順序を $(ab,ac,ad,bc,bd,cd)$ とし、
+\begin{equation}\label{eq:product-concurrent-zero-simple-pencil}
+ \delta_{q_1,k}
+ =\left(-\frac{q_1a^2}{2},0,-a,0,(k-1)ac-b,c\right),
+ \qquad
+ \Sigma_{\varepsilon,q_0,q_1,h,k}
+ =\sigma_{q_0,q_1,h,k}+\varepsilon\delta_{q_1,k}
+\end{equation}
+と置く。$\delta$ の混合部分は
+\[
+ -(a\partial_a+b\partial_b)\wedge\partial_d
+ +(k-1)(a\partial_b)\wedge(c\partial_d)
+\]
+であり、全係数は射影積上の大域双ベクトルを定める。
+\[
+ A=\left(1-\frac{\varepsilon q_1}{2}\right)a^2-a,
+ \qquad F=(2a-1)c+q_0+q_1d,
+ \qquad G=h+kd+\varepsilon((k-1)ac-b)
+\]
+と書くと、$\Sigma$ の六係数は
+$(A,1,-\varepsilon a,F,G,\varepsilon c)$ である。
+四つのJacobi係数はそれぞれ
+\[
+\begin{gathered}
+ (2a-1)-\varepsilon q_1a-A_a,\qquad
+ \varepsilon(aA_a-2A-a),\\
+ \varepsilon-\varepsilon,\qquad
+ \varepsilon F-\varepsilon(F+c)+\varepsilon c
+\end{gathered}
+\]
+となり、全て恒等的に零である。従って式
+\eqref{eq:product-concurrent-zero-simple-pencil}は全五変数にわたる
+大域Poisson族を与える。
+
+ここで $\varepsilon q_1\ne0$ とする。
+二因子を交換し全体を $\varepsilon^{-1}$ 倍した後、交換後の座標を
+再び $(a,b,c,d)$ と書き、次の射影変換を施す。
+\[
+ a'=a,\qquad b'=b+\frac{q_0}{q_1},\qquad
+ c'=-\varepsilon c,\qquad d'=-\frac{\varepsilon}{q_1}d.
+\]
+sourceとtargetの同次行列の行列式は、それぞれ
+$1$ と $\varepsilon^2/q_1$ であり、この開集合で実際の自己同型である。
+変換後の六係数は、式\eqref{eq:product-doubleline-minimal-family}の
+$\varpi_{\mathbf t}$ に次を代入したものに一致する。
+\begin{equation}\label{eq:product-concurrent-zero-simple-I-parameters}
+ \alpha=-\frac1{q_1},\quad
+ \lambda=\frac12-\frac1{\varepsilon q_1},\quad
+ p=0,\quad q=\frac{k}{q_1},\quad
+ r=\frac h{q_1}-\frac{kq_0}{q_1^2},\quad s=0.
+\end{equation}
+この同定は全六係数の恒等式である。
+従って $\varepsilon q_1\ne0$ では
+$\Sigma_{\varepsilon,q_0,q_1,h,k}\in\mathcal I_y$ となる。
+$\Sigma$ は $\mathbb A^5$ 全体上の多項式族であり、
+$\mathcal I_y$ は閉集合であるから、その逆像が稠密開集合
+$\{\varepsilon q_1\ne0\}$ を含むことにより、全 $\mathbb A^5$ を含む。
+特に $\varepsilon=0$ で全ての $\sigma_{q_0,q_1,h,k}$ が同成分に属する。
+$q_1=0$、$h=k=0$、その他の特殊値もこの閉性によって含まれる。
+\end{proof}
+
+\paragraph{検算の範囲.}
+\nolinkurl{computations/check_product_concurrent_zero_simple_membership.py}
+は、全五変数の大域性・Jacobi恒等式・上の射影変換と六係数同定を検証する。
+第二純粋同次式は $\varepsilon y_0^2y_1$ であり、
+$\varepsilon\ne0$ では二重直線と別の直線の和になることも確認する。
+この帰属証明は接空間次元や一般点のみの計算を用いず、
+固定切片の概型構造や全局所環についての主張ではない。
+
+\begin{theorem}[共鳴する従属境界の全帰属]
+\label{thm:product-concurrent-zero-center-resonant-membership}
+式\eqref{eq:product-concurrent-zero-center-tau}の二式を満たす全八変数入力は、
+既認定の大域Poisson成分の和に属する。
+特に $k=0$、$\theta=0,-1$ および他の全ての特殊値を含む。
+\end{theorem}
+\begin{proof}
+\textbf{三つの既約閉集合による被覆。}
+八変数の入力空間を $\mathscr T$ と書き、
+\[
+ T=\theta(\theta+1),\qquad
+ x=v-\theta q,\qquad y=w-\theta r,\qquad \ell=\lambda-1
+\]
+と置く。その二式は
+\[
+ kx+Th=0,\qquad ky+T\ell=0
+\]
+となる。$k\ne0$ の部分は $\lambda,h,q,r,\theta,k$ を自由変数とする
+$\mathbb A^5\times\mathbb G_m$ であり、その閉包を $\mathscr T_*$ とする。
+さらに
+\[
+ \mathscr E_0=\{k=\theta=0\},\qquad
+ \mathscr E_{-1}=\{k=0,\theta=-1\}
+\]
+はいずれも $\mathbb A^6$ である。閉点に関して
+\begin{equation}\label{eq:product-concurrent-resonant-closed-cover}
+ \mathscr T=\mathscr T_*\cup\mathscr E_0\cup\mathscr E_{-1}
+\end{equation}
+が成り立つ。実際、$k=0$、$T\ne0$ では $h=\ell=0$ であり、
+$x,y,q,r,\theta$ を固定して
+\[
+ k=\varepsilon,\qquad h=-\varepsilon x/T,\qquad
+ \ell=-\varepsilon y/T
+\]
+とすれば $k\ne0$ の点からの極限として得られる。
+この議論は被約閉点の被覆に関するもので、元の固定pure切片の
+イデアルの根基性や概型同型を主張しない。
+
+\textbf{例外的な二つの六変数入力。}
+まず $\mathscr E_0$ を扱う。
+実際のtarget射影変換 $(c,d)\mapsto(1/c,d/c)$ の後、六係数は
+\[
+ \pi=\bigl(a(a-1),1-a,0,
+ -b-c-a(v+wd)-q-rd,(1-a)F,0\bigr),
+ \qquad F=h+(\lambda-1)d
+\]
+となる。六係数の順序は $(ab,ac,ad,bc,bd,cd)$ とする。
+\[
+ \eta=(0,0,0,0,-F,F)
+\]
+と置くと、全六パラメーターについて
+\[
+ [\pi,\pi]=[\pi,\eta]=[\eta,\eta]=0
+\]
+である。全係数は大域双ベクトルを与え、$\pi+t\eta$ の第二pureは $tF$ である。
+$t\ne0$、$\lambda\ne1$ ではその斉次化は
+\[
+ t y_0^2\{h y_0+(\lambda-1)y_2\}
+\]
+であり、二重直線と別の直線からなる。
+定理\ref{thm:product-doubleline-pure-exhaustive}を適用し、既認定成分の有限和の閉性と
+$\mathscr E_0\times\mathbb A^1$ の既約性を使うと、
+$t=0$、$\lambda=1$、$F=0$ を含む全入力が帰属する。
+
+もう一つの入力 $\mathscr E_{-1}$ には、sourceの射影変換
+\[
+ (a,b)\longmapsto\left(\frac a{a-1},\frac b{a-1}\right)
+\]
+と全体の $-1$ 倍を施す。これは $A=a(a-1)$ を保ち、
+元の三行列表示のパラメーターに
+\[
+ (\theta,k,v,w)\longmapsto(-\theta-1,-k,-q-v,-r-w)
+\]
+として作用し、$\lambda,h,q,r$ は変えない。
+従って二つの例外入力を実際に交換するので、双方の全帰属を得る。
+
+\textbf{主閉包上の滑らかな既帰属点。}
+次の三変数族を用いる。
+\begin{equation}\label{eq:product-concurrent-resonant-principal-normal}
+ \omega_{\ell,m,z}=
+ \bigl(a(a-1),1-a,0,
+ -b-c-(\ell+m)d+z(ma+\ell-1),
+ ac+b+(am+\ell)d,z\bigr).
+\end{equation}
+全パラメーターで大域Poisson構造である。
+式\eqref{eq:product-doubleline-log-nonzero-family}の既存族 $\Theta$ において
+\[
+ \mu=\ell+m-1,\quad
+ \beta=\frac{z\ell}{m-1},\quad
+ t=m-1,\quad \epsilon=\frac1{m-1}
+\]
+と置く。$\ell(m-1)\ne0$ の下で、次の両因子の射影変換を施す。
+\begin{equation}\label{eq:product-concurrent-resonant-known-change}
+ a'=a+1,\quad b'=b,\quad
+ d'=\frac{(m-1)c-d}{\ell},\quad
+ c'=-d-(\ell+m)d'-z.
+\end{equation}
+targetの同次変換の行列式は $(m-1)/\ell$ であり、
+逆変換は
+\[
+ a=a'-1,\qquad
+ c=\frac{-c'-md'-z}{m-1},\qquad
+ d=-c'-(\ell+m)d'-z
+\]
+となる。全六係数の押出しは正確に $\omega_{\ell,m,z}$ に一致する。
+従って定理\ref{thm:product-doubleline-log-nonzero-components}により、この開集合の族は $\mathcal C_x^{\mathrm{tr}}$ に属し、
+多項式族の閉性により全 $\ell,m,z$ でも同じである。
+
+元の入力空間の点
+\[
+ (\lambda,h,q,r,\theta,k,v,w)=(3,0,0,5,0,1,0,0)
+\]
+は $\mathscr T_*$ に属し、target変換 $(c,d)\mapsto(1/c,d/c)$ によって
+$\omega_{2,3,0}$ に移る。この点で全八十四方向のJacobi微分を $J$、
+十六群方向・尺度方向・$\ell,m,z$ の実族微分を並べた行列を $D$ とする。
+有理数上で $JD=0$ であり、非零小行列式は
+\[
+\begin{array}{c|c|c}
+ &\text{次数}&\text{値 mod }101\\\hline
+ J&67&34\\
+ D&17&3
+\end{array}
+\]
+となる。従って全接空間次元と実局所次元はともに十七であり、
+この点の全Poisson概型は滑らかである。
+既知の十七次元成分 $\mathcal C_x^{\mathrm{tr}}$ 上にあるので、
+同成分が唯一の通過成分である。
+$\mathscr T_*$ は既約であり、その像の閉包も既約である。
+有限個の全Poisson既約成分のいずれかに含まれるが、
+上の点を含むことからその成分は $\mathcal C_x^{\mathrm{tr}}$ に限られる。
+従って $\mathscr T_*$ の全入力が同成分へ帰属する。
+式\eqref{eq:product-concurrent-resonant-closed-cover}と合わせて結論を得る。
+\end{proof}
+
+\paragraph{検算の範囲。}
+\nolinkurl{computations/check_product_concurrent_zero_resonant_membership.py}
+は元の行列入力とtarget座標式の一致、二式と全Jacobiの一致、
+主開集合の全係数と必要な極限、二例外入力の射影交換、
+普遍Poisson pencil、既存 $\Theta$ 族との全パラメーター射影同定、
+指定点の $JD=0$ と厳密階数を再生成する。
+\texttt{--certificates} で小行列式の添字も出力する。
+これらの有理恒等式の検算と、既約性・閉性による帰属の証明を区別する。
+
+\begin{corollary}[共点三直線と純粋零の組合せの尽性]
+\label{cor:product-concurrent-zero-pure-exhaustive}
+一方の純粋零曲線が相異なる共点三直線であり、他方の純粋係数が零である
+全Poisson閉点は、既認定成分の和に属する。
+一般Poisson階数や混合係数に追加仮定はない。
+\end{corollary}
+\begin{proof}
+第一純粋係数を $A=a(a-1)$、第二純粋係数を $B=0$ とする。
+共点対が非零なら系\ref{cor:product-concurrent-nonzero-center-membership}を適用する。
+零対なら定理\ref{thm:product-concurrent-zero-center-boundaries}により
+$W=\langle P,C,K\rangle$ の次元は二以下である。
+二次元は定理\ref{thm:product-concurrent-zero-center-independent-membership}、
+一次元は命題\ref{prop:product-concurrent-zero-center-dependent-inputs}と
+上の二つの帰属定理、および一般階数二以下の既存分類によって処理される。
+零次元は定理\ref{thm:product-concurrent-logarithmic-membership}に含まれる。
+認定済み成分の和は因子交換で保たれるので、左右を交換した場合も従う。
+\end{proof}
+
+\paragraph{適用範囲と再利用.}
+これにより共点三直線と純粋零の組合せの全閉点帰属が完了した。
+共点対が零で第二純粋係数が非零の場合は、別の未解決入力である。
+$R=L=0$ だけから $U=0$ を推論してはいない。
+\nolinkurl{computations/check_product_concurrent_zero_center.py} は境界構造と二正常入力を、
+上記二つのmembership checkerはそれぞれの実変形と帰属に必要な恒等式を再生成する。
+固定pure切片の根基性や全局所環の決定は、この閉点帰属の結論に含めない。
