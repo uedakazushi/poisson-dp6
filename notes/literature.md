@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.62。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.63。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -26,6 +26,8 @@ LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)
 2026-12-10にMiranda, *Triple Covers in Algebraic Geometry*, American Journal of Mathematics 107(5) (1985),1123–1158、DOI [10.2307/2374349](https://doi.org/10.2307/2374349)、[著者掲載の一次PDF](https://www.math.colostate.edu/~miranda/preprints/TripleCoversInAG.pdf)のTheorems 1.1,3.6、§2の局所乗法、Propositions 3.3,3.5を確認した。跡零階数2束Eと Sym³E→det E による三次代数の記述は既知である。導入の既約性仮定を非被約例へそのまま適用せず、現行原稿では四係数の全結合性を直接証明・検算する。本研究の追加部分は純混合階数7/8から E=Ω¹ と忠実な自明階数3加群を構成し、零補助三次式をCasimir二型へ分類することにある。この補助三次式は、零に固定したPoissonのpure成分とは異なる。
 
 Hitchin, *Generalized holomorphic bundles and the B-field action*, Journal of Geometry and Physics61 (2011),352–362、DOI [10.1016/j.geomphys.2010.10.014](https://doi.org/10.1016/j.geomphys.2010.10.014)、[arXiv:1010.0207](https://arxiv.org/abs/1010.0207)の一次本文§2・§3.2を同日に確認した。End(E)⊗Tの場の可換性はco-Higgs積分可能条件であり、スペクトル的構成も既知である。本稿で必要な自明階数3・P²上の全加群分類や両側Jacobiの尽性をこの文献から引用したわけではない。片側条件だけでは反対側のJacobiは保証されない。Cartan三形式によるrank7支持一型還元、零スペクトル三次式のPoisson帰属、および同表現Casimir pencil全体のM帰属の先行性は未確認である。
+
+Hồng Vân Lê, *Geometric structures associated with a simple Cartan 3-form*, Journal of Geometry and Physics70 (2013),205–223、DOI [10.1016/j.geomphys.2013.03.028](https://doi.org/10.1016/j.geomphys.2013.03.028)、[arXiv:1103.1201v3](https://arxiv.org/abs/1103.1201v3)のTheorem2.2(1)（一次原稿pp.3–4、2013-03-24版）を2026-12-10に確認した。複素単純Lie代数で次元>3のときCartan三形式の安定化群がAut(g)×μ3となる結果は既知である。本稿はsl3の場合を56×64無限小作用行列とSchurの補題からも直接証明する。追加する内容は、片側Jacobi解の二つの19次元成分と、両側条件を括弧核・quasicentroidへ還元することによる全mixed8帰属である。このPoisson分類への適用および固定P0の追加成分障害の先行性は未確認である。
 
 ### 支持の制約と既存のPoisson構成
 

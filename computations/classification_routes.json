@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.62",
+  "version": "v0.63",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -16,7 +16,7 @@
       "title": "全Poisson概型の成分分類",
       "condition": "X=P²×P²上の全大域Poisson構造。複素数上。",
       "status": "partial",
-      "conclusion": "少なくとも106成分。一般Poisson階数2は正確に8、認定済み一般階数4は98。三角形純粋型も全帰属し、未帰属点は一般階数4で、各pureは零・相異なる共点三直線・三重直線に限る。106は下界で、全体の尽性や全交叉・冪零層は未完。",
+      "conclusion": "少なくとも106成分。一般Poisson階数2は正確に8、認定済み一般階数4は98。三角形純粋型と両pure零は全閉点を既知成分へ帰属した。未帰属点は一般階数4で、各pureは零・相異なる共点三直線・三重直線に限られ、少なくとも一方は非零である。106は下界で、全体の尽性や全交叉・冪零層は未完。固定P0の正確な五成分をこの106へ加算しない。",
       "proof_refs": [
         {
           "path": "papers/sections/product_component_catalogue.tex",
@@ -25,6 +25,10 @@
         {
           "path": "papers/sections/product_doubleline_exhaustiveness.tex",
           "label": "cor:product-remaining-pure-three-types"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankeight_cartan.tex",
+          "label": "cor:product-puremixed-all-membership"
         }
       ],
       "depends_on": [
@@ -39,7 +43,8 @@
         "triangle_squarezero_endpoint_independent",
         "triangle_squarezero_endpoint_proportional",
         "triangle_zero_endpoints",
-        "triangle_pure"
+        "triangle_pure",
+        "pure_zero"
       ],
       "groups": [
         "components"
@@ -49,7 +54,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "両pure零のP0ではmixed≤7とmixed8の零スペクトル三次式の全帰属が完了した。次はmixed8の非零スペクトル三次式に対応する三次代数束・忠実加群へ、両側Jacobiを課す。共点三直線・三重直線の残部も保持する。"
+      "next_step": "全Poisson概型の主入力は、少なくとも一方pureが相異なる共点三直線または三重直線となる残部。固定P0の成分尽性は正確に五成分として完了したので、副課題はD0の横断Artin環と五成分の交叉・特殊点局所環とする。"
     },
     {
       "id": "rank_two",
@@ -494,9 +499,21 @@
       "id": "pure_zero",
       "title": "両pure零の部分概型P0",
       "condition": "A=B=0。全64混合係数。",
-      "status": "partial",
-      "conclusion": "P0は少なくとも4成分。mixed≤7の全閉点は帰属済み。全mixed4はP0_4∪Mに入り両支持Lie、全mixed5は少なくとも一方Borel、全mixed6は少なくとも一方最大放物となり、mixed5/6/7は全てMへ帰属する。mixed7の両支持は非Lieでtr(Z²)=0かつdet Z≠0の一型に限られる。全49係数からGL3表示へ還元し、固定支持の全Jacobi解は既約六次元となる。mixed7/8には三次代数束O⊕Ω¹とスペクトル三次式βがあり、β=0はmixed8の同表現・双対Casimir二軌道だけ。同表現の純混合pencil全体もMへ帰属する。mixed8のβ≠0の帰属・P0の尽性は未完。全Poisson成分数の下界106とP0の既知4成分は不変。",
+      "status": "exhausted",
+      "conclusion": "両pure零の全Poisson閉点は、混合階数・一般Poisson階数を制限せず全Poisson概型の既知成分へ帰属する。mixed4はP0_4∪M、mixed5/6/7はM、mixed8はM∪P0_8に入り、一般Poisson階数2以下とmixed≤3の既証結果を合わせて全域を覆う。これは固定P0の四成分被覆を意味しない。固定P0は別の定理により正確に五成分を持ち、D0（13次元）が一般非被約となる。全Poisson成分数の下界106は不変。",
       "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_rankeight_cartan.tex",
+          "label": "cor:product-puremixed-all-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankeight_cartan.tex",
+          "label": "thm:product-puremixed-rankeight-membership"
+        },
+        {
+          "path": "papers/sections/product_rank_two_reduction.tex",
+          "label": "prop:product-puremixed-ranktwo"
+        },
         {
           "path": "papers/sections/product_puremixed_components.tex",
           "label": "thm:product-puremixed-three-components"
@@ -579,13 +596,63 @@
         "computations/check_product_puremixed_rankseven_cartan.py",
         "computations/check_product_puremixed_spectral_cubic.py",
         "computations/check_product_puremixed_rankseven_metric.py",
-        "computations/check_product_puremixed_rankseven_jacobi.py"
+        "computations/check_product_puremixed_rankseven_jacobi.py",
+        "computations/check_product_puremixed_rankeight_cartan.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "mixed8の非零スペクトル三次式βを主入力とし、三次代数束O⊕Ω¹の忠実三次元加群と両側Jacobi条件を合わせて全帰属を調べる。片側Jacobiだけ成立するmixed8の反例があるため、代数束の分類と全Poisson分類を同一視しない。"
+      "next_step": "全Poisson概型では共点三直線・三重直線の残部へ進む。固定P0の正確な五成分と未決の横断局所環は fixed_pure_zero_components を参照する。"
+    },
+    {
+      "id": "fixed_pure_zero_components",
+      "title": "固定pure零部分概型P0の正確な五成分",
+      "condition": "A=B=0を課した64変数の純混合Poisson部分概型P0。全混合階数・全一般Poisson階数を含む。",
+      "status": "exhausted",
+      "conclusion": "既約成分は正確にM（19次元）、P0_2（16）、P0_4（16）、両側放射支持D0（13）、P0_8（9）の五つ。D0の一般混合階数は3、一般Poisson階数は2で、P0はD0に沿って一般に非被約、接次元17・横断接次元4。残る四成分は一般に滑らか。一般Poisson階数2と4の分類を合わせた七つの閉既約族の被覆から、N_x^0,N_y^0を一径数極限と滑らかなM点でMへ帰属させ、D0の一般点が他四成分外であることを閉条件と次元で示す。全Poisson概型の106成分という下界は増やさない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_five_components.tex",
+          "label": "thm:product-puremixed-five-components"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_components.tex",
+          "label": "prop:product-puremixed-double-radial-family"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_components.tex",
+          "label": "lem:product-puremixed-derived-common-kernel"
+        },
+        {
+          "path": "papers/sections/product_puremixed_five_components.tex",
+          "label": "prop:product-puremixed-nilplane-monopole"
+        },
+        {
+          "path": "papers/sections/product_puremixed_components.tex",
+          "label": "thm:product-puremixed-three-components"
+        },
+        {
+          "path": "papers/sections/product_puremixed_support_reduction.tex",
+          "label": "prop:product-puremixed-monopole-component"
+        }
+      ],
+      "depends_on": [
+        "pure_zero"
+      ],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_five_components.py",
+        "computations/check_product_puremixed_components.py",
+        "computations/check_product_puremixed_rankeight_cartan.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "fixed-pure-components"
+      },
+      "next_step": "D0の四次元横断接空間に対する局所Artin環の長さ・生成関係・冪零次数を決め、五成分の交叉と特殊点局所環を調べる。成分尽性・一般非被約性と全局所構造の決定を区別する。"
     },
     {
       "id": "pure_zero_rank4",

@@ -1,0 +1,318 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.63. 開Cartan軌道と括弧核による混合階数八の全帰属。
+\subsection{開Cartan軌道と混合階数八の全帰属}
+\label{sec:product-puremixed-rankeight-cartan}
+
+混合階数八では、Cartan三形式の引戻し条件は片側Jacobi条件そのものとなる。
+その解空間が二つの滑らかな十九次元成分からなることを示し、
+第二成分に反対側Jacobi条件を課すことで双対Casimir型だけを取り出す。
+これにより、補助三次式の零・非零を区別せず混合階数八の全帰属を得る。
+
+本節では式\eqref{eq:product-puremixed-rankseven-operator}の作用素 $R$ を用いる。
+跡形式に関する転置を $R^\dagger$、三次行列自体の転置を
+\[
+ \Theta:\mathfrak g\longrightarrow\mathfrak g,\qquad \Theta(X)=X^{\mathsf t}
+\]
+と書いて区別する。
+$\Theta^\dagger=\Theta$、$\Theta^2=I$、$\Theta^*\varphi=-\varphi$ であり、
+$(\Theta R)^\dagger=R^\dagger\Theta$ である。
+$\mathcal W$ は式\eqref{eq:product-puremixed-cartan-space}の十一次元三形式空間とする。
+
+\begin{lemma}[Cartan三形式の開軌道と安定化群]
+\label{lem:product-puremixed-rankeight-cartan-stabilizer}
+$\mathfrak g=\mathfrak{sl}_3(\CC)$ のCartan三形式 $\varphi$ について
+\begin{equation}\label{eq:product-puremixed-rankeight-cartan-stabilizer}
+ \operatorname{Stab}_{\operatorname{GL}(\mathfrak g)}(\varphi)
+   =\mu_3\times\operatorname{Aut}(\mathfrak g)
+\end{equation}
+である。そのLie代数は $\operatorname{ad}\mathfrak g$、
+連結成分の個数は六であり、$\operatorname{GL}(\mathfrak g)$ 軌道
+$\mathcal O$ は $\bigwedge^3\mathfrak g^*$ の開集合である。
+\end{lemma}
+\begin{proof}
+安定化群の等式は既知の結果
+\cite[Theorem~2.2(1)]{Le2013} の $\mathfrak{sl}_3$ の場合である。
+本研究で必要な場合には、次の一定行列計算から直接証明することもできる。
+補題\ref{lem:product-puremixed-cartan-eleven}の八基底を $B_0,\ldots,B_7$ とし、
+$F\mapsto F^*\varphi$ の単位元における微分を $D$ とする。
+行を $i<j<k$、列を八次行列単位 $E_{ab}$ で添字付けると
+\[
+ D_{(i,j,k),(a,b)}=
+ \delta_{bi}\varphi(B_a,B_j,B_k)
+ +\delta_{bj}\varphi(B_i,B_a,B_k)
+ +\delta_{bk}\varphi(B_i,B_j,B_a).
+\]
+この $56\times64$ 行列は、$101$ を法として値 $95$ の五十六次小行列式を持つ。
+従って階数は五十六である。
+$\varphi$ の随伴不変性から八次元の $\operatorname{ad}\mathfrak g$ が核に入るので、
+核は正確に $\operatorname{ad}\mathfrak g$ となる。
+
+$h\in\operatorname{Stab}(\varphi)$ はこの核Lie代数を共役で保つため、
+ある $\theta\in\operatorname{Aut}(\mathfrak g)$ に対して
+$h\operatorname{ad}_Xh^{-1}=\operatorname{ad}_{\theta(X)}$ である。
+従って $\theta^{-1}h$ は既約な随伴表現を中心化し、Schurの補題から尺度倍である。
+Lie自己同型はKilling形式、従ってその定数倍の跡形式を保つので
+$\theta^*\varphi=\varphi$ であり、この尺度の三乗は一である。
+逆包含も明らかで、式\eqref{eq:product-puremixed-rankeight-cartan-stabilizer}を得る。
+
+$\operatorname{Aut}(\mathfrak{sl}_3)$ は内部自己同型群
+$\operatorname{PGL}_3$ と、$-\Theta$ を代表とする外部自己同型の成分からなる
+\cite[Theorem~2.3]{LombardoMikhailov2005}。
+従って安定化群は六つの連結成分を持つ。
+また軌道次元は $64-8=56=\dim\bigwedge^3\mathfrak g^*$ なので、
+この軌道は開である。
+\end{proof}
+
+\begin{proposition}[可逆な片側Jacobi解の二成分]
+\label{prop:product-puremixed-rankeight-half-components}
+\begin{equation}\label{eq:product-puremixed-rankeight-half-space}
+ \mathcal H=\{R\in\operatorname{GL}(\mathfrak g):R^*\varphi\in\mathcal W\}
+\end{equation}
+は片側Jacobi条件の全解空間であり、滑らかな十九次元多様体である。
+$\mathcal M^\times=\mathcal M\cap\operatorname{GL}(\mathfrak g)$ と書くと、
+その相異なる二つの既約成分は正確に
+\begin{equation}\label{eq:product-puremixed-rankeight-half-components}
+ \mathcal H=\mathcal M^\times\ \sqcup\ \Theta\mathcal M^\times
+\end{equation}
+である。右辺の第二項は作用素への左合成 $R\mapsto\Theta R$ を意味する。
+\end{proposition}
+\begin{proof}
+$R$ が可逆なら $\operatorname{im}R=\mathfrak g$ であるから
+\[
+ R^*\varphi(\mathfrak n_p,\mathfrak n_p,\mathfrak g)=0
+ \quad\Longleftrightarrow\quad
+ [R(\mathfrak n_p),R(\mathfrak n_p)]=0.
+\]
+従って補題\ref{lem:product-puremixed-cartan-pullback}により、
+式\eqref{eq:product-puremixed-rankeight-half-space}は片側Jacobi条件と同値である。
+
+軌道写像
+$f:\operatorname{GL}(\mathfrak g)\to\mathcal O$、$f(R)=R^*\varphi$ は
+滑らかな全射で、各ファイバーは前補題の八次元安定化群のtorsorである。
+$\mathcal U=\mathcal W\cap\mathcal O$ は十一次元線型空間の非空開部分なので滑らかで既約である。
+$\varphi\in\mathcal U$ が非空性を保証する。
+$\mathcal H=f^{-1}(\mathcal U)$ はこの写像の基底変換だから、
+滑らかで次元 $11+8=19$ となる。
+
+まず $\mathcal H$ の既約成分は高々二つであることを示す。
+滑らかな有限型多様体の既約成分は互いに交わらず、開かつ閉である。
+各成分の $\mathcal U$ への像は滑らかな写像の開性により非空開集合となる。
+$\mathcal U$ は既約なので、これら有限個の像の共通部分に点 $\tau$ を取れる。
+従って $f^{-1}(\tau)$ は全ての成分と交わる。
+このファイバーの連結成分は六つである。
+
+一方、$\mathcal H$ は連結群 $\CC^*$ の作用 $R\mapsto aR$ で保たれるので、
+各既約成分もこの作用で保たれる。
+ファイバー内では $\mu_3\subset\CC^*$ が安定化群の三つの尺度成分を巡回させるため、
+それらは同じ $\mathcal H$ 成分に属する。
+六つのファイバー成分はこの作用で三つずつ二組になるので、
+$\mathcal H$ の既約成分は高々二つである。
+
+既知の $\mathcal M$ は十九次元の既約閉集合であり、
+その可逆部分は空でない。
+従って $\mathcal M^\times$ は $\mathcal H$ の既約成分である。
+$\Theta^*\varphi=-\varphi$ から $\Theta\mathcal H=\mathcal H$ なので、
+$\Theta\mathcal M^\times$ も既約成分となる。
+系\ref{cor:product-puremixed-same-pencil-monopole}により、
+恒等作用素で表される同表現Casimir点は $\mathcal M^\times$ に属する。
+その $\Theta$ 像は双対Casimir点であるが、
+定理\ref{thm:product-puremixed-three-components}よりこの点の
+$\mathcal P_0$ の接空間は九次元である。
+従って十九次元の $\mathcal M$ はこの点を含まない。
+二成分は相異なり、先ほどの上界と合わせて
+式\eqref{eq:product-puremixed-rankeight-half-components}が従う。
+\end{proof}
+
+\begin{lemma}[括弧の核を張る二つの十次元空間]
+\label{lem:product-puremixed-rankeight-bracket-kernel}
+$b:\bigwedge^2\mathfrak g\to\mathfrak g$ を括弧写像とし、
+\[
+ N_+=\langle\bigwedge^2\mathfrak n_p:[p]\in\PP^2\rangle,
+ \qquad N_-=(\bigwedge^2\Theta)N_+
+\]
+と置く。このとき
+\begin{equation}\label{eq:product-puremixed-rankeight-bracket-kernel}
+ \ker b=N_+\oplus N_-,\qquad\dim N_+=\dim N_-=10.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\mathfrak n_p$ の元は互いに可換であり、転置後も可換なので、
+$N_+,N_-$ はともに $\ker b$ に含まれる。
+補題\ref{lem:product-puremixed-cartan-eleven}と同じ
+\[
+ u=p(-p_1,p_0,0),\qquad v=p(-p_2,0,p_0)
+\]
+を取り、$p_0^{-1}u\wedge v$ の三次単項式の係数を列に並べると、
+$N_+$ を張る $28\times10$ 行列を得る。
+$u,v$ を転置したものから $N_-$ の行列を得る。
+この二行列を連結した $28\times20$ 行列の二十次小行列式は
+$101$ を法として $8$ で非零である。
+従って両十次元空間は直和をなし、和は二十次元である。
+$b$ は全射なので $\dim\ker b=28-8=20$ であり、結論を得る。
+これは全ての $p$ を三次式の係数として扱う計算である。
+\end{proof}
+
+\begin{lemma}[三次特殊線型Lie代数のquasicentroid]
+\label{lem:product-puremixed-rankeight-quasicentroid}
+$C\in\operatorname{End}(\mathfrak g)$ が
+\begin{equation}\label{eq:product-puremixed-rankeight-quasicentroid}
+ [CX,Y]=[X,CY]\qquad(X,Y\in\mathfrak g)
+\end{equation}
+を満たすなら、$C$ は恒等写像の尺度倍である。
+\end{lemma}
+\begin{proof}
+$X=Y$ とすると $[CX,X]=0$ となる。
+Cartan部分代数 $\mathfrak t$ の正則元 $h$ の中心化代数は $\mathfrak t$ なので、
+$Ch\in\mathfrak t$ である。
+正則元は $\mathfrak t$ に稠密だから $C(\mathfrak t)\subset\mathfrak t$ を得る。
+根 $\alpha$ と根ベクトル $e_\alpha$ に対して
+$[Ch,e_\alpha]=[h,Ce_\alpha]$ を全 $h\in\mathfrak t$ で比較すれば
+\[
+ Ce_\alpha=c_\alpha e_\alpha+t_\alpha,\qquad
+ t_\alpha\in\mathfrak t,\qquad
+ \alpha(Ch)=c_\alpha\alpha(h)
+\]
+となる。
+$A_2$ の単純根 $\alpha_1,\alpha_2$ とその和 $\alpha_1+\alpha_2$ を比べると、
+これら三根方向が全て $C|_{\mathfrak t}$ の双対固有方向となることから
+$C|_{\mathfrak t}=cI$、全ての $c_\alpha=c$ を得る。
+
+$X=e_\alpha,Y=e_\beta$ を式\eqref{eq:product-puremixed-rankeight-quasicentroid}に入れると
+\[
+ \beta(t_\alpha)e_\beta=-\alpha(t_\beta)e_\alpha
+\]
+である。
+$\beta\ne\alpha$ なら根ベクトルは独立なので $\beta(t_\alpha)=0$ であり、
+$\beta=\alpha$ の場合も $[Ce_\alpha,e_\alpha]=0$ から
+$\alpha(t_\alpha)=0$ を得る。
+根は $\mathfrak t^*$ を張るので $t_\alpha=0$ である。
+従って $C=cI$ となる。
+
+独立な一定係数検算として、基底の全ての $i\le j$ に対するこの等式は
+$288\times64$ 行列の核条件であり、その階数は六十三である。
+恒等写像が核に入り、六十三次小行列式は $43\bmod101$ で非零となる。
+\end{proof}
+
+\begin{proposition}[転置後もPoissonとなる可逆作用素]
+\label{prop:product-puremixed-rankeight-double-poisson}
+$R\in\operatorname{GL}(\mathfrak g)$ と $\Theta R$ がともに
+純混合Poissonテンソルを表すなら
+\[
+ R\in\CC^*\operatorname{Aut}(\mathfrak g).
+\]
+逆にこの形の作用素とその $\Theta$ 像はともに純混合Poissonである。
+\end{proposition}
+\begin{proof}
+$F=R^\dagger$ とする。
+$R$ と $\Theta R$ のそれぞれの反対側Jacobi条件は、
+$F$ と $F\Theta$ が全ての $\mathfrak n_p$ を可換二平面へ写すことである。
+従って $b\circ\bigwedge^2F$ は $N_+$ と $N_-$ の両方で零となる。
+前々補題から、この写像は括弧を経由して
+\begin{equation}\label{eq:product-puremixed-rankeight-bracket-factor}
+ [FX,FY]=B[X,Y]
+\end{equation}
+と書ける。
+$F$ は可逆で $b$ は全射なので $B$ も可逆である。
+
+$C=B^\dagger F$ と置けば
+\[
+ (F^*\varphi)(X,Y,Z)=\operatorname{tr}([X,Y]CZ)
+                  =\operatorname{tr}(X[Y,CZ]).
+\]
+左辺は交代三形式なので $Y,Z$ を交換し、跡形式の非退化性を使うと
+\[
+ [Y,CZ]=[CY,Z]
+\]
+を得る。
+従って前補題から $C=cI$ である。
+$B,F$ が可逆なので $c\ne0$ であり、$F^*\varphi=c\varphi$ となる。
+$c$ の三乗根を一つ選んで補題\ref{lem:product-puremixed-rankeight-cartan-stabilizer}を使えば
+$F\in\CC^*\operatorname{Aut}(\mathfrak g)$ を得る。
+Lie自己同型は跡形式を保つので、その跡転置は逆自己同型であり、
+$R=F^\dagger$ についても同じ結論が成立する。
+
+逆にLie自己同型およびその跡転置は可換な元を可換な元へ写す。
+$\Theta$ もこの性質を持つので、$R$ と $\Theta R$ の両側Jacobi条件は全て成立する。
+\end{proof}
+
+\begin{theorem}[混合階数八の全帰属]
+\label{thm:product-puremixed-rankeight-membership}
+$\mathbb P^2\times\mathbb P^2$ 上の混合階数八の純混合Poissonテンソルは、
+全て $\mathcal M\cup\mathcal P^0_8$ に属する。
+より具体的には、$\mathcal M$ に属さない階数八の点は、
+両因子の射影共役と非零尺度を除いて双対Casimir点である。
+\end{theorem}
+\begin{proof}
+対応する可逆作用素 $R$ は $\mathcal H$ に属する。
+命題\ref{prop:product-puremixed-rankeight-half-components}の第一成分なら
+$R\in\mathcal M$ である。
+第二成分なら $A=\Theta R\in\mathcal M^\times$ と書けるので、
+$A$ と $\Theta A=R$ はともに純混合Poissonである。
+前命題から $A$ はLie自己同型の尺度倍となり、$\Theta$ は外部自己同型の尺度倍なので
+$R$ も同じ集合 $\CC^*\operatorname{Aut}(\mathfrak g)$ に属する。
+
+$\mathfrak{sl}_3$ の自己同型の二型により、これは
+\[
+ X\longmapsto c\,gXg^{-1},\qquad
+ X\longmapsto c\,gX^{\mathsf t}g^{-1}
+ \qquad(c\ne0)
+\]
+のいずれかである。
+第一型は同表現Casimir点の群掃引であり、
+系\ref{cor:product-puremixed-same-pencil-monopole}により $\mathcal M$ に属する。
+第二型は双対Casimir点の群掃引であり、定義から $\mathcal P^0_8$ に属する。
+これで全帰属を得る。
+両型の同定は、跡対合の恒等作用素と転置作用素を用いた
+定理\ref{thm:product-puremixed-zero-spectral-cubic}の同定と一致する。
+\end{proof}
+
+\begin{corollary}[両純粋成分が零である全閉点の帰属]
+\label{cor:product-puremixed-all-membership}
+$\PP^2\times\PP^2$ 上で両純粋成分が零となる全Poisson構造は、
+本稿で認定した全Poisson概型の既約成分の和に属する。
+従って、系\ref{cor:product-remaining-pure-three-types}の未帰属領域から
+両純粋成分がともに零となる組合せを除ける。
+固定部分概型 $\mathcal P_0$ 自身の被約五成分の尽性は、
+次節の定理\ref{thm:product-puremixed-five-components}で別に証明する。
+\end{corollary}
+\begin{proof}
+一般Poisson階数が二以下なら、命題\ref{prop:product-puremixed-ranktwo}、
+または系\ref{cor:product-all-ranktwo-membership}により帰属済みである。
+残りの一般Poisson階数は四であり、混合階数は二以上である。
+混合階数二では両支持は可換二平面となり、
+補題\ref{lem:product-abelian-cartan-limit}によるCartanへの変形で
+$\mathcal Z_{TT}$ に帰属する。
+混合階数三は系\ref{cor:product-puremixed-three-membership}による。
+混合階数四、五、六、七、八には順に
+定理\ref{thm:product-puremixed-rankfour-membership}、
+\ref{thm:product-puremixed-rankfive-membership}、
+\ref{thm:product-puremixed-ranksix-membership}、
+\ref{thm:product-puremixed-rankseven-membership}、
+\ref{thm:product-puremixed-rankeight-membership}を適用する。
+各帰属先が既知全Poisson成分に含まれることは、それぞれの構成で示されている。
+これで混合階数の全場合を尽くす。
+\end{proof}
+
+\begin{remark}[既知結果、検証、および結論の範囲]
+\label{rem:product-puremixed-rankeight-verification}
+Cartan三形式の安定化群は既知の結果であり、本節では
+$\mathfrak{sl}_3$ の場合の無限小作用行列からも証明した。
+片側Jacobi解空間の二成分表示、二つの外積核を介した反対側条件の剛性、
+およびそれらを組み合わせたPoisson成分への全帰属が本節の追加内容である。
+文献上の新規性は別途確認を要する。
+
+\nolinkurl{check_product_puremixed_rankeight_cartan.py} は
+無限小安定化群の $56\times64$ 行列、二つの共線冪零二平面族の $28\times20$ 行列、
+quasicentroidの $288\times64$ 行列、および双対Casimir点の純混合Jacobi微分を
+有理数上で再生成し、前述の非零小行列式も確認する。
+\texttt{--certificates} でその行・列番号を出力する。
+成分数の上界は連結群の作用と滑らかな軌道写像による証明であり、
+有限個の計算点から推測していない。
+形式証明器による検証は行っていない。
+
+本定理は混合階数八の全閉点を扱う。
+低い混合階数かつ一般Poisson階数二の層について、
+全Poisson概型の既知成分への帰属と、固定純混合部分概型の成分への帰属は異なる問題である。
+次節の定理\ref{thm:product-puremixed-five-components}では、
+低階数の両側共線支持成分を加え、固定部分概型の被約五成分の尽性を証明する。
+\end{remark}

@@ -1,4 +1,4 @@
-% 2026-12-10 / v0.62. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-10 / v0.63. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月10日 \quad v0.62（研究草稿）}
+\date{2026年12月10日 \quad v0.63（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -78,7 +78,7 @@ Poisson境界、正則冪零元を含む束、三つの二次元平方零束、�
 少なくとも一方がBorel部分代数となることを証明する。従ってこの階数の全構造も
 モノポール成分へ帰属する。純混合階数六でも、跡直交二平面の退化曲線と
 外積像の制約から少なくとも一方の支持が最大放物部分代数となり、
-全構造が同成分に属する。純混合層の全帰属は混合階数七まで完了する。
+全構造が同成分に属する。純混合層の全閉点の既知全Poisson成分への帰属を完了する。
 混合階数七ではCartan三形式の引き戻しと全Jordan型の収縮から、
 左右支持の跡直交元が $\operatorname{tr}(Z^2)=0$、$\det Z\ne0$ を満たす一型に限ることを証明する。
 さらに三形式による $1+3+3$ 分解と巡回行列の固有基底束により全Jacobi解の既約性を示し、
@@ -86,6 +86,10 @@ Poisson境界、正則冪零元を含む束、三つの二次元平方零束、�
 混合階数七・八から三次可換代数束 $\OO\oplus\Omega^1_{\PP^2}$ を構成し、
 その補助スペクトル三次式が零となる場合を階数八のCasimir二型として分類する。
 同表現Casimirの純混合pencil全体はモノポール成分に属する。
+混合階数八では開Cartan軌道の逆像が持つ二成分と括弧核の剛性を用い、
+全構造をモノポール成分または双対Casimir成分へ帰属させる。
+さらに、純混合部分概型の被約既約成分を、次元 $19,16,16,13,9$ の正確な五成分と分類する。
+十三次元成分は両側共線支持を持ち、その一般接空間は十七次元であるため一般非被約となる。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ
 零、相異なる共点三直線、三重直線の三型に限られる。
 全Poisson概型の成分の尽性は未完である。
@@ -272,7 +276,7 @@ $\mathsf L$ の三枝は全帰属し、$\mathsf A$ の主枝は $\mathcal F_4$ �
 （定理\ref{thm:product-doubleline-highest-mixed-double-components}、
 \ref{thm:product-doubleline-regular-p-open-orbit}）。
 三角形の三境界すべてが非対数的な全係数入力も、上記の全場合分けによって帰属する。
-両純粋成分を零に固定した部分概型にも少なくとも四成分を認定するが、
+両純粋成分を零に固定した部分概型では、被約五成分の尽性も証明するが、
 その成分数と全Poisson概型の成分数は区別する。
 純混合階数四では、任意の四次元支持の括弧像と外積像をKlein二次式によって制約し、
 少なくとも一方が導来代数二次元のLie部分代数となることを示す
@@ -336,7 +340,31 @@ $\OO\oplus\Omega^1_{\PP^2}$ と忠実な自明三次元加群を与える
 いずれも既認定成分に属する（定理\ref{thm:product-puremixed-zero-spectral-cubic}）。
 同表現Casimirの純混合pencilは全体が $\mathcal M$ に属する
 （系\ref{cor:product-puremixed-same-pencil-monopole}）。
-非零補助三次式を持つ混合階数八の全帰属は未完である。
+混合階数八の全帰属には、Cartan三形式の開軌道とその安定化群を用いる。
+片側Jacobi解は滑らかな十九次元二成分であり、一方は $\mathcal M$ の可逆部分、
+他方は出力の行列転置によるその像である。
+第二成分へ反対側Jacobiを課すと、括弧核の二つの十次元部分空間と
+$\mathfrak{sl}_3$ のquasicentroidから双対Casimir型だけが残る
+（定理\ref{thm:product-puremixed-rankeight-membership}）。
+従って両純粋成分が零となる全閉点は既知の全Poisson成分へ帰属する。
+統括は系\ref{cor:product-puremixed-all-membership}にまとめる。
+
+固定部分概型 $\mathcal P_0$ 自身の被約成分分類も完了する。
+両側共線三空間に支持を持つ十三次元族 $\mathcal D_0$ の一般点は、既知四成分の全ての外にある。
+一方、低混合階数の片側共線冪零支持族は、$\mathcal M$ からの一径数退化と
+十九次元滑らかな通過点の一意性によって全て $\mathcal M$ に含まれる。
+これにより $\mathcal P_{0,\mathrm{red}}$ の既約成分は正確に
+\[
+ \mathcal M,\quad\mathcal P^0_2,\quad\mathcal P^0_4,\quad
+ \mathcal D_0,\quad\mathcal P^0_8,
+ \qquad \dim=19,16,16,13,9
+\]
+となる（定理\ref{thm:product-puremixed-five-components}）。
+$\mathcal D_0$ の一般混合階数は三、一般Poisson階数は二である。
+その十三次元の滑らかな開軌道上で $\mathcal P_0$ の接空間は十七次元となるため、
+$\mathcal P_0$ は $\mathcal D_0$ に沿って一般非被約で、横断接空間は四次元である。
+一般横断環の長さ・具体的表示と全成分交叉は未決である。
+固定層の五成分を全Poisson概型の成分数へ加算しない。
 
 局所構造については、通常交叉と二次の接触に加え、$\omega_0$ の全通過三成分と
 被約完備局所環、十三の滑らかな変数を分離した九変数による全局所表示、非零平方零元を決定する
@@ -655,16 +683,18 @@ $\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
 
-両純粋係数を零に固定した部分概型 $\mathcal P_0$ は少なくとも四成分を持つが、
-その尽性は未決である。混合階数七以下の全閉点は帰属済みである。
+両純粋係数を零に固定した部分概型 $\mathcal P_0$ の被約五成分の尽性は確定し、
+全混合階数の閉点は全Poisson概型の既知成分へ帰属済みである。
 階数四では両支持がLie部分代数となり、階数五では少なくとも一方がBorel、
 階数六では少なくとも一方が最大放物型となる。
 階数五・六では他方が非Lieとなる例があるので、高階数の支持にLie閉性を仮定しない。
 混合階数七も、支持の一型還元・三形式による正常形・全Jacobi解の既約性により
 全て $\mathcal M$ に帰属する。
-残る混合階数八では、零スペクトル三次式が二つのCasimir型へ帰属済みである。
-非零スペクトル三次式に対する三次代数の全忠実加群と反対側Jacobi条件を分類せよ。
-特異・可約・非被約三次式も含め、滑らかな三次曲線の線束のみに限定しない。
+混合階数八も開Cartan軌道と反対側Jacobiの剛性から
+$\mathcal M\cup\mathcal P^0_8$ へ全帰属する。
+固定 $\mathcal P_0$ の両側共線十三次元成分 $\mathcal D_0$ は一般非被約であり、
+一般横断接空間は四次元である。
+この成分に沿う一般横断Artin環の長さと方程式、および五成分の全交叉を決定せよ。
 $\mathcal P_0$ の成分数と全Poisson概型の成分数は同一視しない。
 \end{question}
 

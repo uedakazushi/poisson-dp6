@@ -1,14 +1,16 @@
 # 四次元積：純混合部分概型と一般支持
 
-2026-12-10 / v0.62。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
+2026-12-10 / v0.63。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
 ## 次に使う入力
 
-P0は少なくともM、P0_2、P0_4、P0_8の四成分を持つが、全体の尽性は未証明である。[全mixed4](#rank-four)はP0_4∪M、[全mixed5](#rank-five)・[全mixed6](#rank-six)・[全mixed7](#rank-seven)はMへ帰属する。mixed4では左右ともLie支持、mixed5では少なくとも一方がBorel、mixed6では少なくとも一方が最大放物となる。mixed5/6の反対側は非Lieでもよく、mixed7では両支持が非Lieである。mixed7の両支持は一つの射影共役型に限られ、その上の全Jacobi解を既約六次元族として記述して全帰属を得た。これでmixed≤7の全閉点は処理済みである。
+**両pureが零である全Poisson閉点は、全Poisson概型の既知成分へ帰属した。** 統括は `cor:product-puremixed-all-membership`。[全mixed4](#rank-four)はP0_4∪M、[全mixed5](#rank-five)・[全mixed6](#rank-six)・[全mixed7](#rank-seven)はMへ、[全mixed8](#rank-eight)はM∪P0_8へ入る。一般Poisson階数二以下とmixed≤3の既証分類を合わせて、混合階数・一般Poisson階数を制限しない全閉点を覆う。全Poisson概型の認定成分数106という下界は増やしていない。
 
-次の主入力はmixed8の非零スペクトル三次式である。[高階数のスペクトル三次式](#spectral-cubic)により、mixed8の三次式零は同表現・双対Casimirの二軌道に限られ、同表現Casimirの純混合pencil全体もMに入る。mixed8の残部では[両側Jacobiの必要十分条件](#general-support)を保持する。一方だけpure零のco-Higgs再記述、片側Jacobi、両pure零の全Poisson条件を区別する。
+**固定pure零部分概型P0の既約成分は正確に五つである。** M、P0_2、P0_4、[両側放射支持の族D0](#fixed-pure-components)、P0_8で尽くされる。D0は13次元、一般混合階数三・一般Poisson階数二で、P0はD0に沿って一般に非被約である。一般接空間は17次元、D0の軌道方向を除く接空間は四次元となる。残る四成分は一般に滑らかである。全Poisson成分への帰属と固定P0の五成分尽性には、それぞれ別の証明を用いる。
+
+全Poisson概型の次の主入力は[共点三直線・三重直線](product_line_boundaries.md#doubleline-next)である。本ノートではD0に沿う横断Artin環と五成分の交叉・局所構造を副課題として保持する。一方pure零のco-Higgs再記述、片側Jacobi、両pure零の全Poisson条件も区別する。
 
 ## 三一次式の積または零の純粋成分を持つ階数四への着手
 
@@ -52,7 +54,7 @@ M(k)=\begin{pmatrix}
 
 とする全係数Poisson変形がある。detM=−στ(1−αk)(δ−βγk)であり、k=0が元の全AA、一般k≠0がSS型となる。これにより全八族の被約閉包はSS型の閉包と等しく、pure零・mixed3・一般rank4の被約層は15次元既約である。SS支持の正規化群は各3次元、二つの支持軌道の次元は計10、固定支持の係数ファイバーは5次元である。証明は [全正常族の共通閉包](../papers/sections/product_puremixed_degeneration.tex)、再現は `check_product_puremixed_degeneration.py`。
 
-mixed≤2で一般rank4の場合は可換支持をCartanへ変形してZ_TTへ入る。mixed4/5/6/7の全帰属は下記で扱う。未完なのはmixed8の非零スペクトル三次式、SS閉包の境界の全局所環、およびF3∩F4の全構造である。`check_product_puremixed_rankthree.py --tangent-spaces` は全八標本の接空間計算を保持する。
+mixed≤2で一般rank4の場合は可換支持をCartanへ変形してZ_TTへ入る。mixed4/5/6/7の全帰属は下記で扱う。mixed8の全帰属も後述のCartan開軌道の議論で得られる。SS閉包の境界の全局所環、およびF3∩F4の全構造は別に残る。`check_product_puremixed_rankthree.py --tangent-spaces` は全八標本の接空間計算を保持する。
 
 SS族の(α,β,γ,δ,ζ)=(2,3,7,11,17)では、全Jacobi階数66、接空間18、正常族とG作用による実微分の階数15である。添字を0始まりとした標準84基底の三横断方向をΔ0=7e2+6e5+6e18+3e22、Δ1=e73、Δ2=−6e11−7e43+3e76+6e79と取ると、二次障害写像は定数倍を除いてx1(x0−x2)となる。非零障害をJへ添加した階数は67、小行列式は33 mod101であり、他の五つの二次組合せと実族方向との交叉はimJに入ることをQQ上で確認した。--ss-obstruction が再生成する。この計算自体は二次障害の決定である。全SS型のF3/F4帰属と一般SS点の全局所通常交叉は、上の実node族による独立の証明で確定した。表示した標準84基底の二次障害は、別座標での接空間計算を再現する入力として保持する。
 
@@ -60,7 +62,7 @@ pure零・mixed≤3・一般rank4の被約局所閉層には、正確に二つ�
 
 ## 純混合部分概型の四つの既知成分と固定pureの局所剛性
 
-P0=V(A,B)は全Poisson概型内の64混合変数の閉部分概型であり、混合階数・点ごとの階数を制限しない。少なくともM、P0_2=Cartan⊗Cartan掃引、P0_4=Π(λ,κ,μ,0,0,w)掃引、P0_8=双対CasimirのG×C*軌道閉包という四成分がある。次元19,16,16,9、一般mixed8,2,4,8、各一般点でP0は滑らか・一般Poisson階数4である。Mの四次元線型族は両pure零なので、その全群掃引もP0に含まれ、全Poisson成分であることからP0の成分でもある。初期点π_M*においてJ0/D0は45/19、非零mod101小行列式82/95となる。この整理は全Poisson成分数を増やさない。証明は thm:product-puremixed-three-components、prop:product-puremixed-monopole-component。
+P0=V(A,B)は全Poisson概型内の64混合変数の閉部分概型であり、混合階数・点ごとの階数を制限しない。既知の四成分としてM、P0_2=Cartan⊗Cartan掃引、P0_4=Π(λ,κ,μ,0,0,w)掃引、P0_8=双対CasimirのG×C*軌道閉包がある。後述の低階数障害から、これらだけではP0を尽くさない。四成分の次元は19,16,16,9、一般mixed8,2,4,8、各一般点でP0は滑らか・一般Poisson階数4である。Mの四次元線型族は両pure零なので、その全群掃引もP0に含まれ、全Poisson成分であることからP0の成分でもある。初期点π_M*においてJ0/D0は45/19、非零mod101小行列式82/95となる。この整理は全Poisson成分数を増やさない。証明は thm:product-puremixed-three-components、prop:product-puremixed-monopole-component。
 
 全Jacobi微分の混合64列をJ0とし、pure零を保つ実族・群方向の混合64行をD0とする。Cartan点、F4のpure零点、SS点、Casimir点で、それぞれJ0/D0階数48/16,48/16,48/16,55/9、mod101小行列式59/37,64/42,35/71,100/97を厳密確認した。全てJ0D0=0であり、実族次元と全接空間次元の一致から部分概型内の成分性・滑らかさを得る。一般SS点でP0は滑らか16次元、全SS型とその退化であるmixed3・一般rank4全層がP0_4に入る。mixed3でも点ごとの一般階数2の場合までこの主張を広げない。
 
@@ -111,7 +113,7 @@ Lie側の導来次元二という条件で残る実際の埋込みは次の四�
 (\Lambda^2F^{\mathsf t})(\operatorname{im}b_T^*)\subset K_S
 \]
 
-と必要十分に同値である。これはSchouten括弧の(1,2)と(2,1)の二直和成分をそれぞれ零とする条件で、支持自体がLieであるという仮定を用いない。特にrank(b_S)+rank(ω_T)≤r(r−1)/2、および左右交換した不等式が必要である。r=4,5,6ではこの相互条件と各支持の幾何を組み合わせ、r=7ではCartan三形式と双線型形式による正常化から全Jacobiを解いて全帰属を得る。r=8の非零スペクトル三次式について、この条件を満たす全可逆Fの帰属が残る。
+と必要十分に同値である。これはSchouten括弧の(1,2)と(2,1)の二直和成分をそれぞれ零とする条件で、支持自体がLieであるという仮定を用いない。特にrank(b_S)+rank(ω_T)≤r(r−1)/2、および左右交換した不等式が必要である。r=4,5,6ではこの相互条件と各支持の幾何を組み合わせ、r=7ではCartan三形式と双線型形式による正常化から全Jacobiを解いて全帰属を得る。r=8では可逆な片側Jacobi解の二成分と反対側条件の剛性から全帰属を得る。これらは全Poisson既知成分への全閉点帰属であり、固定P0の全成分構造とは区別する。
 
 高次元支持には追加の制約がある。[S,S]を括弧の線型包とすると、dim S≥7では[S,S]=sl3である。跡形式の直交元Zが非零ならSはΩ_Z(X,Y)=tr(Z[X,Y])に関して等方的となるが、非零Zの中心化次元は2または4なので等方次元は高々6となるためである。dim S=6で括弧像が不足する場合、Zはdiag(1,1,−2)またはE01へ共役・尺度変換でき、Sはその四次元中心化代数を含み、商は四次元symplectic空間のLagrangian二平面となる。これは固定Zに対して必要十分である（prop:product-puremixed-large-support-bracket）。
 
@@ -121,7 +123,7 @@ Lie側の導来次元二という条件で残る実際の埋込みは次の四�
 
 ## 純混合階数五の全支持と全帰属
 
-**A=B=0、mixed5の全Poisson構造は少なくとも一方にBorel支持を持ち、全てMに属する。** 任意の左右五平面から始め、支持のLie性や一般Poisson階数を仮定しない。統括は [混合階数五の構造と全帰属](../papers/sections/product_puremixed_rankfive_structure.tex) の `thm:product-puremixed-rankfive-membership` である。mixed4の結果と合わせ、純混合mixed≤5の全閉点は処理済みとなる。全Poisson概型の106成分、固定P0の四成分という既知下界は増やさない。
+**A=B=0、mixed5の全Poisson構造は少なくとも一方にBorel支持を持ち、全てMに属する。** 任意の左右五平面から始め、支持のLie性や一般Poisson階数を仮定しない。統括は [混合階数五の構造と全帰属](../papers/sections/product_puremixed_rankfive_structure.tex) の `thm:product-puremixed-rankfive-membership` である。mixed4の結果と合わせ、純混合mixed≤5の全閉点は処理済みとなる。この帰属は全Poisson概型の106成分という既知下界を増やさない。
 
 構造還元では、任意五平面について外積階数k≥5、括弧像次元q≥3を証明する。外積の下界では、k≤4を仮定すると外積核の射影化とGr(2,S)の交わりが二次元以上となる。共線二平面の中心pを用いた入射集合から、Sがどのh_pも含まなければ、商sl3/Sへの写像α↦(pα)_0が全pで階数一以下となる。この線型行列空間の共通像型・共通核型は、それぞれ商の次元三、Sの次元五に反する。従ってあるh_pを含むが、その二つの補方向との外積は、独立な二次式F,Gの一次式倍FH0(O(1))+GH0(O(1))を張り、その次元が五以上となる。有限標本の外積階数を一般化する議論ではない。
 
@@ -168,13 +170,13 @@ Borel正常化と全帰属は一般支持の還元より先に独立に成立し
 
 mixed7の支持を跡形式でS=Z⊥と書くと、**Z²≠0** が必要である（cor:product-puremixed-seven-not-minimal）。最小冪零ZではSが最大放物六平面を含み、括弧像の差が8−5=3となるためである。既知のM内のmixed7例は左右ともZ³=−Iとなる代表を持ち、この障害では除かれない。
 
-mixed6の両側全括弧像型は次節で排除され、全mixed6が最大放物支持を持つ場合へ還元される。mixed7の直交元は[Cartan三形式による一型還元](#rank-seven)でさらに絞られる。mixed8でも既知の成分・例から全層の尽性は導かず、全支持の条件を保持する。証明は[純混合の大支持](../papers/sections/product_puremixed_large_support.tex)、全十型・八五平面・冪零中心化群の普遍恒等式・既知mixed7例の再現は `check_product_puremixed_large_support.py`。この障害の文献上の新規性は未確認である。
+mixed6の両側全括弧像型は次節で排除され、全mixed6が最大放物支持を持つ場合へ還元される。mixed7の直交元は[Cartan三形式による一型還元](#rank-seven)でさらに絞られる。mixed8の全帰属には、後述のCartan三形式の開軌道と両側Jacobiを用いる。既知例だけから尽性を推測していない。証明は[純混合の大支持](../papers/sections/product_puremixed_large_support.tex)、全十型・八五平面・冪零中心化群の普遍恒等式・既知mixed7例の再現は `check_product_puremixed_large_support.py`。この障害の文献上の新規性は未確認である。
 
 <a id="rank-six"></a>
 
 ## 純混合階数六の全支持と全帰属
 
-**A=B=0、mixed6の全Poisson閉点では、少なくとも一方の支持が最大放物部分代数となり、全てMに属する。** 統括は[跡直交pencilと退化曲線](../papers/sections/product_puremixed_ranksix_geometry.tex)の `thm:product-puremixed-ranksix-membership`。支持のLie性や一般Poisson階数に追加仮定を置かず、既存の最大放物支持の全48係数解と帰属を使う。これによりmixed≤6の全閉点が処理済みとなる。全Poisson概型の106成分、固定P0の四成分という下界は不変である。
+**A=B=0、mixed6の全Poisson閉点では、少なくとも一方の支持が最大放物部分代数となり、全てMに属する。** 統括は[跡直交pencilと退化曲線](../papers/sections/product_puremixed_ranksix_geometry.tex)の `thm:product-puremixed-ranksix-membership`。支持のLie性や一般Poisson階数に追加仮定を置かず、既存の最大放物支持の全48係数解と帰属を使う。これによりmixed≤6の全閉点が処理済みとなる。この帰属は全Poisson概型に新しい成分を追加する主張ではない。
 
 各六次元実支持は、既証の不足括弧像の分類により最大放物型またはq=8である。両側q=8を仮定すると相互条件からk≤7となる。Sの跡直交二平面D=〈P,Q〉に対し、外積核とGr(2,S)の交わりから共線二平面の族が一次元以上となる。Sがh_pを含まなければ、退化集合rank(Pp,Qp)≤1が曲線を含む。その二次minorsの最大公約因子により、共通余核型、Dが最小冪零元を含む型、ある二平面上でP,Qが共通像直線を持つ型に尽くされる。
 
@@ -204,7 +206,7 @@ mixed6の両側全括弧像型は次節で排除され、全mixed6が最大放�
 
 直線型核束は既知のMの滑らかな点π_M*を含む。点型核束の代表Π_ptには、Π_pt+tΔという実Poisson一次族があり、t=1で正確にπ_M*+π_M1へ入る。端点の全Jacobi／M実族の微分が65／19で相補的なので唯一の通過成分がMであり、既約一次族の全体、続いて既約核束の全体がMへ帰属する。Π_pt自身もJ65で、帰属を証明した後に滑らかさを得る。単なる端点の所属と閉性だけではこの結論は出ない。
 
-再現は `check_product_puremixed_parabolic.py`。全48係数同値、全4正常核、rank落ちのイデアル、普遍Jacobi、既存族との等号、65／19の証明書を含む。各正常形の全係数と零枝は原稿に置く。この既存結果と前節の一般支持の還元を合わせ、全mixed6を帰属する。mixed7の全帰属は次節で扱う。mixed8の非零スペクトル三次式とP0全体の尽性は未完である。
+再現は `check_product_puremixed_parabolic.py`。全48係数同値、全4正常核、rank落ちのイデアル、普遍Jacobi、既存族との等号、65／19の証明書を含む。各正常形の全係数と零枝は原稿に置く。この既存結果と前節の一般支持の還元を合わせ、全mixed6を帰属する。mixed7・mixed8の全帰属は後続節で扱う。固定P0の成分とその局所構造は別に検討する。
 
 <a id="rank-seven"></a>
 
@@ -268,7 +270,7 @@ F_R(\xi)=h\xi_0^2\xi_1-x\xi_0\xi_1^2-h\xi_0\xi_2^2
           +y\xi_1^3-z\xi_1^2\xi_2.
 \]
 
-全パラメーターと全アフィン点で乗法・跡・この式の一致を検算している。mixed7は前節で全帰属した。残るのはmixed8の非零三次式の全層とP0全体の成分尽性であり、特異三次式も含めて保持する。
+全パラメーターと全アフィン点で乗法・跡・この式の一致を検算している。mixed7は前節で全帰属し、mixed8も次節のCartan開軌道によって全帰属する。スペクトル三次式はMの幾何や局所構造の解析に再利用できるが、その全型別分類を全帰属の前提にはしない。
 
 ### 片側Jacobiだけでは不足する具体例
 
@@ -282,3 +284,42 @@ R'{}^\dagger(E_{02})=\operatorname{diag}(1,1,-2)/3,
 の交換子はE12≠0である。E01,E02∈n_e0なので反対側Jacobiは成立しない。従って三次代数束の分類をそのまま全Poisson分類と同一視できない。
 
 再現は `check_product_puremixed_spectral_cubic.py --certificates`。四係数の普遍乗法、Mの普遍三次式、Casimir二型の写像の同定、同表現pencilの全Jacobi、固定pure零の45次minor50 mod101、片側だけ成立する上の反例を含む。零三次式の任意支持への分類は原稿の旗多様体の証明に依存し、有限標本計算の一般化ではない。
+
+
+<a id="rank-eight"></a>
+
+## 混合階数八の全帰属と純混合全体の閉点帰属
+
+**mixed8の純混合Poissonテンソルは全てM∪P0_8に属する。** Mに属さない点は、左右の射影共役と非零尺度を除いて双対Casimir点だけである。証明は[開Cartan軌道と全mixed8帰属](../papers/sections/product_puremixed_rankeight_cartan.tex)の `thm:product-puremixed-rankeight-membership`。スペクトル三次式の滑らかさ・非零性には仮定を置かない。
+
+可逆作用素Rでは、片側JacobiとR*φ∈Wが同値となる。Cartan三形式の安定化群はμ3×Aut(sl3)で、そのGL8軌道は56次元の開集合である。軌道写像を11次元線型空間Wへ制限すると、可逆な片側Jacobi解Hは滑らかで19次元となる。安定化群の六連結成分のうち三つずつが連結な尺度作用によって結ばれるので、Hの既約成分は高々二つである。実際にはMの可逆部分と、その値の三次行列を転置した族の二成分で尽くされる。IdはMに入るが、転置作用素は固定pure零の接次元9を持つ双対CasimirなのでMには入らず、二成分は相異なる。
+
+第二成分に反対側Jacobiを課すと、跡転置F=R†についてbΛ²Fが括弧写像bの核を殺す。この核は、共通像と共通核の二つの冪零二平面族から来る10+10次元の直和である。従って[FX,FY]=B[X,Y]となり、Cartan三形式の交代性からC=B†Fは[CX,Y]=[X,CY]を満たす。sl3のこのquasicentroidは尺度だけなので、FとRはLie自己同型の尺度倍となる。同表現型はM、双対型はP0_8へ帰属する。行列自体の転置と跡転置を区別することがこの段階で必要である。
+
+再現は `check_product_puremixed_rankeight_cartan.py --certificates`。無限小安定化群の56×64行列は階数56・minor95 mod101、括弧核の28×20行列は階数20・minor8、quasicentroidの288×64行列は階数63・minor43である。双対Casimirの固定pure零接次元9も再現する。安定化群はLêの既知定理と比較し、このsl3の場合は無限小計算とnormalizer・Schurの補題から自証している。二成分の上界と全帰属は本文の幾何・線型代数の証明であり、有限標本の外挿ではない。
+
+`cor:product-puremixed-all-membership` は一般Poisson階数二以下の既証分類、混合階数二のCartan帰属、混合階数三・一般Poisson階数四の帰属、mixed4〜8の各定理を合わせる。これで全purezeroの閉点が全Poisson概型の既知成分へ入る。固定P0の四成分での被覆はこの系からは従わず、実際に次の族が反例を与える。
+
+<a id="fixed-pure-components"></a>
+
+## 固定P0の正確な五成分とD0に沿う非被約構造
+
+共線三空間h_pと可換冪零二平面n_pを用い、D0=⋃_(p,q) h_p⊗h_q、N_x^0=⋃_p n_p⊗sl3、N_y^0をその因子交換とする。D0は閉既約13次元族で、一般混合階数は三、一般Poisson階数は二である。N_x^0、N_y^0は閉既約18次元族で、混合階数は高々二である。一般Poisson階数二と四の分類を合わせると、固定P0内ではこれら三族と四つの既知成分による七つの閉既約族の被覆が得られる。後述のN_x^0,N_y^0⊂Mにより、五成分で尽くされる。
+
+D0の一般点は既知四成分のいずれにも入らない。標準h_pの基底をH=diag(2,−1,−1),E01,E02とし、係数行列C=I3を取る。この点はD0のG×C*稠密軌道上にあり、固定pure零Jacobi微分の階数47、接次元17を持つため19次元Mには入らない。mixed3なのでmixed≤2という閉条件を持つP0_2にも入らない。P0_4の一般支持の導来像は共通核を二次元持つが、D0の支持h_pの導来像〈E01,E02〉の共通核は一次元である。この条件は全括弧を縦積みした行列のrank≤1という多項式閉条件なので、P0_4の境界でも破れない。最後にD0の稠密軌道は13次元であり、9次元P0_8には含まれない。
+
+N_x^0のM帰属には、Mの点(h,x,y,z)=(1,2,3,4)を第一因子の行列g=[[1,1,1],[1,2,3],[1,3,6]]で共役した後、E01,E02成分へ射影する。これは全体尺度tとdiag(t⁻¹,1,1)の共役を組み合わせた一径数極限として得られるので、その像qはMに属する。この点の固定pure零Jacobi微分は階数45、45次minorは45 mod101であり、P0はqで19次元の滑らかな概型となる。通過成分Mの一意性とN_x^0の既約性からN_x^0全体がMへ入り、因子交換不変性でN_y^0もMに入る。有限jetの消失から帰属を推測する必要はない。
+
+これにより固定P0の既約成分は正確に次の五つである。
+
+| 成分 | 次元 | 一般混合階数 | 一般Poisson階数 | 固定P0の一般局所状態 |
+|---|---:|---:|---:|---|
+| M | 19 | 8 | 4 | 滑らか |
+| P0_2 | 16 | 2 | 4 | 滑らか |
+| P0_4 | 16 | 4 | 4 | 滑らか |
+| D0 | 13 | 3 | 2 | 非被約、接次元17・横断接次元4 |
+| P0_8 | 9 | 8 | 4 | 滑らか |
+
+D0の一般点は他四成分の外にあり、D0の稠密開軌道は13次元で滑らかである。それにもかかわらずP0の接次元は17なので、D0に沿う一般非被約性が従う。これは横断Artin環の長さ・生成関係・冪零次数を決定するものではない。五成分の全交叉と特殊点の局所環も未決である。
+
+証明は[固定pure零の五成分](../papers/sections/product_puremixed_five_components.tex)の `thm:product-puremixed-five-components`、再現は `check_product_puremixed_five_components.py`。全Poisson概型の認定成分数106を増やす結果ではなく、その閉部分概型P0の正確な成分分類である。

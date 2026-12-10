@@ -1,0 +1,270 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.63. 固定純混合Poisson概型の五成分尽性と放射成分の一般非被約性。
+\subsection{固定純混合Poisson概型の五成分}
+\label{sec:product-puremixed-five-components}
+
+高混合階数の帰属を、一般Poisson階数二の全分類と組み合わせる。
+全Poisson概型の既知成分への帰属だけでは、純粋成分を零に固定した
+$\mathcal P_0$ の成分帰属は決まらない。
+この違いを担うのが、両支持が放射三空間となる十三次元の成分である。
+以下では
+\[
+ G=\operatorname{PGL}_3\times\operatorname{PGL}_3,\qquad
+ \mathfrak h_p=\{(p\alpha)_0:\alpha\in(\CC^3)^*\},\qquad
+ \mathfrak n_p=\{p\alpha:\alpha(p)=0\}
+\]
+と書く。添字 $0$ は跡零部分を表す。
+$\mathfrak h_p$ は三次元、$\mathfrak n_p$ は二次元である。
+次の三つの族は、固定純混合空間の中で考える。
+\begin{equation}\label{eq:product-puremixed-three-lowrank-families}
+ \begin{split}
+ \mathcal D_0&=\bigcup_{p,q\in\PP^2}\mathfrak h_p\otimes\mathfrak h_q,\\
+ \mathcal N_x^0&=\bigcup_{p\in\PP^2}\mathfrak n_p\otimes\mathfrak g,\\
+ \mathcal N_y^0&=\bigcup_{q\in\PP^2}\mathfrak g\otimes\mathfrak n_q.
+ \end{split}
+\end{equation}
+
+\begin{proposition}[三つの閉既約族と放射族の開軌道]
+\label{prop:product-puremixed-double-radial-family}
+$\mathcal D_0,\mathcal N_x^0,\mathcal N_y^0$ は $\mathcal P_0$ の閉既約部分多様体で、
+次元は順に十三、十八、十八である。
+$\mathcal D_0$ の一般混合階数は三、他の二族の一般混合階数は二であり、
+いずれの族も非零元の一般Poisson階数は二である。
+
+$H=\operatorname{diag}(2,-1,-1)$ と置くと、
+\begin{equation}\label{eq:product-puremixed-radial-point}
+ q_D=H\otimes H+E_{01}\otimes E_{01}+E_{02}\otimes E_{02}
+\end{equation}
+の $G\times\CC^*$ 軌道は $\mathcal D_0$ の稠密開部分である。
+\end{proposition}
+\begin{proof}
+点 $[x]\in\PP^2$ における $(p\alpha)_0$ の誘導場は
+$\alpha(x)(p\bmod x)$ であるから、$\mathfrak h_p$ の場は全て点ごとに共線である。
+従って $\omega_{\mathfrak h_p}=0$ であり、両側にこの条件がある
+$\mathfrak h_p\otimes\mathfrak h_q$ の全九係数でJacobi条件は自動的に成立する。
+$\mathfrak n_p$ はさらに可換なので、
+$\mathfrak n_p\otimes\mathfrak g$ と左右交換した族でも両側Jacobi条件が成立する。
+これらを各点の接空間に評価した $2\times2$ の混合行列は階数高々一である。
+非零の大域双ベクトルは一般点で零でないため、一般Poisson階数は二となる。
+
+$\mathfrak h_p$ は自明な $\mathfrak g$ 束の階数三部分束をなし、
+$\mathfrak n_p$ はその階数二部分束をなす。
+従って $\mathcal D_0$ は $\PP^2\times\PP^2$ 上の階数九ベクトル束の全空間から、
+$\mathcal N_x^0$ は $\PP^2$ 上の階数十六ベクトル束の全空間から得られる像である。
+どちらも射影的な基底とアフィン純混合空間の積の閉入射多様体として記述でき、
+後者への射影は固有なので像は閉である。
+全空間は既約であるため像も既約となる。
+混合階数三の点では左右支持がそれぞれ $\mathfrak h_p,\mathfrak h_q$ そのものであり、
+導来像 $[\mathfrak h_p,\mathfrak h_p]=\mathfrak n_p$ の共通像から $p$ が一意に復元される。
+従ってこの開部分のファイバーは一点で、$\dim\mathcal D_0=4+9=13$ である。
+同様に混合階数二の点では支持 $\mathfrak n_p$ から $p$ を復元できるので、
+$\dim\mathcal N_x^0=2+16=18$ を得る。
+$\mathcal N_y^0$ は左右交換で同じ結論となる。
+
+開軌道も明示できる。$p=e_0$ とし、$\mathfrak h_p$ の基底を
+$(H/3,E_{01},E_{02})$ と取ると、$p$ の射影安定化群が誘導する行列は正確に
+\[
+ \begin{pmatrix}1&0\\u&B\end{pmatrix},
+ \qquad u\in\CC^2,\quad B\in\operatorname{GL}_2
+\]
+である。
+左右係数行列 $C$ の $(0,0)$ 成分 $c$ と $\det C$ が非零なら、
+左右の $u$ で第一行・列の非対角成分を消し、二次行列 $B$ でSchur補行列を単位行列に移せる。
+従って $C$ は $\operatorname{diag}(c,I_2)$ に移る。
+さらに全体の非零尺度と左右の二次行列作用により、任意の非零 $c$ を持つこの表示は
+式\eqref{eq:product-puremixed-radial-point}と同じ軌道に入る。
+これは $\mathcal D_0$ の稠密開条件であり、主張を得る。
+\end{proof}
+
+\begin{lemma}[アフィン直和成分の括弧共通核という閉条件]
+\label{lem:product-puremixed-derived-common-kernel}
+$\pi\in\mathcal P^0_4$ の左右支持を $S,T$ とすると、
+その混合階数にかかわらず
+\begin{equation}\label{eq:product-puremixed-derived-common-kernel}
+ \dim\bigcap_{A\in[S,S]}\ker A\ge2,\qquad
+ \dim\bigcap_{B\in[T,T]}\ker B\ge2
+\end{equation}
+が成立する。
+一方、$\mathcal D_0$ の混合階数三の点では、両共通核の次元は一である。
+\end{lemma}
+\begin{proof}
+第二因子の $\mathfrak g^*$ の基底 $\eta_0,\ldots,\eta_7$ を固定し、
+$X_i=(\operatorname{id}\otimes\eta_i)(\pi)$ と置く。
+二十八個の三次行列 $[X_i,X_j]$ を縦に並べた $84\times3$ 行列の核は、
+$[S,S]$ の共通核である。
+この行列の成分は $\pi$ の係数の二次式であり、
+式\eqref{eq:product-puremixed-derived-common-kernel}の第一条件はこの行列の階数が一以下という閉条件になる。
+基底の変更は括弧の線型包を変えず、射影共役は共通核を移すだけなので、条件は $G$ 不変である。
+第二条件も同様である。
+
+定理\ref{thm:product-puremixed-affine-support}のアフィン直和支持は
+\[
+ \mathfrak d=\mathfrak t+\langle E_{02},E_{12}\rangle
+\]
+に共役である。その導来像は $\langle E_{02},E_{12}\rangle$ で、
+二平面 $\langle e_0,e_1\rangle$ を零にする。
+従って同定理の全八係数族とその群掃引は、両方の閉条件を満たす。
+$\mathcal P^0_4$ はこの掃引の閉包なので、階数が落ちる境界も含めて条件が成立する。
+
+他方、$[\mathfrak h_{e_0},\mathfrak h_{e_0}]=\langle E_{01},E_{02}\rangle$ の共通核は
+$\CC e_0$ である。
+混合階数三の放射族では支持が $\mathfrak h_p,\mathfrak h_q$ と等しいので、最後の主張が従う。
+\end{proof}
+
+\begin{proposition}[冪零共線支持族のモノポール帰属]
+\label{prop:product-puremixed-nilplane-monopole}
+$\mathcal N_x^0\cup\mathcal N_y^0\subset\mathcal M$ である。
+\end{proposition}
+\begin{proof}
+$\mathcal M$ の既存四次元線型族から
+\[
+ q_0=\pi_{M_*}+2\pi_{M_0}+3\pi_{M_1}+4\pi_{M_2},\qquad
+ g=\begin{pmatrix}1&1&1\\1&2&3\\1&3&6\end{pmatrix},\quad\det g=1
+\]
+を取り、第一因子だけで $g$ による共役を施す。
+続いて第一因子に $\operatorname{diag}(t^{-1},1,1)$ の共役を施し、テンソル全体を $t$ 倍する。
+この作用の第一因子の重みは $E_{01},E_{02}$ 上で零、対角部分と $E_{12},E_{21}$ 上で一、
+$E_{10},E_{20}$ 上で二である。
+従って $t=0$ まで正則な多項式経路となり、その極限は
+\begin{equation}\label{eq:product-puremixed-nilplane-monopole-point}
+ \begin{gathered}
+ q_N=E_{01}\otimes A+E_{02}\otimes B,\\
+ A=\frac13\begin{pmatrix}32&6&6\\-63&-55&-36\\15&15&23\end{pmatrix},\qquad
+ B=\frac13\begin{pmatrix}-13&-3&-3\\24&23&15\\-9&-9&-10\end{pmatrix}
+ \end{gathered}
+\end{equation}
+である。
+元の族、射影共役、非零尺度が全て $\mathcal M$ に属するので、閉性から $q_N\in\mathcal M$ となる。
+
+この点の純混合Jacobi微分 $J_0(q_N)$ は $160\times64$ 行列であり、
+\begin{equation}\label{eq:product-puremixed-nilplane-monopole-certificate}
+ \operatorname{rank}_{\mathbb Q}J_0(q_N)=45
+\end{equation}
+となる。四十五次小行列式の一つは $45\bmod101$ で非零である。
+従って $\dim T_{q_N}\mathcal P_0=19$ である。
+$q_N$ を通る既知の $\mathcal M$ も十九次元だから、局所次元と接空間次元は一致し、
+$\mathcal P_0$ は $q_N$ で正則である。その唯一の通過成分は $\mathcal M$ である。
+閉既約な $\mathcal N_x^0$ は $q_N$ を含むので、その非空開部分が $\mathcal M$ に入り、
+稠密性と閉性から $\mathcal N_x^0\subset\mathcal M$ を得る。
+定理\ref{thm:product-puremixed-parabolic-membership}で証明した
+$\mathcal M$ の因子交換不変性により、$\mathcal N_y^0$ の包含も従う。
+\end{proof}
+
+\begin{theorem}[固定純混合Poisson概型の五成分尽性]
+\label{thm:product-puremixed-five-components}
+$\mathbb P^2\times\mathbb P^2$ の純粋成分をともに零に固定したPoisson概型
+$\mathcal P_0$ は、正確に五つの既約成分
+\begin{equation}\label{eq:product-puremixed-five-components}
+ \mathcal P^0_2,\quad\mathcal P^0_4,\quad\mathcal P^0_8,\quad
+ \mathcal M,\quad\mathcal D_0
+\end{equation}
+を持つ。各成分の被約構造の次元、一般混合階数、および一般点での
+$\mathcal P_0$ の接空間次元は次表のとおりである。
+\[
+ \begin{array}{c|c|c|c}
+ \text{成分}&\text{次元}&\text{一般混合階数}&\text{一般接空間次元}\\\hline
+ \mathcal P^0_2&16&2&16\\
+ \mathcal P^0_4&16&4&16\\
+ \mathcal P^0_8&9&8&9\\
+ \mathcal M&19&8&19\\
+ \mathcal D_0&13&3&17
+ \end{array}
+\]
+特に $\mathcal D_0$ に沿って $\mathcal P_0$ は一般に非被約であり、
+その稠密開軌道上の横断接空間は四次元である。
+\end{theorem}
+\begin{proof}[閉点の被覆]
+まず一般Poisson階数四の純混合テンソルを考える。
+混合階数二の場合は両支持が可換であり、
+系\ref{cor:product-puremixed-lowrank-components}と
+補題\ref{lem:product-abelian-cartan-limit}から $\mathcal P^0_2$ に属する。
+混合階数三の場合は、固定純混合概型における包含を述べた
+定理\ref{thm:product-puremixed-three-components}の第一項とその証明により
+$\mathcal P^0_4$ に属する。
+混合階数四、五、六、七、八の場合は、それぞれ
+定理\ref{thm:product-puremixed-rankfour-membership}、
+\ref{thm:product-puremixed-rankfive-membership}、
+\ref{thm:product-puremixed-ranksix-membership}、
+\ref{thm:product-puremixed-rankseven-membership}、
+\ref{thm:product-puremixed-rankeight-membership}により、既知の四成分に帰属する。
+
+残る一般Poisson階数二について、
+補題\ref{lem:product-pointwise-rankone}と
+命題\ref{prop:product-puremixed-ranktwo}の証明を固定純混合空間内で適用する。
+混合階数一の点は正則半単純場の積で近似でき、$\mathcal P^0_2$ に属する。
+同補題の第三型は定理\ref{thm:product-ranktwo-highmixed}の証明により
+同表現Casimir型となり、系\ref{cor:product-puremixed-same-pencil-monopole}から $\mathcal M$ に属する。
+残る場合は因子交換と射影座標変更の後、
+\[
+ R=\partial_a\otimes(-ah+bV+W)
+\]
+と書ける。Jacobi条件は $h\wedge V=h\wedge W=0$ である。
+$h=0$ なら第一支持は可換共線二平面 $\mathfrak n_p$ に入り、
+$R\in\mathcal N_x^0$ である。
+$h\ne0$ なら第二支持の全ての場が点ごとに共線であり、
+その次元が一なら混合階数一の場合に戻り、二以上なら一つの $\mathfrak h_q$ に含まれる。
+第一支持も放射三空間に含まれるので $R\in\mathcal D_0$ である。
+左右を交換した場合は $\mathcal N_y^0$ を得る。
+従って閉点の段階で七つの閉族
+\[
+ \mathcal P^0_2\cup\mathcal P^0_4\cup\mathcal P^0_8\cup\mathcal M
+ \cup\mathcal D_0\cup\mathcal N_x^0\cup\mathcal N_y^0
+\]
+が全体を覆い、前命題の二つの包含で
+式\eqref{eq:product-puremixed-five-components}の五閉族だけへ縮約できる。
+零テンソルもこれらに含まれる。
+\end{proof}
+\begin{proof}[五成分の相異性と放射成分の一般非被約性]
+最初の四つは既に相異なる既約成分として認定されている
+（命題\ref{prop:product-puremixed-monopole-component}）。
+新しい閉既約族 $\mathcal D_0$ がどの一つにも含まれないことを示す。
+その稠密開軌道の代表 $q_D$ は混合階数三なので、混合階数二以下の閉集合に含まれる
+$\mathcal P^0_2$ には入らない。
+補題\ref{lem:product-puremixed-derived-common-kernel}により $q_D\notin\mathcal P^0_4$ である。
+さらに厳密な有理係数計算で
+\begin{equation}\label{eq:product-puremixed-radial-certificates}
+ \operatorname{rank}J_0(q_D)=47,\qquad
+ \dim T_{q_D}\mathcal P_0=17,\qquad
+ \dim(G\times\CC^*)q_D=13
+\end{equation}
+を得る。Jacobi行列の四十七次小行列式は $90\bmod101$、
+群作用と尺度の実微分の十三次小行列式は $88\bmod101$ で非零である。
+十九次元の既約成分 $\mathcal M$ が $q_D$ を含むなら、局所次元は少なくとも十九となり
+接空間次元十七に反する。従って $q_D\notin\mathcal M$ である。
+最後に、もし $q_D\in\mathcal P^0_8$ なら、同成分の $G\times\CC^*$ 不変性により
+$\mathcal D_0=\overline{(G\times\CC^*)q_D}\subset\mathcal P^0_8$ となる。
+これは $13=\dim\mathcal D_0>9=\dim\mathcal P^0_8$ に反する。
+
+このように $\mathcal D_0$ の開軌道は既知四成分の和の外にある。
+五つの閉既約族で全体が覆われることから、$\mathcal D_0$ 自身が第五の既約成分であり、
+他の成分はない。
+この包含排除は開軌道についての主張であり、零テンソルなど
+$\mathcal D_0$ の境界が既知成分と交わることは妨げない。
+
+開軌道は滑らかな十三次元多様体であり、その各点での被約な台は $\mathcal D_0$ だけである。
+一方、$G\times\CC^*$ は $\mathcal P_0$ の概型自己同型として作用するので、
+式\eqref{eq:product-puremixed-radial-certificates}の接空間次元十七は開軌道全体で一定である。
+もし $\mathcal P_0$ が $\mathcal D_0$ に沿って一般に被約なら、
+この軌道と交わる被約開集合が存在し、そこでは滑らかな台と一致して接空間次元も十三となる。
+矛盾するので一般非被約である。
+包含 $T_{q_D}\mathcal D_0\subset T_{q_D}\mathcal P_0$ の商の次元は $17-13=4$ である。
+他の四成分の一般接空間次元は既存の滑らかな点の証明書による。
+\end{proof}
+
+\begin{remark}[全Poisson成分との関係と検証範囲]
+\label{rem:product-puremixed-five-components-verification}
+命題\ref{prop:product-puremixed-ranktwo}により $\mathcal D_0\subset\mathcal R_\triangle$ である。
+従って第五成分の認定は固定純混合概型 $\mathcal P_0$ に関するものであり、
+全Poisson概型の既約成分を一つ増やす主張ではない。
+また、上の五成分表示は被約な台の完全分類である。
+$\mathcal D_0$ に沿う一般非被約性と横断接空間四次元は証明したが、
+横断局所環の乗法、長さ、冪零次数は決定していない。
+
+\nolinkurl{check_product_puremixed_five_components.py} は、
+放射族の全九係数に対するJacobi恒等式、括弧共通核の二つの次元、
+$q_D$ の混合階数・群軌道実微分・純混合Jacobi微分、
+さらに $q_0$ の明示共役と一径数極限、$q_N$ の全係数およびJacobi微分階数を再生成する。
+\texttt{--certificates} を付けると各小行列式の行・列番号を出力する。
+全閉点の被覆、閉入射族の次元と既約性、閉条件による境界排除、一般非被約性は本文の証明による。
+形式証明器による検証は行っていない。
+\end{remark}
