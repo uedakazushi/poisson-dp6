@@ -1,4 +1,4 @@
-% 2026-12-10 / v0.64. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-10 / v0.65. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月10日 \quad v0.64（研究草稿）}
+\date{2026年12月10日 \quad v0.65（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -89,7 +89,8 @@ Poisson境界、正則冪零元を含む束、三つの二次元平方零束、�
 混合階数八では開Cartan軌道の逆像が持つ二成分と括弧核の剛性を用い、
 全構造をモノポール成分または双対Casimir成分へ帰属させる。
 さらに、純混合部分概型の被約既約成分を、次元 $19,16,16,13,9$ の正確な五成分と分類する。
-十三次元成分は両側共線支持を持ち、その一般接空間は十七次元であるため一般非被約となる。
+十三次元成分は両側共線支持を持ち、その一般横断環はHilbert関数 $(1,4,1)$、
+長さ六のGorenstein環であり、完全交叉ではない。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ
 零、相異なる共点三直線、三重直線の三型に限られる。
 共点三直線では共点の可換冪零対に正則元を含む場合を排除し、
@@ -375,7 +376,12 @@ $\mathfrak{sl}_3$ のquasicentroidから双対Casimir型だけが残る
 $\mathcal D_0$ の一般混合階数は三、一般Poisson階数は二である。
 その十三次元の滑らかな開軌道上で $\mathcal P_0$ の接空間は十七次元となるため、
 $\mathcal P_0$ は $\mathcal D_0$ に沿って一般非被約で、横断接空間は四次元である。
-一般横断環の長さ・具体的表示と全成分交叉は未決である。
+その一般完備局所環は
+$\CC[[t_1,\ldots,t_{13}]]\widehat\otimes A_6$ であり、
+$A_6$ は四変数・九二次関係のHilbert関数 $(1,4,1)$、
+長さ六のGorenstein環となる
+（定理\ref{thm:product-puremixed-radial-local-ring}）。
+全成分交叉と開軌道外の局所構造は未決である。
 固定層の五成分を全Poisson概型の成分数へ加算しない。
 
 局所構造については、通常交叉と二次の接触に加え、$\omega_0$ の全通過三成分と
@@ -714,8 +720,8 @@ $R=L=0$ だけでは三境界Poissonとは限らず、$U=0$ を追加しては�
 混合階数八も開Cartan軌道と反対側Jacobiの剛性から
 $\mathcal M\cup\mathcal P^0_8$ へ全帰属する。
 固定 $\mathcal P_0$ の両側共線十三次元成分 $\mathcal D_0$ は一般非被約であり、
-一般横断接空間は四次元である。
-この成分に沿う一般横断Artin環の長さと方程式、および五成分の全交叉を決定せよ。
+一般横断環はHilbert関数 $(1,4,1)$ の長さ六Gorenstein環と確定した。
+五成分の全交叉と、$\mathcal D_0$ の開軌道外における局所構造を決定せよ。
 $\mathcal P_0$ の成分数と全Poisson概型の成分数は同一視しない。
 \end{question}
 

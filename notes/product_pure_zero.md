@@ -1,6 +1,6 @@
 # 四次元積：純混合部分概型と一般支持
 
-2026-12-10 / v0.63。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
+2026-12-10 / v0.65。固定pure零の部分概型P0を、全Poisson概型の成分数と分けて扱う。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -8,9 +8,9 @@
 
 **両pureが零である全Poisson閉点は、全Poisson概型の既知成分へ帰属した。** 統括は `cor:product-puremixed-all-membership`。[全mixed4](#rank-four)はP0_4∪M、[全mixed5](#rank-five)・[全mixed6](#rank-six)・[全mixed7](#rank-seven)はMへ、[全mixed8](#rank-eight)はM∪P0_8へ入る。一般Poisson階数二以下とmixed≤3の既証分類を合わせて、混合階数・一般Poisson階数を制限しない全閉点を覆う。全Poisson概型の認定成分数106という下界は増やしていない。
 
-**固定pure零部分概型P0の既約成分は正確に五つである。** M、P0_2、P0_4、[両側放射支持の族D0](#fixed-pure-components)、P0_8で尽くされる。D0は13次元、一般混合階数三・一般Poisson階数二で、P0はD0に沿って一般に非被約である。一般接空間は17次元、D0の軌道方向を除く接空間は四次元となる。残る四成分は一般に滑らかである。全Poisson成分への帰属と固定P0の五成分尽性には、それぞれ別の証明を用いる。
+**固定pure零部分概型P0の既約成分は正確に五つである。** M、P0_2、P0_4、[両側放射支持の族D0](#fixed-pure-components)、P0_8で尽くされる。D0は13次元、一般混合階数三・一般Poisson階数二で、その稠密開軌道に沿う全横断環はA6と確定した。Hilbert関数は(1,4,1)、長さ6、埋込み次元4で、Gorensteinかつ非完全交叉である。D0上での固定P0の一般接空間は17次元、残る四成分は一般に滑らかである。全Poisson成分への帰属、固定P0の五成分尽性、D0の全一般局所環には、それぞれの証明を用いる。
 
-全Poisson概型の次の主入力は[共点三直線・三重直線](product_line_boundaries.md#doubleline-next)である。本ノートではD0に沿う横断Artin環と五成分の交叉・局所構造を副課題として保持する。一方pure零のco-Higgs再記述、片側Jacobi、両pure零の全Poisson条件も区別する。
+全Poisson概型の次の主入力は[共点三直線・三重直線](product_line_boundaries.md#doubleline-next)である。本ノートでは固定P0の五成分の全交叉と、D0の軌道境界を含む特殊点の局所環を未決の副課題として保持する。一方pure零のco-Higgs再記述、片側Jacobi、両pure零の全Poisson条件も区別する。
 
 ## 三一次式の積または零の純粋成分を持つ階数四への着手
 
@@ -60,13 +60,13 @@ SS族の(α,β,γ,δ,ζ)=(2,3,7,11,17)では、全Jacobi階数66、接空間18�
 
 pure零・mixed≤3・一般rank4の被約局所閉層には、正確に二つの既約成分がある（cor:product-puremixed-lowrank-components）。Cartan⊗Cartanの掃引閉包のrank4開部は16次元、SS閉包のrank4開部は15次元。前者は左右Cartanの支持軌道6+6と可逆2×2係数4から次元を得る。全rank2支持のCartan変形と全rank3支持のSS変形で被覆し、混合rankの閉条件と次元で相互非包含を得る。全Poisson概型の成分数とは別の、指定局所閉層の成分分類である。
 
-## 純混合部分概型の四つの既知成分と固定pureの局所剛性
+## 固定P0の四つの一般に滑らかな成分と局所剛性
 
-P0=V(A,B)は全Poisson概型内の64混合変数の閉部分概型であり、混合階数・点ごとの階数を制限しない。既知の四成分としてM、P0_2=Cartan⊗Cartan掃引、P0_4=Π(λ,κ,μ,0,0,w)掃引、P0_8=双対CasimirのG×C*軌道閉包がある。後述の低階数障害から、これらだけではP0を尽くさない。四成分の次元は19,16,16,9、一般mixed8,2,4,8、各一般点でP0は滑らか・一般Poisson階数4である。Mの四次元線型族は両pure零なので、その全群掃引もP0に含まれ、全Poisson成分であることからP0の成分でもある。初期点π_M*においてJ0/D0は45/19、非零mod101小行列式82/95となる。この整理は全Poisson成分数を増やさない。証明は thm:product-puremixed-three-components、prop:product-puremixed-monopole-component。
+P0=V(A,B)は全Poisson概型内の64混合変数の閉部分概型であり、混合階数・点ごとの階数を制限しない。一般に滑らかな四成分はM、P0_2=Cartan⊗Cartan掃引、P0_4=Π(λ,κ,μ,0,0,w)掃引、P0_8=双対CasimirのG×C*軌道閉包であり、残るD0の構造は[末節](#fixed-pure-components)に記す。四成分の次元は19,16,16,9、一般mixed8,2,4,8、各一般点でP0は滑らか・一般Poisson階数4である。Mの四次元線型族は両pure零なので、その全群掃引もP0に含まれ、全Poisson成分であることからP0の成分でもある。初期点π_M*においてJ0/D0は45/19、非零mod101小行列式82/95となる。この整理は全Poisson成分数を増やさない。証明は thm:product-puremixed-three-components、prop:product-puremixed-monopole-component。
 
 全Jacobi微分の混合64列をJ0とし、pure零を保つ実族・群方向の混合64行をD0とする。Cartan点、F4のpure零点、SS点、Casimir点で、それぞれJ0/D0階数48/16,48/16,48/16,55/9、mod101小行列式59/37,64/42,35/71,100/97を厳密確認した。全てJ0D0=0であり、実族次元と全接空間次元の一致から部分概型内の成分性・滑らかさを得る。一般SS点でP0は滑らか16次元、全SS型とその退化であるmixed3・一般rank4全層がP0_4に入る。mixed3でも点ごとの一般階数2の場合までこの主張を広げない。
 
-双対CasimirではG軌道8次元、尺度を加えて9次元であり、pure零を保つ局所変形はこの開軌道で尽くされる。全Poisson接空間29次元や全概型での高次障害とは異なる結果である。P0全体の尽性、全境界、全PoissonのCasimir完備局所環は未完。証明は [純混合部分概型](../papers/sections/product_puremixed_components.tex)、再現は `check_product_puremixed_components.py --certificates`。
+双対CasimirではG軌道8次元、尺度を加えて9次元であり、pure零を保つ局所変形はこの開軌道で尽くされる。全Poisson接空間29次元や全概型での高次障害とは異なる結果である。固定P0の五成分尽性とD0の一般局所環は末節で確定しているが、固定P0の全境界・全交叉、および全84変数Poisson概型のCasimir完備局所環は未完である。証明は [純混合部分概型](../papers/sections/product_puremixed_components.tex)、再現は `check_product_puremixed_components.py --certificates`。
 
 固定した四次元射影支持については、左右の少なくとも一方が
 
@@ -100,7 +100,7 @@ Lie側の導来次元二という条件で残る実際の埋込みは次の四�
 
 共鳴型の正常族ではmixed4条件は(r,q)≠(0,0)であり、全像の閉包が既約となる。アフィン直和型への実Poisson変形でP0_4に入る一点を得た後、その点の純混合Jacobi微分の階数48とdim P0_4=16から通過成分の一意性を証明して全族を帰属させる。一点の所属と既約性だけを帰属の根拠にしない。
 
-再現は `check_product_puremixed_rankfour_structure.py`、`check_product_puremixed_resonant_support.py`、`check_product_puremixed_collinear_four.py`。有限正常形・全係数恒等式・小行列式の検算と、任意四平面への尽性・評価核の幾何の証明を区別する。固定P0全体の根基性、全成分数、全交叉の局所環はこの帰属定理の結論ではない。四次元Lie部分代数の行列分類は既知であり、本研究の支持構造還元・Poisson帰属の文献上の新規性は未確認である。
+再現は `check_product_puremixed_rankfour_structure.py`、`check_product_puremixed_resonant_support.py`、`check_product_puremixed_collinear_four.py`。有限正常形・全係数恒等式・小行列式の検算と、任意四平面への尽性・評価核の幾何の証明を区別する。この帰属定理単独は固定P0の成分数や局所環を決めない。正確な五成分とD0の一般局所環は末節の独立の証明によるもので、全交叉と特殊点の局所環は未決である。四次元Lie部分代数の行列分類は既知であり、本研究の支持構造還元・Poisson帰属の文献上の新規性は未確認である。
 
 <a id="general-support"></a>
 
@@ -139,7 +139,7 @@ Lie側の導来次元二という条件で残る実際の埋込みは次の四�
 
 である。ここでD0=diag(2,−1,−1)/3、D1=diag(−1,2,−1)/3とする。[D0,−E12+E20]=−E20はTに属さないため、Tは非Lieである。この例はBorel側の全正常族の一員なので大域Poisson性とmixed5を満たす。一般の線型五平面がBorelになるのでもなく、全Jacobiの相互条件から少なくとも一側のBorel性を得ている。
 
-再現は `check_product_puremixed_five_bracket.py`、`check_product_puremixed_five_exclusions.py`、`check_product_puremixed_rankfive_structure.py`。任意支持の幾何・正常化の尽性と、有限正常形・全40係数Jacobi・普遍恒等式の検算を区別する。構造定理の新規性の網羅的な文献確認、P0全体の尽性、全境界の局所環は未完である。
+再現は `check_product_puremixed_five_bracket.py`、`check_product_puremixed_five_exclusions.py`、`check_product_puremixed_rankfive_structure.py`。任意支持の幾何・正常化の尽性と、有限正常形・全40係数Jacobi・普遍恒等式の検算を区別する。固定P0の五成分尽性は末節で確定している。構造定理の新規性の網羅的な文献確認、固定P0の全交叉と特殊点の局所環は未完である。
 
 <a id="borel-five"></a>
 
@@ -302,7 +302,7 @@ R'{}^\dagger(E_{02})=\operatorname{diag}(1,1,-2)/3,
 
 <a id="fixed-pure-components"></a>
 
-## 固定P0の正確な五成分とD0に沿う非被約構造
+## 固定P0の正確な五成分とD0の長さ六横断環
 
 共線三空間h_pと可換冪零二平面n_pを用い、D0=⋃_(p,q) h_p⊗h_q、N_x^0=⋃_p n_p⊗sl3、N_y^0をその因子交換とする。D0は閉既約13次元族で、一般混合階数は三、一般Poisson階数は二である。N_x^0、N_y^0は閉既約18次元族で、混合階数は高々二である。一般Poisson階数二と四の分類を合わせると、固定P0内ではこれら三族と四つの既知成分による七つの閉既約族の被覆が得られる。後述のN_x^0,N_y^0⊂Mにより、五成分で尽くされる。
 
@@ -317,9 +317,24 @@ N_x^0のM帰属には、Mの点(h,x,y,z)=(1,2,3,4)を第一因子の行列g=[[1,
 | M | 19 | 8 | 4 | 滑らか |
 | P0_2 | 16 | 2 | 4 | 滑らか |
 | P0_4 | 16 | 4 | 4 | 滑らか |
-| D0 | 13 | 3 | 2 | 非被約、接次元17・横断接次元4 |
+| D0 | 13 | 3 | 2 | 横断A6、長さ6・Hilbert(1,4,1)、Gorenstein・非完全交叉 |
 | P0_8 | 9 | 8 | 4 | 滑らか |
 
-D0の一般点は他四成分の外にあり、D0の稠密開軌道は13次元で滑らかである。それにもかかわらずP0の接次元は17なので、D0に沿う一般非被約性が従う。これは横断Artin環の長さ・生成関係・冪零次数を決定するものではない。五成分の全交叉と特殊点の局所環も未決である。
+D0の稠密開軌道の任意の点qにおいて、固定P0の全完備局所環は
 
-証明は[固定pure零の五成分](../papers/sections/product_puremixed_five_components.tex)の `thm:product-puremixed-five-components`、再現は `check_product_puremixed_five_components.py`。全Poisson概型の認定成分数106を増やす結果ではなく、その閉部分概型P0の正確な成分分類である。
+\[
+\widehat{\mathcal O}_{\mathcal P_0,q}
+\simeq\mathbb C[[t_1,\ldots,t_{13}]]\widehat\otimes_{\mathbb C} A_6,
+\qquad
+A_6=\mathbb C[[z_0,z_1,z_2,z_3]]/Q,
+\]
+\[
+Q=(z_0^2,z_0z_1,z_0z_3,z_1^2,z_1z_2,
+z_2^2,z_2z_3,z_3^2,z_0z_2+z_1z_3)
+\]
+
+と決定される。A6のHilbert関数は(1,4,1)、長さ6、埋込み次元4で、Gorensteinかつ非完全交叉である。極大イデアルmはm³=0、m²≠0を満たす。従ってD0上での固定P0の一般接次元は17、横断接次元は4となる。これは接錐だけの記述ではなく、群・尺度の軌道に沿う形式分解を含む全局所環の結論である。
+
+証明は[放射成分の全局所環](../papers/sections/product_puremixed_radial_local.tex)の `thm:product-puremixed-radial-local-ring`、再現は [check_product_puremixed_radial_local.py](../computations/check_product_puremixed_radial_local.py)（`--certificates`で有理数体上の階数証明書を出力）。詳細な消去とNakayamaの証明は原稿を参照する。固定P0の五成分の全交叉、D0の軌道境界を含む特殊点の局所環は未決であり、全84変数Poisson概型の局所環へこの結論を移してはいない。
+
+五成分尽性の証明は[固定pure零の五成分](../papers/sections/product_puremixed_five_components.tex)の `thm:product-puremixed-five-components`、再現は `check_product_puremixed_five_components.py`。D0は全Poisson概型では既存成分R_△に含まれる。固定P0の成分分類と一般横断長さの決定は、全Poisson概型の認定成分数106を増やすものではない。

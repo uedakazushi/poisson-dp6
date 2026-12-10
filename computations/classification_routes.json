@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.64",
+  "version": "v0.65",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -603,14 +603,14 @@
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "全Poisson概型では共点三直線・三重直線の残部へ進む。固定P0の正確な五成分と未決の横断局所環は fixed_pure_zero_components を参照する。"
+      "next_step": "全Poisson概型では共点三直線・三重直線の残部へ進む。固定P0の正確な五成分・長さ6の一般横断環と残る交叉問題は fixed_pure_zero_components を参照する。"
     },
     {
       "id": "fixed_pure_zero_components",
       "title": "固定pure零部分概型P0の正確な五成分",
       "condition": "A=B=0を課した64変数の純混合Poisson部分概型P0。全混合階数・全一般Poisson階数を含む。",
       "status": "exhausted",
-      "conclusion": "既約成分は正確にM（19次元）、P0_2（16）、P0_4（16）、両側放射支持D0（13）、P0_8（9）の五つ。D0の一般混合階数は3、一般Poisson階数は2で、P0はD0に沿って一般に非被約、接次元17・横断接次元4。残る四成分は一般に滑らか。一般Poisson階数2と4の分類を合わせた七つの閉既約族の被覆から、N_x^0,N_y^0を一径数極限と滑らかなM点でMへ帰属させ、D0の一般点が他四成分外であることを閉条件と次元で示す。全Poisson概型の106成分という下界は増やさない。",
+      "conclusion": "既約成分は正確にM（19次元）、P0_2（16）、P0_4（16）、両側放射支持D0（13）、P0_8（9）の五つ。D0の一般混合階数は3、一般Poisson階数は2で、P0はD0に沿って一般に非被約、接次元17・横断接次元4。残る四成分は一般に滑らか。一般Poisson階数2と4の分類を合わせた七つの閉既約族の被覆から、N_x^0,N_y^0を一径数極限と滑らかなM点でMへ帰属させ、D0の一般点が他四成分外であることを閉条件と次元で示す。全Poisson概型の106成分という下界は増やさない。 D0の一般完備局所環は13個の滑らかな変数と、四変数九二次関係・長さ6・Hilbert(1,4,1)のGorenstein横断環A6の完備テンソル積。A6は非完全交叉、極大イデアル三乗零。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_five_components.tex",
@@ -635,6 +635,10 @@
         {
           "path": "papers/sections/product_puremixed_support_reduction.tex",
           "label": "prop:product-puremixed-monopole-component"
+        },
+        {
+          "path": "papers/sections/product_puremixed_radial_local.tex",
+          "label": "thm:product-puremixed-radial-local-ring"
         }
       ],
       "depends_on": [
@@ -646,13 +650,14 @@
       "checkers": [
         "computations/check_product_puremixed_five_components.py",
         "computations/check_product_puremixed_components.py",
-        "computations/check_product_puremixed_rankeight_cartan.py"
+        "computations/check_product_puremixed_rankeight_cartan.py",
+        "computations/check_product_puremixed_radial_local.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "fixed-pure-components"
       },
-      "next_step": "D0の四次元横断接空間に対する局所Artin環の長さ・生成関係・冪零次数を決め、五成分の交叉と特殊点局所環を調べる。成分尽性・一般非被約性と全局所構造の決定を区別する。"
+      "next_step": "五成分の交叉とD0の開軌道外の局所環を、混合階数・支持退化で層別して調べる。D0の一般横断環A6は決定済み。"
     },
     {
       "id": "pure_zero_rank4",

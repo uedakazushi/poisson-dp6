@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.63。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.65。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -59,7 +59,9 @@ Lima–Pereira, *A characterization of diagonal Poisson structures*, [arXiv:1312
 
 Matviichuk–Pym–Schedler, A local Torelli theorem for log symplectic manifolds, arXiv:2010.08692v2（2021-07-15）を一次本文で確認した。Theorems1.2–1.3（pp.4–5）は正規交叉極因子近傍の形式変形と共鳴時の単項式方程式、Theorem1.4（p.7）はP^4のSNC軌跡と交わる40成分。§3.1（p.14）のSNC極因子仮定に対し、N^dlおよびC^tr・E^tr・E^dl・Q^(3)・Q^(4)の一般Pfaffianは重複直線因子を持つため直接の適用対象ではない。Z_x/y^(△,3/4)の一般Pfaffianにも既約な(2,1)因子があり、指定点の最低次項が二重一次式となるので正規交叉ではない（原稿 `rem:product-triangle-zero-pure-degeneracy`）。2026-12-08に同一次本文§1.2の正規交叉極因子近傍という適用範囲を再確認したが、同理論による近接成分との同定は未確認である。最小Qの18式・17閉点被覆との具体的同定、およびN^dl二成分に直接一致する先行結果はこの照合では確認できず、新規性未確認を維持する。識別子・版と引用はMPS2021、[一次資料](https://arxiv.org/abs/2010.08692v2)。
 
-MPS v2の **Example 6.25（§6.4.3、PDF pp.55–56）** は、Z=C³の指定超平面配置に対する非コンパクト六次元の対数余接束X=T*Z(log∂Z)で、固定周期形式変形ファイバーの方程式 `ab^(n+1)=0` を与える。2026-12-08に[一次本文](https://arxiv.org/html/2010.08692v2#S6.SS4.SSS3)を確認した。この式からaを単元とする枝に一変数高冪の横断環が現れると推論できるため、今回のT_dl^(3)の環 `C[[z]]/(z³)` という形自体を新規とはしない。今回証明したのは固定P²×P²の全84変数Jacobi概型における16次元成分と一般全局所環であり、同例の固定周期ファイバーとは対象が違う。T_dl^(3)・O^dc,(2)の一般Pfaffianは重複因子を持つ。R_ccは局所式 `uv[Fv²+2uv−eu²+(1+eF)u²v²]` により一般に余次元二で四枝が会合する（原稿 `rem:product-concurrent-concurrent-nonnc`）。従ってこれらの一般点へNC仮定を直接適用しない。具体的成分との同定、文献上の先行性は未確認である。
+MPS v2の **Example 6.25（§6.4.3、PDF pp.55–56）** は、Z=C³の指定超平面配置に対する非コンパクト六次元の対数余接束X=T*Z(log∂Z)で、固定周期形式変形ファイバーの方程式 `ab^(n+1)=0` を与える。2026-12-10に[一次本文](https://arxiv.org/html/2010.08692v2#S6.SS4.SSS3)を再確認した。n≥1なら非被約であり、n=0の `ab=0` は被約である。この式からaを単元とする枝に一変数高冪の横断環が現れると推論できるため、今回のT_dl^(3)の環 `C[[z]]/(z³)` という形自体を新規とはしない。本稿のT_dl^(3)は固定P²×P²の全84変数Jacobi概型における16次元成分と一般全局所環の結果であり、同例の固定周期ファイバーとは対象が違う。固定P0のD0に沿う長さ6の横断環も別の対象であり、D0の一般Poisson階数は2、Pfaffianは恒等的に零なのでlog symplectic仮定を満たさない。T_dl^(3)・O^dc,(2)の一般Pfaffianは重複因子を持つ。R_ccは局所式 `uv[Fv²+2uv−eu²+(1+eF)u²v²]` により一般に余次元二で四枝が会合する（原稿 `rem:product-concurrent-concurrent-nonnc`）。従ってこれらの一般点へNC仮定を直接適用しない。具体的出現の先行性と既知構成との同定は未確認である。
+
+Jelisiejew, *Classifying local Artinian Gorenstein algebras*, Collectanea Mathematica 68 (2017),101–127、DOI [10.1007/s13348-016-0183-1](https://doi.org/10.1007/s13348-016-0183-1)、[著者一次原稿 arXiv:1511.08007v3](https://arxiv.org/html/1511.08007v3)の **§2.3、Proposition 2.14・Example 2.15 (quadrics)** を2026-12-10に確認した。局所Artin Gorenstein環の同型と逆系の軌道の対応、および非退化二次形式の場合は既知である。今回のA6は直接計算により `Apolar(y0 y2−y1 y3)` と同定され、Hilbert関数(1,4,1)・長さ6の環の抽象型自体を新規とはしない。本研究で決定したのは、これが固定P0の13次元D0に沿う全一般横断環として現れることであり、この具体的出現の新規性は未確認である。証明は[放射成分の全局所環](../papers/sections/product_puremixed_radial_local.tex)の `thm:product-puremixed-radial-local-ring`、再現は [check_product_puremixed_radial_local.py](../computations/check_product_puremixed_radial_local.py)。書誌キーは `Jelisiejew2017`。
 
 関連候補はMatviichuk, *Elliptic log symplectic brackets on projective bundles*, Selecta Math.31, article20(2025), DOI10.1007/s00029-024-01014-5、arXiv:2310.05284。対象はP^(n−1)×polydiscで、ellipticは余次元二の葉のmoduliに関する条件。Hの純粋Bが滑らかな三次曲線を持つことだけで同論文と同定しない。またLPT2013の余次元一葉層定理を四次元のrank2へそのまま適用しない。
 

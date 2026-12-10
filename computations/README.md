@@ -1,6 +1,6 @@
 # 数式検証の入口
 
-2026-12-10 / v0.64。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-10 / v0.65。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
 現行のchecker・実行コマンド・群と参照関係は下記の静的監査で照合する。最終確認値は[原稿案内](../papers/README.md#現行版の確認状態)に記す。`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
@@ -65,7 +65,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 | 共点三直線・三重直線の残部 | `concurrent_triple` | 共点可換対の平方零制約、全境界Poisson枝・共通像非放物枝の全帰属、三重直線の七最高次入力。全pure型の尽性は未完 |
 | 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの六成分と境界族を加え、R,S同時非零を含む全アフィン切片は帰属済み。零端点P=E02,R=L=0の五正常形も尽くし、一方pureが三角形である全閉点を帰属した |
 | 二重直線型の全帰属と局所構造 | `doubleline` | 定数E10の三留数型を含め全境界・全補完を帰属。非零境界の全十行列・八純粋式、実族、全Jacobi微分を使う |
-| 固定pure零と一般mixed支持 | `puremixed` | 全purezeroの全Poisson既知成分への帰属と、固定P0の正確な五成分を区別する。D0（13次元）は一般非被約・接17、他四成分は一般滑らか。残る副課題はD0の横断Artin環と五成分の交叉 |
+| 固定pure零と一般mixed支持 | `puremixed` | 全purezeroの全Poisson既知成分への帰属と、固定P0の正確な五成分を区別する。D0（13次元）は一般非被約・接17、他四成分は一般滑らか。D0の一般横断環は長さ6・Hilbert(1,4,1)で確定。残る副課題は五成分の交叉・特殊点局所環 |
 | ω0、Ξ0、SS、τ、Casimirの局所構造 | `local` | 一次接空間、初期方程式による上界、実枝、全完備環を区別する。最小留数の一般横断長3・4は `doubleline` の共鳴checkerを使う |
 | 階数二とネット | `ranktwo`, `net` | 幾何的尽性と係数計算を併用する。補助共変量の零条件だけでnet帰属を推測しない |
 | H/Jと特異三次・相対商 | `elliptic` | 固定pureの接空間と全Jacobi微分、局所の階数認証と全ファイバーの証明を区別する |
@@ -231,7 +231,7 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### puremixed / 両pure零と混合支持
 
-固定pure零部分概型、八正常族の帰属、一般支持の条件。一般mixed4は全点をP0_4∪Mへ帰属し、mixed5は少なくとも一側Borel、mixed6は最大放物へ還元して全点をMへ帰属する。mixed7も、両支持の一型還元・GL3表示・残余Jacobiの全解と既約性から全点がMに入る。mixed5/6の反対側は非Lieでもよく、mixed7は両側とも非Lieである。mixed8もM∪P0_8へ全帰属し、一般Poisson階数二以下の既証分類と合わせて全purezeroを処理する。固定P0自体は、N_x^0,N_y^0のM帰属とD0（13次元）の追加により正確に五成分となる。成分尽性とD0の横断Artin環・全交叉の決定を区別する。
+固定pure零部分概型、八正常族の帰属、一般支持の条件。一般mixed4は全点をP0_4∪Mへ帰属し、mixed5は少なくとも一側Borel、mixed6は最大放物へ還元して全点をMへ帰属する。mixed7も、両支持の一型還元・GL3表示・残余Jacobiの全解と既約性から全点がMに入る。mixed5/6の反対側は非Lieでもよく、mixed7は両側とも非Lieである。mixed8もM∪P0_8へ全帰属し、一般Poisson階数二以下の既証分類と合わせて全purezeroを処理する。固定P0自体は、N_x^0,N_y^0のM帰属とD0（13次元）の追加により正確に五成分となる。D0の一般横断環は長さ6・Hilbert(1,4,1)のGorenstein環と確定した。全交叉・特殊点局所環は別問題である。
 
 `python computations/run_checks.py --dry-run puremixed` で実行内容を表示する。
 
@@ -252,7 +252,8 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 | `python computations/check_product_puremixed_rankseven_jacobi.py --certificates` | GL3表示に課す残余Jacobiの全係数、H′=tL²+Ncycleとt³+n0n1n2=1、Q関係からの反対側Jacobi、M内のmixed7点の固定pure零J0階数45・minor57 mod101を検算。全解の既約六次元性・全M帰属は本文の固有基底束と滑らかな通過点の証明。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_rankseven_jacobi.tex) |
 | `python computations/check_product_puremixed_spectral_cubic.py --certificates` | 四係数の普遍三次代数乗法と結合性、Mの全パラメーターのスペクトル三次式、同表現/双対CasimirのId/transpose同定、同表現純混合pencilのJacobiと固定pure零J0階数45・minor50 mod101、片側Jacobiだけ成立するmixed8反例。零三次式の全帰属は本文の旗多様体の証明と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_spectral_cubic.tex) |
 | `python computations/check_product_puremixed_rankeight_cartan.py --certificates` | Cartan三形式の無限小安定化群56×64・rank56/minor95、括弧核の10+10次元直和・minor8、quasicentroid 288×64・rank63/minor43、双対Casimirの固定pure零接次元9。片側解の二成分と全mixed8帰属は本文の開軌道・連結群・剛性の証明。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_rankeight_cartan.tex) |
-| `python computations/check_product_puremixed_five_components.py --certificates` | 両側放射族D0の全9係数Jacobi・Poisson階数≤2、P0_4の導来共通核閉条件、D0の軌道13・J0階数47/minor90・接17、N_x^0のMからの実一径数極限とJ0階数45/minor45。正確五成分・一般非被約性は本文の閉被覆・既約性と合わせる。横断Artin環は未決。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_five_components.tex) |
+| `python computations/check_product_puremixed_five_components.py --certificates` | 両側放射族D0の全9係数Jacobi・Poisson階数≤2、P0_4の導来共通核閉条件、D0の軌道13・J0階数47/minor90・接17、N_x^0のMからの実一径数極限とJ0階数45/minor45。正確五成分・一般非被約性は本文の閉被覆・既約性と合わせる。横断環は次のradial_localで検算する。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_five_components.tex) |
+| `python computations/check_product_puremixed_radial_local.py --certificates` | D0の全64混合方向のJ0・四横断核・軌道補空間、全160係数の二次障害9、A6上の厳密Jacobi、全三次式の生成とHilbert(1,4,1)・長さ6・socle1。全局所環は本文の形式切片とNakayamaの議論。SymPy使用 | 検証。[本文](../papers/sections/product_puremixed_radial_local.tex) |
 | `python computations/check_product_puremixed_large_support.py` | mixed6の不足括弧像全十型と外積階数、八つの五平面による括弧像低下、冪零中心化群の全変数正常化、mixed7禁止型と既存例。SymPy使用 | 検証・共通。[本文](../papers/sections/product_puremixed_large_support.tex) |
 | `python computations/check_product_puremixed_support_reduction.py --certificates` | 片側支持の全32係数Jacobi、Mの固定pure零45/19証明書、Casimir二変数族の混合階数表、Mのmixed6/7点・支持。SymPy使用 | 検証・共通。[本文](../papers/sections/product_puremixed_support_reduction.tex) |
 | `python computations/check_product_supports.py` | 混合rank2支持の線形全解表、affine一変数例外、共鳴λ=2,−1の核 | 検証。[支持](../papers/sections/product_snc_supports.tex) / [共鳴](../papers/sections/product_resonance_casimir.tex) |
@@ -492,8 +493,10 @@ Gaussian支持、affine/放物/零因子構造、尽性と全概型の非被約�
 
 ## 外部入力と確認状態
 
+`puremixed_radial_local --certificates` は、D0の一般横断環A6の全二次障害と全三次式生成、Hilbert(1,4,1)・長さ6・socle1を厳密計算しPASSした。全局所環同定は形式切片・Nakayamaによる本文の証明と合わせる。固定P0の五成分の全交叉と開軌道外の局所構造は未完である。
 
-現行v0.64では `concurrent_triple` の四checkerを全実行し、全項目PASSを確認した。共点型では全74係数のJacobi恒等式、三境界、正則共点対の全消去、共通像非放物枝の必要十分正常形、第二pureの一意性と既知滑らか点の同定、指定三次式を持つCartan退化を再現した。三重直線型では最高次冪零性を支える恒等式、三次・二次系の全解と非零小行列式、480節点の有理係数演算証明書による単位イデアルを確認した。
+
+現行v0.65では `concurrent_triple` の四checkerを全実行し、全項目PASSを確認した。共点型では全74係数のJacobi恒等式、三境界、正則共点対の全消去、共通像非放物枝の必要十分正常形、第二pureの一意性と既知滑らか点の同定、指定三次式を持つCartan退化を再現した。三重直線型では最高次冪零性を支える恒等式、三次・二次系の全解と非零小行列式、480節点の有理係数演算証明書による単位イデアルを確認した。
 
 新規四節は、作成担当以外のAIが独立に読み、sourceで許される正常化、特殊係数・κ=0/≠0の全被覆、全残余系からの恒等式、既約族と滑らかな通過点による成分帰属を点検した。原稿の証明、独立読解、数学checkerの実行、静的監査、組版を区別する。形式証明器や人間の査読による確認ではない。先行研究との網羅的な新規性確認も未完である。
 

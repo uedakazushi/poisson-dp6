@@ -1,0 +1,159 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.65. 固定純混合概型の放射成分に沿う長さ六の横断環。
+\subsection{放射成分の長さ六Gorenstein横断環}
+\label{sec:product-puremixed-radial-local}
+
+前節の放射成分 $\mathcal D_0$ の開軌道では、横断接空間だけでなく
+固定純混合Poisson概型 $\mathcal P_0$ の全完備局所環を決定できる。
+全八十四変数のPoisson概型の局所環とは区別する。
+
+\begin{theorem}[放射成分に沿う全完備局所環]
+\label{thm:product-puremixed-radial-local-ring}
+式\eqref{eq:product-puremixed-radial-point}の $q_D$ の
+$G\times\CC^*$ 軌道を $\mathcal O_D$ とする。
+任意の $q\in\mathcal O_D$ において
+\begin{equation}\label{eq:product-puremixed-radial-local-ring}
+ \widehat{\mathcal O}_{\mathcal P_0,q}
+ \simeq \CC[[t_1,\ldots,t_{13}]]\widehat\otimes_{\CC} A_6,
+\end{equation}
+ただし
+\begin{equation}\label{eq:product-puremixed-radial-artin}
+ \begin{split}
+ A_6={}&\CC[[z_0,z_1,z_2,z_3]]/Q,\\
+ Q={}&(z_0^2,z_0z_1,z_0z_3,z_1^2,z_1z_2,
+        z_2^2,z_2z_3,z_3^2,z_0z_2+z_1z_3).
+ \end{split}
+\end{equation}
+この横断環はHilbert関数 $(1,4,1)$、長さ六、埋込み次元四を持つ
+Gorenstein環であり、完全交叉ではない。
+極大イデアル $\mathfrak m$ は
+$\mathfrak m^3=0$、$\mathfrak m^2\ne0$ を満たす。
+従って $\mathcal P_0$ は $\mathcal D_0$ に沿って一般に
+Cohen--MacaulayかつGorensteinであり、一般横断長さは六である。
+\end{theorem}
+
+\begin{proof}[全接空間の横断方向と二次障害]
+$J_0$ を $q_D$ における全百六十Jacobi係数の混合六十四方向への微分、
+$D$ を群・尺度軌道の実微分とする。
+混合座標の番号は零から始め、
+八つの射影場の順序は主原稿の大域基底と同じとする。
+次の四つの六十四次元列を取る：
+\begin{equation}\label{eq:product-puremixed-radial-kernel}
+ \begin{aligned}
+ k_0&=e_{13}+e_{32},&
+ k_1&=-e_0-e_1-e_8+e_{36},\\
+ k_2&=e_4+e_{41},&
+ k_3&=e_0+e_{45}.
+ \end{aligned}
+\end{equation}
+これらは純粋成分が零の大域双ベクトルである。
+$K=[k_0\mid k_1\mid k_2\mid k_3]$ と置くと
+\[
+ J_0K=0,\qquad J_0D=0,\qquad
+ \operatorname{rank}J_0=47,\quad
+ \operatorname{rank}D=13,\quad
+ \operatorname{rank}[D\mid K]=17
+\]
+が厳密に成立する。
+
+$J_0$ の辞書式最初の独立な四十七列を選び、
+対応する標準座標ベクトルを並べた $64\times47$ 行列を $E$ とする。
+同様に $D$ の独立な十三列を $D'$ とする。
+すると $[E\mid D'\mid K]$ は可逆である。
+$J_0$ の独立な四十七行の集合を $I$ と置けば
+$J_0[I,:]E$ は可逆となる。
+
+$\mathcal J$ を全Jacobi二次式の写像とし、
+\[
+ \mathcal J\left(\sum_{i=0}^3z_i k_i\right)
+   =\sum_{0\le i\le j\le3}z_iz_j\,q_{ij}
+\]
+と書く。$q_{ij}$ を辞書式順に並べた $160\times10$ 行列を $C_2$ とする。
+線型消去後の二次係数行列は
+\begin{equation}\label{eq:product-puremixed-radial-obstruction}
+ R_2=C_2-J_0E\,(J_0[I,:]E)^{-1}C_2[I,:]
+\end{equation}
+である。その行空間は、ちょうど式\eqref{eq:product-puremixed-radial-artin}の
+九つの二次式の係数空間と一致する。
+さらに、消去前の $C_2$ 自身の行空間もこの九次元空間と一致する。
+従って $q_D+\sum_i z_i k_i$ は、表示されたArtin環 $A_6$ 上で
+補正項を加えずにPoisson変形を与える。これは四次元の被約パラメーター空間上の
+実Poisson族という主張ではない。
+全て有理数上の計算であり、選ばなかったJacobi係数も含めている。
+階数と分母を払った非零小行列式の証明書は次のとおりである。
+\[
+ \begin{array}{c|r|r}
+ \text{行列}&\mathbb Q\text{ 上の階数}&\text{小行列式}\bmod101\\\hline
+ J_0&47&90\\
+ D&13&88\\
+ {[D\mid K]}&17&88\\
+ {[E\mid D'\mid K]}&64&65\\
+ {[J_0\mid C_2]}&56&99\\
+ R_2&9&4
+ \end{array}
+\]
+\end{proof}
+
+\begin{proof}[形式的切片と高次項の消去]
+アフィン混合空間内に、$q_D$ を通り方向空間が
+$\operatorname{im}E+\operatorname{im}K$ である五十一次元の線型切片 $S$ を取る。
+群・尺度の局所パラメーターのうち $D'$ に対応する十三個を選ぶ。
+作用写像の原点での微分は $[E\mid D'\mid K]$ だから可逆であり、
+形式的逆関数定理により全六十四次元アフィン空間の完備近傍を
+群の十三方向と $S$ の積に分解する。
+群・尺度作用は $\mathcal P_0$ の定義イデアルを保つので、
+同じ分解が概型 $\mathcal P_0$ の完備近傍にも成り立つ。
+安定化群の還元性を仮定した商の議論は必要ない。
+
+$S$ 上の座標を $(y,z)$、$y\in\CC^{47}$、$z\in\CC^4$ と取る。
+行集合 $I$ に属するJacobi式の $y$ 線型部が可逆なので、
+形式的陰関数定理により $y=\psi(z)$ を解ける。
+$J_0K=0$ から $\psi$ の一次項は零である。
+残りの全Jacobi式を代入したイデアルを
+$\mathfrak a\subset\CC[[z_0,z_1,z_2,z_3]]$ とすれば、
+$\mathfrak a\subset(z)^2$ であり、その生成式の二次部分は正確に
+式\eqref{eq:product-puremixed-radial-obstruction}である。
+従って二次初項の空間は $Q_2$ と等しく、次元九である。
+
+表示された九二次式の一次倍は全ての三次単項式を生成する。
+$R=\CC[[z]]/\mathfrak a$、$\mathfrak m=(z)R$ と置くと、
+この事実は $\mathfrak m^3=\mathfrak m^4$ を与える。
+有限生成 $R$ 加群 $\mathfrak m^3$ に中山の補題を適用して
+$\mathfrak m^3=0$ を得る。
+従って各残余式の三次以上の項は既に零であり、$Q\subset\mathfrak a$ となる。
+逆に残余式は二次部分が $Q_2$ に属し、三次以上の項も
+$(z)^3\subset Q$ に属するので、$\mathfrak a\subset Q$ である。
+よって $\mathfrak a=Q$ であり、式\eqref{eq:product-puremixed-radial-local-ring}を得る。
+この議論により、二次障害の計算を接錐の上界だけで止めず、全完備局所環を同定した。
+群輸送により結論は開軌道 $\mathcal O_D$ の全点で成立する。
+\end{proof}
+
+\begin{proof}[横断環の乗法]
+$\omega=z_0z_2=-z_1z_3$ と置くと、
+$A_6$ の基底は $1,z_0,z_1,z_2,z_3,\omega$ である。
+$\omega\ne0$ であり、$\mathfrak m\omega=0$ となる。
+$\mathfrak m/\mathfrak m^2$ 上の乗法を $\omega$ の係数で表すと
+\[
+ \begin{pmatrix}
+ 0&0&1&0\\
+ 0&0&0&-1\\
+ 1&0&0&0\\
+ 0&-1&0&0
+ \end{pmatrix}
+\]
+となり、その行列式は一である。
+従って一次の非零元はsocleに入らず、socleは $\CC\omega$ のみである。
+これがGorenstein性とHilbert関数を与える。
+定義イデアルの独立な最小二次生成元は九つで、余次元四より多いため
+完全交叉ではない。
+\end{proof}
+
+\paragraph{検証と範囲。}
+\nolinkurl{check_product_puremixed_radial_local.py} は、
+全六十四方向のJacobi微分、十三軌道方向と四横断方向、
+形式的切片の全六十四方向の独立性、十個の二次単項式の全百六十係数、
+残余九二次式の行空間、全三次式の生成および非退化な乗法を厳密に検算する。
+\texttt{--certificates} により小行列式の全行・列番号を再生成できる。
+形式的分解と高次項の制御は上の証明による。
+$\mathcal D_0$ の開軌道以外の特殊点や、五成分の全交叉の局所環はこの定理の範囲外である。
+また、全Poisson概型の成分数の下界を増やす結果ではない。
