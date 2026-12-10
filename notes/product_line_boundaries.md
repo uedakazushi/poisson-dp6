@@ -438,7 +438,7 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 | 二重直線 A=a | 全境界・最高次・第二pureを含め全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 両pure零 | 全閉点を全Poisson既知成分へ帰属。固定P0の被約五成分も確定 | D0の一般横断環は長さ6と確定。残る五成分交叉と特殊点局所環 |
 | 共点三直線 A=a(a−1) | 共点の非零対を全帰属。零対B=0は境界二次元なら全帰属 | 零対のB=0従属境界とB≠0 |
-| 三重直線 A=1 | 全階数で最高次対の相互積零性を証明 | 下記の四つの最高次表示における全補完 |
+| 三重直線 A=1 | 最高次の相互積零性、独立共通核の二正常族と四変数族の全帰属 | 共通核の六変数族Φ0と、零・比例・独立共通像の全補完 |
 
 <a id="concurrent-input"></a>
 
@@ -460,7 +460,7 @@ V=Q+aS+b(D+aK)+b^2L
 | 独立共通像 | 全閉点がC_concに帰属。x=−Q20=S10は必ず非零 | この型は完了。全係数の定数pivot消去と境界冪零性からx=0は排除される |
 | 独立共通核 | 全四正常族を帰属。三族は二重直線型、π_tは全K_vee | [正常形と変形](#concurrent-kernel-residual)を再利用 |
 | 非零比例対 | 六P型と全比率を保持して全帰属 | [全帰属定理](../papers/sections/product_concurrent_proportional.tex)。ρの既知16次元成分の記号同定は任意の副課題 |
-| 零対R=L=0 | 下記の可換行列pencilへ還元。全三境界Poissonの場合は帰属済み | U≠0を保持して全補完を調べる。R_cc等の既知点もこの範囲に含む |
+| 零対R=L=0 | B=0なら境界は共線冪零で一境界零、独立二境界は全帰属 | [従属境界二入力](#concurrent-zero-center)とB≠0。R_cc等の既知点も含むのでU=0を仮定しない |
 
 独立共通像の全帰属は [空性命題](../papers/sections/product_concurrent_common_image.tex) `prop:product-concurrent-common-image-parabolic-empty` と既存の六係数族の全帰属を合わせる。r=m8、z=m22−m7に対しx=r²が得られ、境界冪零性によりp=k=0となる。残余Jacobi式は (zr+1)(4zr−3)=0 を含むのでr=0は不可能である。この排除はsource正常化より前で、消去の除算は非零有理数に限る。再現は `check_product_concurrent_common_image.py`。
 
@@ -614,7 +614,7 @@ m=1,2についてtr(U^m[U,V])=0の最高次部分が3a^m tr(Q^{m+1})となるた
 N≠0の四変数族Φ1は、純粋係数が `1−ε(b+w)³`、`d³+εc³` となる全パラメーターPoisson pencilにより全てC_concへ入る。N=0の六変数族Φ0は帰属未解決で、原稿 `eq:product-tripleline-kernel-normal-matrices` のν=0を次の直接入力とする。点(h,m,r,v,w,z)=(1,2,3,4,5,6)はmixed8・rank4、全Jacobi階数64、群14・群尺度15・族微分付加16である。接次元20との差を局所次元や新成分数の根拠にしない。全行列・全Jacobi・実変換・Poisson pencilを `check_product_tripleline_common_kernel.py --certificates` が再生成する。
 
 
-次は各表示を十行列・八三次式へ代入し、残る全行列係数と第二pureの10係数を保って必要十分な補完を求める。全rank≤2の既証分類は利用できるが、rank2の外積条件をrank4へ追加しない。
+次はΦ0の実Poisson変形と既知成分への同定を試し、他の三最高次表示を十行列・八三次式へ代入して全補完を求める。第二pureの10係数を保ち、全rank≤2の既証分類は利用できるが、rank2の外積条件をrank4へ追加しない。
 
 ## 純粋三角形の必要十分な有限接続系
 

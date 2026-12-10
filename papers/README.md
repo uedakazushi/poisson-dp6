@@ -114,6 +114,8 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 Gerstenhaber–Giaquintoの一次資料§4 Definition 4.2・§5 Proposition 5.1と書誌を確認し、r行列の境界退化が既知の方法であることをIntroductionに明記した。Miranda、Hitchin、Lê、Jelisiejew等との既存比較も保持する。今回の具体的な全補完・帰属の文献上の新規性の網羅的確認は未完である。
 
-現行版の全体静的監査はPASS。206 checker・207コマンド・19群、再利用78・単独128・import辺375、106成分・27分類領域、212 TeXソース・1762ラベル・32引用キーを照合した。数学checkerを実行する監査ではない。LuaLaTeX組版とPDF表示確認は進行中であり、最終状態をここへ置換する。
+現行版の全体静的監査はPASS。206 checker・207コマンド・19群、再利用78・単独128・import辺375、106成分・27分類領域、212 TeXソース・1762ラベル・32引用キーを照合した。数学checkerを実行する監査ではない。
 
-PDFとSyncTeXの出力先は `build/`。LuaLaTeX・LuaTeX-ja・日本語フォントを含むTeX Live環境が必要であり、VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。
+LuaLaTeX・latexmkの組版は正常終了し、690頁・252しおりのPDFとSyncTeXを生成した。未解決の参照・引用、重複ラベル、欠字、overfull/underfull boxは0。既存のnamerefによるlabel再定義とltjsarticleの旧式のフォント切替命令に関する警告は残る。表紙・追加定理・正常形・退化式・文献の代表8頁（1,639,645,651,652,660,662,690頁）を画像で確認した。全690頁の目視確認を行ったものではない。
+
+PDFとSyncTeXの出力先は `build/`。LuaLaTeX・LuaTeX-ja・日本語フォントを含むTeX Live環境が必要である。今回の実行環境では、不足したLuaLaTeX形式とパッケージをリポジトリ外の一時TeX treeで補って組版した。VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。
