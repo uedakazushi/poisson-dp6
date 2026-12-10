@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.63",
+  "version": "v0.64",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -54,7 +54,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "全Poisson概型の主入力は、少なくとも一方pureが相異なる共点三直線または三重直線となる残部。固定P0の成分尽性は正確に五成分として完了したので、副課題はD0の横断Artin環と五成分の交叉・特殊点局所環とする。"
+      "next_step": "共点三直線の平方零共点対の残部と、三重直線の七最高次入力を全係数で補完する。共点正則対と三重直線の例外束は排除済み、全境界Poisson枝と共通像の非放物枝も帰属済み。固定P0のD0横断Artin環と五成分交叉は副課題。"
     },
     {
       "id": "rank_two",
@@ -1046,9 +1046,9 @@
     {
       "id": "concurrent_lines",
       "title": "相異なる共点三直線の純粋型",
-      "condition": "少なくとも一方pureが相異なる共点三直線。第一pureはA=ab(a−b)へ正常化できる。",
+      "condition": "少なくとも一方pureが相異なる共点三直線。第一pureはA=a(a−1)へ正常化し、全64混合＋10第二pure係数を保つ。",
       "status": "partial",
-      "conclusion": "全rank≤2、N_x/y^hamなどの一般二重成分、両pure共点のR_cc成分と指定族の帰属は確定。一般rank4を含む純粋型全体の尽性は未完。",
+      "conclusion": "全階数の必要十分系を得た。共点の可換冪零対(R,L)に正則元は現れず、全元の行列階数は1以下。三境界が全てPoisson因子となる枝は全帰属。独立共通像対の非放物枝はC*×C5の全正常形となり、全て既知C_concへ帰属する。残る平方零対の全補完と純粋型全体の尽性は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_concurrent_hamiltonian.tex",
@@ -1057,52 +1057,82 @@
         {
           "path": "papers/sections/product_doubleline_highest_exceptional.tex",
           "label": "thm:product-doubleline-regular-p-C-extra-component"
+        },
+        {
+          "path": "papers/sections/product_concurrent_pure_reduction.tex",
+          "label": "thm:product-concurrent-pure-finite-reduction"
+        },
+        {
+          "path": "papers/sections/product_concurrent_pure_reduction.tex",
+          "label": "thm:product-concurrent-common-image-nonparabolic"
+        },
+        {
+          "path": "papers/sections/product_concurrent_regular_center.tex",
+          "label": "thm:product-concurrent-regular-center"
+        },
+        {
+          "path": "papers/sections/product_concurrent_logarithmic.tex",
+          "label": "thm:product-concurrent-logarithmic-membership"
         }
       ],
       "depends_on": [
         "rank_two"
       ],
       "groups": [
+        "concurrent_triple",
         "components",
         "doubleline"
       ],
       "checkers": [
         "computations/check_product_concurrent_hamiltonian.py",
-        "computations/check_product_doubleline_highest_exceptional.py"
+        "computations/check_product_doubleline_highest_exceptional.py",
+        "computations/check_product_concurrent_pure_reduction.py",
+        "computations/check_product_concurrent_regular_center.py",
+        "computations/check_product_concurrent_logarithmic.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
-        "anchor": "doubleline-next"
+        "anchor": "concurrent-input"
       },
-      "next_step": "A=ab(a−b)の全64混合＋10第二pure係数から必要十分系を取り、一般rank4の全境界入力を分類する。"
+      "next_step": "独立共通像のx=0枝、独立共通核、非零比例対、零対R=L=0を全係数で補完する。零対ではU=J+aH,V=Q+aS+bH,[H,J]=0から始め、U=0を追加しない。"
     },
     {
       "id": "triple_line",
       "title": "三重直線の純粋型",
       "condition": "少なくとも一方pureが3L。第一pureはA=1へ正常化できる。",
       "status": "partial",
-      "conclusion": "全rank≤2は帰属済み。両pure非零かつ安定なrank2接葉層ではネットの指定軌道に帰属する。rank4を含む純粋型全体の尽性は未完。",
+      "conclusion": "全rank≤2は帰属済み。全階数で必要十分Jacobi系と最高次束の冪零性を証明し、例外非三角化二平面を全κで排除した。最高次対は上三角四平面・一次元二型・零型の七表示へ還元される。七表示の全補完と純粋型全体の尽性は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_tripleline_exhaustion.tex",
           "label": "thm:product-stable-triple-line-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_tripleline_pure_reduction.tex",
+          "label": "thm:product-tripleline-pure-finite-reduction"
+        },
+        {
+          "path": "papers/sections/product_tripleline_pure_reduction.tex",
+          "label": "prop:product-tripleline-exceptional-pencil-exclusion"
         }
       ],
       "depends_on": [
         "rank_two"
       ],
       "groups": [
+        "concurrent_triple",
         "net"
       ],
       "checkers": [
+        "computations/check_product_tripleline_pure_reduction.py",
         "computations/check_product_tripleline_reduction.py",
         "computations/check_product_tripleline_kernel.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
-        "anchor": "doubleline-next"
+        "anchor": "tripleline-input"
       },
-      "next_step": "A=1の全64混合＋10第二pure係数を保つ。rank2のπ∧π=0や安定性を使った最高次還元をrank4へ流用しない。"
+      "next_step": "七最高次表示ごとに十行列・八三次式を全残余係数と第二pureの10係数を保って解く。rank2のπ²=0やB=X_U∧X_Vをrank4へ流用しない。"
     },
     {
       "id": "special_local_rings",

@@ -1,0 +1,260 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.64. 共点三直線の全係数系と共通像の非放物枝。
+\subsection{共点三直線の全係数系と共通像を持つ非放物枝}
+\label{sec:product-concurrent-pure-reduction}
+
+第一純粋係数を
+\[
+ A=a(a-1)
+\]
+とする。同次式は $x_0x_1(x_1-x_0)$ であり、三直線の共点は
+$[0:0:1]$ である。通常の表示 $ab(a-b)$ は
+$(a,b)\mapsto(a/b,1/b)$ と全体尺度 $-1$ によりこの表示へ移る。
+この変換は全大域混合係数の空間を保つ。
+
+式\eqref{eq:product-triangle-source-basis}の八つのsourceベクトル場を使い、
+対応する八つの $\mathfrak{sl}_3$ 行列を
+\[
+ (C,D,P,Q,R,S,K,L)=(M_0,M_1,M_2,M_3,M_4,M_5,M_6,M_7)
+\]
+と書く。混合部分は
+\begin{equation}\label{eq:product-concurrent-UV}
+ \begin{split}
+ U&=P+aC+a^2K+b(R+aL),\\
+ V&=Q+aS+b(D+aK)+b^2L
+ \end{split}
+\end{equation}
+である。第二純粋係数 $B(c,d)$ は全十係数を持つ三次以下の多項式とする。
+行列 $T$ の射影ベクトル場を $X_T$、その $B\,\partial_c\wedge\partial_d$
+へのLie微分の係数を $\mathcal L_TB$ と書く。
+以下の $T\wedge T'$ は $X_T\wedge X_{T'}$ の係数を表す。
+
+\begin{theorem}[共点三直線の必要十分な全係数系]
+\label{thm:product-concurrent-pure-finite-reduction}
+式\eqref{eq:product-concurrent-UV}の全六十四混合係数と第二純粋係数の全十係数に
+対するPoisson条件は、次の十個のトレース零行列方程式
+\begin{equation}\label{eq:product-concurrent-flat-ten}
+\begin{aligned}
+ F_{00}&=[Q,P]+P=0,\\
+ F_{10}&=[Q,C]+[S,P]-D-2P=0,\\
+ F_{20}&=[Q,K]+[S,C]-C+D-2K=0,\\
+ F_{30}&=[S,K]+K=0,\\
+ F_{01}&=[Q,R]+[D,P]+R=0,\\
+ F_{11}&=[Q,L]+[S,R]+[D,C]+[K,P]-2L-2R=0,\\
+ F_{21}&=[S,L]+[D,K]+[K,C]+L=0,\\
+ F_{02}&=[D,R]+[L,P]=0,\\
+ F_{12}&=[D,L]+[K,R]+[L,C]=0,\\
+ F_{03}&=[L,R]=0
+\end{aligned}
+\end{equation}
+と、次の八個の三次以下の多項式恒等式に同値である。
+\begin{equation}\label{eq:product-concurrent-cubic-eight}
+\begin{aligned}
+ \mathcal L_CB+2P\wedge K+Q\wedge L-R\wedge S&=0,\\
+ \mathcal L_DB+P\wedge K+2Q\wedge L+R\wedge S&=0,\\
+ \mathcal L_PB-C\wedge P+Q\wedge R&=0,\\
+ \mathcal L_QB-D\wedge Q+P\wedge S&=0,\\
+ \mathcal L_RB-C\wedge R+D\wedge R+P\wedge L&=0,\\
+ \mathcal L_SB+C\wedge S-D\wedge S+Q\wedge K&=0,\\
+ \mathcal L_KB+C\wedge K+S\wedge L&=0,\\
+ \mathcal L_LB+D\wedge L+R\wedge K&=0.
+\end{aligned}
+\end{equation}
+この同値には混合階数、一般Poisson階数、第二純粋曲線の型、境界直線の
+Poisson性に関する追加仮定はない。
+\end{theorem}
+\begin{proof}
+行列と射影ベクトル場の対応は $[X_T,X_{T'}]=X_{[T',T]}$ を満たす。
+従って二つのsource方向を含むJacobi式は
+\[
+ F=a(a-1)(U_a+V_b)-(2a-1)U+[V,U]=0
+\]
+である。この多項式の係数が正確に式\eqref{eq:product-concurrent-flat-ten}である。
+見かけの四次項は式\eqref{eq:product-concurrent-UV}の射影性により相殺する。
+残りのJacobi式は、八つのsourceベクトル場の一次独立性とそのLie括弧表により
+式\eqref{eq:product-concurrent-cubic-eight}に等しい。
+この後半の式は第一純粋係数によらず、三角形の場合の
+式\eqref{eq:product-triangle-cubic-eight}と同じものである。
+以上は係数恒等式による同値であり、閉点への制限を必要としない。
+\end{proof}
+
+\begin{proposition}[三境界の冪零束と共点の可換対]
+\label{prop:product-concurrent-boundary-pencils}
+Poisson閉点に対し、三つの行列束
+\begin{equation}\label{eq:product-concurrent-boundary-pencils}
+ P+zR,\qquad P+C+K+z(R+L),\qquad K+zL
+\end{equation}
+の全ての元は冪零である。特に $R,L$ は可換な冪零行列であり、
+$\langle R,L\rangle$ の全ての元は冪零である。
+この可換性は共点における制約であり、三角形の対数切片の可換性を流用したものではない。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:product-concurrent-flat-ten}から
+\begin{align*}
+ [Q+zD+z^2L,P+zR]&=-(P+zR),\\
+ [Q+S+z(D+K)+z^2L,P+C+K+z(R+L)]&=P+C+K+z(R+L),\\
+ [S+z(D-C)-z^2R,K+zL]&=-(K+zL)
+\end{align*}
+を得る。最後の式は $u=1/a,v=b/a$ の無限遠チャートでも確認できる。
+このチャートでは純粋係数は $u(u-1)$、境界上の混合係数は
+\[
+ U'|_{u=0}=-K-vL,\qquad
+ V'|_{u=0}=S+v(D-C)-v^2R
+\]
+である。$[H,N]=\pm N$ なら $\operatorname{tr}(N^j)=0$ が
+$j=1,2,3$ について成り立つので $N$ は冪零である。
+多項式性により各束の無限遠の元も冪零となる。
+また $F_{03}=0$ より $[R,L]=0$ である。
+可換な二つの冪零行列の線型結合も冪零であることから最後の主張を得る。
+\end{proof}
+
+可換対が $\dim\langle R,L\rangle=2$ を満たし、その線型包の全ての非零元の階数が一なら、
+共通像型または共通核型となる。
+これは補題\ref{lem:product-triangle-nilpotent-pencil}の五型に可換性を課しても従う。
+共通像型の独立な順序付き対は、target共役だけで
+\begin{equation}\label{eq:product-concurrent-common-image-pair}
+ R=E_{01},\qquad L=E_{02}
+\end{equation}
+にできる。ここで $R,L$ の任意の基底変更をsourceの射影変換と同一視していない。
+
+\begin{theorem}[独立な共通像対の非放物枝の全帰属]
+\label{thm:product-concurrent-common-image-nonparabolic}
+式\eqref{eq:product-concurrent-common-image-pair}を満たすPoisson閉点を考える。
+このとき $C,D,P,K$ は直線 $\CC e_0$ を保存し、ある $x\in\CC$ に対して
+\[
+ Q_{10}=S_{20}=0,\qquad Q_{20}=-x,\qquad S_{10}=x
+\]
+である。$x=0$ なら八つの行列は全てこの直線を保存する。
+$x\ne0$ の全閉点は、以下の六パラメーター
+\[
+ (t,u,v,p,q,n)\in\CC^*\times\CC^5
+\]
+の族に正確に等しく、$x=t^2$ である。
+\begin{equation}\label{eq:product-concurrent-image-nonparabolic-small}
+\begin{gathered}
+ C=\begin{pmatrix}0&-u&-v\\0&-t&0\\0&0&t\end{pmatrix},\quad
+ D=\begin{pmatrix}-t&-p&-q\\0&0&0\\0&0&t\end{pmatrix},\\
+ P=\begin{pmatrix}0&-v+t^{-1}&0\\0&0&0\\0&t&0\end{pmatrix},\quad
+ K=\begin{pmatrix}0&0&-u+t^{-1}\\0&0&-t\\0&0&0\end{pmatrix},\\
+ B=\frac{cd(c+d)}{t}.
+\end{gathered}
+\end{equation}
+残る二行列は、
+\begin{gather*}
+ k=n-pv+qu-uv-(u+v)/t+2/t^2,\\
+ \ell=-qv+q/t+v^2-2v/t+t^{-2},\qquad
+ m=-pu+p/t+u/t-t^{-2}
+\end{gather*}
+と置いて
+\begin{equation}\label{eq:product-concurrent-image-nonparabolic-large}
+\begin{gathered}
+ Q=\begin{pmatrix}
+ \frac{t(2q-v)}3&-k&-\ell\\
+ 0&\frac{t(2v-q)}3&0\\
+ -t^2&tu-1&-\frac{t(q+v)}3
+ \end{pmatrix},\\
+ S=\begin{pmatrix}
+ -\frac{t(2p-u)}3&-m&-n\\
+ t^2&\frac{t(p-2u)}3&tv-1\\
+ 0&0&\frac{t(p+u)}3
+ \end{pmatrix}.
+\end{gathered}
+\end{equation}
+この全族は既知の十八次元成分 $\mathcal C_{\mathrm{conc}}$ に属する。
+第二純粋曲線も相異なる共点三直線であり、三角形ではない。
+\end{theorem}
+\begin{proof}[正常形の必要性と十分性]
+まず式\eqref{eq:product-concurrent-flat-ten}に $R=E_{01},L=E_{02}$ を代入する。
+定数係数の線型式を消去すると、$C,D,P,K$ の第一列の非対角成分は零となり、
+$Q,S$ の第一列の非対角成分はそれぞれ $(0,-x)^T,(x,0)^T$ となる。
+命題\ref{prop:product-concurrent-boundary-pencils}より
+$P,K,P+C+K$ は冪零であるから、保存される直線 $\CC e_0$ 上の固有値は零である。
+従って $P_{00}=K_{00}=C_{00}=0$ も成立する。
+
+$x\ne0$ とする。全行列式の非対角成分と対角成分を順に消去すると、
+ある $t$ に対して
+\[
+ C_{11}=-t,\quad C_{22}=t,\quad D_{00}=-t,\quad D_{11}=0,\quad
+ D_{22}=t,\quad P_{21}=t,\quad K_{12}=-t,\quad x=t^2
+\]
+となる。この段階で用いる除算は $x$ の冪だけであり、最後の等式から $t\ne0$ を得る。
+次に $u=-C_{01},v=-C_{02},p=-D_{01},q=-D_{02}$ と書く。
+$t$ の冪だけを除算して残る線型係数を消去すると、
+$C,D,P,K$ は式\eqref{eq:product-concurrent-image-nonparabolic-small}の形となり、
+$Q,S$ は式\eqref{eq:product-concurrent-image-nonparabolic-large}の形になる。
+最後の三つのスカラー式を明示すると、$Q_{01}=-k,Q_{02}=-\ell,
+S_{01}=-m,S_{02}=-n$ に対して
+\begin{align*}
+ \ell&=-qv+q/t+v^2-2v/t+t^{-2},\\
+ m&=-pu+p/t+u/t-t^{-2},\\
+ k&=n-pv+qu-uv-(u+v)/t+2t^{-2}
+\end{align*}
+であり、他の五パラメーターに制約は残らない。
+この消去は、三つの境界束のトレース二乗・三乗の係数を加えた後の
+可逆な線型消去としても再現できる。
+
+表示行列を八つの三次式へ代入すると $B=cd(c+d)/t$ が解となる。
+一意性は全パラメーターで成り立つ。実際、二つの解の差を $\Delta$ とすると
+$\mathcal L_R\Delta=\mathcal L_L\Delta=0$ であり、
+\[
+ X_R=-c(c\partial_c+d\partial_d),\qquad
+ X_L=-d(c\partial_c+d\partial_d)
+\]
+より $\Delta$ は斉次三次式となる。その空間上の $\mathcal L_C$ の固有値は
+$-3t,-t,t,3t$ で、全て非零である。よって $\Delta=0$ である。
+逆に表示された全パラメーターについて十行列式と八三次式が恒等的に零となる。
+以上により零値を含む $u,v,p,q,n$ の全点で必要性・十分性を得る。
+\end{proof}
+
+\begin{proof}[$\mathcal C_{\mathrm{conc}}$ への全帰属]
+パラメーター空間 $\CC^*\times\CC^5$ は既約なので、表示族の像の閉包も既約である。
+この閉包が $\mathcal C_{\mathrm{conc}}$ の既知の滑らかな点を含むことを示す。
+式\eqref{eq:product-concurrent-eighteen-symmetric}の $h=3,q=0$ の点を用いる。
+そこでの第一座標を $x$ とし、$a=(x+1)/2$、全体尺度 $-1/2$ とすると
+第一純粋係数は $a(a-1)$ となる。続いてtargetに
+\[
+ g=\begin{pmatrix}0&0&2\\0&4&2\\1&0&0\end{pmatrix},\qquad M\longmapsto g^{-1}Mg
+\]
+を施すと、全混合行列は表示族の
+\[
+ (t,u,v,p,q,n)=(-1/2,-2,-1,-6,-3,0)
+\]
+に一致し、第二純粋係数も $-2cd(c+d)$ に一致する。
+この点は定理\ref{thm:product-common-kernel-concurrent-component}で認証された
+全Poisson概型の滑らかな点の群・尺度移動である。
+従って通過する既約成分は $\mathcal C_{\mathrm{conc}}$ だけである。
+既約な表示族の閉包は一つの既約成分に含まれ、その成分がこの点を含むため、
+閉包全体が $\mathcal C_{\mathrm{conc}}$ に入る。
+target共役に戻せば、任意の独立な共通像対に対する主張を得る。
+\end{proof}
+
+\begin{proposition}[共通像の残る放物枝の第二純粋曲線]
+\label{prop:product-concurrent-common-image-parabolic-reduction}
+上の定理の $x=0$ 枝では $B$ は $e_0=[1:0:0]$ において二重以上に消える。
+従って $B$ が相異なる共点三直線なら、その共点は $e_0$ である。
+この場合、因子交換後にその三直線を標準表示へ移すと、
+交換側の共点対は $R'=L'=0$ になる。
+この命題は $R'=L'=0$ 枝の全帰属を主張するものではない。
+\end{proposition}
+\begin{proof}
+八行列は $e_0$ を固定するので、その射影ベクトル場は全て $(c,d)=(0,0)$ で消える。
+式\eqref{eq:product-concurrent-cubic-eight}の $R$ の式では、
+$R,L$ が二次ベクトル場であるため、外積項の最低次数は三である。
+一方 $B=B_0+B_1+B_2+B_3$ を次数別に分けると
+\[
+ \mathcal L_RB=c(3B_0+2B_1+B_2).
+\]
+次数一・二の比較から $B_0=B_1=0$ を得る。
+相異なる共点三直線の二重以上の点はその共点だけなので、共点は $e_0$ である。
+混合二ベクトルの $e_0$ 上の値は零であり、因子交換後の共点での二つの
+混合係数、すなわち $R',L'$ はともに零となる。
+\end{proof}
+
+\paragraph{検算の範囲.}
+\nolinkurl{computations/check_product_concurrent_pure_reduction.py} は、
+全六十四＋十係数のJacobiとの一致、無限遠を含む三境界の恒等式、
+共通像枝の局所化消去、六パラメーター族の普遍Jacobi、第二純粋係数の一意性、
+既知の滑らかな点との全係数一致を有理数上で検証する。
+帰属の証明には既存の滑らかさの認証を使い、それを今回再計算したとはしない。
+本節だけでは共通像の $x=0$ 枝、共通核型、比例対、零対を尽くしていない。
+固定第一純粋係数の切片概型の根基性や局所環も結論しない。

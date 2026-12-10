@@ -1,6 +1,6 @@
 # 分類範囲と証明を選ぶ地図
 
-2026-12-10 / v0.63。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
+2026-12-10 / v0.64。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
 
 <a id="coverage"></a>
 
@@ -28,7 +28,10 @@
 | 両pureが零、mixed8（全体） | 全閉点がM∪P0_8へ帰属。M以外は双対Casimir軌道 | [開Cartan軌道](../papers/sections/product_puremixed_rankeight_cartan.tex)、`thm:product-puremixed-rankeight-membership` |
 | 両pureが零（全体） | 混合階数・一般Poisson階数を制限せず全Poisson既知成分へ帰属 | [純混合全体の総括](../papers/sections/product_puremixed_rankeight_cartan.tex)、`cor:product-puremixed-all-membership` |
 | 固定部分概型P0の成分 | 正確にM19、P0_2 16、P0_4 16、D0（13次元）、P0_8 9の五成分。D0は一般非被約・接次元17、他四成分は一般滑らか | [固定P0の五成分](../papers/sections/product_puremixed_five_components.tex)、`thm:product-puremixed-five-components` |
-| 相異なる共点三直線、または三重直線 | 既知成分と指定族はあるが、純粋型全体の尽性は未完 | [残る境界入力](product_line_boundaries.md#doubleline-next) |
+| 共点三直線、三境界が全てPoisson因子 | 全閉点を既知成分へ帰属。第二pureも共点ならZ_TT、三重ならN_x^ham、零ならN_x | [全境界Poisson枝](../papers/sections/product_concurrent_logarithmic.tex)、`thm:product-concurrent-logarithmic-membership` |
+| 共点三直線、独立共通像の非放物共点対 | 全六係数正常形を既知十八次元C_concへ帰属 | [全係数還元と正常形](../papers/sections/product_concurrent_pure_reduction.tex) |
+| 共点三直線、全体 | 共点の可換冪零対は全元の行列階数が1以下。残る平方零対の全補完は未完 | [正則共点対の排除](../papers/sections/product_concurrent_regular_center.tex)、[残る入力](product_line_boundaries.md#concurrent-input) |
+| 三重直線、全体 | 最高次束は全Poisson階数で冪零。例外非三角化二平面を排除。上三角型の全補完は未完 | [全係数還元](../papers/sections/product_tripleline_pure_reduction.tex)、[残る入力](product_line_boundaries.md#tripleline-input) |
 
 階数二・被約既約・二次曲線＋直線・二重直線＋別線・三角形の尽性を合わせた `cor:product-remaining-pure-three-types` により、未帰属点の各pureは零・相異なる共点三直線・三重直線の三型に限る。これに両pure零の全帰属を加えると、未帰属点では少なくとも一方のpureが非零の共点三直線または三重直線である。これは新成分が各型に存在するという主張ではない。106成分の相異性と一般局所環は[成分表](../papers/sections/product_component_catalogue.tex)に集約する。
 

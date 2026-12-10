@@ -1,0 +1,140 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.64. 指定した二変数三次式を保つ退化と三境界Poisson枝。
+
+\subsection{共点三直線の三境界がPoisson因子となる場合}
+\label{sec:product-concurrent-logarithmic}
+
+本節では第一純粋係数を $A=a(a-1)$ とし、三本の直線
+$a=0,1,\infty$ の全てが全Poisson構造のPoisson因子となる場合を尽くす。
+第一純粋式の零因子であることだけから、この条件を仮定することはできない。
+まず、共線な可換支持とその不変三次式を同時に変形する補題を示す。
+これは補題\ref{lem:product-triangle-log-pair-deformations}の共通像型の変形を、
+三次式の四係数について一様な多項式行列で実現するものである。
+
+\begin{lemma}[指定した三次式を持つCartan退化]
+\label{lem:product-concurrent-prescribed-cartan-degeneration}
+$p\in\PP^2$ に対応する共線可換二平面を $U_p$、
+それが保存する純粋三次式の四次元空間を $K_p$ とする。
+任意の $p,q$ と任意の
+\[
+ A\in K_p,\qquad B\in K_q,\qquad R\in U_p\otimes U_q
+\]
+について $A+R+B\in\mathcal Z_{TT}$ である。
+零式、重根を持つ二変数三次式、退化した混合係数も全て含む。
+\end{lemma}
+
+\begin{proof}
+まず $p=[1:0:0]$、$U_p=\langle E_{01},E_{02}\rangle$ とする。
+四係数 $r,k,l,m$ と変形変数 $t$ に対し、
+\begin{equation}\label{eq:product-concurrent-cartan-matrices}
+\begin{split}
+ U_t&=\begin{pmatrix}
+ 0&1&0\\
+ 2t^2(r^2-km)&tr&tk\\
+ t^2(kl-rm)&-tm&-tr
+ \end{pmatrix},\\
+ V_t&=\begin{pmatrix}
+ 0&0&1\\
+ t^2(kl-rm)&-tm&-tr\\
+ 2t^2(m^2-rl)&tl&tm
+ \end{pmatrix}
+\end{split}
+\end{equation}
+と置く。両者はトレース零で、直接乗算により $[U_t,V_t]=0$ である。
+これらは\S\ref{sec:product-puremixed-spectral-cubic}の三次可換代数の
+正則表現を転置して四係数を $t$ 倍した行列でもある。
+$U_0=E_{01},V_0=E_{02}$ であり、
+$X=(x_0,x_1,x_2)^t$ と置くと
+\begin{equation}\label{eq:product-concurrent-cartan-prescribed-jet}
+ \left.\frac{\det(X,U_tX,V_tX)}{t}\right|_{t=0}
+ =-l x_1^3-3m x_1^2x_2-3r x_1x_2^2-k x_2^3.
+\end{equation}
+分子の定数項は零なので、左辺の $t$ による除算は多項式の完全除算である。
+右辺は全ての二変数三次式を一意に表す。
+
+$D_t=\operatorname{diag}(1,t,t)$ とすると
+$U_t=tD_tU_1D_t^{-1}$、$V_t=tD_tV_1D_t^{-1}$ である。
+例えば $(r,k,l,m)=(0,1,1,0)$ では $U_1$ の特性多項式は $z^3-1$ となる。
+従って四係数空間の稠密開集合で、$t\ne0$ の二行列はCartan部分代数の基底である。
+ここで二行列の独立性は第一行から常に従う。
+
+左右の因子で独立にこの構成を行い、同じ変形変数 $t$ を使う。
+左の二つの射影場を $u_{1,t},u_{2,t}$、右を $v_{1,t},v_{2,t}$ とし、
+与えられた混合係数を $R=\sum_{i,j}r_{ij}u_{i,0}\wedge v_{j,0}$ と書く。
+次の双ベクトルは $t=0$ まで正則に延長する。
+\[
+ \pi_t=t^{-1}u_{1,t}\wedge u_{2,t}
+       +\sum_{i,j}r_{ij}u_{i,t}\wedge v_{j,t}
+       +t^{-1}v_{1,t}\wedge v_{2,t}.
+\]
+式\eqref{eq:product-concurrent-cartan-prescribed-jet}から、
+四係数を左右それぞれ選ぶと $\pi_0=A+R+B$ となる。
+左右がCartanとなる稠密開集合では $\pi_t$ はCartan上の双ベクトルであり、
+定理\ref{thm:product-snc-closure}の $\mathcal Z_{TT}$ に属する。
+階数の落ちる係数も、同じCartan上で非退化な係数へ近似できる。
+$\mathcal Z_{TT}$ の閉性と、全係数空間での多項式性から
+特殊な四係数と $t=0$ も含めて結論を得る。任意の $p,q$ は射影変換で移せる。
+\end{proof}
+
+\begin{theorem}[三境界Poisson枝の全帰属]
+\label{thm:product-concurrent-logarithmic-membership}
+第一純粋零曲線が相異なる共点三直線であり、その三直線が全てPoisson因子であるとする。
+この条件を満たす全閉点は認定済みの全Poisson成分へ帰属する。
+より具体的に、$A=a(a-1)$ とすると全構造は
+\begin{equation}\label{eq:product-concurrent-logarithmic-form}
+ \pi=A\partial_a\wedge\partial_b+
+ \partial_b\wedge(X+aY)+B(c,d)\partial_c\wedge\partial_d,
+ \qquad \mathcal L_XB=\mathcal L_YB=0
+\end{equation}
+となり、これらの条件は十分でもある。$[X,Y]=0$ は仮定しない。
+第二純粋係数も相異なる共点三直線なら $\pi\in\mathcal Z_{TT}$、
+三重直線または零なら $\pi\in\mathcal N_x^{\mathrm{ham}}\cup\mathcal N_x$ である。
+\end{theorem}
+
+\begin{proof}
+八行列による全混合係数の表示を
+\[
+ U=P+aC+a^2K+b(R+aL),\qquad
+ V=Q+aS+b(D+aK)+b^2L
+\]
+とする。$a=0,1$ がPoisson因子であることはそれぞれ
+\[
+ P=R=0,\qquad P+C+K=R+L=0
+\]
+に同値である。無限遠では $(u,v)=(1/a,b/a)$ とすると
+$U'=-u^2U$ なので、$u=0$ がPoisson因子である条件は $K=L=0$ である。
+従って三条件を合わせると $P=C=K=R=L=0$ となる。
+第一平坦性条件
+\[
+ A(U_a+V_b)-A'U+[V,U]=0
+\]
+はこのとき $AD=0$ であり、$D=0$ となる。
+残るJacobi条件はちょうど $\mathcal L_{X_Q}B=\mathcal L_{X_S}B=0$ である。
+これで式\eqref{eq:product-concurrent-logarithmic-form}の必要十分性を得る。
+
+$B=0$ なら $\pi=\partial_b\wedge(-A\partial_a+X+aY)$ は一般階数二以下であり、
+定理\ref{thm:product-double}の $\mathcal N_x$ に属する。
+$B$ が三重直線なら、第二因子の射影変換で
+$B=\beta\partial_c\wedge\partial_d$、$\beta\ne0$ とできる。
+その保存代数は五次元のアフィンHamilton場なので、
+定理\ref{thm:product-concurrent-hamiltonian-components}により
+$\pi\in\mathcal N_x^{\mathrm{ham}}$ である。
+
+$B$ が相異なる共点三直線なら、$B=\beta c(c-1)$ とできる。
+その保存代数は $\langle\partial_d,c\partial_d\rangle$ である。
+実際、全八係数の射影場に $\mathcal L_XB=0$ を課して係数比較すると、
+この二つ以外の係数は零となる。
+従って混合部分は
+$(r_{00}+r_{01}c+r_{10}a+r_{11}ac)\partial_b\wedge\partial_d$ であり、
+前補題を適用できる。
+残る全ての非零三次式型は、被約既約、二次曲線と直線、二重直線と別線、三角形の
+全帰属定理により処理済みである。
+第二純粋係数の零・特殊化を捨てていないので、これで全閉点を覆う。
+\end{proof}
+
+\paragraph{検算の範囲.}
+\nolinkurl{computations/check_product_concurrent_logarithmic.py}は、
+全四係数の可換性、式\eqref{eq:product-concurrent-cartan-prescribed-jet}、
+Cartanの非空開条件、左右の純粋八係数と混合四係数を持つ全族のJacobi、
+および第二純粋式の保存代数を有理数係数で検算する。
+閉成分への帰属は上記の変形と閉性による証明であり、有限個の標本から推定しない。

@@ -1,8 +1,8 @@
 # 数式検証の入口
 
-2026-12-10 / v0.63。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
+2026-12-10 / v0.64。研究を再開するときは、先に [研究方針](../00_research_plan.md) を読み、調べる命題と未解決の切片を選ぶ。この文書は実行コマンドと検証範囲の正本であり、数学的証明は [主原稿](../papers/poisson-dp6.tex)、未公表の着想・反例は [研究ノート](../notes/research_notes.md) を参照する。
 
-現行の静的監査はPASSし、193 checker・194実行コマンド・18群を照合した。`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
+現行のchecker・実行コマンド・群と参照関係は下記の静的監査で照合する。最終確認値は[原稿案内](../papers/README.md#現行版の確認状態)に記す。`check_product_trivial_tangent_residual.py` は標準実行と接空間検算を別々に掲げる。成分数や尽性の現在の主張は研究方針と原稿を正本とし、単一のcheckerの終了を全分類の確認と解釈しない。
 
 ## 分類・成分・証明を検索する
 
@@ -62,6 +62,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 | 再開する問題 | 最初に見る実行群 | 注意する範囲 |
 |---|---|---|
+| 共点三直線・三重直線の残部 | `concurrent_triple` | 共点可換対の平方零制約、全境界Poisson枝・共通像非放物枝の全帰属、三重直線の七最高次入力。全pure型の尽性は未完 |
 | 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの六成分と境界族を加え、R,S同時非零を含む全アフィン切片は帰属済み。零端点P=E02,R=L=0の五正常形も尽くし、一方pureが三角形である全閉点を帰属した |
 | 二重直線型の全帰属と局所構造 | `doubleline` | 定数E10の三留数型を含め全境界・全補完を帰属。非零境界の全十行列・八純粋式、実族、全Jacobi微分を使う |
 | 固定pure零と一般mixed支持 | `puremixed` | 全purezeroの全Poisson既知成分への帰属と、固定P0の正確な五成分を区別する。D0（13次元）は一般非被約・接17、他四成分は一般滑らか。残る副課題はD0の横断Artin環と五成分の交叉 |
@@ -73,9 +74,9 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 ## 環境・依存・コードの役割
 
-数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。SymPy依存と標準ライブラリのみのcheckerの内訳は、ローカルimportを含めた静的監査で確認する。外部cube入力を除く数学checkerは追加データや保存済みCAS出力を必要としない。検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
+数式検算の確認環境はPython 3.12.16 / SymPy 1.14.0。SymPy依存と標準ライブラリのみのcheckerの内訳は、ローカルimportを含めた静的監査で確認する。外部cube入力を除く数学checkerの再現入力は本repo内に揃う。三重直線の例外束排除は同梱の `product_tripleline_exceptional_certificate.json` を読む。これは全有理係数の多項式演算回路であり、Gröbner探索ログではない。その他の基底・係数式・小行列式はコードから再生成する。検索・候補絞込みは二つの小さいJSON索引を読む。基底・係数式・小行列式はコードから再生成する。
 
-各checkerに直接実行する検証処理があり、一部は他のcheckerから共通関数として再利用される。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現行の静的監査では共通再利用75・単独118、ローカルimport依存341辺を照合した。
+各checkerに直接実行する検証処理があり、一部は他のcheckerから共通関数として再利用される。下表の「検証・共通」はこの兼用を表す。「検証」だけのものも独立の証明書であり、他からimportされないという理由で削除しない。現行の再利用数とimport依存辺数は `--audit` で再生成し、最終確認値を原稿案内に記す。
 
 | 共通入口 | 主な役割 |
 |---|---|
@@ -119,6 +120,19 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 ## 主題別の全実行コマンド
 
 以下のコマンド表をrunnerも読む。各コードは一つの主題に置き、元の検証内容を保持している。「対応」は数学的証明または補助計算を解釈するノートへのリンクである。数式の仮定・尽性・幾何的議論はリンク先を参照し、コードの有限計算がそれらすべてを置き換えるとは考えない。
+
+### concurrent_triple / 共点三直線・三重直線の全係数還元
+
+一般Poisson階数を制限せず全64混合＋10第二pure係数を扱う。共点の正則冪零対を排除し、全境界Poisson枝と独立共通像の非放物枝を既知成分へ帰属する。三重直線では最高次束を七入力へ還元する。純粋型全体の尽性は未完。
+
+`python computations/run_checks.py --dry-run concurrent_triple` で実行内容を表示する。
+
+| 実行コマンド | 検証内容 | 役割・対応 |
+|---|---|---|
+| `python computations/check_product_concurrent_pure_reduction.py` | 全74係数の必要十分系、三境界冪零束、共通像x≠0の全局所化消去、六係数正常形・全Jacobi・Bの一意性、既知C_conc滑らか点との全係数一致。SymPy使用 | 検証。[本文](../papers/sections/product_concurrent_pure_reduction.tex) |
+| `python computations/check_product_concurrent_regular_center.py` | 正則共点対の実source正常化、可換型の有限零点矛盾、非可換二型の全係数73段の有理pivot消去と最後の単位恒等式。SymPy使用 | 検証。[本文](../papers/sections/product_concurrent_regular_center.tex) |
+| `python computations/check_product_concurrent_logarithmic.py` | 指定四係数三次式を持つ可換Cartan退化とdet/t、左右純粋八＋混合四係数の全Jacobi、第二pureの保存代数。帰属は本文の閉性と合わせる。SymPy使用 | 検証。[本文](../papers/sections/product_concurrent_logarithmic.tex) |
+| `python computations/check_product_tripleline_pure_reduction.py` | 全74係数の必要十分系、最高次trace、実GL2と平行移動、三次rank21/minor−27、二次rank15/minor4κ^7、全27残余＋κτ−1から1を導く480節点証明書。SymPy使用 | 検証。[本文](../papers/sections/product_tripleline_pure_reduction.tex)、[必要証明書](product_tripleline_exceptional_certificate.json) |
 
 ### triangle / 三角形の境界と最小入力
 
@@ -479,17 +493,13 @@ Gaussian支持、affine/放物/零因子構造、尽性と全概型の非被約�
 ## 外部入力と確認状態
 
 
-現行v0.63では、mixed8の全Poisson点をM∪P0_8へ帰属した。可逆な片側Jacobi解がMとその行列転置の二つの19次元成分で尽くされ、反対側条件が第二成分を双対Casimir軌道へ制限する。一般Poisson階数二以下とmixed≤7の既証帰属を合わせ、`cor:product-puremixed-all-membership` により両pure零の全閉点を全Poisson概型の既知成分へ帰属した。
+現行v0.64では `concurrent_triple` の四checkerを全実行し、全項目PASSを確認した。共点型では全74係数のJacobi恒等式、三境界、正則共点対の全消去、共通像非放物枝の必要十分正常形、第二pureの一意性と既知滑らか点の同定、指定三次式を持つCartan退化を再現した。三重直線型では最高次冪零性を支える恒等式、三次・二次系の全解と非零小行列式、480節点の有理係数演算証明書による単位イデアルを確認した。
 
-固定P0の成分は、これとは別に正確五成分である。D0=⋃h_p⊗h_qは13次元、一般混合階数3・一般Poisson階数2であり、その一般点は既知四成分の外にある。N_x^0=⋃n_p⊗sl3とその因子交換は、Mからの一径数極限と、その点の固定pure零接次元19から全てMに入る。一般Poisson階数二と四の分類を合わせた七つの閉族による被覆を用い、M19・P0_2 16・P0_4 16・D0（13次元）・P0_8 9で尽くされる。D0に沿って一般非被約で、一般接次元17・横断接次元4となる。
+新規四節は、作成担当以外のAIが独立に読み、sourceで許される正常化、特殊係数・κ=0/≠0の全被覆、全残余系からの恒等式、既約族と滑らかな通過点による成分帰属を点検した。原稿の証明、独立読解、数学checkerの実行、静的監査、組版を区別する。形式証明器や人間の査読による確認ではない。先行研究との網羅的な新規性確認も未完である。
 
-追加した rankeight_cartan と five_components は担当による `--certificates` 実行で全項目PASSを確認した。前者は安定化群・括弧核・quasicentroidの全定係数行列、後者はD0の全係数、閉条件、軌道と接空間、N_x^0の実極限と滑らかさ証明書を検算する。七次元の三checkerと spectral_cubic の既存実行・独立読解も保持する。全解の被覆、既約性、成分性、一般非被約性は原稿の証明に依存し、有限標本だけから一般化していない。
+既存の106成分と一般局所環、純混合全閉点の帰属、固定P0の正確な五成分とD0の一般非被約性を保持する。これらの既存checkerを今回一括再実行したという意味ではない。全Poisson概型の下界106は不変で、残る主入力は共点の平方零対と三重直線の七最高次表示の全補完である。D0の横断Artin環と五成分交叉は副課題として残る。
 
-`route pure_zero` は全Poisson既知成分への全閉点帰属、`route fixed_pure_zero_components` は固定P0の五成分と残る局所課題を返す。全Poisson概型の主入力は共点三直線・三重直線へ移り、D0の横断Artin環の長さ・生成関係・冪零次数と五成分の交叉は副課題として未完である。全Poisson概型の106成分という下界は増やしていない。
-
-現行版の静的監査は終了コード0でPASSした。193 checker・194コマンド・18群、共通再利用75・単独118、ローカルimport依存341辺、106成分・27分類領域、200 TeXソース・1682ラベル・30引用キーを照合した。LuaLaTeX・latexmk組版もPASSし、656頁・240しおりのPDFとSyncTeXを生成した。未定義参照・引用、重複ラベル、欠落字形、overfull/underfull、LaTeX errorはいずれも0。既存のnamerefのlabel再定義とltjsarticleの旧式\rm警告は残る。表紙と106,109〜113,656頁の表示を確認し、全頁の目視は実施していない。最終実行・独立読解・静的監査・組版は別々の状態として[原稿案内](../papers/README.md#現行版の確認状態)に集約する。rank8の開軌道・二成分・跡転置と剛性、五成分の全被覆・局所結論は、別担当のAIが独立に全文を監査しPASSを確認した。形式証明器や人間の査読による確認とは区別する。静的監査は数学checkerを実行しない。
-
-106成分索引・候補診断・変更影響の検算選択を継続利用する。既に確認したζ5はJ/G/G×尺度=68/15/16・mixed5、分離例は60/12/13・mixed0、零例の接次元は84である。有理数入力の検証と不正入力の拒否、特殊化を許す候補条件を維持する。今回新しい成分の認定や全既存checkerの一括再実行は行わない。
+最終静的監査・LuaLaTeX組版・PDF表示確認の状態は[原稿案内](../papers/README.md#現行版の確認状態)を正本とする。`--audit` は数学checkerを実行しない。既存の候補診断・106成分索引・変更影響による計算選択を継続利用する。
 
 cube監査だけは、別の `nc-birat-3folds` checkout が必要である。入力を最新HEADへ読み替えず、commit `6887c8af698515785ae5da06bbb70f0abe75879b` と `monograph/classification_cube.tex` の `cube:th:classification` を用いる。checker自身がHEADを照合し、八つの小行列式だけを再現する。GIT・量子化など同repoの後続結果を再検証するコマンドではない。
 

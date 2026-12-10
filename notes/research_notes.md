@@ -1,10 +1,12 @@
 # 研究ノートの入口
 
-2026-12-10 / v0.63。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
+2026-12-10 / v0.64。研究全体の目標・優先順位は[研究方針](../00_research_plan.md)、十分な証明は[主原稿](../papers/poisson-dp6.tex)と[論文の読む順](../papers/README.md)、再現手順は[計算索引](../computations/README.md)を正本とする。以下の主題別ノートには、再開に必要な具体入力、再利用できる構成、障害・反例、未決の局所問題、文献比較を置く。
 
 三角形pureを持つ全Poisson閉点に加え、**両pure零の全Poisson閉点も帰属済み**である。統括は `cor:product-puremixed-all-membership`。[mixed4](product_pure_zero.md#rank-four)はP0_4∪M、[mixed5](product_pure_zero.md#rank-five)・[mixed6](product_pure_zero.md#rank-six)・[mixed7](product_pure_zero.md#rank-seven)はMへ入り、[mixed8](product_pure_zero.md#rank-eight)はM∪P0_8に入る。一般Poisson階数二以下とmixed≤3の既証結果を合わせて全閉点を覆う。全Poisson概型の次の主入力は[共点三直線・三重直線](product_line_boundaries.md#doubleline-next)である。
 
 **固定pure零部分概型P0は正確に五つの既約成分を持つ。** M19、P0_2 16、P0_4 16、[両側放射支持D0（13次元）](product_pure_zero.md#fixed-pure-components)、P0_8 9である。D0に沿って一般非被約で、一般接次元17・横断接次元4となり、他四成分は一般に滑らかである。D0の横断Artin環・五成分の交叉を副課題として整理し、全Poisson概型の認定成分数106へ加算しない。
+
+[共点三直線の全係数系](product_line_boundaries.md#concurrent-input)では、共点の可換冪零対に正則元を含む場合を排除し、全境界Poisson枝と独立共通像の非放物枝を全帰属した。[三重直線の最高次束](product_line_boundaries.md#tripleline-input)は全Poisson階数で冪零となり、非三角化例外二平面を排除済み。全体の尽性と、これらの部分領域の決着を区別する。
 
 ## 分類範囲と再開入力の選択
 

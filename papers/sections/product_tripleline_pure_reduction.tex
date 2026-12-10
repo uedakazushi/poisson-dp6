@@ -1,0 +1,249 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.64. 三重直線純粋成分の全係数還元。
+
+\subsection{三重直線純粋成分の全係数系と最高次行列束}
+\label{sec:product-tripleline-pure-reduction}
+
+第一純粋三次式が三重直線である場合を、Poisson階数を制限せずに扱う。
+第一因子の射影変換と双ベクトル全体の非零定数倍により、
+アフィン座標 $(a,b)$ で $A=1$ と規格化する。
+第二純粋成分 $B=B(c,d)\partial_c\wedge\partial_d$ の十係数は任意に保つ。
+特に $B=0$ も含み、$\pi^2=0$ は仮定しない。
+以下の全係数系は必要十分であり、最高次行列束による正常化は閉点の還元である。
+残った正常族の全てを既知成分へ帰属させる定理ではない。
+
+射影ベクトル場 $X_M$、第一因子の基底 $S_0,\ldots,S_7$、
+八行列 $M_0,\ldots,M_7$ と $U,V$ は
+式\eqref{eq:product-triangle-source-basis}、\eqref{eq:product-triangle-UV}
+の規約を使う。従って $[X_M,X_N]=X_{[N,M]}$ であり、
+全64個の混合係数を保持した双ベクトルは
+\[
+ \pi=\partial_a\wedge\partial_b
+      +\partial_a\wedge X_U+\partial_b\wedge X_V+B
+\]
+である。$C=M_6,D=M_7$、$Q=aC+bD$ と置く。
+
+\begin{theorem}[三重直線純粋成分の全係数還元]
+\label{thm:product-tripleline-pure-finite-reduction}
+$A=1$ を持つ大域双ベクトルについて、次が成り立つ。
+\begin{enumerate}
+ \item Poisson条件は式\eqref{eq:product-tripleline-flat-ten}の十行列方程式と、
+ 式\eqref{eq:product-triangle-cubic-eight}の八三次式方程式に必要十分である。
+ これは64個の混合係数と十個の第二純粋係数に対する
+ $80+80$ 個のスカラー生成式であり、独立性は主張しない。
+ \item $\langle C,D\rangle$ の全元は冪零である。
+ \item 第二因子の射影変換、第一因子のアフィン変換、
+ 双ベクトル全体の非零定数倍により、最高次係数対は
+ 次の七つのいずれかにできる。
+ \begin{equation}
+  \label{eq:product-tripleline-seven-highest-types}
+  \begin{gathered}
+   (0,0),\qquad (E_{01},0),\qquad (N,0),\\
+   (E_{01},E_{12}),\qquad (N,E_{02}),\qquad
+   (E_{01},E_{02}),\qquad (E_{02},E_{12}),
+   \qquad N=E_{01}+E_{12}.
+  \end{gathered}
+ \end{equation}
+ 行列束の一般分類に現れる例外型
+ $\langle N,E_{10}-E_{21}\rangle$ は、平坦性だけで排除される。
+\end{enumerate}
+最後の主張は最高次係数の正常化であり、残る行列係数と $B$ を固定しない。
+また各表示について解が必ず存在するとも、異なる表示が異なる成分を定めるとも主張しない。
+\end{theorem}
+
+\paragraph{全Jacobi方程式.}
+$[i,j]=[M_i,M_j]$ と略記する。最初の二つのJacobi式は
+\[
+ \mathcal F=U_a+V_b+[V,U]=0
+\]
+に同値である。$\mathcal F=\sum a^ib^jF_{ij}$ の係数は
+\begin{equation}
+ \label{eq:product-tripleline-flat-ten}
+ \begin{aligned}
+ F_{00}&=[3,2]+M_0+M_1,&
+ F_{10}&=[3,0]+[5,2]+3C,\\
+ F_{01}&=[1,2]+[3,4]+3D,&
+ F_{20}&=[3,6]+[5,0],\\
+ F_{02}&=[1,4]+[7,2],&
+ F_{11}&=[1,0]+[3,7]+[5,4]+[6,2],\\
+ F_{30}&=[5,6],&F_{03}&=[7,4],\\
+ F_{21}&=[1,6]+[5,7]+[6,0],&
+ F_{12}&=[1,7]+[6,4]+[7,0].
+ \end{aligned}
+ \qquad(F_{ij}=0)
+\end{equation}
+残る二つのJacobi式は第一因子の場
+$\sum_kT_kS_k$ の二係数である。
+ここで $T_k$ は式\eqref{eq:product-triangle-cubic-eight}と同じ三次式である。
+第二純粋成分は $a,b$ に依存しないため、これらの式には第一純粋係数 $A$ は現れない。
+$\mathfrak{sl}_3$ から射影場への写像の単射性と、八つの $S_k$ の独立性により、
+十行列と八三次式の消滅が四つの全Jacobi式に必要十分である。
+これで第一項を示した。
+
+\paragraph{トレースによる最高次係数の冪零性.}
+平坦性を
+\begin{equation}
+ \label{eq:product-tripleline-flat-trace}
+ [U,V]=M_0+M_1+3Q
+\end{equation}
+と書く。$m=1,2$ に対してトレースの巡回性から
+\[
+ 0=\operatorname{tr}\bigl(U^m[U,V]\bigr)
+  =\operatorname{tr}\bigl(U^m(M_0+M_1+3Q)\bigr)
+\]
+である。$U$ の二次斉次部分は $aQ$ なので、右辺の次数 $2m+1$ の部分は
+$3a^m\operatorname{tr}(Q^{m+1})$ である。
+従って多項式恒等式として
+\[
+ \operatorname{tr}(Q^2)=\operatorname{tr}(Q^3)=0
+\]
+となる。$\operatorname{tr}Q=0$ と Cayley--Hamilton の定理から $Q^3=0$ を得る。
+これは $a=0$ や $b=0$ の方向も含む。第二項が従う。
+
+補題\ref{lem:product-triangle-nilpotent-pencil}により、
+非零行列束は二つの一次元型と五つの二次元型に限られる。
+この補題自体は行列対でなく行列束を分類するが、今回はその基底変更も
+第一因子の座標変換で実現できる。
+実際、$x=(a,b)^t$ に対して $x'=Lx$ と変換し、変換した双ベクトルを
+$\det(L)$ で割ると $A=1$ を保ち、最高次行列対は
+\begin{equation}
+ \label{eq:product-tripleline-highest-gl2}
+ (C,D)\longmapsto\det(L)^{-1}(C,D)L^{-1}
+\end{equation}
+となる。任意の $K\in\mathrm{GL}_2(\CC)$ に対し、
+$t^3=\det K$ を満たす $t\ne0$ を取り $L=tK^{-1}$ とすれば、右辺は $(C,D)K$ である。
+この操作で第二純粋成分も同じ定数で割るのであり、その非零係数を別に固定しない。
+以下で残りの例外型を排除する。
+
+\begin{proposition}[例外冪零行列束の排除]
+\label{prop:product-tripleline-exceptional-pencil-exclusion}
+式\eqref{eq:product-tripleline-flat-trace}を満たす八行列について、
+$\langle C,D\rangle$ は
+$\langle E_{01}+E_{12},E_{10}-E_{21}\rangle$ に共役ではない。
+この主張は $B$ の存在や形を仮定しない。
+\end{proposition}
+
+\begin{proof}
+上の座標変換により
+\[
+ C=N=E_{01}+E_{12},\qquad D=J=E_{10}-E_{21}
+\]
+とできると仮定する。$H=M_0-M_1$、
+$S=a^2M_5-abH-b^2M_4$ と置くと、平坦性の三次部分は $[Q,S]=0$ である。
+ここで
+\[
+ Q^2=a^2E_{02}+abK-b^2E_{20},\qquad K=\operatorname{diag}(1,0,-1)
+\]
+なので、$Q$ は $(a,b)\ne(0,0)$ で常に正則冪零である。
+従って $\CC(a,b)$ 上で $S=\lambda Q+\mu Q^2$ と書ける。
+$(0,1),(1,0)$ 成分から $a\lambda,b\lambda$ がともに多項式であり、
+$(0,2),(2,0)$ 成分から $a^2\mu,b^2\mu$ がともに多項式である。
+互いに素な $a,b$ と次数を用いると
+\[
+ S=(\alpha a+\beta b)Q+\kappa Q^2
+\]
+となる。これは三次係数の24変数線型系の全解であり、同系には値 $-27$ の
+21次小行列式がある。
+$a=A+u,b=B+v$ という平行移動は $S$ に $(va-ub)Q$ を加える。
+従って $u=\beta,v=-\alpha$ として $\alpha=\beta=0$ とできる。
+
+まず $\kappa=0$ とする。
+$M_4=M_5=H=0$ なので、$X=M_2,Y=M_3,M=M_0=M_1$ と置けば
+\[
+ [X,Y]=2M,\quad [M,Y]=3C,\quad [X,M]=3D,\quad
+ [C,Y]=[X,D]=0,\quad [X,C]+[D,Y]=0.
+\]
+Jacobi恒等式はさらに $[X,C]=[D,Y]$ を与える。
+従って $X,Y$ は $C,D$ の双方と可換である。
+しかし
+\[
+ Z_{\mathfrak{sl}_3}(N)\cap Z_{\mathfrak{sl}_3}(J)=0
+\]
+である。実際、$N$ の中心化代数は $\langle N,N^2\rangle$ であり、
+その非零元で $J$ と可換なものはない。
+よって $X=Y=0$、さらに $M=C=D=0$ となり矛盾する。
+
+次に $\kappa\ne0$ とする。$M=(M_0+M_1)/2$ とすれば
+\begin{equation}
+ \label{eq:product-tripleline-exceptional-coefficients}
+ M_0=M-\frac\kappa2K,\quad M_1=M+\frac\kappa2K,\quad
+ M_4=\kappa E_{20},\quad M_5=\kappa E_{02}.
+\end{equation}
+二次平坦性方程式は $M,X,Y$ の24係数に関する線型系である。
+その階数は全ての $\kappa\ne0$ で15であり、非零小行列式は $4\kappa^7$ である。
+全解は次の九係数 $m_1,x_1,x_5,y_0,y_1,y_2,y_3,y_5,y_7$ を自由にして得られる。
+\begin{equation}
+ \label{eq:product-tripleline-exceptional-linear-solution}
+ \begin{gathered}
+ M=\begin{pmatrix}
+ \frac\kappa2-\frac{m_1}2+\frac{y_2-y_5}{2\kappa}&
+ \frac{-3x_1+y_3}{2\kappa}&-\frac{x_5}{\kappa}\\
+ \frac{y_0+2y_1}{\kappa}&m_1&\frac{3x_1+y_3}{2\kappa}\\
+ \frac{y_7}{\kappa}&\frac{-y_0+y_1}{\kappa}&
+ -\frac\kappa2-\frac{m_1}2-\frac{y_2-y_5}{2\kappa}
+ \end{pmatrix},\\[2mm]
+ X=\begin{pmatrix}
+ -\frac{x_1+y_3}2&-x_5&0\\
+ -\kappa^2-y_2&x_1&x_5\\
+ 2y_0+y_1&-\kappa^2+y_5&\frac{-x_1+y_3}2
+ \end{pmatrix},\qquad
+ Y=\begin{pmatrix}
+ y_0&y_2&y_3\\y_7&y_1&y_5\\0&y_7&-y_0-y_1
+ \end{pmatrix}.
+ \end{gathered}
+\end{equation}
+残る定数・一次方程式は
+\begin{equation}
+ \label{eq:product-tripleline-exceptional-low}
+ L_0=[X,Y]-2M=0,\quad
+ L_1=[M_0,Y]+[X,M_5]-3C=0,\quad
+ L_2=[M_4,Y]+[X,M_1]-3D=0.
+\end{equation}
+式\eqref{eq:product-tripleline-exceptional-linear-solution}を代入した
+$4\kappa L_0,4\kappa L_1,4\kappa L_2$ の27成分を行ごとの順序で $f_1,\ldots,f_{27}$ とする。
+これらは九係数と $\kappa$ の有理係数多項式である。
+付属する
+\nolinkurl{computations/product_tripleline_exceptional_certificate.json}
+は、有理係数多項式環
+\[
+ \mathbb Q[m_1,x_1,x_5,y_0,y_1,y_2,y_3,y_5,y_7,\kappa,\tau]
+\]
+における恒等式
+\begin{equation}
+ \label{eq:product-tripleline-exceptional-unit-certificate}
+ 1\in(f_1,\ldots,f_{27},\kappa\tau-1)
+\end{equation}
+の有限な算術証明書である。
+各行は入力多項式または以前の行の多項式倍の和を指定し、最終行は $1$ となる。
+この恒等式は直後に記す検算コードで有理数上の多項式演算だけにより検証される。
+$\kappa\ne0$ の任意の解に $\tau=\kappa^{-1}$ を代入すれば $1=0$ となるから、
+残余系には解がない。$\kappa$ の一般値への特殊化や、未分類の共鳴値での除算は用いていない。
+二つの場合で矛盾が得られ、命題が従う。
+\end{proof}
+
+この命題と冪零行列束の分類から、定理の第三項が従う。
+
+\paragraph{既存の階数二結果との関係と残る入力.}
+定理\ref{thm:product-stable-triple-line-exhaustive}では $\pi^2=0$ を仮定し、
+$B=X_U\wedge X_V$ の恒定性から得られる外積方程式を使った。
+本節の全係数還元、冪零性、例外型排除にはその外積方程式を用いていない。
+従って一般階数四の解にもそのまま適用できる。
+一方、最高次係数が残った七表示のいずれかに属することだけから、
+第二純粋成分の型や既知106成分への帰属を結論することはできない。
+次の入力は、七表示ごとに式\eqref{eq:product-tripleline-flat-ten}と
+八つの $T_k=0$ を、残る全行列係数および $B$ の十係数を保って解くことである。
+すでに純粋成分の形により帰属が証明された点には対応する既存結果を適用し、
+三重直線を含む未処理の純粋型の組合せについて閉点の全帰属を調べる。
+本節は残余イデアルの根基性、成分数の上界、特殊点の局所環を主張しない。
+
+\paragraph{検算と証明の所在.}
+\nolinkurl{computations/check_product_tripleline_pure_reduction.py} は
+共有の疎Schouten計算 \nolinkurl{computations/check_product.py} を用い、
+64個と十個の独立記号を残した四Jacobi式と十行列・八三次式の一致を確認する。
+トレース恒等式、平行移動、三次中心化系の小行列式 $-27$、
+二次系の小行列式 $4\kappa^7$ と九係数全解も確認する。
+最後に付属証明書を読み、式\eqref{eq:product-tripleline-exceptional-unit-certificate}
+を正確な有理係数多項式演算で再生する。
+証明書の検証時にはGr\"obner基底を再計算せず、数値代入も行わない。
+幾何学的正常化と場合分けの尽性は本文の証明および引用した行列束補題による。
+これは形式証明器による検証ではない。

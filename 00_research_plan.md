@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-10 / v0.63。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-10 / v0.64。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と達成基準
 
@@ -14,13 +14,17 @@
 
 固定P0の被約既約成分も正確に五つと分類した（`thm:product-puremixed-five-components`）。M・P0_2・P0_4・D0・P0_8の次元は順に19,16,16,13,9である。D0は両側共線三空間の支持を持ち、一般Poisson階数2・mixed3となる。低階数の片側共線冪零支持族Nx,Nyは、Mからの一径数退化と19次元滑らかな通過点を使って全てMへ帰属する。D0に沿う一般接空間は17次元で、P0はこの成分に沿って一般非被約、横断接空間は4次元である。横断局所環の長さ・具体的表示と全成分交叉は未決である。この結果は全Poisson概型の成分数106という下界を増やさない。
 
+共点三直線では、A=a(a−1) の全64＋10係数の必要十分系を得た。三境界の冪零束と共点の可換冪零対(R,L)を導き、この対に正則冪零元がある全枝を排除する。従って全線型結合の行列階数は1以下である。三境界が全てPoisson因子となる枝は全帰属し、両側共点型では指定した二変数三次式を保つCartan退化でZ_TTへ入る。独立共通像対の非放物枝は六係数正常形で尽くされ、既約性と既知の滑らかな通過点により全てC_concへ入る。三重直線では、最高次束の冪零性を全Poisson階数で証明し、非三角化例外束を有理係数の単位イデアル証明書で排除した。両純粋型の全体の尽性は未完である。証明の入口は[共点・三重直線章](papers/chapters/product_concurrent_triple_boundaries.tex)。
+
 ## 2. 再開する入力と優先順位
 
 | 優先 | 入力・最初の作業 | 達成基準・入口 |
 |---|---|---|
-| 1 | 一方pureが共点三直線 A=ab(a−b) の全64混合＋10第二pure係数。pure型を保つ実射影変換で境界束を正常化する | 型全体の帰属。[境界の比較](notes/product_line_boundaries.md#doubleline-next)、検索ID `concurrent_lines`。三角形のK=L=0切片の可換性を流用しない |
-| 2 | 一方pureが三重直線 A=1 の全大域混合係数と第二pure。一般Poisson階数4の未帰属点を扱う | 型全体の帰属。検索ID `triple_line`。最高次係数・零係数・全共鳴値を保持する |
+| 1 | 共点三直線 A=a(a−1)。共点の可換対(R,L)は全元の行列階数が1以下へ還元済み。独立共通像の残る放物型、独立共通核、非零比例、零対を全係数で解く | 型全体の帰属。[共点入力](notes/product_line_boundaries.md#concurrent-input)、検索ID `concurrent_lines`。全境界Poisson枝と独立共通像の非放物枝は帰属済み。R=L=0だけではU=0としない |
+| 2 | 三重直線 A=1。全階数で最高次束〈C,D〉が冪零であることと、例外非三角化二平面の排除を使用し、残る上三角四平面・一次元二型・零型の全補完を求める | 型全体の帰属。[三重直線入力](notes/product_line_boundaries.md#tripleline-input)、検索ID `triple_line`。全64混合＋10第二pure係数を保ち、rank2の外積条件を流用しない |
 | 3 | 固定P0の十三次元成分D0で、4次元の横断接空間に対するJacobi障害を求める | 一般横断Artin環の長さ・表示と五成分の交叉を決める。[純混合ノート](notes/product_pure_zero.md)。被約五成分の尽性と全Poisson閉点の帰属は完了しており、全体の尽性とは別課題 |
+
+最初の具体作業は共点の零対R=L=0とする。H(a)=D+aK、J(a)=P+a(C−D)によりU=J+aH、V=Q+aS+bH、[H,J]=0へ書き直し、残る四平坦係数と全第二pure式を解く。共通像の放物枝で第二pureも共点となる場合は、因子交換でこの零対へ還元できるため、複数の残部へ同時に寄与する。
 
 三角形pureと両pure零の全帰属が閉じたため、主入力を共点三直線・三重直線へ移す。元の全成分尽性は、各pureが零・共点三直線・三重直線である組合せのうち、零／零を除いた五型（因子交換を除く）に残る。固定P0の被約五成分は確定したので、その一般非被約構造と成分交叉の解析を副課題に置く。
 
@@ -60,7 +64,7 @@
 
 三重積の外部入力は `nc-birat-3folds` の commit `6887c8af698515785ae5da06bbb70f0abe75879b`、`monograph/classification_cube.tex` の `cube:th:classification`。指定版の尽性・一般正則性・八つの小行列式の監査を保持する。GIT・量子化は範囲外。
 
-現行版では106成分・既存の一般局所環を保持し、両pure零の全閉点の既知全Poisson成分への帰属を完了する。新たに、共線冪零二平面上で消える交代三形式の空間が11次元であることと全Jordan型の収縮を用いて、mixed7の左右支持を一つの射影共役型へ還元した。続いて三形式の外積から1+3+3分解を強制し、3×3正常形の全Jacobi系を既約な固有基底束へ還元して全M帰属を得た。高階数の可換二平面を三次結合代数へ拡張し、零スペクトル三次式の全分類および同表現Casimir pencilの全M帰属も証明した。一定80×56行列の階数45、全Jordan型、全四係数の結合性、モノポール族の全パラメーター三次式、固定pure接空間の非零小行列式を厳密計算する。本文の証明、別担当のAIによる独立読解、計算・静的監査・組版を別々に[原稿案内](papers/README.md)と[計算案内](computations/README.md)へ記す。mixed8ではCartan三形式の開軌道と安定化群を使って全帰属を証明した。固定P0では、片側共線冪零支持族の全M帰属を証明し、両側共線十三次元成分D0を加えた被約五成分の尽性を確定する。D0の一般接空間17次元から一般非被約性と横断接空間4次元を得るが、横断環の長さ・表示は未決である。Mirandaの三重被覆理論、Hitchinのco-Higgs条件、LêのCartan三形式安定化群は一次資料を確認して比較した。Poisson側の支持還元・成分帰属の文献上の新規性は未確認である。全既存証明・数学計算の一括再検証や形式証明ではない。
+現行版では106成分と既存の一般局所環・純混合五成分分類を保持し、共点三直線・三重直線の全係数還元と上記の帰属・排除を原稿へ統合する。必要十分方程式の恒等的一致、定数pivotによる消去、全パラメーターの正常形と射影同定、指定三次式を持つCartan退化、三重直線の例外束を排除する有理多項式証明書を検算する。本文の証明、別担当のAIによる独立読解、厳密計算、静的監査、組版は別々に[原稿案内](papers/README.md#現行版の確認状態)と[計算案内](computations/README.md)へ記す。全既存証明・数学計算の一括再検証や形式証明ではない。Miranda、Hitchin、Lêの一次資料に基づく比較は保持するが、Poisson側の還元・成分帰属の文献上の新規性は未確認である。
 
 通常の組版は `latexmk papers/poisson-dp6.tex`。LuaLaTeX・LuaTeX-ja・latexmk・BibTeXと日本語フォントを用い、PDFとSyncTeXは `build/` に出力する。著者欄は空。2026-12-10のcollaborator再照会でshinnosukeokawaのwriteを確認した。READMEに記載された大川・植田の共同研究として、現行の公開範囲を維持し、研究内容の保存後に共有hubを更新する。個々の論文の著者や公表合意を権限から推定しない。
 

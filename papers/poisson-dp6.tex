@@ -1,4 +1,4 @@
-% 2026-12-10 / v0.63. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-10 / v0.64. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月10日 \quad v0.63（研究草稿）}
+\date{2026年12月10日 \quad v0.64（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -92,6 +92,9 @@ Poisson境界、正則冪零元を含む束、三つの二次元平方零束、�
 十三次元成分は両側共線支持を持ち、その一般接空間は十七次元であるため一般非被約となる。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ
 零、相異なる共点三直線、三重直線の三型に限られる。
+共点三直線では共点の可換冪零対に正則元を含む場合を排除し、
+三境界が全てPoisson因子となる枝、および独立共通像の非放物枝を既知成分へ帰属する。
+三重直線では最高次束の冪零性を全階数で示し、例外非三角化二平面を排除する。
 全Poisson概型の成分の尽性は未完である。
 
 証明では、混合支持と平坦接続の幾何、モノドロミーと水平曲線の有限還元、
@@ -169,6 +172,15 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 従って未帰属点があれば、各純粋三次式は零、相異なる共点三直線、三重直線の三型に限られる
 （系\ref{cor:product-remaining-pure-three-types}）。
 百六は成分数の下界であり、総数の予想として固定しない。
+
+残る二つの非零純粋型には、第\ref{sec:chapter-product-concurrent-triple-boundaries}節の
+全係数還元を用いる。共点三直線の共点に対応する可換冪零対では、
+全線型結合の行列階数が一以下であることを証明する。
+三境界が全てPoisson因子となる枝は定理\ref{thm:product-concurrent-logarithmic-membership}で尽くし、
+独立共通像対の非放物枝は既知の十八次元成分 $\mathcal C_{\mathrm{conc}}$ へ帰属する。
+三重直線では最高次束の冪零性を一般Poisson階数を制限せず導き、
+非三角化例外二平面を全係数の有理多項式証明書で排除する。
+これらは純粋型全体の尽性を主張するものではない。
 
 三角形の尽性では、まず少なくとも一本の境界直線の逆像が
 Poisson因子となる全構造を帰属させる
@@ -406,6 +418,9 @@ Gaussian階数は $\eta:W^*\to W$ の階数であり、三様体上のPoisson階
 有限入力へ還元した後も零枝、全共鳴、相対係数を保持し、
 全係数の射影同定、実際のPoisson変形、既知成分の閉性によって帰属を決める。
 原稿の数学的証明と厳密有理数計算を組み合わせるが、形式証明器による検証は行っていない。
+研究草稿の作成、数式探索、検算コードの整備と独立読解には生成AI（ChatGPT）を用いた。
+AIによる独立読解、コードの実行、静的監査と組版はそれぞれ区別し、
+それらを人間による確認または外部査読の完了とは扱わない。
 
 \subsection{読む順と主題別の入口}
 \label{sec:reading-guide}
@@ -420,7 +435,7 @@ Gaussian階数は $\eta:W^*\to W$ の階数であり、三様体上のPoisson階
  純混合支持&第\ref{sec:chapter-product-puremixed}節。固定純粋零部分概型と全概型の結果を分けて読む。\\
  階数二・楕円曲線&第\ref{sec:chapter-product-elliptic}節、第\ref{sec:chapter-product-ranktwo}節、階数二分類を完結する第\ref{sec:chapter-product-integral-pure}節。\\
  二次曲線型の尽性&第\ref{sec:chapter-product-conic-components}節で帰属先を確認し、第\ref{sec:chapter-product-monodromy}節から第\ref{sec:chapter-product-tangent-residual}節の型別解析へ進む。\\
- 三直線型の境界と尽性&三角形は第\ref{sec:chapter-product-triangle-boundaries}節、二重直線は第\ref{sec:chapter-product-doubleline-boundaries}節。\\
+ 三直線型の境界と尽性&三角形は第\ref{sec:chapter-product-triangle-boundaries}節、二重直線は第\ref{sec:chapter-product-doubleline-boundaries}節。共点・三重直線の残部は第\ref{sec:chapter-product-concurrent-triple-boundaries}節。\\
  局所環・非被約構造&一般二重構造は第\ref{sec:chapter-product-supports}節。長さ三・四の環は第\ref{sec:product-doubleline-resonance-constant}、\ref{sec:product-doubleline-resonance-zero}節と第\ref{sec:product-doubleline-constant-two-cubic}節。$\omega_0$ は定理\ref{thm:product-triangle-zero-three-branches}、$\Xi_0$ は定理\ref{thm:product-doubleline-image-local-bound}。\\
  曲面切断・旗三様体&第\ref{sec:cube}節と第\ref{sec:flag}節から、成分構成・尽性・全概型を扱う第\ref{sec:flag-components}--\ref{sec:flag-scheme}節へ進む。\\
 \end{tabular}
@@ -678,8 +693,14 @@ $\Pois(\PP^2\times\PP^2)$ のJacobiイデアルの全最小素イデアルを幾
 定数pivotによる消去で特殊値を失わず五正常形を処理する。
 共点三直線と三重直線については、既認定の成分を持つことと
 その純粋型全体の尽性を区別する。
-それぞれ $A=ab(a-b)$、$A=1$ の全大域混合係数から再開し、
-三角形の $K=L=0$ 切片に固有の非隣接交差対の可換性を流用しない。
+共点三直線では $A=a(a-1)$ とし、共点の可換冪零対 $(R,L)$ の全元が
+行列階数一以下となることを用いる。独立共通像の非放物枝と三境界Poisson枝は帰属済みである。
+残る独立共通像の放物枝、独立共通核、比例対、零対の全補完が主入力となる。
+$R=L=0$ だけでは三境界Poissonとは限らず、$U=0$ を追加してはいけない。
+三重直線では $A=1$ とし、最高次束の上三角型、一次元型と零型の全補完を求める。
+最高次束の冪零性と非三角化例外型の排除は一般Poisson階数を制限せず成立する。
+両入力とも全64混合係数と第二純粋式の全十係数を保持し、
+階数二に固有の外積条件を一般階数四へ流用しない。
 既約純粋三次の次数三以下というゲージ上界は、
 原始次数四の $\mathcal B_x$ を含む可約型には流用できない。
 
