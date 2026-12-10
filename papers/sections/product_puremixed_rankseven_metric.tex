@@ -1,0 +1,274 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.62. 二つのCartan引戻しから得られるGL(3)正規形。
+\subsection{三形式の双線型形式と七次元作用素の三次行列表示}
+\label{sec:product-puremixed-rankseven-metric}
+
+定理\ref{thm:product-puremixed-rankseven-support}により左右支持を共通の
+七次元空間へ移した後にも、二つのCartan引戻し条件は作用素に強い制約を課す。
+本節では七次元三形式から作る対称双線型形式を用いて一次元と六次元を分離し、
+さらに六次元三形式により二つの三次元根空間を取り出す。
+その結果、残る候補を三次行列一つで記述できる。
+ここで得る正規形は二つのCartan引戻し条件を解くものであり、
+全Jacobi条件の解や成分帰属とは区別する。
+
+以下、$\omega^2+\omega+1=0$、$\omega\ne1$ とし、
+\begin{equation}\label{eq:product-puremixed-rankseven-diagonal-data}
+ \begin{gathered}
+ d=\omega-\omega^2,\qquad d^2=-3,\qquad
+ Z=\operatorname{diag}(1,\omega,\omega^2),\\
+ (U_1,U_2,U_3)=(E_{01},E_{12},E_{20}),\qquad
+ (V_1,V_2,V_3)=(E_{10},E_{21},E_{02}),\\
+ L=\operatorname{diag}(\omega^2,1,\omega),\qquad L^3=I,\qquad\det L=1
+ \end{gathered}
+\end{equation}
+と置く。$U=\langle U_1,U_2,U_3\rangle$、$V'=\langle V_1,V_2,V_3\rangle$ と書き、
+$H=U\oplus V'$ とする。$V'$ はここでは根空間の名称であり、
+三次元標準表現 $V=\CC^3$ と区別する。
+跡形式は
+\[
+ E:=\mathfrak g/\CC Z,\qquad S:=Z^\perp
+\]
+の間に完全双対を与える。
+$\operatorname{tr}(Z^2)=0$、$\operatorname{tr}(Z^3)=3$ より
+\[
+ E=\CC[Z^2]\oplus H,\qquad S=\CC Z\oplus H.
+\]
+$R$ と $R^{\mathsf t}$ はともに $E\to S$ の同型を誘導する。
+
+前節の収縮計算で、$\mathcal W$ のうち $Z$ を根基に含む部分空間は一次元である。
+その $\varphi$ 係数を一とした元は
+\begin{equation}\label{eq:product-puremixed-rankseven-normal-threeform}
+ \tau_Z=\varphi-d\psi_{111}.
+\end{equation}
+これは $E$ 上の三形式に降下する。
+$\varphi|_S$ と $\tau_Z$ の非零成分は次表で尽くされる。
+添字の置換による交代性は省略する。
+\begin{equation}\label{eq:product-puremixed-rankseven-threeform-table}
+ \begin{array}{c|c|c}
+ &\varphi|_S&\tau_Z\text{ on }E\\ \hline
+ (Z,U_i,V_j)\text{ または }([Z^2],U_i,V_j)
+     &dL_{ii}\delta_{ij}&-2d(L^2)_{ii}\delta_{ij}\\
+ (U_1,U_2,U_3)&1&1-d\\
+ (V_1,V_2,V_3)&-1&-1-d
+ \end{array}
+\end{equation}
+この表は $\operatorname{tr}(A[B,C])$ と
+$\det(Av,Bv,Cv)$ の $v_0v_1v_2$ 係数を取れば直接得られる。
+
+\begin{lemma}[七次元三形式から作る対称双線型形式]
+\label{lem:product-puremixed-rankseven-bilinear}
+七次元空間 $D$ と体積形式 $\epsilon_D$ を固定する。
+$\eta\in\bigwedge^3D^*$ に対して
+\begin{equation}\label{eq:product-puremixed-rankseven-bilinear}
+ B_\eta(x,y)\epsilon_D
+   =(\iota_x\eta)\wedge(\iota_y\eta)\wedge\eta
+\end{equation}
+と定めると、$B_\eta$ は対称双線型形式である。
+同型 $F:D\to D'$ の行列式を選んだ二つの体積形式に関して取れば
+\[
+ B_{F^*\eta}=(\det F)F^{\mathsf t}B_\eta F,
+ \qquad B_{c\eta}=c^3B_\eta.
+\]
+さらに、順序付き基底の双対を $t,u_1,u_2,u_3,v_1,v_2,v_3$ とし、
+\[
+ \eta=t\wedge\sum_{i=1}^3c_i u_i\wedge v_i
+         +a_0u_1\wedge u_2\wedge u_3
+         +b_0v_1\wedge v_2\wedge v_3
+\]
+ならば
+\begin{equation}\label{eq:product-puremixed-rankseven-bilinear-blocks}
+ B_\eta=
+ \begin{pmatrix}
+ -6c_1c_2c_3&0&0\\
+ 0&0&3a_0b_0\operatorname{diag}(c_1,c_2,c_3)\\
+ 0&3a_0b_0\operatorname{diag}(c_1,c_2,c_3)&0
+ \end{pmatrix}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+二つの二形式の外積は可換なので対称性が従う。
+引戻しは外積と可換であり、体積形式の引戻しが $\det F$ 倍されるので変換公式を得る。
+式\eqref{eq:product-puremixed-rankseven-bilinear-blocks}は
+式\eqref{eq:product-puremixed-rankseven-bilinear}の七次外積を展開したものである。
+例えば $(t,t)$ 成分は $-6c_1c_2c_3$、$(u_i,v_i)$ 成分は $3a_0b_0c_i$ となり、
+他の成分には体積形式に必要な添字が揃わない。
+\end{proof}
+
+\begin{proposition}[一次元と六次元の不変分解]
+\label{prop:product-puremixed-rankseven-metric-splitting}
+$\ker R=\ker R^{\mathsf t}=\CC Z$ とし、
+$R^*\varphi,(R^{\mathsf t})^*\varphi\in\mathcal W$ と仮定する。
+このとき、ある $a\in\CC^*$ に対して
+\begin{equation}\label{eq:product-puremixed-rankseven-one-six}
+ R(Z^2)=R^{\mathsf t}(Z^2)=aZ,\qquad R(H)=R^{\mathsf t}(H)=H
+\end{equation}
+が成立する。
+\end{proposition}
+\begin{proof}
+$E$ の基底を $([Z^2],U_1,U_2,U_3,V_1,V_2,V_3)$、
+その跡双対基底を $S$ の
+$(Z/3,V_1,V_2,V_3,U_1,U_2,U_3)$ とする。
+$B=B_{\tau_Z}$、$A=B_{\varphi|_S}$ をこれらの基底の体積形式で計算すると、
+式\eqref{eq:product-puremixed-rankseven-threeform-table}と前補題から
+\[
+ B=\begin{pmatrix}
+ -144d&0&0\\0&0&24dL^2\\0&24dL^2&0
+ \end{pmatrix},\qquad
+ A=\begin{pmatrix}
+ -2d/3&0&0\\0&0&dL\\0&dL&0
+ \end{pmatrix}.
+\]
+両者は非退化であり、
+\begin{equation}\label{eq:product-puremixed-rankseven-metric-product}
+ AB=BA=-72\operatorname{diag}(4,I_6).
+\end{equation}
+従ってこの積は一次元と六次元を固有空間として区別する。
+この性質は基底によらず、例えば $AB$ は定数倍を除いて
+\[
+ [X]\longmapsto[X]+\operatorname{tr}(ZX)[Z^2]
+\]
+である。
+
+$R:E\to S$ の行列を $M$ とすれば、跡転置の行列は $M^{\mathsf t}$ である。
+前節の一次元性と根基の等式から、非零定数 $c,c'$ に対して
+\[
+ R^*\varphi=c\tau_Z,\qquad (R^{\mathsf t})^*\varphi=c'\tau_Z.
+\]
+双線型形式の変換公式により
+\[
+ M^{\mathsf t}AM=\alpha B,\qquad MAM^{\mathsf t}=\beta B,
+ \qquad \alpha=\frac{c^3}{\det M},\quad
+ \beta=\frac{(c')^3}{\det M}.
+\]
+両式を組み合わせると
+\[
+ \beta BAM=\alpha MAB.
+\]
+$AB$ と $BA$ の固有値は $-72$ が重複度六、$-288$ が重複度一である。
+重複度の異なる二固有値が非零尺度倍でこの多重集合を保つには
+$\alpha=\beta$ でなければならない。
+従って $M$ は二つの固有空間をそれぞれ対応させる。
+一次元成分の行列は $M^{\mathsf t}$ でも同じであるから、
+非零の $a$ を用いて式\eqref{eq:product-puremixed-rankseven-one-six}を得る。
+\end{proof}
+
+\begin{lemma}[二つの根三平面の保存または交換]
+\label{lem:product-puremixed-rankseven-root-triples}
+前命題の仮定の下で、$R|_H$ は $U,V'$ をそれぞれ保存するか、相互に交換する。
+\end{lemma}
+\begin{proof}
+六次元空間の三形式 $\rho$ に対して、体積形式 $\epsilon_H$ を固定し
+\[
+ \iota_{K_\rho(x)}\epsilon_H=(\iota_x\rho)\wedge\rho
+\]
+により自己準同型 $K_\rho$ を定める。
+直接の外積計算から
+\[
+ \rho=a_0\operatorname{vol}_U+b_0\operatorname{vol}_{V'}
+ \quad\Longrightarrow\quad
+ K_\rho=a_0b_0\operatorname{diag}(I_3,-I_3).
+\]
+また $K_{F^*\rho}=(\det F)F^{-1}K_\rho F$、$K_{c\rho}=c^2K_\rho$ である。
+式\eqref{eq:product-puremixed-rankseven-threeform-table}より、
+$\varphi|_H$ と $\tau_Z|_H$ の自己準同型はそれぞれ
+\[
+ -\operatorname{diag}(I_3,-I_3),\qquad
+ -4\operatorname{diag}(I_3,-I_3)
+\]
+となる。
+$R|_H$ はこれらの三形式を非零尺度倍で引き戻すので、
+二つの固有空間 $U,V'$ の非順序対を保存する。
+\end{proof}
+
+\begin{theorem}[階数七の交換型三次行列正規形]
+\label{thm:product-puremixed-rankseven-gl3-normalform}
+混合階数七の純混合Poissonテンソルに対応する作用素 $R$ は、
+左右それぞれの定数射影共役により、
+式\eqref{eq:product-puremixed-rankseven-diagonal-data}の記法で
+\begin{equation}\label{eq:product-puremixed-rankseven-gl3-normalform}
+ \begin{gathered}
+ R(Z)=0,\qquad R(Z^2)=aZ,\\
+ R(U_i)=\sum_jP_{ji}V_j,\qquad
+ R(V_i)=\sum_jQ_{ji}U_j,\\
+ a\ne0,\qquad P\in\operatorname{GL}_3,\qquad
+ Q=a^2L^{-1}P^{-\mathsf t}L^2,\qquad
+ \det P=-\frac{a^3}{2}(1-d)
+ \end{gathered}
+\end{equation}
+と書ける。
+逆に、この表示で定まる任意の作用素は階数七であり、
+\begin{equation}\label{eq:product-puremixed-rankseven-pullbacks-solved}
+ R^*\varphi=(R^{\mathsf t})^*\varphi=\frac{a^3}{2}\tau_Z
+\end{equation}
+を満たす。
+従って、共通支持固定後の二つのCartan引戻し条件は
+式\eqref{eq:product-puremixed-rankseven-gl3-normalform}と同値である。
+\end{theorem}
+\begin{proof}
+前二命題から $R(Z^2)=aZ$ と根三平面の保存または交換を得る。
+$D=dL$、$D'=-2dL^2$ と略記する。
+まず保存型
+$R(U_i)=\sum_jP_{ji}U_j$、$R(V_i)=\sum_jQ_{ji}V_j$ を考える。
+$R^*\varphi=c\tau_Z$ の全非零成分を表で比較すると
+\[
+ aP^{\mathsf t}DQ=cD',\qquad
+ \det P=c(1-d),\qquad \det Q=c(1+d).
+\]
+第一式の行列式と $(1-d)(1+d)=4$ から $c=-a^3/2$ を得る。
+跡転置では $P,Q$ が $Q^{\mathsf t},P^{\mathsf t}$ に置き換わり、
+一次元上の係数 $a$ は同じである。
+従って同じ計算で $c'=-a^3/2=c$ となる一方、
+$\det Q=c(1-d)$ も必要となる。
+これは $d,c\ne0$ に反するから、保存型は存在しない。
+
+交換型では、表示された $P,Q$ に対して
+\begin{equation}\label{eq:product-puremixed-rankseven-swapped-equations}
+ -aP^{\mathsf t}DQ=cD',\qquad
+ -\det P=c(1-d),\qquad \det Q=-c(1+d)
+\end{equation}
+を得る。行列式を取ると $c=a^3/2$ であり、
+第一式を解くと
+$Q=a^2L^{-1}P^{-\mathsf t}L^2$ となる。
+$\det L=1$ より
+\[
+ \det Q=\frac{a^6}{\det P}=-\frac{a^3}{2}(1+d)
+\]
+も自動的に成立する。
+
+逆に、定理の表示から $P,Q$ と一次元成分は可逆なので、
+$\ker R=\ker R^{\mathsf t}=\CC Z$ かつ階数七である。
+上記三式は $R^*\varphi=(a^3/2)\tau_Z$ の全係数である。
+跡転置の交換型行列は $P^{\mathsf t},Q^{\mathsf t}$ であり、
+$L^3=I$ より
+\[
+ P^{\mathsf t}DQ=a^2dL^2,\qquad
+ PDQ^{\mathsf t}=a^2dL^2
+\]
+がともに成立する。
+二つの体積成分も転置で変わらないため、
+$(R^{\mathsf t})^*\varphi=(a^3/2)\tau_Z$ が従う。
+\end{proof}
+
+\begin{remark}[残るJacobi条件と再現範囲]
+\label{rem:product-puremixed-rankseven-gl3-scope}
+式\eqref{eq:product-puremixed-rankseven-gl3-normalform}のパラメーター空間は、
+$\CC^*\times\operatorname{GL}_3$ の一つの非零行列式条件で定まる九次元空間である。
+この全空間がPoisson条件を満たすとは主張しない。
+実際、$R^*\varphi\in\mathcal W$ は
+\[
+ [R(\mathfrak n_p),R(\mathfrak n_p)]\subset (\operatorname{im}R)^\perp=\CC Z
+\]
+までを意味し、全Jacobi条件はこの括弧自体の消滅を要求する。
+この九次元表示に対する両側の括弧消滅を、次節の定理\ref{thm:product-puremixed-rankseven-membership}で解く。
+注\ref{rem:product-puremixed-rankseven-fixed-input}の全四十九係数系に
+この表示を代入しても同じ残余条件を得る。
+
+\nolinkurl{check_product_puremixed_rankseven_metric.py} は、
+有理共通支持での二つの非退化双線型形式と積の固有分解、
+$\mathbb Q(\omega)$ 上の表の全係数と六次元自己準同型、
+さらに任意の三次行列 $P$ に対する上記二つの恒等式を厳密演算で確認する。
+有理支持の計算は $Z_0=E_{02}+E_{10}+E_{21}$ を用い、
+対角表示の計算は $\omega^2+\omega+1$ による剰余で行う。
+この検証は原稿の外積計算を再現するものであり、
+全Jacobi残余系の解、成分帰属、形式証明器による検証は含まない。
+\end{remark}

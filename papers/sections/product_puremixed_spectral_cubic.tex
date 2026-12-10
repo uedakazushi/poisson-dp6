@@ -1,0 +1,324 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.62. 高混合階数の可換代数束と三次曲線。
+\subsection{高混合階数の可換代数束とスペクトル三次式}
+\label{sec:product-puremixed-spectral-cubic}
+
+七・八次元支持について、支持のLie閉性を要求せずに使える共通の構造を与える。
+跡形式で混合テンソルを線型写像へ直し、Jacobi条件から
+自明な三次元束に作用する三次可換代数束を構成する。
+その乗法を記述する三次式と、両純粋Poisson成分の三次式とは異なる。
+本節では両純粋成分は一貫して零である。
+
+二因子の三次元ベクトル空間を $V_x,V_y$ とし、それぞれに体積形式を固定する。
+$\mathfrak g_x=\mathfrak{sl}(V_x)$、$\mathfrak g_y=\mathfrak{sl}(V_y)$ と書く。
+跡形式によって、混合テンソルを
+\[
+ R:\mathfrak g_y\longrightarrow\mathfrak g_x,\qquad
+ R^\dagger:\mathfrak g_x\longrightarrow\mathfrak g_y
+\]
+と同一視する。第二式は跡形式に関する転置である。
+本節の $R$ は、前節の式\eqref{eq:product-puremixed-rankseven-operator}で用いた
+写像の跡転置に当たる。従って以下では第二因子を定義域に取る。
+$0\ne p\in V_y$ に対して
+\[
+ \mathfrak n_p=\{p\alpha:\alpha\in V_y^*,\ \alpha(p)=0\}
+\]
+と置く。これは点 $[p]$ の安定化放物代数の跡直交二平面であり、
+$\PP(V_y)$ 上で動かすと $\Omega^1_{\PP(V_y)}$ という部分束になる。
+
+\begin{lemma}[冪零二平面の像によるJacobi条件]
+\label{lem:product-puremixed-nilradical-jacobi}
+純混合テンソルがPoissonであるための必要十分条件は
+\begin{equation}\label{eq:product-puremixed-nilradical-jacobi}
+ [R(\mathfrak n_p),R(\mathfrak n_p)]=0\quad([p]\in\PP(V_y)),\qquad
+ [R^\dagger(\mathfrak n_q),R^\dagger(\mathfrak n_q)]=0
+       \quad([q]\in\PP(V_x))
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+$[p]$ における射影場の評価の双対を、跡形式で同一視すると
+\[
+ T^*_{[p]}\PP(V_y)=\operatorname{Hom}(V_y/\CC p,\CC p)
+       =\mathfrak n_p\subset\mathfrak g_y
+\]
+となる。
+Jacobi式の $H^0(T_{\PP(V_x)})\otimes H^0(\bigwedge^2T_{\PP(V_y)})$ 成分を
+$[p]$ とその二つの余接方向で評価したものは、
+対応する二つの $R(\mathfrak n_p)$ の元の括弧である。
+全ての点での消滅は大域切断の消滅と同値である。
+もう一方の直和成分には左右を交換して同じ議論を適用する。
+これは命題\ref{prop:product-puremixed-support-jacobi}の評価による表示でもある。
+\end{proof}
+
+\begin{lemma}[可換二平面の結合代数への拡張]
+\label{lem:product-puremixed-abelian-plane-algebra}
+$U\subset\mathfrak{sl}_3$ を二次元可換部分空間とする。
+このとき $\CC I\oplus U\subset\operatorname{Mat}_3$ は
+三次元の可換結合代数であり、その正則表現の跡は通常の行列の跡に等しい。
+特に $U$ はこの代数の跡零部分である。
+\end{lemma}
+\begin{proof}
+$U$ が正則行列 $A$ を含めば、$U=\mathfrak z_{\mathfrak{sl}_3}(A)$ であり、
+$\CC I\oplus U=\mathfrak z_{\operatorname{Mat}_3}(A)$ である。
+正則な三次行列は巡回ベクトルを持つので、後者は $\CC[A]$ に等しい三次元結合代数である。
+その $\CC^3$ 上の作用は正則表現と同型になり、跡の主張も従う。
+
+$U$ が正則元を含まない場合を考える。
+非零半単純元 $A=\operatorname{diag}(\lambda,\lambda,-2\lambda)$ を含むとする。
+$A$ と独立な $B\in U$ は同じブロック分解を保ち、その二次ブロック $C$ は非スカラーである。
+一般の $t$ では、$A+tB$ の二次ブロックの最小多項式は二次であり、
+その固有値は第三ブロックの固有値と異なる。
+従って $A+tB$ の最小多項式は三次となり、正則元の不存在に反する。
+三次跡零行列のJordan型から、残る全ての非零元は最小冪零である。
+ゆえに $X^2=0$ が全 $X\in U$ に成立し、偏極と可換性から
+$XY+YX=0$、$XY=YX$、従って $XY=0$ である。
+この場合も $\CC I\oplus U$ は結合代数であり、
+$\lambda I+X$ の正則表現と通常表現の跡はいずれも $3\lambda$ である。
+\end{proof}
+
+\begin{theorem}[三次可換代数束]
+\label{thm:product-puremixed-spectral-algebra}
+純混合Poissonテンソルの混合階数を七または八とする。
+このとき
+\[
+ E_R=R\bigl(\Omega^1_{\PP(V_y)}\bigr)
+       \subset\mathfrak g_x\otimes\OO_{\PP(V_y)}
+\]
+は階数二の部分束であり、$E_R\simeq\Omega^1_{\PP(V_y)}$ である。
+さらに通常の行列積は
+\begin{equation}\label{eq:product-puremixed-spectral-algebra}
+ \mathcal A_R=\OO I\oplus E_R
+       \simeq\OO\oplus\Omega^1_{\PP(V_y)}
+\end{equation}
+を三次の有限局所自由可換代数にし、その跡零部分は $E_R$ である。
+自明な三次元束 $V_x\otimes\OO$ はこの代数の忠実な加群となる。
+左右を交換した $\mathcal A_{R^\dagger}$ も同様に得られる。
+\end{theorem}
+\begin{proof}
+混合階数八なら $R$ は同型なので、各 $\mathfrak n_p$ 上で単射である。
+階数七なら $\ker R=\CC Z$ と書ける。
+これは第二支持の跡直交直線であるから、
+系\ref{cor:product-puremixed-seven-not-minimal}より $Z^2\ne0$ である。
+一方 $\mathfrak n_p$ の全元は平方零なので、
+$\ker R\cap\mathfrak n_p=0$ が全 $p$ で成立する。
+従って束写像 $R:\Omega^1\to\mathfrak g_x\otimes\OO$ は一定階数二であり、
+その像は $\Omega^1$ と同型な部分束である。
+
+補題\ref{lem:product-puremixed-nilradical-jacobi}より各ファイバーは可換二平面なので、
+補題\ref{lem:product-puremixed-abelian-plane-algebra}を適用できる。
+積の $\operatorname{End}(V_x)\otimes\OO/\mathcal A_R$ への合成は全ファイバーで零であり、
+従って零写像である。ゆえに積は大域的にも閉じている。
+単位元・可換性・結合性は行列代数から継承し、
+正則表現の跡と行列の跡の等号から $E_R$ が跡零部分となる。
+作用の忠実性は部分代数としての包含から従う。
+\end{proof}
+
+\begin{proposition}[跡零乗法と三次式]
+\label{prop:product-puremixed-spectral-local-product}
+$E$ を階数二の束とし、$\mathcal A=\OO\oplus E$ を
+$E$ が跡零部分となる三次可換代数とする。
+局所標構 $u,v$ における積は、一意な四係数 $a,b,c,d$ によって
+\begin{equation}\label{eq:product-puremixed-spectral-local-product}
+ \begin{aligned}
+ u^2&=2(a^2-bd)+au+bv,\\
+ uv&=(bc-ad)-du-av,\\
+ v^2&=2(d^2-ac)+cu+dv
+ \end{aligned}
+\end{equation}
+と書ける。逆に任意の四係数でこの式は可換結合代数を定める。
+跡零積を $\mu:\operatorname{Sym}^2E\to E$ とすると
+\[
+ \beta(w)=w\wedge\mu(w,w)
+\]
+は $\operatorname{Sym}^3E^*\otimes\det E$ の切断で、局所的には
+\begin{equation}\label{eq:product-puremixed-spectral-binary-cubic}
+ \beta(xu+yv)=(bx^3-3ax^2y+3dxy^2-cy^3)\,u\wedge v
+\end{equation}
+である。この切断は代数構造を一意に定める。
+特に $E=\Omega^1_{\PP(V)}$ の場合、標準的な同型
+\begin{equation}\label{eq:product-puremixed-spectral-ternary-space}
+ H^0\bigl(\operatorname{Sym}^3T_{\PP(V)}\otimes\OO(-3)\bigr)
+       \simeq\operatorname{Sym}^3V
+\end{equation}
+により、$\beta$ は双対平面 $\PP(V^*)$ 上の三次式となる。
+零三次式も許し、その場合の代数は $E^2=0$ である。
+\end{proposition}
+\begin{proof}
+正則表現で $u,v$ の跡が零となる条件を課すと、積の一次部分は表示式の形となる。
+定数部分をそれぞれ $A,B,C$ と書くと、正則表現の乗法行列は
+\[
+ M_u=\begin{pmatrix}0&A&B\\1&a&-d\\0&b&-a\end{pmatrix},\qquad
+ M_v=\begin{pmatrix}0&B&C\\0&-d&c\\1&-a&d\end{pmatrix}.
+\]
+その交換子は
+\[
+ [M_u,M_v]=
+ \begin{pmatrix}
+ 0&-Ad-2Ba-Cb&Ac+2Bd+Ca\\
+ 0&B+ad-bc&C+2ac-2d^2\\
+ 0&-A+2a^2-2bd&-B-ad+bc
+ \end{pmatrix}.
+\]
+従って結合性から $A=2(a^2-bd)$、$B=bc-ad$、$C=2(d^2-ac)$ が強制される。
+これらを代入すると上段も恒等的に零となり、逆向きの主張も得る。
+二つの生成元の乗法行列の可換性は、この単位的可換積の結合性と同値である。
+式\eqref{eq:product-puremixed-spectral-binary-cubic}は直接の外積展開であり、
+四つの係数を復元できるので、標構に依存しない $\beta$ が積全体を決める。
+
+$\PP(V)$ 上の商束を $Q=(V\otimes\OO)/\OO(-1)$ とすると、
+$T=Q\otimes\OO(1)$、$\det\Omega^1=\OO(-3)$ である。
+また
+\[
+ 0\longrightarrow\operatorname{Sym}^2V\otimes\OO(-1)
+ \longrightarrow\operatorname{Sym}^3V\otimes\OO
+ \longrightarrow\operatorname{Sym}^3Q\longrightarrow0
+\]
+と $H^0(\OO(-1))=H^1(\OO(-1))=0$ から、
+式\eqref{eq:product-puremixed-spectral-ternary-space}が従う。
+\end{proof}
+
+\begin{remark}[三重被覆理論との比較]
+三次有限平坦代数を階数二の跡零束と三次形式で記述する枠組みは、
+Mirandaの三重被覆理論の既知結果である
+\cite[Theorems~1.1,~3.6; Propositions~3.3,~3.5]{Miranda1985}。
+本節では非被約な代数も扱うため、必要な局所乗法と結合性を直接証明した。
+追加するPoisson側の主張は、混合階数七・八のJacobi条件から
+式\eqref{eq:product-puremixed-spectral-algebra}と自明な三次元加群を構成することである。
+三次式が非零でも滑らかとは限らず、有限平坦被覆の全体を
+三次曲線の入射曲面と無条件に同一視しない。
+特に三次曲線が直線成分を持つと、その入射曲面の射影は有限ではなくなる。
+\end{remark}
+
+\begin{corollary}[同表現Casimirの純混合pencilの全帰属]
+\label{cor:product-puremixed-same-pencil-monopole}
+式\eqref{eq:product-puremixed-same-casimir-pencil}の全ての $\Psi_{t,u}$ は
+$\mathcal M$ に属する。従ってその群掃引の閉包も $\mathcal M$ に含まれ、
+混合階数八の $\pi_{\mathrm s}$ と、このpencilの混合階数七の点も $\mathcal M$ に属する。
+\end{corollary}
+\begin{proof}
+系\ref{cor:product-puremixed-borel-casimir-boundary}より $\Psi_{1,1}\in\mathcal M$ である。
+この点の全Jacobi微分から純混合六十四列を取った行列を $J_0$ とする。
+既存の整数基底で、その四十五次小行列式は $50\bmod101$ で非零である。
+従って $\mathcal P_0$ の接空間次元は高々 $64-45=19$ である。
+一方、$\mathcal M\subset\mathcal P_0$ はこの点を通る十九次元成分なので、
+局所次元と接空間次元はともに十九である。
+従って $\mathcal P_0$ は $\Psi_{1,1}$ で滑らかであり、
+この点を通る成分は $\mathcal M$ だけである。
+
+$\langle\pi_{\mathrm s},r_{\mathrm s}-h_{\mathrm s}\rangle$ は
+$\mathcal P_0$ 内の既約な線型pencilであり、$\Psi_{1,1}$ を通る。
+その $\mathcal M$ との交わりは非空開部分を含むので、閉性からpencil全体が $\mathcal M$ に入る。
+$\mathcal M$ の群作用不変性を使えば最後の主張も従う。
+小行列式の行・列は本節のcheckerの \texttt{--certificates} で再生成できる。
+この議論は、一つの特殊点への帰属だけからpencil全体を推定するものではなく、
+固定純粋零部分概型における滑らかさと成分の一意性を使っている。
+\end{proof}
+
+\begin{theorem}[零スペクトル三次式の全記述]
+\label{thm:product-puremixed-zero-spectral-cubic}
+混合階数七または八の純混合Poissonテンソルについて、
+$\mathcal A_R$ に付随する三次式が零であるとする。
+このとき混合階数は八であり、適切な両因子の射影座標と非零尺度により
+$R$ は恒等写像または行列転置となる。
+前者は同表現Casimir点として $\mathcal M$ に、
+後者は双対Casimir点として $\mathcal P^0_8$ に属する。
+逆にこの二型では左右双方のスペクトル三次式が零である。
+特に混合階数七では、左右の三次式はいずれも非零である。
+\end{theorem}
+\begin{proof}
+三次式が零なら式\eqref{eq:product-puremixed-spectral-local-product}より $E_R^2=0$ である。
+従って $R$ は全ての非零最小冪零行列を非零最小冪零行列へ写す。
+その射影多様体を
+\[
+ X=\{[p\alpha]\in\PP(\mathfrak{sl}_3):\alpha(p)=0\}
+\]
+とする。これは次元三の旗多様体であり、$\PP(\mathfrak{sl}_3)$ 全体を張る。
+最後の主張は、全非対角行列単位と、
+$(e_i+e_j)(e_i^*-e_j^*)$ がその錐に含まれることからも分かる。
+
+混合階数七なら $R$ は $X$ の外の点 $[Z]=\PP(\ker R)$ からの射影を定める。
+その制限 $X\to\PP(\operatorname{im}R)$ のファイバーは有限である。
+実際、正次元ファイバーがあれば中心を通る直線上に無限個の $X$ の点があり、
+閉性から直線全体、特に中心も $X$ に含まれて矛盾する。
+従って像は次元三の閉既約部分多様体である。
+像は再び $X$ に含まれるので $X$ 全体に等しいが、
+$\PP(\operatorname{im}R)$ は超平面であり、$X$ の非退化性に反する。
+
+混合階数八なら $R$ は $X$ の射影自己同型を与える。
+$X$ の最大線型部分空間は、固定した像を持つ直線 $\PP(\mathfrak n_p)$ と、
+固定した核を持つ直線
+\[
+ \PP(\mathfrak n^\alpha),\qquad
+ \mathfrak n^\alpha=\{v\alpha:\alpha(v)=0\}
+\]
+の二族で尽くされる。
+これは階数一行列空間の補題\ref{lem:product-puremixed-six-rankone-matrix-space}と跡零条件から従う。
+二族のパラメーター空間はそれぞれ $\PP(V)$、$\PP(V^*)$ であり、
+対応する二直線が交わる条件は $\alpha(p)=0$ である。
+従って $R$ は二族を保つか交換する。
+二族を保つ場合、$\PP(V)$ の誘導自己同型は $g\in\mathrm{PGL}(V)$ であり、
+入射関係から双対側の作用も定まる。
+$\operatorname{Ad}(g)^{-1}$ を合成すると $X$ の全点を固定する。
+線型写像の射影固定点集合は有限個の射影固有空間の和であるから、
+$X$ の既約性と非退化性より、この合成はスカラー写像である。
+二族を交換する場合には、まず行列転置を合成して同じ議論を適用する。
+
+標準基底で $R=I$ は $\pi_{\mathrm s}$、$R:X\mapsto X^{\mathsf t}$ は $\pi_C$ を与える。
+前者の帰属は系\ref{cor:product-puremixed-same-pencil-monopole}、
+後者は定理\ref{thm:product-puremixed-three-components}による。
+両写像とその跡転置は、各 $\mathfrak n_p$ を平方零可換二平面へ写すため、
+逆向きの主張と左右を交換した結論も従う。
+\end{proof}
+
+\begin{proposition}[モノポール族のスペクトル三次式]
+\label{prop:product-puremixed-monopole-spectral-cubic}
+既存の族を $h\pi_{M_*}+x\pi_{M_0}+y\pi_{M_1}+z\pi_{M_2}$ と書く。
+混合階数が七または八なら、その $R$ に付随するスペクトル三次式は、
+双対同次座標 $\xi=(\xi_0,\xi_1,\xi_2)$ により
+\begin{equation}\label{eq:product-puremixed-monopole-spectral-cubic}
+ F_R(\xi)=h\xi_0^2\xi_1-x\xi_0\xi_1^2-h\xi_0\xi_2^2
+                         +y\xi_1^3-z\xi_1^2\xi_2
+\end{equation}
+である。
+\end{proposition}
+\begin{proof}
+既存の射影場基底に対応する跡零行列基底を
+\[
+ (D_1,D_2,E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}),
+ \qquad D_i=E_{ii}-\tfrac13I
+\]
+とする。混合係数行列を $C$、この基底の跡Gram行列を $G$ とすると、
+作用素 $R$ の行列は $CG$ である。
+$p=(1,a,b)^{\mathsf t}$ 上の余接標構を
+\[
+ u=p(-a,1,0),\qquad v=p(-b,0,1)
+\]
+とし、$U=R(u)$、$V=R(v)$ と置く。
+通常の行列積を取ると、式\eqref{eq:product-puremixed-spectral-local-product}の
+四係数は順に
+\[
+ \frac{z-2hab-xb}{3},\qquad ha^2+xa+y,\qquad -hb,\qquad
+ \frac{h(b^2+a)}{3}
+\]
+となる。
+これは $U^2,UV,V^2$ の跡を除いた行列を直接比較する全パラメーター恒等式である。
+式\eqref{eq:product-puremixed-spectral-binary-cubic}へ代入すると
+\[
+ \beta(su+tv)=F_R(-as-bt,s,t)\,u\wedge v
+\]
+となり、主張を得る。
+計算恒等式自体は低混合階数へも延長するが、
+$\Omega^1$ の単射と三次代数束としての解釈には本節の階数仮定を用いる。
+\end{proof}
+
+\begin{remark}[確認範囲]
+\nolinkurl{check_product_puremixed_spectral_cubic.py} は、
+四係数の全結合性、三次式の復元、モノポール族の全パラメーター乗法恒等式、
+二つのCasimir作用素との同定、および $\Psi_{1,1}$ の四十五次小行列式を厳密に検証する。
+任意可換二平面の結合代数への拡張、束の単射、零三次式の旗多様体による分類は本文の証明である。
+混合階数七の全帰属は定理\ref{thm:product-puremixed-rankseven-membership}で別に証明する。
+本節の後に残るのは、混合階数八の非零三次式に対応する全加群と
+全Poisson条件の分類である。
+本節のPoisson構造への適用の文献上の新規性は未確認であり、形式証明器による確認も行っていない。
+\end{remark}

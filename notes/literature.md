@@ -1,6 +1,6 @@
 # 先行研究・適用範囲・明示的な比較
 
-2026-12-10 / v0.61。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
+2026-12-10 / v0.62。確認済みの一次資料の箇所と未確認の同定を区別する。書誌情報の正本は references.bib。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -20,6 +20,14 @@ Kuster, *Codimension-one foliations on adjoint varieties*, [arXiv:2503.14446v3](
 LPT2013の一次資料は [arXiv:1112.3871v3](https://arxiv.org/abs/1112.3871v3)。全Poisson分類Theorem 9.1やProposition 3.5はPicard数1限定であり、Fへの適用根拠にしない。BFM2023, arXiv:2209.06487v2のTheorem BのcominusculeリストにもFは入らない。必要な書誌情報・DOIは `papers/references.bib` に集約する。
 
 ## 四次元積の一次資料と適用範囲
+
+### 高混合階数・co-Higgs条件・三重被覆
+
+2026-12-10にMiranda, *Triple Covers in Algebraic Geometry*, American Journal of Mathematics 107(5) (1985),1123–1158、DOI [10.2307/2374349](https://doi.org/10.2307/2374349)、[著者掲載の一次PDF](https://www.math.colostate.edu/~miranda/preprints/TripleCoversInAG.pdf)のTheorems 1.1,3.6、§2の局所乗法、Propositions 3.3,3.5を確認した。跡零階数2束Eと Sym³E→det E による三次代数の記述は既知である。導入の既約性仮定を非被約例へそのまま適用せず、現行原稿では四係数の全結合性を直接証明・検算する。本研究の追加部分は純混合階数7/8から E=Ω¹ と忠実な自明階数3加群を構成し、零補助三次式をCasimir二型へ分類することにある。この補助三次式は、零に固定したPoissonのpure成分とは異なる。
+
+Hitchin, *Generalized holomorphic bundles and the B-field action*, Journal of Geometry and Physics61 (2011),352–362、DOI [10.1016/j.geomphys.2010.10.014](https://doi.org/10.1016/j.geomphys.2010.10.014)、[arXiv:1010.0207](https://arxiv.org/abs/1010.0207)の一次本文§2・§3.2を同日に確認した。End(E)⊗Tの場の可換性はco-Higgs積分可能条件であり、スペクトル的構成も既知である。本稿で必要な自明階数3・P²上の全加群分類や両側Jacobiの尽性をこの文献から引用したわけではない。片側条件だけでは反対側のJacobiは保証されない。Cartan三形式によるrank7支持一型還元、零スペクトル三次式のPoisson帰属、および同表現Casimir pencil全体のM帰属の先行性は未確認である。
+
+### 支持の制約と既存のPoisson構成
 
 六次元支持の構造定理は `thm:product-puremixed-ranksix-membership`。任意六平面の跡直交pencil、共線中心の退化曲線、外積像の次数別下界、実支持の超平面障害を用いる。最初からLie部分代数を分類する既知結果から任意のPoisson支持への還元を推定しない。証明は本文に記し、全パラメーター恒等式を二つの専用checkerで確認した。この構造定理・帰属の文献上の先行性は未確認であり、新規性の確定には別途一次資料の調査が必要である。
 

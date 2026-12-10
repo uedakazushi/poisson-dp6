@@ -1,0 +1,270 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.62. Cartan三形式による七次元支持の全Jordan型還元。
+\subsection{Cartan三形式と七次元支持の直交元}
+\label{sec:product-puremixed-rankseven-cartan}
+
+混合階数七では、支持のLie閉性は成立しない。
+本節ではJacobi条件の一方からCartan三形式を引き戻し、
+その根基を用いて支持の跡直交元を一つの射影共役型へ絞る。
+六次元の帰属定理を、七次元支持の超平面に適用する議論は用いない。
+
+$V=\CC^3$、$\mathfrak g=\mathfrak{sl}(V)$ とし、
+跡形式で $\mathfrak g\simeq\mathfrak g^*$ と同一視する。
+$\pi=\sum_iX_i\otimes Y_i$ に対応する線型写像を
+\begin{equation}\label{eq:product-puremixed-rankseven-operator}
+ R:\mathfrak g\longrightarrow\mathfrak g,\qquad
+ R(A)=\sum_i\operatorname{tr}(AX_i)Y_i
+\end{equation}
+とする。第一支持を $S$、第二支持を $T$ とすれば
+$\ker R=S^\perp$、$\operatorname{im}R=T$ である。
+$p\in V\setminus\{0\}$ に対して
+\[
+ \mathfrak n_p=\{p\alpha:\alpha(p)=0\}\subset\mathfrak g
+\]
+と置く。この二平面は点 $[p]$ の安定化代数の跡直交空間であり、
+その全元の積は零である。
+
+\begin{lemma}[片側JacobiとCartan三形式の根基]
+\label{lem:product-puremixed-cartan-pullback}
+$\omega_S\otimes b_T$ 側のJacobi条件は
+\begin{equation}\label{eq:product-puremixed-collinear-commutation}
+ [R(\mathfrak n_p),R(\mathfrak n_p)]=0\qquad([p]\in\PP(V))
+\end{equation}
+と同値である。
+Cartan三形式を
+\[
+ \varphi(A,B,C)=\operatorname{tr}(A[B,C])
+\]
+とし、$\tau_R=R^*\varphi$ と置く。
+式\eqref{eq:product-puremixed-collinear-commutation}が成立すれば
+\begin{equation}\label{eq:product-puremixed-cartan-space}
+ \tau_R\in\mathcal W:=
+ \{\tau\in\bigwedge^3\mathfrak g^*:
+   \tau(\mathfrak n_p,\mathfrak n_p,\mathfrak g)=0
+                    \text{ for all }[p]\in\PP(V)\}.
+\end{equation}
+さらに $\operatorname{rank}R\ge7$ なら
+\[
+ \operatorname{rad}\tau_R=\ker R.
+\]
+\end{lemma}
+\begin{proof}
+$p$ における評価写像の双対は、跡形式を通じて
+$T_{[p]}^*\PP(V)$ を $\mathfrak n_p$ と同一視する。
+従って $\omega_S\otimes b_T$ 側のJacobi式を各 $p$ で評価すると、
+式\eqref{eq:product-puremixed-collinear-commutation}を得る。
+各点での消滅は大域切断の消滅と同値なので逆も成立する。
+Cartan三形式の交代性と跡の巡回性から
+$\tau_R(A,B,C)=\operatorname{tr}([R(A),R(B)]R(C))$ であり、
+$\tau_R\in\mathcal W$ が従う。
+
+$T=\operatorname{im}R$ が七次元以上なら、
+命題\ref{prop:product-puremixed-large-support-bracket}により $[T,T]=\mathfrak g$ である。
+従って、$a\in\mathfrak g$ が $\tau_R$ の根基に入る条件は
+\[
+ \operatorname{tr}(R(a)[T,T])=0
+ \quad\Longleftrightarrow\quad R(a)=0
+\]
+である。これは跡形式の非退化性による。
+この部分では $T$ がLie部分代数であることを仮定しない。
+\end{proof}
+
+\begin{lemma}[共線冪零二平面上で消える三形式]
+\label{lem:product-puremixed-cartan-eleven}
+$V$ の体積形式を固定し、$v\in V$ に対して
+\[
+ \psi_v(A,B,C)=\det(Av,Bv,Cv)
+\]
+と定める。$\psi_v$ は $v$ の三次式であるから
+\[
+ \psi_v=\sum_{i+j+k=3}v_0^iv_1^jv_2^k\psi_{ijk}
+\]
+と書ける。このとき
+\begin{equation}\label{eq:product-puremixed-cartan-eleven}
+ \mathcal W=\CC\varphi\oplus
+   \langle\psi_{ijk}:i+j+k=3\rangle,
+ \qquad\dim\mathcal W=11.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$A,B\in\mathfrak n_p$ なら $[A,B]=0$ なので $\varphi$ は条件を満たす。
+また $Av,Bv$ は共に $\CC p$ に属するため、$\psi_v$ も条件を満たす。
+以下の一定係数の線型計算により、これら以外の三形式がないことを確かめる。
+基底を
+\[
+ H_1=\operatorname{diag}(1,-1,0),\quad
+ H_2=\operatorname{diag}(0,1,-1),\quad
+ E_{01},E_{02},E_{10},E_{12},E_{20},E_{21}
+\]
+の順に $B_0,\ldots,B_7$ とする。
+$p=(p_0,p_1,p_2)^t$ に対し
+\[
+ U(p)=p(-p_1,p_0,0),\qquad V(p)=p(-p_2,0,p_0)
+\]
+は $\mathfrak n_p$ に属し、$p_0\ne0$ でこれを張る。
+$U(p)\wedge V(p)$ の全係数は $p_0$ で割り切れ、
+\[
+ \frac{U(p)\wedge V(p)}{p_0}
+   =\sum_{i+j+k=3}p_0^ip_1^jp_2^kN_{ijk}
+\]
+という十個の一定二ベクトルを得る。
+従って $\mathcal W$ は
+$\tau(N_{ijk},B_l)=0$ という八十個の線型条件の核である。
+開集合 $p_0\ne0$ のみを使っても、多項式恒等式なので全 $p$ の条件と等しい。
+
+基底三形式を辞書式順序の $\bigwedge^3\mathfrak g^*$ の五十六基底で表示すると、
+この $80\times56$ 行列の階数は四十五である。
+具体的には四十五次小行列式が $100\bmod101$ となり、
+上に表示した十一個の核ベクトルは線型独立である。
+行列の全成分は上式から一意に定まり、
+\nolinkurl{check_product_puremixed_rankseven_cartan.py} の
+\texttt{--certificates} が小行列式の行・列を再生成する。
+非零小行列式による下界と十一個の独立な核による上界が一致するので、
+式\eqref{eq:product-puremixed-cartan-eleven}を得る。
+これは任意パラメーターの標本計算ではなく、一定行列の完全な核計算である。
+\end{proof}
+
+\begin{proposition}[根基が一次元の三形式の直交元]
+\label{prop:product-puremixed-cartan-one-radical}
+$\tau\in\mathcal W$ の根基が $\CC Z$、$Z\ne0$ であるとする。
+このとき
+\begin{equation}\label{eq:product-puremixed-rankseven-normal-invariants}
+ \operatorname{tr}(Z^2)=0,\qquad \det Z\ne0.
+\end{equation}
+従って $Z$ は正則半単純であり、共役と非零尺度を除いて一型である。
+\end{proposition}
+\begin{proof}[半単純の場合]
+$\tau=t\varphi+\sum f_{ijk}\psi_{ijk}$ と書く。
+$Z=\operatorname{diag}(a,b,-a-b)$、$(a,b)\ne(0,0)$ とする。
+$\iota_Z\tau=0$ の係数を前補題の基底で比較すると、
+三つの純立方と $f_{111}$ を除いた六係数は全て零である。
+実際、各係数に対して $a f_{ijk}=0$ と $(a+b)f_{ijk}=0$ が現れ、
+$a,a+b$ が同時に零とはならない。
+残る条件は
+\[
+ af_{300}=bf_{030}=(a+b)f_{003}=0
+\]
+および
+\begin{equation}\label{eq:product-puremixed-cartan-diagonal-system}
+ \begin{pmatrix}
+  a-b&-a-b\\
+  2a+b&-b\\
+  a+2b&a
+ \end{pmatrix}
+ \begin{pmatrix}t\\f_{111}\end{pmatrix}=0
+\end{equation}
+で尽くされる。
+この三行二列の三つの二次小行列式は、全て
+$2(a^2+ab+b^2)$ である。
+
+$ab(a+b)\ne0$ なら純立方の三係数も零なので、
+$\tau\ne0$ であるためには $a^2+ab+b^2=0$ が必要である。
+これは $\operatorname{tr}(Z^2)=0$ と同値である。
+この場合、$Z$ の三固有値は相異なる。
+
+$ab(a+b)=0$ なら、共役と尺度で $Z=\operatorname{diag}(1,-1,0)$ としてよい。
+式\eqref{eq:product-puremixed-cartan-diagonal-system}は $t=f_{111}=0$ を強制し、
+残る可能性は $\tau=f_{003}\psi_{e_2}$ だけである。
+$A\mapsto Ae_2$ は $\mathfrak g\to V$ の全射なので、
+非零の $\psi_{e_2}$ の根基は五次元である。
+従ってこの場合は一次元根基の仮定に反する。
+\end{proof}
+
+\begin{proof}[非半単純の場合]
+非零固有値を持つ非半単純型は、共役と尺度で
+\[
+ Z=\operatorname{diag}(1,1,-2)+E_{01}
+\]
+となる。この場合、$\iota_Z\tau=0$ の十一係数に対する行列は階数十一であり、
+$\tau=0$ しかない。
+同じ基底で $-2f_{111}=0$ と $3t-f_{111}=0$ が現れ、
+これを代入すると残る全係数も零となる。
+
+正則冪零型は $Z=E_{01}+E_{12}$ である。
+収縮条件の核は $\CC\psi_{e_0}$ であり、非零元の根基は五次元となる。
+最小冪零型は $Z=E_{01}$ であり、収縮条件の核は
+\[
+ \langle\psi_{300},\psi_{201},\psi_{102},\psi_{003}\rangle
+\]
+である。
+これらは全て $v\in\langle e_0,e_2\rangle$ に対する $\psi_v$ の線型包である。
+$E_{01}v=E_{21}v=0$ なので、全ての三形式が
+$\langle E_{01},E_{21}\rangle$ を根基に含む。
+従ってこの場合も根基は一次元にならない。
+以上の収縮条件は前補題の一定十一基底を用いた完全な線型計算であり、
+同じcheckerが核と全係数を再現する。
+これで非半単純な全Jordan型が排除された。
+\end{proof}
+
+\begin{theorem}[混合階数七の支持の一型還元]
+\label{thm:product-puremixed-rankseven-support}
+$\pi\in\mathcal P_0$ の混合係数行列の階数を七とし、左右支持を
+$S=Z^\perp$、$T=W^\perp$ と書く。このとき
+\[
+ \operatorname{tr}(Z^2)=\operatorname{tr}(W^2)=0,\qquad
+ \det Z\det W\ne0.
+\]
+従って両支持は、各因子の定数射影共役により
+\begin{equation}\label{eq:product-puremixed-rankseven-rational-support}
+ S_0=Z_0^\perp,\qquad
+ Z_0=E_{02}+E_{10}+E_{21},\qquad Z_0^3=I
+\end{equation}
+へ同時に移せる。
+$S$ の結論には $\omega_S\otimes b_T$ 側のJacobi条件だけで十分であり、
+$T$ の結論にはもう一方の条件を使う。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:product-puremixed-rankseven-operator}の写像は階数七なので、
+補題\ref{lem:product-puremixed-cartan-pullback}により
+$\tau_R\in\mathcal W$ は正確に $\ker R=\CC Z$ を根基に持つ。
+命題\ref{prop:product-puremixed-cartan-one-radical}を適用する。
+左右を交換し、跡形式に関する転置 $R^{\mathsf t}$ に同じ議論を適用すれば $W$ の結論を得る。
+跡零三次行列のCayley--Hamilton式から
+$Z^3=(\det Z)I$ であり、$\det Z\ne0$ なので三固有値は相異なる。
+尺度を選べば固有値は三つの三乗根となり、$Z_0$ と共役である。
+直交超平面は直交元の尺度に依存しないため、表示された共通支持を得る。
+\end{proof}
+
+\begin{remark}[全係数を保った次の入力]
+\label{rem:product-puremixed-rankseven-fixed-input}
+有理数上の共通支持 $S_0$ の順序付き基底として
+\[
+ H_1,H_2,E_{02},E_{10},E_{21},E_{01}-E_{12},E_{12}-E_{20}
+\]
+を取れる。
+従って階数七の全帰属は、この左右支持に対する
+\emph{全四十九係数の可逆行列} $C\in\operatorname{GL}_7$ の問題になる。
+この基底における括弧行列を $\mathsf B$（$8\times21$）、
+外積三次式の係数行列を $\mathsf W$（$10\times21$）とすると、正確な残余系は
+\[
+ \mathsf B(\bigwedge^2C)\mathsf W^{\mathsf t}=0,
+ \qquad
+ \mathsf W(\bigwedge^2C)\mathsf B^{\mathsf t}=0,
+ \qquad \det C\ne0.
+\]
+再現コードの \texttt{fixed\_support\_equations} は、全四十九係数を入力して
+この二行列を生成する。既知の $\pi_{M_*}+\pi_{M_2}$ を左右でKrylov基底により
+実際に共役すると、次の可逆な有理係数の点を得る。
+\[
+ C_0=\frac13
+ \begin{pmatrix}
+ 0&-1&1&0&-1&0&-1\\
+ -1&-1&1&-1&0&-1&-1\\
+ 0&-1&1&0&2&1&1\\
+ -1&0&0&2&1&0&-1\\
+ 1&1&2&1&0&-1&0\\
+ 0&-1&-1&1&0&-1&0\\
+ -1&-1&0&1&-1&0&1
+ \end{pmatrix},\qquad \det C_0=-\frac19.
+\]
+この点では二つのJacobi行列がともに零であり、
+四十九変数に関する全微分の階数は四十三である。
+各片側の微分も階数四十三なので、接空間はそれぞれ六次元となる。
+これはこの点での厳密な微分計算であり、全解の帰属や全層の次元を推定する根拠にはしない。
+
+支持の一型還元だけではこの全系の解や成分帰属は決まらない。
+続く定理\ref{thm:product-puremixed-rankseven-gl3-normalform}で三次正常形へ縮約し、
+定理\ref{thm:product-puremixed-rankseven-membership}で全解を $\mathcal M$ に帰属させる。
+本節の主張は原稿上の証明と完全な線型計算によるものであり、
+文献上の新規性および形式証明器による検証は未確認である。
+\end{remark}

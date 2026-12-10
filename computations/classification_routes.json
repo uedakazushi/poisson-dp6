@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.61",
+  "version": "v0.62",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -49,7 +49,7 @@
         "path": "notes/classification_map.md",
         "anchor": "coverage"
       },
-      "next_step": "両pure零のP0では、跡直交元Z²≠0を持つmixed7を最優先とし、半単純・非半単純の全Jordan型と全可逆係数同型Fを保つ。mixed8全層、共点三直線・三重直線の残部も保持する。"
+      "next_step": "両pure零のP0ではmixed≤7とmixed8の零スペクトル三次式の全帰属が完了した。次はmixed8の非零スペクトル三次式に対応する三次代数束・忠実加群へ、両側Jacobiを課す。共点三直線・三重直線の残部も保持する。"
     },
     {
       "id": "rank_two",
@@ -495,7 +495,7 @@
       "title": "両pure零の部分概型P0",
       "condition": "A=B=0。全64混合係数。",
       "status": "partial",
-      "conclusion": "P0は少なくとも4成分。mixed≤6の全閉点は帰属済み。全mixed4はP0_4∪Mに入り両支持Lie、全mixed5は少なくとも一方Borel、全mixed6は少なくとも一方最大放物となり、後二層は全てMへ帰属する。mixed5/6の反対側は非Lieでもよい。全Poisson成分数の下界106とP0の既知4成分は不変。P0全体とmixed7/8の一般支持は未完。",
+      "conclusion": "P0は少なくとも4成分。mixed≤7の全閉点は帰属済み。全mixed4はP0_4∪Mに入り両支持Lie、全mixed5は少なくとも一方Borel、全mixed6は少なくとも一方最大放物となり、mixed5/6/7は全てMへ帰属する。mixed7の両支持は非Lieでtr(Z²)=0かつdet Z≠0の一型に限られる。全49係数からGL3表示へ還元し、固定支持の全Jacobi解は既約六次元となる。mixed7/8には三次代数束O⊕Ω¹とスペクトル三次式βがあり、β=0はmixed8の同表現・双対Casimir二軌道だけ。同表現の純混合pencil全体もMへ帰属する。mixed8のβ≠0の帰属・P0の尽性は未完。全Poisson成分数の下界106とP0の既知4成分は不変。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_components.tex",
@@ -532,6 +532,30 @@
         {
           "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
           "label": "thm:product-puremixed-ranksix-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_cartan.tex",
+          "label": "thm:product-puremixed-rankseven-support"
+        },
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "thm:product-puremixed-spectral-algebra"
+        },
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "thm:product-puremixed-zero-spectral-cubic"
+        },
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "cor:product-puremixed-same-pencil-monopole"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_metric.tex",
+          "label": "thm:product-puremixed-rankseven-gl3-normalform"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_jacobi.tex",
+          "label": "thm:product-puremixed-rankseven-membership"
         }
       ],
       "depends_on": [],
@@ -551,13 +575,17 @@
         "computations/check_product_puremixed_five_exclusions.py",
         "computations/check_product_puremixed_rankfive_structure.py",
         "computations/check_product_puremixed_ranksix_collinear.py",
-        "computations/check_product_puremixed_ranksix_geometry.py"
+        "computations/check_product_puremixed_ranksix_geometry.py",
+        "computations/check_product_puremixed_rankseven_cartan.py",
+        "computations/check_product_puremixed_spectral_cubic.py",
+        "computations/check_product_puremixed_rankseven_metric.py",
+        "computations/check_product_puremixed_rankseven_jacobi.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
         "anchor": "general-support"
       },
-      "next_step": "全支持の必要十分外積核条件を用い、跡直交元Z²≠0のmixed7を優先する。Z,Wの全Jordan型と全可逆係数同型Fを保持し、mixed8全層と全P0の未証明範囲も扱う。"
+      "next_step": "mixed8の非零スペクトル三次式βを主入力とし、三次代数束O⊕Ω¹の忠実三次元加群と両側Jacobi条件を合わせて全帰属を調べる。片側Jacobiだけ成立するmixed8の反例があるため、代数束の分類と全Poisson分類を同一視しない。"
     },
     {
       "id": "pure_zero_rank4",
@@ -853,22 +881,46 @@
     },
     {
       "id": "pure_zero_rank7",
-      "title": "純混合mixed7の跡直交元",
+      "title": "純混合mixed7の支持一型・全Jacobi解と全帰属",
       "condition": "A=B=0、混合階数7。左右支持をS=Z⊥、T=W⊥と書く。",
-      "status": "open",
-      "conclusion": "Z²≠0かつW²≠0が必要。Z,Wが冪零であるという仮定はなく、既知例にはZ³=−Iの代表がある。最小冪零以外の全Jordan型・全Fの帰属は未完。",
+      "status": "exhausted",
+      "conclusion": "全Poisson閉点がMへ帰属する。左右支持はともに非Lieで、tr(Z²)=tr(W²)=0かつdet Z det W≠0を満たす一つの共役型に限る。全49係数を二つのCartan引き戻しからGL3表示へ還元し、残余JacobiはH′=PLP⁻¹=tL²+Ncycle、t³+n0n1n2=1で全て解ける。基底の滑らかな既約三次元超曲面・固有基底の二次元トーラス束・非零尺度により固定支持の全解は既約六次元。M内のmixed7点で固定pure零の64列Jacobi微分が45となり通過成分がMに一意化される。固定P0の全概型構造・全局所環は別問題。",
       "proof_refs": [
         {
-          "path": "papers/sections/product_puremixed_large_support.tex",
-          "label": "cor:product-puremixed-seven-not-minimal"
+          "path": "papers/sections/product_puremixed_rankseven_cartan.tex",
+          "label": "thm:product-puremixed-rankseven-support"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_cartan.tex",
+          "label": "lem:product-puremixed-cartan-pullback"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_cartan.tex",
+          "label": "lem:product-puremixed-cartan-eleven"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_cartan.tex",
+          "label": "rem:product-puremixed-rankseven-fixed-input"
         },
         {
           "path": "papers/sections/product_puremixed_support_reduction.tex",
           "label": "prop:product-puremixed-large-support-bracket"
         },
         {
-          "path": "papers/sections/product_puremixed_support_reduction.tex",
-          "label": "prop:product-puremixed-intermediate-ranks"
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "thm:product-puremixed-zero-spectral-cubic"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_metric.tex",
+          "label": "thm:product-puremixed-rankseven-gl3-normalform"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_jacobi.tex",
+          "label": "thm:product-puremixed-rankseven-membership"
+        },
+        {
+          "path": "papers/sections/product_puremixed_rankseven_jacobi.tex",
+          "label": "thm:product-puremixed-rankseven-fixed-solution"
         }
       ],
       "depends_on": [],
@@ -876,14 +928,53 @@
         "puremixed"
       ],
       "checkers": [
-        "computations/check_product_puremixed_large_support.py",
-        "computations/check_product_puremixed_support_reduction.py"
+        "computations/check_product_puremixed_rankseven_cartan.py",
+        "computations/check_product_puremixed_rankseven_metric.py",
+        "computations/check_product_puremixed_rankseven_jacobi.py"
       ],
       "note": {
         "path": "notes/product_pure_zero.md",
-        "anchor": "general-support"
-      },
-      "next_step": "Z,Wの共役・尺度によるJordan型を、半単純型・非半単純型を落とさず分け、両外積核条件を全可逆Fに課す。"
+        "anchor": "rank-seven"
+      }
+    },
+    {
+      "id": "pure_zero_spectral_zero",
+      "title": "高混合階数で零スペクトル三次式を持つ全点",
+      "condition": "A=B=0、混合階数7または8で、三次代数束O⊕Ω¹のスペクトル三次式βが零。元のpure三次式とは別の条件。",
+      "status": "exhausted",
+      "conclusion": "mixed7には存在せず、mixed8では同表現Casimirと双対Casimirの二つのG×C*軌道だけである。同表現はM、双対はP0_8へ帰属する。同表現の純混合pencil全体も、既帰属境界での固定pure接次元19と既約性によりMへ入る。β≠0の全帰属・固定P0の全概型構造は結論しない。",
+      "proof_refs": [
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "thm:product-puremixed-spectral-algebra"
+        },
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "prop:product-puremixed-spectral-local-product"
+        },
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "thm:product-puremixed-zero-spectral-cubic"
+        },
+        {
+          "path": "papers/sections/product_puremixed_spectral_cubic.tex",
+          "label": "cor:product-puremixed-same-pencil-monopole"
+        }
+      ],
+      "depends_on": [
+        "pure_zero_borel5"
+      ],
+      "groups": [
+        "puremixed"
+      ],
+      "checkers": [
+        "computations/check_product_puremixed_spectral_cubic.py",
+        "computations/check_product_puremixed_borel.py"
+      ],
+      "note": {
+        "path": "notes/product_pure_zero.md",
+        "anchor": "spectral-cubic"
+      }
     },
     {
       "id": "concurrent_lines",

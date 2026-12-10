@@ -1,0 +1,231 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.62. 残余Jacobi条件の全解と階数七のモノポール帰属。
+\subsection{残余Jacobi条件と階数七の全帰属}
+\label{sec:product-puremixed-rankseven-jacobi}
+
+前節の交換型正規形に残るJacobi条件は、三次行列の一方の共役だけで記述できる。
+その解空間は滑らかな既約三次超曲面上のトーラス束となり、
+既知のモノポール点における局所計算と合わせて階数七の全帰属を与える。
+本節では式\eqref{eq:product-puremixed-rankseven-diagonal-data}の
+$\omega,d,Z,L,U_i,V_i$ と
+式\eqref{eq:product-puremixed-rankseven-gl3-normalform}の $a,P,Q$ を用いる。
+特に $\det P=a^3\omega$ である。
+三次行列の添字は $0,1,2$ とし、循環添字は三を法として解釈する。
+
+\begin{lemma}[残余括弧の三次式]
+\label{lem:product-puremixed-rankseven-residual-cubic}
+交換型正規形の作用素について
+\[
+ H=P^{\mathsf t}LP^{-\mathsf t},\qquad H'=PLP^{-1}
+\]
+と置く。全Jacobi条件は、$H,H'$ のそれぞれについて
+\begin{equation}\label{eq:product-puremixed-rankseven-four-equations}
+ H_{02}=H_{10}=H_{21}=0,\qquad \operatorname{tr}(HL^2)=0
+\end{equation}
+が成立することと同値である。
+\end{lemma}
+\begin{proof}
+前節で解いた二つのCartan引戻し条件により、任意の $p\in\CC^3$ について
+\[
+ [R(\mathfrak n_p),R(\mathfrak n_p)]\subset\CC Z
+\]
+であり、跡転置についても同じ包含が成立する。
+従って全Jacobi条件は、この一次元の括弧が両側で零になることに等しい。
+$p=(p_0,p_1,p_2)^{\mathsf t}$ とし、稠密開集合 $p_0\ne0$ で
+\[
+ u=p(-p_1,p_0,0),\qquad v=p(-p_2,0,p_0)
+\]
+を $\mathfrak n_p$ の基底に取る。
+$[R(u),R(v)]=\kappa(p)Z$ ならば
+$\kappa(p)=\operatorname{tr}(Z^2[R(u),R(v)])/3$ である。
+$K=P^{\mathsf t}L^2Q$ と書けば、根行列の積から直接
+\begin{equation}\label{eq:product-puremixed-rankseven-residual-identity}
+ \kappa(p)=\frac{d}{3}p_0
+ \left(\sum_{i=0}^2K_{i,i+2}p_i^3
+       -\operatorname{tr}(K)p_0p_1p_2\right)
+\end{equation}
+を得る。例えば $u,v$ の $U$ 成分と $V'$ 成分の交差積は、
+対角で $-p_0^2p_1p_2$、$(0,2),(1,0),(2,1)$ 成分で
+それぞれ $p_0^4,p_0p_1^3,p_0p_2^3$ であり、残りは零である。
+また $\operatorname{tr}(Z^2[U_i,V_j])=-d(L^2)_{ii}\delta_{ij}$ なので
+式\eqref{eq:product-puremixed-rankseven-residual-identity}の符号も定まる。
+
+$Q=a^2L^2P^{-\mathsf t}L^2$ と $L^3=I$ より
+\[
+ K=a^2P^{\mathsf t}LP^{-\mathsf t}L^2=a^2HL^2.
+\]
+$a,d$ と $L$ の対角成分は全て非零であるから、上の三次式の消滅は
+式\eqref{eq:product-puremixed-rankseven-four-equations}に等しい。
+稠密開集合上での多項式恒等式は全 $p$ に延びるため、特別な $p$ を落としていない。
+跡転置では $P,Q$ が $P^{\mathsf t},Q^{\mathsf t}$ となるので、
+同じ計算の $K$ は $a^2H'L^2$ に置き換わる。
+これで両側の同値を得る。
+\end{proof}
+
+\begin{proposition}[四条件への縮約と三次超曲面]
+\label{prop:product-puremixed-rankseven-cubic-base}
+$H'$ に対する式\eqref{eq:product-puremixed-rankseven-four-equations}だけで、
+$H$ に対する同じ条件も従う。
+さらに $H'$ の全候補は
+\begin{equation}\label{eq:product-puremixed-rankseven-cubic-base}
+ \begin{gathered}
+ H'=tL^2+N,\qquad
+ N=\begin{pmatrix}0&n_0&0\\0&0&n_1\\n_2&0&0\end{pmatrix},\\
+ (t,n_0,n_1,n_2)\in B:=
+ \{t^3+n_0n_1n_2=1\}\subset\mathbb A^4
+ \end{gathered}
+\end{equation}
+で尽くされる。$B$ は滑らかな既約三次元多様体であり、
+その全ての行列 $H'$ は $L$ に共役である。
+\end{proposition}
+\begin{proof}
+$H'$ は $L$ に共役なので $\operatorname{tr}H'=0$ である。
+これと $\operatorname{tr}(H'L^2)=0$ により対角成分は $tL^2$ に限られ、
+残りの三条件は非対角成分を表示された $N$ の位置に限定する。
+$\det H'=\det L=1$ から $t^3+n_0n_1n_2=1$ を得る。
+
+$LN=\omega^2NL$ なので
+\begin{equation}\label{eq:product-puremixed-rankseven-q-relation}
+ LH'-\omega^2H'L=t(1-\omega^2)I.
+\end{equation}
+$H'=PLP^{-1}$ を代入し、左から $P^{-1}$、右から $P$ を掛けると、
+$Y=P^{-1}LP$ に対して
+\[
+ YL-\omega^2LY=t(1-\omega^2)I
+\]
+となる。対角成分を比較すれば $Y_{ii}=t(L^2)_{ii}$ であり、
+非対角成分では $L_{jj}-\omega^2L_{ii}$ が零となる位置だけが残る。
+それは $(0,2),(1,0),(2,1)$ である。
+従って $H=Y^{\mathsf t}$ は再び $tL^2$ と循環型 $N$ の和となり、
+式\eqref{eq:product-puremixed-rankseven-four-equations}を満たす。
+
+逆に表示された任意の $H'$ は
+\[
+ \operatorname{tr}H'=\operatorname{tr}((H')^2)=0,
+ \qquad \det H'=t^3+n_0n_1n_2=1
+\]
+を満たすので、特性多項式は $\lambda^3-1$ である。
+その三根は相異なるため $H'$ は正則半単純であり、$L$ に共役である。
+従ってこの表示は候補を過不足なく与える。
+
+$f=t^3+n_0n_1n_2-1$ とすると
+\[
+ \frac{t}{3}\frac{\partial f}{\partial t}
+   +n_0\frac{\partial f}{\partial n_0}-f=1
+\]
+なので $B$ 上で勾配は消えず、$B$ は滑らかである。
+また $f$ は $n_2$ に関する一次式であり、係数 $n_0n_1$ と定数項 $t^3-1$ は
+$\CC[t,n_0,n_1]$ で互いに素である。
+その商体上での一次式の既約性とGaussの補題により $f$ は既約となる。
+よって $B$ は既約三次元である。
+\end{proof}
+
+\begin{theorem}[固定支持における全解空間]
+\label{thm:product-puremixed-rankseven-fixed-solution}
+左右支持を $Z^\perp$ に固定した階数七の純混合Poisson作用素の全体を $X$ とする。
+$X$ は被約な局所閉多様体として滑らかな既約六次元多様体である。具体的には
+\begin{equation}\label{eq:product-puremixed-rankseven-torus-bundle}
+ \begin{gathered}
+ \widetilde B=
+ \{(H',K):H'\in B,\ H'K=KL,\ \det K=\omega\},\\
+ X\simeq\CC^*\times\widetilde B,\qquad
+ (a,H',K)\longmapsto P=aK,
+ \quad Q=a^2L^2P^{-\mathsf t}L^2.
+ \end{gathered}
+\end{equation}
+$\widetilde B\to B$ は行列式一の対角トーラス $(\CC^*)^2$ を構造群とする
+Zariski局所自明束である。
+\end{theorem}
+\begin{proof}
+前命題と残余括弧の補題により、全Jacobi条件は
+$H'=PLP^{-1}\in B$ と同値である。
+$P=aK$ と書くと $\det P=a^3\omega$ はちょうど $\det K=\omega$ となる。
+従って式\eqref{eq:product-puremixed-rankseven-torus-bundle}の二つの写像は互いに逆であり、
+逆行列の分母は可逆な行列式だけなので、これは多様体の同型である。
+
+各 $H'\in B$ は $L$ と共役である。
+その三つの固有空間は、$L$ の固有値 $\lambda_i$ に対する射影
+\[
+ e_i(H')=\prod_{j\ne i}
+       \frac{H'-\lambda_jI}{\lambda_i-\lambda_j}
+\]
+の像として $B$ 上の直線束をなす。
+局所的に三つの直線束の非零切断を列に並べれば、固有基底行列 $K$ を得る。
+その行列式は零でないので、一つの列を正則な単元で掛けることにより
+$\det K=\omega$ に正規化できる。
+このように得た局所切断に対し、全ての $K$ は右から行列式一の対角行列を
+掛けて得られるから、主張された局所自明性が従う。
+
+$B$ は滑らかで既約であり、各ファイバー $(\CC^*)^2$ も滑らかで既約である。
+局所自明化の開集合は互いに交わるので、その上の既約な全空間を貼り合わせた
+$\widetilde B$ も既約であり、滑らかで次元は $3+2=5$ である。
+さらに $a\in\CC^*$ の自由度を加えると $X$ の主張を得る。
+\end{proof}
+
+\begin{theorem}[混合階数七の全モノポール帰属]
+\label{thm:product-puremixed-rankseven-membership}
+$\mathbb P^2\times\mathbb P^2$ 上の混合階数七の純混合Poissonテンソルは、
+全て既知の十九次元成分 $\mathcal M$ に属する。
+\end{theorem}
+\begin{proof}
+既知の点
+\[
+ q=\pi_{M_*}+\pi_{M_2}
+\]
+は混合階数七で $\mathcal M$ に属する
+（命題\ref{prop:product-puremixed-monopole-component}に続く具体例）。
+この点のJacobi微分のうち純混合六十四列からなる $160\times64$ 行列を $J_0(q)$ とすると、
+厳密な有理係数計算で
+\begin{equation}\label{eq:product-puremixed-rankseven-smooth-certificate}
+ \operatorname{rank}_{\mathbb Q}J_0(q)=45
+\end{equation}
+である。後述の検証コードは、素数 $101$ を法として値 $57$ を持つ
+$45\times45$ 小行列式も再生成する。
+従って純混合Poisson概型 $\mathcal P_0$ の接空間次元は $64-45=19$ である。
+一方、$\mathcal M\subset\mathcal P_0$ は $q$ を通る十九次元既約成分なので、
+局所次元も十九である。局所次元と接空間次元が一致することから
+$\mathcal P_0$ は $q$ で正則であり、$q$ を通る唯一の成分は $\mathcal M$ である。
+
+定理\ref{thm:product-puremixed-rankseven-support}により、$q$ の左右支持を
+それぞれ射影共役して $Z^\perp$ に移せる。
+移した点を $q_0$ とすると、$q_0\in X\cap\mathcal M$ であり、
+$q_0$ においても $\mathcal P_0$ の唯一の成分は $\mathcal M$ である。
+従って $X$ の非空開部分が $\mathcal M$ に含まれる。
+前定理により $X$ は既約なので、その開部分は稠密である。
+$\mathcal M$ の閉性から $X\subset\mathcal M$ を得る。
+
+任意の混合階数七の純混合Poissonテンソルの両支持も
+$Z^\perp$ へ移せるので、それは $X$ の群掃引に属する。
+$\mathcal M$ は左右の射影共役で不変であるから、全ての点が $\mathcal M$ に入る。
+\end{proof}
+
+\begin{corollary}[階数七層の次元と既約性]
+\label{cor:product-puremixed-rankseven-stratum}
+純混合Poissonテンソルの混合階数七層は、被約な局所閉多様体として
+既約十八次元である。その閉包は $\mathcal M$ 内の余次元一の既約閉部分多様体である。
+\end{corollary}
+\begin{proof}
+$Z$ は正則半単純なので、$\operatorname{PGL}_3$ における射影直線 $\CC Z$ の安定化群の
+単位成分は二次元対角トーラスである。
+従って支持超平面 $Z^\perp$ の軌道は $8-2=6$ 次元である。
+両支持への写像の像はこの軌道の直積であり、十二次元となる。
+階数を七に固定しているので、この支持写像はGrassmann多様体への正則写像である。
+その各ファイバーは前定理の $X$ に同型で、六次元である。
+また連結既約な群 $\operatorname{PGL}_3\times\operatorname{PGL}_3$ と既約な $X$ の積から
+階数七層への作用写像は全射なので、層は既約である。
+ファイバー次元公式からその次元は $12+6=18$ となる。
+前定理による $\mathcal M$ への包含と $\dim\mathcal M=19$ から、
+閉包に関する主張が従う。
+\end{proof}
+
+\begin{remark}[証明と再現計算の範囲]
+\label{rem:product-puremixed-rankseven-membership-verification}
+\nolinkurl{check_product_puremixed_rankseven_jacobi.py} は、
+全 $p,P,Q,a$ に対する残余三次式、$Q$ の代入後の二つの共役行列表示、
+式\eqref{eq:product-puremixed-rankseven-q-relation}とその逆向き線型方程式の全解、
+$B$ の特性多項式と滑らかさの恒等式、および $q$ の純混合Jacobi微分階数を確認する。
+\texttt{--certificates} を付けると小行列式の行・列番号も出力する。
+既約性、局所自明束、および局所正則性からの全帰属は上の証明によるものであり、
+有限個の点の計算を全支持の分類に読み替えたものではない。
+形式証明器による検証は行っていない。
+\end{remark}
