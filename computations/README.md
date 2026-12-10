@@ -62,7 +62,7 @@ python computations/check_product_triangle_minimal_diagonal.py
 
 | 再開する問題 | 最初に見る実行群 | 注意する範囲 |
 |---|---|---|
-| 共点三直線・三重直線の残部 | `concurrent_triple` | 共点非零対の全帰属、零対の構造と残余入力、三重直線の最高次共通核二正常族。全pure型の尽性は未完 |
+| 共点三直線・三重直線の残部 | `concurrent_triple` | 共点非零対・共点／零pureの全帰属、両共点零対の16変数還元、三重直線の最高次共通核全帰属。全pure型の尽性は未完 |
 | 一般三角形境界・両側交差係数 | `triangle` | 最小Qの全gradingと片側アフィン切片は帰属済み。三角形／零pureの六成分と境界族を加え、R,S同時非零を含む全アフィン切片は帰属済み。零端点P=E02,R=L=0の五正常形も尽くし、一方pureが三角形である全閉点を帰属した |
 | 二重直線型の全帰属と局所構造 | `doubleline` | 定数E10の三留数型を含め全境界・全補完を帰属。非零境界の全十行列・八純粋式、実族、全Jacobi微分を使う |
 | 固定pure零と一般mixed支持 | `puremixed` | 全purezeroの全Poisson既知成分への帰属と、固定P0の正確な五成分を区別する。D0（13次元）は一般非被約・接17、他四成分は一般滑らか。D0の一般横断環は長さ6・Hilbert(1,4,1)で確定。残る副課題は五成分の交叉・特殊点局所環 |
@@ -123,7 +123,7 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 
 ### concurrent_triple / 共点三直線・三重直線の全係数還元
 
-一般Poisson階数を制限せず全64混合＋10第二pure係数を扱う。共点の非零混合対を全帰属し、零対B=0の境界構造、独立境界と従属境界の全帰属を得る。共点三直線／零pureの全閉点帰属は完了。三重直線では最高次対を相互積零の四入力へ還元し、独立共通核型は既知成分と未帰属六変数族に限る。純粋型全体の尽性は未完。
+一般Poisson階数を制限せず全64混合＋10第二pure係数を扱う。共点の非零混合対を全帰属し、零対B=0の境界構造、独立境界と従属境界の全帰属を得る。共点三直線／零pureの全閉点帰属は完了。両共点零対ではπ_ac=0と16変数二次系を得る。三重直線では最高次対を相互積零の四入力へ還元し、独立共通核型は全帰属済みである。純粋型全体の尽性は未完。
 
 `python computations/run_checks.py --dry-run concurrent_triple` で実行内容を表示する。
 
@@ -142,7 +142,9 @@ CLIの表記は実装を読んで確認した。`check_product_order_two_degener
 | `python computations/check_product_concurrent_zero_center.py` | R=L=B=0の境界構造、正則生成元の排除、全独立境界の線型核と残余イデアル、四変数B^triangle族の普遍Jacobiと全射影退化、従属境界の正確な二正常入力。帰属は下記二checkerと本文を参照。SymPy使用 | 構造・部分全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
 | `python computations/check_product_concurrent_zero_simple_membership.py` | 四変数sigma族の全パラメーターPoisson pencil、84大域基底への展開、因子交換・尺度・両因子射影変換によるI_x族との全六係数一致。閉性で全I_y帰属。SymPy使用 | 全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
 | `python computations/check_product_concurrent_zero_resonant_membership.py --certificates` | 共鳴八変数二式の主開集合と零枝の極限、二例外A6の実交換・普遍pencil、主閉包のC_x^tr同定と滑らかな通過点J67/D17・minor34/3。SymPy使用 | 全帰属。[本文](../papers/sections/product_concurrent_zero_center.tex) |
-| `python computations/check_product_tripleline_common_kernel.py --certificates` | 全最高次42係数の核と26次minor1458、P/Q消去の16次minor−1458、第二pure零・共点型の矛盾、実GL2と二不変量、二正常族、全四変数C_conc変形、未帰属六変数族の指定点階数。SymPy使用 | 全補完と一方の帰属。[本文](../papers/sections/product_tripleline_common_kernel.tex) |
+| `python computations/check_product_concurrent_both_zero.py` | 射影Wronskian、非零射影の全正常化、p=0,2を保持する定数pivotと矛盾係数3、Dの全核、全大域行列と16変数16二次式の一致、F=0枝。SymPy使用 | 必要十分還元。非零F,Gの全帰属は未完。[本文](../papers/sections/product_concurrent_both_zero.tex) |
+| `python computations/check_product_tripleline_kernel_membership.py` | Φ0の実target表示、Casimir縮約の全係数正則性と極限、全アフィンSL2変換、六次支配性行列式32/9。SymPy使用 | 全Φ0⊂K_s。独立共通核の全補完と合わせ全閉点を帰属。[本文](../papers/sections/product_tripleline_common_kernel.tex) |
+| `python computations/check_product_tripleline_common_kernel.py --certificates` | 全最高次42係数の核と26次minor1458、P/Q消去の16次minor−1458、第二pure零・共点型の矛盾、実GL2と二不変量、二正常族、全四変数C_conc変形、六変数族の指定点階数。SymPy使用 | 全補完とΦ1の帰属。[本文](../papers/sections/product_tripleline_common_kernel.tex) |
 
 ### triangle / 三角形の境界と最小入力
 
@@ -506,11 +508,11 @@ Gaussian支持、affine/放物/零因子構造、尽性と全概型の非被約�
 `puremixed_radial_local --certificates` は、D0の一般横断環A6の全二次障害と全三次式生成、Hilbert(1,4,1)・長さ6・socle1を厳密計算しPASSした。全局所環同定は形式切片・Nakayamaによる本文の証明と合わせる。固定P0の五成分の全交叉と開軌道外の局所構造は未完である。
 
 
-共点・三重直線の現行検証は、必要十分な全係数系と正則型排除を基礎に、共通核の有限算術証明書とr行列縮約、非零比例対の全正常化、零対の境界構造とB^triangle退化、三重直線の最高次共通核二正常族を対象とする。上表が再現コマンドの正本であり、厳密計算、独立読解、静的監査、組版の実施状態は[原稿案内](../papers/README.md#現行版の確認状態)に集約する。全既存checkerの一括再実行は行わない。
+共点・三重直線の現行検証は、必要十分な全係数系と正則型排除を基礎に、共通核の有限算術証明書とr行列縮約、非零比例対の全正常化、零対の境界構造とB^triangle退化、三重直線の最高次共通核二正常族の全帰属と、両共点零対の16変数必要十分系を対象とする。上表が再現コマンドの正本であり、厳密計算、独立読解、静的監査、組版の実施状態は[原稿案内](../papers/README.md#現行版の確認状態)に集約する。全既存checkerの一括再実行は行わない。
 
 新規四節は、作成担当以外のAIが独立に読み、sourceで許される正常化、特殊係数・κ=0/≠0の全被覆、全残余系からの恒等式、既約族と滑らかな通過点による成分帰属を点検した。原稿の証明、独立読解、数学checkerの実行、静的監査、組版を区別する。形式証明器や人間の査読による確認ではない。先行研究との網羅的な新規性確認も未完である。
 
-既存の106成分と一般局所環、純混合全閉点の帰属、固定P0の正確な五成分とD0の一般非被約性を保持する。これらの既存checkerを今回一括再実行したという意味ではない。全Poisson概型の下界106は不変で、残る主入力は共点の独立共通核・比例対・零対と、三重直線の相互積零四入力の全補完である。D0の一般横断環は長さ6と確定し、五成分交叉と特殊点局所環が副課題として残る。
+既存の106成分と一般局所環、純混合全閉点の帰属、固定P0の正確な五成分とD0の一般非被約性を保持する。これらの既存checkerを今回一括再実行したという意味ではない。全Poisson概型の下界106は不変で、残る主入力は共点の零対かつ非零第二pureと、三重直線の零・比例・独立共通像という三最高次入力の全補完である。D0の一般横断環は長さ6と確定し、五成分交叉と特殊点局所環が副課題として残る。
 
 最終静的監査・LuaLaTeX組版・PDF表示確認の状態は[原稿案内](../papers/README.md#現行版の確認状態)を正本とする。`--audit` は数学checkerを実行しない。既存の候補診断・106成分索引・変更影響による計算選択を継続利用する。
 

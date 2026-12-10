@@ -1053,7 +1053,7 @@
       "title": "相異なる共点三直線の純粋型",
       "condition": "少なくとも一方pureが相異なる共点三直線。第一pureはA=a(a−1)へ正常化し、全64混合＋10第二pure係数を保つ。",
       "status": "partial",
-      "conclusion": "共点の非零混合対は全帰属。さらに共点三直線／零pureも全帰属し、従属四変数族はI_y、共鳴主閉包はC_x^tr、二例外族は二重直線へのpencilで処理する。未帰属点はR=L=0かつB≠0に限る。",
+      "conclusion": "共点の非零混合対は全帰属。さらに共点三直線／零pureも全帰属し、従属四変数族はI_y、共鳴主閉包はC_x^tr、二例外族は二重直線へのpencilで処理する。未帰属点はR=L=0かつB≠0に限る。 両共点零対ではπ_ac=0、全解は16変数16二次式と任意双一次H0に同値。F=0/G=0とAB+FG=0は帰属済み。",
       "proof_refs": [
         {
           "path": "papers/sections/product_concurrent_hamiltonian.tex",
@@ -1114,6 +1114,14 @@
         {
           "path": "papers/sections/product_concurrent_zero_center.tex",
           "label": "cor:product-concurrent-zero-pure-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_concurrent_both_zero.tex",
+          "label": "thm:product-concurrent-both-zero-projection"
+        },
+        {
+          "path": "papers/sections/product_concurrent_both_zero.tex",
+          "label": "prop:product-concurrent-both-zero-finite-input"
         }
       ],
       "depends_on": [
@@ -1137,20 +1145,21 @@
         "computations/check_product_concurrent_proportional.py",
         "computations/check_product_concurrent_zero_center.py",
         "computations/check_product_concurrent_zero_simple_membership.py",
-        "computations/check_product_concurrent_zero_resonant_membership.py"
+        "computations/check_product_concurrent_zero_resonant_membership.py",
+        "computations/check_product_concurrent_both_zero.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
         "anchor": "concurrent-input"
       },
-      "next_step": "零対R=L=0、B≠0の全係数を解く。相手も共点三直線なら因子交換により両共点対を零とできる。三重直線では最高次の相互積零四入力を併用する。全十行列・八三次式を保ちU=0を仮定しない。"
+      "next_step": "両共点零対の必要十分16変数系を、三境界へのF,Gの一次式制限で層別する。F,G,AB+FGが非零の残部を全帰属させる。相手が三重直線では最高次の零・比例・独立共通像の三入力を併用する。R=L=0だけでU=0としない。"
     },
     {
       "id": "triple_line",
       "title": "三重直線の純粋型",
       "condition": "少なくとも一方pureが3L。第一pureはA=1へ正常化できる。",
       "status": "partial",
-      "conclusion": "全rank≤2は帰属済み。全最高次対は相互積零四入力(0,0),(E01,0),(E01,E02),(E02,E12)。独立共通核入力では第二pure零・相異なる共点三直線は不可能。三重線の四変数族Φ1は全C_conc、六変数族Φ0の帰属は未決。他三最高次入力の全補完も残る。",
+      "conclusion": "全rank≤2は帰属済み。全最高次対は相互積零四入力(0,0),(E01,0),(E01,E02),(E02,E12)。独立共通核入力は全閉点を帰属。第二pure零・相異なる共点三直線は不可能で、三重線のΦ1は全C_conc、Φ0は実Casimir縮約と支配性により全K_s。他三最高次入力は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_tripleline_exhaustion.tex",
@@ -1171,6 +1180,10 @@
         {
           "path": "papers/sections/product_tripleline_common_kernel.tex",
           "label": "thm:product-tripleline-common-kernel-completion"
+        },
+        {
+          "path": "papers/sections/product_tripleline_common_kernel.tex",
+          "label": "thm:product-tripleline-kernel-zero-membership"
         }
       ],
       "depends_on": [
@@ -1185,13 +1198,14 @@
         "computations/check_product_tripleline_reduction.py",
         "computations/check_product_tripleline_kernel.py",
         "computations/check_product_tripleline_regular_pencil.py",
-        "computations/check_product_tripleline_common_kernel.py"
+        "computations/check_product_tripleline_common_kernel.py",
+        "computations/check_product_tripleline_kernel_membership.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
         "anchor": "tripleline-input"
       },
-      "next_step": "独立共通核の六変数族Φ0の実Poisson変形・既知成分への同定を試す。全正常行列は本文に保持。他の零・比例・独立共通像の三最高次入力も全残余係数と全第二pureを保ち補完する。接次元と表示族の微分像の差だけでは成分性を結論しない。"
+      "next_step": "零・比例・独立共通像の三最高次入力を、全残余混合係数と全第二pureを保ち補完する。独立共通核は全帰属済み。Φ0の縮約とSL2⋉A2による六次支配性行列式は再利用する構成として保持する。"
     },
     {
       "id": "special_local_rings",

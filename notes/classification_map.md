@@ -33,9 +33,10 @@
 | 共点三直線、共点の混合対が非零 | 独立共通像・独立共通核・比例対の全閉点を帰属 | [全非零対の帰属](../papers/sections/product_concurrent_proportional.tex)、`cor:product-concurrent-nonzero-center-membership` |
 | 共点三直線、R=L=B=0、dim〈P,C,K〉=2 | 全閉点を帰属。rank4の四変数族は全B^triangle | [零対の独立境界](../papers/sections/product_concurrent_zero_center.tex)、`thm:product-concurrent-zero-center-independent-membership` |
 | 共点三直線／零pure | 非零対・独立境界・従属二入力を合わせて全閉点を帰属 | [全閉点帰属](../papers/sections/product_concurrent_zero_center.tex)、`cor:product-concurrent-zero-pure-exhaustive` |
+| 両pureが共点三直線、両共点対が零 | π_ac=0。16変数16二次式＋任意双一次H0へ必要十分還元。F=0/G=0とAB+FG=0は帰属済み | [有限入力](../papers/sections/product_concurrent_both_zero.tex)、`prop:product-concurrent-both-zero-finite-input` |
 | 共点三直線、全体 | 未帰属点はR=L=0かつB≠0に限る | [零対の再開入力](product_line_boundaries.md#concurrent-zero-center) |
-| 三重直線、最高次独立共通核 | 第二pure零・共点三直線は不可能。三重線の四変数族は全C_conc、六変数族Φ0は未帰属 | [全補完](../papers/sections/product_tripleline_common_kernel.tex)、`thm:product-tripleline-common-kernel-completion` |
-| 三重直線、全体 | 相互積零の四入力。独立共通核のΦ0と他三入力が未完 | [四入力還元](../papers/sections/product_tripleline_squarezero_reduction.tex)、[残る入力](product_line_boundaries.md#tripleline-input) |
+| 三重直線、最高次独立共通核 | 全閉点を帰属。第二pure零・共点三直線は不可能。三重線のΦ1は全C_conc、Φ0は全K_s | [全補完](../papers/sections/product_tripleline_common_kernel.tex)、`thm:product-tripleline-common-kernel-completion` |
+| 三重直線、全体 | 相互積零四入力のうち独立共通核は完了。零・比例・独立共通像の三入力が未完 | [四入力還元](../papers/sections/product_tripleline_squarezero_reduction.tex)、[残る入力](product_line_boundaries.md#tripleline-input) |
 
 階数二・被約既約・二次曲線＋直線・二重直線＋別線・三角形の尽性を合わせた `cor:product-remaining-pure-three-types` により、未帰属点の各pureは零・相異なる共点三直線・三重直線の三型に限る。両pure零と共点三直線／零pureの全帰属を合わせると、因子交換を除く未完の組合せは零／三重直線、共点／共点、共点／三重直線、三重直線／三重直線の四型である。これは新成分が各型に存在するという主張ではない。106成分の相異性と一般局所環は[成分表](../papers/sections/product_component_catalogue.tex)に集約する。
 

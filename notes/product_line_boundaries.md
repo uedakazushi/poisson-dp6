@@ -437,8 +437,8 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 | 三角形 A=ab | 境界のPoisson性や第二pureに仮定を加えず全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 二重直線 A=a | 全境界・最高次・第二pureを含め全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 両pure零 | 全閉点を全Poisson既知成分へ帰属。固定P0の被約五成分も確定 | D0の一般横断環は長さ6と確定。残る五成分交叉と特殊点局所環 |
-| 共点三直線 A=a(a−1) | 非零の共点対と、共点三直線／零pureを全帰属 | 零対R=L=0かつB≠0 |
-| 三重直線 A=1 | 最高次の相互積零性、独立共通核の二正常族と四変数族の全帰属 | 共通核の六変数族Φ0と、零・比例・独立共通像の全補完 |
+| 共点三直線 A=a(a−1) | 非零の共点対と、共点三直線／零pureを全帰属。両共点零対は16変数二次系へ還元 | 両共点の非零F,G,AB+FG、相手が三重直線の零対 |
+| 三重直線 A=1 | 最高次の相互積零性と独立共通核型の全帰属。Φ0⊂K_s、Φ1⊂C_conc | 零・比例・独立共通像の全補完 |
 
 <a id="concurrent-input"></a>
 
@@ -582,6 +582,22 @@ q_0=(1,a,b)Q_0(1,c,d)^t.
 
 **残る入力はR=L=0、B≠0。** Bが共点三直線の場合は因子交換により相手の共点対も零とできる。Bが三重直線の場合は最高次の相互積零四入力を併用する。H(a)=D+aK、J(a)=P+a(C−D)の可換性と、全十行列・八三次式を出発点とする。R=L=0からU=0を仮定してはいけない。
 
+
+### 両共点零対の16変数入力
+
+[完全入力](../papers/sections/product_concurrent_both_zero.tex)の `thm:product-concurrent-both-zero-projection` と `prop:product-concurrent-both-zero-finite-input` を用いる。A=a(a−1)、B=c(c−1)、両共点対零なら **π_ac=0**。非零射影の仮定では境界冪零性とWronskianから共通二重零点を得て、実S3で正常化する。平坦式の例外p=0,2を保持した後も純粋三次式の係数3が矛盾する。
+
+残る全入力は `(A,0,F,G,H0+bμ+dν,B)` で、H0は任意双一次式。Fはa次数2・c次数1、Gはa次数1・c次数2であり、μ,νは同じ大域行列から決まる次数制限を持つ。全係数と必要十分な16個の二次式は本文に明示した。F=0またはG=0は全Z_TT、Δ=AB+FG=0は全rank≤2の帰属を使う。残る全解ではF,G,Δは非零多項式である。
+
+二次元の場 `X=A∂a−G∂c`、`Y=F∂a+B∂c` により、二Jacobi式は `[X,Y]=−μX−νY` と書ける。また
+
+\[
+X(\Delta)=(A'-G_c-\nu)\Delta,\qquad
+Y(\Delta)=(F_a+B'+\mu)\Delta.
+\]
+
+H0の四係数はこの系から分離している。次は `F(0,c), F(1,c), [a²]F` と `G(a,0), G(a,1), [c²]G` という六つの一次式を、実S3で零・非零に層別する。「必ず一境界が零」はまだ証明していない。全解の既約分解や固定切片の根基性も未確定。再現は `check_product_concurrent_both_zero.py`。
+
 <a id="tripleline-input"></a>
 
 ### 三重直線の現在の全入力
@@ -596,7 +612,7 @@ m=1,2についてtr(U^m[U,V])=0の最高次部分が3a^m tr(Q^{m+1})となるた
 
 例外非三角化pencil〈N,E10−E21〉は、三次式から得る係数κについてκ=0をJacobi恒等式、κ≠0を有理多項式の単位イデアル証明書で全排除する。κの非零一般値だけの計算ではない。証明書は `computations/product_tripleline_exceptional_certificate.json` の480節点の演算回路で、全27残余多項式とκτ−1から1を再生する。探索ログやGröbner中間出力は不要である。
 
-さらに[正則最高次束の全排除](../papers/sections/product_tripleline_squarezero_reduction.tex) `thm:product-tripleline-highest-squarezero` により、全閉点でC²=D²=CD=DC=0となる。残る最高次対は次の四表示である。独立共通核型は下記の二正常族へ全補完した。他の三入力と六変数族の帰属は未完である。
+さらに[正則最高次束の全排除](../papers/sections/product_tripleline_squarezero_reduction.tex) `thm:product-tripleline-highest-squarezero` により、全閉点でC²=D²=CD=DC=0となる。残る最高次対は次の四表示である。独立共通核型は下記の二正常族へ全補完し、双方の全帰属を証明した。他の三入力が未完である。
 
 | 次元 | 表示 |
 |---|---|
@@ -608,10 +624,12 @@ m=1,2についてtr(U^m[U,V])=0の最高次部分が3a^m tr(Q^{m+1})となるた
 
 独立共通核最高次(K,L)=(E02,E12)は [全補完定理](../papers/sections/product_tripleline_common_kernel.tex) `thm:product-tripleline-common-kernel-completion` で処理した。第二pureはdを因子に持ち、B=0と相異なる共点三直線は全係数の矛盾で不可能である。他の既証pure型を除くとB=βd³となり、βp²=4と2×2行列N²=0を得る。実際のsource/target GL2作用を使い、符号を捨てずβ=1,p=2,N=0または6E01へ正常化する。
 
-N≠0の四変数族Φ1は、純粋係数が `1−ε(b+w)³`、`d³+εc³` となる全パラメーターPoisson pencilにより全てC_concへ入る。N=0の六変数族Φ0は帰属未解決で、原稿 `eq:product-tripleline-kernel-normal-matrices` のν=0を次の直接入力とする。点(h,m,r,v,w,z)=(1,2,3,4,5,6)はmixed8・rank4、全Jacobi階数64、群14・群尺度15・族微分付加16である。接次元20との差を局所次元や新成分数の根拠にしない。全行列・全Jacobi・実変換・Poisson pencilを `check_product_tripleline_common_kernel.py --certificates` が再生成する。
+N≠0の四変数族Φ1は、純粋係数が `1−ε(b+w)³`、`d³+εc³` となる全パラメーターPoisson pencilにより全てC_concへ入る。N=0の六変数族Φ0は全K_sに帰属する（`thm:product-tripleline-kernel-zero-membership`）。全正常形は `eq:product-tripleline-kernel-normal-matrices` のν=0に保持する。点(h,m,r,v,w,z)=(1,2,3,4,5,6)はmixed8・rank4、全Jacobi階数64、群14・群尺度15・族微分付加16である。接次元20との差を局所次元や新成分数の根拠にしない。全行列・全Jacobi・実変換・Poisson pencilを `check_product_tripleline_common_kernel.py --certificates` が再生成する。
 
 
-次はΦ0の実Poisson変形と既知成分への同定を試し、他の三最高次表示を十行列・八三次式へ代入して全補完を求める。第二pureの10係数を保ち、全rank≤2の既証分類は利用できるが、rank2の外積条件をrank4へ追加しない。
+Φ0の帰属では、targetの実射影変換の後にmixedを `−Q(a−c,b−d)+J` と書く。Qの二次斉次部は `(x,y)^t(x,y)`、Jは標準交代行列である。標準r行列とCartan外積を同じ移動基底で共役し、`π_s+TU(R_T−H_T)+3T²H_T` のT=0極限を取る。一変数切片 `(m,h,r,z,v,w)=U(−10,−2,4,−4,−8,2)/9` は全K_sに属する。実SL2と相対平行移動で動かした六変数写像はU=1で微分行列式32/9を持つため支配的であり、閉性から全Φ0が帰属する。縮約行列・有限変換式は本文、再現は `check_product_tripleline_kernel_membership.py`。固定パラメーター一点の接空間から帰属を推測したものではない。さらに同時平行移動の二次元安定化群と実微分階数16から、群・尺度の掃引閉包はK_s内の16次元既約部分多様体となる（`cor:product-tripleline-kernel-zero-sweep`）。
+
+次は零・比例・独立共通像の三最高次表示を十行列・八三次式へ代入して全補完を求める。第二pureの10係数を保ち、全rank≤2の既証分類は利用できるが、rank2の外積条件をrank4へ追加しない。
 
 ## 純粋三角形の必要十分な有限接続系
 

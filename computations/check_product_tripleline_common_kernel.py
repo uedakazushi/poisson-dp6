@@ -1,10 +1,11 @@
 """Complete the independent common-kernel highest input for a triple line.
 
-2026-12-10 / v0.66. Exact QQ polynomial identities, no rank-two hypothesis.
+2026-12-10 / v0.67. Exact QQ polynomial identities, no rank-two hypothesis.
 The second pure cubic has a line factor.  Its zero and distinct-concurrent
 cases are empty.  Its triple-line case has two normal families; the nonzero
-nilpotent family lies in C_conc by an actual Poisson pencil.  Membership of
-the six-parameter zero-nilpotent family remains open.
+nilpotent family lies in C_conc by an actual Poisson pencil.  The companion
+check_product_tripleline_kernel_membership.py verifies that the six-parameter
+zero-nilpotent family lies in K_s; this file retains its exact rank diagnostic.
 """
 import sympy as s
 import check_product_tripleline_regular_pencil as highest
@@ -209,7 +210,7 @@ def remaining_diagnostic(matrices):
     assert (ll['jacobi_rank'], ll['group_orbit_dimension'], ll['group_and_scale_orbit_dimension']) == (64, 14, 15)
     directions = [regular.dictionary(pi.diff(v).subs(at)) for v in parameters]
     assert diagnostic.exact_rank(highest.sparse.parameter_matrix(point, [point]+directions)) == 16
-    print('Unassigned six-parameter input, specified integer point only: J64/G14/Gscale15/family16, mixed8, rank4: PASS', flush=True)
+    print('Six-parameter K_s boundary, specified integer point only: J64/G14/Gscale15/family16, mixed8, rank4: PASS', flush=True)
 
 
 def main(show=False):
@@ -220,7 +221,7 @@ def main(show=False):
     six, four = normal_completeness()
     concurrent_deformation(four)
     remaining_diagnostic(six)
-    print('Independent common-kernel highest input: known membership or the explicit six-parameter family; no new component claim.', flush=True)
+    print('Independent common-kernel highest input: full normal forms and Phi_1 membership; Phi_0 membership is checked in check_product_tripleline_kernel_membership.py.', flush=True)
 
 
 if __name__ == '__main__':

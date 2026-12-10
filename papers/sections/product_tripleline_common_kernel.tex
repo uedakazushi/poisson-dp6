@@ -1,6 +1,6 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-10 / v0.66. 三重直線の独立共通核最高次の全補完。
-\subsection{独立共通核の最高次係数：二つの正常族と一方の全帰属}
+% 2026-12-10 / v0.67. 三重直線の独立共通核最高次の全補完。
+\subsection{独立共通核の最高次係数：二正常族の全帰属}
 \label{sec:product-tripleline-common-kernel}
 
 最高次の四入力のうち、独立共通核型
@@ -49,11 +49,11 @@ $A=1$、$(K,L)=(E_{02},E_{12})$ を満たす任意の大域Poisson閉点につ�
  \item 第二純粋三次曲線が三重直線の場合、実際の二因子の射影変換と全体尺度の後、
  $\Phi_0(m,h,r,v,w,z)$ または $\Phi_1(m,2w,r,v,w,0)$ となる。
  逆に、表示した全パラメーターは大域Poisson構造を与える。
- \item 四変数族 $\Phi_1$ は全て $\mathcal C_{\mathrm{conc}}$ に属する。
- 従って、この最高次入力の全閉点は認定済み成分の和と
- 六変数族 $\Phi_0$ の $G\times\CC^*$ 掃引で覆われる。
+ \item 四変数族 $\Phi_1$ は全て $\mathcal C_{\mathrm{conc}}$ に属し、
+ 六変数族 $\Phi_0$ は全て $\mathcal K_{\mathrm s}$ に属する。
+ 従って、この最高次入力の全閉点は認定済み成分の和に属する。
 \end{enumerate}
-六変数族 $\Phi_0$ の全帰属は、この定理の結論に含めない。
+これは独立共通核という最高次型の全帰属であり、他の三最高次型の尽性とは区別する。
 \end{theorem}
 
 \begin{proof}[全係数消去と第二純粋三次式]
@@ -209,12 +209,217 @@ $\mathcal C_{\mathrm{conc}}$ に属する。
 零と相異なる共点三直線は上で排除し、三重直線は二正常族へ還元した。
 残りは滑らかな二次曲線と直線、三角形、二重直線と別線のいずれかであり、
 それぞれ既証の全帰属定理が適用できる。
-従って未帰属入力は $\Phi_0$ の六変数族だけに限られる。
+六変数族 $\Phi_0$ の全帰属は定理\ref{thm:product-tripleline-kernel-zero-membership}で証明する。
+従ってこの最高次入力の全閉点が認定済み成分へ帰属する。
 \end{proof}
 
-\begin{remark}[残る六変数族の状態]
+\paragraph{六変数族の同表現Casimir成分への帰属。}
+\begin{theorem}[独立共通核型の六変数族の全帰属]
+\label{thm:product-tripleline-kernel-zero-membership}
+式\eqref{eq:product-tripleline-kernel-normal-matrices}の六変数族
+$\Phi_0(m,h,r,v,w,z)$ は、全てのパラメーターについて
+同表現Casimir成分 $\mathcal K_{\mathrm s}$ に属する。
+従って、定理\ref{thm:product-tripleline-common-kernel-completion}の
+最高次独立共通核入力の全閉点は、認定済み成分の和に属する。
+\end{theorem}
+
+\begin{proof}
+以下ではパラメーターの順序を
+$\boldsymbol p=(m,h,r,z,v,w)$ とする。
+第二因子に実際の射影変換
+\[
+ (c,d)\longmapsto(-1/d,-c/d)
+\]
+を施すと、$\Phi_0$ は純粋係数がともに $1$ の双ベクトル
+$\Sigma_{\boldsymbol p}$ へ移る。
+$x=a-c,y=b-d$ と置き、
+\begin{align*}
+ F_{\boldsymbol p}&=x^2+mx+ry+r(h-w)+v(m-v),\\
+ G_{\boldsymbol p}&=xy+wx+vy+vw-rz,\\
+ H_{\boldsymbol p}&=y^2+zx+hy+w(h-w)+z(m-v),\\
+ \mathsf Q_{\boldsymbol p}(x,y)&=
+ \begin{pmatrix}F_{\boldsymbol p}&G_{\boldsymbol p}\\
+ G_{\boldsymbol p}&H_{\boldsymbol p}\end{pmatrix}
+\end{align*}
+と定めれば、六係数を $(ab,ac,ad,bc,bd,cd)$ の順に並べて
+\begin{equation}\label{eq:product-tripleline-kernel-symmetric}
+ \Sigma_{\boldsymbol p}
+ =(1,-F_{\boldsymbol p},1-G_{\boldsymbol p},-1-G_{\boldsymbol p},
+ -H_{\boldsymbol p},1).
+\end{equation}
+この同定は射影変換のJacobianで直接確認でき、
+逆変換は $(c,d)\mapsto(d/c,-1/c)$ である。
+特に、パラメーターについて追加の非零条件は用いない。
+
+まず、この六変数族内の一変数直線を $\mathcal K_{\mathrm s}$ から縮約する。
+定理\ref{thm:product-same-casimir-component}の
+$\pi_{\mathrm s},r_{\mathrm s},h_{\mathrm s}$ を用いる。
+同じ標準表現による対角場を $D_i=V_i+W_i$ と書き、
+\[
+ N_\epsilon=\begin{pmatrix}
+ 1&\epsilon&0\\1&0&\epsilon\\1&-\epsilon&-\epsilon
+ \end{pmatrix},\qquad \det N_\epsilon=3\epsilon^2
+\]
+と置く。
+$\epsilon\ne0$ で、両因子に $N_\epsilon^{-1}$ の射影変換を施す。
+その下で $D_i$ の行列 $X_i$ は
+$N_\epsilon^{-1}X_iN_\epsilon$ となる。
+得られる対角場を $D_i^\epsilon$ とし、
+\[
+ R_\epsilon=D_2^\epsilon\wedge D_6^\epsilon
+ +D_3^\epsilon\wedge D_7^\epsilon
+ +D_4^\epsilon\wedge D_5^\epsilon,\qquad
+ H_\epsilon=D_0^\epsilon\wedge D_1^\epsilon
+\]
+と定める。
+同時射影変換は $\pi_{\mathrm s}$ を保つので、
+\begin{equation}\label{eq:product-tripleline-kernel-casimir-contraction}
+ \Pi_{\epsilon,\mu}
+ =\pi_{\mathrm s}+\epsilon\mu(R_\epsilon-H_\epsilon)
+                   +3\epsilon^2H_\epsilon
+\end{equation}
+は $\epsilon\ne0$ において
+$\pi_{\mathrm s}+\epsilon\mu r_{\mathrm s}
+ +(3\epsilon^2-\epsilon\mu)h_{\mathrm s}$ の実射影像であり、
+$\mathcal K_{\mathrm s}$ に属する。
+
+式\eqref{eq:product-tripleline-kernel-casimir-contraction}は
+$\epsilon=0$ にも正則に延びる。
+実際、$\widehat D_i=\epsilon D_i^\epsilon$ の係数は
+$\epsilon$ の多項式であり、
+\[
+\begin{gathered}
+ \widehat D_i\big|_{\epsilon=0}
+ =\gamma_{i1}(\partial_a+\partial_c)
+  +\gamma_{i2}(\partial_b+\partial_d),\\
+ 3(\gamma_0,\ldots,\gamma_7)
+ =\begin{pmatrix}
+ -1&-1&-1&-1&-1&-1&-2&-2\\
+  2&-1& 2&-1& 2&-1& 1& 1
+ \end{pmatrix}.
+\end{gathered}
+\]
+この表示から $\epsilon^2(R_\epsilon-H_\epsilon)$ の定数項は零となる。
+従って $\epsilon(R_\epsilon-H_\epsilon)$ と
+$\epsilon^2H_\epsilon$ はいずれも多項式係数を持つ。
+さらに、六係数の順序を上と同じにすれば、直接展開により
+\begin{align*}
+ \epsilon(R_\epsilon-H_\epsilon)\big|_{\epsilon=0}
+ &=\frac19(0,10x-4y,-2x+8y,-2x+8y,4x+2y,0),\\
+ 3\epsilon^2H_\epsilon\big|_{\epsilon=0}
+ &=(1,0,1,-1,0,1).
+\end{align*}
+従って
+\begin{equation}\label{eq:product-tripleline-kernel-casimir-limit}
+ \Pi_{0,\mu}=\Sigma_{\boldsymbol q(\mu)},\qquad
+ \boldsymbol q(\mu)=\frac\mu9(-10,-2,4,-4,-8,2).
+\end{equation}
+ここで、$F,G,H$ の定数項は全て $\boldsymbol q(\mu)$ 上で零となる。
+$\mathcal K_{\mathrm s}$ の閉性により、この直線の全点が同成分に属する。
+
+次に、この直線から六変数族への支配性を示す。
+$L\in\mathrm{SL}_2$、$t\in\CC^2$ による実際の二因子のアフィン変換
+\[
+ \binom ab\longmapsto L\binom ab+t,\qquad
+ \binom cd\longmapsto L\binom cd
+\]
+を考える。
+混合係数の行列は $-\mathsf Q+J$、
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ である。
+$LJL^t=J$ および $\det L=1$ から、純粋係数はともに $1$ のままであり、
+差座標 $X=(x,y)^t$ について
+\begin{equation}\label{eq:product-tripleline-kernel-affine-covariance}
+ \mathsf Q'(X)=L\mathsf Q\bigl(L^{-1}(X-t)\bigr)L^t
+\end{equation}
+となる。
+以下の有限変換公式は、六変数族がこの作用で保たれることも示す。
+平行移動 $t=(d_x,d_y)^t$ と対角行列
+$L=\operatorname{diag}(\ell,\ell^{-1})$ に対してはそれぞれ
+\begin{align*}
+ \boldsymbol p'&=(m-2d_x,h-2d_y,r,z,v-d_x,w-d_y),\\
+ \boldsymbol p'&=(\ell m,h/\ell,\ell^3r,z/\ell^3,\ell v,w/\ell).
+\end{align*}
+上ユニポテント $L=\left(\begin{smallmatrix}1&t_0\\0&1\end{smallmatrix}\right)$ では
+\begin{align*}
+ (m',h',z',w')&=(m+2t_0w+t_0^2z,h-t_0z,z,w+t_0z),\\
+ r'&=r+t_0(2v-m)+t_0^2(h-2w)-t_0^3z,\\
+ v'&=v+t_0(h-w)-t_0^2z,
+\end{align*}
+下ユニポテント $L=\left(\begin{smallmatrix}1&0\\t_0&1\end{smallmatrix}\right)$ では
+\begin{align*}
+ (m',h',r',v')&=(m-t_0r,h+2t_0v+t_0^2r,r,v+t_0r),\\
+ z'&=z+t_0(2w-h)+t_0^2(m-2v)-t_0^3r,\\
+ w'&=w+t_0(m-v)-t_0^2r.
+\end{align*}
+これらは式\eqref{eq:product-tripleline-kernel-affine-covariance}の
+全係数比較で得られ、平行移動と $\mathrm{SL}_2$ を生成する。
+
+従って、直線\eqref{eq:product-tripleline-kernel-casimir-limit}の掃引は
+射
+\[
+ (\mathrm{SL}_2\ltimes\mathbb A^2)\times\mathbb A^1_\mu
+ \longrightarrow\mathbb A^6_{\boldsymbol p}
+\]
+を定める。
+$\mu=1$、群の単位元において、二つの平行移動、対角方向、
+上・下ユニポテント方向、$\mu$ の順に微分を並べると
+\[
+ D=\frac19\begin{pmatrix}
+ -18&0&-10&4&-4&-10\\
+ 0&-18&2&4&-16&-2\\
+ 0&0&12&-6&0&4\\
+ 0&0&12&0&6&-4\\
+ -9&0&-8&-4&4&-8\\
+ 0&-9&-2&-4&-2&2
+ \end{pmatrix},\qquad \det D=\frac{32}{9}\ne0.
+\]
+よってこの射は支配的である。
+その像の全点は実射影作用によって
+$\mathcal K_{\mathrm s}$ に属する。
+多項式写像 $\boldsymbol p\mapsto\Sigma_{\boldsymbol p}$ による
+$\mathcal K_{\mathrm s}$ の逆像は閉集合で、いま得た稠密像を含むから
+$\mathbb A^6$ 全体に等しい。
+これにより、全ての零値・特殊化を含む六変数族の帰属が従う。
+最初の実射影変換を戻して $\Phi_0$ の主張を得る。
+四変数族 $\Phi_1$ と、第二純粋三次式の他の型については
+定理\ref{thm:product-tripleline-common-kernel-completion}の証明を合わせればよい。
+\end{proof}
+
+\begin{corollary}[六変数族の掃引の次元]
+\label{cor:product-tripleline-kernel-zero-sweep}
+$\overline{(G\times\CC^*)\cdot\Phi_0}$ は
+$\mathcal K_{\mathrm s}$ 内の十六次元既約閉部分多様体である。
+\end{corollary}
+\begin{proof}
+上の支配性により、この閉包は
+一変数直線 $\Sigma_{\boldsymbol q(\mu)}$ の
+$G\times\CC^*$ 掃引の閉包に等しい。
+式\eqref{eq:product-tripleline-kernel-symmetric}は差座標だけに依存するので、
+両因子を同じ量だけ平行移動する二次元群は各点を固定する。
+$\dim(G\times\CC^*)=17$ より各軌道は高々十五次元で、
+一変数を加えた掃引は高々十六次元である。
+一方、注\ref{rem:product-tripleline-kernel-six-parameters}の指定点では、
+群作用・尺度・六パラメーターを合わせた実微分の階数が十六なので、
+閉包の次元は少なくとも十六である。
+既約性は $G\times\CC^*\times\mathbb A^6$ の像の閉包であることから従う。
+\end{proof}
+
+\paragraph{Casimir帰属の検算範囲。}
+\nolinkurl{computations/check_product_tripleline_kernel_membership.py} は、
+六変数族の実射影同定、既存の同表現Casimir線型族との一致、
+全八場の実共役と $\pi_{\mathrm s}$ の不変性、
+縮約の全係数の多項式性・大域性・Jacobi恒等式、
+極限直線、有限アフィン変換公式と行列式 $32/9$ を厳密有理数計算で再生成する。
+縮約の純粋係数は
+$-(1+\epsilon a)(1+\epsilon b)(\epsilon a+\epsilon b-1)$ と
+$-(1+\epsilon c)(1+\epsilon d)(\epsilon c+\epsilon d-1)$ である。
+極限のPfaffianは $2\mu(x-y)(x+2y)(-2\mu+2x+y)/9$ となる。
+これらの恒等式の検算と、閉性・支配性を用いた本文の証明を区別する。
+
+\begin{remark}[六変数族の境界点での接空間]
 \label{rem:product-tripleline-kernel-six-parameters}
-$\Phi_0$ の帰属と掃引の成分性は未決である。
+$\Phi_0$ は全て $\mathcal K_{\mathrm s}$ に属するが、接空間の次元だけから
+その帰属や掃引の成分性を判断することはできない。
 点 $(h,m,r,v,w,z)=(1,2,3,4,5,6)$ では、厳密有理数計算で
 混合階数八、一般Poisson階数四、全Jacobi微分の階数六十四を得る。
 従って全概型の接空間は二十次元である。
@@ -230,4 +435,4 @@ $\Phi_0$ の帰属と掃引の成分性は未決である。
 二正常族の全Jacobi恒等式、共点型への大域Poisson変形と共点の法線対、
 最後の指定点の階数を再生成する。
 Gr\"obner基底、有限標本での恒等式の推測、階数二の外積条件は用いない。
-本節は閉点の全補完と指定族の帰属を扱い、固定切片の根基性や全局所環を決定しない。
+本節は最高次独立共通核型の全閉点を帰属するが、固定切片の根基性や全局所環を決定しない。
