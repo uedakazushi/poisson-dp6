@@ -1,0 +1,249 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.66. 共通核の残余族と双対Casimir成分への実変形。
+\subsection{共通核の残余族と双対Casimir成分}
+\label{sec:product-concurrent-common-kernel}
+
+六係数を $(ab,ac,ad,bc,bd,cd)$ の順に取り、次の大域双ベクトルを考える。
+\begin{equation}\label{eq:product-concurrent-kernel-family}
+\begin{aligned}
+ \pi_t^{ab}&=a^2-a,&\pi_t^{ac}&=-ac+b+d,\\
+ \pi_t^{ad}&=-a^2c-a^2+ab+ad+a,\\
+ \pi_t^{bc}&=-ac^2-ac+bc+b+cd+d+t,\\
+ \pi_t^{bd}&=-abc-ab-acd-ad+at+b^2+2bd+b+d^2+d,
+ &\pi_t^{cd}&=t.
+\end{aligned}
+\end{equation}
+第一純成分は共点三直線、$t\ne0$ の第二純成分は三重直線である。
+この族は共点の独立共通核対 $R=E_{10},L=E_{20}$ の係数系から現れる。
+
+\begin{proposition}[共通核残余族の全帰属と実変形]
+\label{prop:product-concurrent-kernel-casimir-membership}
+全ての $t\in\CC$ に対して $\pi_t\in\mathcal K_\vee$ である。
+さらに $\pi_t$ は、第一純成分が一般に三角形となる二変数多項式Poisson族
+$\Pi_{\epsilon,t}$ の $\epsilon=0$ への特殊化である。
+$t=1,2$ では $\pi_t$ は全Poisson概型の十七次元滑らかな点であり、
+この点を通る唯一の被約既約成分は $\mathcal K_\vee$ である。
+\end{proposition}
+\begin{proof}
+次の跡零行列と非退化双一次形式を用いる。
+\[
+ H_0=\tfrac13\operatorname{diag}(2,-1,-1),\qquad
+ H_2=\tfrac13\operatorname{diag}(1,-2,1),\qquad
+ Q_0=\begin{pmatrix}0&0&-1\\0&1&0\\-1&0&0\end{pmatrix}.
+\]
+$\rho$ を、第一因子への $X$ の作用と第二因子への
+$-Q_0^{-1}X^{\mathsf t}Q_0$ の作用の和から定まる
+$\mathfrak{sl}_3$ の双対対角作用とする。
+$q_0=ac-b-d$ に対応するCasimir双ベクトルを $C_0$ と書くと、
+その六係数は
+\[
+ C_0=(0,q_0,aq_0,cq_0,(b+d)q_0,0)
+\]
+である。第二因子の射影変換 $(c,d)\mapsto(-c/d,1/d)$ は
+標準の $\pi_C$ を $C_0$ に移す。
+
+$e=E_{20}$、$f=E_{21}$、$g=I+E_{01}$ と置く。
+式\eqref{eq:product-concurrent-kernel-family}の六係数を比較すると
+\begin{equation}\label{eq:product-concurrent-kernel-r-normal}
+ \pi_t=-C_0+\rho\bigl(\operatorname{Ad}_g r_t'\bigr),\qquad
+ r_t'=H_0\wedge e+H_2\wedge f+t\,e\wedge f
+\end{equation}
+となる。$\rho$ は外積代数へ延長して用いる。
+ここで
+\[
+ R=E_{02}\wedge E_{20}+E_{01}\wedge E_{10}+E_{21}\wedge E_{12},
+ \qquad H=H_0\wedge H_2
+\]
+と置く。添字 $1,2$ の交換は、
+\S\ref{sec:product-casimir-standard}の標準skew $r$ 行列を $R$ に、
+同節のCartan外積を $H$ に移す。
+
+$\epsilon\ne0$ に対して
+$g_\epsilon=I-(e+f)/(2\epsilon)$ とすると、
+$(e+f)^2=0$ より逆行列も明示的である。
+$\wedge^2\mathfrak{sl}_3$ 内の直接計算により
+\begin{equation}\label{eq:product-concurrent-kernel-r-contraction}
+\begin{aligned}
+ &\operatorname{Ad}_{g_\epsilon}
+     \bigl(\epsilon R+(\epsilon-4t\epsilon^2)H\bigr)\\
+ &\quad=r_t'+\epsilon\bigl(R+H
+           -2t(H_0\wedge f+H_2\wedge e)\bigr)-4t\epsilon^2H
+       =:r_{\epsilon,t}'
+\end{aligned}
+\end{equation}
+を得る。右辺は $\epsilon,t$ の多項式である。
+従って
+\[
+ \Pi_{\epsilon,t}=-C_0+
+       \rho\bigl(\operatorname{Ad}_g r_{\epsilon,t}'\bigr)
+\]
+も大域双ベクトルの多項式族であり、$\Pi_{0,t}=\pi_t$ である。
+$\epsilon\ne0$ では、$C_0$ を保つ実際の双対対角射影変換により、
+標準三変数族のパラメーター
+\[
+ (\text{Casimir係数},\text{標準}r\text{係数},\text{Cartan係数})
+       =(-1,\epsilon,\epsilon-4t\epsilon^2)
+\]
+から得られる。定理\ref{thm:product-dual-casimir-component}より
+$\Pi_{\epsilon,t}\in\mathcal K_\vee$ であり、その閉性から
+全 $t$ について $\pi_t\in\mathcal K_\vee$ となる。
+この議論では $t$ を非零と仮定しない。
+
+多項式族の純成分は、全係数計算により
+\begin{equation}\label{eq:product-concurrent-kernel-deformed-pure}
+ \Pi_{\epsilon,t}^{ab}
+   =-a(a-1)(2b\epsilon+1)(2\epsilon t-1),\qquad
+ \Pi_{\epsilon,t}^{cd}
+   =-t(2d\epsilon-1)(2c\epsilon-2d\epsilon+1)
+\end{equation}
+である。$\epsilon\ne0$、$2\epsilon t\ne1$ では第一純成分は三角形となる。
+全六係数のJacobi式も多項式恒等式として零である。
+
+最後に、$t=1,2$、$\epsilon=0$ で全Jacobi微分を $J$ とし、
+十六群方向、全体尺度、$t$ 微分、$\epsilon$ 微分を並べた行列を $D$ とする。
+この $D$ は実際のPoisson族の微分なので $JD=0$ である。
+整数基底での非零小行列式は
+\[
+\begin{array}{c|cc}
+ t&J\text{ の六十七次小行列式 mod }101
+      &D\text{ の十七次小行列式 mod }101\\\hline
+ 1&46&12\\2&42&12
+\end{array}
+\]
+となる。従って $\operatorname{rank}J=67$、
+$\operatorname{rank}D=17$ であり、全概型の接空間次元と
+実族の像の局所次元が一致する。局所環は正則である。
+既に $\pi_t\in\mathcal K_\vee$ と分かっているので唯一の通過成分も決まる。
+全恒等式、射影変換、厳密階数と小行列式は
+\nolinkurl{check_product_concurrent_kernel_deformation.py}
+の \texttt{--certificates} が再生成する。
+\end{proof}
+
+\begin{remark}
+$\epsilon$ 微分を除いた群・尺度・$t$ 方向の微分像は
+$t=1,2$ で十六次元である。
+式\eqref{eq:product-concurrent-kernel-r-contraction}は、残る接方向を
+実際のPoisson変形として積分する。
+$t=0$ でも帰属は成立するが、全接空間は二十次元であり、
+ここでその局所環や全通過成分を決定したとはしない。
+\end{remark}
+
+\begin{theorem}[共点三直線の独立共通核型の全帰属]
+\label{thm:product-concurrent-common-kernel-exhaustive}
+第一純粋係数が $a(a-1)$ で、共点の対 $R,L$ が独立な共通核型であるとする。
+全六十四混合係数と第二純粋係数の全十係数を持つPoisson閉点は、
+因子別射影変換と非零尺度の後、次の四族のいずれかとなる。
+\begin{equation}\label{eq:product-concurrent-kernel-four-families}
+ \Theta_{\alpha,\beta,t}
+       =\pi_t+(\alpha+1)\Delta_1+(\beta+1)\Delta_2,
+ \qquad t\in\CC,
+\end{equation}
+ここで六係数の順序は式\eqref{eq:product-concurrent-kernel-family}と同じで、
+\[
+\begin{aligned}
+ \Delta_1&=(0,0,0,ac+a-b-2/3,ad+a/3,d),\\
+ \Delta_2&=(0,0,0,-c+1/3,a/3-b-d,-c),
+\end{aligned}
+\]
+\[
+ (\alpha,\beta)\in
+ \{(-3/2,-2),\ (-3/2,-1/2),\ (-1,-1),\ (0,-1/2)\}.
+\]
+全ての族は大域Poissonであり、本稿で認定した既約成分の和に属する。
+特に独立共通核型は新たな未帰属入力を残さない。
+\end{theorem}
+\begin{proof}
+独立な順序付き共通核対はtargetの共役だけで
+$R=E_{10},L=E_{20}$ とできる。
+係数 $m_0,\ldots,m_{63}$ と $B_0,\ldots,B_9$ の規約は
+\S\ref{sec:product-concurrent-common-image}と同じとする。
+定理\ref{thm:product-concurrent-pure-finite-reduction}の全係数系を用い、
+第二純粋係数に追加制約を置かない。
+
+\emph{閉点上の消去と零枝.}
+全Jacobi係数の有理数行簡約は三十四変数・七十七式となり、
+$U_{01}=U_{02}=0$ が得られる。
+$U_{00}$ は $b$ に依存しない $a$ の二次式である。
+命題\ref{prop:product-concurrent-boundary-pencils}により、
+$P,P+C+K,K$ は冪零であり、これらが保存する平面
+$\langle e_1,e_2\rangle$ による商上の固有値も零となる。
+従って閉点では $U_{00}=0$ である。
+これと三つの二乗の跡を全Jacobi式に加えると、
+有理数行簡約で三十一変数・七十二式、続く非零有理定数pivotの消去で
+二十変数・六十一式となる。この段階で $V_{02}=m_{46}$ である。
+
+source変換 $b'=b+s+ua$ により $m_{18}=m_2=0$ とできる。
+また
+\[
+ b'=\lambda b,\qquad (c',d')=(\lambda^2c,\lambda^2d),
+ \qquad\text{全体尺度 }1/\lambda
+\]
+は $A,R,L$ を保ち、$m_{46}'=m_{46}/\lambda^2$ と作用する。
+ここではまず $m_{46}=0$ の枝を別に扱う。
+この枝の残余は十六変数・四十六式であり、その変数は
+\[
+ B_0,m_{10},m_{11},m_{19},m_{21},m_{28},m_3,m_4,
+ m_{44},m_{45},m_5,m_{50},m_{51},m_{52},m_{53},m_8
+\]
+である。そのイデアルが単位イデアルであることは、
+\nolinkurl{product_concurrent_kernel_zero_certificate.json}
+に収めた二百六十九節点の有理係数演算証明書で確認できる。
+各節点は初期の四十六式の一つ、または先行節点の多項式係数線型結合であり、
+最終節点が厳密に $1$ となる。
+初期式は全七十四係数から再生成され、証明書はその式に対して再生される。
+従ってこの枝は空である。非零パラメーターへの局所化による排除ではない。
+
+\emph{非零枝の完全な残余.}
+$m_{46}\ne0$ では $\lambda^2=m_{46}$ と取って $m_{46}=1$ とする。
+残余式中の
+$m_{46}m_j=0$、$j=19,21,4,5,50,52$ より六係数は零になる。
+全方程式の残余は $B_0,p=m_{10},q=m_{11},r=m_8$ の四変数となり、
+正確に次の三生成元で生成されるイデアルである。
+\begin{equation}\label{eq:product-concurrent-kernel-residual-ideal}
+ \left(
+ r^2+1,\quad
+ rp^2-\tfrac32p-rq^2+\tfrac52q+r,\quad
+ rpq-\tfrac12p-\tfrac12rq^2-\tfrac14q-\tfrac14r
+ \right).
+\end{equation}
+実際に消去から現れる七式は、この三式を $F,G,H$ とすれば
+$B_0F,G,H,pF,qF,rF,F$ そのものである。
+第二純粋係数は
+\[
+ B=B_0+(q+r)c-(p+r)d
+\]
+となる。$p=r\alpha,q=r\beta$ と置くと、$r^2=-1$ の下で
+残る二式は
+\[
+ (\alpha+\beta+2)(2\alpha-2\beta-1)=0,\qquad
+ (2\beta+1)(2\alpha-\beta+1)=0
+\]
+と同値である。四組の直線の交点を求めると、定理に列挙した四点を得る。
+残る尺度 $\lambda=-1$ は
+$(r,p,q,B_0)\mapsto(-r,-p,-q,-B_0)$ と作用するため、
+$r=i$ として全てを覆える。
+$B_0=it$ とし、
+\[
+ (a,b,c,d)\longmapsto(a,ib,-c,-d),\qquad
+ \text{全体尺度 }1/i
+\]
+を施すと、全六係数が式\eqref{eq:product-concurrent-kernel-four-families}に一致する。
+各四点について全Jacobi式は零であり、十分性も成立する。
+
+\emph{成分への帰属.}
+$(\alpha,\beta)\ne(-1,-1)$ の三族では第二純粋係数は
+\[
+ t-(\beta+1)c+(\alpha+1)d
+\]
+という非定数一次式である。その同次化は二重直線と別線の和なので、
+定理\ref{thm:product-doubleline-pure-exhaustive}を適用できる。
+$(-1,-1)$ の族は $\pi_t$ であり、
+命題\ref{prop:product-concurrent-kernel-casimir-membership}により全て
+$\mathcal K_\vee$ に属する。以上で全四族が帰属する。
+
+有理数行簡約、定数pivotの消去、実射影変換、零枝の演算証明書、
+残余イデアルの正確な生成元と全四族の係数一致は
+\nolinkurl{check_product_concurrent_common_kernel_reduction.py}
+が再生成する。閉点の冪零性から $U_{00}=0$ を課す段階を含むため、
+ここでは元の固定切片の根基性や全局所環を結論しない。
+\end{proof}

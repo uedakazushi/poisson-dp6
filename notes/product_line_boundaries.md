@@ -1,6 +1,6 @@
 # 四次元積：三直線・非被約pureの境界入力
 
-2026-12-10 / v0.65。三角形型の全帰属と再利用する正常形・変形を整理し、未完の共点・三重直線型の入力を区別する。
+2026-12-10 / v0.66。三角形型の全帰属と再利用する正常形・変形を整理し、未完の共点・三重直線型の入力を区別する。
 
 [ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [論文の読む順](../papers/README.md) · [計算索引](../computations/README.md)
 
@@ -437,7 +437,7 @@ K=0,L=∂dではS=D−Hを四型へ還元し、全閉点をrank2、滑らかな�
 | 三角形 A=ab | 境界のPoisson性や第二pureに仮定を加えず全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 二重直線 A=a | 全境界・最高次・第二pureを含め全閉点を帰属 | 固定pure部分概型や特殊点の全局所環は別問題 |
 | 両pure零 | 全閉点を全Poisson既知成分へ帰属。固定P0の被約五成分も確定 | D0の一般横断環は長さ6と確定。残る五成分交叉と特殊点局所環 |
-| 共点三直線 A=a(a−1) | 共点可換対の正則元を排除。全境界Poisson枝と独立共通像対を全帰属 | 独立共通核・比例対・零対の全補完 |
+| 共点三直線 A=a(a−1) | 共点の非零対を全帰属。零対B=0は境界二次元なら全帰属 | 零対のB=0従属境界とB≠0 |
 | 三重直線 A=1 | 全階数で最高次対の相互積零性を証明 | 下記の四つの最高次表示における全補完 |
 
 <a id="concurrent-input"></a>
@@ -458,8 +458,8 @@ V=Q+aS+b(D+aK)+b^2L
 | 共点対の型 | 現在の結論 | 次の具体入力 |
 |---|---|---|
 | 独立共通像 | 全閉点がC_concに帰属。x=−Q20=S10は必ず非零 | この型は完了。全係数の定数pivot消去と境界冪零性からx=0は排除される |
-| 独立共通核 | target共役でR=E10,L=E20にできる | 十行列＋八三次式へ代入し、全第二pureを残して消去する |
-| 非零比例対 | R=αE01,L=βE01、(α,β)≠(0,0) | 比率を任意GL2で消さず、実三境界置換と尺度で許される正常化だけを使う |
+| 独立共通核 | 全四正常族を帰属。三族は二重直線型、π_tは全K_vee | [正常形と変形](#concurrent-kernel-residual)を再利用 |
+| 非零比例対 | 六P型と全比率を保持して全帰属 | [全帰属定理](../papers/sections/product_concurrent_proportional.tex)。ρの既知16次元成分の記号同定は任意の副課題 |
 | 零対R=L=0 | 下記の可換行列pencilへ還元。全三境界Poissonの場合は帰属済み | U≠0を保持して全補完を調べる。R_cc等の既知点もこの範囲に含む |
 
 独立共通像の全帰属は [空性命題](../papers/sections/product_concurrent_common_image.tex) `prop:product-concurrent-common-image-parabolic-empty` と既存の六係数族の全帰属を合わせる。r=m8、z=m22−m7に対しx=r²が得られ、境界冪零性によりp=k=0となる。残余Jacobi式は (zr+1)(4zr−3)=0 を含むのでr=0は不可能である。この排除はsource正常化より前で、消去の除算は非零有理数に限る。再現は `check_product_concurrent_common_image.py`。
@@ -480,56 +480,30 @@ U=J+aH,\qquad V=Q+aS+bH,\qquad [H(a),J(a)]=0.
 
 <a id="concurrent-kernel-residual"></a>
 
-### 独立共通核の具体的な未帰属族
+### 独立共通核型の全帰属と再利用する変形
 
-**状態：以下の明示族の大域Poisson性と表示した不変量は厳密計算済み。既存成分への帰属・新成分性は未確認。共通核型全体の帰属を証明したものではない。**
+**状態：型全体の全閉点が帰属済み。** [原稿](../papers/sections/product_concurrent_common_kernel.tex)の `thm:product-concurrent-common-kernel-exhaustive` は全64混合＋10第二pure係数から四正常族を尽くす。m46=0枝は269節点の有理係数演算証明書で1を再生して排除し、m46≠0枝は実射影変換で正常化する。r=±iの両符号も残る尺度で同定する。三族は第二pureが非定数一次式で既証の二重直線型に入り、第四族π_tは**全tでK_vee**に属する。元の固定pure切片の根基性は結論しない。
 
-六係数を(ab,ac,ad,bc,bd,cd)の順に取ると、再開用の一変数族は
-
-\[
-\begin{aligned}
-\pi_t^{ab}&=a^2-a,&\pi_t^{ac}&=-ac+b+d,\\
-\pi_t^{ad}&=-a^2c-a^2+ab+ad+a,\\
-\pi_t^{bc}&=-ac^2-ac+bc+b+cd+d+t,\\
-\pi_t^{bd}&=-abc-ab-acd-ad+at+b^2+2bd+b+d^2+d,&\pi_t^{cd}&=t.
-\end{aligned}
-\]
-
-全tで大域Poissonであり、Pfaffianは
+π_tの全六係数と四族は本文の `eq:product-concurrent-kernel-family`、`eq:product-concurrent-kernel-four-families` を正本とする。Pfaffianは
 
 \[
 (ac-b-d)(ac+a-b-d)(ac+a-b-d-1)
 \]
 
-となる。三因子はそれぞれ非退化双一次形式で、滑らかな(1,1)因子を定める。t≠0では第一pureは共点三直線、第二pureは三重直線である。
+であり、三因子はいずれも行列階数3の非退化双一次形式である。t≠0のpureは共点三直線／三重直線、t=0では共点／零となる。
 
-| 値 | 混合階数 | 全Jacobi微分の階数 | 群方向 | ＋尺度 | ＋t方向 |
-|---|---:|---:|---:|---:|---:|
-| t=0 | 8 | 64 | 未計算 | 未計算 | 未計算 |
-| t=1,2 | 8 | 67 | 14 | 15 | 16 |
-
-全Jacobi・大域性・Pfaffian・表の有理数階数は `check_product_concurrent_common_kernel_input.py` で再現する。t=1,2の接空間は17次元だが、表示族の群・尺度・tの微分像は16次元である。この差だけから局所次元17、滑らかさ、新成分性や変形の積分可能性を結論しない。
-
-**全係数からの縮約の計算結果。** R=E10,L=E20とし、境界冪零性による閉点上のU00=0と三つの二乗の跡を全64+10係数の系に加える。QQ定数pivotだけで20変数・61式となる。sourceのb平行移動・剪断でm18=m2=0とした後、m46=0枝は16変数・46式の有理数Gröbner基底が[1]となる。短い多項式恒等式としての証明書は未作成であり、論文の既証分類定理にせず再現可能な計算結果として保持する。
-
-m46≠0では、b′=λb、(c′,d′)=(λ²c,λ²d)、全体尺度1/λ、λ²=m46によりm46=1とする。残余変数はB0,p=m10,q=m11,r=m8で、計算されたイデアルは
+帰属の要点は、双対対角作用ρを使う表示π_t=−C0+ρ(Ad_g r'_t)と、実際の標準r行列縮約である。e=E20,f=E21,H0=diag(2,−1,−1)/3,H2=diag(1,−2,1)/3、H=H0∧H2、R=E02∧E20+E01∧E10+E21∧E12に対して
 
 \[
-\left(r^2+1,\ rp^2-\frac32p-rq^2+\frac52q+r,
- rpq-\frac12p-\frac12rq^2-\frac14q-\frac14r\right).
+\operatorname{Ad}_{I-(e+f)/(2\epsilon)}
+ (\epsilon R+(\epsilon-4t\epsilon^2)H)
+=r'_t+\epsilon\{R+H-2t(H_0\wedge f+H_2\wedge e)\}-4t\epsilon^2H.
 \]
 
-B=B0+(q+r)c−(p+r)dである。p=rP,q=rQとすると
+右辺はε=0まで多項式で延び、純粋係数は
+A=−a(a−1)(2bε+1)(2εt−1)、B=−t(2dε−1)(2cε−2dε+1)となる。非零一般εで第一pureは三角形で、双ベクトルそのものが標準Casimir族へ同定される。t=1,2で全Jacobi階数67、群・尺度・t・εの実族微分17により滑らかさと唯一の通過成分K_veeを確定した。t=0の接次元20からは全局所環や全通過成分を結論しない。
 
-\[
-(P+Q+2)(2P-2Q-1)=0,\qquad (2Q+1)(2P-Q+1)=0
-\]
-
-であり、全閉点は(P,Q)=(-3/2,-2),(-3/2,-1/2),(-1,-1),(0,-1/2)の四点、各点でB0が自由となる。三点ではBが非定数一次式となり、二重直線＋別線の既証尽性を使える。残る(-1,-1)ではB=B0となる。r=i,B0=itとし、(a,b,c,d)↦(a,ib,−c,−d)、全体尺度1/iを施すと上のπ_tを得る。この点は四点集合の孤立点なので、他の三点の族の閉性からは帰属を結論できない。
-
-`check_product_concurrent_common_kernel_reduction.py` は最初の全係数から、合法な変換、零枝のGröbner計算、残余イデアル、四点、π_tとの全六係数同定を再生成する。探索pickle・外部入力・旧会話を必要としない。これは固定pure切片での計算であり、全84変数概型の局所環や根基性の同定ではない。
-
-次は双対Casimir成分K_veeの三つのPfaffian因子との同時正常化と、全六係数の実変形による照合を試す。target変換(c,d)↦(−c/d,1/d)で第一因子を標準双一次形式に移せる。Pfaffianの一致だけを帰属証明に用いず、射影変換または一径数退化で双ベクトル自体を同定する。別案は17次元接空間の残る方向の積分である。
+`check_product_concurrent_common_kernel_reduction.py` が全係数からの消去・269節点証明書・四族を再生成し、`check_product_concurrent_kernel_deformation.py --certificates` が全t,εの縮約、全Jacobiと実族の相補階数を検証する。
 
 #### 互換Casimir方向と既存16次元像
 
@@ -565,7 +539,7 @@ C_2&=C_1-\mathcal L_{\partial_b}\pi_t.
 \end{aligned}
 \]
 
-t=1で群作用・全体尺度・t微分の張る空間は16次元であり、Ci三本を加えても16次元のままである。全Poisson接空間は17次元であるから、残る横断方向は別に必要である。
+t=1で群作用・全体尺度・t微分の張る空間は16次元であり、Ci三本を加えても16次元のままである。全Poisson接空間は17次元であり、上のr行列縮約のε微分がこの三本にはない横断方向を与える。
 
 #### 双対対角作用による明示表示
 
@@ -589,12 +563,27 @@ q_0=(1,a,b)Q_0(1,c,d)^t.
        +D_1\wedge D_5+tD_3\wedge D_5-D_3\wedge D_6.
 \]
 
-これは具体的な双対Casimir線型切片への同定であり、標準r行列成分K_veeへの帰属証明ではない。次に試すなら、この5項r行列の担体と、そのr行列変形を直接扱うとよい。
+この五項r行列は上のr′_tに定数共役される。K_veeへの帰属には、表示だけでなく本文の標準r行列縮約を用いる。
 
 
-以上の全t恒等式とt=1の像階数は `computations/check_product_concurrent_common_kernel_input.py` の `compatible_casimirs` が既存の疎Schouten核で検証する。帰属、17次元の実変形族、接空間の残る一方向の可積分性は未確定である。
+以上の全t恒等式とt=1の像階数は `computations/check_product_concurrent_common_kernel_input.py` の `compatible_casimirs` が既存の疎Schouten核で検証する。帰属と17次元の実変形は別のdeformation checkerと本文で確定した。
 
-同表現Casimir成分K_sへの帰属は排除できる。[標準対角Casimir成分](../papers/sections/product_casimir_components.tex) `thm:product-same-casimir-component` の証明にある閉条件により、その全Pfaffianは行列階数2以下の双一次形式三個の積の錐に属する。一方、この族の三因子はすべて行列階数3で相異なる既約式なので、一意分解によりこの閉条件を満たさない。K_veeその他への帰属は未確認である。
+同表現Casimir成分K_sへの帰属は排除できる。[標準対角Casimir成分](../papers/sections/product_casimir_components.tex) `thm:product-same-casimir-component` の証明にある閉条件により、その全Pfaffianは行列階数2以下の双一次形式三個の積の錐に属する。一方、この族の三因子はすべて行列階数3で相異なる既約式なので、一意分解によりこの閉条件を満たさない。K_veeへの帰属は上で確定している。
+
+<a id="concurrent-zero-center"></a>
+
+### 零対の構造と残る二つの従属境界入力
+
+**R=L=0だけでU=0とはしない。** B=0ならP,C,Kは同じ共線冪零二平面に入り、相互積は全て零、三境界P,K,P+C+Kの少なくとも一つが零になる。証明は `thm:product-concurrent-zero-center-boundaries`。境界置換でK=0とできる。
+
+dim〈P,C,K〉=2ではP=E01,C=E02へ実共役し、全閉点はrank≤2か四変数のrank4族となる。後者は**全てB^triangle**に属する。既知の三角形族Φ_(t,s,r)にt=εT,s=1+εS,r=1/εと実射影変換・尺度εを施すと、全六係数がε=0まで多項式で延びる。全パラメーターを保持した証明と式は [零対の原稿](../papers/sections/product_concurrent_zero_center.tex)、`thm:product-concurrent-zero-center-independent-membership` に集約する。
+
+dim〈P,C,K〉=1の未帰属入力は `prop:product-concurrent-zero-center-dependent-inputs` の二型である。
+
+- 非共鳴型：座標(a,b,u,v)で六係数は `(a(a−1),1,0,(2a−1)u+q0+q1v,h+kv,0)`。q0,q1,h,kは任意。実三角形変形または既知のPoisson因子付き族との同定を最初に試す。
+- 共鳴型：P=E01,C=−P,K=0。U=(1−a)P,V=Q+aS+bDの八変数・二式の正常形を上記命題から用いる。二式は `k(v−θq)+θh(θ+1)=0`、`k(w−θr)+θ(λ−1)(θ+1)=0`。k=0とθ=0,−1を含め、一般値だけで解かない。
+
+B≠0の零対も未完である。非零pureが共点三直線または三重直線の場合を、相手の全係数を保持して解く。全境界零の枝は既に帰属済みなので、上の従属入力をそれと混同しない。
 
 <a id="tripleline-input"></a>
 
@@ -610,7 +599,7 @@ m=1,2についてtr(U^m[U,V])=0の最高次部分が3a^m tr(Q^{m+1})となるた
 
 例外非三角化pencil〈N,E10−E21〉は、三次式から得る係数κについてκ=0をJacobi恒等式、κ≠0を有理多項式の単位イデアル証明書で全排除する。κの非零一般値だけの計算ではない。証明書は `computations/product_tripleline_exceptional_certificate.json` の480節点の演算回路で、全27残余多項式とκτ−1から1を再生する。探索ログやGröbner中間出力は不要である。
 
-さらに[正則最高次束の全排除](../papers/sections/product_tripleline_squarezero_reduction.tex) `thm:product-tripleline-highest-squarezero` により、全閉点でC²=D²=CD=DC=0となる。残る最高次対は次の四表示である。各表示の全補完・成分性・帰属までは結論していない。
+さらに[正則最高次束の全排除](../papers/sections/product_tripleline_squarezero_reduction.tex) `thm:product-tripleline-highest-squarezero` により、全閉点でC²=D²=CD=DC=0となる。残る最高次対は次の四表示である。独立共通核型は下記の二正常族へ全補完した。他の三入力と六変数族の帰属は未完である。
 
 | 次元 | 表示 |
 |---|---|
@@ -619,6 +608,11 @@ m=1,2についてtr(U^m[U,V])=0の最高次部分が3a^m tr(Q^{m+1})となるた
 | 2 | (E01,E02)、(E02,E12) |
 
 三上三角正則型は、三次平坦式と最高次二三次式の全線型核から二次・定数式を使うと、一次平坦式に−3が残る。非三角化例外型には、全Poisson条件の下で二つの平方式と定数8のBezout恒等式による短い別証明もある。平坦性だけで排除する既存のより強い命題と有限算術証明書は保持する。再現は `python computations/check_product_tripleline_regular_pencil.py --certificates`。線型核・実変換・全係数恒等式を検算し、閉点の分類と固定切片の根基性を区別する。
+
+独立共通核最高次(K,L)=(E02,E12)は [全補完定理](../papers/sections/product_tripleline_common_kernel.tex) `thm:product-tripleline-common-kernel-completion` で処理した。第二pureはdを因子に持ち、B=0と相異なる共点三直線は全係数の矛盾で不可能である。他の既証pure型を除くとB=βd³となり、βp²=4と2×2行列N²=0を得る。実際のsource/target GL2作用を使い、符号を捨てずβ=1,p=2,N=0または6E01へ正常化する。
+
+N≠0の四変数族Φ1は、純粋係数が `1−ε(b+w)³`、`d³+εc³` となる全パラメーターPoisson pencilにより全てC_concへ入る。N=0の六変数族Φ0は帰属未解決で、原稿 `eq:product-tripleline-kernel-normal-matrices` のν=0を次の直接入力とする。点(h,m,r,v,w,z)=(1,2,3,4,5,6)はmixed8・rank4、全Jacobi階数64、群14・群尺度15・族微分付加16である。接次元20との差を局所次元や新成分数の根拠にしない。全行列・全Jacobi・実変換・Poisson pencilを `check_product_tripleline_common_kernel.py --certificates` が再生成する。
+
 
 次は各表示を十行列・八三次式へ代入し、残る全行列係数と第二pureの10係数を保って必要十分な補完を求める。全rank≤2の既証分類は利用できるが、rank2の外積条件をrank4へ追加しない。
 

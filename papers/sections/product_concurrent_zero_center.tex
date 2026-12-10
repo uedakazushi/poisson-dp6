@@ -1,0 +1,270 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.66. 共点零対・第二純粋零の構造と独立境界の全帰属。
+\subsection{共点の零対と第二純粋係数が零の場合}
+\label{sec:product-concurrent-zero-center}
+
+本節では式\eqref{eq:product-concurrent-UV}で
+$A=a(a-1)$、$R=L=0$、$B=0$ とする。
+一般Poisson階数に制限は置かない。
+以下の $P,C,K$ は行列であり、その線型包の次元と混合階数を区別する。
+
+\begin{theorem}[零対・第二純粋零の境界構造]
+\label{thm:product-concurrent-zero-center-boundaries}
+この条件を満たす全Poisson閉点で、$P,C,K$ はある共線冪零二平面
+$U_q\subset\mathfrak{sl}_3$ に含まれる。ただし全て零の場合も許す。
+従ってこれらの任意の二つの行列の積は零である。
+さらに
+\[
+ P=0\quad\text{または}\quad K=0\quad\text{または}\quad P+C+K=0
+\]
+が成立する。すなわち三境界のうち少なくとも一つは全Poisson構造のPoisson因子である。
+\end{theorem}
+
+\begin{proof}
+$B=R=L=0$ を八三次式\eqref{eq:product-concurrent-cubic-eight}へ代入すると
+\begin{equation}\label{eq:product-concurrent-zero-wedges}
+ P\wedge K=C\wedge P=C\wedge K=0,\qquad
+ D\wedge Q=P\wedge S,\qquad (C-D)\wedge S+Q\wedge K=0
+\end{equation}
+となる。最初の三条件により、$W=\langle P,C,K\rangle$ の全場は共線である。
+$\dim W\ge2$ なら補題\ref{lem:product-collinear-support}から
+$W\subset\mathfrak h_q$ である。境界行列 $P,K,P+C+K$ は冪零であり、
+$\mathfrak h_q$ の冪零部分が二平面 $U_q$ なので $W\subset U_q$ となる。
+$\dim W=1$ の場合、その生成元は冪零である。
+
+まず $\dim W=1$ で生成元が正則冪零となる場合を排除する。
+三境界の置換とtarget共役により $P=N=E_{01}+E_{12}$ としてよく、
+$C=\gamma N,K=\kappa N$ と書く。
+$\kappa\ne0$ なら四つの平坦式から
+\[
+ [S,N]=-N,\qquad D=-(\gamma+3)N,\qquad \kappa=-\gamma-1
+\]
+を得るので $P+C+K=0$ となる。従っていずれの場合も、境界を置換し直して
+$K=0,P=N$ とできる。$H=\operatorname{diag}(-1,0,1)$ と置く。
+$[Q,N]=-N$ と $[D,N]=0$ より
+\[
+ Q=H+qN+rN^2,\qquad D=dN+eN^2.
+\]
+残る平坦式は
+\[
+ [S,N]=D+(\gamma+2)N,\qquad (\gamma+1)(D+\gamma N)=0
+\]
+を与える。$\gamma\ne-1$ なら
+$D=-\gamma N$、$S=-2H+uN+vN^2$ である。
+二つの残余三次式の $c^2d$ 係数は $2-\gamma$ と $4\gamma$ となり矛盾する。
+$\gamma=-1$ なら
+\[
+ S=-(d+1)H+eE_{01}+uN+vN^2
+\]
+となり、同じ二係数は $2d+1$ と $-(d+1)^2$ である。
+この二式も同時に零にならない。従って正則生成元は存在せず、
+$\dim W\le1$ の場合も $W\subset U_q$ となる。
+この場合の境界零性は、上と同じ平坦式の計算で得られる
+$\kappa\ne0\Rightarrow\kappa=-\gamma-1$ から従う。
+$P=0$ の場合には既に結論が成立している。
+
+残る $\dim W=2$ では $P\ne0$ としてよい。
+$[D,P]=[K,D]=[D,C]=0$ のうち独立な二つを使うと
+$D\in\mathfrak z(U_q)=U_q$ となる。
+$[Q,P]=-P$ から $Q$ は $q$ を保存し、
+$[S,P]=D+2P-[Q,C]\in U_q$ から $S$ も $q$ を保存する。
+$q=e_0$ とし、$P,C,K,D$ の第一行の後二成分をそれぞれ
+$p,c_0,k,d_0\in(\CC^2)^*$ と書く。
+$Q,S$ の右下二次行列から左上成分のスカラー行列を引いたものを $F,G$ とする。
+四平坦式は
+\begin{equation}\label{eq:product-concurrent-zero-row-flat}
+ pF=p,\quad kG=k,\quad
+ c_0F+pG+d_0+2p=0,\quad
+ kF+c_0G+c_0-d_0+2k=0
+\end{equation}
+に等しい。$x=(x_1,x_2)^t$ に対して
+$\Delta_F(x)=\det(x,Fx)$、$\Delta_G(x)=\det(x,Gx)$ と置くと、
+残る二つの外積式は
+\begin{equation}\label{eq:product-concurrent-zero-row-wedges}
+ d_0(x)\Delta_F(x)=p(x)\Delta_G(x),\qquad
+ (c_0-d_0)(x)\Delta_G(x)=k(x)\Delta_F(x)
+\end{equation}
+となる。
+
+$\Delta_F=0$ なら $F=I$ であり、第一式から $\Delta_G=0$ である。
+$k=0$ なら結論を得る。$k\ne0$ なら $G=I$ で、
+式\eqref{eq:product-concurrent-zero-row-flat}から $k+c_0+p=0$ を得る。
+
+$\Delta_F\ne0$ の場合、式\eqref{eq:product-concurrent-zero-row-wedges}から
+\[
+ d_0(c_0-d_0)=pk
+\]
+を得る。一次式 $p$ の既約性により $d_0\in\CC p$ または $c_0-d_0\in\CC p$ である。
+前者を $d_0=h p$ とすると
+$k=h(c_0-hp)$ かつ $G=hF+\lambda I$ となる。
+$h=0$ なら $k=0$ である。$h\ne0$ なら $p,c_0$ は独立で、
+$kG=k$ と第一・第三平坦式を比較すると
+\[
+ \lambda=1,\qquad h=-1,\qquad k=-c_0-p
+\]
+を得る。
+後者で $d_0\notin\CC p$ の場合は、基底を変えて
+$p=(1,0),d_0=(0,1),c_0=(h,1)$ とできる。
+式\eqref{eq:product-concurrent-zero-row-wedges}から
+\[
+ F=\begin{pmatrix}1&0\\u&v\end{pmatrix},\qquad
+ G=\begin{pmatrix}w&1-v\\0&w+u\end{pmatrix}
+\]
+となる。しかし $c_0F+pG+d_0+2p$ の第二成分は $2$ であり矛盾する。
+これで全場合を尽くした。
+\end{proof}
+
+\begin{theorem}[独立な二境界の全帰属]
+\label{thm:product-concurrent-zero-center-independent-membership}
+上の条件に加え $\dim\langle P,C,K\rangle=2$ とする。
+この場合の全Poisson閉点は認定済み成分に属する。
+より具体的に、境界の置換で $K=0$ とし、target共役で
+$P=E_{01},C=E_{02}$ とすると、一般Poisson階数二以下の場合か、
+次の四パラメーター族になる。
+\begin{equation}\label{eq:product-concurrent-zero-center-independent-family}
+ \left(a(a-1),\ 1+av,\ 0,\
+ (a-1)u+q_0+a s_0+(q_1+a s_1)v,\ -1-v,\ 0\right).
+\end{equation}
+ここで六係数は座標 $(a,b,u,v)$ の順であり、
+$q_0,q_1,s_0,s_1\in\CC$ は任意である。
+この全四変数族は $\mathcal B^\triangle$ に属する。
+\end{theorem}
+
+\begin{proof}[全閉点の正常形]
+$K=0$ なら $P,C$ は独立である。
+前証明の二次行列を用い、$p=(1,0),c_0=(0,1)$ とする。
+全平坦式を線型消去した後、残る外積式のイデアルは
+\[
+ (g_{11}-g_{22},\ (g_{22}+1)(g_{22}+2),\ g_{12},\ g_{21})
+\]
+である。従って $G=\lambda I$、$\lambda=-1,-2$ に限られ、
+\[
+ d_0=(0,\lambda+1),\qquad
+ F=\begin{pmatrix}1&0\\-\lambda-2&-\lambda-1\end{pmatrix}.
+\]
+第一行の四つの自由成分には制約がない。
+$\lambda=-2$ なら $F=I$ で、全target場が同じ放射方向に沿うため
+$B=0$ と合わせてPoisson階数は二以下である。
+$\lambda=-1$ なら $D=0$ となる。targetで
+$(u,v)=(1/c,d/c)$ とすると、四つの自由成分を改名して
+式\eqref{eq:product-concurrent-zero-center-independent-family}を得る。
+全係数のJacobiは直接代入でも恒等的に零となる。
+\end{proof}
+
+\begin{proof}[$\mathcal B^\triangle$ への実退化]
+まずtargetのアフィン射影変換
+\[
+ u'=u+s_0+(q_0+s_0)v,\qquad v'=v
+\]
+により $q_0=s_0=0$ とし、$S=q_1$、
+$T=-q_1-s_1+q_0+s_0$ と置く。
+求める族は
+\[
+ \left(a(a-1),\ 1+av,\ 0,\ (a-1)u+Sv-(S+T)av,\ -1-v,\ 0\right)
+\]
+となる。
+式\eqref{eq:product-triangle-borel-family}の既知族
+$\Phi_{t,s,r}$ に対し、$\varepsilon\ne0$ で
+\[
+ t=\varepsilon T,\qquad s=1+\varepsilon S,\qquad r=\varepsilon^{-1}
+\]
+とし、全体を $\varepsilon$ 倍する。
+そのsource座標を $(x,y)$、target座標を $(c,d_{\rm old})$ と書く。
+次の二因子の射影変換を施す。
+\[
+ a=\frac{x}{x-y},\quad
+ b=\frac{1-x+y}{\varepsilon(x-y)},\qquad
+ d=d_{\rm old}+\varepsilon^{-1}.
+\]
+全六係数は $\varepsilon=0$ まで多項式として延長し、その極限は
+\begin{equation}\label{eq:product-concurrent-zero-center-borel-limit}
+ \left(a(a-1),\ 0,\ c+1-a,\ -c(c+1),\
+ S(a-1)+Ta+(a-c-1)d,\ 0\right)
+\end{equation}
+である。最後に固定されたtarget射影変換
+\[
+ u=\frac d{c+1},\qquad v=-\frac1{c+1}
+\]
+を施すと、求める六係数に一致する。
+従って $\mathcal B^\triangle$ の閉性により全 $S,T$ の極限が同成分に属する。
+$S,T$ の零値や共鳴値を除いておらず、四変数族も全て帰属する。
+階数二以下の枝は既存の全帰属定理で処理される。
+\end{proof}
+
+\begin{proposition}[依存する境界の二つの残余入力]
+\label{prop:product-concurrent-zero-center-dependent-inputs}
+$R=L=B=0$、$\dim\langle P,C,K\rangle=1$ とする。
+階数二以下の既帰属点を除くと、全閉点は次の二入力で覆われる。
+ここでは二入力の全帰属は主張しない。
+\begin{enumerate}
+ \item 座標 $(a,b,u,v)$ における任意の四変数族
+ \begin{equation}\label{eq:product-concurrent-zero-center-sigma}
+  \sigma_{q_0,q_1,h,k}
+  =\bigl(a(a-1),1,0,(2a-1)u+q_0+q_1v,h+kv,0\bigr).
+ \end{equation}
+ \item $P=E_{01}$、$C=-P$、$K=R=L=B=0$ とし、
+ $\lambda,h,q,r,\theta,k,v,w\in\CC$ に対して
+ \[
+  u=qk-h(\theta+1),\qquad
+  \phi=-\lambda(\theta+1)+rk+2\theta+1
+ \]
+ と置いた次の三行列で定まる族。
+ \begin{equation}\label{eq:product-concurrent-zero-center-tau}
+ \begin{gathered}
+ D=-(\theta+1)P+kE_{21},\qquad
+ Q=\begin{pmatrix}
+  -(\lambda+1)/3&-q&-r\\
+  0&(2-\lambda)/3&0\\
+  0&h&(2\lambda-1)/3
+ \end{pmatrix},\qquad
+ S=\begin{pmatrix}
+  -(\theta+\phi)/3&-v&-w\\
+  0&(2\theta-\phi)/3&0\\
+  k&u&(-\theta+2\phi)/3
+ \end{pmatrix},\
+ k(v-\theta q)+\theta h(\theta+1)=0,\qquad
+ k(w-\theta r)+\theta(\lambda-1)(\theta+1)=0.
+ \end{gathered}
+ \end{equation}
+ 混合部分は $U=(1-a)P$、$V=Q+aS+bD$ である。
+\end{enumerate}
+四変数族には追加条件がなく、第二入力では表示した二式が必要十分である。
+\end{proposition}
+\begin{proof}
+前定理の境界零性を使い $K=0$、$P=E_{01}$、$C=\gamma P$ とする。
+平坦性から
+\[
+ [Q,P]=-P,\quad [D,P]=0,\quad
+ [S,P]=D+(\gamma+2)P,\quad
+ (\gamma+1)(D+\gamma P)=0
+\]
+を得る。$\gamma\ne-1$ なら $D=-\gamma P$、$[S,P]=2P$ であり、
+外積条件は $P\wedge(\gamma Q+S)=\gamma P\wedge S=0$ となる。
+$\gamma\ne0$ なら全target場が同じ放射方向に沿い、階数は二以下である。
+$\gamma=0$ なら $S$ は $P$ を含む放射三空間の元であり、
+$[S,P]=2P$ により、$P$ を固定するtargetの単冪変換で
+$S=\tfrac23\operatorname{diag}(2,-1,-1)$ とできる。
+$[Q,P]=-P$ の全四係数を残し、$(u,v)=(1/c,d/c)$ とすると
+式\eqref{eq:product-concurrent-zero-center-sigma}を得る。
+
+$\gamma=-1$ の全平坦式を、$D,Q,S$ の二十四係数について線型消去する。
+残る $S_{12}$ の二乗が第六の三次Jacobi式の $d^3$ 係数になるため、閉点では $S_{12}=0$ である。
+二つの残余係数を定数pivotで解くと、$u,\phi$ が表示の式になる。
+残る八三次式は第六式以外が零で、第六式は正確に
+\[
+ c^3\{k(v-\theta q)+\theta h(\theta+1)\}
+ +c^2d\{k(w-\theta r)+\theta(\lambda-1)(\theta+1)\}
+\]
+となる。従って二式は必要十分であり、$k=0$ や $\theta=0,-1$ も除外していない。
+二乗係数から閉点へ移ったので、この表示を元の固定切片の概型同型とはしていない。
+\end{proof}
+
+\paragraph{残る範囲と検算.}
+本節は $B=0$ を仮定する。$R=L=0$ だけから $U=0$ を推論してはいない。
+$\dim\langle P,C,K\rangle\le1$ の全帰属と、$B\ne0$ の零対の全補完は
+この二定理に含まれない。全て零の枝は
+定理\ref{thm:product-concurrent-logarithmic-membership}で帰属済みである。
+\nolinkurl{computations/check_product_concurrent_zero_center.py} は、
+正則境界を排除する係数、二次行列の全条件、独立境界の全線型核と残余イデアル、
+四変数族の普遍Jacobi、全六係数の射影変換と実退化を有理数上で検証する。
+原稿の閉点分類と実退化による帰属を、固定切片全体の根基性や局所環の決定とは区別する。

@@ -1,0 +1,222 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.66.
+\subsection{共点の非零比例対の全帰属}
+\label{sec:product-concurrent-proportional}
+
+\begin{theorem}[共点三直線の非零比例対]
+\label{thm:product-concurrent-proportional-exhaustive}
+第一純粋係数を $A=a(a-1)$ とする。
+共点の対 $R,L$ の線型包が一次元である全Poisson閉点は、
+本稿で認定した既約成分の和に属する。
+第二純粋係数、一般Poisson階数、他の六行列に追加仮定を置かない。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:product-concurrent-regular-center}により、比例対の非零生成元は階数一である。
+三境界の実際の置換を使い、$R=N=E_{01}$、$L=\tau N$ とする。
+$(a,b)\mapsto(1-a,b)$ と全体尺度 $-1$ は
+$(R,L)\mapsto(R+L,-L)$ と作用し、
+$(a,b)\mapsto(1/a,b/a)$ は $(R,L)\mapsto(-L,-R)$ と作用する。
+これらとtarget共役により $R\ne0$ を選べる。
+任意の抽象的な $\operatorname{GL}_2$ 基底変更は用いず、$\tau$ を変数として保つ。
+
+\paragraph{境界行列の六つの正常形.}
+束 $\langle P,N\rangle$ は冪零である。
+補題\ref{lem:product-triangle-nilpotent-pencil}と $N$ を保つtarget共役、
+sourceの $b$ 平行移動を使うと、$P$ は次の六型で尽くされる。
+\begin{equation}\label{eq:product-concurrent-proportional-six-P}
+ 0,\quad E_{02},\quad E_{21},\quad E_{12},\quad E_{20},\quad
+ E_{02}+\kappa E_{21}\quad(\kappa\ne0).
+\end{equation}
+一つ目は $P\parallel N$ の場合であり、$b$ 平行移動がその係数を消す。
+共通像型と共通核型では $N$ の中心化群の
+$\operatorname{diag}(s,s,z)$ が残る非零係数を一にする。
+三角化可能な非可換束では階数一の二直線の一方が $\CC N$ なので、
+順序を保つと $E_{12}$ と $E_{20}$ の二型になる。
+正則可換束では階数一の直線はただ一つで、$P^2=\kappa N$ である。
+同じ中心化群で二つの係数を逆比率に変え、表示した形にする。
+ここで $\kappa$ は消してよい尺度ではなく、非零の変数として保持する。
+非三角化例外束の各非零元は階数二なので、階数一の $N$ を含まない。
+
+\paragraph{$P=0$ と非可換二型.}
+$P=0$ では $[Q,N]=-N$ と $Q\wedge N=0$ が得られる。
+従って
+\[
+ Q=H+qN+rE_{02},\qquad H=\tfrac13\operatorname{diag}(-2,1,1).
+\]
+$I-qN-rE_{02}$ による共役で $Q=H$ としてよい。
+次に $D=[H,C]$ と $[D,N]=0$ から $D\in\langle N,E_{02}\rangle$ が従い、
+第二純粋式は $\mathcal L_HB=0$、すなわち二変数二次同次式となる。
+$B\ne0$ ならその射影三次式は三角形または二重直線と別線であり、既証の尽性を適用する。
+$B=0$ なら、$R,L,C$ に対応する三次式から順に
+\[
+ C\wedge N=K\wedge N=S\wedge N=0
+\]
+となる。$N$ と射影ベクトル場が共線な行列は
+$\langle H,N,E_{02}\rangle$ で尽くされるから、混合部分のtarget方向は一点ごとに高々一次元である。
+従ってPfaffianは零で、系\ref{cor:product-all-ranktwo-membership}を適用する。
+
+$P=E_{20}$ は、全Jacobi係数の線型式中の
+$m_{24}=1,m_{25}=m_{24},m_{25}=-1$ により空である。
+$P=E_{12}$ も非零有理数pivotによる線型消去だけで空となる。
+具体的には全平坦係数と八三次式から、全次数一以下の式を反復して解くと、
+自由変数と残余式の数は $(51,136),(26,88),(19,54),(11,23)$ となり、
+最後の残余には定数 $-3/4$ が現れる。
+この過程は $\tau$ の非零性や一般値を仮定しない。
+ここおよび以下で $m_{8i+j}$ は、行列の順序
+$(C,D,P,Q,R,S,K,L)$ と基底
+\[
+ \tfrac13\operatorname{diag}(-1,2,-1),\quad
+ \tfrac13\operatorname{diag}(-1,-1,2),\quad
+ E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02}
+\]
+に対する係数である。
+
+\paragraph{残る三型の全係数消去.}
+$P=E_{02},E_{21},E_{02}+\kappa E_{21}$ の各型について、
+まず $F_{00},F_{01},F_{02}$ から $Q,D$ を線型に消去する。
+全ての平坦式、八三次式、残る二境界束の二乗・三乗の跡を保持する。
+有理数行簡約と非零有理定数pivotの消去後の変数数と式数は、順に
+$(15,40),(12,17),(12,23)$ である。
+各型で第二純粋式の零次・一次部分は零になる。
+
+既証の純粋型で帰属するものを除けば、$B$ は零、相異なる共点三直線、三重直線のいずれかである。
+後二者が原点で二重以上に消えるなら、三直線の共点または三重直線は原点を通る。
+従ってこの残部では $B$ は三次同次式である。
+二次部分を零とした必要条件を消去すると、次の小さい残余が得られる。
+\begin{center}
+\begin{tabular}{ll}
+\hline
+$P$ & 必要な関係\\
+\hline
+$E_{02}$ & $\tau=0,-1,\quad z=m_5=0,1$\\
+$E_{21}$ & $(\tau,h)=(0,-1),(-1,1)$\\
+$E_{02}+\kappa E_{21}$ & $(\kappa,\tau)=(1,0),(-1,-1)$\\
+\hline
+\end{tabular}
+\end{center}
+第二行では $h=m_{41},s=m_5,p=m_{25},z=m_7$ と置くと、二次係数の零条件が
+$m_{40}=h-2s+\tau-2$ となる。
+残る式のうち表示した五変数だけを含む十一式の辞書式Gr\"obner基底は、
+次の五式と同じイデアルを生成する。
+\[
+ 2\tau+h+1,\quad h^2-1,\quad s+1,\quad p,\quad z+1.
+\]
+第三行では $h=m_{41},z=m_7$ とし、三次係数を $B_j$ と書くと、まず
+\[
+ B_3=0,\quad B_6=2h-z+2+2/\kappa,\quad
+ \tau=5h-4z+6+4/\kappa
+\]
+を得る。残る $\kappa,h,z$ だけの式に $\kappa k-1$ を加えた辞書式基底は
+\[
+ k+z-1,\quad\kappa+z-1,\quad 2h-3z+4,\quad z(z-2)
+\]
+と同じイデアルを生成する。ここで割った変数は、最初から非零として分けた $\kappa$ だけである。
+従って $(\kappa,\tau,h,z)=(1,0,-2,0),(-1,-1,1,2)$ である。
+第一行も全残余式を保持して $\tau(\tau+1)$ と $z(z-1)$ を得る。
+
+従って残る三型では $\tau=0,-1$ に限られる。
+実三境界置換は比率に $\tau\mapsto-\tau/(1+\tau)$ と
+$\tau\mapsto1/\tau$ と作用し、$-1\mapsto\infty\mapsto0$ とできる。
+再び式\eqref{eq:product-concurrent-proportional-six-P}の正常化を行えば、
+$\tau=0$ だけを解けば十分である。
+
+\paragraph{二つの三変数族への還元.}
+$u,v,w\in\CC$ に対し、$B=0$ と次の行列を持つPoisson双ベクトルを
+それぞれ $\rho_{u,v,w},\sigma_{u,v,w}$ と書く。
+\begin{equation}\label{eq:product-concurrent-proportional-rho}
+\begin{split}
+ U_\rho&=\begin{pmatrix}0&b-aw&1\\0&0&0\\0&1-a&0\end{pmatrix},\\
+ V_\rho&=\begin{pmatrix}
+ 4a/3-1&au+avw-aw^2-bv+bw-u&-av+w\\
+ 0&1-2a/3&0\\0&-b+w&-2a/3
+ \end{pmatrix}.
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:product-concurrent-proportional-sigma}
+\begin{split}
+ U_\sigma&=\begin{pmatrix}0&b-aw&a\\0&0&0\\0&1-a&0\end{pmatrix},\\
+ V_\sigma&=\begin{pmatrix}
+ 2a/3-1/3&avw+au-bv-u&-av\\
+ 0&2/3-a/3&0\\0&-b+w&-a/3-1/3
+ \end{pmatrix}.
+\end{split}
+\end{equation}
+どちらも全三変数で大域的かつJacobi式を満たす。
+全係数消去の残部は次のようにこの二族または既証の型に入る。
+
+$P=E_{02}$ で $z=0$ の枝は、全targetベクトル場が共線となるので一般階数二以下である。
+$z=1$ の枝では $j=m_7$ に対して $j(j-1)=0$、$m_{30}=0$ を得る。
+残る変数は $(m_{46},m_{31},m_6)$ の三つである。
+射影変換 $a'=1-a,b'=b-m_6$ と全体尺度 $-1$ の後、$j=0$ は $\rho$、$j=1$ は $\sigma$ の族に一致する。
+全パラメーターの対応は
+\[
+\begin{array}{c|ccc}
+ &m_6&m_{31}&m_{46}\\\hline
+\rho&-w&w-v&-u-vw+w^2\\
+\sigma&-w&-v&-u-vw
+\end{array}
+\]
+であり、両者とも $u=-m_{46}-m_6m_{31},w=-m_6$ により逆を持つ。
+
+$P=E_{21}$ では $h=s=z=-1,p=0$ となり、
+\[
+ B=c^2\{B_9c+(m_6-m_{29})d\}
+\]
+である。$m_6\ne m_{29}$ は二重直線と別線なので帰属済みである。
+$m_6=m_{29}$ の残余式は $B_9=0$ を強制し、残る全族は
+$\sigma_{m_{30},m_{14},m_6}$ に一致する。
+正則可換型の $\tau=0$ は $\kappa=1,h=-2,z=0$ であり、
+全残余は $B=0$ と $\rho_{m_{30},m_{47},m_6}$ に一致する。
+どの消去も未分類のパラメーターを一般値へ特殊化しない。
+
+\paragraph{二族の全帰属.}
+$\rho_0=\rho_{0,0,0}$ に対し、六係数の順序を $(ab,ac,ad,bc,bd,cd)$ として
+\[
+ \delta=(ab,bcd,d(a+bd),-2bc,-bd,0)
+\]
+と置く。$\rho_0+t\delta$ は全 $t$ で大域Poissonで、その第一純粋係数は
+$a(a-1+tb)$ である。$t\ne0$ では三角形なので、
+定理\ref{thm:product-triangle-pure-exhaustive}により認定済み成分の有限和に属する。
+この有限和は閉で、群作用と尺度で保たれる。
+従ってpencilの群・尺度掃引の閉包も、この有限和に含まれる。
+$\rho_0$ で全Jacobi微分の階数は六十八、群・尺度・$t$ 方向の実族微分の階数は十六である。
+両行列の積は零で、対応する非零小行列式は $\bmod101$ で $90,93$ である。
+従って $\rho_0$ は十六次元の滑らかな点であり、唯一の通過成分は認定済みである。
+$\rho$ 全族の像の閉包は既約でこの点を通るため、全三変数でその成分へ帰属する。
+ここではその既知成分の記号までは同定しない。
+
+同様に $\sigma_0=\sigma_{0,0,0}$ と
+\[
+ \eta=(b^3,-a(a-bd-1),-b(a-1),-b(a-bd-1),-b^2,0)
+\]
+に対して、$\sigma_0+t\eta$ は大域Poissonで、純粋係数は $a^2-a+tb^3,0$ である。
+射影三次式 $x_0x_1(x_1-x_0)+tx_2^3$ は $t\ne0$ で滑らかである。
+実際、偏導関数の共通零点では $x_2=0$ となるが、残る二変数三次式の根は相異なる。
+また $(a,b,c,d)=(0,0,1,0)$ でPfaffianは全 $t$ に対し一である。
+定理\ref{thm:product-smooth-pure-exhaustive}と閉性から $\sigma_0\in\mathcal H_x$ となる。
+全Jacobi微分の階数は六十五で、六十五次小行列式は $\bmod101$ で $15$ である。
+$\dim\mathcal H_x=19$ と接次元が一致するため通過成分は一意であり、
+族の既約性から全 $u,v,w$ について $\sigma_{u,v,w}\in\mathcal H_x$ である。
+
+全係数消去、三つの小残余イデアル、実座標変換、二つの普遍族とpencil、
+全Jacobi微分および実族微分は
+\nolinkurl{check_product_concurrent_proportional.py}で再生成する。
+境界冪零性と閉点での分岐を使うので、元の固定純粋切片の根基性や全局所環は結論しない。
+以上により非零比例対の全帰属が従う。
+\end{proof}
+
+\begin{corollary}[共点で混合値が非零の場合の全帰属]
+\label{cor:product-concurrent-nonzero-center-membership}
+第一純粋三次式が相異なる共点三直線で、共点の混合対が $(R,L)\ne(0,0)$
+である全Poisson閉点は認定済み成分に属する。
+従って共点三直線型に未帰属点があれば、その混合対は零である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:product-concurrent-regular-center}により、
+$\langle R,L\rangle$ の各元の行列階数は一以下である。
+独立な共通像型は命題\ref{prop:product-concurrent-common-image-parabolic-empty}と
+定理\ref{thm:product-concurrent-common-image-nonparabolic}、
+独立な共通核型は定理\ref{thm:product-concurrent-common-kernel-exhaustive}で帰属済みである。
+線型包が一次元の場合には上の定理を適用する。
+\end{proof}

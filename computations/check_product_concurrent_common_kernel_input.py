@@ -1,6 +1,6 @@
-"""A concrete unresolved concurrent-common-kernel input, not a component claim.
+"""A concrete recognized K_vee concurrent-common-kernel input, not a component claim.
 
-2026-12-10 / v0.65. Python 3 + SymPy. No scratch inputs are needed.
+2026-12-10 / v0.66. Python 3 + SymPy. No scratch inputs are needed.
 The first pure curve consists of three concurrent lines; the second pure
 curve is a triple line for t!=0. The differential of the displayed group/scale/parameter family has rank16
 at t=1,2, whereas the full Zariski tangent space is 17 dimensional.
@@ -134,7 +134,7 @@ def main():
         print(f't={value}: mixed8, full J{expected_jacobi_rank}'
               +(', orbit14/with scale15/with parameter16' if value else '')+': PASS', flush=True)
     compatible_casimirs(pi)
-    print('Membership and any missing actual deformation remain unproved.', flush=True)
+    print('All-t K_vee membership and the additional actual deformation are verified in check_product_concurrent_kernel_deformation.py.', flush=True)
 
 
 if __name__ == '__main__':

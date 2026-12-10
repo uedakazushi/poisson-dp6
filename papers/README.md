@@ -1,6 +1,6 @@
 # 論文の読み方とソース構成
 
-2026-12-10 / v0.65。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
+2026-12-10 / v0.66。研究再開は [研究方針](../00_research_plan.md) から始める。主たる日本語LuaLaTeX原稿は [poisson-dp6.tex](poisson-dp6.tex) であり、導入・中心結果・基礎構成・未解決問題の本文を持つ一つの論文である。
 
 ## 定理・成分・適用範囲を検索する
 
@@ -46,7 +46,7 @@ PDFの目次は節と小節の二段階とし、Introductionの「読む順と�
 | 接線付き二次残余・純粋型の尽性 | [product_tangent_residual.tex](chapters/product_tangent_residual.tex) | 二次形式の次数・付値別分類、[全二次曲線型の総括](sections/product_conic_exhaustiveness.tex) |
 | 三角形境界 | [product_triangle_boundaries.tex](chapters/product_triangle_boundaries.tex) | 全係数系、対数・一境界・定数二境界、共鳴局所環、非半単純gradingを含む全アフィン切片、[混合階数3/4の四成分](sections/product_triangle_zero_pure_components.tex)、[混合階数5の交換対と全帰属](sections/product_triangle_cross_membership.tex)、[正則境界四型の全帰属](sections/product_triangle_regular_reduction.tex)、[平方零二次元三束](sections/product_triangle_squarezero_configurations.tex)、[両端非零一次元束](sections/product_triangle_squarezero_line.tex)、[零端点と跡直交性](sections/product_triangle_squarezero_endpoint_proportional.tex)、[五正常形と比例対](sections/product_triangle_zeroend_proportional.tex)、[非可換二型の排除](sections/product_triangle_zeroend_noncommuting.tex)、[独立可換二型の帰属](sections/product_triangle_zeroend_commuting.tex)、[三角形全体の尽性](sections/product_triangle_exhaustiveness.tex) |
 | 二重直線境界 | [product_doubleline_boundaries.tex](chapters/product_doubleline_boundaries.tex) | 全境界の十行列・八純粋式、bE10の全rank2還元、E10の三C型の全帰属。半単純の三共鳴値−3,3/2,2から六成分、全II⊂R_cc・ϑの局所次元17。O^(dc,J)滑らか開軌道対を保持。正則冪零、最小共通核・共通像の全補完、Ξ0、最小留数のC^tr・E^tr/E^dl・Q^(3)/Q^(4)、最高次束の四入力とPの全正常化、E^ns・O^dc・T_dl^(3)・O^dc,(2)・R_cc、最高次を含む零境界の全尽性、最後に二重直線＋別線pureの全尽性 |
-| 共点・三重直線の全係数還元 | [product_concurrent_triple_boundaries.tex](chapters/product_concurrent_triple_boundaries.tex) | [全係数と共通像正常形](sections/product_concurrent_pure_reduction.tex)、[共通像の全帰属](sections/product_concurrent_common_image.tex)、[正則共点対の排除](sections/product_concurrent_regular_center.tex)、[全境界Poisson枝](sections/product_concurrent_logarithmic.tex)、[三重直線の全係数還元](sections/product_tripleline_pure_reduction.tex)、[相互積零四入力](sections/product_tripleline_squarezero_reduction.tex)。純粋型全体の尽性は未完 |
+| 共点・三重直線の全係数還元 | [product_concurrent_triple_boundaries.tex](chapters/product_concurrent_triple_boundaries.tex) | [共通像](sections/product_concurrent_common_image.tex)・[共通核](sections/product_concurrent_common_kernel.tex)・[非零比例対](sections/product_concurrent_proportional.tex)の全帰属、[零対の構造と再開入力](sections/product_concurrent_zero_center.tex)、[全境界Poisson枝](sections/product_concurrent_logarithmic.tex)、[三重直線四最高次](sections/product_tripleline_squarezero_reduction.tex)・[共通核の二正常族](sections/product_tripleline_common_kernel.tex)。全体の尽性は未完 |
 | 成分の一覧と相異性 | [product_components.tex](chapters/product_components.tex) | [成分表と相異性の証明](sections/product_component_catalogue.tex)、`cor:product-components` |
 | 旗の幾何・延長 | [flag_geometry.tex](chapters/flag_geometry.tex) | Cartan構造、断面空間、滑らかな曲面切断への延長 |
 | 旗の成分構成 | [flag_components.tex](chapters/flag_components.tex) | Gaussian低階数支持、放物型、正則冪零affine型 |
@@ -98,23 +98,22 @@ VS Codeではリポジトリ全体を開き、[LaTeX Workshop設定](../.vscode/
 
 ## 現行版の確認状態
 
-現行版では、共点三直線・三重直線の全係数還元を一つの章へ統合した。共点の可換冪零対に正則元を含む場合を全排除し、三境界が全てPoisson因子となる枝と独立共通像対を持つ全構造を既知成分へ帰属する。三重直線では最高次係数の全正則型を排除し、相互積零四入力への還元を証明した。全pure型の尽性、固定切片の根基性、全局所環の決定は結論していない。
+共点三直線の共点混合対が非零の場合は全帰属した。独立共通核型は零枝の有限算術証明書と四正常族を用い、最後のπ_tを全tで双対Casimir成分K_veeへ明示変形する。非零比例対は比率・κ・全零枝を保持した六正常形から二A3族へ縮約し、既知の純粋型への実Poisson pencilと滑らかな通過点で帰属する。共点の零対はB=0で境界二平面と一境界零を証明し、独立境界の全B^triangle帰属と、従属境界の二つの未完入力を区別する。三重直線の最高次共通核型は既知成分と未帰属六変数族Φ0に限る。
 
-既存の共点・三重直線の四checker（concurrent_pure_reduction、concurrent_regular_center、concurrent_logarithmic、tripleline_pure_reduction）は全実行して全項目PASS。全74係数の必要十分系、三境界恒等式、全パラメーターの正常形、第二pureの一意性と既知滑らか点の同定、全73段の有理pivot消去、指定三次式を持つCartan退化を確認した。三重直線の三次系は階数21/minor−27、二次系は階数15/minor4κ^7、全27残余とκτ−1から480節点の有理係数演算回路で1を再生した。有限標本の確認や一般のκだけの計算ではない。
+| 検証対象 | 厳密計算と論理の確認状態 |
+|---|---|
+| 独立共通核の全補完 | 全74係数からの有理定数pivot消去、零枝の269節点証明書による1再生、全四正常族・rの両符号を確認。担当と別担当のAIでchecker全実行PASS |
+| π_tのK_vee帰属 | 全t,εのr行列縮約、実射影変換、普遍Jacobiと大域性。t=1,2でJ67/D17、JD=0、minor46/12・42/12。担当と別担当のAIで全実行PASS、帰属と滑らかさの論理を独立読解 |
+| 非零比例対 | 原稿の六正常形・比率の実三境界置換・P=0・二普遍族の帰属論理を別担当AIが点検。担当と主担当のAIが統合checkerを全実行PASS。J68/D16/J65、minor90/93/15を確認 |
+| 零対R=L=B=0 | 境界構造、全独立正常形、B^triangleへの全パラメーター実退化、従属境界の正確な二入力。作成担当と別担当AIの全checker実行PASS、全分岐と閉性による帰属を独立読解 |
+| 三重直線の最高次共通核 | 42変数線型核・minor1458、P/Qの一意消去・minor−1458、第二pure零/共点型の全排除、実GL2・二正常族・C_conc変形。作成担当と別担当AIの全実行PASS、符号と全係数の保持を独立読解 |
 
-共点・三重直線の四節は作成担当以外のAIが独立に読解した。実source変換と抽象基底変更の区別、共点正則型の三つの全分岐、全零係数とκ=0/≠0、Cartan退化の三次式の符号、既約族と滑らかな通過点による帰属、単位イデアル証明書の入力と再生を確認した。主要checkerも独立に再実行しPASSを確認した。形式証明器や人間の査読による確認とは区別する。研究草稿・数式探索・コード作成とAIによる独立読解の使用は主原稿の方法節にも明記した。
+既存の106成分と一般局所環、純混合全閉点の帰属、固定P0の被約五成分とD0の長さ6一般横断環、共通像型と三重直線の相互積零四入力還元を保持する。今回新しい全Poisson成分は追加していない。既存の必要十分系・有限証明書・成分認定の検証は各本文とcheckerを参照し、全既存証明・全数学checkerを今回一括再検証したとはしない。
 
-既存の106成分・一般局所環、純混合全閉点の帰属、固定P0の被約五成分とD0の一般非被約性は現行原稿に保持する。今回新しい全Poisson成分は追加していない。全既存証明や数学checkerを今回一括再検証したという意味ではない。Miranda、Hitchin、Lêの一次資料との比較を保持し、Poisson側の還元・帰属の文献上の新規性の網羅的確認は未完である。
+これらは厳密有理数計算・多項式恒等式とAIによる独立読解であり、形式証明器や人間の査読による確認ではない。固定pure切片の根基性、全特殊点の局所環、全成分の尽性は別に未完である。研究草稿・数式探索・コード作成とAIによる独立読解の使用は主原稿の方法節に明記した。
 
-固定P0のD0に沿う一般完備局所環は、13個の滑らかな変数とA6の完備テンソル積と確定した。`puremixed_radial_local --certificates` はJ0階数47、軌道13、核17、全二次添加階数56、残余二次階数9、A6上の厳密Jacobi、全三次式の生成、長さ6とsocle次元1でPASSした。全局所環の同定は形式切片・陰関数定理・Nakayamaの補題による本文の証明と合わせ、主担当がその論理を別に読解した。全84変数Poisson概型の局所環の同定ではない。抽象A6は既知の非退化二次形式のapolar環であり、Jelisiejewの一次資料と比較した。今回の具体的出現の新規性は未確認である。
+Gerstenhaber–Giaquintoの一次資料§4 Definition 4.2・§5 Proposition 5.1と書誌を確認し、r行列の境界退化が既知の方法であることをIntroductionに明記した。Miranda、Hitchin、Lê、Jelisiejew等との既存比較も保持する。今回の具体的な全補完・帰属の文献上の新規性の網羅的確認は未完である。
 
-追加した `concurrent_common_image` と `tripleline_regular_pencil --certificates` は担当と別担当のAIによる独立再実行で全PASS。前者は正常化前のx=0排除、全三変数正常形とC_concへの射影同定、全Jacobi階数66を確認する。後者は全74係数Jacobi、実GL2、四十二変数線型核、三上三角型の定数−3矛盾、例外型の平方式とBezout定数8を確認する。三型の非零小行列式の正確値は729,−6561,−6561、例外型は177147である。いずれも本文の閉点還元・実変換・帰属論理を独立に点検した。全既存checkerを今回一括再実行したものではない。
+現行版の全体静的監査はPASS。206 checker・207コマンド・19群、再利用78・単独128・import辺375、106成分・27分類領域、212 TeXソース・1762ラベル・32引用キーを照合した。数学checkerを実行する監査ではない。LuaLaTeX組版とPDF表示確認は進行中であり、最終状態をここへ置換する。
 
-独立共通核の未完入力は二つのcheckerで保持する。`concurrent_common_kernel_input` は全パラメーターのPoisson性・大域性・Pfaffian、指定点の階数、三つの互換Casimir方向が群・尺度・族微分に入る恒等式と双対対角r表示でPASSした。`concurrent_common_kernel_reduction` は全係数からの縮約・零枝のGröbner基底[1]・四点残余イデアル・孤立族との同定でPASSした。零枝の短い算術証明書と型全体の原稿上の尽性は未完成としてノートに分離し、明示族の帰属や新成分性は結論しない。
-
-全体静的監査はPASS。202 checker・203コマンド・19群、共通再利用76・単独126・ローカルimport辺364、106成分・27分類領域、208 TeXソース・1729ラベル・31引用キーを照合した。数学checkerを実行する監査ではない。
-
-LuaLaTeX＋latexmkによる組版はPASSし、676頁・248しおり・4,555,059 bytesのPDFとSyncTeXを生成した。未定義参照・引用、重複ラベル、欠字、overfull/underfull、LaTeX errorは全て0。表紙、113〜115、634〜635、646〜648、672、674、676頁を画像で確認した。全頁の目視は実施していない。既存のnamerefのlabel再定義とltjsarticleの旧式\rm警告は残る。
-
-
-PDFとSyncTeXの出力先は `build/`。日本語パッケージ・フォントを含むTeX Live環境が必要であり、VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。
+PDFとSyncTeXの出力先は `build/`。LuaLaTeX・LuaTeX-ja・日本語フォントを含むTeX Live環境が必要であり、VS Code UIでのSyncTeX操作は今回実施していない。PDFと組版中間物はGitでは追跡しない。

@@ -1,4 +1,4 @@
-% 2026-12-10 / v0.65. Main manuscript. Build: latexmk papers/poisson-dp6.tex
+% 2026-12-10 / v0.66. Main manuscript. Build: latexmk papers/poisson-dp6.tex
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -27,7 +27,7 @@
 \DeclareMathOperator{\pr}{pr}
 \title{次数6のdel Pezzo多様体上のPoisson構造：成分分類と非被約構造}
 \author{}
-\date{2026年12月10日 \quad v0.65（研究草稿）}
+\date{2026年12月10日 \quad v0.66（研究草稿）}
 \begin{document}
 \maketitle
 
@@ -93,9 +93,13 @@ Poisson境界、正則冪零元を含む束、三つの二次元平方零束、�
 長さ六のGorenstein環であり、完全交叉ではない。
 未分類点が存在するなら一般階数四であり、両純粋三次式はそれぞれ
 零、相異なる共点三直線、三重直線の三型に限られる。
-共点三直線では共点の可換冪零対に正則元を含む場合を排除し、
-三境界が全てPoisson因子となる枝、および独立共通像対を持つ全構造を既知成分へ帰属する。
-三重直線では全ての正則最高次束を排除し、最高次対を相互積零の四入力へ還元する。
+共点三直線では共点の混合対が非零である全構造を既知成分へ帰属する。
+独立共通核の全四正常族のうち最後の一変数族は、標準 $r$ 行列の明示的な縮約で
+双対Casimir成分へ入る。非零比例対も全比率と零枝を保持して帰属させる。
+共点の零対と第二純粋零では、境界行列が一つの共線冪零二平面に入り、
+少なくとも一つの境界がPoisson因子となる。境界行列の線型包が二次元の場合は全帰属する。
+三重直線では最高次対を相互積零の四入力へ還元し、独立共通核型は
+既知成分と一つの未帰属六変数族で覆われることを証明する。
 全Poisson概型の成分の尽性は未完である。
 
 証明では、混合支持と平坦接続の幾何、モノドロミーと水平曲線の有限還元、
@@ -177,12 +181,17 @@ $\mathcal Q^{(3)}$ の横断環とは異なる。
 残る二つの非零純粋型には、第\ref{sec:chapter-product-concurrent-triple-boundaries}節の
 全係数還元を用いる。共点三直線の共点に対応する可換冪零対では、
 全線型結合の行列階数が一以下であることを証明する。
-三境界が全てPoisson因子となる枝は定理\ref{thm:product-concurrent-logarithmic-membership}で尽くし、
-独立共通像対を持つ全構造は既知の十八次元成分 $\mathcal C_{\mathrm{conc}}$ へ帰属する
-（命題\ref{prop:product-concurrent-common-image-parabolic-empty}）。
-三重直線では最高次束の冪零性を一般Poisson階数を制限せず導き、
-全正則型を排除して相互積零の四入力へ還元する
-（定理\ref{thm:product-tripleline-highest-squarezero}）。
+独立共通像型に加え、独立共通核と非零比例対も全て帰属させる
+（定理\ref{thm:product-concurrent-common-kernel-exhaustive}、
+\ref{thm:product-concurrent-proportional-exhaustive}）。
+従って共点型の未帰属点は零対に限られる。
+第二純粋係数も零なら、境界行列は共線冪零二平面に入り、一境界がPoisson因子となる。
+境界の線型包が二次元の場合は全帰属し、一次元の場合には二つの具体入力を残す
+（定理\ref{thm:product-concurrent-zero-center-independent-membership}、
+命題\ref{prop:product-concurrent-zero-center-dependent-inputs}）。
+三重直線では最高次を相互積零の四入力へ還元し、独立共通核型を
+既知成分と一つの未帰属六変数族へ縮約する
+（定理\ref{thm:product-tripleline-common-kernel-completion}）。
 これらは純粋型全体の尽性を主張するものではない。
 
 三角形の尽性では、まず少なくとも一本の境界直線の逆像が

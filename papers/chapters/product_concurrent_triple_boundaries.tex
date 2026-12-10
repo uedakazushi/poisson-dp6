@@ -1,20 +1,25 @@
 % !TeX root = ../poisson-dp6.tex
-% 2026-12-10 / v0.65.
+% 2026-12-10 / v0.66.
 
 \section{共点三直線・三重直線の全係数還元}
 \label{sec:chapter-product-concurrent-triple-boundaries}
 既証の純粋型と両純粋零の全帰属を除くと、残る全Poisson分類には
 共点三直線と三重直線を持つ一般階数四の構造が現れる。
-この節では全64混合係数と第二純粋式の全十係数を保持し、
+全64混合係数と第二純粋式の全十係数を保持し、
 階数二に特有の外積条件を加えずに還元する。
-共点三直線では共点の可換冪零対を制約し、全境界Poisson枝と
-独立な共通像対を持つ全閉点を既知成分へ帰属させる。
-三重直線では最高次束の全正則型を排除し、相互積が零となる四入力へ還元する。
-両純粋型の全閉点の帰属は未完であり、還元と尽性を区別する。
+共点三直線では共点の混合対が非零である全閉点を既知成分へ帰属させ、
+残る零対の一部を独立境界の構造と実退化により処理する。
+三重直線では最高次束を相互積零の四入力へ還元し、
+独立共通核型を既知成分と一つの未帰属六変数族で覆う。
+両純粋型の全体の尽性は未完であり、部分領域の全帰属と区別する。
 
 \input{sections/product_concurrent_pure_reduction}
 \input{sections/product_concurrent_common_image}
+\input{sections/product_concurrent_common_kernel}
 \input{sections/product_concurrent_regular_center}
+\input{sections/product_concurrent_proportional}
 \input{sections/product_concurrent_logarithmic}
+\input{sections/product_concurrent_zero_center}
 \input{sections/product_tripleline_pure_reduction}
 \input{sections/product_tripleline_squarezero_reduction}
+\input{sections/product_tripleline_common_kernel}

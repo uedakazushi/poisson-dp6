@@ -1,6 +1,6 @@
 # 研究方針：次数6のdel Pezzo多様体上のPoisson構造
 
-2026-12-10 / v0.65。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
+2026-12-10 / v0.66。正本は [uedakazushi/poisson-dp6 の main](https://github.com/uedakazushi/poisson-dp6)。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)、共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。本書と [AGENTS.md](AGENTS.md) を読み、今回扱う課題だけを選ぶ。旧会話・旧bundle・ノート全体の通読は再開条件にしない。
 
 ## 1. 目標と達成基準
 
@@ -14,19 +14,19 @@
 
 固定P0の被約既約成分も正確に五つと分類した（`thm:product-puremixed-five-components`）。M・P0_2・P0_4・D0・P0_8の次元は順に19,16,16,13,9である。D0は両側共線三空間の支持を持ち、一般Poisson階数2・mixed3となる。低階数の片側共線冪零支持族Nx,Nyは、Mからの一径数退化と19次元滑らかな通過点を使って全てMへ帰属する。D0に沿う一般完備局所環は13個の滑らかな変数と長さ6の横断環A6の完備テンソル積である。A6はHilbert関数(1,4,1)、埋込み次元4のGorenstein環で、完全交叉ではなく極大イデアルの三乗は零となる（`thm:product-puremixed-radial-local-ring`）。全成分交叉と開軌道外の局所構造は未決である。この結果は全Poisson概型の成分数106という下界を増やさない。
 
-共点三直線では、A=a(a−1) の全64＋10係数の必要十分系を得た。三境界の冪零束と共点の可換冪零対(R,L)を導き、この対に正則冪零元がある全枝を排除する。従って全線型結合の行列階数は1以下である。三境界が全てPoisson因子となる枝は全帰属し、両側共点型では指定した二変数三次式を保つCartan退化でZ_TTへ入る。独立共通像対は全てC_concへ帰属する。残された放物枝は、全係数の有理定数pivotによる消去と境界冪零性から空と判明した。三重直線では全ての正則最高次束を排除し、最高次対は相互積零の四入力に限られる（`thm:product-tripleline-highest-squarezero`）。両純粋型の全体の尽性は未完である。証明の入口は[共点・三重直線章](papers/chapters/product_concurrent_triple_boundaries.tex)。
+**共点三直線では、共点の混合対が(R,L)≠(0,0)である全閉点の帰属を完了した。** 独立共通像型はC_conc、独立共通核型は四つの明示族へ還元し、最後の一変数族π_tを双対Casimir成分K_veeへ全値で退化させる。非零比例対も、比率と零枝を保持した六正常形の消去と実Poisson変形により全帰属する。従って残る共点型はR=L=0に限る。さらにB=0の零対ではP,C,Kは一つの共線冪零二平面に入り、少なくとも一境界がPoisson因子となる。これらの線型包が二次元なら全帰属し、一次元なら二つの具体入力へ還元した。**三重直線の最高次独立共通核型は、既知成分と一つの未帰属六変数族Φ0へ還元した。** 同型では第二pure零と相異なる共点三直線は不可能で、残る三重直線の四変数族Φ1は全てC_concへ入る。全体の尽性は未完で、106という成分数下界は不変である。証明の入口は[共点・三重直線章](papers/chapters/product_concurrent_triple_boundaries.tex)。
 
 ## 2. 再開する入力と優先順位
 
 | 優先 | 入力・最初の作業 | 達成基準・入口 |
 |---|---|---|
-| 1 | 共点三直線 A=a(a−1)。共点の可換対(R,L)は全元の行列階数が1以下へ還元済み。独立共通核、非零比例、零対を全係数で解く | 型全体の帰属。[共点入力](notes/product_line_boundaries.md#concurrent-input)、検索ID `concurrent_lines`。全境界Poisson枝と独立共通像対は全帰属済み。R=L=0だけではU=0としない |
-| 2 | 三重直線 A=1。最高次は(0,0),(E01,0),(E01,E02),(E02,E12)の四入力。残る全行列と第二pureを保持して各補完を求める | 型全体の帰属。[三重直線入力](notes/product_line_boundaries.md#tripleline-input)、検索ID `triple_line`。全64混合＋10第二pure係数を保ち、rank2の外積条件を流用しない |
+| 1 | 共点三直線 A=a(a−1)、R=L=0。まずB=0・dim〈P,C,K〉=1の二正常入力を既知成分へ変形する。次にB≠0の全係数を解く | 型全体の帰属。[零対の再開入力](notes/product_line_boundaries.md#concurrent-zero-center)、検索ID `concurrent_lines`。非零対とB=0・二次元境界は全帰属済み。R=L=0だけでU=0としない |
+| 2 | 三重直線 A=1。独立共通核最高次の六変数族Φ0の実変形を求める。零・比例・独立共通像の三最高次入力も全係数で補完する | 型全体の帰属。[三重直線入力](notes/product_line_boundaries.md#tripleline-input)、検索ID `triple_line`。Φ0はmixed8・rank4の具体点と全行列を保持。接次元20と実族微分16の差だけから新成分を推測しない |
 | 3 | 固定P0の五成分交叉とD0の開軌道外を、混合階数と支持の退化で層別する | 一般横断環A6は確定済み。[純混合ノート](notes/product_pure_zero.md)と[局所構造](notes/product_local_geometry.md)から特定の交叉を選ぶ。全体の尽性への寄与に応じて扱う副課題 |
 
-最初の具体作業は共点の零対R=L=0とする。H(a)=D+aK、J(a)=P+a(C−D)によりU=J+aH、V=Q+aS+bH、[H,J]=0へ書き直し、残る四平坦係数と全第二pure式を解く。独立共通像の放物枝は空と確定したので、そこからの因子交換還元を未解決入力として残さない。独立共通核の明示一変数族も、帰属を判定する具体入力として[境界ノート](notes/product_line_boundaries.md#concurrent-kernel-residual)に置く。
+最初の具体作業はB=0の零対で、dim〈P,C,K〉=1に残る非共鳴四変数族と共鳴八変数・二式の入力を扱う。原稿 `prop:product-concurrent-zero-center-dependent-inputs` と検算コードから再生成し、三角形・二重直線・被約既約pureへの実Poisson変形を探す。独立境界の全B^triangle帰属、比例対の二つのpencil、共通核のr行列縮約を再利用できる。B≠0ではH(a)=D+aK、J(a)=P+a(C−D)によりU=J+aH、V=Q+aS+bH、[H,J]=0から全第二pure式へ進む。
 
-三角形pureと両pure零の全帰属が閉じたため、主入力を共点三直線・三重直線へ移す。元の全成分尽性は、各pureが零・共点三直線・三重直線である組合せのうち、零／零を除いた五型（因子交換を除く）に残る。固定P0の被約五成分は確定したので、D0の一般横断環も確定したので、残る交叉・特殊点局所構造を副課題に置く。
+三角形pureと両pure零の全帰属が閉じたため、主入力を共点三直線・三重直線へ移す。元の全成分尽性は、各pureが零・共点三直線・三重直線である組合せのうち、零／零を除いた五型（因子交換を除く）に残る。固定P0の被約五成分とD0の一般横断環は確定したので、残る交叉・特殊点局所構造を副課題に置く。
 
 純混合の再利用可能な証明経路は `thm:product-puremixed-rankseven-support` → `thm:product-puremixed-rankseven-gl3-normalform` → `thm:product-puremixed-rankseven-membership` と `thm:product-puremixed-rankeight-membership` である。mixed7は固定支持の3×3正常形、三次超曲面 t³+n0n1n2=1 と固有基底束により全解を記述する。全rank7層は既約18次元。mixed8は11次元三形式空間と開GL8軌道の逆像が持つ二成分を用い、反対側Jacobiを括弧核とquasicentroidへ還元する。支持のLie閉性を仮定しない。
 

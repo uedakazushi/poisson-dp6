@@ -1,0 +1,233 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.66. 三重直線の独立共通核最高次の全補完。
+\subsection{独立共通核の最高次係数：二つの正常族と一方の全帰属}
+\label{sec:product-tripleline-common-kernel}
+
+最高次の四入力のうち、独立共通核型
+$(K,L)=(E_{02},E_{12})$ を扱う。
+第一純粋係数は $A=1$ とし、第二純粋三次式の十係数と
+残る混合係数に追加仮定を置かない。
+以下の表示は全Poisson階数に有効である。
+$G_{ij}$ と $\Gamma_i$ の符号・順序は
+\S\ref{sec:product-tripleline-squarezero-reduction}に従う。
+
+まず二つの正常族を同時に記す。
+$m,h,r,v,w,z\in\CC$、$\nu\in\{0,1\}$ とし、
+\begin{equation}\label{eq:product-tripleline-kernel-normal-matrices}
+\begin{gathered}
+ M=\begin{pmatrix}1&3\nu&m\\0&0&w\\0&0&-1\end{pmatrix},\quad
+ H=\begin{pmatrix}0&0&v\\0&1&h\\0&0&-1\end{pmatrix},\\
+ R=\begin{pmatrix}-2\nu&0&r\\1&\nu&v\\0&0&\nu\end{pmatrix},\quad
+ S=\begin{pmatrix}0&1&w\\0&0&z\\0&0&0\end{pmatrix},\qquad
+ K=E_{02},\quad L=E_{12},\\
+ P=\begin{pmatrix}
+ (2m-v)/3+2\nu(w-h)&r+3\nu v&hr+mv-rw-v^2-3\nu\\
+ w+3\nu z&(-m+2v)/3+\nu(h-w)&-1-rz+vw\\
+ -1&0&-(m+v)/3+\nu(h-w)
+ \end{pmatrix},\\
+ Q=\begin{pmatrix}
+ (-h+2w)/3+\nu z&v&1-rz+vw\\
+ z&(2h-w)/3+\nu z&hw+mz-vz-w^2\\
+ 0&-1&-(h+w)/3-2\nu z
+ \end{pmatrix}.
+\end{gathered}
+\end{equation}
+この八行列から
+\[
+ U=P+aM+bR+a^2K+abL,\qquad
+ V=Q+aS+bH+abK+b^2L
+\]
+を作り、$A=1,B=d^3$ とした双ベクトルを $\Phi_\nu$ と書く。
+$\Phi_0$ では六係数を自由とし、$\Phi_1$ では $h=2w,z=0$ とする。
+
+\begin{theorem}[三重直線型の独立共通核最高次の全補完]
+\label{thm:product-tripleline-common-kernel-completion}
+$A=1$、$(K,L)=(E_{02},E_{12})$ を満たす任意の大域Poisson閉点について、次が成り立つ。
+\begin{enumerate}
+ \item 第二純粋三次式は直線因子 $d=0$ を持つ。
+ 第二純粋係数が零、または零三次曲線が相異なる共点三直線の場合には解は存在しない。
+ \item 第二純粋三次曲線が三重直線の場合、実際の二因子の射影変換と全体尺度の後、
+ $\Phi_0(m,h,r,v,w,z)$ または $\Phi_1(m,2w,r,v,w,0)$ となる。
+ 逆に、表示した全パラメーターは大域Poisson構造を与える。
+ \item 四変数族 $\Phi_1$ は全て $\mathcal C_{\mathrm{conc}}$ に属する。
+ 従って、この最高次入力の全閉点は認定済み成分の和と
+ 六変数族 $\Phi_0$ の $G\times\CC^*$ 掃引で覆われる。
+\end{enumerate}
+六変数族 $\Phi_0$ の全帰属は、この定理の結論に含めない。
+\end{theorem}
+
+\begin{proof}[全係数消去と第二純粋三次式]
+三次の平坦式と $\Gamma_6=\Gamma_7=0$ は
+$M,H,R,S,B$ の四十二係数に関する線型系である。
+係数比較によって、全解を次の十六自由変数で書ける。
+\begin{align*}
+ B={}&d(B_1+B_2d+B_3d^2+B_5c+B_6cd+B_8c^2),\\
+ M={}&\begin{pmatrix}
+ -B_5+2u/3+x/3&-2B_8+3j&m\\
+ 2B_1&B_5-u/3+x/3&B_2+w\\
+ 0&0&-u/3-2x/3
+ \end{pmatrix},\\
+ H={}&\begin{pmatrix}
+ -B_5+u/3-x/3&-2B_8&-B_6+v\\
+ 2B_1-3k/2&B_5+u/3+2x/3&h\\
+ 0&0&-2u/3-x/3
+ \end{pmatrix},\\
+ R={}&\begin{pmatrix}-2j&0&r\\u&j&v\\0&0&j\end{pmatrix},\qquad
+ S=\begin{pmatrix}-k/2&x&w\\0&k&z\\0&0&-k/2\end{pmatrix}.
+\end{align*}
+表示の完全性は線型代数で確認できる。
+四十二係数の線型写像には値 $1458$ の二十六次小行列式があり、
+表示した十六個の係数は独立で、全式を満たす。
+従って核の次元は正確に十六である。
+これで第二純粋式の直線因子も従う。
+
+次に $\Gamma_0,\Gamma_1,\Gamma_4,\Gamma_5$ の係数を取る。
+これらは $P,Q$ の十六係数に関して定数係数の線型系であり、
+十六行を選んだ正方行列の行列式は $-1458$ である。
+従って $P,Q$ は残る係数の多項式として一意に決まる。
+選ばなかった行は、その多項式解の整合条件を与える。
+ここまでの消去で用いる分母は非零有理定数だけである。
+
+第二純粋三次式が相異なる共点三直線であると仮定する。
+共通核平面 $\langle e_0,e_1\rangle$ を保つ第二因子の射影変換により、
+その三本の直線を $d=0,c=0,c-d=0$ にできる。
+その平面上の可逆行列を $T$ とすると、$\delta^3=\det T$ を選び、
+第一因子の線型変換 $g=T/\delta$ と尺度 $1/\det g$ を組み合わせることで
+最高次の順序付き対を元の $(E_{02},E_{12})$ に戻せる。
+平面を保つ上三角ブロックの残りの平行移動はこの対と可換である。
+従って、相対係数を零にせず
+\[
+ B=\kappa cd(c-d),\qquad\kappa\ne0
+\]
+としてよい。
+
+この代入後、上の $P,Q$ 線型系の整合条件は
+\[
+ \kappa k=\kappa u=\kappa(u+2x)=\kappa j=0
+\]
+を含むから $u=j=x=k=0$ となる。
+一意に決まった $P,Q$ を代入した平坦式の三成分は
+\[
+ (G_{20})_{02}=-2\kappa z,\qquad
+ (G_{02})_{12}=-\frac{2\kappa}{3}(h-2w),\qquad
+ (G_{10})_{02}\big|_{z=0,\,h=2w}=-3.
+\]
+これは矛盾であり、共点三直線の場合は存在しない。
+ここで割った $\kappa$ は、この場合の仮定により非零である。
+\end{proof}
+
+\begin{proof}[三重直線の二正常族と実変換]
+第二純粋三次式が零または三重直線なら、既に得た直線因子により
+$B=\beta d^3$、$\beta\in\CC$ である。
+$P,Q$ を一意に決定する線型系の整合条件は、この代入では恒等的に消える。
+$p=u+x$、$\Delta=2ux+9jk$ と置くと、残る式の係数は
+\begin{align*}
+ [d^2]\Gamma_2&=\beta\bigl((u-x)^2-18jk\bigr),\\
+ (G_{10})_{02}-[d^2]\Gamma_2&=\frac32(\beta\Delta-2).
+\end{align*}
+特に $\beta=0$ なら $(G_{10})_{02}=-3$ となるので、零の第二純粋係数は不可能である。
+従って
+\begin{equation}\label{eq:product-tripleline-kernel-two-invariants}
+ \beta p^2=4,\qquad
+ N=\begin{pmatrix}u-x&6j\\-3k&-u+x\end{pmatrix},\qquad N^2=0.
+\end{equation}
+
+これらの係数の正常化が実際の座標変換であることを確かめる。
+第一因子で $(a,b)^t\mapsto g(a,b)^t$、第二因子の同次座標で
+\[
+ Y\longmapsto \begin{pmatrix}(\det g)g&0\\0&1\end{pmatrix}Y
+\]
+を施し、双ベクトル全体を $1/\det g$ 倍する。
+この操作は $A=1$ と順序付き最高次対を保ち、
+\begin{equation}\label{eq:product-tripleline-kernel-actual-action}
+ \beta\longmapsto(\det g)^2\beta,\qquad
+ p\longmapsto\frac p{\det g},\qquad
+ N\longmapsto\frac{gNg^{-1}}{\det g}
+\end{equation}
+と作用する。
+これらは $U,V$ の一次係数から直接求まる。
+上三角・下三角のユニポテント行列と $\operatorname{diag}(t,1)$ に対する恒等式でも検証でき、
+これらは $\mathrm{GL}_2$ を生成する。
+
+式\eqref{eq:product-tripleline-kernel-two-invariants}より $p\ne0$ なので、
+$\det g=p/2$ と選ぶと $\beta=1,p=2$ となる。
+この選択は平方根の二符号のどちらも含んでおり、符号の枝を捨てない。
+続いて $\mathrm{SL}_2$ 共役で、$N$ を零または $6E_{01}$ にする。
+従って
+\[
+ u=x=1,\qquad k=0,\qquad j=\nu\in\{0,1\}
+\]
+としてよい。
+一意な $P,Q$ の線型解は、この代入により
+式\eqref{eq:product-tripleline-kernel-normal-matrices}に一致する。
+
+$\nu=0$ なら残る全Jacobi係数は恒等的に零で、六係数が自由である。
+$\nu=1$ なら
+\[
+ [d^3]\Gamma_2=3(h-2w),\qquad [d^3]\Gamma_3=-9z
+\]
+により $h=2w,z=0$ となり、その後の全Jacobi係数は恒等的に零である。
+これでパラメーターの零値も含む二正常族の全補完と逆向きの主張が従う。
+\end{proof}
+
+\begin{proof}[四変数族の共点三直線への変形]
+$\pi=\Phi_1(m,2w,r,v,w,0)$ と置き、
+\[
+ f=b+w,\qquad H_0=(a-m+3v)f+2
+\]
+とする。六係数を $(ab,ac,ad,bc,bd,cd)$ の順に並べて
+\begin{equation}\label{eq:product-tripleline-kernel-concurrent-pencil}
+ \eta=\bigl(-f^3,-c^2H_0,-cdH_0-cf,-c^2f^2,-cdf^2,c^3\bigr)
+\end{equation}
+と定める。
+この式は大域双ベクトルであり、全 $m,r,v,w$ について
+\[
+ [\eta,\eta]=0,\qquad[\pi,\eta]=0
+\]
+が成り立つ。実際、混合行列は
+$U_\eta=H_0E_{01}-fE_{21}$、$V_\eta=f^2E_{01}$ であり、
+四つのアフィンJacobi式への代入は全パラメーターで零となる。
+従って $\pi+\tau\eta$ は実際の大域Poisson直線である。
+
+$\tau\ne0$ における純粋係数は
+\[
+ A=1-\tau(b+w)^3,\qquad B=d^3+\tau c^3
+\]
+であり、ともに相異なる共点三直線となる。
+第一因子の共点は $[0:1:0]$ である。
+その近傍で $u=1/a,v_0=b/a$ とすれば、混合行列の値は
+\[
+ (U',V')\big|_{u=v_0=0}=(-K,S)=(-E_{02},E_{01}+wE_{02}).
+\]
+これは全 $w,\tau$ で独立共通像型の対である。
+命題\ref{prop:product-concurrent-common-image-parabolic-empty}と
+そこで用いる非零枝の帰属結果により、$\tau\ne0$ の全点は
+$\mathcal C_{\mathrm{conc}}$ に属する。
+同成分の閉性から $\tau=0$ の全四変数族も同成分に属する。
+
+最後に、第二純粋三次式は直線因子を持つ。
+零と相異なる共点三直線は上で排除し、三重直線は二正常族へ還元した。
+残りは滑らかな二次曲線と直線、三角形、二重直線と別線のいずれかであり、
+それぞれ既証の全帰属定理が適用できる。
+従って未帰属入力は $\Phi_0$ の六変数族だけに限られる。
+\end{proof}
+
+\begin{remark}[残る六変数族の状態]
+\label{rem:product-tripleline-kernel-six-parameters}
+$\Phi_0$ の帰属と掃引の成分性は未決である。
+点 $(h,m,r,v,w,z)=(1,2,3,4,5,6)$ では、厳密有理数計算で
+混合階数八、一般Poisson階数四、全Jacobi微分の階数六十四を得る。
+従って全概型の接空間は二十次元である。
+群作用、群作用と尺度、さらに表示した六係数の微分を加えた像の次元は
+順に十四、十五、十六である。
+これらは指定点の値であり、局所次元、滑らかさ、新しい既約成分の存在を結論しない。
+\end{remark}
+
+\paragraph{再現範囲.}
+\nolinkurl{computations/check_product_tripleline_common_kernel.py} は、
+全最高次線型系の核、$P,Q$ を一意に定める定数小行列式、
+共点型の全非零係数での矛盾、三重線の二つの不変量、実際の $\mathrm{GL}_2$ 作用、
+二正常族の全Jacobi恒等式、共点型への大域Poisson変形と共点の法線対、
+最後の指定点の階数を再生成する。
+Gr\"obner基底、有限標本での恒等式の推測、階数二の外積条件は用いない。
+本節は閉点の全補完と指定族の帰属を扱い、固定切片の根基性や全局所環を決定しない。

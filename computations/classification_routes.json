@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "v0.65",
+  "version": "v0.66",
   "date": "2026-12-10",
   "scope": "複素数上の P²×P² の Poisson 概型。分類範囲と再開入力の索引。",
   "status_semantics": {
@@ -907,7 +907,7 @@
       "title": "純混合mixed6の最大放物還元と全帰属",
       "condition": "A=B=0、混合係数行列の階数6。支持のLie性や一般Poisson階数に追加仮定なし。",
       "status": "exhausted",
-      "conclusion": "全閉点の少なくとも一側が六次元最大放物支持となり、全てMへ帰属する。不足括弧像の実支持は最大放物であり、残る両側q=8は退化曲線の四分岐と外積・超平面障害によって存在しない。反対側が非Lieで(q,k)=(8,10)となる実例も含む。成分数の下界106および固定P0の4成分を増やさない。",
+      "conclusion": "全閉点の少なくとも一側が六次元最大放物支持となり、全てMへ帰属する。不足括弧像の実支持は最大放物であり、残る両側q=8は退化曲線の四分岐と外積・超平面障害によって存在しない。反対側が非Lieで(q,k)=(8,10)となる実例も含む。成分数の下界106および固定P0の五成分を増やさない。",
       "proof_refs": [
         {
           "path": "papers/sections/product_puremixed_ranksix_geometry.tex",
@@ -1053,7 +1053,7 @@
       "title": "相異なる共点三直線の純粋型",
       "condition": "少なくとも一方pureが相異なる共点三直線。第一pureはA=a(a−1)へ正常化し、全64混合＋10第二pure係数を保つ。",
       "status": "partial",
-      "conclusion": "全階数の必要十分系を得た。共点の可換冪零対(R,L)に正則元は現れず、全元の行列階数は1以下。三境界が全てPoisson因子となる枝は全帰属。独立共通像対は放物枝x=0が空となり、全閉点が既知C_concへ帰属する。独立共通核・非零比例・零対の全補完と純粋型全体の尽性は未完。",
+      "conclusion": "共点の非零混合対は独立共通像・独立共通核・比例の全型で既知成分へ帰属。共通核の最後のπ_tは全K_vee。従って未帰属点はR=L=0。B=0ではP,C,Kが共線冪零二平面に入り一境界が零、線型包二次元は全帰属、一次元は二正常入力へ縮約。B≠0の零対と合わせて全体は未完。",
       "proof_refs": [
         {
           "path": "papers/sections/product_concurrent_hamiltonian.tex",
@@ -1082,6 +1082,26 @@
         {
           "path": "papers/sections/product_concurrent_common_image.tex",
           "label": "prop:product-concurrent-common-image-parabolic-empty"
+        },
+        {
+          "path": "papers/sections/product_concurrent_common_kernel.tex",
+          "label": "thm:product-concurrent-common-kernel-exhaustive"
+        },
+        {
+          "path": "papers/sections/product_concurrent_common_kernel.tex",
+          "label": "prop:product-concurrent-kernel-casimir-membership"
+        },
+        {
+          "path": "papers/sections/product_concurrent_proportional.tex",
+          "label": "cor:product-concurrent-nonzero-center-membership"
+        },
+        {
+          "path": "papers/sections/product_concurrent_zero_center.tex",
+          "label": "thm:product-concurrent-zero-center-independent-membership"
+        },
+        {
+          "path": "papers/sections/product_concurrent_zero_center.tex",
+          "label": "prop:product-concurrent-zero-center-dependent-inputs"
         }
       ],
       "depends_on": [
@@ -1098,20 +1118,25 @@
         "computations/check_product_concurrent_pure_reduction.py",
         "computations/check_product_concurrent_regular_center.py",
         "computations/check_product_concurrent_logarithmic.py",
-        "computations/check_product_concurrent_common_image.py"
+        "computations/check_product_concurrent_common_image.py",
+        "computations/check_product_concurrent_common_kernel_reduction.py",
+        "computations/check_product_concurrent_common_kernel_input.py",
+        "computations/check_product_concurrent_kernel_deformation.py",
+        "computations/check_product_concurrent_proportional.py",
+        "computations/check_product_concurrent_zero_center.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
         "anchor": "concurrent-input"
       },
-      "next_step": "独立共通核、非零比例対、零対R=L=0を全係数で補完する。共通核の明示残余族もノートから再開できる。零対ではU=J+aH,V=Q+aS+bH,[H,J]=0から始め、U=0を追加しない。"
+      "next_step": "零対R=L=0のうちB=0・境界一次元の非共鳴四変数族と共鳴八変数二式を扱う。全表示はzero-center命題とノートに置く。次にB≠0の全係数を解く。U=0を仮定せず、既知成分への実Poisson変形を求める。"
     },
     {
       "id": "triple_line",
       "title": "三重直線の純粋型",
       "condition": "少なくとも一方pureが3L。第一pureはA=1へ正常化できる。",
       "status": "partial",
-      "conclusion": "全rank≤2は帰属済み。全階数で必要十分Jacobi系と最高次束の冪零性を証明した。正則元を含む四入力を全排除し、最高次対は相互積零の四表示(0,0),(E01,0),(E01,E02),(E02,E12)に限る。四表示の全補完と純粋型全体の尽性は未完。",
+      "conclusion": "全rank≤2は帰属済み。全最高次対は相互積零四入力(0,0),(E01,0),(E01,E02),(E02,E12)。独立共通核入力では第二pure零・相異なる共点三直線は不可能。三重線の四変数族Φ1は全C_conc、六変数族Φ0の帰属は未決。他三最高次入力の全補完も残る。",
       "proof_refs": [
         {
           "path": "papers/sections/product_tripleline_exhaustion.tex",
@@ -1128,6 +1153,10 @@
         {
           "path": "papers/sections/product_tripleline_squarezero_reduction.tex",
           "label": "thm:product-tripleline-highest-squarezero"
+        },
+        {
+          "path": "papers/sections/product_tripleline_common_kernel.tex",
+          "label": "thm:product-tripleline-common-kernel-completion"
         }
       ],
       "depends_on": [
@@ -1141,13 +1170,14 @@
         "computations/check_product_tripleline_pure_reduction.py",
         "computations/check_product_tripleline_reduction.py",
         "computations/check_product_tripleline_kernel.py",
-        "computations/check_product_tripleline_regular_pencil.py"
+        "computations/check_product_tripleline_regular_pencil.py",
+        "computations/check_product_tripleline_common_kernel.py"
       ],
       "note": {
         "path": "notes/product_line_boundaries.md",
         "anchor": "tripleline-input"
       },
-      "next_step": "相互積零の四最高次表示ごとに十行列・八三次式を全残余係数と第二pureの10係数を保って解く。rank2のπ²=0やB=X_U∧X_Vをrank4へ流用しない。"
+      "next_step": "独立共通核の六変数族Φ0の実Poisson変形・既知成分への同定を試す。全正常行列は本文に保持。他の零・比例・独立共通像の三最高次入力も全残余係数と全第二pureを保ち補完する。接次元と表示族の微分像の差だけでは成分性を結論しない。"
     },
     {
       "id": "special_local_rings",

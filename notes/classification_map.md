@@ -1,6 +1,6 @@
 # 分類範囲と証明を選ぶ地図
 
-2026-12-10 / v0.65。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
+2026-12-10 / v0.66。[研究方針](../00_research_plan.md)で課題を選んだ後、この地図で適用範囲と証明の入口を確認する。正確な主張・仮定・十分な証明は[主原稿](../papers/poisson-dp6.tex)、個別の正常形・障害・再開入力は主題別ノートが正本である。検索用の同じ入口を[classification_routes.json](../computations/classification_routes.json)に置く。これは全定理の依存表ではなく、分類を進めるための主要な適用関係の索引である。
 
 <a id="coverage"></a>
 
@@ -30,8 +30,11 @@
 | 固定部分概型P0の成分 | 正確にM19、P0_2 16、P0_4 16、D0（13次元）、P0_8 9の五成分。D0の一般横断環は長さ6・Hilbert(1,4,1)のGorenstein環、他四成分は一般滑らか | [固定P0の五成分](../papers/sections/product_puremixed_five_components.tex)、`thm:product-puremixed-five-components` |
 | 共点三直線、三境界が全てPoisson因子 | 全閉点を既知成分へ帰属。第二pureも共点ならZ_TT、三重ならN_x^ham、零ならN_x | [全境界Poisson枝](../papers/sections/product_concurrent_logarithmic.tex)、`thm:product-concurrent-logarithmic-membership` |
 | 共点三直線、独立共通像対 | 放物枝は空。全閉点が既知十八次元C_concに帰属 | [共通像の全帰属](../papers/sections/product_concurrent_common_image.tex)、`prop:product-concurrent-common-image-parabolic-empty` |
-| 共点三直線、全体 | 共点の可換冪零対は全元の行列階数が1以下。残る平方零対の全補完は未完 | [正則共点対の排除](../papers/sections/product_concurrent_regular_center.tex)、[残る入力](product_line_boundaries.md#concurrent-input) |
-| 三重直線、全体 | 最高次対は相互積零の四入力に限る。各入力の全補完・帰属は未完 | [四入力還元](../papers/sections/product_tripleline_squarezero_reduction.tex)、[残る入力](product_line_boundaries.md#tripleline-input) |
+| 共点三直線、共点の混合対が非零 | 独立共通像・独立共通核・比例対の全閉点を帰属 | [全非零対の帰属](../papers/sections/product_concurrent_proportional.tex)、`cor:product-concurrent-nonzero-center-membership` |
+| 共点三直線、R=L=B=0、dim〈P,C,K〉=2 | 全閉点を帰属。rank4の四変数族は全B^triangle | [零対の独立境界](../papers/sections/product_concurrent_zero_center.tex)、`thm:product-concurrent-zero-center-independent-membership` |
+| 共点三直線、全体 | 未帰属点は零対に限る。B=0の従属境界二型とB≠0が未完 | [零対の再開入力](product_line_boundaries.md#concurrent-zero-center) |
+| 三重直線、最高次独立共通核 | 第二pure零・共点三直線は不可能。三重線の四変数族は全C_conc、六変数族Φ0は未帰属 | [全補完](../papers/sections/product_tripleline_common_kernel.tex)、`thm:product-tripleline-common-kernel-completion` |
+| 三重直線、全体 | 相互積零の四入力。独立共通核のΦ0と他三入力が未完 | [四入力還元](../papers/sections/product_tripleline_squarezero_reduction.tex)、[残る入力](product_line_boundaries.md#tripleline-input) |
 
 階数二・被約既約・二次曲線＋直線・二重直線＋別線・三角形の尽性を合わせた `cor:product-remaining-pure-three-types` により、未帰属点の各pureは零・相異なる共点三直線・三重直線の三型に限る。これに両pure零の全帰属を加えると、未帰属点では少なくとも一方のpureが非零の共点三直線または三重直線である。これは新成分が各型に存在するという主張ではない。106成分の相異性と一般局所環は[成分表](../papers/sections/product_component_catalogue.tex)に集約する。
 
