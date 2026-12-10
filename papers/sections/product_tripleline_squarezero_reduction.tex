@@ -1,0 +1,193 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.65. 三重直線最高次束の全正則型排除。
+\subsection{三重直線型の正則最高次係数の排除}
+\label{sec:product-tripleline-squarezero-reduction}
+
+前節の全係数系を用いて、三重直線純粋型の最高次正常形を七入力から四入力へ絞る。
+本節でも $A=1$、第二純粋成分 $B$ の十係数と混合成分の六十四係数を保ち、
+$\pi^2=0$ も $B=X_U\wedge X_V$ も仮定しない。
+計算式を短くするため
+\[
+ (M,H,P,Q,R,S,K,L)=(M_0,M_1,M_2,M_3,M_4,M_5,C,D)
+\]
+と置き、式\eqref{eq:product-tripleline-flat-ten}の符号を反転した行列を
+$G_{ij}=-F_{ij}$ と書く。すなわち
+\[
+ U=P+aM+bR+a^2K+abL,\quad
+ V=Q+aS+bH+abK+b^2L,\quad
+ [U,V]-U_a-V_b=\sum a^ib^jG_{ij}.
+\]
+八三次式 $T_i$ を本節では $\Gamma_i$ とも書く。
+$\omega(A_1,A_2)$ を $X_{A_1}\wedge X_{A_2}$ の係数、$L_XB$ を双ベクトルとしてのLie微分とすれば、
+特に
+\begin{equation}\label{eq:product-tripleline-three-cubics}
+\begin{aligned}
+ \Gamma_6&=L_KB+\omega(M,K)+\omega(S,L),\\
+ \Gamma_7&=L_LB+\omega(H,L)+\omega(R,K),\\
+ \Gamma_4&=L_RB+\omega(H-M,R)+\omega(P,L).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[三重直線型の最高次係数の相互積零性]
+\label{thm:product-tripleline-highest-squarezero}
+第一純粋係数が $A=1$ である任意の大域Poisson閉点では
+\[
+ K^2=L^2=KL=LK=0
+\]
+が成り立つ。従って実際の射影変換と全体尺度の後、最高次対は
+\begin{equation}\label{eq:product-tripleline-four-highest-inputs}
+ (0,0),\qquad (E_{01},0),\qquad
+ (E_{01},E_{02}),\qquad(E_{02},E_{12})
+\end{equation}
+のいずれかである。第二純粋係数、残る混合係数、一般Poisson階数に追加仮定はない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:product-tripleline-pure-finite-reduction}と冪零束の分類により、$N=E_{01}+E_{12}$、$T=E_{02}=N^2$ としたとき、
+正則元を含む四入力
+\[
+ (N,0),\quad(E_{01},E_{12}),\quad(N,T),\quad(N,E_{10}-E_{21})
+\]
+を排除すればよい。
+以下の第一因子の平行移動は $A=1$ と $(K,L)$ を保つ。
+$a\mapsto a+\alpha,b\mapsto b+\beta$ により
+\[
+ (M,H,R,S)\mapsto
+ (M+2\alpha K+\beta L,\ H+\alpha K+2\beta L,\ R+\alpha L,\ S+\beta K)
+\]
+となるので、記載した二つの係数を常に消せる。
+
+\emph{一つの正則最高次係数。}
+$(K,L)=(N,0)$ とする。三次の平坦式から $R,S,H-M\in\langle N,T\rangle$。
+$\Gamma_7=\omega(R,N)=0$ と $\omega(T,N)=d^3$ により $R=rN$ である。
+平行移動により $S=uT,H=M+jT$ とできる。
+一般の $M$ に対し
+\[
+ [c^2]\Gamma_6-2[d]\Gamma_6=3M_{20}
+\]
+だから $M_{20}=0$。
+二次の平坦式の成分を取ると
+\[
+ Q_{20}=Q_{10}=Q_{21}=P_{20}=P_{10}=P_{21}=0.
+\]
+例えば最初の三式は $(G_{20})_{10},(G_{20})_{00},(G_{20})_{22}$、
+後の三式は $(G_{11})_{21},(G_{11})_{00},(G_{11})_{22}$ による。
+従って $P,Q$ は上三角である。
+$G_{00}=0$ と $H=M+jT$ から $M$ は狭義上三角となる。
+$(G_{20})_{01}=0$ は $Q_{11}=Q_{00}$ を与え、
+その下で $(G_{10})_{01}=-3$ となり矛盾する。
+
+\emph{二つの上三角型。}
+三次平坦式と $\Gamma_6=\Gamma_7=0$ は、$M,H,R,S,B$ の全四十二係数に関して線型である。
+$(K,L)=(E_{01},E_{12})$ ではこの線型系の核は十次元、
+$(K,L)=(N,T)$ では十二次元となる。
+二つの平行移動係数を消した全解は、それぞれ次の表示である。
+共通して
+\[
+ B=xd+yd^2+kd^3+vcd+zcd^2+wc^2d
+\]
+と書く。
+第一の場合は
+\[
+ M=\begin{pmatrix}-v&-2w&m\\2x&v&y\\0&0&0\end{pmatrix},\quad
+ H=\begin{pmatrix}-v&-2w&-z\\2x&v&y\\0&0&0\end{pmatrix},\quad
+ R=rT,\quad S=0.
+\]
+第二の場合は
+\[
+ M=\begin{pmatrix}-v&-y-2w+m&-z\\2x&v&m\\0&0&0\end{pmatrix},\quad
+ H=\begin{pmatrix}-v&-2w&h\\2x&v&y\\0&0&0\end{pmatrix},\quad
+ R=rN,\quad S=uT.
+\]
+これらの線型表示は、三次平坦式と二つの三次式の係数を比較して得られる。
+係数行列にはそれぞれ次数 $32,30$、値 $-6561,-6561$ の非零小行列式がある。
+二つの平行移動を戻した表示族は、それぞれ十次元、十二次元の核部分空間を与えるため、
+階数はちょうど $32,30$ であり、表示族が核全体である。
+従って一般点だけの表示ではない。
+
+第一の場合、二次平坦式から $P,Q$ が上三角で $Q_{00}=Q_{11}$ となる。
+$G_{00}=0$ から $x=v=0$ であり、$(G_{10})_{01}=-3$ となる。
+第二の場合、二次平坦式からまず
+\[
+ Q_{20}=Q_{10}=Q_{21}=P_{20}=P_{21}=0
+\]
+を得る。残る二つの係数式は
+\[
+ (G_{02})_{01}=2rv,\qquad[d^2]\Gamma_4=rv-P_{10}
+\]
+なので $P_{10}=0$ である。再び $P,Q$ は上三角となる。
+$G_{00}=0$ から $x=v=0$、$(G_{20})_{01}=0$ から $Q_{00}=Q_{11}$、
+最後に $(G_{10})_{01}=-3$ となる。
+
+\emph{非三角化可能な型。}
+$(K,L)=(N,E_{10}-E_{21})$ とする。
+三次平坦式と $\Gamma_6=\Gamma_7=0$ の四十二変数線型系は階数三十六である。
+実際、値 $177147$ の三十六次小行列式があり、以下の表示と二平行移動が全六次元核を与える。
+その全六次元核から二つの平行移動を除いた表示は
+\[
+\begin{gathered}
+ M=\begin{pmatrix}-h-z&y&0\\3x&2h+z&3y\\0&-x&-h\end{pmatrix},\qquad
+ H=\begin{pmatrix}-h&y&0\\3x&2h+z&3y\\0&-x&-h-z\end{pmatrix},\\
+ R=zE_{20},\qquad S=zT,\qquad B=c^2(x+yd+hc).
+\end{gathered}
+\]
+二次の平坦式は $P,Q$ の十六係数に関する一定係数の線型系で、階数十五である。
+全解は一つの自由係数 $t$ を用いて
+\[
+ P=\begin{pmatrix}-7yz/3&0&0\\-t&2yz/3&0\\4xz&t-z^2&5yz/3\end{pmatrix},\qquad
+ Q=\begin{pmatrix}5xz/3&t-z^2&4yz\\0&2xz/3&t\\0&0&-7xz/3\end{pmatrix}
+\]
+となる。さらに $(G_{00})_{00}=0$ は
+\[
+ h=8xyz^2-\frac{t^2}{2}+\frac{tz^2}{2}-\frac z2
+\]
+を与える。この代入後の三次式には
+\[
+ [c]\Gamma_0=6x^2,\qquad[cd^2]\Gamma_0=6y^2
+\]
+がある。閉点を扱っているので $x=y=0$ としてよい。
+この段階を固定切片の根基性の主張とは解釈しない。
+残る平坦式の二成分は
+\[
+ (G_{10})_{01}=\frac32f,\qquad(G_{01})_{10}=-\frac32g,
+\]
+ただし
+\[
+ f=t(t-z^2)^2-z(t-z^2)-2,\qquad
+ g=t^2(t-z^2)+tz+2.
+\]
+しかし
+\[
+ (tz-2)f+(-tz+z^3+2)g=8
+\]
+という多項式恒等式があるため、これらは同時に零にならない。
+全正則型が排除された。
+
+残る冪零束は零、一つの最小冪零、独立共通像、独立共通核である。
+それぞれ式\eqref{eq:product-tripleline-four-highest-inputs}へ正常化でき、
+その全てで $K^2=L^2=KL=LK=0$ が成立する。
+\end{proof}
+
+\begin{remark}[四入力還元と全帰属の区別]
+\label{rem:product-tripleline-four-inputs-scope}
+本定理は、三重直線型の全Poisson閉点に対する必要な最高次正常形を確定する。
+四入力の全補完の帰属、固定pure部分概型の根基性、各点の完備局所環は結論していない。
+既存の階数二の最高次分類はさらに $B=X_U\wedge X_V$ を用いるので、
+その帰属証明を残る四入力の一般階数四へ流用しない。
+\end{remark}
+
+\paragraph{前節の例外型排除との関係.}
+前節の命題\ref{prop:product-tripleline-exceptional-pencil-exclusion}は、
+例外型を平坦性だけで排除する、仮定の弱い主張である。
+本節の例外型の議論は八三次式の一部も用いる代わりに、
+二つの平方式と定数八の短い恒等式で閉点の不存在を直接示す。
+前節の有限算術証明書による結果を置き換えるものではない。
+
+\paragraph{再現範囲.}
+\nolinkurl{computations/check_product_tripleline_regular_pencil.py} は
+全六十四混合・十第二純粋係数におけるJacobi式との一致、実際の第一因子の線型変換、
+四つの正則入力の線型核の全表示、上三角型の非零定数矛盾、
+非三角化可能型の平方式と定数八のBezout恒等式を厳密有理数計算で確認する。
+\texttt{--certificates} を付ければ、各線型系の非零小行列式の行・列番号と正確な値も表示する。
+最高次冪零性のトレース論法、既存の冪零束分類、
+および閉点からの平方根除去は本文の証明に含める。
+本計算はGr\"obner基底や数値実験に依存せず、形式証明器による検証を主張しない。

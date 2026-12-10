@@ -1,0 +1,148 @@
+% !TeX root = ../poisson-dp6.tex
+% 2026-12-10 / v0.65. 共点三直線の独立共通像対の全帰属。
+\subsection{共点三直線の独立共通像対の全帰属}
+\label{sec:product-concurrent-common-image}
+
+前節の非放物枝の正常形に残った条件 $x\ne0$ は、全Poisson閉点で自動的に成立する。
+以下では $x$ による局所化を行わずにそのことを示す。
+
+\begin{proposition}[独立な共通像対の放物枝は空である]
+\label{prop:product-concurrent-common-image-parabolic-empty}
+第一純粋係数を $a(a-1)$、共点での独立な順序付き対を
+$R=E_{01},L=E_{02}$ とする。
+式\eqref{eq:product-concurrent-UV}の全六十四混合係数と、第二純粋係数の全十係数を
+持つPoisson閉点では、
+\[
+ Q_{20}=-x,\qquad S_{10}=x
+\]
+で定まる $x$ は零でない。従って独立な共通像対を持つ全Poisson閉点は
+既知成分 $\mathcal C_{\mathrm{conc}}$ に属する。
+\end{proposition}
+\begin{proof}
+係数の規約を固定する。targetの八つの基底を
+\[
+\begin{gathered}
+ T_0=\tfrac13\operatorname{diag}(-1,2,-1),\qquad
+ T_1=\tfrac13\operatorname{diag}(-1,-1,2),\\
+ (T_2,T_3,T_4,T_5,T_6,T_7)
+ =(E_{10},E_{20},E_{12},E_{21},-E_{01},-E_{02})
+\end{gathered}
+\]
+とし、$M_i=\sum_{j=0}^7m_{8i+j}T_j$、
+$(M_0,\ldots,M_7)=(C,D,P,Q,R,S,K,L)$ と書く。
+第二純粋係数は
+\[
+\begin{split}
+ B={}&B_0+B_1d+B_2d^2+B_3d^3+B_4c+B_5cd\\
+     &+B_6cd^2+B_7c^2+B_8c^2d+B_9c^3
+\end{split}
+\]
+である。
+
+$R,L$ を固定した全Jacobi係数は百八十本である。
+単項式を列とする有理数行簡約と、その後の線型式の代入により
+三十二変数・七十六式となり、既に $U_{10}=U_{20}=0$ が得られる。
+また $U_{00}$ は $a$ の二次以下の多項式で $b$ に依存しない。
+三境界の冪零性より $P,K,P+C+K$ の保存直線 $\CC e_0$ 上の固有値が零であるから
+$U_{00}=0$ となる。これは閉点についての帰結である。
+
+全Jacobi式に $U_{00}=0$ を代入し、
+\[
+ \operatorname{tr}(P^2)=\operatorname{tr}(K^2)
+ =\operatorname{tr}((P+C+K)^2)=0
+\]
+を加える。有理数行簡約で二十九変数・七十三式となり、
+$\alpha m_j+g=0$、$\alpha\in\mathbb Q^*$、$m_j\notin\operatorname{Var}(g)$
+という式だけを用いて十変数を消去すると十九変数・六十三式となる。
+除算は非零有理数によるものだけであり、$x\ne0$ は仮定しない。
+残る変数は
+\[
+\begin{gathered}
+ B_3,B_6,B_8,B_9,m_6,m_7,m_8,m_{22},m_{23},\\
+ m_{24},m_{28},m_{30},m_{31},m_{40},m_{45},m_{46},m_{47},m_{54},m_{55}
+\end{gathered}
+\]
+である。この消去は、末尾に記す検算コードが生成済み入力を使わずに再現する。
+
+\[
+ r=m_8,\quad z=m_{22}-m_7,\quad h=r+2zr^2,\qquad
+ p=m_{28}r,\quad k=m_{45}h
+\]
+と置く。消去後の行列のうち、必要な成分は
+\[
+ Ue_0=0,\qquad
+ (U_{ij})_{1\le i,j\le2}
+ =\begin{pmatrix}
+ a^2k+azr^2-p&a^2h-2ap\\
+ r-2ak&-a^2k-azr^2+p
+ \end{pmatrix},
+\]
+\[
+ V_{10}=ar^2,\qquad V_{20}=-r^2
+\]
+となる。従って $x=r^2$ である。さらに
+\[
+ \tfrac12\operatorname{tr}(P^2)=p^2,\qquad
+ \tfrac12\operatorname{tr}(K^2)=k^2
+\]
+なので、閉点では $p=k=0$ である。
+一方、六十三本の残余Jacobi式の一本は、非零定数倍を除いて正確に
+\begin{equation}\label{eq:product-concurrent-image-parabolic-obstruction}
+\begin{split}
+ &(4m_{23}-6B_3)k+2p(3B_8+m_6-m_{55})\\
+ &\hspace{35mm}+4z^2r^2+zr-3=0
+\end{split}
+\end{equation}
+である。$p=k=0$ を入れると $(zr+1)(4zr-3)=0$ となり、特に $r=0$ は不可能である。
+従って $x=r^2\ne0$ であり、全閉点に
+定理\ref{thm:product-concurrent-common-image-nonparabolic}を適用できる。
+その六パラメーター族の全帰属より結論を得る。
+\end{proof}
+
+\paragraph{合法な正常化による独立照合.}
+上の消去で $T=P+C+K$ とすると、$p=k=0$ の下で
+\[
+ \tfrac12\operatorname{tr}(T^2)=r^2(1+zr)^2
+\]
+であるから、$zr=-1$ となる。$h=-r\ne0$ より $m_{28}=m_{45}=0$ であり、
+残余式 $m_{23}r^2=m_{54}r^2=0$ から $m_{23}=m_{54}=0$ も得る。
+sourceの射影変換 $b'=b+s+ta$ は
+$m_{22}'=m_{22}+s$、$m_6'=m_6+t$ と作用するため、二係数を零にできる。
+さらに
+\[
+ b'=\lambda b,\qquad(c',d')=(c/\lambda^2,d/\lambda^2)
+\]
+と全体尺度 $1/\lambda$ を合わせると、$R,L,A$ を保ちながら $r'=r/\lambda$ となる。
+$r\ne0$ は既に証明しているので、$\lambda=r$ によって $r=1$ とできる。
+
+残余の全方程式は、制約のない $(u,v,w)\in\CC^3$ の族となる。
+その行列は既存の式\eqref{eq:product-concurrent-image-nonparabolic-small}、
+\eqref{eq:product-concurrent-image-nonparabolic-large}に
+\[
+ (t,u_{\mathrm{old}},v_{\mathrm{old}},p,q,n)
+ =(1,0,1,v+1,1-u,w)
+\]
+を代入したものに一致するので、重複して掲載しない。
+式\eqref{eq:product-concurrent-eighteen-symmetric}に因子別射影変換
+\[
+ \Phi_x(a,b)=\left(\frac{a+1}{2},-\frac{a+b}{2}\right),\qquad
+ \Phi_y(c,d)=\left(\frac{c-1}{d},\frac2d\right)
+\]
+を施すと、全体尺度を追加せずに、この三変数族の
+$(u,v,w)=((q-h)/2,h,(h-q)/2)$ と全六係数が一致する。
+$(h,q)=(3,0)$ における全百六十式・八十四変数Jacobi微分は、有理数体上で階数六十六であり、
+対応する小行列式は $\bmod101$ で $11$ である。
+この点は既知の十八次元成分 $\mathcal C_{\mathrm{conc}}$ に属するので、全Poisson局所環は正則で、
+通過する既約成分は一つである。
+三変数族の像の閉包は既約であるため、全パラメーターで同成分に属する。
+これは前節の帰属証明とは別の、全係数変換と接空間による照合である。
+
+\paragraph{再現と主張の範囲.}
+\nolinkurl{computations/check_product_concurrent_common_image.py} は、
+全係数からの有理数行簡約、定数pivotだけによる消去、
+式\eqref{eq:product-concurrent-image-parabolic-obstruction}、正常化の合法性、
+三変数族の普遍Jacobiと大域性、上の全係数一致と階数六十六を検算する。
+境界冪零性から固有値や平方零スカラーを零とする段階は、本文の閉点についての論証である。
+固定純粋係数の切片概型の根基性、全局所環の一様な記述、
+共通核対・比例対・零対の全帰属は主張しない。
+この結果は全Poisson概型の認定済み成分数を増やさない。

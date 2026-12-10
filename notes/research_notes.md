@@ -12,7 +12,7 @@
 
 P²×P²では少なくとも106成分を認定しているが、全体の尽性は未完である。一般rank2は正確に8、認定済み一般rank4は98。純混合の全帰属は既存成分への帰属であり、この下界を増やさない。固定P0の五成分尽性とD0の一般非被約性は、全Poisson概型の成分数とは別の結論である。成分の証明は[原稿の成分表](../papers/sections/product_component_catalogue.tex)の `cor:product-components`、個別の不変量・構成定理・検算は[成分索引](../computations/component_catalogue.json)から検索できる。
 
-[分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る三pure型の対応表、主要な証明依存、再利用できる方法を置く。最優先の[共点・三重直線](product_line_boundaries.md#doubleline-next)と、副課題の[固定P0低階数層](product_pure_zero.md#fixed-pure-components)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
+[分類地図](classification_map.md)には、帰属済み領域の正確な仮定、残る三pure型の対応表、主要な証明依存、再利用できる方法を置く。共点の[独立共通核の未帰属族](product_line_boundaries.md#concurrent-kernel-residual)は、全係数の再生成コードとともに保持する。最優先の[共点・三重直線](product_line_boundaries.md#doubleline-next)と、副課題の[固定P0低階数層](product_pure_zero.md#fixed-pure-components)は各ノートの完全入力から再開する。優先順位は研究方針を正本とし、この入口に詳細todoを重複させない。
 
 ## 主題別ノート
 
